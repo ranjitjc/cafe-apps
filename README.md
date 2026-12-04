@@ -9,7 +9,7 @@ All agent definitions live in [`.claude/agents/`](.claude/agents/).
 | Agent | File | Role | Status |
 | --- | --- | --- | --- |
 | Chief of Staff | [`chief-of-staff.md`](.claude/agents/chief-of-staff.md) | Orchestrator. Clarifies the request in one batch of questions, plans the order of work, briefs and delegates to specialists, answers or escalates their questions, sends issues back to the agent responsible, and closes with a short summary. It coordinates only and never does design or implementation itself. | Available |
-| UX | `ux.md` | UX specialist. Covers who the users are and what they want, user journeys and flows, screen states (empty, loading, error, success, partial, permission denied), and interface copy. Produces user and flow specs, state inventories, and copy decks. Returns open questions instead of guessing. | Pending, added when [PR #1](https://github.com/ranjitjc/cafe-apps/pull/1) merges |
+| UX | [`ux.md`](.claude/agents/ux.md) | UX specialist. Covers who the users are and what they want, user journeys and flows, screen states (empty, loading, error, success, partial, permission denied), and interface copy. Produces user and flow specs, state inventories, and copy decks. Returns open questions instead of guessing. | Available |
 
 The Chief of Staff delegates by role, not by name. It picks whichever available agent's description best fits each task, and tells you when a role is missing instead of inventing one.
 
