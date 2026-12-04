@@ -1,25 +1,27 @@
 # Components
 
-Version 0.1.0. Every value is a token from [`tokens.css`](./tokens.css); rules for type, colour, spacing, focus and motion are in [`README.md`](./README.md). Components are identical on the phone and the tablet; the tablet only gets the larger size tokens through `data-device="tablet"`.
+Version 0.2.0. Every value is a token from [`tokens.css`](./tokens.css); rules for type, colour, spacing, focus, motion and icons are in [`README.md`](./README.md). Components are identical on the phone and the tablet; the tablet only gets the larger size tokens through `data-device="tablet"`.
 
-Words: labels for statuses, flags, item states, cancellation reasons and order-ahead buttons are fixed by the order contract (`docs/ux/order-ahead/order-contract.md`, sections 2.3, 2.4, 4 and 6) and the glossary. They are referenced here **by key**; where this file repeats them, the contract wins if they ever differ. All other copy comes from the UX copy decks.
+Words: labels for statuses, flags, item states, cancellation reasons and order-ahead buttons are fixed by the order contract (`docs/ux/order-ahead/order-contract.md`, revision 4, sections 2.3, 2.4, 3, 4 and 6) and the glossary. Screen copy comes from the UX copy decks (`docs/ux/order-ahead-phone/flow.md` section 5, `docs/ux/order-ahead-tablet/flow.md` section 4). Where this file quotes copy, it is quoted exactly and the UX docs win if they ever differ. Copy keys (for example `notice.time_left`) are the UX copy-deck keys.
+
+Icons: every icon named here is a [Lucide](https://lucide.dev) icon, drawn as inline SVG (README, "Icons").
 
 Shared rules for every interactive component:
 - Target at least `--target-min` in both directions (44 px phone, 56 px tablet); controls are `--control-height` tall (48 px phone, 60 px tablet).
 - Visible focus on `:focus-visible`: `--focus-ring-width` outline in `--color-focus`, offset `--focus-ring-offset` (`--color-focus-inverse` on inverse surfaces).
 - Colour changes use `--duration-fast` and `--easing-standard`; all motion stops under reduced motion (tokens handle it).
 - Single tap only. No hover-only, swipe-only, long-press or double-tap actions.
-- **"Can't be used" state:** prefer `aria-disabled="true"` (still focusable, still announced) with the reason shown as visible text nearby, over the native `disabled` attribute, whenever the person needs to know *why* (offline, Mark ready blocked, ordering paused). Activating an `aria-disabled` control does nothing. Use native `disabled` only when the reason is obvious and nothing needs explaining.
+- **"Can't be used" state:** use `aria-disabled="true"` (still focusable, still announced) with the reason shown as visible text next to it and linked with `aria-describedby` (see [Button](#1-button), "Blocked reason", and patterns.md, "Blocked controls"). Activating an `aria-disabled` control does nothing. Use native `disabled` only when the reason is obvious and nothing needs explaining.
 
 Contents:
-1. [Button](#1-button)
+1. [Button](#1-button) (primary, secondary, quiet, destructive; as link)
 2. [Text input](#2-text-input)
 3. [Option chooser](#3-option-chooser) (single choice, multiple choice, dropdown)
 4. [Quantity stepper](#4-quantity-stepper)
 5. [Card](#5-card)
-6. [List row](#6-list-row) (navigation row, item row)
-7. [Order card](#7-order-card)
-8. [Order status](#8-order-status) (status badge, cancellation reason, description, flag indicator, item-state tag)
+6. [List row](#6-list-row) (navigation row, item row, menu entry row)
+7. [Order card](#7-order-card) (summary, full; attention levels and cue tag)
+8. [Order status](#8-order-status) (the one shared component)
 9. [Banner](#9-banner)
 10. [Dialog (confirm)](#10-dialog-confirm)
 11. [Toast](#11-toast)
@@ -31,19 +33,23 @@ Contents:
 
 ## 1. Button
 
-**For:** starting an action: placing an order, moving an order on, confirming, retrying.
-**Not for:** going to another page (use a link or a [navigation row](#6-list-row)); choosing between options (use the [option chooser](#3-option-chooser)); changing a number (use the [quantity stepper](#4-quantity-stepper)).
+**For:** starting an action: placing an order, moving an order on, confirming, retrying. With the **as link** option, also for going to another page where the destination is a clear next step ("Back to menu", "View order", "Back to orders", "Finished today", "Menu").
+**Not for:** choosing between options (use the [option chooser](#3-option-chooser)); changing a number (use the [quantity stepper](#4-quantity-stepper)); a link inside running text (use a plain inline link in `--color-text-link`); a whole row that opens something (use a [navigation row](#6-list-row)).
 
-**Anatomy:** container; label; optional leading icon; spinner (loading only).
+**Anatomy:** container; label; optional leading icon; spinner (loading only); blocked reason (outside the button, only in the "can't be used" state).
 
 **Variants**
 
 | Variant | Look | Use for | Limit |
 | --- | --- | --- | --- |
-| Primary | `--color-action-primary` fill, `--color-text-on-fill` label | The main action of a screen, card or dialog ("Pay and place order", "Start making", "Mark ready", "Mark picked up") | **One per screen on the phone; one per order card on the tablet; one per dialog** |
-| Secondary | `--color-surface` fill, `--border-width-control` edge and label in `--color-action-primary` | Other actions next to a primary ("Back to basket", "Keep order", "Add 5 min", "Got it", "Choose a swap") and the trigger for a destructive confirm ("Cancel order" on the order screen) | Any number, but prefer few |
-| Quiet | No fill or edge, label in `--color-action-primary` | Low-emphasis, repeated actions (per-item "Mark unavailable" on the tablet; "Undo" on an order card). Inside a toast, the quiet button uses `--color-text-inverse` (see [Toast](#11-toast)) | Never the only visible action on a screen |
-| Destructive | `--color-action-destructive` fill, `--color-text-on-fill` label | **Only** the confirm button inside a [dialog](#10-dialog-confirm) for an action that can't be reversed ("Cancel order" in the cancel confirmation) | Never on a screen outside a dialog |
+| Primary | `--color-action-primary` fill, `--color-text-on-fill` label | The main action of a screen, card or dialog ("Pay and place order", "Start making", "Mark ready", "Mark picked up", "Mark unavailable" in the T3 and T6 confirms) | **One per screen on the phone; one per order card on the tablet; one per dialog** |
+| Secondary | `--color-surface` fill, `--border-width-control` edge and label in `--color-action-primary` | Other actions next to a primary ("Back to basket", "Keep order", "Add 5 min", "Got it", "Choose a swap", "Refund this item", "Turn on sounds"), the trigger for a destructive confirm ("Cancel order" on the order page), the changes summary on the tablet, and per-row actions on the Menu screen | Any number, but prefer few |
+| Quiet | No fill or edge, label in `--color-action-primary` | Low-emphasis, repeated actions (per-item "Mark unavailable" on order detail T2; "Undo" on an order card; "Change" and "Remove" in the basket; the Later today disclosure). Inside a toast, the quiet button uses `--color-text-inverse` (see [Toast](#11-toast)) | Never the only visible action on a screen |
+| Destructive | `--color-action-destructive` fill, `--color-text-on-fill` label | **Only** the confirm button inside a [dialog](#10-dialog-confirm) for an action that can't be reversed and loses something for the person ("Cancel order" in the cancel confirmation). "Mark unavailable" is **not** destructive (it uses primary) | Never on a screen outside a dialog |
+
+**Option: as link.** Render `<a href>` with the secondary or quiet look when activating it only navigates (no data changes). Same size, tokens and focus ring; it behaves as a link (Enter activates, it appears in the links list). Never use this option for anything that changes an order, the menu or the basket. Never a primary look.
+
+*Exception, kept a `<button>`:* the tablet's changes summary ("{count} changes to check", T1b) navigates, but its destination is dynamic: it goes to the next marked order at the moment of the tap, and that order is opened in place (T2) rather than at a fixed URL. There is no stable `href` to give it, and the same control is pressed repeatedly to step through changes, so it is a `<button type="button">` with the secondary look.
 
 Size: one size, scaled by device tokens: height `--control-height`, min width `--target-min`, padding `0 var(--space-4)`, radius `--radius-md`, label `--type-label-size` / `--font-weight-semibold`, icon `--icon-size` with `--space-2` gap. Option: full width (phone main actions and dialog actions on phone).
 
@@ -55,16 +61,18 @@ Size: one size, scaled by device tokens: height `--control-height`, min width `-
 | Hover (pointer only) | `--color-action-primary-hover` | fill `--color-action-primary-subtle` | `--color-action-destructive-hover` |
 | Active (pressed) | `--color-action-primary-active` | fill `--color-action-primary-subtle`, edge `--color-action-primary-active` | `--color-action-destructive-active` |
 | Focus | focus ring (shared rules) | focus ring | focus ring |
-| Can't be used | fill `--color-surface-disabled`, label `--color-text-disabled`, no edge; `aria-disabled="true"` plus visible reason nearby | same | same |
-| Loading | label kept, spinner ([Loading indicator](#14-loading-indicator)) before it in `--color-text-on-fill` (or `--color-action-primary`), width unchanged, `aria-disabled="true"`, repeat taps ignored | same | same |
+| Can't be used | fill `--color-surface-disabled`, label `--color-text-disabled`, no edge; `aria-disabled="true"` plus the blocked reason | same | same |
+| Loading | spinner ([Loading indicator](#14-loading-indicator)) before the label in `--color-text-on-fill` (or `--color-action-primary`), width unchanged, `aria-disabled="true"`, repeat taps ignored. **Label:** if the UX copy deck gives an in-progress label, show it ("Paying…", "Swapping…", "Refunding…", "Cancelling…"); otherwise keep the label and give screen readers the copy deck's busy text (tablet: "Updating…") | same | same |
 
-**Tokens:** `--color-action-primary*`, `--color-action-destructive*`, `--color-surface`, `--color-surface-disabled`, `--color-text-on-fill`, `--color-text-disabled`, `--color-focus`, `--control-height`, `--target-min`, `--space-2`, `--space-4`, `--radius-md`, `--border-width-control`, `--type-label-size`, `--font-weight-semibold`, `--icon-size`, `--duration-fast`.
+**Blocked reason:** the text explaining why a control can't be used ("Can't mark ready until {first name} chooses a swap or refund.", "Can't be used while the tablet is offline.", "You can pay once ordering ahead is back on."). Directly under (phone) or beside (tablet) the control, `--type-body-size`, `--color-text-muted` (7.72 on surface, 7.03 on page, 7.45 on attention or warning fills, 7.38 on success fill), linked to every control it explains with `aria-describedby`. One reason may serve several controls in the same action area (for example every action on an offline order card). Words from the UX copy deck (`blocked.*`).
+
+**Tokens:** `--color-action-primary*`, `--color-action-destructive*`, `--color-surface`, `--color-surface-disabled`, `--color-text-on-fill`, `--color-text-disabled`, `--color-text-muted`, `--color-focus`, `--control-height`, `--target-min`, `--space-2`, `--space-4`, `--radius-md`, `--border-width-control`, `--type-label-size`, `--type-body-size`, `--font-weight-semibold`, `--icon-size`, `--duration-fast`.
 
 **Accessibility**
-- `<button type="button">` (or `type="submit"` in a form). Never a `<div>` or a link styled as a button.
-- Accessible name = visible label. If a label repeats on a screen with several orders or items ("Start making", "Mark unavailable"), add context for assistive technology with `aria-describedby` pointing at the order number or item name, or a visually hidden suffix; the exact words come from the UX copy deck.
+- `<button type="button">` (or `type="submit"` in a form). With the as-link option, `<a href>`. Never a `<div>`.
+- Accessible name = visible label, unless the UX copy deck gives a fuller accessible name for repeated buttons ("Choose a swap for {item}", "Refund {item}", "Remove {menu item}", "View order {n}", "Got it, Order {n}", "Undo, Order {n}, {s} seconds left", "Add 5 minutes, Order {n}", "Make {menu item} available"). The accessible name must start with the visible label (WCAG 2.5.3).
 - Loading: the in-progress state is announced once through the [live region](#12-live-region) (words from UX); the button keeps focus.
-- Contrast: label on fill 6.70 (primary), 6.47 (destructive), 6.70 (secondary/quiet on surface).
+- Contrast: label on fill 6.70 (primary), 6.47 (destructive), 6.70 (secondary/quiet on surface); secondary edge 6.70 on surface, 6.46 on warning or attention fills.
 - Target: `--control-height` by at least `--target-min`.
 
 **Content rules:** start with a verb ("Start making", "Pay and place order"); the contract's fixed button labels are used exactly, including "Got it" and "Undo". One line, no full stop, sentence case. No "OK", "Yes", "Submit".
@@ -72,18 +80,18 @@ Size: one size, scaled by device tokens: height `--control-height`, min width `-
 | Do | Don't |
 | --- | --- |
 | Keep one primary per screen (phone) or per order card (tablet). | Put two primary buttons side by side. |
-| Keep the label while loading so the person knows what is happening. | Swap the label for a spinner alone. |
-| Use `aria-disabled` and say why "Mark ready" can't be used. | Silently grey out a button with no reason. |
-| Put the destructive red only inside the confirmation dialog. | Use red for "Cancel order" on the order screen itself. |
+| Show the copy deck's in-progress label ("Paying…") or keep the label. | Swap the label for a spinner alone. |
+| Use `aria-disabled` and show the blocked reason. | Silently grey out a button with no reason. |
+| Put the destructive red only inside the cancel confirmation. | Use red for "Cancel order" on the order page, or for "Mark unavailable". |
 
 ---
 
 ## 2. Text input
 
-**For:** short free text: the customer's first name (guest ordering).
+**For:** short free text: the customer's first name (guest ordering, P5).
 **Not for:** choosing from known values (use the [option chooser](#3-option-chooser)); numbers of items (use the [quantity stepper](#4-quantity-stepper)).
 
-**Anatomy:** label (always visible, above); optional hint (below label); field; error message (below field, with error icon).
+**Anatomy:** label (always visible, above); optional hint (below label); field; error message (below field, with `circle-x` icon).
 
 **Variants:** one. Optional full width (default on phone).
 
@@ -95,19 +103,20 @@ Size: one size, scaled by device tokens: height `--control-height`, min width `-
 | Hover | no change (avoid hover-only cues) |
 | Focus | focus ring outside the edge |
 | Filled | as default |
-| Error | edge `--color-error-strong`; error message in `--color-error-text` with error icon in `--color-error-strong`, `--type-caption-size` |
-| Can't be used | fill `--color-surface-disabled`, text `--color-text-disabled` (with reason nearby) |
+| Error | edge `--color-error-strong`; error message in `--color-error-text` with icon in `--color-error-strong`, `--type-caption-size` |
+| At length limit | as default; the limit message (P5-2 "Use up to 20 characters.") shows as the error message while the person is at the limit |
+| Can't be used | fill `--color-surface-disabled`, text `--color-text-disabled` (with blocked reason) |
 
 **Tokens:** `--color-surface`, `--color-border-control`, `--color-text`, `--color-text-muted` (hint), `--color-error-strong`, `--color-error-text`, `--color-surface-disabled`, `--color-text-disabled`, `--control-height`, `--radius-md`, `--border-width-control`, `--space-2`, `--space-3`, `--type-body-size`, `--type-label-size`, `--type-caption-size`.
 
 **Accessibility**
 - `<label for>` tied to `<input>`. Hint and error linked with `aria-describedby`; `aria-invalid="true"` when in error.
-- First name: `autocomplete="given-name"`, `autocapitalize="words"`.
+- First name: `autocomplete="given-name"`, `autocapitalize="words"`, `maxlength="20"` (contract §3).
 - Text at least 16 px (`--type-body-size` on phone) so phones don't zoom in on focus.
 - Edge 4.83 against surface; error edge 6.47; error text 6.47.
 - Never use the placeholder as the label.
 
-**Content rules:** label is a noun phrase in sentence case using glossary terms ("first name"); hint and error text come from the UX copy deck. Error says what to do, not just what's wrong.
+**Content rules:** label is a noun phrase in sentence case using glossary terms ("Your first name"); hint and error text come from the UX copy deck. Error says what to do.
 
 | Do | Don't |
 | --- | --- |
@@ -118,21 +127,20 @@ Size: one size, scaled by device tokens: height `--control-height`, min width `-
 
 ## 3. Option chooser
 
-**For:** choosing from a known set: size, milk and other options of a menu item; ASAP or scheduled pickup; a scheduled pickup time; a swap from a list.
-**Not for:** actions (use a [button](#1-button)); quantities (use the [quantity stepper](#4-quantity-stepper)); free text (use the [text input](#2-text-input)).
+**For:** choosing from a known set: options of a menu item (P2); ASAP or Later today (P4); a scheduled pickup time (P4); whole item or one option in the T3 dialog.
+**Not for:** actions (use a [button](#1-button)); quantities (use the [quantity stepper](#4-quantity-stepper)); free text (use the [text input](#2-text-input)); a list where choosing opens another page (the swap picker P6-S1: use [navigation rows](#6-list-row)).
 
-**Anatomy:** group label (legend); options (each: indicator, label, optional secondary text such as a price difference); optional group hint; error message.
+**Anatomy:** group label (legend); options (each: indicator, label, optional secondary text such as a price difference or a reason, optional `unavailable` item-state tag); optional group hint; optional inline message (info [banner](#9-banner), for example P2-3); error message.
 
 **Variants**
 
 | Variant | Element | Use when |
 | --- | --- | --- |
-| Single choice | radio group: `<fieldset>`, `<legend>`, `<input type="radio">` per option | One of a few (up to about 7) options, all shown: size, milk, ASAP or scheduled |
+| Single choice | radio group: `<fieldset>`, `<legend>`, `<input type="radio">` per option | One of a few (up to about 7) options, all shown: size, milk, ASAP or Later today, T3 choices |
 | Multiple choice | checkbox group: `<fieldset>`, `<legend>`, `<input type="checkbox">` | Any number of options: extra shot, syrup |
-| Dropdown | native `<select>` with `<label>` | A long ordered list where only one is needed: scheduled pickup time (15-minute steps). Native so the phone's own picker is used. |
+| Dropdown | native `<select>` with `<label>` | A long ordered list where only one is needed: scheduled pickup time (15-minute steps). Native so the phone's own picker is used. Chevron icon `chevron-down`. |
 
-Option rows (single and multiple): the whole row is the target, height at least `--control-height`, fill `--color-surface`, edge `--border-width-control` `--color-border-control`, radius `--radius-md`, padding `0 var(--space-4)`, gap between rows `--space-2` (`--space-target-gap` on tablet). Indicator: circle (radio) or square (checkbox) of `--icon-size` with `--color-border-control` edge.
-Dropdown: same look as the [text input](#2-text-input) field, with a chevron icon.
+Option rows (single and multiple): the whole row is the target, height at least `--control-height`, fill `--color-surface`, edge `--border-width-control` `--color-border-control`, radius `--radius-md`, padding `0 var(--space-4)`, gap between rows `--space-target-gap`. Indicator: circle (radio) or square (checkbox) of `--icon-size` with `--color-border-control` edge.
 
 **States**
 
@@ -141,35 +149,36 @@ Dropdown: same look as the [text input](#2-text-input) field, with a chevron ico
 | Default | as above |
 | Focus | focus ring around the whole row |
 | Selected | edge `--color-selected-border`, fill `--color-selected-bg`, indicator filled (radio dot or check mark) in `--color-selected-border`. **Shape change of the indicator plus edge**, not colour alone. |
-| Can't be chosen | fill `--color-surface-disabled`, label `--color-text-disabled`, reason in secondary text (from UX) |
+| Can't be chosen | fill `--color-surface-disabled`, option label `--color-text-disabled` (exempt, 1.4.3), and **the reason the person must read**: either the `unavailable` [item-state tag](#8-order-status) (unavailable option, P2-2, P2-8) or secondary text in `--color-text-muted` (6.09 on `--color-surface-disabled`) ("Costs more than your original item", P2-8; "There are no later pickup times left today.", P4-4). The input is `disabled` **and** the reason is part of its accessible name or description, so it is still announced ("{option}, unavailable", P2-2). |
 | Error | group error message (as text input) under the legend; first option gets focus on submit |
 
 **Tokens:** `--color-surface`, `--color-border-control`, `--color-selected-border`, `--color-selected-bg`, `--color-text`, `--color-text-muted`, `--color-surface-disabled`, `--color-text-disabled`, `--color-error-text`, `--control-height`, `--radius-md`, `--border-width-control`, `--space-2`, `--space-4`, `--space-target-gap`, `--icon-size`, `--type-body-size`, `--type-label-size`.
 
 **Accessibility**
 - Native inputs, visually styled; the label wraps the row so a tap anywhere selects it. Arrow keys move within a radio group; Space toggles a checkbox.
-- `<legend>` names the group; secondary text is part of the label or linked with `aria-describedby`.
-- Selected edge 6.16 on selected fill; unselected edge 4.83 on surface.
+- `<legend>` names the group; secondary text is part of the label or linked with `aria-describedby`. The accessible name of an unavailable option is "{option}, unavailable" (`item.option_unavailable_name`).
+- When a chosen option becomes unavailable and the choice moves (P2-3), the inline message is announced politely; focus does not move.
+- Selected edge 6.15 on selected fill; unselected edge 4.83 on surface; focus ring 5.28 on a "can't be chosen" row.
 
-**Content rules:** option labels use glossary terms and menu wording; prices as "{amount}" per contract assumption A9; no "Select one" placeholders in a dropdown that already has a sensible default (UX decides the default).
+**Content rules:** option labels use glossary terms and menu wording; prices as "{amount}" per contract assumption A9; no "Select one" placeholders where UX gives a default.
 
 | Do | Don't |
 | --- | --- |
 | Make the whole row tappable. | Make only the 20 px circle tappable. |
-| Use a native select for the pickup-time list. | Build a custom scrolling picker. |
+| Show unavailable options, labelled, and not choosable (contract §2.5). | Hide unavailable options. |
 
 ---
 
 ## 4. Quantity stepper
 
-**For:** setting how many of an item (1 to a small maximum) in the item view and the basket.
-**Not for:** prices or free numbers (use a text input with `inputmode="numeric"` if ever needed: proposed addition, not in 0.1.0).
+**For:** setting how many of an item (1 to 10, contract §3) in the item view (P2).
+**Not for:** prices or free numbers; the swap-mode quantity, which is fixed and shown as text (P2-8).
 
-**Anatomy:** visible label (or the item name as label); decrease button; current value; increase button.
+**Anatomy:** visible label "Quantity" (`item.quantity_label`); decrease button (`minus` icon); current value; increase button (`plus` icon); blocked reason at a limit.
 
 **Variants:** one. Sizes come from device tokens.
 
-**Layout:** two square buttons of `--target-min` by `--target-min` (44 px phone, 56 px tablet), edge `--border-width-control` `--color-border-control`, radius `--radius-md`, minus and plus icons at `--icon-size` in `--color-action-primary`; value between them in `--type-title-size`, `--font-numeric`, min width `--target-min`, centred. Gap between parts `--space-2`.
+**Layout:** two square buttons of `--target-min` by `--target-min`, edge `--border-width-control` `--color-border-control`, radius `--radius-md`, icons at `--icon-size` in `--color-action-primary`; value between them in `--type-title-size`, `--font-numeric`, min width `--target-min`, centred. Gap between parts `--space-2` (`--space-target-gap` on tablet).
 
 **States**
 
@@ -178,35 +187,35 @@ Dropdown: same look as the [text input](#2-text-input) field, with a chevron ico
 | Default | as above |
 | Hover / active | button fill `--color-action-primary-subtle` |
 | Focus | focus ring on the focused button |
-| At minimum or maximum | that button `aria-disabled="true"`, icon `--color-text-disabled`, fill `--color-surface-disabled` |
-| Can't be used | both buttons as above (for example offline, or ordering paused, with the reason in a banner) |
+| At minimum or maximum | that button `aria-disabled="true"`, icon `--color-text-disabled`, fill `--color-surface-disabled`; blocked reason next to it ("The lowest quantity is 1." / edit mode "The lowest quantity is 1. To take it out, remove it from your basket." / "You can order up to 10 of each item.") |
+| Can't be used | both buttons as above (with the screen's blocked reason) |
 
-What happens below the minimum (remove from basket, or stop at 1) is a UX flow decision; the stepper supports both by setting the minimum.
-
-**Tokens:** `--target-min`, `--color-border-control`, `--color-action-primary`, `--color-action-primary-subtle`, `--color-text`, `--color-surface-disabled`, `--color-text-disabled`, `--border-width-control`, `--radius-md`, `--space-2`, `--icon-size`, `--type-title-size`, `--font-numeric`.
+**Tokens:** `--target-min`, `--color-border-control`, `--color-action-primary`, `--color-action-primary-subtle`, `--color-text`, `--color-text-muted`, `--color-surface-disabled`, `--color-text-disabled`, `--border-width-control`, `--radius-md`, `--space-2`, `--space-target-gap`, `--icon-size`, `--type-title-size`, `--font-numeric`.
 
 **Accessibility**
-- Two `<button>`s and an `<output>` (or text in a [live region](#12-live-region)), grouped with `role="group"` and `aria-labelledby` the item name.
-- Button names include the action and the item (words from the UX copy deck, for example "Decrease quantity of Latte"). The new value is announced politely after each tap.
+- Two `<button>`s and an `<output>`, grouped with `role="group"` and `aria-labelledby` the "Quantity" label.
+- **Accessible names: "Decrease quantity" and "Increase quantity"** (`item.decrease`, `item.increase`), exactly. The icons are `aria-hidden="true"`.
+- After each change the new value is announced politely as "Quantity {quantity}" (`item.quantity_label` plus value).
+- At a limit the button stays focusable (`aria-disabled`) and its blocked reason is linked with `aria-describedby`.
 - Icon contrast 6.70; edge 4.83.
 
-**Content rules:** value shows the number only; elsewhere quantity reads "2 x Latte" (contract section 3).
+**Content rules:** value shows the number only; elsewhere quantity reads "2 x Latte" (contract §3).
 
 | Do | Don't |
 | --- | --- |
 | Keep both buttons at least `--target-min` square. | Shrink the buttons to fit a narrow row: wrap the row instead. |
-| Announce the new value. | Rely on the screen reader re-reading the whole row. |
+| Name the buttons exactly "Decrease quantity" / "Increase quantity". | Rely on "minus" / "plus" icons or invent other names. |
 
 ---
 
 ## 5. Card
 
-**For:** grouping related content on a surface: a menu item summary, the basket summary, the pickup time choice, payment summary.
-**Not for:** orders (use the [order card](#7-order-card)); messages (use a [banner](#9-banner)); a single line in a list (use a [list row](#6-list-row)).
+**For:** grouping related content on a surface: the order summary on Check and pay, the payment section, the notifications offer, the phone's "Your orders" panel.
+**Not for:** orders themselves (use the [order card](#7-order-card)); messages (use a [banner](#9-banner)); a single line in a list (use a [list row](#6-list-row)).
 
 **Anatomy:** container; optional title (`--type-title-size`, `--font-weight-semibold`); body; optional footer with actions.
 
-**Variants:** default (on `--color-bg-page`, with `--shadow-raised` and `--border-width` `--color-border-subtle`); flat (no shadow, for cards inside cards; avoid nesting more than one level).
+**Variants:** default (on `--color-bg-page`, with `--shadow-raised` and `--border-width` `--color-border-subtle`); flat (no shadow, for cards inside cards or sections inside a page; avoid nesting more than one level).
 
 **States:** static. If the whole card is a link, follow [navigation row](#6-list-row) rules (focus ring, one target); never put buttons inside a card that is itself a link.
 
@@ -224,66 +233,72 @@ What happens below the minimum (remove from basket, or stop at 1) is a UX flow d
 
 ## 6. List row
 
-**For:** one line in a list: a menu item, an item in the basket or in an order, a past order, a setting.
-**Not for:** a whole order (use the [order card](#7-order-card)); choosing options (use the [option chooser](#3-option-chooser)).
+**For:** one line in a list: a menu item, an item in the basket or in an order, a past order, a menu entry on the tablet's Menu screen.
+**Not for:** a whole order with actions (use the [order card](#7-order-card)); choosing options (use the [option chooser](#3-option-chooser)).
 
 **Anatomy**
 - Leading content: title (`--type-body-size`, `--font-weight-semibold`), secondary text (`--type-caption-size`, `--color-text-muted`).
-- Optional trailing content: price (`--font-numeric`), a chevron (navigation row), a [quantity stepper](#4-quantity-stepper) or a quiet [button](#1-button).
+- Optional tag after the title: an [item-state tag](#8-order-status).
+- Optional trailing content: price (`--font-numeric`), a chevron (`chevron-right`, navigation row), quiet or secondary [buttons](#1-button).
 - Divider between rows: `--border-width` `--color-border-subtle` (decorative).
 
 **Variants**
 
 | Variant | Use for | Rules |
 | --- | --- | --- |
-| Navigation row | Opening a menu item or an order | Whole row is one link (`<a>`), min height `--control-height`, trailing chevron, focus ring around the row. No other buttons inside. |
-| Item row | An item in the basket or an order | Not itself interactive. Title "{quantity} x {menu item}" (contract section 3); options listed under it in menu order; price trailing; optional [item-state tag](#8-order-status) after the title; optional "Swapped from {old item}" line; optional trailing stepper (basket) or quiet "Mark unavailable" button (tablet). |
+| Navigation row | Opening a menu item (P1), a swap choice (P6-S1), an order in "Your orders" (P7) or Finished today (T4) | Whole row is one link (`<a>`), min height `--control-height`, trailing chevron, focus ring around the row. No other buttons inside. Non-interactive content (price, a compact [order status](#8-order-status)) may sit inside it. |
+| Item row | An item in the basket or in an order | Title "{quantity} x {menu item}" (contract §3); options listed under it in menu order; price trailing; optional item-state tag after the title; optional "Swapped from {old item}" line; optional actions area: one or more quiet buttons ("Change", "Remove" in the basket; "Mark unavailable" on order detail T2), `--space-target-gap` apart. |
+| Menu entry row (new in 0.2.0) | One menu item or one option on the tablet's Menu screen (T5) | Title = the menu item or option name as on the menu; option rows are nested in a sub-list under their menu item, indented by `--space-5`; optional `unavailable` item-state tag after the title; **one** trailing secondary button: "Mark unavailable" when available, "Make available" when unavailable, always in the same position. Min height `--control-height` plus `--space-2` above and below. |
 
-**Item row states (order items, by item-state key)**
+**Navigation row states:** default; hover (fill `--color-surface-sunken`); focus (ring); active; **unavailable** (new in 0.2.0, P1-4): rendered as a static row, not a link, no chevron; title and price in `--color-text-muted`; the `unavailable` item-state tag after the title. It is not focusable as a link; the tag text is read with the title ("Flat white, Unavailable").
+
+**Item row states (order and basket items, by item-state key)**
 
 | Item state key | Shows |
 | --- | --- |
 | `normal` | Nothing extra |
-| `unavailable` | Item-state tag `unavailable` |
-| `swapped` | The new item as the title, item-state tag `swapped`, and "Swapped from {old item}" line |
-| `item_refunded` | Item-state tag `item_refunded`; title, options and price in `--color-text-muted` (label carries the meaning; no strikethrough) |
+| `unavailable` | Item-state tag `unavailable`. In the basket, when an option is the cause, a line under the options in `--type-body-size`, `--color-text` ("{option} isn't available right now.", P3-4) |
+| `swapped` | The new item as the title, item-state tag `swapped`, and the "Swapped from {old item}" line |
+| `item_refunded` | Item-state tag `item_refunded`; title, options and price in `--color-text-muted` (the label carries the meaning; no strikethrough). This is how "clearly not to be made" reads on the tablet. |
 
-"Swapped from {old item}" line: `--type-caption-size`, `--color-text-muted`, directly under the title, shown whenever the item has ever been swapped, whatever its current state (contract 2.4 "Swapped from" rule). It names the item originally ordered and never chains.
+**Item row "changed" state (tablet, new in 0.2.0):** an item changed by a customer choice or the system (C5, C6, S1) and waiting for "Got it" gets a leading edge of `--border-width-accent` in `--color-attention-border` (4.84 on the attention card fill) and the `eye` icon before the title. The edge and icon go when "Got it" is accepted. Never colour alone: the item's own tag ("Swapped", "Item refunded") states the change.
 
-**States:** navigation row: default, hover (fill `--color-surface-sunken`), focus (ring), active. Item row: static; its trailing control has its own states.
+"Swapped from {old item}" line: `--type-caption-size`, `--color-text-muted`, directly under the title, shown whenever the item has ever been swapped, whatever its current state (contract §2.4 "Swapped from" rule). It names the item originally ordered and never chains.
 
-**Tokens:** `--color-surface`, `--color-surface-sunken`, `--color-border-subtle`, `--color-text`, `--color-text-muted`, `--control-height`, `--space-2`, `--space-3`, `--space-4`, `--type-body-size`, `--type-caption-size`, `--font-weight-semibold`, `--font-numeric`, `--border-width`, `--icon-size`.
+**Tokens:** `--color-surface`, `--color-surface-sunken`, `--color-border-subtle`, `--color-text`, `--color-text-muted`, `--color-attention-border`, `--control-height`, `--space-2`, `--space-3`, `--space-4`, `--space-5`, `--space-target-gap`, `--type-body-size`, `--type-caption-size`, `--font-weight-semibold`, `--font-numeric`, `--border-width`, `--border-width-accent`, `--icon-size`.
 
-**Accessibility:** lists are `<ul>`/`<li>`. Navigation row: link text is the title; secondary text included in the link. Item row: the item-state tag is real text in reading order after the item name, so "2 x Latte, Unavailable" is read together. Trailing buttons follow [button](#1-button) naming rules (include the item name).
+**Accessibility:** lists are `<ul>`/`<li>` (nested `<ul>` for options under a menu item). Navigation row: link text is the title plus its visible content, unless the UX copy deck gives an accessible name ("View order {n}" on P7), in which case the rest of the row is linked with `aria-describedby`. Item row: the item-state tag is real text in reading order after the item name, so "2 x Latte, Unavailable" is read together. Buttons follow [button](#1-button) naming rules ("Remove {menu item}", "Make {option} available").
 
-**Content rules:** quantity format "2 x Latte"; options comma-separated in menu order; prices per A9.
+**Content rules:** quantity format "2 x Latte"; options comma-separated in menu order; prices per A9; up to "10 x" and 20-character first names must fit without cutting off the title or the action (tablet flow §5.11).
 
 | Do | Don't |
 | --- | --- |
 | Keep the "Swapped from" line for the rest of the order's life. | Chain it ("Swapped from Flat white, swapped from Latte"). |
 | Keep the item-state tag next to the item name. | Show an item state only by colouring the row. |
+| Keep "Mark unavailable" / "Make available" in the same place on a menu entry row. | Move the button or change its variant when the state flips. |
 
 ---
 
 ## 7. Order card
 
-**For:** one order, on both apps: the customer's order screen and order history (phone), and each order on the barista's board (tablet). One component so both apps show the same facts with the same names (contract section 3).
-**Not for:** the basket (not an order: use [cards](#5-card) and [item rows](#6-list-row)); checkout states (Paying, Checking payment, Payment failed: see patterns.md, "Checkout states").
+**For:** one order, on both apps: the customer's order page (P6) and each order on the barista's board (T1a) and detail (T2), plus summaries in Finished today (T4). One component so both apps show the same facts with the same names (contract §3).
+**Not for:** the basket (not an order: use [cards](#5-card) and [item rows](#6-list-row)); checkout states (Paying, Checking payment, Payment failed: patterns.md, "Checkout states"); the phone's "Your orders" panel (P7 uses navigation rows: patterns.md, "Lists of orders").
 
 **Anatomy (top to bottom; UI decides emphasis per device, never renames)**
-1. Header: order number "Order {n}" (`--type-display-size` where it is the main identifier, else `--type-title-size`, `--font-numeric`, `--font-weight-bold`); first name ("for {first name}" on phone; the name itself, `--type-title-size`, on tablet); pickup time ("ASAP" or "Pickup at {time}") and ready-by time.
-2. [Order status](#8-order-status): full variant on the phone's order screen; compact or full on the tablet (status badge, flags, barista reason).
-3. Items: [item rows](#6-list-row) with item-state tags.
-4. Money: payment state label as plain text (Paid / Partly refunded / Refunded / Refund in progress; never a badge, so it can't be mistaken for a status), "Total {amount}", "Total refunded {amount}" when above zero.
-5. Timestamps (`--type-caption-size`, `--color-text-muted`): "Placed {time}", "Started {time}" (tablet), "Ready {time}", "Picked up {time}", "Cancelled {time}". Next to the status, never instead of it.
-6. Actions: at most one primary [button](#1-button) (the barista next action, contract section 6), plus secondary or quiet buttons ("Add 5 min", "Undo" with [countdown](#13-countdown), "Got it"; customer "Cancel order" as **secondary**, which opens the confirm dialog).
+1. **Header:** order number "Order {n}" (`--type-display-size` where it is the main identifier, else `--type-title-size`, `--font-numeric`, `--font-weight-bold`); first name ("for {first name}" on phone; the name itself, `--type-title-size`, on tablet); on the tablet, the attention cue tag (below) when there is one.
+2. **[Order status](#8-order-status):** the one shared component, which also holds the pickup line and the ready-by line (the time-added line) and, on the phone, the per-item notices.
+3. **Start-by line (tablet, scheduled orders only):** "Start by {time}" (contract §3: barista only), `--type-body-size`, `--color-text`, directly after the order status.
+4. **Items:** [item rows](#6-list-row) with item-state tags.
+5. **Money** (shown on phone P6 and tablet T2; hidden on the tablet board T1a): payment state label as plain text (Paid / Partly refunded / Refunded / Refund in progress; never a badge, so it can't be mistaken for a status), "Total {amount}", "Total refunded {amount}" when above zero.
+6. **Timestamps** (`--type-caption-size`, `--color-text-muted`): "Placed {time}", "Started {time}" (tablet), "Ready {time}", "Picked up {time}", "Cancelled {time}". Next to the status, never instead of it. "Ready {time}" goes in the order status timestamp slot.
+7. **Actions:** at most one primary [button](#1-button) (the barista next action, contract §6), plus secondary or quiet buttons ("Add 5 min", "Undo" with a seconds [countdown](#13-countdown), "Got it"; customer "Cancel order" as **secondary**, which opens the confirm dialog); then one blocked reason for the action area when actions can't be used. On the tablet, "Undo" sits on the side opposite the next primary action, at least `--space-target-gap` away.
 
 **Variants**
 
 | Variant | Where | Differences |
 | --- | --- | --- |
-| Summary | Phone order history, tablet finished orders | Header, compact order status, item count or short item list; whole card may be a link (then no buttons inside) |
-| Full | Phone order screen, tablet board | Everything above |
+| Summary | Tablet Finished today (T4) | Header, order status `compact`, timestamp; the whole card is one link to the read-only T2 (no buttons inside) |
+| Full | Phone order page (P6), tablet board (T1a, money hidden) and order detail (T2) | Everything above |
 
 Sizes come from device tokens only.
 
@@ -292,37 +307,48 @@ Sizes come from device tokens only.
 | State | Look | Notes |
 | --- | --- | --- |
 | Default | [card](#5-card) look: `--color-surface`, `--shadow-raised`, `--radius-lg`, `--space-card-padding` | |
-| Attention (tablet) | left edge `--border-width-attention` in `--color-attention-border`, fill `--color-attention-bg`, highlight fades in over `--duration-slow` | For a change the barista must acknowledge (new order alert, cancellation, swap, item refund: contract C1, C3, C5, C6, S1, 5.5). Shows a "Got it" secondary button where the contract has one. **Never colour alone:** the card also shows the change itself in text (Cancelled + reason, the swapped item, the "Item refunded" tag) and, for screen readers, the change is announced. Any extra visible cue text comes from the UX copy deck. |
+| Attention: new (tablet) | left edge `--border-width-attention` in `--color-info-strong` (6.70 on surface); card fill stays `--color-surface`; cue tag "Just in" or "Time to start" | Arrival (C1, arrivals while offline) and start-by (S8). **Clears on the first touch** of that order (opening it or tapping any action), per tablet flow §2.5. |
+| Attention: change (tablet) | left edge `--border-width-attention` in `--color-attention-border`, fill `--color-attention-bg`, highlight fades in over `--duration-slow`; cue tag "Check this order"; changed items in the item row "changed" state | C3, C5, C6, S1, last item refunded, and the same while offline. **Stays until "Got it"** is accepted by the server. If an order has both, "change" wins (one cue at a time). |
 | Action pending | the tapped button in its loading state; the other order actions `aria-disabled` | Ends with the server's result (contract ground rule 1). |
-| Action refused | inline error [banner](#9-banner) inside the card with the server's reason; card shows current state | First request wins (contract 5.8); words from the contract / UX. |
-| Offline / stale | all order actions `aria-disabled`; content kept | The page-level offline banner explains why (patterns.md). |
-| Terminal | Picked up or Cancelled: no order actions, except "Got it" on a new cancellation (tablet) | |
+| Action refused | inline error [banner](#9-banner) inside the card, above the actions, with the server's message; card shows the current state | First request wins (contract §5.8), late Undo, action failed. Clears on the barista's next action on that card or on "Got it". |
+| Offline / stale | all order actions including "Got it" `aria-disabled`, with one blocked reason "Can't be used while the tablet is offline."; content kept; any attention state stays | The page-level offline banner explains the rest. Undo is removed. |
+| Terminal | Picked up or Cancelled: no order actions, except "Got it" on a cancellation that has one (tablet) | |
 
-**Tokens:** card tokens, plus `--color-attention-border`, `--color-attention-bg`, `--border-width-attention`, `--duration-slow`, `--type-display-size`, `--type-title-size`, `--type-caption-size`, `--color-text-muted`, `--font-numeric`, `--font-weight-bold`, `--space-target-gap`, `--layout-order-card-min-width` (tablet).
+**Attention cue tag (new in 0.2.0).** A tag in the card header that names why the card needs attention. Same anatomy as the flag tag (min height `--tag-min-height`, padding `0 var(--space-3)`, radius `--radius-sm`, edge `--border-width-control`, icon `--icon-size`, label `--type-label-size` `--font-weight-semibold` in `--color-text`).
+
+| Cue (copy key) | Text | Level | Icon | Fill / edge and icon | Clears |
+| --- | --- | --- | --- | --- | --- |
+| `cue.arrival` | Just in | new | `sparkles` | `--color-info-subtle` / `--color-info-strong` | First touch |
+| `cue.start_by` | Time to start | new | `alarm-clock` | `--color-info-subtle` / `--color-info-strong` | First touch |
+| `cue.change` | Check this order | change | `eye` | `--color-attention-bg` / `--color-attention-border` | "Got it" |
+
+Never colour or sound alone: each cue has its own text and icon, and the two levels also differ in card fill and edge colour. Contrast: label 16.27 (info fill), 17.08 (attention fill); edge and icon 6.15 on info fill, 4.84 on attention fill.
+
+**Tokens:** card tokens, plus `--color-attention-border`, `--color-attention-bg`, `--color-info-strong`, `--color-info-subtle`, `--border-width-attention`, `--border-width-control`, `--duration-slow`, `--type-display-size`, `--type-title-size`, `--type-body-size`, `--type-label-size`, `--type-caption-size`, `--color-text`, `--color-text-muted`, `--font-numeric`, `--font-weight-bold`, `--font-weight-semibold`, `--radius-sm`, `--tag-min-height`, `--space-3`, `--space-target-gap`, `--layout-order-card-min-width` (tablet).
 
 **Accessibility**
 - The card is an `<article>` (tablet board: inside a list) with `aria-labelledby` its "Order {n}" heading, so screen-reader users can jump order to order.
-- Reading order: order number, first name, status (with flags), items, money, actions.
-- Repeated button labels across cards get the order number as context (see [button](#1-button)).
-- On the tablet, cards are not live regions (too noisy); changes are announced through the app's [live region](#12-live-region).
-- Attention edge 5.02 against surface, 4.84 against its fill.
+- Reading order: order number, first name, cue, status (with flags, pickup and ready-by lines), start-by, items, money, timestamps, actions.
+- Repeated button labels across cards carry the order number in their accessible name (copy deck: "Got it, Order {n}" etc.).
+- Cards are not live regions; changes are announced through the app's [live region](#12-live-region) with UX's words.
+- Contrast on the attention-change fill: text 17.08, muted text 7.45, status badge fills 6.46 / 6.85 / 4.83 / 7.45 / 6.23 (received, being made, ready, picked up, cancelled), secondary button edge and primary fill 6.46. Attention edges: 5.02 (change) and 6.70 (new) on surface.
 
-**Content rules:** "Order 42", never "#42"; field labels exactly as contract section 3.
+**Content rules:** "Order 42", never "#42"; field labels exactly as contract §3; first names up to 20 characters and "10 x" quantities must fit without cutting off the order number, status label or main action.
 
 | Do | Don't |
 | --- | --- |
 | Use the same order card on both apps. | Build a separate "ticket" component for the tablet. |
 | Keep "Cancel order" secondary on the card and red only in the dialog. | Put a red button on the customer's order card. |
-| Keep the attention state until "Got it". | Let the highlight time out on its own. |
+| Keep the change attention until "Got it". | Let it time out, or clear it on first touch like "Just in". |
 
 ---
 
 ## 8. Order status
 
-**The one shared order-status component** (brief: "one shared order-status component in the design system, used by both apps"). It shows an order's status, its cancellation reason, the customer description, its flags, and (as a sub-part) item states, using the contract's exact labels by key. **It looks and behaves the same on the phone and the tablet; only size tokens differ.** The only text differences are the ones the contract defines by audience (the `customer` reason label, customer descriptions, flag detail text, Pickup overdue).
+**The one shared order-status component** (brief: "one shared order-status component in the design system, used by both apps"). **It has the same slots, variants and tokens on the phone and the tablet**; only size tokens differ. Each slot is filled from order data by key; the only text differences are the ones the contract defines by audience (the `customer` reason label, customer descriptions, flag wording, per-item notices, the Pickup overdue reminder).
 
-**For:** showing where an order is and what's wrong with it, anywhere an order appears.
-**Not for:** checkout states (Basket, Paying, Checking payment, Payment failed): they are not orders and are never shown as a status (contract 2.1); use a button loading state, the loading pattern and an error banner (patterns.md, "Checkout states"). Not for payment state (plain text in the [order card](#7-order-card)). Not for connection state (use the offline [banner](#9-banner)).
+**For:** showing where an order is, when it will be ready and what's wrong with it, anywhere an order appears.
+**Not for:** checkout states (Basket, Paying, Checking payment, Payment failed): they are not orders and are never shown as a status (contract §2.1); see patterns.md, "Checkout states". Not for payment state (plain text in the [order card](#7-order-card)). Not for connection state (use the offline [banner](#9-banner)). Not for one-off results of an action ("Thanks, we'll make {new item} instead."): those are page banners (patterns.md).
 
 **Inputs (by key, from the orders package)**
 
@@ -330,134 +356,193 @@ Sizes come from device tokens only.
 | --- | --- |
 | `status` | `received`, `being_made`, `ready`, `picked_up`, `cancelled` (required, exactly one) |
 | `audience` | `customer` (phone) or `barista` (tablet) |
+| `variant` | `full` or `compact` |
 | `cancellationReason` | `customer`, `all_items_unavailable`, `not_made_before_closing`, `not_picked_up` (required when `cancelled`) |
 | `flags` | zero or more of `swap_or_refund_needed`, `running_late`, `pickup_overdue` |
-| `scheduled` | true or false (picks the scheduled Received description) |
-| placeholder values | `{time}`, `{amount}`, `{item}`, `{first name}`, `{m}` as needed |
-| `variant` | `full` or `compact` |
+| `pickup` | `asap` or a scheduled `{time}` |
+| `readyBy` | the ready-by `{time}` |
+| `timeAdded` | true while the ready-by time has been moved by Add 5 min and the new time is still in the future (contract §2.1, §5.3) |
+| `unavailableItems` | per Unavailable item: `{item}` and its window end time (drives `{m}`) |
+| `connection` | `online` or `offline` (drives the offline countdown lines) |
+| placeholder values | `{time}`, `{amount}`, `{first name}`, `{m}` |
 
-### Anatomy (in reading order)
+### Slots (in reading order; identical on both apps)
 
-1. **Status badge** (always): pill (`--radius-pill`), min height `--status-badge-min-height`, padding `0 var(--space-3)`, fill `--color-status-{key}`, icon (`--icon-size-status`) plus label in `--color-text-on-fill`, `--type-label-size`, `--font-weight-bold`. Not interactive.
-2. **Cancellation reason** (when `cancelled`): the audience's reason label, `--type-body-size`, `--font-weight-semibold`, `--color-text`, directly after the badge.
-3. **Description** (`full` variant, `customer` audience only): `--type-body-size`, `--color-text`.
-4. **Flag indicators** (zero or more, after the description): see below.
-5. Optional **timestamp** slot ("Ready {time}" etc.) in `--type-caption-size`, `--color-text-muted`; supplied by the order card.
+| # | Slot | Shown when | Customer (phone) content | Barista (tablet) content | Variants |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Status badge** | Always | Status label | Status label (same) | full, compact |
+| 2 | **Reason label** | `cancelled` | Customer reason label | Barista reason label | full, compact |
+| 3 | **Description** | `audience = customer` | Customer description (scheduled variant for scheduled `received`; reason description when `cancelled`) | (empty: the contract gives barista no description) | full only |
+| 4 | **Pickup line** | Always | "ASAP" or "Pickup at {time}" | same | full only |
+| 5 | **Ready-by line** | See rule below | "Ready around {time}" or the time-added line "Now ready around {time}." | same | full only |
+| 6 | **Flags** | Any flag applies | Flag tags with customer wording | Flag tags with barista wording | full (with detail), compact (labels only, plus the order-level countdown summary for `swap_or_refund_needed`, customer) |
+| 7 | **Notices** | `audience = customer`, full variant, and an Unavailable item or Pickup overdue | One swap-or-refund notice per Unavailable item; the Pickup overdue reminder | (empty: the barista sees the flag line and the item rows) | full only |
+| 8 | **Timestamp** | Supplied by the order card | "Ready {time}" etc. | same | full only |
 
-`compact` variant = badge, reason label and flag labels (no description, no flag detail).
+**Ready-by line rule (slot 5), the same on both apps (contract §3, §5.3; QA note):**
+- `timeAdded` true: the slot shows the **time-added line** "Now ready around {time}." (`line.time_added`). On ASAP orders it **replaces** "Ready around {time}": there is only ever one ready-by line. On scheduled orders the pickup line "Pickup at {time}" stays above it.
+- `timeAdded` false and `pickup = asap`: "Ready around {time}" (`detail.ready_around` / `order.ready_by.asap`).
+- `timeAdded` false and scheduled: the slot is empty (the pickup time is the ready-by time).
+- The time-added line is never a flag tag and never has "Running late." in front of it. When Running late applies again, the time-added line goes (contract S2).
 
-### Status badge, by key
+### Slot 1: status badge, by key
 
-| Key | Label (both apps) | Fill token | Icon (shape) | Customer description | Scheduled variant | Barista next action (button, on the order card) |
+Pill (`--radius-pill`), min height `--status-badge-min-height`, padding `0 var(--space-3)`, fill `--color-status-{key}`, icon (`--icon-size-status`) plus label in `--color-text-on-fill`, `--type-label-size`, `--font-weight-bold`. Not interactive.
+
+| Key | Label (both apps) | Fill token | Icon (Lucide) | Customer description | Scheduled variant | Barista next action (button, on the order card) |
 | --- | --- | --- | --- | --- | --- | --- |
-| `received` | Received | `--color-status-received` | tray with down arrow (inbox) | We've got your order. We'll start making it soon. | We've got your order for {time}. We'll have it ready then. | Start making |
-| `being_made` | Being made | `--color-status-being-made` | cup with steam | Your order is being made now. | (same) | Mark ready |
-| `ready` | Ready | `--color-status-ready` | bell | Your order is ready. Pick it up at the counter. | (same) | Mark picked up |
-| `picked_up` | Picked up | `--color-status-picked-up` | check mark in circle | You've picked up this order. Enjoy! | (same) | (none) |
-| `cancelled` | Cancelled | `--color-status-cancelled` | cross in circle | Reason label plus the reason's description (below) | (same) | (none; "Got it" for a new cancellation) |
+| `received` | Received | `--color-status-received` | `inbox` | We've got your order. We'll start making it soon. | We've got your order for {time}. We'll have it ready then. | Start making |
+| `being_made` | Being made | `--color-status-being-made` | `coffee` | Your order is being made now. | (same) | Mark ready |
+| `ready` | Ready | `--color-status-ready` | `bell-ring` | Your order is ready. Pick it up at the counter. | (same) | Mark picked up |
+| `picked_up` | Picked up | `--color-status-picked-up` | `circle-check` | You've picked up this order. Enjoy! | (same) | (none) |
+| `cancelled` | Cancelled | `--color-status-cancelled` | `circle-x` | Reason description (below) | (same) | (none; "Got it" for a cancellation that has one) |
 
-Five different fills **and** five different icons **and** the text label: status is never carried by colour alone (contract ground rule 7, WCAG 1.4.1). Label on fill: 6.70, 7.10, 5.02, 7.73, 6.47.
+Five fills **and** five icons **and** the text label: status is never carried by colour alone (contract ground rule 7, WCAG 1.4.1). Label on fill: 6.70, 7.10, 5.01, 7.72, 6.47.
 
-### Cancellation reason, by key
+### Slot 2 and 3: cancellation reason, by key
 
 | Key | Customer reason label (phone) | Customer description | Barista reason label (tablet) |
 | --- | --- | --- | --- |
 | `customer` | Cancelled by you | You cancelled this order. We've refunded {amount}. | Cancelled by customer |
-| `all_items_unavailable` | All items unavailable | Sorry, nothing in this order was available. We've refunded {amount}. | All items unavailable |
+| `all_items_unavailable` | All items unavailable | Sorry, nothing in this order was available. We've refunded {amount}. ({amount} = Total refunded) | All items unavailable |
 | `not_made_before_closing` | Not made before closing | Sorry, we couldn't make your order before closing. We've refunded {amount}. | Not made before closing |
-| `not_picked_up` | Not picked up | This order wasn't picked up before closing. | Not picked up |
+| `not_picked_up` | Not picked up | This order wasn't picked up before closing. If you need help, talk to us at the counter. | Not picked up |
 
-Order on screen: status label, reason label, description (contract 2.3).
+Order on screen: status label, reason label, description (contract §2.3). Reason label: `--type-body-size`, `--font-weight-semibold`, `--color-text`. Description: `--type-body-size`, `--color-text`.
 
-### Flag indicator, by key
+### Slot 4 and 5: pickup and ready-by lines
 
-Shown alongside the status, never instead of it (contract ground rule 2). All flags share one look; **each has its own icon and its label**, so they never depend on colour.
+`--type-body-size`, `--color-text`, `--font-numeric` for times. The pickup line comes first; the ready-by line directly under it. Both plain text, no icon (so the time-added line can't be mistaken for the Running late flag, which has the `clock` icon).
 
-Look: inline tag, min height `--tag-min-height`, padding `0 var(--space-3)`, radius `--radius-sm`, fill `--color-flag-bg`, edge `--border-width-control` `--color-flag-border`, icon `--icon-size` in `--color-flag-icon`, label `--type-label-size`, `--font-weight-semibold`, `--color-text`. Detail text (when present) follows the tag in `--type-body-size`, `--color-text`. Several flags stack with `--space-2` between them in this order: `swap_or_refund_needed`, `running_late`, `pickup_overdue`.
+### Slot 6: flags, by key
 
-| Key | Label | Icon (shape) | Customer detail (full variant) | Barista detail |
-| --- | --- | --- | --- | --- |
-| `swap_or_refund_needed` | Swap or refund needed | triangle with exclamation mark | Sorry, {item} is unavailable. Choose a swap or a refund for it. | Waiting for {first name} ({m} min left). The `{m} min left` part is a [countdown](#13-countdown), minutes format. |
-| `running_late` | Running late | clock | We're working on it. *or, after Add 5 min:* Now ready around {time}. | (none) |
-| `pickup_overdue` | Pickup overdue | hourglass | **No tag for the customer** (contract: no label). The one-off reminder "Your order is waiting at the counter." is shown by the screen, not by this component (open question 6). | (none) |
+Shown alongside the status, never instead of it (contract ground rule 2). **Each flag label appears once per order.** All flags share one look; each has its own icon and label.
 
-The full text read and shown must equal the contract string: when detail follows, the label ends with a full stop ("Swap or refund needed. Sorry, …"); a label on its own has none ("Running late").
+Look: inline tag, min height `--tag-min-height`, padding `0 var(--space-3)`, radius `--radius-sm`, fill `--color-flag-bg`, edge `--border-width-control` `--color-flag-border`, icon `--icon-size` in `--color-flag-icon`, label `--type-label-size`, `--font-weight-semibold`, `--color-text`. Detail text (when present) follows the tag in `--type-body-size`, `--color-text`. Several flags stack with `--space-2` between them in this order: `swap_or_refund_needed`, `running_late`, `pickup_overdue` (phone P6-21: swap or refund first).
 
-Flag edge and icon: 4.84 on flag fill, 5.02 on surface; label 17.08.
+| Key | Label | Icon (Lucide) | Customer (full) | Customer (compact, P7) | Barista (full) |
+| --- | --- | --- | --- | --- | --- |
+| `swap_or_refund_needed` | Swap or refund needed | `triangle-alert` | Label only, once; the per-item notices follow in slot 7 | Label, then "Choose within {m} min" (`countdown.summary`; {m} = window ending soonest) | Label, then "Waiting for {first name} ({m} min left)." The `({m} min left)` part is a minutes [countdown](#13-countdown) (window ending soonest). Offline and past the window end: the countdown part becomes "Time's up. Waiting to reconnect." (`offline.times_up`) |
+| `running_late` | Running late | `clock` | Label, then "We're working on it." (reads "Running late. We're working on it.") | Label only | Label only ("Running late") |
+| `pickup_overdue` | Pickup overdue | `hourglass` | **No tag** (contract: no customer label). The reminder is a notice in slot 7 | No tag | Label only ("Pickup overdue") |
 
-### Item-state tag, by key
+The text read and shown must equal the contract string: when detail follows, the label ends with a full stop ("Running late. We're working on it.", "Swap or refund needed. Waiting for {first name} ({m} min left)."); a label on its own has none. Flag edge and icon: 4.84 on flag fill, 5.02 on surface, 4.84 on attention fill; label 17.08.
 
-Sub-part used inside the [item row](#6-list-row), after the item name. Same shape as the flag tag but without an edge, one step quieter than flags.
+### Slot 7: notices (customer audience, full variant)
 
-| Key | Label | Icon (shape) | Fill / text tokens | Ratio |
-| --- | --- | --- | --- | --- |
-| `normal` | (no tag) | (none) | | |
-| `unavailable` | Unavailable | circle with diagonal slash | `--color-item-unavailable-bg` / `--color-item-unavailable-text` | 5.91 |
-| `swapped` | Swapped | two opposing arrows | `--color-item-swapped-bg` / `--color-item-swapped-text` | 8.01 |
-| `item_refunded` | Item refunded | arrow turning back (U-turn) | `--color-item-refunded-bg` / `--color-item-refunded-text` | 7.03 |
+**Swap-or-refund notice**, one per Unavailable item, in item order, directly after the flags (contract §5.1; phone P6-11 to P6-12, P6-N1a). A [banner](#9-banner), warning tone, inline, not dismissible, containing:
 
-Plus the "Swapped from {old item}" history line (see [item row](#6-list-row)). Never shorten "Item refunded" to "Refunded".
+| Part | Copy (exact) | When | Look |
+| --- | --- | --- | --- |
+| Message | "Sorry, {item} is unavailable. Choose a swap or a refund for it." (`notice.item_unavailable`) | Always | `--type-body-size`, `--color-text` |
+| Time left | "Choose within {m} min or we'll refund it." (`notice.time_left`), {m} for **this item's** window | While the window is open | Minutes [countdown](#13-countdown), customer sentence format |
+| 1-minute warning | "1 minute left to choose for {item}. After that, we'll refund it." (`countdown.one_minute`) | From {m} = `--countdown-warning-threshold-choice` until the window ends; shown once per window | `--type-body-size`, `--font-weight-bold`, `--color-warning-text` (6.83), leading `timer` icon in `--color-warning-strong` (4.84) |
+| Offline note | "You're offline, so this time may be out of date." (`countdown.offline`) | `connection = offline`, window still counting locally | `--type-caption-size`, `--color-text` (17.08) |
+| Time's up (offline) | "Time's up. We'll show what happened when you're back online." (`countdown.offline_ended`) | Offline and the local count reached the window end. **Replaces** the time-left line and the warning; never claims a refund | `--type-body-size`, `--color-text` |
+| Actions | "Choose a swap", "Refund this item" (accessible names "Choose a swap for {item}", "Refund {item}") | Always; `aria-disabled` with the offline blocked reason while offline | Two secondary [buttons](#1-button), `--space-target-gap` apart. Never primary (several notices can show at once) |
+
+**Pickup overdue reminder** (phone P6-9): a [banner](#9-banner), info tone, inline, not dismissible, "Your order is waiting at the counter." (`flag.pickup_overdue.customer`), shown while the condition holds.
+
+### Slot 8: timestamp
+
+"Ready {time}" etc. in `--type-caption-size`, `--color-text-muted`; supplied by the order card. "Ready" alone is the status; "Ready {time}" is always a timestamp.
+
+### Variants
+
+| Variant | Slots | Used in |
+| --- | --- | --- |
+| `full` | 1 to 8 | Phone order page (P6); tablet board card (T1a) and order detail (T2) |
+| `compact` | 1, 2, 6 (labels, plus the customer swap summary) | Phone "Your orders" panel (P7); tablet Finished today (T4) |
 
 ### States
 
-The component has no interactive states. Its content changes only when the server says so (contract ground rule 1). When `status`, `cancellationReason` or `flags` change: content swaps instantly (no animation needed; under reduced motion nothing moves) and the change is announced (below).
+The component has no interactive states of its own (the notice buttons have the [button](#1-button) states). Content changes only when the server says so (contract ground rule 1), except the local countdown while offline (contract §5.1). When content changes, **the content itself always swaps instantly** (new label, line or notice; no animation of text) and the change is announced by the app (below). The one exception is a **decorative highlight behind** the content, used only by the Ready alert below: it may fade in over `--duration-slow`, and it is instant under reduced motion. Nothing in the content waits for it.
+
+| State | When | Look | Tokens and contrast |
+| --- | --- | --- | --- |
+| Default | Always | Slots as above | As above |
+| **Ready alert (phone, ready confirmed)** (new in 0.2.0) | `audience="customer"`, `full` variant, `status="ready"`, **and** the server has sent ready confirmed (S10, 10 s after Mark ready). Never at B3 itself; never after Undo (B4); never if Picked up arrived inside the window (B5). It stays while the status is Ready and goes with any status change. | A highlight around the whole order-status block: fill `--color-success-subtle`, leading edge `--border-width-accent` in `--color-success-strong`, padding `--space-card-padding`, radius `--radius-md`. No new text: the Ready badge and description already say it. Pickup overdue (slot 7 info notice) may sit inside the highlight. | Text on the fill: `--color-text` 16.92, `--color-text-muted` 7.38. Edge 4.79 on the fill and 5.01 on surface. Ready badge fill on the fill 4.79. Focus ring of any control inside 6.40. |
+
+**Ready alert motion and other channels:**
+- Normal motion: the fill and edge fade in once over `--duration-slow` with `--easing-standard`. No pulse, no repeat, no flash (WCAG 2.3.1).
+- `prefers-reduced-motion: reduce`: the highlight appears instantly (the duration token is 0 ms).
+- With it, the phone vibrates once (Build; no sound) and the app announces Ready in the assertive [live region](#12-live-region) (phone flow §6.4). The alert must be perceivable with vibration off, sound off and colour unseen: the badge label "Ready", its `bell-ring` icon and the description carry it, and the edge adds a shape change.
+- The highlight is decorative: no role and no focus. It never replaces the badge.
+- Why this and not a success banner: see README, "Reuse-ladder decisions".
 
 ### Tokens
 
-`--color-status-received`, `--color-status-being-made`, `--color-status-ready`, `--color-status-picked-up`, `--color-status-cancelled`, `--color-text-on-fill`, `--color-flag-bg`, `--color-flag-border`, `--color-flag-icon`, `--color-item-unavailable-bg`, `--color-item-unavailable-text`, `--color-item-swapped-bg`, `--color-item-swapped-text`, `--color-item-refunded-bg`, `--color-item-refunded-text`, `--color-text`, `--color-text-muted`, `--radius-pill`, `--radius-sm`, `--status-badge-min-height`, `--tag-min-height`, `--icon-size-status`, `--icon-size`, `--border-width-control`, `--space-1`, `--space-2`, `--space-3`, `--type-label-size`, `--type-body-size`, `--type-caption-size`, `--font-weight-bold`, `--font-weight-semibold`.
+`--color-status-received`, `--color-status-being-made`, `--color-status-ready`, `--color-status-picked-up`, `--color-status-cancelled`, `--color-text-on-fill`, `--color-flag-bg`, `--color-flag-border`, `--color-flag-icon`, `--color-item-unavailable-bg`, `--color-item-unavailable-text`, `--color-item-swapped-bg`, `--color-item-swapped-text`, `--color-item-refunded-bg`, `--color-item-refunded-text`, `--color-warning-subtle`, `--color-warning-strong`, `--color-warning-text`, `--color-info-subtle`, `--color-info-strong`, `--color-text`, `--color-text-muted`, `--radius-pill`, `--radius-sm`, `--status-badge-min-height`, `--tag-min-height`, `--icon-size-status`, `--icon-size`, `--border-width-control`, `--space-1`, `--space-2`, `--space-3`, `--space-target-gap`, `--type-label-size`, `--type-body-size`, `--type-caption-size`, `--font-weight-bold`, `--font-weight-semibold`, `--font-numeric`, `--countdown-warning-threshold-choice`; Ready alert: `--color-success-subtle`, `--color-success-strong`, `--border-width-accent`, `--space-card-padding`, `--radius-md`, `--duration-slow`, `--easing-standard`.
+
+### Item-state tag, by key
+
+Sub-part used inside the [item row](#6-list-row) after the item name, inside option rows (unavailable options) and on menu entry rows. Same shape as the flag tag but without an edge, one step quieter than flags.
+
+| Key | Label | Icon (Lucide) | Fill / text tokens | Ratio |
+| --- | --- | --- | --- | --- |
+| `normal` | (no tag) | (none) | | |
+| `unavailable` | Unavailable | `ban` | `--color-item-unavailable-bg` / `--color-item-unavailable-text` | 5.91 |
+| `swapped` | Swapped | `arrow-left-right` | `--color-item-swapped-bg` / `--color-item-swapped-text` | 8.01 |
+| `item_refunded` | Item refunded | `undo-2` | `--color-item-refunded-bg` / `--color-item-refunded-text` | 7.03 |
+
+Plus the "Swapped from {old item}" history line (see [item row](#6-list-row)). Never shorten "Item refunded" to "Refunded".
 
 ### Accessibility
 
 - Plain text in the DOM; icons `aria-hidden="true"`. Badge and tags are not buttons and get no focus.
-- Wrap the component in an element with an accessible grouping only if the screen needs it; the badge text alone reads as "Received".
-- **Announcing changes** (contract ground rule 7): on the **phone order screen**, the component sits in a polite live region (`aria-live="polite"`, `aria-atomic="true"`), so a change reads as status, reason and description together. On the **tablet**, cards are not live; the change is announced through the app [live region](#12-live-region) and includes the order number. The words of tablet announcements come from UX (open question 5).
-- Contrast: see the ratios in each table above. All text pairs at least 4.5:1; fills, edges and icons at least 3:1 against surface and page.
+- The badge text alone reads as "Received". The ready-by and pickup lines are plain text.
+- Countdowns use `role="timer"` and are **not** announced each minute.
+- **Announcing changes** (contract ground rule 7): the component is **not** a live region on either app. Each app announces through its [live region](#12-live-region) using the UX wording: order number, status label, and reason or flag label where there is one; descriptions aren't read out (phone flow §6.4, tablet flow §4.3). Phone urgent announcements use the assertive region; everything else polite.
+- Contrast: see each table above; all text pairs at least 4.5:1; fills, edges and icons at least 3:1 against surface, page and the attention fill.
 
 ### Content rules
 
-- Labels, reason labels, descriptions and flag text are **fixed contract text, chosen by key**. Never hard-code them per app, rephrase, abbreviate, translate ad hoc, or use the glossary's "words to avoid" (for example "Pending", "In progress", "Done", "Delayed").
+- Labels, reason labels, descriptions, flag wording and notices are **fixed text, chosen by key**. Never hard-code them per app, rephrase, abbreviate, or use the glossary's "words to avoid".
 - "Cancelled by you" only with `audience="customer"`; "Cancelled by customer" only with `audience="barista"`.
-- "Ready" alone is the status; "Ready {time}" is a timestamp and goes in the timestamp slot.
+- Never show "0 min": {m} is whole minutes rounded up (contract §5.1).
 
 | Do | Don't |
 | --- | --- |
-| Pass keys from the orders package and let the component pick the text. | Type "Being made" into a screen by hand. |
-| Show flags next to the badge. | Replace the badge with a flag ("Running late" instead of "Being made"). |
-| Use the same component in both apps. | Restyle it per app beyond the device size tokens. |
-| Show the badge on every order, including terminal ones. | Show a checkout state ("Paying") in this component. |
+| Pass keys and data from the orders package and let the component pick the text. | Type "Being made" into a screen by hand. |
+| Show one ready-by line: the time-added line replaces "Ready around {time}" on ASAP orders. | Show "Ready around 10:25" and "Now ready around 10:30." together. |
+| Show "Swap or refund needed" once, then one notice per item. | Repeat the flag label in each notice. |
+| Use the same component, slots and tokens in both apps. | Add tablet-only or phone-only slots. |
 
 ---
 
 ## 9. Banner
 
-**For:** a message about a screen or the whole app that must stay visible until the situation changes: offline, reconnecting, ordering paused, an error after an action, a success that needs reading, an info notice (for example the swap-or-refund notice on the customer's order screen).
+**For:** a message about a screen, an order or the whole app that must stay visible until the situation changes: offline, reconnecting, closed, ordering paused, sound off, a refusal or error after an action, a success that needs reading, an info notice, and the per-item notices inside [order status](#8-order-status).
 **Not for:** short confirmations that can disappear (use a [toast](#11-toast)); questions that need an answer before continuing (use a [dialog](#10-dialog-confirm)); a field error (use the [text input](#2-text-input) error); order status (use [order status](#8-order-status)).
 
-**Anatomy:** container with leading edge (`--border-width-accent`); icon; optional title (`--type-label-size`, `--font-weight-bold`); message (`--type-body-size`); optional actions (secondary buttons); optional dismiss button (only for info and success).
+**Anatomy:** container with leading edge (`--border-width-accent`); icon; optional title (`--type-label-size`, `--font-weight-bold`); message (`--type-body-size`), one or more lines; optional extra lines (for example the tablet's paused line); optional actions (secondary buttons); optional dismiss button (a quiet [button](#1-button) with the visible text "Close" and an optional leading `x` icon; only where the table marks the banner dismissible and UX gives the "Close" action).
 
 **Variants (tone)**
 
-| Tone | Fill | Edge and icon | Icon (shape) | Use for | Dismissible |
+| Tone | Fill | Edge and icon | Icon (Lucide) | Use for | Dismissible |
 | --- | --- | --- | --- | --- | --- |
-| Info | `--color-info-subtle` | `--color-info-strong` | "i" in circle | Neutral notices, swap-or-refund notice, "Ordering ahead is back on" | Yes |
-| Success | `--color-success-subtle` | `--color-success-strong` | check mark in circle | Outcomes worth reading ("We've refunded {amount} for {item}.") | Yes |
-| Warning | `--color-warning-subtle` | `--color-warning-strong` | triangle with exclamation mark | Something may go wrong soon or needs attention | No, while it applies |
-| Error | `--color-error-subtle` | `--color-error-strong` | cross in circle | An action failed or was refused (payment failed, too-late cancel, action refused) | No; it goes when the person acts or the situation changes |
-| Offline | `--color-neutral-subtle` | `--color-neutral-strong` | cloud with slash | Offline and reconnecting (contract 5.5), with "Last updated {time}" | No |
-| Paused | `--color-warning-subtle` | `--color-warning-strong` | pause (two bars) | Ordering paused (contract S5) | No |
+| Info | `--color-info-subtle` | `--color-info-strong` | `info` | Neutral notices: "Ordering ahead is back on…", the system refund "We didn't hear back…", "This order is saved on this phone…", "Back online.", the Pickup overdue reminder, P2-3 option moved | Only where UX gives a "Close" ("Close message"); "Back online." clears itself after `--banner-auto-clear-duration` |
+| Closed (new in 0.2.0) | `--color-info-subtle` | `--color-info-strong` | `door-closed` | Outside ordering hours: "We're closed. Ordering ahead opens at {time}." (P0-1) | No, while it applies |
+| Success | `--color-success-subtle` | `--color-success-strong` | `circle-check` | Outcomes worth reading: "Thanks, we'll make {new item} instead.", "We've refunded {amount} for {item}." | Only where UX gives a "Close". The phone flow gives none for P6-14 and P6-16, so those two are **not** dismissible: they stay until another outcome message replaces them or the person leaves the order page (README open question 6) |
+| Warning | `--color-warning-subtle` | `--color-warning-strong` | `triangle-alert` | Needs attention or a change from the person: per-item swap-or-refund notices; refused before payment (R1 to R4) and "connection dropped, not charged" | No, while it applies |
+| Sound off (new in 0.2.0) | `--color-warning-subtle` | `--color-warning-strong` | `volume-x` | Tablet: "Order sounds are off." with the secondary action "Turn on sounds" | No, until sound works |
+| Error | `--color-error-subtle` | `--color-error-strong` | `circle-x` | An action failed or was refused because the order moved on: payment failed, too-late cancel, "This order was cancelled before your change went through.", "We've already refunded {item}.", barista refusal, late Undo, "Couldn't update…" | No; it goes when the person acts or the situation changes |
+| Offline | `--color-neutral-subtle` | `--color-neutral-strong` | `cloud-off` | Offline, reconnecting, first-load offline and server unreachable (contract §5.5) | No |
+| Paused | `--color-warning-subtle` | `--color-warning-strong` | `pause` | Ordering paused (contract S5) | No |
 
-Message text is always `--color-text` (16.12 to 17.08 on every fill). Edges and icons: info 6.16, success 4.79, warning and paused 4.84, error 5.91, offline 7.03.
+Message text is always `--color-text` (16.11 to 17.08 on every fill); the 1-minute warning line inside a warning notice uses `--color-warning-text` (6.83). Edges and icons: info and closed 6.15, success 4.79, warning, sound off and paused 4.84, error 5.91, offline 7.03. Secondary buttons inside a banner keep `--color-surface` fill (label 6.70); their edge, and the focus ring of any control inside a banner, is 6.46 on warning fill, 6.15 on info fill, 6.40 on success fill, 6.12 on error fill and 6.09 on offline (neutral) fill.
 
-**Placement:** page-level (top of the content, below the app header; may be sticky with `--z-banner` for offline and paused) or inline (inside a card or order card). Never cover content or focused elements (WCAG 2.4.11).
+**Placement:** page-level (top of the content, below the app header; sticky with `--z-banner` for offline, paused, closed and sound off) or inline (inside a card, order card, notice slot or dialog). Never cover content or focused elements (WCAG 2.4.11). Phone: only one ordering banner at a time (P0 priority: offline / reconnecting / server unreachable, then closed, then paused).
 
-**States:** shown; updated (text changes in place, for example "Reconnecting…" to offline); gone. Entering uses `--duration-base`; instant under reduced motion.
+**States:** shown; updated (text changes in place, for example offline to "Reconnecting…", which adds an inline [loading indicator](#14-loading-indicator)); gone. Entering uses `--duration-base`; instant under reduced motion.
 
-**Tokens:** `--color-{info|success|warning|error|neutral}-subtle`, `--color-{…}-strong`, `--color-text`, `--border-width-accent`, `--radius-md`, `--space-3`, `--space-4`, `--icon-size`, `--type-title-size`, `--type-label-size`, `--type-body-size`, `--z-banner`, `--duration-base`.
+**Tokens:** `--color-{info|success|warning|error|neutral}-subtle`, `--color-{…}-strong`, `--color-warning-text`, `--color-text`, `--border-width-accent`, `--radius-md`, `--space-3`, `--space-4`, `--icon-size`, `--type-label-size`, `--type-body-size`, `--type-caption-size`, `--z-banner`, `--duration-base`, `--banner-auto-clear-duration`.
 
 **Accessibility**
-- `role="status"` (polite) for info, success, offline, paused. `role="alert"` only for an error caused by the person's own action just now. Put the live element in the page before it gets content, so the insertion is announced.
+- `role="status"` (polite) for info, closed, success, offline, paused and sound off. `role="alert"` for an error or a refusal caused by the person's own action just now (payment failed, refused before payment, too-late cancel, conflict). Put the live element in the page before it gets content, so the insertion is announced; or move focus to the banner where UX says so (refusal outcomes, P3-8 to P3-10, P4-6; P6-26). A banner that receives focus has `tabindex="-1"` and a focus ring.
+- The per-item notices inside order status have no role; their arrival is announced by the app live region (urgent on the phone).
 - Don't re-announce an unchanged banner on every re-render.
-- Dismiss button: icon button with an accessible name (words from UX), `--target-min` square. Focus moves to a sensible place after dismissing (the next heading or the trigger).
+- Dismiss button: **not icon-only.** A `<button>` with the visible text "Close" (`common.close_message`), optional `x` icon before it (`aria-hidden="true"`), and the accessible name "Close message" (it starts with the visible label, WCAG 2.5.3). At least `--target-min` in both directions (height `--control-height`). Focus moves to a sensible place after dismissing (the page heading, or the next banner).
 
 **Content rules:** say what happened and what to do next, in the contract's or the copy deck's words. Title optional; don't repeat the message in it.
 
@@ -470,43 +555,45 @@ Message text is always `--color-text` (16.12 to 17.08 on every fill). Edges and 
 
 ## 10. Dialog (confirm)
 
-**For:** confirming an action that can't be undone, before it happens: the customer's "Cancel order" (contract 5.2). Any other confirm is a UX decision (see open question 4 on "Mark unavailable").
-**Not for:** messages that don't need a decision (use a [banner](#9-banner) or [toast](#11-toast)); long forms; anything reversible within the barista's 10 s undo (use the [Undo pattern](./patterns.md#7-undo) instead of confirming).
+**For:** confirming an action before it happens: the customer's "Cancel order" (destructive confirm, contract §5.2); the barista's "Mark unavailable" from an order (T3) and from the Menu screen (T6) (primary confirm; decided, tablet flow §2.7).
+**Not for:** messages that don't need a decision (use a [banner](#9-banner) or [toast](#11-toast)); long forms; anything reversible within the barista's 10 s undo (use the [Undo pattern](./patterns.md#7-undo)); full screens such as order detail T2 or the swap picker P6-S1 (those are pages).
 
-**Anatomy:** scrim (`--color-scrim`, decorative); panel (`--color-surface`, `--radius-lg`, `--shadow-overlay`, `--space-card-padding`, max width `--dialog-max-width`); title (`--type-title-size`, `--font-weight-semibold`); body text; actions: one confirm button (primary, or destructive for irreversible actions) and one dismiss button (secondary).
+**Anatomy:** scrim (`--color-scrim`, decorative); panel (`--color-surface`, `--radius-lg`, `--shadow-overlay`, `--space-card-padding`, max width `--dialog-max-width`); title (`--type-title-size`, `--font-weight-semibold`); body text; optional single-choice [option chooser](#3-option-chooser) (T3); optional inline error [banner](#9-banner); actions: one confirm button (primary, or destructive for cancel) and one dismiss button (secondary); blocked reason when the confirm can't be used yet.
 
-**Variants:** confirm (primary confirm) and destructive confirm (destructive confirm button). Action layout: **phone** stacked full width, confirm above dismiss, `--space-target-gap` apart; **tablet** side by side at the bottom right, dismiss left, confirm right, `--space-target-gap` apart.
+**Variants:** confirm (primary confirm) and destructive confirm. Action layout: **phone** stacked full width, confirm above dismiss, `--space-target-gap` apart; **tablet** side by side at the bottom right, dismiss left, confirm right, `--space-target-gap` apart.
 
 **States**
 
 | State | Behaviour |
 | --- | --- |
-| Open | Focus moves into the dialog: to the **dismiss** button for destructive confirms, else to the confirm button. Background is inert. |
+| Open | Focus moves into the dialog: to the **dismiss** button for destructive confirms, to the first option when there is a choice to make (T3), else to the confirm button. Background is inert. |
+| Confirm can't be used yet | Confirm `aria-disabled` with the blocked reason (T3: "Choose what can't be made first."). |
 | Confirming | Confirm button in loading state; dismiss `aria-disabled`; dialog stays open until the server answers. |
-| Refused / overtaken | If the server refuses, or the order changes so the action is no longer allowed (contract B1: Start making while the cancel confirm is open), the dialog closes and the result is shown in an error [banner](#9-banner) on the screen; focus goes to that banner's heading or the trigger's replacement. |
+| Error (server error) | Dialog stays open; inline error banner above the actions with "Try again" (T3, T6). |
+| Refused / overtaken | If the order changes so the action is no longer allowed (B1 while the cancel confirm is open; T3 order now Ready or Cancelled), the dialog closes and the result is shown in an error [banner](#9-banner) on the screen beneath; focus goes to that banner. |
 | Closed | Escape key, the dismiss button, or success. Focus returns to the trigger (or the nearest sensible element if the trigger has gone). |
 
 **Tokens:** `--color-scrim`, `--color-surface`, `--radius-lg`, `--shadow-overlay`, `--space-card-padding`, `--space-target-gap`, `--dialog-max-width`, `--type-title-size`, `--type-body-size`, `--font-weight-semibold`, `--z-dialog`, `--duration-base`, plus [button](#1-button) tokens.
 
-**Accessibility:** native `<dialog>` opened with `showModal()` (or `role="dialog"` with `aria-modal="true"`), `aria-labelledby` the title, `aria-describedby` the body. Focus is trapped inside while open; Escape closes as dismiss. Tapping the scrim does **not** close a destructive confirm (prevents mis-taps).
+**Accessibility:** native `<dialog>` opened with `showModal()` (or `role="dialog"` with `aria-modal="true"`), `aria-labelledby` the title, `aria-describedby` the body. Focus is trapped inside while open; Escape closes as dismiss. Tapping the scrim does **not** close any confirm (prevents mis-taps). Lists of affected orders (T3, T6) must fit 20-character first names; they wrap, never truncate.
 
-**Content rules:** title asks the question or names the action, body states the consequence, buttons name the actions (contract: "Cancel order?" style title with "Cancel order" and "Keep order"). Never "Yes" / "No" / "OK".
+**Content rules:** title asks the question or names the action, body states the consequence, buttons name the actions ("Cancel order" / "Keep order"; "Mark unavailable" / "Keep item" or "Keep available"). Never "Yes" / "No" / "OK" / "Cancel" as a back-out.
 
 | Do | Don't |
 | --- | --- |
-| Make the safe button easy to reach and focused first. | Close a destructive dialog on a scrim tap. |
+| Make the safe button easy to reach. | Close a dialog on a scrim tap. |
 | Close the dialog and explain if the order moved on meanwhile. | Leave a stale confirm open after Start making. |
 
 ---
 
 ## 11. Toast
 
-**For:** a short, non-blocking confirmation of something the person just did, optionally with one action ("Undo"): a setting saved, "Order 42 moved to Ready" with Undo.
-**Not for:** errors or anything the person must read or act on (use a [banner](#9-banner)); the only place a status appears (status always shows in [order status](#8-order-status)); offline (use the offline banner).
+**For:** a short, non-blocking confirmation of something the person just did, optionally with one action: on the tablet, the message strip's confirmations ("{menu item} is unavailable. Customers can't order it." with "Make available"; "{option} is available again."; "Order {n} moved to Finished today.").
+**Not for:** errors, refusals or anything the person must read or act on (use a [banner](#9-banner)); Undo on the tablet (Undo lives on the order card, tablet flow §2.12); the only place a status appears; offline.
 
-**Anatomy:** container (`--color-surface-inverse`, `--radius-lg`, `--shadow-overlay`, max width `--toast-max-width`, padding `--space-3` `--space-4`); message (`--color-text-inverse`, `--type-body-size`); optional action button (quiet style in `--color-text-inverse`, underlined, `--target-min` tall); optional [countdown](#13-countdown) bar along the bottom edge.
+**Anatomy:** container (`--color-surface-inverse`, `--radius-lg`, `--shadow-overlay`, max width `--toast-max-width`, padding `--space-3` `--space-4`); message (`--color-text-inverse`, `--type-body-size`); optional action button (quiet style in `--color-text-inverse`, underlined, `--target-min` tall).
 
-**Variants:** message only; message with action (Undo).
+**Variants:** message only; message with action.
 
 **Placement:** bottom centre on phone, above any sticky bottom bar and safe area; bottom right on tablet. One toast at a time; a new one replaces the old. `--z-toast`.
 
@@ -515,39 +602,38 @@ Message text is always `--color-text` (16.12 to 17.08 on every fill). Edges and 
 | State | Behaviour |
 | --- | --- |
 | Entering / leaving | `--duration-base`; instant under reduced motion |
-| Shown, message only | At least `--toast-duration`; the timer pauses while it has focus or hover |
-| Shown, with Undo | Lives exactly as long as the undo window (10 s, contract OQ 1) with a countdown; then goes |
-| Action focus | focus ring in `--color-focus-inverse` (9.83 on inverse) |
+| Shown | At least `--toast-duration`; the timer pauses while it has focus or hover. An action in a toast must also be available somewhere permanent (the "Make available" shortcut is also on the Menu screen), so its disappearing never blocks the task (WCAG 2.2.1) |
+| Action focus | focus ring in `--color-focus-inverse` (9.82 on inverse) |
 
 **Tokens:** `--color-surface-inverse`, `--color-text-inverse`, `--color-focus-inverse`, `--radius-lg`, `--shadow-overlay`, `--toast-max-width`, `--space-3`, `--space-4`, `--target-min`, `--type-body-size`, `--z-toast`, `--duration-base`, `--toast-duration`.
 
-**Accessibility:** rendered into a persistent `role="status"` container (polite). Never steals focus. The action is reachable by keyboard; if the toast disappears while the action has focus, focus returns to the element that triggered it. Text on inverse 17.72.
+**Accessibility:** rendered into a persistent `role="status"` container (polite). Never steals focus. The action is reachable by keyboard; if the toast disappears while the action has focus, focus returns to the element that triggered it. Text on inverse 17.71.
 
-**Content rules:** one short sentence, past tense for what happened; words from the UX copy deck; action label from the contract ("Undo").
+**Content rules:** one short sentence; words from the UX copy deck.
 
 | Do | Don't |
 | --- | --- |
-| Use a toast for confirmations the person can safely miss. | Put "Payment failed" in a toast. |
-| Prefer Undo on the order card on the tablet when several undos can run at once (patterns.md, "Undo"). | Stack several toasts. |
+| Use a toast for confirmations the person can safely miss. | Put "Payment failed" or a barista refusal in a toast. |
+| Keep any toast action available elsewhere too. | Make a toast the only way to do something. |
 
 ---
 
 ## 12. Live region
 
 **For:** telling screen-reader users about changes they didn't trigger or can't see: an order's status changing, a new order or cancellation on the tablet, the quantity after a stepper tap, a button entering its loading state.
-**Not for:** visible messages (a banner or toast already has its own live role; don't announce twice).
+**Not for:** visible messages that already have their own live role (don't announce twice).
 
-**Anatomy:** one visually hidden container per app, present from page load: `aria-live="polite"`, `aria-atomic="true"`. A second assertive one (`aria-live="assertive"`) exists only for urgent errors from the person's own action, if the banner can't be used.
+**Anatomy:** visually hidden containers present from page load: one polite (`aria-live="polite"`, `aria-atomic="true"`) per app; on the phone, also one assertive (`aria-live="assertive"`) for the urgent announcements UX lists.
 
-**Variants:** polite (default), assertive (rare).
+**Variants:** polite (default); assertive (phone only, UX's urgent list: Ready on ready confirmed, Swap or refund needed per item, the 1-minute warning, Cancelled, the too-late message, the system-cancellation conflict, Payment failed, refused before payment; phone flow §6.4).
 
 **States:** empty; message set (cleared and re-set to repeat the same text); queued messages are combined or the latest wins to avoid floods (tablet: batch several changes into one message).
 
-**Tokens:** none visible (uses the standard visually-hidden technique, not `display: none`).
+**Tokens:** none visible (standard visually-hidden technique, not `display: none`).
 
-**Accessibility:** announcements are short and start with what matters ("Order 42 …"). They follow the visible change; they never announce something not on screen.
+**Accessibility:** announcements start with what matters ("Order 42, Being made."); they follow the visible change; they never announce something not on screen; countdowns are never announced on each tick. Each change is announced once; reconnecting doesn't re-announce an unchanged state.
 
-**Content rules:** wording from UX (open question 5); status words from the contract by key.
+**Content rules:** wording from UX (phone flow §6.4, tablet flow §4.3); status words from the contract by key.
 
 | Do | Don't |
 | --- | --- |
@@ -558,41 +644,44 @@ Message text is always `--color-text` (16.12 to 17.08 on every fill). Edges and 
 ## 13. Countdown
 
 **For:** showing time left on a window that ends on its own: the barista's 10-second **Undo** window and the 5-minute swap-or-refund **choice window** (contract OQ 1 and OQ 5).
-**Not for:** clock times ("Ready around 10:25" is plain text); progress of loading (use the [loading indicator](#14-loading-indicator)).
+**Not for:** clock times ("Ready around 10:25" is plain text); loading progress (use the [loading indicator](#14-loading-indicator)).
 
-**Anatomy:** time-left text (always present, `--font-numeric`); optional bar (track `--color-countdown-track`, fill `--color-countdown-fill`, height `--countdown-bar-height`, radius `--radius-pill`), decorative and `aria-hidden="true"`.
+**Anatomy:** time-left text (always present, `--font-numeric`); optional bar (track `--color-countdown-track`, fill `--color-countdown-fill`, height `--countdown-bar-height`, radius `--radius-pill`), decorative and `aria-hidden="true"`. The bar is used only with the Undo countdown; minute countdowns are text only.
 
-**Variants**
+**Variants (text formats; copy from the UX copy decks)**
 
-| Variant | Text format | Updates | Used in |
+| Variant | Text (exact) | Updates | Used in |
 | --- | --- | --- | --- |
-| Minutes | "{m} min left" (contract / glossary wording) | once a minute; `{m}` is rounded **up** so it never shows "0 min left" while time remains (recommended, open question 7) | `swap_or_refund_needed` flag detail on the tablet; customer side if UX shows it |
-| Seconds | wording from the UX copy deck | once a second | Undo, beside or inside the Undo button or toast |
+| Minutes, barista | "({m} min left)" inside the flag line | once a minute | Tablet `swap_or_refund_needed` flag (window ending soonest) |
+| Minutes, customer per item | "Choose within {m} min or we'll refund it." | once a minute | Phone swap-or-refund notice (that item's window); swap picker P6-S1 |
+| Minutes, customer summary | "Choose within {m} min" | once a minute | Phone "Your orders" (P7-3), window ending soonest |
+| Seconds | "{s} s left" | once a second | Undo on the tablet order card, beside the Undo button |
+
+{m} is whole minutes, **rounded up, never 0** (contract §5.1). While offline, the countdown keeps counting locally to the end time the server sent.
 
 **States**
 
 | State | Look |
 | --- | --- |
-| Running | fill `--color-countdown-fill` |
-| Final stretch | fill `--color-countdown-fill-low` (undo: from `--countdown-low-threshold-undo` seconds); the text is unchanged in meaning, so colour adds nothing essential |
-| Ended | the countdown is removed and replaced by the server's result (Undo gone; the item shows "Item refunded") |
+| Running | text; Undo bar fill `--color-countdown-fill` |
+| Final stretch | Undo bar fill `--color-countdown-fill-low` from `--countdown-low-threshold-undo` seconds. Customer per-item: the 1-minute warning line appears at `--countdown-warning-threshold-choice` ([order status](#8-order-status) slot 7) |
+| Ended, online | the countdown is removed and replaced by the server's result (Undo gone; the item shows "Item refunded") |
+| Ended, offline | minutes stop; the text is replaced by the time's-up wording: phone "Time's up. We'll show what happened when you're back online.", tablet "Time's up. Waiting to reconnect." Kept until reconnect, then the server's result |
 
-Reduced motion: the bar jumps once per update instead of sliding (no transition), and nothing pulses.
+Reduced motion: the bar jumps once per update instead of sliding, and nothing pulses.
 
-**Tokens:** `--color-countdown-track`, `--color-countdown-fill`, `--color-countdown-fill-low`, `--countdown-bar-height`, `--radius-pill`, `--font-numeric`, `--type-caption-size` or the parent's size, `--countdown-low-threshold-undo`.
+**Tokens:** `--color-countdown-track`, `--color-countdown-fill`, `--color-countdown-fill-low`, `--countdown-bar-height`, `--radius-pill`, `--font-numeric`, `--type-caption-size` or the parent's size, `--countdown-low-threshold-undo`, `--countdown-warning-threshold-choice`.
 
 **Accessibility**
 - Text uses `role="timer"` (not announced on every tick). Don't put a ticking countdown in a live region.
-- Announce only meaningful thresholds through the [live region](#12-live-region) (for example "1 min left", if UX wants it).
-- Time limits (WCAG 2.2.1): the undo window is a convenience, not a limit on the person's task. The customer's 5-minute choice window is a real-time limit set by the cafe; UX should decide whether the customer gets a warning before it ends (open question 7).
+- Announce only meaningful thresholds through the [live region](#12-live-region): the customer's 1-minute warning (once per window, urgent); Undo is announced once when it opens ("Order {n}, {status}. Undo for 10 seconds.").
+- Time limits (WCAG 2.2.1): the Undo window is a convenience for the barista's own action. The customer's choice window relies on the real-time exception (contract §5.1): no "More time" action; mitigations are the 1-minute warning, the push, and the time shown as text.
 - Fill on track 5.28 and 3.95 (decorative).
-
-**Content rules:** the minute wording is fixed by the contract ("{m} min left"); seconds wording from UX.
 
 | Do | Don't |
 | --- | --- |
 | Always show the time as text. | Show only a shrinking bar. |
-| Use tabular figures so digits don't jump. | Announce every second. |
+| Use tabular figures so digits don't jump. | Announce every second or minute. |
 
 ---
 
@@ -601,19 +690,19 @@ Reduced motion: the bar jumps once per update instead of sliding (no transition)
 **For:** showing that something is in progress: inside a loading button (Paying, barista actions), and in the loading pattern (Checking payment, first load, reconnecting).
 **Not for:** time-limited windows (use the [countdown](#13-countdown)); empty content (use the empty-state pattern).
 
-**Anatomy:** spinner (ring of `--spinner-size`, `--border-width-control` thick, in `currentColor` with a lighter quarter); text label (visible in the loading pattern; visually hidden or the button's own label inside a button).
+**Anatomy:** spinner (ring of `--spinner-size`, `--border-width-control` thick, in `currentColor` with a lighter quarter; CSS, not an icon); text label (visible in the loading pattern; the button's own label inside a button).
 
-**Variants:** inline (inside a button or next to text); block (centred with visible text, loading pattern).
+**Variants:** inline (inside a button, a banner or next to text); block (centred with visible text, loading pattern).
 
-**States:** spinning (`--spinner-duration` per turn, linear). **Reduced motion:** no rotation; show a static ring and rely on the text (the tokens set `--spinner-duration` to 0 ms, which Build treats as "don't animate").
+**States:** spinning (`--spinner-duration` per turn, linear). **Reduced motion:** no rotation; a static ring and the text (the tokens set `--spinner-duration` to 0 ms, which Build treats as "don't animate").
 
 **Tokens:** `--spinner-size`, `--spinner-duration`, `--border-width-control`, `--color-action-primary` or `--color-text-on-fill` (in a primary button), `--color-text-muted` (block text), `--type-body-size`.
 
-**Accessibility:** the spinner is `aria-hidden="true"`; the text carries meaning. The start of a long wait is announced once (patterns.md, "Loading"). Spinner colour on surface 6.70.
+**Accessibility:** the spinner is `aria-hidden="true"`; the text carries meaning. The start of a long wait is announced once (patterns.md, "Loading state"). Spinner colour on surface 6.70.
 
-**Content rules:** say what is happening, in the contract's words where they exist ("Checking your payment…", "Reconnecting…"); otherwise from UX.
+**Content rules:** say what is happening in the UX words ("Checking your payment…", "Reconnecting…", "Loading the menu…", "Loading orders…").
 
 | Do | Don't |
 | --- | --- |
 | Pair every spinner with words. | Show a spinner alone for more than a moment. |
-| Keep the button label while it loads. | Spin forever: every wait ends in a result or an error (patterns.md). |
+| Keep it short: every wait ends in a result or an error (patterns.md). | Spin forever. |

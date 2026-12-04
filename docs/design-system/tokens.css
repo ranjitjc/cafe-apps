@@ -1,6 +1,6 @@
 /*
  * Kirk's Cafe design system: tokens
- * Version 0.1.0 (2026-12-04)
+ * Version 0.2.0 (2026-12-04). Changes since 0.1.0 are listed in README.md, "Changelog".
  *
  * The ONLY place raw values live. Everything else (README.md, components.md,
  * patterns.md, features/*.md, UI designs and code) names the role tokens below.
@@ -69,26 +69,27 @@
   --color-scrim: var(--palette-scrim);                 /* behind dialogs (decorative) */
 
   /* Text */
-  --color-text: var(--palette-neutral-900);            /* body and headings. 17.72 on surface, 16.12 on page */
-  --color-text-muted: var(--palette-neutral-600);      /* hints, meta, timestamps. 7.73 on surface, 7.03 on page */
-  --color-text-disabled: var(--palette-neutral-500);   /* disabled labels. 3.81 on surface-disabled (exempt, 1.4.3) */
+  --color-text: var(--palette-neutral-900);            /* body and headings. 17.71 on surface, 16.11 on page */
+  --color-text-muted: var(--palette-neutral-600);      /* hints, meta, timestamps. 7.72 on surface, 7.03 on page */
+  --color-text-disabled: var(--palette-neutral-500);   /* disabled labels. 3.80 on surface-disabled (exempt, 1.4.3) */
   --color-text-on-fill: var(--palette-white);          /* text/icons on any solid action or status fill */
-  --color-text-inverse: var(--palette-white);          /* text on surface-inverse. 17.72 */
-  --color-text-link: var(--palette-blue-700);          /* inline links. 6.70 on surface, 6.10 on page */
+  --color-text-inverse: var(--palette-white);          /* text on surface-inverse. 17.71 */
+  --color-text-link: var(--palette-blue-700);          /* inline links. 6.70 on surface, 6.09 on page */
 
   /* Borders */
   --color-border-subtle: var(--palette-neutral-200);   /* decorative dividers and card edges ONLY; never the only edge of a control */
-  --color-border-control: var(--palette-neutral-500);  /* input, stepper, unselected option edges. 4.83 on surface, 4.40 on page */
+  --color-border-control: var(--palette-neutral-500);  /* input, stepper, unselected option edges. 4.83 on surface, 4.39 on page */
 
   /* Focus */
-  --color-focus: var(--palette-blue-700);              /* focus ring on light backgrounds. 6.70 on surface, 6.10 on page */
-  --color-focus-inverse: var(--palette-blue-300);      /* focus ring on surface-inverse (toast). 9.83 */
+  --color-focus: var(--palette-blue-700);              /* focus ring on light backgrounds. 6.70 on surface, 6.09 on page;
+                                                          6.40 success / 6.12 error / 6.46 warning / 6.09 neutral / 6.15 info subtle; 5.28 on surface-disabled */
+  --color-focus-inverse: var(--palette-blue-300);      /* focus ring on surface-inverse (toast). 9.82 */
 
   /* Primary action */
   --color-action-primary: var(--palette-blue-700);         /* fill. text-on-fill 6.70 */
   --color-action-primary-hover: var(--palette-blue-800);   /* text-on-fill 8.72 */
-  --color-action-primary-active: var(--palette-blue-900);  /* text-on-fill 10.36 */
-  --color-action-primary-subtle: var(--palette-blue-50);   /* secondary/quiet hover, selected option fill. action-primary on it 6.16 */
+  --color-action-primary-active: var(--palette-blue-900);  /* text-on-fill 10.35 */
+  --color-action-primary-subtle: var(--palette-blue-50);   /* secondary/quiet hover, selected option fill. action-primary on it 6.15 */
 
   /* Destructive action */
   --color-action-destructive: var(--palette-red-700);       /* fill. text-on-fill 6.47 */
@@ -96,40 +97,45 @@
   --color-action-destructive-active: var(--palette-red-800);
 
   /* Selected (option chooser) */
-  --color-selected-border: var(--palette-blue-700);    /* 6.16 on selected-bg, 6.70 on surface */
+  --color-selected-border: var(--palette-blue-700);    /* 6.15 on selected-bg, 6.70 on surface */
   --color-selected-bg: var(--palette-blue-50);
 
   /* Feedback tones: -strong = icon, border, tone text; -subtle = tinted fill; -text = tone text on subtle */
-  --color-info-strong: var(--palette-blue-700);        /* 6.16 on info-subtle */
-  --color-info-subtle: var(--palette-blue-50);         /* color-text on it 16.28 */
+  --color-info-strong: var(--palette-blue-700);        /* 6.15 on info-subtle */
+  --color-info-subtle: var(--palette-blue-50);         /* color-text on it 16.27 */
   --color-info-text: var(--palette-blue-800);          /* 8.01 on info-subtle */
 
-  --color-success-strong: var(--palette-green-700);    /* 4.79 on success-subtle, 5.02 on surface */
-  --color-success-subtle: var(--palette-green-50);     /* color-text on it 16.93 */
+  --color-success-strong: var(--palette-green-700);    /* 4.79 on success-subtle, 5.01 on surface */
+  --color-success-subtle: var(--palette-green-50);     /* color-text on it 16.92, color-text-muted 7.38 */
   --color-success-text: var(--palette-green-700);      /* 4.79 on success-subtle */
 
   --color-warning-strong: var(--palette-amber-700);    /* 4.84 on warning-subtle, 5.02 on surface */
   --color-warning-subtle: var(--palette-amber-50);     /* color-text on it 17.08 */
-  --color-warning-text: var(--palette-amber-800);      /* 6.84 on warning-subtle, 7.09 on surface */
+  --color-warning-text: var(--palette-amber-800);      /* 6.83 on warning-subtle, 7.09 on surface */
 
   --color-error-strong: var(--palette-red-700);        /* 5.91 on error-subtle, 6.47 on surface */
-  --color-error-subtle: var(--palette-red-50);         /* color-text on it 16.20 */
+  --color-error-subtle: var(--palette-red-50);         /* color-text on it 16.19 */
   --color-error-text: var(--palette-red-700);          /* 5.91 on error-subtle, 6.47 on surface */
 
   --color-neutral-strong: var(--palette-neutral-600);  /* offline banner, neutral tags. 7.03 on neutral-subtle */
-  --color-neutral-subtle: var(--palette-neutral-50);   /* color-text on it 16.12 */
+  --color-neutral-subtle: var(--palette-neutral-50);   /* color-text on it 16.11 */
   --color-neutral-text: var(--palette-neutral-600);    /* 7.03 on neutral-subtle */
 
-  /* Attention (tablet: a change the barista must acknowledge with "Got it") */
-  --color-attention-border: var(--palette-amber-700);  /* 5.02 on surface, 4.84 on attention-bg */
+  /* Attention (tablet). Two levels, see components.md "Order card":
+   *   change = "Check this order": a change the barista must acknowledge with "Got it".
+   *            Uses the two tokens below (card edge + card fill).
+   *   new    = "Just in" / "Time to start": clears on first touch. Uses the info tone
+   *            (--color-info-strong edge, --color-info-subtle cue tag); no card fill.
+   * On attention-bg: color-text 17.08, color-text-muted 7.45, status fills 4.83 to 7.45. */
+  --color-attention-border: var(--palette-amber-700);  /* 5.02 on surface, 4.84 on attention-bg, 4.56 on page */
   --color-attention-bg: var(--palette-amber-50);
 
   /* Order status fills (solid badge; label + icon in --color-text-on-fill) */
-  --color-status-received: var(--palette-blue-700);    /* text-on-fill 6.70; fill vs surface 6.70, vs page 6.10 */
+  --color-status-received: var(--palette-blue-700);    /* text-on-fill 6.70; fill vs surface 6.70, vs page 6.09 */
   --color-status-being-made: var(--palette-violet-700);/* text-on-fill 7.10; fill vs surface 7.10, vs page 6.46 */
-  --color-status-ready: var(--palette-green-700);      /* text-on-fill 5.02; fill vs surface 5.02, vs page 4.56 */
-  --color-status-picked-up: var(--palette-neutral-600);/* text-on-fill 7.73; fill vs surface 7.73, vs page 7.03 */
-  --color-status-cancelled: var(--palette-red-700);    /* text-on-fill 6.47; fill vs surface 6.47, vs page 5.89 */
+  --color-status-ready: var(--palette-green-700);      /* text-on-fill 5.01; fill vs surface 5.01, vs page 4.56, vs success-subtle 4.79 */
+  --color-status-picked-up: var(--palette-neutral-600);/* text-on-fill 7.72; fill vs surface 7.72, vs page 7.03 */
+  --color-status-cancelled: var(--palette-red-700);    /* text-on-fill 6.47; fill vs surface 6.47, vs page 5.88 */
 
   /* Flag indicator (all three flags share one look; icon + label tell them apart) */
   --color-flag-bg: var(--palette-amber-50);            /* color-text on it 17.08 */
@@ -165,7 +171,7 @@
   --type-label-size: 1rem;         /* 16px: buttons, field labels, tags, badges */
   --type-title-size: 1.25rem;      /* 20px: card titles, dialog title, item names in order card */
   --type-heading-size: 1.5rem;     /* 24px: page heading */
-  --type-display-size: 2rem;       /* 32px: order number on the order screen */
+  --type-display-size: 2rem;       /* 32px: order number on the order page */
 
   --line-height-tight: 1.15;       /* display */
   --line-height-heading: 1.25;     /* title, heading */
@@ -194,6 +200,7 @@
   --control-height: 48px;      /* buttons, inputs, selects, option rows, stepper buttons */
   --icon-size: 1.25rem;        /* 20px: icons in buttons, tags, banners */
   --icon-size-status: 1.25rem; /* 20px: icon in the order-status badge */
+  --icon-stroke-width: 2;      /* Lucide line icons, 24-unit viewBox, drawn in currentColor (README "Icons") */
   --status-badge-min-height: 2rem;   /* 32px: status badge (not interactive) */
   --tag-min-height: 1.75rem;         /* 28px: flag and item-state tags (not interactive) */
   --countdown-bar-height: 0.25rem;   /* 4px */
@@ -251,7 +258,13 @@
   /* 9. TIMING (product values from the order contract, for UI behaviour) */
   /* ------------------------------------------------------------------ */
   --toast-duration: 6000ms;          /* plain confirmation toast stays at least this long */
+  --loading-show-delay: 300ms;       /* a loading indicator appears only if the wait lasts longer than this
+                                        (avoids flicker; patterns.md "Loading state"). Not reduced-motion dependent */
   --countdown-low-threshold-undo: 3; /* seconds left at which the undo bar switches to fill-low */
+  --countdown-warning-threshold-choice: 1; /* minutes left ({m} rounded up) at which the customer's
+                                              per-item 1-minute warning shows (phone flow P6-11a) */
+  --banner-auto-clear-duration: var(--toast-duration);  /* "Back online." info banners on the tablet clear after this
+                                            (tablet flow T1d); never used for offline, paused or errors */
 }
 
 /* ==================================================================== */
