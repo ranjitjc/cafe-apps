@@ -83,4 +83,4 @@ Reply to the Chief of Staff with:
 - a few lines on the key decisions,
 - how your work meets each "Done means" criterion,
 - open questions and assumptions, if any,
-- anything another specialist needs to know (for example, the states engineering must support or the copy that must be translated).
+- anything another specialist needs to know (for example, the states Build must support in code or the copy that must be translated).
