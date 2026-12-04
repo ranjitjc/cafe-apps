@@ -1,0 +1,46 @@
+import { defineConfig, devices } from '@playwright/test';
+import { join } from 'node:path';
+
+// QA checks for this repo. Run them with `npm --prefix tests/qa run qa -- <feature>`,
+// which sets QA_FEATURE and QA_RUN_ID so every run is saved under
+// docs/qa/<feature>/runs/<run-id>/ and can be read again later.
+const repoRoot = join(__dirname, '..', '..');
+const feature = process.env.QA_FEATURE ?? 'adhoc';
+const runId = process.env.QA_RUN_ID ?? 'local';
+const runDir = join(repoRoot, 'docs', 'qa', feature, 'runs', runId);
+
+export default defineConfig({
+  testDir: __dirname,
+  testMatch: '**/*.spec.ts',
+  testIgnore: ['node_modules/**'],
+  fullyParallel: true,
+  retries: 0,
+  forbidOnly: true,
+  // Screenshots of failures, kept next to the summary for the record.
+  outputDir: join(runDir, 'artifacts'),
+  reporter: [
+    ['list'],
+    ['json', { outputFile: join(runDir, 'results.json') }],
+    ['./lib/summary-reporter.ts', { runDir, feature, runId }],
+  ],
+  use: {
+    // Running apps (from the Build agent) are tested at QA_BASE_URL.
+    // HTML designs in docs/ui/ are opened straight from disk, so they need no server.
+    baseURL: process.env.QA_BASE_URL,
+    screenshot: 'only-on-failure',
+    trace: 'off',
+    video: 'off',
+  },
+  projects: [
+    {
+      name: 'chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        // Lets a machine with its own Chromium (for example a CI container) use it.
+        launchOptions: process.env.PW_CHROMIUM_PATH
+          ? { executablePath: process.env.PW_CHROMIUM_PATH }
+          : {},
+      },
+    },
+  ],
+});
