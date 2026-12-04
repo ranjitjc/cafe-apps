@@ -18,11 +18,14 @@ export default defineConfig({
   forbidOnly: true,
   // Screenshots of failures, kept next to the summary for the record.
   outputDir: join(runDir, 'artifacts'),
-  reporter: [
-    ['list'],
-    ['json', { outputFile: join(runDir, 'results.json') }],
-    ['./lib/summary-reporter.ts', { runDir, feature, runId }],
-  ],
+  // Results are saved only for real runs through run.mjs, not for `run list` or ad hoc runs.
+  reporter: process.env.QA_FEATURE
+    ? [
+        ['list'],
+        ['json', { outputFile: join(runDir, 'results.json') }],
+        ['./lib/summary-reporter.ts', { runDir, feature, runId }],
+      ]
+    : [['list']],
   use: {
     // Running apps (from the Build agent) are tested at QA_BASE_URL.
     // HTML designs in docs/ui/ are opened straight from disk, so they need no server.
