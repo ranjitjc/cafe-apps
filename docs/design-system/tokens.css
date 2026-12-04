@@ -1,0 +1,295 @@
+/*
+ * Kirk's Cafe design system: tokens
+ * Version 0.1.0 (2026-12-04)
+ *
+ * The ONLY place raw values live. Everything else (README.md, components.md,
+ * patterns.md, features/*.md, UI designs and code) names the role tokens below.
+ *
+ * Two layers:
+ *   1. Palette (--palette-*): raw colours, each defined once. PRIVATE.
+ *      Never use a palette token directly in a design or in code; use a role.
+ *   2. Roles (everything else): what a value is FOR. Designs and code use these.
+ *
+ * Devices:
+ *   :root                    = customer phone (375 px reference). Default.
+ *   :root[data-device="tablet"] = counter tablet (landscape, 1024-1366 px).
+ *   The tablet app sets data-device="tablet" on <html>. Only size tokens change;
+ *   colours, shapes and motion are identical on both devices.
+ *
+ * Brand: none yet (brief decision 10). This is a neutral, accessible starting
+ * point to be restyled later by changing palette values, not role names.
+ *
+ * Contrast ratios quoted below are WCAG 2.x relative-luminance ratios, rounded
+ * down to two decimals. Full pair table: README.md, "Colour".
+ */
+
+:root {
+  /* ------------------------------------------------------------------ */
+  /* 1. PALETTE (private: do not use outside this file)                  */
+  /* ------------------------------------------------------------------ */
+  --palette-white: #ffffff;
+  --palette-neutral-50: #f4f4f5;
+  --palette-neutral-200: #e4e4e7;
+  --palette-neutral-500: #71717a;
+  --palette-neutral-600: #52525b;
+  --palette-neutral-900: #18181b;
+
+  --palette-blue-50: #eff6ff;
+  --palette-blue-300: #93c5fd;
+  --palette-blue-700: #1d4ed8;
+  --palette-blue-800: #1e40af;
+  --palette-blue-900: #1e3a8a;
+
+  --palette-green-50: #f0fdf4;
+  --palette-green-700: #15803d;
+
+  --palette-amber-50: #fffbeb;
+  --palette-amber-700: #b45309;
+  --palette-amber-800: #92400e;
+
+  --palette-red-50: #fef2f2;
+  --palette-red-700: #b91c1c;
+  --palette-red-800: #991b1b;
+
+  --palette-violet-50: #f5f3ff;
+  --palette-violet-700: #6d28d9;
+
+  --palette-scrim: rgb(24 24 27 / 0.6);
+
+  /* ------------------------------------------------------------------ */
+  /* 2. COLOUR ROLES                                                     */
+  /* ------------------------------------------------------------------ */
+
+  /* Backgrounds and surfaces */
+  --color-bg-page: var(--palette-neutral-50);          /* app background behind cards */
+  --color-surface: var(--palette-white);               /* cards, dialogs, inputs, rows */
+  --color-surface-sunken: var(--palette-neutral-50);   /* quiet areas inside a surface; neutral tags */
+  --color-surface-disabled: var(--palette-neutral-200);/* disabled control fill */
+  --color-surface-inverse: var(--palette-neutral-900); /* toast */
+  --color-scrim: var(--palette-scrim);                 /* behind dialogs (decorative) */
+
+  /* Text */
+  --color-text: var(--palette-neutral-900);            /* body and headings. 17.72 on surface, 16.12 on page */
+  --color-text-muted: var(--palette-neutral-600);      /* hints, meta, timestamps. 7.73 on surface, 7.03 on page */
+  --color-text-disabled: var(--palette-neutral-500);   /* disabled labels. 3.81 on surface-disabled (exempt, 1.4.3) */
+  --color-text-on-fill: var(--palette-white);          /* text/icons on any solid action or status fill */
+  --color-text-inverse: var(--palette-white);          /* text on surface-inverse. 17.72 */
+  --color-text-link: var(--palette-blue-700);          /* inline links. 6.70 on surface, 6.10 on page */
+
+  /* Borders */
+  --color-border-subtle: var(--palette-neutral-200);   /* decorative dividers and card edges ONLY; never the only edge of a control */
+  --color-border-control: var(--palette-neutral-500);  /* input, stepper, unselected option edges. 4.83 on surface, 4.40 on page */
+
+  /* Focus */
+  --color-focus: var(--palette-blue-700);              /* focus ring on light backgrounds. 6.70 on surface, 6.10 on page */
+  --color-focus-inverse: var(--palette-blue-300);      /* focus ring on surface-inverse (toast). 9.83 */
+
+  /* Primary action */
+  --color-action-primary: var(--palette-blue-700);         /* fill. text-on-fill 6.70 */
+  --color-action-primary-hover: var(--palette-blue-800);   /* text-on-fill 8.72 */
+  --color-action-primary-active: var(--palette-blue-900);  /* text-on-fill 10.36 */
+  --color-action-primary-subtle: var(--palette-blue-50);   /* secondary/quiet hover, selected option fill. action-primary on it 6.16 */
+
+  /* Destructive action */
+  --color-action-destructive: var(--palette-red-700);       /* fill. text-on-fill 6.47 */
+  --color-action-destructive-hover: var(--palette-red-800); /* text-on-fill 8.31 */
+  --color-action-destructive-active: var(--palette-red-800);
+
+  /* Selected (option chooser) */
+  --color-selected-border: var(--palette-blue-700);    /* 6.16 on selected-bg, 6.70 on surface */
+  --color-selected-bg: var(--palette-blue-50);
+
+  /* Feedback tones: -strong = icon, border, tone text; -subtle = tinted fill; -text = tone text on subtle */
+  --color-info-strong: var(--palette-blue-700);        /* 6.16 on info-subtle */
+  --color-info-subtle: var(--palette-blue-50);         /* color-text on it 16.28 */
+  --color-info-text: var(--palette-blue-800);          /* 8.01 on info-subtle */
+
+  --color-success-strong: var(--palette-green-700);    /* 4.79 on success-subtle, 5.02 on surface */
+  --color-success-subtle: var(--palette-green-50);     /* color-text on it 16.93 */
+  --color-success-text: var(--palette-green-700);      /* 4.79 on success-subtle */
+
+  --color-warning-strong: var(--palette-amber-700);    /* 4.84 on warning-subtle, 5.02 on surface */
+  --color-warning-subtle: var(--palette-amber-50);     /* color-text on it 17.08 */
+  --color-warning-text: var(--palette-amber-800);      /* 6.84 on warning-subtle, 7.09 on surface */
+
+  --color-error-strong: var(--palette-red-700);        /* 5.91 on error-subtle, 6.47 on surface */
+  --color-error-subtle: var(--palette-red-50);         /* color-text on it 16.20 */
+  --color-error-text: var(--palette-red-700);          /* 5.91 on error-subtle, 6.47 on surface */
+
+  --color-neutral-strong: var(--palette-neutral-600);  /* offline banner, neutral tags. 7.03 on neutral-subtle */
+  --color-neutral-subtle: var(--palette-neutral-50);   /* color-text on it 16.12 */
+  --color-neutral-text: var(--palette-neutral-600);    /* 7.03 on neutral-subtle */
+
+  /* Attention (tablet: a change the barista must acknowledge with "Got it") */
+  --color-attention-border: var(--palette-amber-700);  /* 5.02 on surface, 4.84 on attention-bg */
+  --color-attention-bg: var(--palette-amber-50);
+
+  /* Order status fills (solid badge; label + icon in --color-text-on-fill) */
+  --color-status-received: var(--palette-blue-700);    /* text-on-fill 6.70; fill vs surface 6.70, vs page 6.10 */
+  --color-status-being-made: var(--palette-violet-700);/* text-on-fill 7.10; fill vs surface 7.10, vs page 6.46 */
+  --color-status-ready: var(--palette-green-700);      /* text-on-fill 5.02; fill vs surface 5.02, vs page 4.56 */
+  --color-status-picked-up: var(--palette-neutral-600);/* text-on-fill 7.73; fill vs surface 7.73, vs page 7.03 */
+  --color-status-cancelled: var(--palette-red-700);    /* text-on-fill 6.47; fill vs surface 6.47, vs page 5.89 */
+
+  /* Flag indicator (all three flags share one look; icon + label tell them apart) */
+  --color-flag-bg: var(--palette-amber-50);            /* color-text on it 17.08 */
+  --color-flag-border: var(--palette-amber-700);       /* 4.84 on flag-bg, 5.02 on surface */
+  --color-flag-icon: var(--palette-amber-700);         /* 4.84 on flag-bg */
+
+  /* Item-state tags (label text in the -text colour on the -bg colour) */
+  --color-item-unavailable-bg: var(--palette-red-50);
+  --color-item-unavailable-text: var(--palette-red-700);    /* 5.91 */
+  --color-item-swapped-bg: var(--palette-blue-50);
+  --color-item-swapped-text: var(--palette-blue-800);       /* 8.01 */
+  --color-item-refunded-bg: var(--palette-neutral-50);
+  --color-item-refunded-text: var(--palette-neutral-600);   /* 7.03 */
+
+  /* Countdown bar (decorative; the time left is always also text) */
+  --color-countdown-track: var(--palette-neutral-200);
+  --color-countdown-fill: var(--palette-blue-700);     /* 5.28 on track */
+  --color-countdown-fill-low: var(--palette-amber-700);/* final stretch; 3.95 on track */
+
+  /* ------------------------------------------------------------------ */
+  /* 3. TYPOGRAPHY                                                       */
+  /* ------------------------------------------------------------------ */
+  --font-family-base: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-numeric: tabular-nums;          /* times, prices, countdowns, order numbers: digits don't jump */
+
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Phone sizes (tablet overrides below). Never below 14 px on phone. */
+  --type-caption-size: 0.875rem;   /* 14px: timestamps, meta, "Swapped from" line */
+  --type-body-size: 1rem;          /* 16px: body text, inputs, descriptions */
+  --type-label-size: 1rem;         /* 16px: buttons, field labels, tags, badges */
+  --type-title-size: 1.25rem;      /* 20px: card titles, dialog title, item names in order card */
+  --type-heading-size: 1.5rem;     /* 24px: page heading */
+  --type-display-size: 2rem;       /* 32px: order number on the order screen */
+
+  --line-height-tight: 1.15;       /* display */
+  --line-height-heading: 1.25;     /* title, heading */
+  --line-height-body: 1.5;         /* body, caption, label */
+
+  /* ------------------------------------------------------------------ */
+  /* 4. SPACING (4 px base)                                              */
+  /* ------------------------------------------------------------------ */
+  --space-1: 0.25rem;   /* 4px: icon-to-label gap inside a tag */
+  --space-2: 0.5rem;    /* 8px: gap inside a component; min gap between adjacent targets (phone) */
+  --space-3: 0.75rem;   /* 12px: padding in tags, badges; gap label-to-field */
+  --space-4: 1rem;      /* 16px: card padding (phone); gap between fields; page margin (phone) */
+  --space-5: 1.5rem;    /* 24px: gap between groups; card padding (tablet); page margin (tablet) */
+  --space-6: 2rem;      /* 32px: gap between page sections */
+  --space-7: 3rem;      /* 48px: empty-state top spacing */
+
+  /* Spacing roles that change by device */
+  --space-page-margin: var(--space-4);    /* outer page padding */
+  --space-card-padding: var(--space-4);   /* inside cards and dialogs */
+  --space-target-gap: var(--space-2);     /* min gap between two adjacent tap targets */
+
+  /* ------------------------------------------------------------------ */
+  /* 5. SIZING AND TARGETS                                               */
+  /* ------------------------------------------------------------------ */
+  --target-min: 44px;          /* team rule: every tap target at least this in both directions */
+  --control-height: 48px;      /* buttons, inputs, selects, option rows, stepper buttons */
+  --icon-size: 1.25rem;        /* 20px: icons in buttons, tags, banners */
+  --icon-size-status: 1.25rem; /* 20px: icon in the order-status badge */
+  --status-badge-min-height: 2rem;   /* 32px: status badge (not interactive) */
+  --tag-min-height: 1.75rem;         /* 28px: flag and item-state tags (not interactive) */
+  --countdown-bar-height: 0.25rem;   /* 4px */
+  --spinner-size: 1.25rem;           /* 20px */
+  --dialog-max-width: 28rem;         /* 448px */
+  --toast-max-width: 30rem;          /* 480px */
+
+  /* ------------------------------------------------------------------ */
+  /* 6. LAYOUT                                                           */
+  /* CSS custom properties can't be used inside @media; Build mirrors     */
+  /* the breakpoint values as constants with the same names.              */
+  /* ------------------------------------------------------------------ */
+  --breakpoint-phone-max: 599px;       /* phone layout up to here */
+  --breakpoint-tablet-min: 1024px;     /* counter tablet landscape from here */
+  --layout-content-max-width: 30rem;   /* 480px: phone app content column, centred on wider screens */
+  --layout-tablet-columns: 12;
+  --layout-grid-gap: var(--space-4);   /* gap between cards/columns */
+  --layout-order-card-min-width: 18rem;/* 288px: narrowest an order card may get on the tablet */
+
+  /* ------------------------------------------------------------------ */
+  /* 7. SHAPE AND DEPTH                                                  */
+  /* ------------------------------------------------------------------ */
+  --radius-sm: 4px;       /* tags, inputs' inner parts */
+  --radius-md: 8px;       /* buttons, inputs, option rows, banners */
+  --radius-lg: 12px;      /* cards, dialogs, toasts */
+  --radius-pill: 999px;   /* status badge */
+
+  --border-width: 1px;          /* decorative dividers, card edges */
+  --border-width-control: 2px;  /* inputs, secondary buttons, option rows, stepper, flag tags */
+  --border-width-accent: 4px;   /* banner left edge */
+  --border-width-attention: 6px;/* attention (needs acknowledgement) left edge on tablet cards */
+
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+
+  --shadow-raised: 0 1px 2px rgb(24 24 27 / 0.08), 0 1px 3px rgb(24 24 27 / 0.06);  /* cards */
+  --shadow-overlay: 0 8px 24px rgb(24 24 27 / 0.18);                               /* dialogs, toasts */
+
+  /* Layering */
+  --z-banner: 10;
+  --z-toast: 20;
+  --z-dialog: 30;
+
+  /* ------------------------------------------------------------------ */
+  /* 8. MOTION                                                           */
+  /* ------------------------------------------------------------------ */
+  --duration-fast: 120ms;    /* hover, press colour changes */
+  --duration-base: 200ms;    /* toast/banner enter, dialog open */
+  --duration-slow: 320ms;    /* attention highlight fade-in */
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --spinner-duration: 900ms; /* one spinner rotation */
+
+  /* ------------------------------------------------------------------ */
+  /* 9. TIMING (product values from the order contract, for UI behaviour) */
+  /* ------------------------------------------------------------------ */
+  --toast-duration: 6000ms;          /* plain confirmation toast stays at least this long */
+  --countdown-low-threshold-undo: 3; /* seconds left at which the undo bar switches to fill-low */
+}
+
+/* ==================================================================== */
+/* COUNTER TABLET: larger type and targets for standing, glancing,       */
+/* arm's-length use with possibly wet hands. Only sizes change.          */
+/* ==================================================================== */
+:root[data-device="tablet"] {
+  --type-caption-size: 1rem;       /* 16px. Never below 16 px on tablet. */
+  --type-body-size: 1.125rem;      /* 18px */
+  --type-label-size: 1.125rem;     /* 18px */
+  --type-title-size: 1.5rem;       /* 24px: first name, card title */
+  --type-heading-size: 1.75rem;    /* 28px */
+  --type-display-size: 2.5rem;     /* 40px: order number on an order card */
+
+  --space-page-margin: var(--space-5);
+  --space-card-padding: var(--space-5);
+  --space-target-gap: var(--space-4); /* 16px between adjacent targets: fewer mis-taps with wet fingers */
+  --layout-grid-gap: var(--space-5);
+
+  --target-min: 56px;              /* tablet minimum target */
+  --control-height: 60px;          /* tablet buttons and controls */
+  --icon-size: 1.5rem;             /* 24px */
+  --icon-size-status: 1.5rem;      /* 24px */
+  --status-badge-min-height: 2.5rem; /* 40px */
+  --tag-min-height: 2.25rem;         /* 36px */
+  --countdown-bar-height: 0.375rem;  /* 6px */
+  --spinner-size: 1.5rem;
+}
+
+/* ==================================================================== */
+/* REDUCED MOTION: no movement, colour changes are instant, spinners    */
+/* stop rotating (they pulse opacity in steps instead; see components). */
+/* ==================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --spinner-duration: 0ms;
+  }
+}
