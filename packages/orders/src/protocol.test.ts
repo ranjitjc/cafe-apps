@@ -121,6 +121,21 @@ describe('sync protocol schemas', () => {
     ).toBe(false);
   });
 
+  it('accepts the dev connection actions and an error that names its request', () => {
+    const dev = (action: unknown) =>
+      parseClientMessage({ type: 'dev', requestId: 'd1', action }).ok;
+    expect(dev({ type: 'drop_connections', target: 'baristas', refuseReconnectMs: 30_000 })).toBe(
+      true,
+    );
+    expect(dev({ type: 'drop_connections', target: 'self' })).toBe(true);
+    expect(dev({ type: 'restore_connections' })).toBe(true);
+    expect(dev({ type: 'drop_connections', target: 'everyone' })).toBe(false);
+    expect(
+      parseServerMessage({ type: 'error', code: 'not_allowed', message: 'x', requestId: 'd1' }).ok,
+    ).toBe(true);
+    expect(parseServerMessage({ type: 'error', code: 'not_allowed', message: 'x' }).ok).toBe(true);
+  });
+
   it('reconnectDelay backs off with jitter and a cap', () => {
     expect(reconnectDelay(0, () => 1)).toBe(500);
     expect(reconnectDelay(3, () => 1)).toBe(4000);

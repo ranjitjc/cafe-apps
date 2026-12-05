@@ -302,6 +302,18 @@ export const devSchema = z.object({
         .max(24 * 3600_000),
     }),
     z.object({ type: z.literal('reset_clock') }),
+    /**
+     * Close sockets from the server side ('self' = the sender's connection, by clientId), and
+     * optionally refuse their reconnects for a while (the hello is answered by a close with
+     * code 4001). Lets the ?dev panel reach the offline and "Reconnecting…" states.
+     */
+    z.object({
+      type: z.literal('drop_connections'),
+      target: z.enum(['self', 'customers', 'baristas', 'all']),
+      refuseReconnectMs: z.number().int().nonnegative().max(3600_000).optional(),
+    }),
+    /** End any reconnect refusal early. */
+    z.object({ type: z.literal('restore_connections') }),
   ]),
 });
 
@@ -410,6 +422,8 @@ export const errorSchema = z.object({
   type: z.literal('error'),
   code: z.enum(['bad_message', 'protocol_mismatch', 'not_allowed', 'server_error']),
   message: z.string(),
+  /** Set when the refused message carried a requestId, so the client can settle that request. */
+  requestId: requestId.optional(),
 });
 
 export const pongSchema = z.object({ type: z.literal('pong'), at: z.number(), serverTime: iso });
