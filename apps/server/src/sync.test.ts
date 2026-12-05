@@ -511,6 +511,17 @@ describe('§4.3 system events -> both sides', () => {
     await tablet.request(barista(c.order.id, 'start_making', 'received'));
     await tablet.request(barista(c.order.id, 'mark_ready', 'being_made'));
     await tablet.request(barista(c.order.id, 'mark_picked_up', 'ready'));
+    // a has an unacknowledged swap: the sweep clears it (Phase 5 clarification of §5.4).
+    await markUnavailable({ kind: 'menu_item', menuItemId: 'almond_croissant' });
+    await phone.request(
+      customer(a.access, {
+        type: 'choose_swap',
+        itemId: item(a.order, 'almond_croissant').id,
+        menuItemId: 'banana_bread',
+        optionIds: [],
+      }),
+    );
+    expect((await agree(server, phone, tablet, a.order.id)).changesToCheck).toHaveLength(1);
     await advance(tablet, 7 * 60 * MIN); // 17:00, closing
     const va = await agree(server, phone, tablet, a.order.id);
     const vb = await agree(server, other, tablet, b.order.id);

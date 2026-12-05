@@ -68,7 +68,7 @@ Needs Node.js 22 (`.nvmrc`; `nvm use`) and pnpm 12 (`corepack enable`).
 ```sh
 pnpm install          # once
 cp .env.example .env  # once; placeholders only, never commit .env
-pnpm dev              # phone http://localhost:5173, tablet http://localhost:5174, server (Phase 5 step 2)
+pnpm dev              # phone http://localhost:5173, tablet http://localhost:5174, server ws://localhost:8787/ws
 pnpm test             # unit tests (Vitest, Testing Library, axe), token drift and Tailwind token checks
 pnpm typecheck
 pnpm lint             # ESLint + Prettier
@@ -78,13 +78,15 @@ pnpm tokens           # regenerate packages/design-system/src/tokens/ from docs/
 
 To try the apps from a real phone or tablet on the same network, run `pnpm --filter @kirks/phone dev:lan` (or `@kirks/tablet`) and set `HOST=0.0.0.0` for the server.
 
+The server keeps orders in SQLite at `apps/server/data/orders.db` (gitignored; delete the file to start empty). Web push is off until you run `pnpm --filter @kirks/server vapid` and paste the printed lines into `.env`. `DEV_TOOLS=1` lets the apps' `?dev` panel fail the next payment, move the server clock and drop connections. Server details, env vars and the protocol: [`docs/build/order-ahead.md`](docs/build/order-ahead.md) §4 and §9.
+
 | Folder | What it is |
 | --- | --- |
 | `packages/orders` | The one orders package: types, the order state machine, all wording, the sync protocol |
 | `packages/design-system` | Design system 0.3.1 in code: generated tokens, the token-only Tailwind theme, React components and patterns |
 | `apps/phone` | Customer phone app (mobile website), Vite + React |
 | `apps/tablet` | Counter tablet app (full screen in the browser), Vite + React |
-| `apps/server` | Local order server: WebSockets (`ws`), SQLite (`node:sqlite`), stubbed payment, web push |
+| `apps/server` | Local order server: WebSockets (`ws`), SQLite (`node:sqlite`), scheduler, stubbed payment, web push |
 
 ## Adding a new agent
 
