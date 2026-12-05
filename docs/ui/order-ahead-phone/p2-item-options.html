@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P2 Item options · order-ahead-phone UI preview</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<header class="pv-header">
+  <p class="caption"><a href="index.html">All order-ahead phone screens</a></p>
+  <h1>P2 Item options (add, edit and swap modes)</h1>
+  <dl class="pv-meta">
+    <dt>Feature</dt><dd>order-ahead-phone</dd>
+    <dt>Screen</dt><dd>P2 Item options. A sub-page with a back action (not a dialog). Swap mode is opened from <a href="p6s-swap-picker.html">P6-S Swap picker</a>.</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (Phase 4, revision 2026-12-04e) §4.3, F1, copy deck §5.2; spec <code>features/order-ahead-phone.md</code> "P2"</dd>
+    <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
+    <dt>Back action</dt><dd>App header, quiet button as link, visible text "Back" (<code>common.back</code>). Accessible name by mode: add mode "Back to menu" (P2-1 to P2-5, P2-7); edit mode "Back to basket" (P2-6); swap mode "Back to swaps" (P2-8, P2-9, P2-11). P2-11 Back goes to the swap picker (P6-S, "Back to swaps"), as F1 says; the phone flow (2026-12-04e) P2-11 row says the same ("Back: P6-S"), so the flow and this design agree, with no correction pending (Phase 4 decision).</dd>
+    <dt>Frames</dt><dd>390 × 844 px phone. Option chooser rows are the whole tap target (48 px tall).</dd>
+    <dt>Assumptions</dt>
+    <dd><ul>
+      <li>Sample option groups ("Size", "Milk", "Extras") and option names are placeholder menu data (CoS Q2).</li>
+      <li>Option price differences shown as "+£0.50" (option secondary text, components.md §3); format follows A9 and needs confirming.</li>
+      <li>The live price (unit price × quantity) is shown as plain text in the sticky bar above the main button, with no label (the flow gives none).</li>
+    </ul></dd>
+    <dt>Proposed additions</dt><dd>None. The checkbox tick is Lucide <code>check</code> (in the system since 0.3.0, decision 7), drawn in <code>--color-text-on-fill</code> on a <code>--color-selected-border</code> fill.</dd>
+  </dl>
+</header>
+
+<main>
+<section class="pv-section" aria-labelledby="s-add">
+  <h2 id="s-add">Add and edit modes</h2>
+  <div class="pv-frames">
+
+    <!-- P2-1 -->
+    <article class="pv-frame" aria-labelledby="f-p2-1">
+      <h3 id="f-p2-1"><span class="pv-id">P2-1</span> Default (add)</h3>
+      <div class="phone phone--viewport">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="app-main">
+          <h1 class="t-heading">Latte</h1>
+          <fieldset class="fieldset">
+            <legend class="legend">Size</legend>
+            <label class="option is-selected"><input type="radio" name="p2-1-size" checked><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Regular</span></span></span></label>
+            <label class="option"><input type="radio" name="p2-1-size"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Large</span></span></span><span class="option__price">+£0.50</span></label>
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="legend">Milk</legend>
+            <label class="option is-selected"><input type="radio" name="p2-1-milk" checked><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Whole milk</span></span></span></label>
+            <label class="option"><input type="radio" name="p2-1-milk"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Semi-skimmed milk</span></span></span></label>
+            <label class="option"><input type="radio" name="p2-1-milk"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Oat milk</span></span></span><span class="option__price">+£0.40</span></label>
+            <label class="option"><input type="radio" name="p2-1-milk"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Soya milk</span></span></span><span class="option__price">+£0.40</span></label>
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="legend">Extras</legend>
+            <label class="option option--check"><input type="checkbox"><span class="option__ind"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span class="option__text"><span class="option__label"><span class="option__name">Extra shot</span></span></span><span class="option__price">+£0.60</span></label>
+            <label class="option option--check"><input type="checkbox"><span class="option__ind"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span class="option__text"><span class="option__label"><span class="option__name">Vanilla syrup</span></span></span><span class="option__price">+£0.50</span></label>
+          </fieldset>
+          <div class="field">
+            <span class="label" id="p2-1-qty">Quantity</span>
+            <div class="stepper" role="group" aria-labelledby="p2-1-qty">
+              <button type="button" class="stepper__btn" aria-label="Decrease quantity" aria-disabled="true" aria-describedby="p2-1-qty-min"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button>
+              <output class="stepper__value">1</output>
+              <button type="button" class="stepper__btn" aria-label="Increase quantity"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+            </div>
+            <p class="blocked-reason" id="p2-1-qty-min">The lowest quantity is 1.</p>
+          </div>
+        </div>
+        <div class="bottom-bar">
+          <p class="t-title num">£3.40</p>
+          <button type="button" class="btn btn--primary btn--full">Add to basket</button>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Components:</b> option chooser single choice (Size, Milk) and multiple choice (Extras), every group has a default (CoS Q2); quantity stepper; primary "Add to basket" in the sticky bar.</li>
+        <li>Quantity starts at 1, so "Decrease quantity" is already at its limit (P2-5 add-mode reason shown).</li>
+        <li>Price updates as options and quantity change (<code>--font-numeric</code>). Back: P1, nothing added. "Add to basket": P1-3.</li>
+      </ul>
+    </article>
+
+    <!-- P2-2 -->
+    <article class="pv-frame" aria-labelledby="f-p2-2">
+      <h3 id="f-p2-2"><span class="pv-id">P2-2</span> Option unavailable</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="app-main">
+          <h1 class="t-heading">Latte</h1>
+          <fieldset class="fieldset">
+            <legend class="legend">Milk</legend>
+            <label class="option is-selected"><input type="radio" name="p2-2-milk" checked><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Whole milk</span></span></span></label>
+            <label class="option"><input type="radio" name="p2-2-milk"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Semi-skimmed milk</span></span></span></label>
+            <label class="option"><input type="radio" name="p2-2-milk"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Oat milk</span></span></span><span class="option__price">+£0.40</span></label>
+            <label class="option is-blocked"><input type="radio" name="p2-2-milk" disabled aria-label="Soya milk, unavailable"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Soya milk</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span></span><span class="option__price">+£0.40</span></label>
+          </fieldset>
+          <p class="caption">Other groups, quantity and the sticky bar as P2-1.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Component:</b> option row "can't be chosen": <code>--color-surface-disabled</code> fill, name in <code>--color-text-disabled</code>, item-state tag <code>unavailable</code>. Input <code>disabled</code> with accessible name "Soya milk, unavailable".</li>
+        <li>Shown, not hidden (contract §2.5). Updates live while the screen is open.</li>
+      </ul>
+    </article>
+
+    <!-- P2-3 -->
+    <article class="pv-frame" aria-labelledby="f-p2-3">
+      <h3 id="f-p2-3"><span class="pv-id">P2-3</span> Chosen option became unavailable</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="app-main">
+          <h1 class="t-heading">Latte</h1>
+          <fieldset class="fieldset" aria-describedby="p2-3-moved">
+            <legend class="legend">Milk</legend>
+            <div class="banner banner--info" id="p2-3-moved" role="status">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
+              <div class="banner__body"><p>Oat milk isn't available right now, so we've chosen Whole milk instead.</p></div>
+            </div>
+            <label class="option is-selected"><input type="radio" name="p2-3-milk" checked><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Whole milk</span></span></span></label>
+            <label class="option"><input type="radio" name="p2-3-milk"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Semi-skimmed milk</span></span></span></label>
+            <label class="option is-blocked"><input type="radio" name="p2-3-milk" disabled aria-label="Oat milk, unavailable"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Oat milk</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span></span><span class="option__price">+£0.40</span></label>
+            <label class="option"><input type="radio" name="p2-3-milk"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Soya milk</span></span></span><span class="option__price">+£0.40</span></label>
+          </fieldset>
+          <p class="caption">Other groups and quantity as P2-1.</p>
+        </div>
+        <div class="bottom-bar">
+          <p class="t-title num">£3.40</p>
+          <button type="button" class="btn btn--primary btn--full">Add to basket</button>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Component:</b> option chooser with an inline Info banner directly under the group legend (components.md §3 "inline message").</li>
+        <li>Choice moved to the first available option (U9). Price updates (£3.80 → £3.40).</li>
+        <li><b>Announce (polite):</b> the banner text. Focus doesn't move.</li>
+      </ul>
+    </article>
+
+    <!-- P2-4 -->
+    <article class="pv-frame" aria-labelledby="f-p2-4">
+      <h3 id="f-p2-4"><span class="pv-id">P2-4</span> No option available in a group</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="app-main">
+          <h1 class="t-heading">Latte</h1>
+          <fieldset class="fieldset">
+            <legend class="legend">Milk</legend>
+            <label class="option is-blocked"><input type="radio" name="p2-4-milk" disabled aria-label="Whole milk, unavailable"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Whole milk</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span></span></label>
+            <label class="option is-blocked"><input type="radio" name="p2-4-milk" disabled aria-label="Semi-skimmed milk, unavailable"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Semi-skimmed milk</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span></span></label>
+            <label class="option is-blocked"><input type="radio" name="p2-4-milk" disabled aria-label="Oat milk, unavailable"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Oat milk</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span></span><span class="option__price">+£0.40</span></label>
+            <label class="option is-blocked"><input type="radio" name="p2-4-milk" disabled aria-label="Soya milk, unavailable"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Soya milk</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span></span><span class="option__price">+£0.40</span></label>
+          </fieldset>
+          <p class="caption">Other groups and quantity as P2-1.</p>
+        </div>
+        <div class="bottom-bar">
+          <p class="t-title num">£3.40</p>
+          <button type="button" class="btn btn--primary btn--full" aria-disabled="true" aria-describedby="p2-4-reason">Add to basket</button>
+          <p class="blocked-reason" id="p2-4-reason">Sorry, there's no milk available right now.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Pattern:</b> blocked controls (patterns.md §15). Primary <code>aria-disabled</code>, still focusable; reason under it, linked with <code>aria-describedby</code>. {option group} in lower case ("milk").</li>
+        <li>Way out: back to P1.</li>
+      </ul>
+    </article>
+
+    <!-- P2-5 -->
+    <article class="pv-frame" aria-labelledby="f-p2-5">
+      <h3 id="f-p2-5"><span class="pv-id">P2-5</span> Quantity limits (at 10, add mode)</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="app-main">
+          <h1 class="t-heading">Latte</h1>
+          <p class="caption">Option groups as P2-1.</p>
+          <div class="field">
+            <span class="label" id="p2-5-qty">Quantity</span>
+            <div class="stepper" role="group" aria-labelledby="p2-5-qty">
+              <button type="button" class="stepper__btn" aria-label="Decrease quantity"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button>
+              <output class="stepper__value">10</output>
+              <button type="button" class="stepper__btn" aria-label="Increase quantity" aria-disabled="true" aria-describedby="p2-5-qty-max"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+            </div>
+            <p class="blocked-reason" id="p2-5-qty-max">You can order up to 10 of each item.</p>
+          </div>
+        </div>
+        <div class="bottom-bar">
+          <p class="t-title num">£34.00</p>
+          <button type="button" class="btn btn--primary btn--full">Add to basket</button>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>At 10, "Increase quantity" is <code>aria-disabled</code> with its reason. At 1, "Decrease quantity" shows "The lowest quantity is 1." (see <a class="pv-link" href="#f-p2-1">P2-1</a>), or the edit-mode text (see <a class="pv-link" href="#f-p2-6">P2-6</a>).</li>
+        <li><b>Announce (polite):</b> "Quantity 10" after each change.</li>
+      </ul>
+    </article>
+
+    <!-- P2-6 -->
+    <article class="pv-frame" aria-labelledby="f-p2-6">
+      <h3 id="f-p2-6"><span class="pv-id">P2-6</span> Edit (quantity lowered to 1)</h3>
+      <div class="phone phone--viewport">
+        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to basket">Back</a></header>
+        <div class="app-main">
+          <h1 class="t-heading">Latte</h1>
+          <fieldset class="fieldset">
+            <legend class="legend">Size</legend>
+            <label class="option is-selected"><input type="radio" name="p2-6-size" checked><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Regular</span></span></span></label>
+            <label class="option"><input type="radio" name="p2-6-size"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Large</span></span></span><span class="option__price">+£0.50</span></label>
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="legend">Milk</legend>
+            <label class="option"><input type="radio" name="p2-6-milk"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Whole milk</span></span></span></label>
+            <label class="option"><input type="radio" name="p2-6-milk"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Semi-skimmed milk</span></span></span></label>
+            <label class="option is-selected"><input type="radio" name="p2-6-milk" checked><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Oat milk</span></span></span><span class="option__price">+£0.40</span></label>
+            <label class="option"><input type="radio" name="p2-6-milk"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Soya milk</span></span></span><span class="option__price">+£0.40</span></label>
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="legend">Extras</legend>
+            <label class="option option--check"><input type="checkbox"><span class="option__ind"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span class="option__text"><span class="option__label"><span class="option__name">Extra shot</span></span></span><span class="option__price">+£0.60</span></label>
+            <label class="option option--check is-selected"><input type="checkbox" checked><span class="option__ind"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span class="option__text"><span class="option__label"><span class="option__name">Vanilla syrup</span></span></span><span class="option__price">+£0.50</span></label>
+          </fieldset>
+          <div class="field">
+            <span class="label" id="p2-6-qty">Quantity</span>
+            <div class="stepper" role="group" aria-labelledby="p2-6-qty">
+              <button type="button" class="stepper__btn" aria-label="Decrease quantity" aria-disabled="true" aria-describedby="p2-6-qty-min"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button>
+              <output class="stepper__value">1</output>
+              <button type="button" class="stepper__btn" aria-label="Increase quantity"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+            </div>
+            <p class="blocked-reason" id="p2-6-qty-min">The lowest quantity is 1. To take it out, remove it from your basket.</p>
+          </div>
+        </div>
+        <div class="bottom-bar">
+          <p class="t-title num">£4.30</p>
+          <button type="button" class="btn btn--primary btn--full">Update item</button>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Opened by "Change" on P3 with the basket item's choices. Primary is "Update item". Back: P3, unchanged.</li>
+        <li>Also shows the P2-5 edit-mode reason at quantity 1.</li>
+      </ul>
+    </article>
+
+    <!-- P2-7 -->
+    <article class="pv-frame" aria-labelledby="f-p2-7">
+      <h3 id="f-p2-7"><span class="pv-id">P2-7</span> Menu item became unavailable while open</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="app-main">
+          <div class="stack-2">
+            <h1 class="t-heading">Latte</h1>
+            <p><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></p>
+          </div>
+          <div class="banner banner--warning" id="p2-7-msg" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+            <div class="banner__body"><p>Sorry, Latte isn't available right now.</p></div>
+          </div>
+          <p class="caption">Option groups and quantity as P2-1 (still visible).</p>
+        </div>
+        <div class="bottom-bar">
+          <button type="button" class="btn btn--primary btn--full" aria-disabled="true" aria-describedby="p2-7-msg">Add to basket</button>
+          <a class="btn btn--secondary btn--full" href="p1-menu.html#f-p1-4">Back to menu</a>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Components:</b> item-state tag <code>unavailable</code> under the heading; inline Warning banner; primary blocked (the banner is its reason, via <code>aria-describedby</code>); secondary as link "Back to menu".</li>
+        <li>Edit mode: primary is "Update item" and the link is "Back to basket" (to P3-4).</li>
+        <li><b>Announce (polite):</b> the banner text.</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<section class="pv-section" aria-labelledby="s-swap">
+  <h2 id="s-swap">Swap mode (from P6-S1)</h2>
+  <div class="pv-frames">
+
+    <!-- P2-8 -->
+    <article class="pv-frame" aria-labelledby="f-p2-8">
+      <h3 id="f-p2-8"><span class="pv-id">P2-8</span> Default (swap)</h3>
+      <div class="phone phone--viewport">
+        <header class="app-header"><a class="btn btn--quiet" href="p6s-swap-picker.html#f-p6-s1" aria-label="Back to swaps">Back</a></header>
+        <div class="app-main">
+          <div class="stack-2">
+            <h1 class="t-heading">Swap for Flat white</h1>
+            <p class="num" role="timer">Choose within 3 min or we'll refund it.</p>
+          </div>
+          <p class="t-label">2 x, the same as your order</p>
+          <fieldset class="fieldset">
+            <legend class="legend">Size</legend>
+            <label class="option is-selected"><input type="radio" name="p2-8-size" checked><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Regular</span></span></span></label>
+            <label class="option"><input type="radio" name="p2-8-size"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Large</span></span></span><span class="option__price">+£0.50</span></label>
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="legend">Milk</legend>
+            <label class="option is-selected"><input type="radio" name="p2-8-milk" checked><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Whole milk</span></span></span></label>
+            <label class="option"><input type="radio" name="p2-8-milk"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Semi-skimmed milk</span></span></span></label>
+            <label class="option"><input type="radio" name="p2-8-milk"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Oat milk</span></span></span><span class="option__price">+£0.40</span></label>
+            <label class="option is-blocked"><input type="radio" name="p2-8-milk" disabled aria-label="Soya milk, unavailable"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Soya milk</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span></span><span class="option__price">+£0.40</span></label>
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend class="legend">Extras</legend>
+            <label class="option option--check is-blocked"><input type="checkbox" disabled aria-describedby="p2-8-shot"><span class="option__ind"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span class="option__text"><span class="option__label"><span class="option__name">Extra shot</span></span><span class="option__sub" id="p2-8-shot">Costs more than your original item</span></span><span class="option__price">+£0.60</span></label>
+            <label class="option option--check"><input type="checkbox"><span class="option__ind"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span class="option__text"><span class="option__label"><span class="option__name">Vanilla syrup</span></span></span><span class="option__price">+£0.50</span></label>
+          </fieldset>
+        </div>
+        <div class="bottom-bar">
+          <p>We'll refund the difference of <span class="num">£1.00</span>.</p>
+          <button type="button" class="btn btn--primary btn--full">Swap for Flat white</button>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Sample: original item 2 x Latte, Regular, Oat milk, paid £3.80 each. Flat white Regular, Whole milk = £3.30 each, so the difference is (£3.80 − £3.30) × 2 = £1.00.</li>
+        <li>Quantity is text, no stepper. Options that would push the unit price above £3.80 can't be chosen and show the reason (Extra shot: £3.90). The set of blocked options updates as choices change. Unavailable options can't be chosen.</li>
+        <li>The item's own time-left line stays visible (countdown, customer per item, <code>role="timer"</code>, not announced per minute).</li>
+        <li>The difference line shows only when above zero. Heading and primary share "Swap for {menu item}".</li>
+      </ul>
+    </article>
+
+    <!-- P2-9 / P6-13 -->
+    <article class="pv-frame" aria-labelledby="f-p2-9">
+      <h3 id="f-p2-9"><span class="pv-id">P2-9</span><span class="pv-id">P6-13</span> Swap in progress</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p6s-swap-picker.html#f-p6-s1" aria-label="Back to swaps">Back</a></header>
+        <div class="app-main">
+          <div class="stack-2">
+            <h1 class="t-heading">Swap for Flat white</h1>
+            <p class="num" role="timer">Choose within 3 min or we'll refund it.</p>
+          </div>
+          <p class="caption">Options as P2-8, locked while the request is in flight.</p>
+        </div>
+        <div class="bottom-bar">
+          <p>We'll refund the difference of <span class="num">£1.00</span>.</p>
+          <button type="button" class="btn btn--primary btn--full is-loading" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>Swapping…</button>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Primary loading state: copy-deck label "Swapping…", same width, repeat taps ignored (§5.7). Keeps focus.</li>
+        <li><b>Announce (polite):</b> "Swapping…" once. Result: P6-14 (success), P6-18 / P2-10, or P6-26 / P2-12.</li>
+        <li>P6-13 in the inventory is this same state ("See P2-9"), so it is designed here only.</li>
+      </ul>
+    </article>
+
+    <!-- P2-10 -->
+    <article class="pv-frame" aria-labelledby="f-p2-10">
+      <h3 id="f-p2-10"><span class="pv-id">P2-10</span> Window ended / already refunded</h3>
+      <div class="pv-transition">
+        <p><b>No screen of its own.</b> Swap mode closes back to the order page, which shows <a href="p6-order-page.html#f-p6-17">P6-17</a> (system refunded the item) or <a href="p6-order-page.html#f-p6-18">P6-18</a> ("We've already refunded {item}.").</p>
+        <p><b>Focus:</b> moves to that banner on P6.</p>
+      </div>
+    </article>
+
+    <!-- P2-11 -->
+    <article class="pv-frame" aria-labelledby="f-p2-11">
+      <h3 id="f-p2-11"><span class="pv-id">P2-11</span> Offline (swap mode)</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p6s-swap-picker.html#f-p6-s5" aria-label="Back to swaps">Back</a></header>
+        <div class="page-banners page-banners--sticky">
+          <div class="banner banner--offline" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:16</span>.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <div class="stack-2">
+            <h1 class="t-heading">Swap for Flat white</h1>
+            <p class="num" role="timer">Choose within 3 min or we'll refund it.</p>
+            <p class="notice__offline">You're offline, so this time may be out of date.</p>
+          </div>
+          <p class="caption">Options as P2-8 (can still be looked at).</p>
+        </div>
+        <div class="bottom-bar">
+          <p>We'll refund the difference of <span class="num">£1.00</span>.</p>
+          <button type="button" class="btn btn--primary btn--full" aria-disabled="true" aria-describedby="p2-11-reason">Swap for Flat white</button>
+          <p class="blocked-reason" id="p2-11-reason">You can choose a swap once you're back online.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Offline banner + primary blocked with its reason. Back action as every swap-mode frame: "Back", accessible name "Back to swaps" (flow F1), to the swap picker with the Offline banner still showing (<a href="p6s-swap-picker.html#f-p6-s5">P6-S5</a>). Back goes to P6-S ("Back to swaps"), not P6; the phone flow (2026-12-04e) says the same, so the flow and this design agree, with no correction pending.</li>
+        <li>The time-left line keeps counting locally, with the offline note from P6-N1a (same countdown part as the notice).</li>
+      </ul>
+    </article>
+
+    <!-- P2-12 -->
+    <article class="pv-frame" aria-labelledby="f-p2-12">
+      <h3 id="f-p2-12"><span class="pv-id">P2-12</span> Order cancelled meanwhile</h3>
+      <div class="pv-transition">
+        <p><b>No screen of its own.</b> Swap mode closes back to the order page with the Error banner "This order was cancelled before your change went through." and then the Cancelled view: <a href="p6-order-page.html#f-p6-26">P6-26</a>.</p>
+        <p><b>Focus:</b> to the error banner. <b>Announce (assertive).</b></p>
+      </div>
+    </article>
+
+  </div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P6-S Swap picker · order-ahead-phone UI preview</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></symbol>
+</svg>
+
+<header class="pv-header">
+  <p class="caption"><a href="index.html">All order-ahead phone screens</a></p>
+  <h1>P6-S Swap picker (on P6)</h1>
+  <dl class="pv-meta">
+    <dt>Feature</dt><dd>order-ahead-phone</dd>
+    <dt>Screen</dt><dd>P6-S: a sub-page (not a dialog) opened by "Choose a swap" in a swap-or-refund notice. Choosing a row opens <a href="p2-item-options.html#f-p2-8">P2-8</a> (swap mode).</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (Phase 4, revision 2026-12-04e) §4.8 (P6-S1 to S5), F1, F36, copy deck §5.2; P6-S5 copy keys <code>conn.offline</code>, <code>blocked.swap_offline</code>, <code>blocked.refund_offline</code>, <code>countdown.offline</code>, <code>countdown.offline_ended</code>; spec <code>features/order-ahead-phone.md</code> "P6-S" (including row P6-S5, 0.3.1); patterns.md §11, §15 ("A blocked list"), §10 (connection); components.md §1 "A blocked link", §6 "Navigation row that can't be used".</dd>
+    <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
+    <dt>Frames</dt><dd>390 × 844 px phone.</dd>
+    <dt>Assumptions</dt><dd>Sample: swapping 2 x Latte paid at £3.80 each. Listed: available menu items whose lowest unit price is £3.80 or less, each with its price ("from {amount}" when options change the price, as on P1). Unavailable menu items and the unavailable item itself aren't listed. Back action: "Back" (<code>common.back</code>), accessible name "Back to Order {n}" (here "Back to Order 42").
+      <br><b>P6-S5:</b> sample last updated 10:16. Blocked rows and reason placement follow Design Systems' 0.3.1 decisions (components.md §6; patterns.md §15), no longer assumptions.</dd>
+    <dt>Proposed additions</dt><dd>None.</dd>
+  </dl>
+</header>
+
+<main>
+<section class="pv-section" aria-labelledby="s-states">
+  <h2 id="s-states">States</h2>
+  <div class="pv-frames">
+
+    <!-- S1 -->
+    <article class="pv-frame" aria-labelledby="f-p6-s1">
+      <h3 id="f-p6-s1"><span class="pv-id">P6-S1</span> List</h3>
+      <div class="phone phone--viewport">
+        <header class="app-header"><a class="btn btn--quiet" href="p6-order-page.html#f-p6-11" aria-label="Back to Order 42">Back</a></header>
+        <div class="app-main">
+          <div class="stack-2">
+            <h1 class="t-heading" tabindex="-1">Choose a swap for Latte</h1>
+            <p>You can choose anything that costs the same or less. We'll refund any difference.</p>
+            <p class="num" role="timer">Choose within 4 min or we'll refund it.</p>
+          </div>
+          <ul class="rows">
+            <li><a class="row" href="p2-item-options.html#f-p2-8"><span class="row__main"><span class="row__title"><span class="row__name">Flat white</span></span><span class="row__sub">from <span class="num">£3.30</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Cappuccino</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Americano</span></span><span class="row__sub">from <span class="num">£2.90</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">English breakfast tea</span></span></span><span class="row__price">£2.50</span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Hot chocolate</span></span><span class="row__sub">from <span class="num">£3.20</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Almond croissant</span></span></span><span class="row__price">£3.20</span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+            <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Banana bread</span></span></span><span class="row__price">£3.00</span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Components:</b> heading, hint, the item's own time-left line (minutes countdown, customer per item, <code>role="timer"</code>), navigation rows (name, price). Not an option chooser: a row opens P2-8.</li>
+        <li>Back: P6.</li>
+      </ul>
+    </article>
+
+    <!-- S2 -->
+    <article class="pv-frame" aria-labelledby="f-p6-s2">
+      <h3 id="f-p6-s2"><span class="pv-id">P6-S2</span> No swaps available</h3>
+      <div class="phone phone--viewport">
+        <header class="app-header"><a class="btn btn--quiet" href="p6-order-page.html#f-p6-11" aria-label="Back to Order 42">Back</a></header>
+        <div class="app-main">
+          <div class="stack-2">
+            <h1 class="t-heading" tabindex="-1">Choose a swap for Latte</h1>
+            <p>You can choose anything that costs the same or less. We'll refund any difference.</p>
+            <p class="num" role="timer">Choose within 4 min or we'll refund it.</p>
+          </div>
+          <div class="empty">
+            <p class="empty__title">There's nothing available to swap at this price.</p>
+            <button type="button" class="btn btn--secondary" aria-label="Refund this item, Latte">Refund this item</button>
+          </div>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Empty state with the refund choice right there: secondary "Refund this item" (accessible name "Refund this item, {item}", here "Refund this item, Latte": it starts with the visible text, WCAG 2.5.3, QA #1). Tapping it returns to P6 in P6-15 ("Refunding…").</li>
+      </ul>
+    </article>
+
+    <!-- S3 -->
+    <article class="pv-frame" aria-labelledby="f-p6-s3">
+      <h3 id="f-p6-s3"><span class="pv-id">P6-S3</span> Loading</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p6-order-page.html#f-p6-11" aria-label="Back to Order 42">Back</a></header>
+        <div class="app-main">
+          <div class="stack-2">
+            <h1 class="t-heading" tabindex="-1">Choose a swap for Latte</h1>
+            <p class="num" role="timer">Choose within 4 min or we'll refund it.</p>
+          </div>
+          <div class="loading-block"><span class="spinner" aria-hidden="true"></span><p>Loading swaps…</p></div>
+        </div>
+      </div>
+      <ul class="pv-notes"><li>Block loading indicator where the list will be; back still works. The time-left line stays visible.</li></ul>
+    </article>
+
+    <!-- S4 -->
+    <article class="pv-frame" aria-labelledby="f-p6-s4">
+      <h3 id="f-p6-s4"><span class="pv-id">P6-S4</span> Window ended or order cancelled while open</h3>
+      <div class="pv-transition">
+        <p><b>The picker closes</b> and P6 shows <a href="p6-order-page.html#f-p6-17">P6-17</a> (system refunded the item), <a href="p6-order-page.html#f-p6-18">P6-18</a> (already refunded) or <a href="p6-order-page.html#f-p6-26">P6-26</a> (order cancelled first).</p>
+        <p><b>Focus:</b> to that banner on P6.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="pv-section" aria-labelledby="s-offline">
+  <h2 id="s-offline">Offline (P6-S5)</h2>
+  <div class="pv-frames">
+
+    <!-- S5: main case, list loaded -->
+    <article class="pv-frame" aria-labelledby="f-p6-s5">
+      <h3 id="f-p6-s5"><span class="pv-id">P6-S5</span> Offline: list loaded, items blocked</h3>
+      <div class="phone phone--viewport">
+        <header class="app-header"><a class="btn btn--quiet" href="p6-order-page.html#f-p6-n1a" aria-label="Back to Order 42">Back</a></header>
+        <div class="page-banners page-banners--sticky">
+          <div class="banner banner--offline" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:16</span>.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <div class="stack-2">
+            <h1 class="t-heading" tabindex="-1">Choose a swap for Latte</h1>
+            <p>You can choose anything that costs the same or less. We'll refund any difference.</p>
+            <p class="num" role="timer">Choose within 3 min or we'll refund it.</p>
+            <p class="notice__offline">You're offline, so this time may be out of date.</p>
+          </div>
+          <p class="blocked-reason" id="p6-s5-reason">You can choose a swap once you're back online.</p>
+          <ul class="rows">
+            <li><a class="row" role="link" aria-disabled="true" tabindex="0" aria-describedby="p6-s5-reason"><span class="row__main"><span class="row__title"><span class="row__name">Flat white</span></span><span class="row__sub">from <span class="num">£3.30</span></span></span></a></li>
+            <li><a class="row" role="link" aria-disabled="true" tabindex="0" aria-describedby="p6-s5-reason"><span class="row__main"><span class="row__title"><span class="row__name">Cappuccino</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span></a></li>
+            <li><a class="row" role="link" aria-disabled="true" tabindex="0" aria-describedby="p6-s5-reason"><span class="row__main"><span class="row__title"><span class="row__name">Americano</span></span><span class="row__sub">from <span class="num">£2.90</span></span></span></a></li>
+            <li><a class="row" role="link" aria-disabled="true" tabindex="0" aria-describedby="p6-s5-reason"><span class="row__main"><span class="row__title"><span class="row__name">English breakfast tea</span></span></span><span class="row__price">£2.50</span></a></li>
+            <li><a class="row" role="link" aria-disabled="true" tabindex="0" aria-describedby="p6-s5-reason"><span class="row__main"><span class="row__title"><span class="row__name">Hot chocolate</span></span><span class="row__sub">from <span class="num">£3.20</span></span></span></a></li>
+            <li><a class="row" role="link" aria-disabled="true" tabindex="0" aria-describedby="p6-s5-reason"><span class="row__main"><span class="row__title"><span class="row__name">Almond croissant</span></span></span><span class="row__price">£3.20</span></a></li>
+            <li><a class="row" role="link" aria-disabled="true" tabindex="0" aria-describedby="p6-s5-reason"><span class="row__main"><span class="row__title"><span class="row__name">Banana bread</span></span></span><span class="row__price">£3.00</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Trigger:</b> the connection drops while P6-S1 is open. (The picker can't be opened while offline: "Choose a swap" is blocked on P6-N1.)</li>
+        <li><b>Offline notice:</b> the P6-N1 page-level offline banner, sticky, under the app header (as P2-11). <b>Announce (polite)</b>: the banner is <code>role="status"</code>. <b>Focus doesn't move.</b> The blocked reason is not announced separately (patterns.md §15).</li>
+        <li><b>List:</b> stays exactly as last loaded (same rows, same prices) so the customer can still look. Every row is blocked: a blocked link (no <code>href</code>, <code>role="link"</code>, <code>aria-disabled="true"</code>, <code>tabindex="0"</code>), so it stays in the tab order and activating it does nothing. Each row's <code>aria-describedby</code> points at the one reason, so a screen reader gives the row's name and price, its unavailable/dimmed state, then "You can choose a swap once you're back online." <b>Look</b> (components.md §6, "Navigation row that can't be used", 0.3.1): the unavailable row look without its tag: fill stays <code>--color-surface</code>, name, "from" price and price in <code>--color-text-muted</code> (7.72), no chevron, no hover. Not <code>--color-text-disabled</code>: the customer is meant to keep reading the list. When it unblocks, each row gets its <code>href</code> and chevron back in place.</li>
+        <li><b>Reason:</b> one visible reason for the whole list (patterns.md §15, one reason per action area), placed directly above the list (after the time-left line) so it is in view however long the list is (patterns.md §15, "A blocked list", 0.3.1).</li>
+        <li><b>Time left:</b> the role="timer" line keeps counting down locally from the window end (rounded up, never 0), with the P6-N1a offline note under it (<code>--type-caption-size</code>). When the local count ends, see <a class="pv-link" href="#f-p6-s5-ended">P6-S5 (time's up)</a>.</li>
+        <li><b>Back:</b> "Back", accessible name "Back to Order 42", goes to P6, which shows the offline order page (P6-N1; with the swap-or-refund notice and countdown, P6-N1a). Back is not blocked.</li>
+        <li><b>Back online:</b> see <a class="pv-link" href="#f-p6-s5-online">P6-S5 back online</a>.</li>
+      </ul>
+    </article>
+
+    <!-- S5 variant: was S2 -->
+    <article class="pv-frame" aria-labelledby="f-p6-s5-none">
+      <h3 id="f-p6-s5-none"><span class="pv-id">P6-S5</span> Offline, variant: was showing P6-S2 (nothing to swap)</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p6-order-page.html#f-p6-n1a" aria-label="Back to Order 42">Back</a></header>
+        <div class="page-banners page-banners--sticky">
+          <div class="banner banner--offline" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:16</span>.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <div class="stack-2">
+            <h1 class="t-heading" tabindex="-1">Choose a swap for Latte</h1>
+            <p>You can choose anything that costs the same or less. We'll refund any difference.</p>
+            <p class="num" role="timer">Choose within 3 min or we'll refund it.</p>
+            <p class="notice__offline">You're offline, so this time may be out of date.</p>
+          </div>
+          <div class="empty">
+            <p class="empty__title">There's nothing available to swap at this price.</p>
+            <button type="button" class="btn btn--secondary" aria-disabled="true" aria-label="Refund this item, Latte" aria-describedby="p6-s5-none-reason">Refund this item</button>
+            <p class="blocked-reason" id="p6-s5-none-reason">You can refund once you're back online.</p>
+          </div>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>As P6-S2, with the offline banner and the offline time note. "Refund this item" (accessible name "Refund this item, Latte") is <code>aria-disabled</code>, still focusable, in the button's "can't be used" look, with its own reason directly under it (<code>blocked.refund_offline</code>, not <code>blocked.swap_offline</code>: it names only the action this state allows).</li>
+        <li>Announce and focus as the main P6-S5 frame. Back online: the list refreshes and may now show P6-S1 or stay P6-S2.</li>
+      </ul>
+    </article>
+
+    <!-- S5 variant: was S3 -->
+    <article class="pv-frame" aria-labelledby="f-p6-s5-loading">
+      <h3 id="f-p6-s5-loading"><span class="pv-id">P6-S5</span> Offline, variant: list hadn't loaded (was P6-S3)</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p6-order-page.html#f-p6-n1a" aria-label="Back to Order 42">Back</a></header>
+        <div class="page-banners page-banners--sticky">
+          <div class="banner banner--offline" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:16</span>.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <div class="stack-2">
+            <h1 class="t-heading" tabindex="-1">Choose a swap for Latte</h1>
+            <p class="num" role="timer">Choose within 3 min or we'll refund it.</p>
+            <p class="notice__offline">You're offline, so this time may be out of date.</p>
+          </div>
+          <p class="blocked-reason">You can choose a swap once you're back online.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>As P6-S3, but the offline banner shows and the reason replaces "Loading swaps…" and its spinner, in the same place (where the list will be). No rows, so nothing is blocked and the reason describes no control (no <code>id</code> / <code>aria-describedby</code> needed). The hint is not shown, matching P6-S3.</li>
+        <li>Announce and focus as the main P6-S5 frame. Back online: the list loads (P6-S3) and then shows P6-S1 or P6-S2.</li>
+      </ul>
+    </article>
+
+    <!-- S5: time's up while offline -->
+    <article class="pv-frame" aria-labelledby="f-p6-s5-ended">
+      <h3 id="f-p6-s5-ended"><span class="pv-id">P6-S5</span> Offline, local count ended (time's up)</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p6-order-page.html#f-p6-n1a" aria-label="Back to Order 42">Back</a></header>
+        <div class="page-banners page-banners--sticky">
+          <div class="banner banner--offline" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:16</span>.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <div class="stack-2">
+            <h1 class="t-heading" tabindex="-1">Choose a swap for Latte</h1>
+            <p>You can choose anything that costs the same or less. We'll refund any difference.</p>
+            <p>Time's up. We'll show what happened when you're back online.</p>
+          </div>
+          <p class="blocked-reason" id="p6-s5-ended-reason">You can choose a swap once you're back online.</p>
+          <ul class="rows">
+            <li><a class="row" role="link" aria-disabled="true" tabindex="0" aria-describedby="p6-s5-ended-reason"><span class="row__main"><span class="row__title"><span class="row__name">Flat white</span></span><span class="row__sub">from <span class="num">£3.30</span></span></span></a></li>
+            <li><a class="row" role="link" aria-disabled="true" tabindex="0" aria-describedby="p6-s5-ended-reason"><span class="row__main"><span class="row__title"><span class="row__name">Americano</span></span><span class="row__sub">from <span class="num">£2.90</span></span></span></a></li>
+          </ul>
+          <p class="caption">Cropped: rows as the main P6-S5 frame.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Applies to the main case and both variants. "Time's up. We'll show what happened when you're back online." (<code>countdown.offline_ended</code>) <b>replaces</b> the time-left line and its offline note, as on P6-N1a. It never claims a refund. It is plain text, not a timer.</li>
+        <li>The picker stays open and the rows stay blocked with the same reason; focus doesn't move and nothing extra is announced. On reconnect the server's result applies (normally P6-S4).</li>
+      </ul>
+    </article>
+
+    <!-- S5: back online -->
+    <article class="pv-frame" aria-labelledby="f-p6-s5-online">
+      <h3 id="f-p6-s5-online"><span class="pv-id">P6-S5</span> Back online</h3>
+      <div class="pv-transition">
+        <p><b>The banner and the reason go</b> and the list refreshes (availability and prices) in place, showing <a href="#f-p6-s1">P6-S1</a> (rows usable again, <code>href</code> and chevron restored, text back to default colours) or <a href="#f-p6-s2">P6-S2</a> ("Refund this item" usable). If the list hadn't loaded, <a href="#f-p6-s3">P6-S3</a> shows first.</p>
+        <p>If the item's window ended or the order was cancelled meanwhile, <a href="#f-p6-s4">P6-S4</a> applies: the picker closes and P6 shows the result.</p>
+        <p><b>Focus on back online</b> (flow.md P6-S5, revision 2026-12-04e): if the control that had focus is still on screen after the refresh (the same menu item, even if it has moved in the list, or Back), focus stays on it. If it's gone (that menu item is no longer listed, the list changed between P6-S1 and P6-S2, "Refund this item" went away, or the list had not loaded), focus moves to the "Choose a swap for {item}" heading. Moving focus adds no announcement of its own; only the polite back-online announcement is made (section 6, item 4). If P6-S4 applies, focus moves to the message on P6 (section 6, item 6).</p>
+        <p><b>Build:</b> match menu items by identity, not position, when deciding whether the focused row is still on screen. The heading has <code>tabindex="-1"</code> in every picker state (P6-S1, S2, S3 and all P6-S5 frames): focusable from script, not in the tab order.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+</main>
+</body>
+</html>

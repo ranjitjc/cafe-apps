@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P4 Pickup time · order-ahead-phone UI preview</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-door-closed" viewBox="0 0 24 24"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"/><path d="M2 20h20"/><path d="M14 12v.01"/></symbol>
+</svg>
+
+<header class="pv-header">
+  <p class="caption"><a href="index.html">All order-ahead phone screens</a></p>
+  <h1>P4 Pickup time</h1>
+  <dl class="pv-meta">
+    <dt>Feature</dt><dd>order-ahead-phone</dd>
+    <dt>Screen</dt><dd>P4 Pickup time: "ASAP" or "Later today" with a time in 15-minute steps.</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (Phase 4, revision 2026-12-04e) §4.5, F1, copy deck §5.2; spec <code>features/order-ahead-phone.md</code> "P4"</dd>
+    <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
+    <dt>Frames</dt><dd>390 × 844 px phone. The time list is a native <code>&lt;select&gt;</code>, so the phone's own picker opens; the frame shows it closed.</dd>
+    <dt>Form</dt><dd>Every frame wraps the choices (fieldset and time select) and "Continue" in one <code>&lt;form&gt;</code>; "Continue" is a primary <code>&lt;button type="submit"&gt;</code>, so the P4-3 and P4-5 checks run on submit (Design Systems decision 2). The form uses <code>display: contents</code> in the preview so the sticky bottom bar keeps its place; Build can structure the layout as it likes as long as the button stays inside the form.</dd>
+    <dt>Assumptions</dt><dd>Sample clock: now 10:08, last pickup 16:30 (30 minutes before a sample 17:00 close, A1 unconfirmed). The select's empty first option has no text (no copy needed). Back action: "Back" (<code>common.back</code>), accessible name "Back to basket".</dd>
+    <dt>Proposed additions</dt><dd>None.</dd>
+  </dl>
+</header>
+
+<main>
+<section class="pv-section" aria-labelledby="s-states">
+  <h2 id="s-states">States</h2>
+  <div class="pv-frames">
+
+    <!-- P4-1 -->
+    <article class="pv-frame" aria-labelledby="f-p4-1">
+      <h3 id="f-p4-1"><span class="pv-id">P4-1</span> Default</h3>
+      <div class="phone phone--viewport">
+        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to basket">Back</a></header>
+        <form class="form-contents">
+        <div class="app-main">
+          <fieldset class="fieldset">
+            <legend class="legend"><h1 class="t-heading">When will you pick up?</h1></legend>
+            <label class="option is-selected"><input type="radio" name="p4-1" checked><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">ASAP</span></span></span></label>
+            <label class="option"><input type="radio" name="p4-1"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Later today</span></span></span></label>
+          </fieldset>
+        </div>
+        <div class="bottom-bar">
+          <button type="submit" class="btn btn--primary btn--full">Continue</button>
+        </div>
+        </form>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Component:</b> option chooser, single choice; ASAP chosen by default. The page heading is the group's legend, so the question names the group: markup <code>&lt;legend&gt;&lt;h1 class="t-heading"&gt;When will you pick up?&lt;/h1&gt;&lt;/legend&gt;</code> in every P4 frame (QA #11, WCAG 1.3.1 / 2.4.6), so the screen has its <code>&lt;h1&gt;</code> and the radio group keeps its name.</li>
+        <li>"Continue": P5 (after the phone re-checks the time). Back: P3, choice kept.</li>
+      </ul>
+    </article>
+
+    <!-- P4-2 -->
+    <article class="pv-frame" aria-labelledby="f-p4-2">
+      <h3 id="f-p4-2"><span class="pv-id">P4-2</span> Later today chosen</h3>
+      <div class="phone phone--viewport">
+        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to basket">Back</a></header>
+        <form class="form-contents">
+        <div class="app-main">
+          <fieldset class="fieldset">
+            <legend class="legend"><h1 class="t-heading">When will you pick up?</h1></legend>
+            <label class="option"><input type="radio" name="p4-2"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">ASAP</span></span></span></label>
+            <label class="option is-selected"><input type="radio" name="p4-2" checked><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Later today</span></span></span></label>
+          </fieldset>
+          <div class="field">
+            <label class="label" for="p4-2-time">Pickup time</label>
+            <div class="select-wrap">
+              <select class="select num" id="p4-2-time">
+                <option value=""></option>
+                <option>10:30</option><option>10:45</option><option>11:00</option><option>11:15</option>
+                <option>12:15</option><option selected>12:30</option><option>12:45</option>
+                <option>16:15</option><option>16:30</option>
+              </select>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-bar">
+          <button type="submit" class="btn btn--primary btn--full">Continue</button>
+        </div>
+        </form>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Component:</b> dropdown (native select) labelled "Pickup time", shown under the choice once "Later today" is chosen. Options "{time}" from 15 minutes from now (10:30, rounded to the next 15-minute step) to the last pickup time (16:30); the sample list is shortened.</li>
+      </ul>
+    </article>
+
+    <!-- P4-3 -->
+    <article class="pv-frame" aria-labelledby="f-p4-3">
+      <h3 id="f-p4-3"><span class="pv-id">P4-3</span> No time chosen</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to basket">Back</a></header>
+        <form class="form-contents">
+        <div class="app-main">
+          <fieldset class="fieldset">
+            <legend class="legend"><h1 class="t-heading">When will you pick up?</h1></legend>
+            <p class="field-error" id="p4-3-err"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Choose a pickup time.</p>
+            <label class="option"><input type="radio" name="p4-3"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">ASAP</span></span></span></label>
+            <label class="option is-selected"><input type="radio" name="p4-3" checked><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Later today</span></span></span></label>
+          </fieldset>
+          <div class="field">
+            <label class="label" for="p4-3-time">Pickup time</label>
+            <div class="select-wrap">
+              <select class="select num" id="p4-3-time" aria-invalid="true" aria-describedby="p4-3-err">
+                <option value="" selected></option><option>10:30</option><option>10:45</option>
+              </select>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-bar">
+          <button type="submit" class="btn btn--primary btn--full">Continue</button>
+        </div>
+        </form>
+      </div>
+      <ul class="pv-notes">
+        <li>Option chooser error under the legend; the select gets the error edge and <code>aria-invalid</code>. <b>Focus</b> moves to the select (spec P4-3).</li>
+        <li>"Continue" stays usable (patterns.md §2): the customer can fix this on this screen.</li>
+      </ul>
+    </article>
+
+    <!-- P4-4 -->
+    <article class="pv-frame" aria-labelledby="f-p4-4">
+      <h3 id="f-p4-4"><span class="pv-id">P4-4</span> No later times left today</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to basket">Back</a></header>
+        <form class="form-contents">
+        <div class="app-main">
+          <fieldset class="fieldset">
+            <legend class="legend"><h1 class="t-heading">When will you pick up?</h1></legend>
+            <label class="option is-selected"><input type="radio" name="p4-4" checked><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">ASAP</span></span></span></label>
+            <label class="option is-blocked"><input type="radio" name="p4-4" disabled aria-describedby="p4-4-reason"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Later today</span></span><span class="option__sub" id="p4-4-reason">There are no later pickup times left today.</span></span></label>
+          </fieldset>
+        </div>
+        <div class="bottom-bar">
+          <button type="submit" class="btn btn--primary btn--full">Continue</button>
+        </div>
+        </form>
+      </div>
+      <ul class="pv-notes">
+        <li>"Later today" can't be chosen: disabled fill, reason as secondary text in <code>--color-text-muted</code> (6.09 on the disabled fill), linked to the input.</li>
+      </ul>
+    </article>
+
+    <!-- P4-5 -->
+    <article class="pv-frame" aria-labelledby="f-p4-5">
+      <h3 id="f-p4-5"><span class="pv-id">P4-5</span> Chosen time no longer valid (phone check)</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to basket">Back</a></header>
+        <form class="form-contents">
+        <div class="app-main">
+          <fieldset class="fieldset">
+            <legend class="legend"><h1 class="t-heading">When will you pick up?</h1></legend>
+            <label class="option"><input type="radio" name="p4-5"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">ASAP</span></span></span></label>
+            <label class="option is-selected"><input type="radio" name="p4-5" checked><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Later today</span></span></span></label>
+          </fieldset>
+          <div class="field">
+            <label class="label" for="p4-5-time">Pickup time</label>
+            <div class="select-wrap">
+              <select class="select num" id="p4-5-time" aria-invalid="true" aria-describedby="p4-5-err">
+                <option value="" selected></option><option>10:45</option><option>11:00</option>
+              </select>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
+            </div>
+            <p class="field-error" id="p4-5-err"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span><span class="num">10:30</span> isn't available any more. Choose another pickup time.</span></p>
+          </div>
+        </div>
+        <div class="bottom-bar">
+          <button type="submit" class="btn btn--primary btn--full">Continue</button>
+        </div>
+        </form>
+      </div>
+      <ul class="pv-notes">
+        <li>Field error on the select; the time is cleared and the list starts at the next valid time. Checked on "Continue", on returning to P4 and on "Pay and place order" (P5-3 sends them here). Focus to the select.</li>
+      </ul>
+    </article>
+
+    <!-- P4-6 -->
+    <article class="pv-frame" aria-labelledby="f-p4-6">
+      <h3 id="f-p4-6"><span class="pv-id">P4-6</span> Back, R4</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to basket">Back</a></header>
+        <div class="page-banners">
+          <div class="banner banner--warning" role="alert" tabindex="-1">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+            <div class="banner__body"><p><span class="num">12:30</span> isn't available any more. Choose another pickup time. You haven't been charged.</p></div>
+          </div>
+        </div>
+        <form class="form-contents">
+        <div class="app-main">
+          <fieldset class="fieldset">
+            <legend class="legend"><h1 class="t-heading">When will you pick up?</h1></legend>
+            <label class="option"><input type="radio" name="p4-6"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">ASAP</span></span></span></label>
+            <label class="option is-selected"><input type="radio" name="p4-6" checked><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Later today</span></span></span></label>
+          </fieldset>
+          <div class="field">
+            <label class="label" for="p4-6-time">Pickup time</label>
+            <div class="select-wrap">
+              <select class="select num" id="p4-6-time">
+                <option value="" selected></option><option>12:45</option><option>13:00</option>
+              </select>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-bar">
+          <button type="submit" class="btn btn--primary btn--full">Continue</button>
+        </div>
+        </form>
+      </div>
+      <ul class="pv-notes">
+        <li>Warning banner at the top (refused before payment, not charged). Time cleared. <b>Focus</b> to the banner; <b>announce (assertive)</b>.</li>
+        <li>Then choose, "Continue", and pay again with a new checkout attempt key.</li>
+      </ul>
+    </article>
+
+    <!-- P4-7 -->
+    <article class="pv-frame" aria-labelledby="f-p4-7">
+      <h3 id="f-p4-7"><span class="pv-id">P4-7</span> Closed</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to basket">Back</a></header>
+        <div class="page-banners page-banners--sticky">
+          <div class="banner banner--closed" role="status" id="p4-7-closed">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-door-closed"/></svg>
+            <div class="banner__body"><p>We're closed. Ordering ahead opens at <span class="num">07:30</span>.</p></div>
+          </div>
+        </div>
+        <form class="form-contents">
+        <div class="app-main">
+          <fieldset class="fieldset">
+            <legend class="legend"><h1 class="t-heading">When will you pick up?</h1></legend>
+            <label class="option is-selected"><input type="radio" name="p4-7" checked><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">ASAP</span></span></span></label>
+            <label class="option is-blocked"><input type="radio" name="p4-7" disabled aria-describedby="p4-7-closed"><span class="option__ind"></span><span class="option__text"><span class="option__label"><span class="option__name">Later today</span></span></span></label>
+          </fieldset>
+        </div>
+        <div class="bottom-bar">
+          <button type="submit" class="btn btn--primary btn--full">Continue</button>
+        </div>
+        </form>
+      </div>
+      <ul class="pv-notes">
+        <li>P0-1 above. Times can't be chosen: "Later today" is in the can't-be-chosen look, and the Closed banner (<code>id="p4-7-closed"</code>) is its reason via <code>aria-describedby</code>. No new string (UX answer P5; spec P4-7 exception to "reason next to the control").</li>
+        <li>"Continue" still works so the customer can review P5 (where paying is blocked, P5-8).</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+</main>
+</body>
+</html>

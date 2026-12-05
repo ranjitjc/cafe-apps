@@ -1,6 +1,6 @@
 # Patterns
 
-Version 0.2.0. Recurring combinations of [components](./components.md) for order-ahead. Tokens from [`tokens.css`](./tokens.css); foundations in [`README.md`](./README.md). Patterns say which parts to use and how; they don't lay out screens (UI) or write copy (UX; fixed wording comes from the order contract and the UX copy decks, quoted exactly).
+Version 0.3.1. Recurring combinations of [components](./components.md) for order-ahead. Tokens from [`tokens.css`](./tokens.css); foundations in [`README.md`](./README.md). Patterns say which parts to use and how; they don't lay out screens (UI) or write copy (UX; fixed wording comes from the order contract and the UX copy decks, quoted exactly).
 
 1. [Page layouts](#1-page-layouts)
 2. [Forms and validation](#2-forms-and-validation)
@@ -31,6 +31,20 @@ Version 0.2.0. Recurring combinations of [components](./components.md) for order
 
 **Both:** one `<h1>` per screen (`--type-heading-size`); landmarks (`<header>`, `<main>`); a logical focus order that follows the reading order.
 
+**Sticky parts and focus (0.3.1, WCAG 2.4.11 Focus Not Obscured).** Recorded from the phone UI fix pass so the tablet and Build do the same. Every sticky or fixed part reserves its space on the scroll container with matching scroll padding, so a focused element scrolled into view is never hidden behind it:
+
+| Sticky part | Edge | Reserve |
+| --- | --- | --- |
+| App header (when sticky) and the page-level banner strip (offline, reconnecting, closed, paused, sound off; phone: one ordering banner) | top | `scroll-padding-top` = their combined height |
+| Bottom bar (phone primary action, "Basket ({count})") | bottom | `scroll-padding-bottom` = its height including the bottom safe area (`env(safe-area-inset-bottom)`) |
+| Toast, while shown | bottom (phone: above the bottom bar) | added to `scroll-padding-bottom` |
+
+- Add `--focus-ring-width` plus `--focus-ring-offset` to each reserve, so the focus ring is not clipped either.
+- **Build measures the heights at runtime** (they change with text size, banner text, the number of lines, the safe area and whether a toast is showing) and updates the scroll padding when they change. These are runtime values, not design tokens: nothing is added to `tokens.css`. Previews may estimate them from tokens.
+- Applies to the page scroll container and to any inner scroll area that sits under a sticky part. The content-padding rule above (content not hidden behind the sticky bar) still applies; scroll padding covers keyboard and screen-reader focus moves as well.
+
+**Large text (0.3.1, WCAG 1.4.4 Resize Text).** Layouts must hold at 200% text: lines and rows wrap, nothing is cut off or overlaps. Status badges, flag tags, item-state tags and cue tags wrap **inside their own box** with the icon at the start, aligned to the first line (components.md §8, "Badges, tags and flags wrap"); a row holding a title and a tag lets the tag drop to the next line.
+
 ---
 
 ## 2. Forms and validation
@@ -48,12 +62,13 @@ Version 0.2.0. Recurring combinations of [components](./components.md) for order
 
 **Uses:** text in the content column, optional [button](./components.md#1-button).
 
-For: an empty basket (P3-3), nothing available on the menu (P1-6), no orders (T1 Empty), nothing to make now (T1 "Empty now, Later today has orders"), no finished orders (T4 Empty), an empty status group on the tablet, order not found (P6-0c).
+For: an empty basket (P3-3), nothing available on the menu (P1-6), no orders (T1-3), nothing to make now (T1-4), no finished orders (T4-1), order not found (P6-0c).
 
-- Centred block, `--space-7` from the top on phone; inside a tablet group, top-aligned with `--space-5`.
+- Centred block, `--space-7` from the top.
 - A short title (`--type-title-size`), one line of explanation (`--color-text-muted`), and at most one action that gets the person going (secondary, as link when it navigates). Words from UX.
-- An empty tablet group stays visible with its heading, so the board's structure doesn't jump.
 - Not used for "can't load": that's the error state.
+
+**Empty status group on the tablet board is not an empty state (0.3.0, tablet T1-9).** When Received, Being made or Ready has no orders but another of them does, the group keeps its `<h2>` heading in its usual place and shows **nothing under it**: no title, no text, no action, no placeholder box. Its list is either omitted or an empty `<ul>` with no visible size beyond what keeps the column in place. Nothing is announced. When all three are empty, T1-3 or T1-4 applies instead. (0.2.0 listed "an empty status group" under this pattern; that is withdrawn.)
 
 ---
 
@@ -65,7 +80,7 @@ For: an empty basket (P3-3), nothing available on the menu (P1-6), no orders (T1
 | --- | --- |
 | An action the person tapped | Button loading state (UX in-progress label or "Updating…" for screen readers); repeat taps ignored; the result replaces it |
 | First load of a screen (P1-1, P6-0, P6-S3, T1 Loading, T5 Loading) | Block loading indicator with the UX text in the content area; keep the header and banners visible |
-| Refreshing data already on screen (P1-9, T1 Refreshing after reconnect) | Keep showing the current content; no spinner over it; actions stay blocked until the fetch completes (tablet) |
+| Refreshing data already on screen (P1-9, T1-6 Refreshing after reconnect) | Keep showing the current content; no spinner over it; actions stay blocked until the fetch completes (tablet, with `blocked.refreshing`, §9) |
 | Checking payment | See [checkout states](#10-checkout-states) |
 
 - Show the indicator only if the wait lasts longer than `--loading-show-delay`, to avoid flicker. Button loading states follow the same delay; the button ignores repeat taps from the first tap regardless.
@@ -84,7 +99,7 @@ For: an empty basket (P3-3), nothing available on the menu (P1-6), no orders (T1
 | Payment failed | Page-level on P5 | Error banner with the contract message, "Try again" (primary) and "Back to basket" (secondary) |
 | An action was refused because the order moved on (contract §5.8; too-late cancel §5.2; already refunded §5.1) | Phone: page-level on the order page, focus to it. Tablet: inline in the order card ([order card](./components.md#7-order-card) "Action refused") or page-level when the card has left the board | Error banner with the exact message; the screen shows the server's current state at the same time; no retry (the action is no longer allowed) |
 | An action failed (server error, tablet) | Inline in the order card, dialog or Menu screen | Error banner with the copy deck message and "Try again" (secondary) |
-| Can't load a screen, connected (P6-0b, T5 Load error) | Content area | Error banner with "Try again"; keep whatever was already on screen |
+| Can't load a screen, connected (P6-0b, T5-2) | Content area | Error banner with "Try again"; keep whatever was already on screen; `role="status"` (a load failure is not the result of an action, even when the person opened the screen) |
 | Can't load, offline on first load (P1-7, P6-0a, T1 Error first load offline) | Content area | Offline banner (no "Last updated"); retries automatically |
 | Server unreachable (contract §5.5), including the menu's first load (P1-8) | Page-level (P0-6), or in the content area on a first load (P1-8, with "Try again") | Offline banner with `conn.server_unreachable` "We can't take orders right now. Please try again in a few minutes." |
 
@@ -100,8 +115,8 @@ For: an empty basket (P3-3), nothing available on the menu (P1-6), no orders (T1
 
 | Message (exact) | Where | Tone |
 | --- | --- | --- |
-| "Thanks, we'll make {new item} instead." | Phone order page, page-level | Success, not dismissible (the flow gives no Close); stays until another outcome replaces it or the person leaves the page (README open question 6) |
-| "We've refunded {amount} for {item}." | Phone order page | Success, not dismissible (as above) |
+| "Thanks, we'll make {new item} instead." | Phone order page, page-level | Success, **dismissible** with "Close" (accessible name "Close message"); stays until closed, replaced by another outcome, or the person leaves the page (phone P6-14) |
+| "We've refunded {amount} for {item}." | Phone order page, page-level | Success, dismissible (as above; P6-16) |
 | "We didn't hear back, so we've refunded {amount} for {item}." | Phone order page | Info (the customer didn't act) |
 | "Order {n} was cancelled: {customer reason label}." | Phone order page, after reconnect, then the Cancelled view | Info |
 | "{quantity} x {menu item} added to your basket." / "{menu item} removed from your basket." | Phone P1 / P3 | No banner: the visible change plus a polite live-region announcement |
@@ -140,6 +155,7 @@ For: the barista's 10-second undo after "Start making" and "Mark ready" (contrac
 - Overtaken (B1 while the cancel confirm is open, C4, a system cancellation, T3 order now Ready or Cancelled): close the dialog and show the message in an error banner on the screen beneath; focus to it.
 - Offline while open (P6-C7): confirm blocked with its reason; dismiss still works.
 - "Make available" has no confirm: one tap, loading state, result toast (tablet flow §2.11).
+- Server error while confirming (T3-5, T6-5): the dialog stays; inline error banner with "Try again"; the confirm stays and does the same (components.md §10, "Error").
 
 ---
 
@@ -150,7 +166,8 @@ For: the barista's 10-second undo after "Start making" and "Mark ready" (contrac
 | Situation (contract) | Phone | Tablet |
 | --- | --- | --- |
 | Offline (§5.5) | Page-level offline banner, sticky, "You're offline. Last updated {time}."; order and pay actions blocked with reasons; content kept | Page-level offline banner, sticky, "Tablet offline. Last updated {time}. Orders may be out of date."; every order and menu action and "Got it" blocked with "Can't be used while the tablet is offline."; Undo removed |
-| Reconnecting (§5.5) | Same banner, text in place "Reconnecting…" with an inline loading indicator | Same; "Reconnecting…" shows with the banner |
+| Reconnecting (§5.5) | Same banner, text in place "Reconnecting…" with an inline loading indicator | Still offline and retrying: the offline line stays and "Reconnecting…" shows with it; blocked reason stays "Can't be used while the tablet is offline." |
+| Refreshing after reconnect (tablet T1-6, 0.3.0) | (phone: content refreshes in place, P1-9, P6-N3) | Connected, still fetching: the same offline banner **drops** the "Tablet offline. Last updated {time}. Orders may be out of date." line and keeps "Reconnecting…" with its loading indicator; the paused line, if shown, stays until the fetch finishes (S6). Every order and menu action and "Got it" stay blocked, with the reason **replaced in place** by "Can't be used until the tablet is back online." (`blocked.refreshing`). On T1, T2 and T5. When the fetch finishes: reasons go, then "Back online." or "Back online. Customers can order again." |
 | Offline, ordering paused (S5) | (phone sees the paused banner below) | Extra line inside the offline banner: "Customers can't order ahead until the tablet is back online." |
 | Back online (§5.5, S6) | Banner goes; content refreshes in place; changes announced once | Offline banner replaced by an info banner "Back online." or "Back online. Customers can order again.", cleared after `--banner-auto-clear-duration`; offline-time changes get their attention cues |
 | First load offline (§5.5) | Offline banner in the content area, no "Last updated", automatic retry | Same, with the copy deck's retry line |
@@ -199,9 +216,10 @@ Contract §5.1, B6, B8, C5, C6, S1.
 
 - **Customer (phone):** the label "Swap or refund needed" once; one notice per Unavailable item with its own time left, the 1-minute warning, and "Choose a swap" / "Refund this item" (both secondary). If the order is Received, "Cancel order" stays (secondary). The item row shows "Unavailable" (and "Swapped from {old item}" if it was swapped).
 - **Swap picker (P6-S1):** a sub-page with heading "Choose a swap for {item}", the hint, the item's time-left line, then navigation rows (name and price) that open P2 in swap mode. Empty: "There's nothing available to swap at this price." with "Refund this item".
+- **Swap picker offline (P6-S5, 0.3.1):** the page-level offline banner ("You're offline. Last updated {time}.") shows as on the order page; the list stays as last loaded, every row a [navigation row that can't be used](./components.md#6-list-row) tied to one reason, "You can choose a swap once you're back online." (`blocked.swap_offline`), shown next to the list ([§15](#15-blocked-controls)). On the empty case, "Refund this item" is blocked with "You can refund once you're back online." (`blocked.refund_offline`). The time-left line keeps counting with the offline note, then the time's-up line. Back still goes to the order page. Back online, the block lifts in place and the list refreshes.
 - **Swap mode (P2-8):** quantity shown as text, options above the price paid can't be chosen ("Costs more than your original item"), the difference line, primary "Swap for {menu item}" ("Swapping…" while loading).
 - **Barista (tablet):** the flag line "Swap or refund needed. Waiting for {first name} ({m} min left)."; each Unavailable item named in its own row; "Mark ready" blocked with "Can't mark ready until {first name} chooses a swap or refund."
-- **Offline:** both apps keep counting locally; the phone adds the offline note under each notice; when the local count ends, the phone shows "Time's up. We'll show what happened when you're back online." and the tablet "Time's up. Waiting to reconnect."; on reconnect the server's result replaces them.
+- **Offline:** both apps keep counting locally; the phone adds the offline note under each notice; when the local count ends, the phone shows "Time's up. We'll show what happened when you're back online." and the tablet's flag detail reads "Swap or refund needed. Waiting for {first name}" with "Time's up. Waiting to reconnect." as its next line (OC-38); on reconnect the server's result replaces them.
 - **Result:** the item tag changes (`swapped` with "Swapped from {old item}", or `item_refunded`), the flag goes when no item is Unavailable; the phone shows the outcome banner ([section 6](#6-success-and-outcome-messages)); the tablet card enters the change attention state.
 - **Conflict:** "We've already refunded {item}." error banner; system cancellation first: "This order was cancelled before your change went through." error banner, then the Cancelled view.
 
@@ -242,8 +260,8 @@ Countdowns are never announced per tick. Each change is announced once.
 
 **Uses:** [order card](./components.md#7-order-card), [list row](./components.md#6-list-row) (navigation row), [order status](./components.md#8-order-status) `compact`, [card](./components.md#5-card), [collapsible group](#16-collapsible-group), [empty state](#3-empty-state).
 
-- **Tablet board (T1):** one section per group (Received, Being made, Ready, Later today), each an `<h2>` and a `<ul>` of full order cards (money hidden). Sort order is the tablet flow's (§2.3). Nothing moves under a finger. An order's position is never the only way its status is shown.
-- **Later today (T1c):** a [collapsible group](#16-collapsible-group); collapsed it still shows "Later today ({count})", "Next start by {time}" and, when a card inside has a change, the "Check this order" cue tag.
+- **Tablet board (T1):** one section per group (Received, Being made, Ready, Later today), each an `<h2>` and a `<ul>` of full order cards (money hidden, timestamps shown in order-status slot 8). Each card opens T2 through its "Order {n}" open link ([order card](./components.md#7-order-card)). Sort order is the tablet flow's (§2.3). An empty Received, Being made or Ready group shows its heading only ([§3](#3-empty-state), T1-9). Nothing moves under a finger. An order's position is never the only way its status is shown.
+- **Later today (T1c):** a [collapsible group](#16-collapsible-group), **collapsed when the app loads** (T1c-1), then kept as the barista leaves it until the app is reloaded; collapsed it still shows "Later today ({count})", "Next start by {time}" and, when a card inside has a change, the "Check this order" cue tag.
 - **Finished today (T4):** order cards, summary variant (compact order status, barista reason, timestamp), most recent first, each a link to read-only T2.
 - **Phone "Your orders" panel (P7):** a [card](./components.md#5-card) at the top of P1 titled "Your order" (one) or "Your orders" (several), with a list of navigation rows; each row shows "Order {n}" and the compact order status (badge, plus the flag label and "Choose within {m} min" when Swap or refund needed applies); visible trailing text "View order" and the chevron; accessible name "View order {n}", with the row's status linked by `aria-describedby`. Open orders first, then an `<h3>` "Earlier today" and its rows. Offline: a caption "Last updated {time}" under the title. No panel when there are no orders.
 - Changes in place: when an order moves between groups, keep focus on it if it had focus (or on the next order), and announce the move.
@@ -259,7 +277,10 @@ For every place a flow says a control "can't be used" (phone flow §4 "Blocked c
 - The control stays visible and focusable (`aria-disabled="true"`), in the "can't be used" look.
 - The reason is visible text right next to it (phone: under; tablet: beside), `--type-body-size`, `--color-text-muted`, linked with `aria-describedby`. Words from the copy deck (`blocked.*`).
 - One reason may serve every blocked control in the same action area (an offline order card, the offline order page), and names only the actions the state allows (phone `blocked.order_offline`).
-- When the condition clears, the control becomes usable in place and the reason goes; no announcement needed unless UX lists one.
+- **A blocked list** (0.3.1, phone P6-S5 swap picker offline): one reason for the whole list, placed directly above the list's rows (after the time-left line) so it is seen before a long list, and linked from **every** row with `aria-describedby`. Each row is a [navigation row that can't be used](./components.md#6-list-row) (no `href`, `role="link"`, `aria-disabled`, still focusable, text kept readable in `--color-text-muted`). When the list unblocks and refreshes, focus stays on the focused control if it still exists (rows matched by item identity, not position); otherwise it moves to the list's heading (`tabindex="-1"`), with no extra announcement (phone flow 2026-12-04e, P6-S5).
+- When the condition clears, the control becomes usable in place and the reason goes; no announcement needed unless UX lists one. When one blocking condition gives way to another (tablet offline to refreshing, T1-6), the reason text is **replaced in place** under the same id, so `aria-describedby` keeps working.
+- **Exception: another action in the same area is in progress** (0.3.0). While one button in an action area is loading (a card's actions, a swap-or-refund notice, a dialog), the others are `aria-disabled` with **no written reason**: the loading button and its announced busy text are the reason, and the wait is short. They ignore taps at once, but take the "can't be used" look only once the wait passes `--loading-show-delay`, so a quick reply doesn't flash the area grey. If the result is unknown and the app re-checks first (tablet flow §2.15), the same rule holds until the check ends.
+- A blocked control drawn with the button's as-link option has no `href` while blocked (components.md §1, "A blocked link").
 
 ---
 
@@ -269,7 +290,8 @@ For every place a flow says a control "can't be used" (phone flow §4 "Blocked c
 
 For: the tablet's Later today group (T1c). Reuse it for any group that may be folded away but must keep its summary visible.
 
-- The heading contains one quiet button: leading icon `chevron-right` (collapsed) or `chevron-down` (expanded), label = the group label with count ("Later today ({count})"), `aria-expanded`, `aria-controls` the list. Target `--control-height` tall.
+- The heading contains one quiet button: leading icon `chevron-right` (collapsed) or `chevron-down` (expanded), label = the group label with count ("Later today ({count})"), `aria-expanded`, `aria-controls` the list. Target `--control-height` tall. The button's label takes the **heading's** type size (`--type-title-size` for an `<h2>` group heading) rather than `--type-label-size`, so the group heading reads like the other group headings (0.3.0).
+- **Initial state:** collapsed when the screen first loads; after that it keeps whatever the person chose for the session (until reload). Tablet T1c-1, T1c-2.
 - Directly under it, always visible: the summary line in `--type-body-size`, `--color-text` ("Next start by {time}"), and the "Check this order" cue tag when any order inside has a change waiting for "Got it".
 - Expanded: the list of order cards below. Collapsed: the list is hidden (`hidden`), not just visually.
 - Toggling never moves focus; under reduced motion it opens instantly.
@@ -297,7 +319,8 @@ The tablet flow's "message strip" (T1f) is **not a separate component**: each me
 
 | Message (exact) | Maps to | Placement | Clears |
 | --- | --- | --- | --- |
-| "{menu item} is unavailable. Customers can't order it." / "{option} is unavailable. Customers can't choose it." with "Make available" | Toast, with action (quiet "Make available", accessible name "Make {menu item} available" / "Make {option} available") | Bottom right | After `--toast-duration` (paused on focus); "Make available" is also on the Menu screen |
+| "{menu item} is unavailable. Customers can't order it." / "{option} is unavailable. Customers can't choose it." after **T3** (T1f-4) | Toast, with action (quiet "Make available", accessible name "Make available, {menu item}" / "Make available, {option}", 0.3.0) | Bottom right | After `--toast-duration` (paused on focus); "Make available" is also on the Menu screen |
+| The same message after **T6** (T6-4, on the Menu screen) | Toast, message only (the row's own "Make available" is on screen and has focus; components.md §11) | Bottom right | After `--toast-duration` |
 | "{menu item} is available again." / "{option} is available again." | Toast, message only | Bottom right | After `--toast-duration` |
 | "Order {n} moved to Finished today." | Toast, message only | Bottom right | After `--toast-duration` |
 | "Order {n} changed before your tap went through. It's now {status}." | Error banner | Inline in the order card if it is still on the board; else page-level under the header | On the barista's next action (on that card, or anywhere when page-level) |
@@ -308,3 +331,4 @@ The tablet flow's "message strip" (T1f) is **not a separate component**: each me
 
 - Undo never uses the strip (it lives on the card).
 - Errors never go in a toast.
+- Refusal and failure banners are **never cleared by a timer** (tablet flow §2.15, T1f-1, T1f-3): only by the barista's next action (on that card, or anywhere when page-level), a successful "Try again", or leaving the screen or dialog they belong to.

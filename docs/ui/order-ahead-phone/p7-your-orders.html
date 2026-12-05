@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P7 Your orders · order-ahead-phone UI preview</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
+<symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></symbol>
+</svg>
+
+<header class="pv-header">
+  <p class="caption"><a href="index.html">All order-ahead phone screens</a></p>
+  <h1>P7 Your orders (panel at the top of P1)</h1>
+  <dl class="pv-meta">
+    <dt>Feature</dt><dd>order-ahead-phone</dd>
+    <dt>Screen</dt><dd>P7: card at the top of <a href="p1-menu.html">P1 Menu</a> listing today's orders on this phone (A12). Each row is a navigation row with "Order {n}" and the order status <code>compact</code>, <code>audience="customer"</code> (slots 1, 2, 6 only).</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (Phase 4, revision 2026-12-04e) §4.13 and P6-11b; spec <code>features/order-ahead-phone.md</code> "P7"; patterns.md §14; components.md §8 (compact)</dd>
+    <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
+    <dt>Frames</dt><dd>390 px phone, cropped to the top of P1.</dd>
+    <dt>Assumptions</dt><dd>The panel sits directly under the "Menu" <code>&lt;h1&gt;</code> so headings stay in order (h1 Menu, h2 panel title, h3 "Earlier today", then h2 menu sections). Order numbers and statuses are sample data.</dd>
+    <dt>Proposed additions</dt><dd>None.</dd>
+  </dl>
+</header>
+
+<main>
+<section class="pv-section" aria-labelledby="s-states">
+  <h2 id="s-states">States</h2>
+  <div class="pv-frames">
+
+    <!-- P7-1 -->
+    <article class="pv-frame" aria-labelledby="f-p7-1">
+      <h3 id="f-p7-1"><span class="pv-id">P7-1</span> One order today</h3>
+      <div class="phone">
+        <div class="app-main">
+          <h1 class="t-heading">Menu</h1>
+          <section class="card" aria-labelledby="p7-1-t">
+            <h2 class="card__title" id="p7-1-t">Your order</h2>
+            <ul class="rows rows--plain">
+              <li><a class="row" href="p6-order-page.html#f-p6-4" aria-label="View order 42" aria-describedby="p7-1-s42">
+                <span class="row__main"><span class="row__title num">Order 42</span>
+                  <span class="os os--compact" id="p7-1-s42"><span class="badge badge--being_made" data-slot="1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></span></span>
+                <span class="row__trail">View order<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span>
+              </a></li>
+            </ul>
+          </section>
+          <p class="caption">Menu sections follow (as P1-2).</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Composition:</b> card titled "Your order" + navigation row. Visible "View order" and chevron; accessible name "View order 42", status linked with <code>aria-describedby</code>. The live status label updates in place.</li>
+      </ul>
+    </article>
+
+    <!-- P7-2 -->
+    <article class="pv-frame" aria-labelledby="f-p7-2">
+      <h3 id="f-p7-2"><span class="pv-id">P7-2</span> Several orders</h3>
+      <div class="phone">
+        <div class="app-main">
+          <h1 class="t-heading">Menu</h1>
+          <section class="card" aria-labelledby="p7-2-t">
+            <h2 class="card__title" id="p7-2-t">Your orders</h2>
+            <ul class="rows rows--plain">
+              <li><a class="row" href="p6-order-page.html#f-p6-1" aria-label="View order 57" aria-describedby="p7-2-s57">
+                <span class="row__main"><span class="row__title num">Order 57</span>
+                  <span class="os os--compact" id="p7-2-s57"><span class="badge badge--received" data-slot="1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></span></span>
+                <span class="row__trail">View order<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span>
+              </a></li>
+              <li><a class="row" href="p6-order-page.html#f-p6-4" aria-label="View order 42" aria-describedby="p7-2-s42">
+                <span class="row__main"><span class="row__title num">Order 42</span>
+                  <span class="os os--compact" id="p7-2-s42"><span class="badge badge--being_made" data-slot="1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></span></span>
+                <span class="row__trail">View order<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span>
+              </a></li>
+            </ul>
+            <h3 class="t-label">Earlier today</h3>
+            <ul class="rows rows--plain">
+              <li><a class="row" href="p6-order-page.html#f-p6-10" aria-label="View order 17" aria-describedby="p7-2-s17">
+                <span class="row__main"><span class="row__title num">Order 17</span>
+                  <span class="os os--compact" id="p7-2-s17"><span class="badge badge--picked_up" data-slot="1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Picked up</span></span></span>
+                <span class="row__trail">View order<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span>
+              </a></li>
+              <li><a class="row" href="p6-order-page.html#f-p6-22" aria-label="View order 9" aria-describedby="p7-2-s9">
+                <span class="row__main"><span class="row__title num">Order 9</span>
+                  <span class="os os--compact" id="p7-2-s9"><span class="badge badge--cancelled" data-slot="1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os__reason" data-slot="2">Cancelled by you</span></span></span>
+                <span class="row__trail">View order<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span>
+              </a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Title "Your orders". Open orders first, then the <code>&lt;h3&gt;</code> "Earlier today" with Picked up and Cancelled orders. Cancelled shows the reason label (compact slot 2).</li>
+      </ul>
+    </article>
+
+    <!-- P7-3 + P6-11b -->
+    <article class="pv-frame" aria-labelledby="f-p7-3">
+      <h3 id="f-p7-3"><span class="pv-id">P7-3</span><span class="pv-id">P6-11b</span> Needs action (order-level summary)</h3>
+      <div class="phone">
+        <div class="app-main">
+          <h1 class="t-heading">Menu</h1>
+          <section class="card" aria-labelledby="p7-3-t">
+            <h2 class="card__title" id="p7-3-t">Your order</h2>
+            <ul class="rows rows--plain">
+              <li><a class="row" href="p6-order-page.html#f-p6-11" aria-label="View order 42" aria-describedby="p7-3-s42">
+                <span class="row__main"><span class="row__title num">Order 42</span>
+                  <span class="os os--compact" id="p7-3-s42">
+                    <span class="badge badge--received" data-slot="1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span>
+                    <span class="flag" data-slot="6"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed</span>
+                    <span class="num" role="timer">Choose within 2 min</span>
+                  </span></span>
+                <span class="row__trail">View order<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span>
+              </a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Compact order status: badge + flag tag + the summary countdown "Choose within {m} min", where {m} is the window ending <b>soonest</b> across the order's Unavailable items (here Almond croissant, 2 min; Latte has 4). Updated each minute, not announced.</li>
+        <li>P6-11b exists only here; the order page shows per-item notices instead.</li>
+      </ul>
+    </article>
+
+    <!-- P7-4 -->
+    <article class="pv-frame" aria-labelledby="f-p7-4">
+      <h3 id="f-p7-4"><span class="pv-id">P7-4</span> Ready</h3>
+      <div class="phone">
+        <div class="app-main">
+          <h1 class="t-heading">Menu</h1>
+          <section class="card" aria-labelledby="p7-4-t">
+            <h2 class="card__title" id="p7-4-t">Your order</h2>
+            <ul class="rows rows--plain">
+              <li><a class="row" href="p6-order-page.html#f-p6-7" aria-label="View order 42" aria-describedby="p7-4-s42">
+                <span class="row__main"><span class="row__title num">Order 42</span>
+                  <span class="os os--compact" id="p7-4-s42"><span class="badge badge--ready" data-slot="1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></span></span>
+                <span class="row__trail">View order<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span>
+              </a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <ul class="pv-notes"><li>Badge <code>ready</code> only. The Ready highlight belongs to the order page (P6-7), not the compact variant.</li></ul>
+    </article>
+
+    <!-- P7-5 -->
+    <article class="pv-frame" aria-labelledby="f-p7-5">
+      <h3 id="f-p7-5"><span class="pv-id">P7-5</span> None</h3>
+      <div class="pv-transition">
+        <p><b>No panel.</b> P1 looks exactly like <a href="p1-menu.html#f-p1-2">P1-2</a>. Also what E6 shows (another browser, cleared data).</p>
+      </div>
+    </article>
+
+    <!-- P7-6 -->
+    <article class="pv-frame" aria-labelledby="f-p7-6">
+      <h3 id="f-p7-6"><span class="pv-id">P7-6</span> Offline</h3>
+      <div class="phone">
+        <div class="page-banners page-banners--sticky">
+          <div class="banner banner--offline" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:16</span>.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <h1 class="t-heading">Menu</h1>
+          <section class="card" aria-labelledby="p7-6-t">
+            <div class="stack-2">
+              <h2 class="card__title" id="p7-6-t">Your order</h2>
+              <p class="caption num">Last updated 10:16</p>
+            </div>
+            <ul class="rows rows--plain">
+              <li><a class="row" href="p6-order-page.html#f-p6-n1" aria-label="View order 42" aria-describedby="p7-6-s42">
+                <span class="row__main"><span class="row__title num">Order 42</span>
+                  <span class="os os--compact" id="p7-6-s42"><span class="badge badge--received" data-slot="1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></span></span>
+                <span class="row__trail">View order<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span>
+              </a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Caption "Last updated {time}" under the title (<code>--type-caption-size</code>, <code>--color-text-muted</code>); last known statuses. Rows still open P6 (in P6-N1). The page-level Offline banner (P0-4) shows as on any P1 screen.</li>
+      </ul>
+    </article>
+
+    <!-- P7-7 -->
+    <article class="pv-frame" aria-labelledby="f-p7-7">
+      <h3 id="f-p7-7"><span class="pv-id">P7-7</span> Order not found, or day ended</h3>
+      <div class="pv-transition">
+        <p><b>The row is removed quietly</b>, with no announcement. If it was the only row, the panel goes (P7-5); if one row remains, the title becomes "Your order" (P7-1).</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+</main>
+</body>
+</html>

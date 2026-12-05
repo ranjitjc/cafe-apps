@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P6-C Cancel confirmation · order-ahead-phone UI preview</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+<symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></symbol>
+</svg>
+
+<header class="pv-header">
+  <p class="caption"><a href="index.html">All order-ahead phone screens</a></p>
+  <h1>P6-C Cancel confirmation (on P6)</h1>
+  <dl class="pv-meta">
+    <dt>Feature</dt><dd>order-ahead-phone</dd>
+    <dt>Screen</dt><dd>P6-C: destructive confirm dialog opened by "Cancel order" on a Received order (<a href="p6-order-page.html#f-p6-1">P6-1</a>).</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (Phase 4, revision 2026-12-04e) §4.10; contract rev 4 §5.2; spec <code>features/order-ahead-phone.md</code> "P6-C"; components.md §10; patterns.md §8</dd>
+    <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
+    <dt>Frames</dt><dd>390 px phone, cropped. The dialog is drawn as <code>role="dialog" aria-modal="true"</code> inside the frame; Build uses native <code>&lt;dialog&gt;</code> with <code>showModal()</code>, focus trapped, Escape = "Keep order", background inert, scrim tap does <b>not</b> close.</dd>
+    <dt>Assumptions</dt><dd>The single copy string "Cancel order {n}? We'll refund {amount}." is the dialog title (the dialog has no separate body copy). Sample order 42, £10.80.</dd>
+    <dt>Proposed additions</dt><dd>None.</dd>
+  </dl>
+</header>
+
+<main>
+<section class="pv-section" aria-labelledby="s-states">
+  <h2 id="s-states">States</h2>
+  <div class="pv-frames">
+
+    <!-- C1 -->
+    <article class="pv-frame" aria-labelledby="f-p6-c1">
+      <h3 id="f-p6-c1"><span class="pv-id">P6-C1</span> Open</h3>
+      <div class="phone phone--viewport">
+        <div class="app-main inert-bg" inert>
+          <h1 class="t-display">Order 42</h1>
+          <p class="order-card__for">for Sam</p>
+          <p><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p>
+        </div>
+        <div class="scrim">
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="p6-c1-t">
+            <h2 class="dialog__title" id="p6-c1-t">Cancel order 42? We'll refund <span class="num">£10.80</span>.</h2>
+            <div class="dialog__actions">
+              <button type="button" class="btn btn--destructive btn--full">Cancel order</button>
+              <button type="button" class="btn btn--secondary btn--full">Keep order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Destructive confirm; actions stacked full width, confirm above dismiss, <code>--space-target-gap</code> apart. The destructive red is used only here.</li>
+        <li><b>Focus</b> on open: "Keep order". "Keep order" closes and returns focus to "Cancel order" on P6.</li>
+      </ul>
+    </article>
+
+    <!-- C2 -->
+    <article class="pv-frame" aria-labelledby="f-p6-c2">
+      <h3 id="f-p6-c2"><span class="pv-id">P6-C2</span> Cancelling</h3>
+      <div class="phone">
+        <div class="app-main inert-bg" inert>
+          <h1 class="t-display">Order 42</h1>
+          <p class="order-card__for">for Sam</p>
+          <p><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p>
+          <p class="caption">(order page behind)</p>
+        </div>
+        <div class="scrim">
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="p6-c2-t">
+            <h2 class="dialog__title" id="p6-c2-t">Cancel order 42? We'll refund <span class="num">£10.80</span>.</h2>
+            <div class="dialog__actions">
+              <button type="button" class="btn btn--destructive btn--full is-loading" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>Cancelling…</button>
+              <button type="button" class="btn btn--secondary btn--full" aria-disabled="true">Keep order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="pv-notes"><li>Destructive button loading with "Cancelling…", repeat taps ignored; "Keep order" blocked. Dialog stays open until the server answers. <b>Announce (polite):</b> "Cancelling…".</li></ul>
+    </article>
+
+    <!-- C3 -->
+    <article class="pv-frame" aria-labelledby="f-p6-c3">
+      <h3 id="f-p6-c3"><span class="pv-id">P6-C3</span> Success</h3>
+      <div class="pv-transition">
+        <p><b>The dialog closes and the order page shows <a href="p6-order-page.html#f-p6-22">P6-22</a></b> (Cancelled, Cancelled by you, Refund in progress then Refunded).</p>
+        <p><b>Focus:</b> the "Order 42" heading (the "Cancel order" trigger no longer exists). <b>Announce (assertive):</b> "Order 42, Cancelled, Cancelled by you."</p>
+      </div>
+    </article>
+
+    <!-- C4 -->
+    <article class="pv-frame" aria-labelledby="f-p6-c4">
+      <h3 id="f-p6-c4"><span class="pv-id">P6-C4</span> Too late (barista started while it was open)</h3>
+      <div class="phone">
+        <div class="page-banners">
+          <div class="banner banner--error" role="alert" tabindex="-1">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
+            <div class="banner__body"><p>We've already started making your order, so it can't be cancelled now. If you need help, talk to us at the counter.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-c4-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-c4-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head" data-slot="1"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></div>
+              <p class="os__desc" data-slot="3">Your order is being made now.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+            </div>
+            <p class="caption">Items and payment as P6-1. No "Cancel order".</p>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>The dialog closes by itself; Error banner on P6; status Being made. <b>Focus</b> to the banner; <b>announce (assertive)</b>. No retry.</li>
+      </ul>
+    </article>
+
+    <!-- C5 -->
+    <article class="pv-frame" aria-labelledby="f-p6-c5">
+      <h3 id="f-p6-c5"><span class="pv-id">P6-C5</span> Too late (crossed requests or out-of-date screen)</h3>
+      <div class="pv-transition">
+        <p><b>Looks like <a href="#f-p6-c4">P6-C4</a></b>: the dialog closes and the same Error banner shows, with focus on it. The status shown is whatever the order is now (Being made, Ready or Picked up), refreshed from the server.</p>
+      </div>
+    </article>
+
+    <!-- C6 -->
+    <article class="pv-frame" aria-labelledby="f-p6-c6">
+      <h3 id="f-p6-c6"><span class="pv-id">P6-C6</span> System cancellation got there first</h3>
+      <div class="pv-transition">
+        <p><b>The dialog closes and P6 shows <a href="p6-order-page.html#f-p6-26">P6-26</a></b>: Error banner "This order was cancelled before your change went through." (focus, assertive), then the Cancelled view.</p>
+      </div>
+    </article>
+
+    <!-- C7 -->
+    <article class="pv-frame" aria-labelledby="f-p6-c7">
+      <h3 id="f-p6-c7"><span class="pv-id">P6-C7</span> Offline</h3>
+      <div class="phone">
+        <div class="app-main inert-bg" inert>
+          <h1 class="t-display">Order 42</h1>
+          <p class="order-card__for">for Sam</p>
+          <p><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p>
+          <p class="caption">(order page behind, with its sticky Offline banner)</p>
+        </div>
+        <div class="scrim">
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="p6-c7-t">
+            <h2 class="dialog__title" id="p6-c7-t">Cancel order 42? We'll refund <span class="num">£10.80</span>.</h2>
+            <div class="banner banner--offline" role="status">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+              <div class="banner__body"><p>You're offline. Last updated <span class="num">10:16</span>.</p></div>
+            </div>
+            <div class="dialog__actions">
+              <button type="button" class="btn btn--destructive btn--full" aria-disabled="true" aria-describedby="p6-c7-reason">Cancel order</button>
+              <p class="blocked-reason" id="p6-c7-reason">You can cancel once you're back online.</p>
+              <button type="button" class="btn btn--secondary btn--full">Keep order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Inline Offline banner inside the dialog (dialog anatomy: optional inline banner) so the message is visible above the scrim. Confirm <code>aria-disabled</code> with its reason directly under it; "Keep order" still works.</li>
+      </ul>
+    </article>
+
+    <!-- C8 -->
+    <article class="pv-frame" aria-labelledby="f-p6-c8">
+      <h3 id="f-p6-c8"><span class="pv-id">P6-C8</span> Item marked unavailable while it's open</h3>
+      <div class="phone phone--viewport">
+        <div class="app-main inert-bg" inert>
+          <h1 class="t-display">Order 42</h1>
+          <p class="order-card__for">for Sam</p>
+          <div class="os">
+            <div class="os__head" data-slot="1"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></div>
+            <div class="os__flags" data-slot="6"><span class="flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed</span></div>
+            <div class="os__notices" data-slot="7">
+              <div class="banner banner--warning">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+                <div class="banner__body">
+                  <p>Sorry, Latte is unavailable. Choose a swap or a refund for it.</p>
+                  <p class="num" role="timer">Choose within 5 min or we'll refund it.</p>
+                  <div class="banner__actions"><span class="btn btn--secondary">Choose a swap</span><span class="btn btn--secondary">Refund this item</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scrim">
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="p6-c8-t">
+            <h2 class="dialog__title" id="p6-c8-t">Cancel order 42? We'll refund <span class="num">£10.80</span>.</h2>
+            <div class="dialog__actions">
+              <button type="button" class="btn btn--destructive btn--full">Cancel order</button>
+              <button type="button" class="btn btn--secondary btn--full">Keep order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>The dialog stays (cancelling is still allowed while Received). P6-11 appears behind it (inert) and is <b>announced (assertive)</b>: "Order 42, Received, Swap or refund needed." Focus stays in the dialog.</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+</main>
+</body>
+</html>
