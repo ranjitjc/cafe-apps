@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P6 Order page · order-ahead-phone UI preview</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
+<symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+<symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+<symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+<symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol>
+</svg>
+
+<header class="pv-header">
+  <p class="caption"><a href="index.html">All order-ahead phone screens</a></p>
+  <h1>P6 Order page ("Order {n}")</h1>
+  <dl class="pv-meta">
+    <dt>Feature</dt><dd>order-ahead-phone</dd>
+    <dt>Screen</dt><dd>P6 Order page: the live order. Order card <code>full</code> (money shown) holding the shared order-status component <code>full</code>, <code>audience="customer"</code>. Cancel confirmation and swap picker are separate files: <a href="p6c-cancel-confirmation.html">P6-C</a>, <a href="p6s-swap-picker.html">P6-S</a>.</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (Phase 4, revision 2026-12-04e) §4.7 to §4.12, §6; contract rev 4 §6 and its Phase 4 clarification; spec <code>features/order-ahead-phone.md</code> "P6"; components.md §7, §8</dd>
+    <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
+    <dt>Order-status slots</dt><dd>Every order-status block is marked up with <code>data-slot</code> 1 to 8 exactly as components.md §8 (1 badge, 2 reason, 3 description, 4 pickup, 5 ready-by, 6 flags, 7 notices, 8 timestamps), in that reading order. <b>Slot 5</b> (ready-by line) shows only while the status is Received or Being made: it is absent on Ready, Picked up and Cancelled, and comes back after Undo of Mark ready (P6-5). Slot 4 (pickup line) shows in every status. <b>Slot 8</b> holds every timestamp the order has ("Placed", "Ready", "Picked up", "Cancelled"), in time order, on one line that wraps, <code>--space-3</code> apart; no timestamp appears anywhere else on the card. Tick <label class="pv-toggle"><input type="checkbox" id="pv-slots"> Show order-status slots</label> to outline them for the cross-device check with the tablet designs.</dd>
+    <dt>Page order</dt><dd>Page-level outcome banners (one at a time) → order card (header, order status, items, money, actions) → notifications card (P6-N5 to N8) → one-time "saved on this phone" note (P6-N9). To keep frames short, the notifications card is drawn only in P6-1 and the P6-N frames; in a live page it is always present below the order card.</dd>
+    <dt>Deviations from the spec</dt><dd>None.</dd>
+    <dt>Assumptions</dt>
+    <dd><ul>
+      <li>Sample order 42 for Sam: 2 x Latte (Regular, Oat milk) £7.60 and 1 x Almond croissant £3.20, total £10.80; placed 10:12, ready around 10:22. Long first name sample: "Maximilian-Alexander". Swap sample: 2 x Flat white (Regular, Whole milk), difference refunded £1.00. Currency £, 24-hour times (A8, A9).</li>
+      <li>"Ready around {time}" and "Picked up {time}" etc. are read as clock times (A8).</li>
+    </ul></dd>
+    <dt>Live regions</dt><dd>Two visually hidden regions exist from page load: polite and assertive (components.md §12). Each frame's notes say what is announced and in which. Announcements give order number, status label, and reason or flag label (flow §6.4); descriptions are not read.</dd>
+    <dt>Proposed additions</dt><dd>None.</dd>
+  </dl>
+</header>
+
+<main id="pv-main">
+
+<!-- =========================================================== -->
+<section class="pv-section" aria-labelledby="s-load">
+  <h2 id="s-load">First load</h2>
+  <div class="pv-frames">
+
+    <article class="pv-frame" aria-labelledby="f-p6-0">
+      <h3 id="f-p6-0"><span class="pv-id">P6-0</span> First load</h3>
+      <div class="phone">
+        <div class="app-main">
+          <h1 class="t-display">Order 42</h1>
+          <div class="loading-block"><span class="spinner" aria-hidden="true"></span><p>Loading your order…</p></div>
+        </div>
+      </div>
+      <ul class="pv-notes"><li>Heading "Order {n}" if known (from the stored link or push), then the block loading indicator. Opened from E3, E4 or P7.</li></ul>
+    </article>
+
+    <article class="pv-frame" aria-labelledby="f-p6-0a">
+      <h3 id="f-p6-0a"><span class="pv-id">P6-0a</span> First load, offline</h3>
+      <div class="phone">
+        <div class="app-main">
+          <h1 class="t-display">Order 42</h1>
+          <div class="banner banner--offline" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+            <div class="banner__body"><p>Can't load your order. You're offline.</p></div>
+          </div>
+          <a class="btn btn--secondary btn--full" href="p1-menu.html#f-p1-2">Back to menu</a>
+        </div>
+      </div>
+      <ul class="pv-notes"><li>Offline banner in the content area, no "Last updated". Retries automatically. Secondary as link "Back to menu".</li></ul>
+    </article>
+
+    <article class="pv-frame" aria-labelledby="f-p6-0b">
+      <h3 id="f-p6-0b"><span class="pv-id">P6-0b</span> First load, server</h3>
+      <div class="phone">
+        <div class="app-main">
+          <h1 class="t-display">Order 42</h1>
+          <div class="banner banner--error" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
+            <div class="banner__body">
+              <p>Can't load your order right now. We'll keep trying.</p>
+              <div class="banner__actions"><button type="button" class="btn btn--secondary">Try again</button></div>
+            </div>
+          </div>
+          <a class="btn btn--secondary btn--full" href="p1-menu.html#f-p1-2">Back to menu</a>
+        </div>
+      </div>
+      <ul class="pv-notes"><li>Error banner in the content area with <code>role="status"</code> (not caused by the person's action). Retries automatically; "Try again" too.</li></ul>
+    </article>
+
+    <article class="pv-frame" aria-labelledby="f-p6-0c">
+      <h3 id="f-p6-0c"><span class="pv-id">P6-0c</span> Not found</h3>
+      <div class="phone">
+        <div class="app-main">
+          <div class="empty">
+            <h1 class="empty__title">We can't find this order. If you need help, talk to us at the counter.</h1>
+            <a class="btn btn--secondary" href="p1-menu.html#f-p1-2">Back to menu</a>
+          </div>
+        </div>
+      </div>
+      <ul class="pv-notes"><li>Empty state, no status shown. The message is the page heading (the flow gives no separate heading).</li></ul>
+    </article>
+
+  </div>
+</section>
+
+<!-- =========================================================== -->
+<section class="pv-section" aria-labelledby="s-status">
+  <h2 id="s-status">Status</h2>
+  <div class="pv-frames">
+
+    <!-- P6-1 + N5 + N9 + P1 -->
+    <article class="pv-frame" aria-labelledby="f-p6-1">
+      <h3 id="f-p6-1"><span class="pv-id">P6-1</span><span class="pv-id">P6-N5</span><span class="pv-id">P6-N9</span><span class="pv-id">P6-P1</span> Received (ASAP), just placed</h3>
+      <div class="phone phone--viewport">
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-1-h">
+            <div class="order-card__head">
+              <h1 class="t-display" id="p6-1-h" tabindex="-1">Order 42</h1>
+              <p class="order-card__for">for Sam</p>
+            </div>
+            <div class="os">
+              <div class="os__head" data-slot="1"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></div>
+              <p class="os__desc" data-slot="3">We've got your order. We'll start making it soon.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Paid</p><p>Total £10.80</p></div>
+            <div class="order-card__actions"><button type="button" class="btn btn--secondary btn--full">Cancel order</button></div>
+          </article>
+          <section class="card card--flat">
+            <p>Get a notification when your order is ready.</p>
+            <div class="btn-row"><button type="button" class="btn btn--secondary">Turn on notifications</button><button type="button" class="btn btn--quiet">Not now</button></div>
+          </section>
+          <div class="banner banner--info" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
+            <div class="banner__body"><p>This order is saved on this phone. Open {cafe site} again to find it.</p></div>
+            <button type="button" class="btn btn--quiet banner__close" aria-label="Close message"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Close</button>
+          </div>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Order card full</b>: header ("Order {n}" in <code>--type-display-size</code>, "for {first name}"), order status, items, money ("Paid", "Total {amount}", plain text, never a badge), actions. No primary button on P6; "Cancel order" is secondary and opens P6-C.</li>
+        <li><b>Order status slots:</b> 1 badge <code>received</code> (<code>inbox</code> + label) · 3 description · 4 pickup "ASAP" · 5 ready-by "Ready around {time}" (Received and Being made only) · 8 "Placed {time}". Slots 2, 6, 7 empty.</li>
+        <li><b>P6-N5</b> notifications offer: flat card, secondary "Turn on notifications" (opens the phone's permission prompt), quiet "Not now". Only where web push is supported.</li>
+        <li><b>P6-N9</b> Info banner, dismissible, shown once after placing. <code>{cafe site}</code> stays a placeholder (CoS Q12).</li>
+        <li><b>Focus</b> starts on "Order 42" after payment. Also the state after B2 undo (P6-3).</li>
+      </ul>
+    </article>
+
+    <!-- P6-2 -->
+    <article class="pv-frame" aria-labelledby="f-p6-2">
+      <h3 id="f-p6-2"><span class="pv-id">P6-2</span> Received (scheduled), long first name</h3>
+      <div class="phone">
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-2-h">
+            <div class="order-card__head">
+              <h1 class="t-display" id="p6-2-h">Order 57</h1>
+              <p class="order-card__for">for Maximilian-Alexander</p>
+            </div>
+            <div class="os">
+              <div class="os__head" data-slot="1"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></div>
+              <p class="os__desc" data-slot="3">We've got your order for <span class="num">12:30</span>. We'll have it ready then.</p>
+              <div class="os__lines"><p class="os__pickup num" data-slot="4">Pickup at 12:30</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">10 x Iced caramel oat-milk macchiato with cold foam</span></span><span class="row__sub">Large</span></span><span class="row__price">£51.00</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Paid</p><p>Total £51.00</p></div>
+            <div class="order-card__actions"><button type="button" class="btn btn--secondary btn--full">Cancel order</button></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Scheduled variant: description with {time}, pickup "Pickup at {time}", slot 5 empty (the pickup time is the ready-by time).</li>
+        <li>Stays exactly like this through the tablet's Later today and start-by (S8): the customer sees nothing change.</li>
+        <li>Awkward cases: 20-character name and "10 x" with a long item name wrap without cutting off the order number, status or action.</li>
+      </ul>
+    </article>
+
+    <!-- P6-3 -->
+    <article class="pv-frame" aria-labelledby="f-p6-3">
+      <h3 id="f-p6-3"><span class="pv-id">P6-3</span> Back to Received after undo</h3>
+      <div class="pv-transition">
+        <p><b>Looks exactly like <a href="#f-p6-1">P6-1</a></b> (or <a href="#f-p6-2">P6-2</a> for a scheduled order): the badge returns to Received and "Cancel order" is offered again. No extra message.</p>
+        <p><b>Announce (polite):</b> "Order 42, Received."</p>
+      </div>
+    </article>
+
+    <!-- P6-4 -->
+    <article class="pv-frame" aria-labelledby="f-p6-4">
+      <h3 id="f-p6-4"><span class="pv-id">P6-4</span> Being made</h3>
+      <div class="phone">
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-4-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-4-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head" data-slot="1"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></div>
+              <p class="os__desc" data-slot="3">Your order is being made now.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Paid</p><p>Total £10.80</p></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Badge <code>being_made</code> (<code>coffee</code>). "Cancel order" is gone (no actions area).</li>
+        <li><b>Announce (polite):</b> "Order 42, Being made."</li>
+      </ul>
+    </article>
+
+    <!-- P6-5 -->
+    <article class="pv-frame" aria-labelledby="f-p6-5">
+      <h3 id="f-p6-5"><span class="pv-id">P6-5</span> Back to Being made after undo</h3>
+      <div class="pv-transition">
+        <p><b>Looks like <a href="#f-p6-4">P6-4</a></b>: the badge returns to Being made and the "Ready {time}" timestamp goes from slot 8. <b>Slot 5 comes back</b>: "Ready around {time}" on ASAP orders, or the time-added line (<a href="#f-p6-20">P6-20</a>) if a moved time is still in the future. If the ready-by time has passed, the Running late wording shows (<a href="#f-p6-19">P6-19</a>).</p>
+        <p>No Ready alert, vibration or urgent announcement happened (the undo came inside the 10 s window), and none happens now. <b>Announce (polite):</b> "Order 42, Being made."</p>
+      </div>
+    </article>
+
+    <!-- P6-6 -->
+    <article class="pv-frame" aria-labelledby="f-p6-6">
+      <h3 id="f-p6-6"><span class="pv-id">P6-6</span> Ready (not yet confirmed)</h3>
+      <div class="phone">
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-6-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-6-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head" data-slot="1"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></div>
+              <p class="os__desc" data-slot="3">Your order is ready. Pick it up at the counter.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span> <span>Ready 10:21</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Paid</p><p>Total £10.80</p></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Shown straight away at B3: badge <code>ready</code> (<code>bell-ring</code>), description, pickup line (slot 4) stays, <b>slot 5 empty</b> (no ready-by line once Ready), "Ready {time}" added to slot 8 after "Placed {time}".</li>
+        <li>No highlight, vibration or urgent announcement yet; nothing is announced at B3 (they wait for ready confirmed, P6-7).</li>
+      </ul>
+    </article>
+
+    <!-- P6-7 -->
+    <article class="pv-frame" aria-labelledby="f-p6-7">
+      <h3 id="f-p6-7"><span class="pv-id">P6-7</span> Ready confirmed (in-page Ready alert)</h3>
+      <div class="phone">
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-7-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-7-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os os--ready-alert">
+              <div class="os__head" data-slot="1"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></div>
+              <p class="os__desc" data-slot="3">Your order is ready. Pick it up at the counter.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span> <span>Ready 10:21</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Paid</p><p>Total £10.80</p></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Order status state "Ready alert (phone, ready confirmed)"</b>: decorative success highlight around the order-status block (<code>--color-success-subtle</code> fill, <code>--border-width-accent</code> edge in <code>--color-success-strong</code>, <code>--space-card-padding</code>, <code>--radius-md</code>). No new text (spec PQ1). Slot 5 empty, as P6-6. Fades in once over <code>--duration-slow</code>; instant under reduced motion. No role, no focus.</li>
+        <li>Only on S10 (10 s after B3, still Ready). Plus one vibration (Build), no sound.</li>
+        <li><b>Announce (assertive):</b> "Order 42, Ready." <b>Push</b> (if on): "Order 42 is ready. Pick it up at the counter."</li>
+        <li>Stays while Ready; goes with any status change.</li>
+      </ul>
+    </article>
+
+    <!-- P6-8 -->
+    <article class="pv-frame" aria-labelledby="f-p6-8">
+      <h3 id="f-p6-8"><span class="pv-id">P6-8</span> Picked up within the undo window</h3>
+      <div class="pv-transition">
+        <p><b>Goes straight to <a href="#f-p6-10">P6-10</a></b> from P6-6. No Ready highlight, no vibration, no push, no urgent announcement.</p>
+        <p><b>Announce (polite):</b> "Order 42, Picked up."</p>
+      </div>
+    </article>
+
+    <!-- P6-9 -->
+    <article class="pv-frame" aria-labelledby="f-p6-9">
+      <h3 id="f-p6-9"><span class="pv-id">P6-9</span> Ready, pickup overdue</h3>
+      <div class="phone">
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-9-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-9-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os os--ready-alert">
+              <div class="os__head" data-slot="1"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></div>
+              <p class="os__desc" data-slot="3">Your order is ready. Pick it up at the counter.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p></div>
+              <div class="os__notices" data-slot="7">
+                <div class="banner banner--info">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
+                  <div class="banner__body"><p>Your order is waiting at the counter.</p></div>
+                </div>
+              </div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span> <span>Ready 10:21</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Paid</p><p>Total £10.80</p></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Slot 7 <b>Pickup overdue reminder</b>: inline Info banner, not dismissible, no flag tag (no customer flag label). It sits inside the Ready highlight. Shown while the condition holds.</li>
+        <li><b>Announce (polite), once:</b> "Order 42, Ready. Your order is waiting at the counter." <b>Push</b> once: "Order 42 is waiting at the counter."</li>
+      </ul>
+    </article>
+
+    <!-- P6-10 -->
+    <article class="pv-frame" aria-labelledby="f-p6-10">
+      <h3 id="f-p6-10"><span class="pv-id">P6-10</span> Picked up</h3>
+      <div class="phone">
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-10-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-10-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head" data-slot="1"><span class="badge badge--picked_up"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Picked up</span></div>
+              <p class="os__desc" data-slot="3">You've picked up this order. Enjoy!</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span> <span>Ready 10:21</span> <span>Picked up 10:27</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Paid</p><p>Total £10.80</p></div>
+            <div class="order-card__actions"><a class="btn btn--secondary btn--full" href="p1-menu.html#f-p1-2">Back to menu</a></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Badge <code>picked_up</code> (<code>circle-check</code>). Pickup line stays; slot 5 empty; slot 8 "Placed", "Ready", "Picked up" in time order. No order actions; secondary as link "Back to menu". P7 moves it under "Earlier today".</li>
+        <li><b>Announce (polite):</b> "Order 42, Picked up."</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<!-- =========================================================== -->
+<section class="pv-section" aria-labelledby="s-flags">
+  <h2 id="s-flags">Flags, lines, items and choices</h2>
+  <div class="pv-frames">
+
+    <!-- P6-11 -->
+    <article class="pv-frame" aria-labelledby="f-p6-11">
+      <h3 id="f-p6-11"><span class="pv-id">P6-11</span> Swap or refund needed (two items, Received)</h3>
+      <div class="phone phone--viewport">
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-11-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-11-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head" data-slot="1"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></div>
+              <p class="os__desc" data-slot="3">We've got your order. We'll start making it soon.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22</p></div>
+              <div class="os__flags" data-slot="6"><span class="flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed</span></div>
+              <div class="os__notices" data-slot="7">
+                <div class="banner banner--warning">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+                  <div class="banner__body">
+                    <p>Sorry, Latte is unavailable. Choose a swap or a refund for it.</p>
+                    <p class="num" role="timer">Choose within 4 min or we'll refund it.</p>
+                    <div class="banner__actions"><a class="btn btn--secondary" href="p6s-swap-picker.html#f-p6-s1" aria-label="Choose a swap for Latte">Choose a swap</a><button type="button" class="btn btn--secondary" aria-label="Refund this item, Latte">Refund this item</button></div>
+                  </div>
+                </div>
+                <div class="banner banner--warning">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+                  <div class="banner__body">
+                    <p>Sorry, Almond croissant is unavailable. Choose a swap or a refund for it.</p>
+                    <p class="num" role="timer">Choose within 2 min or we'll refund it.</p>
+                    <div class="banner__actions"><a class="btn btn--secondary" href="p6s-swap-picker.html#f-p6-s1" aria-label="Choose a swap for Almond croissant">Choose a swap</a><button type="button" class="btn btn--secondary" aria-label="Refund this item, Almond croissant">Refund this item</button></div>
+                  </div>
+                </div>
+              </div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Paid</p><p>Total £10.80</p></div>
+            <div class="order-card__actions"><button type="button" class="btn btn--secondary btn--full">Cancel order</button></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Slot 6: flag tag "Swap or refund needed" <b>once</b>, with the status (never instead of it). Slot 7: <b>one Warning notice per Unavailable item</b>, in item order, each with its own minutes (<code>role="timer"</code>, updated each minute, never announced per tick, rounded up, never 0) and two secondary buttons (never primary).</li>
+        <li>Item rows show the <code>unavailable</code> tag. Received, so "Cancel order" stays.</li>
+        <li><b>Announce (assertive), per item as it becomes Unavailable:</b> "Order 42, Received, Swap or refund needed." <b>Push</b> per item: "Sorry, {item} is unavailable. Choose a swap or a refund."</li>
+      </ul>
+    </article>
+
+    <!-- P6-11a -->
+    <article class="pv-frame" aria-labelledby="f-p6-11a">
+      <h3 id="f-p6-11a"><span class="pv-id">P6-11a</span> 1 minute left (Being made)</h3>
+      <div class="phone">
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-11a-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-11a-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head" data-slot="1"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></div>
+              <p class="os__desc" data-slot="3">Your order is being made now.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22</p></div>
+              <div class="os__flags" data-slot="6"><span class="flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed</span></div>
+              <div class="os__notices" data-slot="7">
+                <div class="banner banner--warning">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+                  <div class="banner__body">
+                    <p>Sorry, Almond croissant is unavailable. Choose a swap or a refund for it.</p>
+                    <p class="num" role="timer">Choose within 1 min or we'll refund it.</p>
+                    <p class="notice__warning"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-timer"/></svg><span>1 minute left to choose for Almond croissant. After that, we'll refund it.</span></p>
+                    <div class="banner__actions"><a class="btn btn--secondary" href="p6s-swap-picker.html#f-p6-s1" aria-label="Choose a swap for Almond croissant">Choose a swap</a><button type="button" class="btn btn--secondary" aria-label="Refund this item, Almond croissant">Refund this item</button></div>
+                  </div>
+                </div>
+              </div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <p class="caption">Payment as P6-1. No "Cancel order" (Being made).</p>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>From {m} = <code>--countdown-warning-threshold-choice</code> (1): the warning line is added to <b>that item's</b> notice: <code>timer</code> icon in <code>--color-warning-strong</code>, bold text in <code>--color-warning-text</code> (6.83). Shown once per window.</li>
+        <li><b>Announce (assertive), once:</b> "1 minute left to choose for Almond croissant. After that, we'll refund it."</li>
+      </ul>
+    </article>
+
+    <!-- P6-12 -->
+    <article class="pv-frame" aria-labelledby="f-p6-12">
+      <h3 id="f-p6-12"><span class="pv-id">P6-12</span> Swapped item unavailable again</h3>
+      <div class="phone">
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-12-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-12-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head" data-slot="1"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></div>
+              <p class="os__desc" data-slot="3">Your order is being made now.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22</p></div>
+              <div class="os__flags" data-slot="6"><span class="flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed</span></div>
+              <div class="os__notices" data-slot="7">
+                <div class="banner banner--warning">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+                  <div class="banner__body">
+                    <p>Sorry, Flat white is unavailable. Choose a swap or a refund for it.</p>
+                    <p class="num" role="timer">Choose within 5 min or we'll refund it.</p>
+                    <div class="banner__actions"><a class="btn btn--secondary" href="p6s-swap-picker.html#f-p6-s1" aria-label="Choose a swap for Flat white">Choose a swap</a><button type="button" class="btn btn--secondary" aria-label="Refund this item, Flat white">Refund this item</button></div>
+                  </div>
+                </div>
+              </div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Flat white</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span><span class="row__sub">Swapped from Latte</span><span class="row__sub">Regular, Whole milk</span></span><span class="row__price">£6.60</span></div></li>
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Partly refunded</p><p>Total £10.80</p><p>Total refunded £1.00</p></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>As P6-11 for the swapped-in item, with a new 5-minute window. "Swapped from Latte" stays directly under the title (it never chains). A refund now would be what was actually paid for it (£6.60).</li>
+      </ul>
+    </article>
+
+    <!-- P6-12a -->
+    <article class="pv-frame" aria-labelledby="f-p6-12a">
+      <h3 id="f-p6-12a"><span class="pv-id">P6-12a</span> Menu item made available again</h3>
+      <div class="pv-transition">
+        <p><b>Nothing changes on the order.</b> The notice and its window carry on as in <a href="#f-p6-11">P6-11</a>. Only the menu (P1-5) changes.</p>
+      </div>
+    </article>
+
+    <!-- P6-14 + P6-P2 -->
+    <article class="pv-frame" aria-labelledby="f-p6-14">
+      <h3 id="f-p6-14"><span class="pv-id">P6-14</span><span class="pv-id">P6-P2</span> Swapped (success) · Partly refunded</h3>
+      <div class="phone">
+        <div class="page-banners">
+          <div class="banner banner--success" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>
+            <div class="banner__body"><p>Thanks, we'll make Flat white instead.</p></div>
+            <button type="button" class="btn btn--quiet banner__close" aria-label="Close message"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Close</button>
+          </div>
+        </div>
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-14-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-14-h" tabindex="-1">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head" data-slot="1"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></div>
+              <p class="os__desc" data-slot="3">We've got your order. We'll start making it soon.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Flat white</span><span class="tag tag--swapped"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left-right"/></svg>Swapped</span></span><span class="row__sub">Swapped from Latte</span><span class="row__sub">Regular, Whole milk</span></span><span class="row__price">£6.60</span></div></li>
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Partly refunded</p><p>Total £10.80</p><p>Total refunded £1.00</p></div>
+            <div class="order-card__actions"><button type="button" class="btn btn--secondary btn--full">Cancel order</button></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Page-level <b>Success</b> banner, <b>dismissible</b> with "Close" (accessible name "Close message"), per the flow and spec 0.3.0. Stays until closed, replaced by another outcome, or the customer leaves the order page. Focus after Close: the "Order 42" heading.</li>
+        <li>Item row <code>swapped</code>: new item and options, same quantity, tag "Swapped" (<code>arrow-left-right</code>), "Swapped from {old item}". The flag goes because no item is Unavailable.</li>
+        <li><b>P6-P2</b> money block: "Partly refunded", "Total {amount}", "Total refunded {amount}" (the £1.00 difference).</li>
+        <li><b>Announce (polite):</b> "Thanks, we'll make Flat white instead."</li>
+      </ul>
+    </article>
+
+    <!-- P6-15 -->
+    <article class="pv-frame" aria-labelledby="f-p6-15">
+      <h3 id="f-p6-15"><span class="pv-id">P6-15</span> Refund in progress (request)</h3>
+      <div class="phone">
+        <div class="app-main">
+          <div class="os">
+            <div class="os__flags" data-slot="6"><span class="flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed</span></div>
+            <div class="os__notices" data-slot="7">
+              <div class="banner banner--warning">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+                <div class="banner__body">
+                  <p>Sorry, Latte is unavailable. Choose a swap or a refund for it.</p>
+                  <p class="num" role="timer">Choose within 4 min or we'll refund it.</p>
+                  <div class="banner__actions"><a class="btn btn--secondary" role="link" aria-disabled="true" tabindex="0" aria-label="Choose a swap for Latte">Choose a swap</a><button type="button" class="btn btn--secondary is-loading" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>Refunding…</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="caption">Cropped to the order status; the rest of the order card as P6-11.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>No confirmation step (CoS Q13). The secondary button shows its loading state with the copy-deck label "Refunding…", width unchanged, repeat taps ignored. The other action in this notice is blocked while the request is in flight: "Choose a swap" is a blocked link (no <code>href</code>, <code>role="link"</code>, <code>aria-disabled="true"</code>, <code>tabindex="0"</code>, name kept) with no written reason (patterns.md §15 exception).</li>
+        <li><b>Announce (polite):</b> "Refunding…" once.</li>
+      </ul>
+    </article>
+
+    <!-- P6-16 -->
+    <article class="pv-frame" aria-labelledby="f-p6-16">
+      <h3 id="f-p6-16"><span class="pv-id">P6-16</span> Item refunded (customer), not the last item</h3>
+      <div class="phone">
+        <div class="page-banners">
+          <div class="banner banner--success" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>
+            <div class="banner__body"><p>We've refunded £7.60 for Latte.</p></div>
+            <button type="button" class="btn btn--quiet banner__close" aria-label="Close message"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Close</button>
+          </div>
+        </div>
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-16-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-16-h" tabindex="-1">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head" data-slot="1"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></div>
+              <p class="os__desc" data-slot="3">Your order is being made now.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item row--refunded"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span><span class="tag tag--item_refunded"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo-2"/></svg>Item refunded</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Partly refunded</p><p>Total £10.80</p><p>Total refunded £7.60</p></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Success banner, <b>dismissible</b> (as P6-14). Item row <code>item_refunded</code>: tag "Item refunded" (<code>undo-2</code>), title, options and price in <code>--color-text-muted</code>, no strikethrough. Flag goes; payment "Partly refunded".</li>
+        <li><b>Announce (polite):</b> "We've refunded £7.60 for Latte."</li>
+      </ul>
+    </article>
+
+    <!-- P6-17 -->
+    <article class="pv-frame" aria-labelledby="f-p6-17">
+      <h3 id="f-p6-17"><span class="pv-id">P6-17</span> Item refunded (system), not the last item</h3>
+      <div class="phone">
+        <div class="page-banners">
+          <div class="banner banner--info" role="status" tabindex="-1">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
+            <div class="banner__body"><p>We didn't hear back, so we've refunded £7.60 for Latte.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-17-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-17-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head" data-slot="1"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></div>
+              <p class="os__desc" data-slot="3">Your order is being made now.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item row--refunded"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span><span class="tag tag--item_refunded"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo-2"/></svg>Item refunded</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Partly refunded</p><p>Total £10.80</p><p>Total refunded £7.60</p></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Info banner (the customer didn't act), not dismissible (the flow gives no Close). Any open swap picker or swap mode closes and focus moves to this banner (P2-10, P6-S4).</li>
+        <li><b>Announce (polite).</b> <b>Push:</b> "We've refunded £7.60 for Latte."</li>
+      </ul>
+    </article>
+
+    <!-- P6-18 -->
+    <article class="pv-frame" aria-labelledby="f-p6-18">
+      <h3 id="f-p6-18"><span class="pv-id">P6-18</span> Choice crossed with the end of the window</h3>
+      <div class="phone">
+        <div class="page-banners">
+          <div class="banner banner--error" role="alert" tabindex="-1">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
+            <div class="banner__body"><p>We've already refunded Latte.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-18-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-18-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head" data-slot="1"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></div>
+              <p class="os__desc" data-slot="3">Your order is being made now.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item row--refunded"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span><span class="tag tag--item_refunded"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo-2"/></svg>Item refunded</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Partly refunded</p><p>Total £10.80</p><p>Total refunded £7.60</p></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Error banner (the action was refused because the order moved on); no retry. <b>Focus</b> to the banner; shown with the server's current state.</li>
+      </ul>
+    </article>
+
+    <!-- P6-19 (original time passed) -->
+    <article class="pv-frame" aria-labelledby="f-p6-19">
+      <h3 id="f-p6-19"><span class="pv-id">P6-19</span> Running late (ready-by time passed)</h3>
+      <div class="phone">
+        <div class="app-main">
+          <div class="os">
+            <div class="os__head" data-slot="1"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></div>
+            <p class="os__desc" data-slot="3">Your order is being made now.</p>
+            <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22</p></div>
+            <div class="os__flags" data-slot="6"><p class="os__flag-row"><span class="flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Running late.</span><span>We're working on it.</span></p></div>
+            <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+          </div>
+          <p class="caption">Cropped to the order status; header, items and payment as P6-4.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Slot 6 flag <code>running_late</code> (<code>clock</code>) with detail; reads "Running late. We're working on it." The status is unchanged. In-app only (no push).</li>
+        <li>Scheduled orders: slot 4 "Pickup at {time}" only, slot 5 empty.</li>
+        <li><b>Announce (polite):</b> "Order 42, Being made, Running late."</li>
+      </ul>
+    </article>
+
+    <!-- P6-19 (moved time passed) -->
+    <article class="pv-frame" aria-labelledby="f-p6-19b">
+      <h3 id="f-p6-19b"><span class="pv-id">P6-19</span> Running late after the moved time passed (ASAP)</h3>
+      <div class="phone">
+        <div class="app-main">
+          <div class="os">
+            <div class="os__head" data-slot="1"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></div>
+            <p class="os__desc" data-slot="3">Your order is being made now.</p>
+            <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:27</p></div>
+            <div class="os__flags" data-slot="6"><p class="os__flag-row"><span class="flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Running late.</span><span>We're working on it.</span></p></div>
+            <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+          </div>
+          <p class="caption">Cropped to the order status; header, items and payment as P6-4.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Flow F32 and P6-19, components.md §8 ready-by rule (0.3.0): after Add 5 min (10:22 → 10:27) and 10:27 also passing, the time-added line goes and slot 5 shows "Ready around {time}" with the <b>moved</b> time, alongside the Running late wording. Still exactly one ready-by line. Second frame for the same state ID (a variant of P6-19), not a separate state.</li>
+      </ul>
+    </article>
+
+    <!-- P6-20 ASAP -->
+    <article class="pv-frame" aria-labelledby="f-p6-20">
+      <h3 id="f-p6-20"><span class="pv-id">P6-20</span> Time-added line (ASAP)</h3>
+      <div class="phone">
+        <div class="app-main">
+          <div class="os">
+            <div class="os__head" data-slot="1"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></div>
+            <p class="os__desc" data-slot="3">Your order is being made now.</p>
+            <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Now ready around 10:27.</p></div>
+            <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+          </div>
+          <p class="caption">Cropped to the order status; header, items and payment as P6-4.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Slot 5 shows the time-added line, which <b>replaces</b> "Ready around {time}" (one ready-by line). Plain text, no icon, no flag tag, no "Running late." in front. The Running late flag goes.</li>
+        <li><b>Announce (polite):</b> "Now ready around 10:27."</li>
+      </ul>
+    </article>
+
+    <!-- P6-20 scheduled -->
+    <article class="pv-frame" aria-labelledby="f-p6-20b">
+      <h3 id="f-p6-20b"><span class="pv-id">P6-20</span> Time-added line (scheduled)</h3>
+      <div class="phone">
+        <div class="app-main">
+          <div class="os">
+            <div class="os__head" data-slot="1"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></div>
+            <p class="os__desc" data-slot="3">Your order is being made now.</p>
+            <div class="os__lines"><p class="os__pickup num" data-slot="4">Pickup at 12:30</p><p class="os__readyby num" data-slot="5">Now ready around 12:35.</p></div>
+            <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+          </div>
+          <p class="caption">Cropped to the order status.</p>
+        </div>
+      </div>
+      <ul class="pv-notes"><li>Scheduled: "Pickup at {time}" stays in slot 4 and the time-added line is added under it in slot 5.</li></ul>
+    </article>
+
+    <!-- P6-21 -->
+    <article class="pv-frame" aria-labelledby="f-p6-21">
+      <h3 id="f-p6-21"><span class="pv-id">P6-21</span> Two flags at once</h3>
+      <div class="phone">
+        <div class="app-main">
+          <div class="os">
+            <div class="os__head" data-slot="1"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></div>
+            <p class="os__desc" data-slot="3">Your order is being made now.</p>
+            <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22</p></div>
+            <div class="os__flags" data-slot="6">
+              <span class="flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed</span>
+              <p class="os__flag-row"><span class="flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Running late.</span><span>We're working on it.</span></p>
+            </div>
+            <div class="os__notices" data-slot="7">
+              <div class="banner banner--warning">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+                <div class="banner__body">
+                  <p>Sorry, Almond croissant is unavailable. Choose a swap or a refund for it.</p>
+                  <p class="num" role="timer">Choose within 3 min or we'll refund it.</p>
+                  <div class="banner__actions"><a class="btn btn--secondary" href="p6s-swap-picker.html#f-p6-s1" aria-label="Choose a swap for Almond croissant">Choose a swap</a><button type="button" class="btn btn--secondary" aria-label="Refund this item, Almond croissant">Refund this item</button></div>
+                </div>
+              </div>
+            </div>
+            <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+          </div>
+          <p class="caption">Cropped to the order status.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Slot 6 stacks <code>swap_or_refund_needed</code> first, then <code>running_late</code>, <code>--space-2</code> apart. If the time-added line applies instead of Running late, it sits in slot 5 and slot 6 holds only the swap flag.</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<!-- =========================================================== -->
+<section class="pv-section" aria-labelledby="s-cancelled">
+  <h2 id="s-cancelled">Cancelled</h2>
+  <div class="pv-frames">
+
+    <!-- P6-22 + P6-P3 -->
+    <article class="pv-frame" aria-labelledby="f-p6-22">
+      <h3 id="f-p6-22"><span class="pv-id">P6-22</span><span class="pv-id">P6-P3</span> Cancelled, Cancelled by you · Refunded</h3>
+      <div class="phone">
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-22-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-22-h" tabindex="-1">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head"><span data-slot="1" class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os__reason" data-slot="2">Cancelled by you</span></div>
+              <p class="os__desc" data-slot="3">You cancelled this order. We've refunded £10.80.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span> <span>Cancelled 10:14</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Refunded</p><p>Total £10.80</p><p>Total refunded £10.80</p></div>
+            <div class="order-card__actions"><a class="btn btn--secondary btn--full" href="p1-menu.html#f-p1-2">Back to menu</a></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Order: status label, reason label (slot 2, customer wording), description (slot 3), pickup line (slot 4), <b>no ready-by line</b> (slot 5 empty on Cancelled), slot 8 "Placed {time}" then "Cancelled {time}", then items, payment. Badge <code>cancelled</code> (<code>circle-x</code>).</li>
+        <li><b>P6-P3</b>: "Refunded", "Total {amount}", "Total refunded {amount}". Shows "Refund in progress" until confirmed (P6-P4).</li>
+        <li><b>Announce (assertive):</b> "Order 42, Cancelled, Cancelled by you." Reached from P6-C3.</li>
+      </ul>
+    </article>
+
+    <!-- P6-22 (b): cancelled during swap or refund; phone side of tablet OC-44 (QA #4) -->
+    <article class="pv-frame" aria-labelledby="f-p6-22b">
+      <h3 id="f-p6-22b"><span class="pv-id">P6-22</span> Cancelled by you during a swap or refund (tablet OC-44)</h3>
+      <div class="phone">
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-22b-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-22b-h" tabindex="-1">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head"><span data-slot="1" class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os__reason" data-slot="2">Cancelled by you</span></div>
+              <p class="os__desc" data-slot="3">You cancelled this order. We've refunded £10.80.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span> <span>Cancelled 10:16</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Flat white</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span><span class="row__sub">Swapped from Latte</span><span class="row__sub">Regular, Whole milk</span></span><span class="row__price">£6.60</span></div></li>
+                <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Refunded</p><p>Total £10.80</p><p>Total refunded £10.80</p></div>
+            <div class="order-card__actions"><a class="btn btn--secondary btn--full" href="p1-menu.html#f-p1-2">Back to menu</a></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Same state as the P6-22 frame above, reached while a swap or refund was pending (here from P6-12: the swapped-in Flat white became unavailable, then the customer cancelled via P6-C).</li>
+        <li><b>Items keep their item states:</b> "2 x Flat white" keeps the <code>unavailable</code> tag and its "Swapped from Latte" line. It does <b>not</b> get an "Item refunded" tag: the whole order is refunded through the order-level money section.</li>
+        <li><b>Gone on cancel:</b> no "Swap or refund needed" flag (slot 6 empty), no swap-or-refund notice or countdown (slot 7 empty), no ready-by line (slot 5 empty). Same rule for the tablet (OC-44).</li>
+        <li>Money: "Total refunded" is everything paid (£1.00 refunded by the earlier swap + £9.80 on cancel = £10.80), so the description's {amount} is £10.80, as in the frame above.</li>
+      </ul>
+    </article>
+
+    <!-- P6-23 -->
+    <article class="pv-frame" aria-labelledby="f-p6-23">
+      <h3 id="f-p6-23"><span class="pv-id">P6-23</span> Cancelled, All items unavailable</h3>
+      <div class="phone">
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-23-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-23-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head"><span data-slot="1" class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os__reason" data-slot="2">All items unavailable</span></div>
+              <p class="os__desc" data-slot="3">Sorry, nothing in this order was available. We've refunded £10.80.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span> <span>Cancelled 10:19</span></p>
+            </div>
+            <div class="order-card__section">
+              <ul class="rows rows--plain">
+                <li><div class="row row--item row--refunded"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span><span class="tag tag--item_refunded"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo-2"/></svg>Item refunded</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
+                <li><div class="row row--item row--refunded"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span><span class="tag tag--item_refunded"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo-2"/></svg>Item refunded</span></span></span><span class="row__price">£3.20</span></div></li>
+              </ul>
+            </div>
+            <div class="order-card__section money"><p class="money__state">Refunded</p><p>Total £10.80</p><p>Total refunded £10.80</p></div>
+            <div class="order-card__actions"><a class="btn btn--secondary btn--full" href="p1-menu.html#f-p1-2">Back to menu</a></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Only</b> the Cancelled view: no separate "We've refunded {amount} for {item}." banner. {amount} = Total refunded (all paid).</li>
+        <li><b>Announce (assertive):</b> "Order 42, Cancelled, All items unavailable." From S1: <b>push</b> "Order 42 was cancelled: All items unavailable."</li>
+      </ul>
+    </article>
+
+    <!-- P6-24 -->
+    <article class="pv-frame" aria-labelledby="f-p6-24">
+      <h3 id="f-p6-24"><span class="pv-id">P6-24</span> Cancelled, Not made before closing</h3>
+      <div class="phone">
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-24-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-24-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head"><span data-slot="1" class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os__reason" data-slot="2">Not made before closing</span></div>
+              <p class="os__desc" data-slot="3">Sorry, we couldn't make your order before closing. We've refunded £10.80.</p>
+              <div class="os__lines"><p class="os__pickup num" data-slot="4">Pickup at 16:30</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 15:58</span> <span>Cancelled 17:00</span></p>
+            </div>
+            <p class="caption">Items as P6-1.</p>
+            <div class="order-card__section money"><p class="money__state">Refunded</p><p>Total £10.80</p><p>Total refunded £10.80</p></div>
+            <div class="order-card__actions"><a class="btn btn--secondary btn--full" href="p1-menu.html#f-p1-2">Back to menu</a></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Closing sweep while Received or Being made. Full refund. <b>Push:</b> "Order 42 was cancelled: Not made before closing." <b>Announce (assertive).</b></li>
+      </ul>
+    </article>
+
+    <!-- P6-25 -->
+    <article class="pv-frame" aria-labelledby="f-p6-25">
+      <h3 id="f-p6-25"><span class="pv-id">P6-25</span> Cancelled, Not picked up</h3>
+      <div class="phone">
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-25-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-25-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head"><span data-slot="1" class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os__reason" data-slot="2">Not picked up</span></div>
+              <p class="os__desc" data-slot="3">This order wasn't picked up before closing. If you need help, talk to us at the counter.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 16:10</span> <span>Ready 16:18</span> <span>Cancelled 17:00</span></p>
+            </div>
+            <p class="caption">Items as P6-1.</p>
+            <div class="order-card__section money"><p class="money__state">Paid</p><p>Total £10.80</p></div>
+            <div class="order-card__actions"><a class="btn btn--secondary btn--full" href="p1-menu.html#f-p1-2">Back to menu</a></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Closing sweep while Ready. Payment stays "Paid" (no automatic refund), so there is no "Total refunded" line. <b>Push:</b> "Order 42 was cancelled: Not picked up."</li>
+      </ul>
+    </article>
+
+    <!-- P6-26 -->
+    <article class="pv-frame" aria-labelledby="f-p6-26">
+      <h3 id="f-p6-26"><span class="pv-id">P6-26</span> Customer action lost to a system cancellation</h3>
+      <div class="phone">
+        <div class="page-banners">
+          <div class="banner banner--error" role="alert" tabindex="-1">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
+            <div class="banner__body"><p>This order was cancelled before your change went through.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-26-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-26-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head"><span data-slot="1" class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os__reason" data-slot="2">Not made before closing</span></div>
+              <p class="os__desc" data-slot="3">Sorry, we couldn't make your order before closing. We've refunded £10.80.</p>
+              <div class="os__lines"><p class="os__pickup num" data-slot="4">Pickup at 16:30</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 15:58</span> <span>Cancelled 17:00</span></p>
+            </div>
+            <p class="caption">Items and payment as P6-24.</p>
+            <div class="order-card__actions"><a class="btn btn--secondary btn--full" href="p1-menu.html#f-p1-2">Back to menu</a></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Error banner first, <b>focus</b> to it, <b>announce (assertive)</b>; then the Cancelled view (P6-23, P6-24 or P6-25). Reached from a refused cancel, swap or refund (P6-C6, P2-12, P6-S4).</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<!-- =========================================================== -->
+<section class="pv-section" aria-labelledby="s-payment">
+  <h2 id="s-payment">Payment block</h2>
+  <div class="pv-frames">
+
+    <article class="pv-frame" aria-labelledby="f-p6-p4">
+      <h3 id="f-p6-p4"><span class="pv-id">P6-P4</span> Refund in progress</h3>
+      <div class="phone">
+        <div class="app-main">
+          <div class="order-card">
+            <div class="money"><p class="money__state">Refund in progress</p><p>Total £10.80</p><p>Total refunded £10.80</p></div>
+          </div>
+          <p class="caption">Cropped to the order card's money block (here after "Cancel order", before the refund is confirmed).</p>
+        </div>
+      </div>
+      <ul class="pv-notes"><li>Plain text, never a badge. Amounts shown as they will be. Rarely seen (the stub is instant).</li></ul>
+    </article>
+
+    <article class="pv-frame" aria-labelledby="f-p6-p5">
+      <h3 id="f-p6-p5"><span class="pv-id">P6-P5</span> Refund confirmed</h3>
+      <div class="pv-transition">
+        <p><b>The money block text updates in place</b> from "Refund in progress" (P6-P4) to "Partly refunded" (<a href="#f-p6-14">P6-P2</a>) or "Refunded" (<a href="#f-p6-22">P6-P3</a>). The other payment states: "Paid" in <a href="#f-p6-1">P6-P1</a>.</p>
+        <p><b>Announce (polite):</b> the new payment state.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- =========================================================== -->
+<section class="pv-section" aria-labelledby="s-conn">
+  <h2 id="s-conn">Connection and notifications</h2>
+  <div class="pv-frames">
+
+    <!-- P6-N1 -->
+    <article class="pv-frame" aria-labelledby="f-p6-n1">
+      <h3 id="f-p6-n1"><span class="pv-id">P6-N1</span> Offline</h3>
+      <div class="phone">
+        <div class="page-banners page-banners--sticky">
+          <div class="banner banner--offline" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:16</span>.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-n1-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-n1-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head" data-slot="1"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></div>
+              <p class="os__desc" data-slot="3">We've got your order. We'll start making it soon.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+            </div>
+            <p class="caption">Items and payment as P6-1.</p>
+            <div class="order-card__actions">
+              <button type="button" class="btn btn--secondary btn--full" aria-disabled="true" aria-describedby="p6-n1-reason">Cancel order</button>
+              <p class="blocked-reason" id="p6-n1-reason">You can cancel once you're back online.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Last known order stays. Sticky Offline banner. Order actions <code>aria-disabled</code> with <b>one</b> reason for the action area, naming only the actions this state allows (here Received with no unavailable item: cancel only). Omitted when no action is allowed.</li>
+      </ul>
+    </article>
+
+    <!-- P6-N1a -->
+    <article class="pv-frame" aria-labelledby="f-p6-n1a">
+      <h3 id="f-p6-n1a"><span class="pv-id">P6-N1a</span> Offline with a countdown running</h3>
+      <div class="phone">
+        <div class="page-banners page-banners--sticky">
+          <div class="banner banner--offline" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:16</span>.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <div class="os">
+            <div class="os__head" data-slot="1"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></div>
+            <p class="os__desc" data-slot="3">Your order is being made now.</p>
+            <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22</p></div>
+            <div class="os__flags" data-slot="6"><span class="flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed</span></div>
+            <div class="os__notices" data-slot="7">
+              <div class="banner banner--warning">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+                <div class="banner__body">
+                  <p>Sorry, Latte is unavailable. Choose a swap or a refund for it.</p>
+                  <p class="num" role="timer">Choose within 1 min or we'll refund it.</p>
+                  <p class="notice__warning"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-timer"/></svg><span>1 minute left to choose for Latte. After that, we'll refund it.</span></p>
+                  <p class="notice__offline">You're offline, so this time may be out of date.</p>
+                  <div class="banner__actions"><a class="btn btn--secondary" role="link" aria-disabled="true" tabindex="0" aria-label="Choose a swap for Latte" aria-describedby="p6-n1a-reason">Choose a swap</a><button type="button" class="btn btn--secondary" aria-disabled="true" aria-label="Refund this item, Latte" aria-describedby="p6-n1a-reason">Refund this item</button></div>
+                </div>
+              </div>
+              <div class="banner banner--warning">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+                <div class="banner__body">
+                  <p>Sorry, Almond croissant is unavailable. Choose a swap or a refund for it.</p>
+                  <p>Time's up. We'll show what happened when you're back online.</p>
+                  <div class="banner__actions"><a class="btn btn--secondary" role="link" aria-disabled="true" tabindex="0" aria-label="Choose a swap for Almond croissant" aria-describedby="p6-n1a-reason">Choose a swap</a><button type="button" class="btn btn--secondary" aria-disabled="true" aria-label="Refund this item, Almond croissant" aria-describedby="p6-n1a-reason">Refund this item</button></div>
+                </div>
+              </div>
+            </div>
+            <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+          </div>
+          <p class="blocked-reason" id="p6-n1a-reason">You can swap or refund once you're back online.</p>
+          <p class="caption">Cropped to the order status and the action area's reason; items and payment as P6-11.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Each item's {m} keeps counting down locally from its window end (rounded up, never 0); the 1-minute warning still shows locally; the offline note (<code>--type-caption-size</code>) sits under the time.</li>
+        <li>Second notice: the local count reached the end while offline, so "Time's up…" <b>replaces</b> the time-left line and the warning. It never claims a refund.</li>
+        <li>Being made with unavailable items, so the one reason names swap and refund only. On reconnect the server's result replaces all of this (P6-17, P6-23, P6-14, P6-16 or the notice with the server's {m}).</li>
+      </ul>
+    </article>
+
+    <!-- P6-N2 -->
+    <article class="pv-frame" aria-labelledby="f-p6-n2">
+      <h3 id="f-p6-n2"><span class="pv-id">P6-N2</span> Reconnecting</h3>
+      <div class="phone">
+        <div class="page-banners page-banners--sticky">
+          <div class="banner banner--offline" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+            <div class="banner__body"><p class="banner__inline-status"><span class="spinner" aria-hidden="true"></span>Reconnecting…</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <div class="os">
+            <div class="os__head" data-slot="1"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></div>
+            <p class="os__desc" data-slot="3">We've got your order. We'll start making it soon.</p>
+          </div>
+          <p class="caption">Rest of the page as P6-N1 (actions still blocked).</p>
+        </div>
+      </div>
+      <ul class="pv-notes"><li>The Offline banner text changes in place, with an inline loading indicator.</li></ul>
+    </article>
+
+    <!-- P6-N3 -->
+    <article class="pv-frame" aria-labelledby="f-p6-n3">
+      <h3 id="f-p6-n3"><span class="pv-id">P6-N3</span> Back online</h3>
+      <div class="pv-transition">
+        <p><b>The banner goes and the full current order is fetched</b> (not a replay) and shown in place: whichever P6 state is now true. Ready shows even if the push was missed; refunds made while offline show as <a href="#f-p6-17">P6-17</a> or <a href="#f-p6-23">P6-23</a>.</p>
+        <p><b>Announce:</b> only changes made while offline, once each (with their normal urgency). An unchanged state is not re-announced.</p>
+      </div>
+    </article>
+
+    <!-- P6-N4 -->
+    <article class="pv-frame" aria-labelledby="f-p6-n4">
+      <h3 id="f-p6-n4"><span class="pv-id">P6-N4</span> Action result unknown, order now cancelled</h3>
+      <div class="phone">
+        <div class="page-banners">
+          <div class="banner banner--info" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
+            <div class="banner__body"><p>Order 42 was cancelled: Not made before closing.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-n4-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-n4-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head"><span data-slot="1" class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os__reason" data-slot="2">Not made before closing</span></div>
+              <p class="os__desc" data-slot="3">Sorry, we couldn't make your order before closing. We've refunded £10.80.</p>
+              <div class="os__lines"><p class="os__pickup num" data-slot="4">Pickup at 16:30</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 15:58</span> <span>Cancelled 17:00</span></p>
+            </div>
+            <p class="caption">Items and payment as P6-24.</p>
+            <div class="order-card__actions"><a class="btn btn--secondary btn--full" href="p1-menu.html#f-p1-2">Back to menu</a></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Before reconnect:</b> the button that was tapped ("Refunding…", "Swapping…" or "Cancelling…") stays in its loading state; nothing claims success.</li>
+        <li><b>After reconnect, if the order is now Cancelled:</b> Info banner "Order {n} was cancelled: {customer reason label}." first, then the Cancelled view (shown). <b>Otherwise:</b> the unchanged status, with the action offered again if still allowed.</li>
+      </ul>
+    </article>
+
+    <!-- P6-N6 -->
+    <article class="pv-frame" aria-labelledby="f-p6-n6">
+      <h3 id="f-p6-n6"><span class="pv-id">P6-N6</span> Notifications on</h3>
+      <div class="phone">
+        <div class="app-main">
+          <p class="caption">Below the order card:</p>
+          <section class="card card--flat" role="status">
+            <p>Notifications are on. We'll tell you when your order is ready.</p>
+            <div class="btn-row"><button type="button" class="btn btn--secondary">Turn off notifications</button></div>
+          </section>
+        </div>
+      </div>
+      <ul class="pv-notes"><li>Same flat card as P6-N5. <b>Announce (polite)</b> the confirmation.</li></ul>
+    </article>
+
+    <!-- P6-N7 -->
+    <article class="pv-frame" aria-labelledby="f-p6-n7">
+      <h3 id="f-p6-n7"><span class="pv-id">P6-N7</span> Notifications off</h3>
+      <div class="phone">
+        <div class="app-main">
+          <p class="caption">Below the order card:</p>
+          <section class="card card--flat" role="status">
+            <p>Notifications are off. Keep this page open to see when your order is ready.</p>
+            <div class="btn-row"><button type="button" class="btn btn--secondary">Turn on notifications</button></div>
+          </section>
+        </div>
+      </div>
+      <ul class="pv-notes"><li>After "Turn off notifications" or "Not now".</li></ul>
+    </article>
+
+    <!-- P6-N8 -->
+    <article class="pv-frame" aria-labelledby="f-p6-n8">
+      <h3 id="f-p6-n8"><span class="pv-id">P6-N8</span> Notifications blocked or unsupported</h3>
+      <div class="phone">
+        <div class="app-main">
+          <p class="caption">Below the order card:</p>
+          <section class="card card--flat">
+            <p>We can't send notifications on this phone. Keep this page open to see when your order is ready.</p>
+          </section>
+        </div>
+      </div>
+      <ul class="pv-notes"><li>Text only: no button that can't work, no add-to-home-screen prompt.</li></ul>
+    </article>
+
+  </div>
+</section>
+</main>
+
+<script>
+  // Preview aid only: outline order-status slots. Every state is visible without this.
+  document.getElementById('pv-slots').addEventListener('change', function (e) {
+    document.getElementById('pv-main').classList.toggle('pv-show-slots', e.target.checked);
+  });
+</script>
+</body>
+</html>

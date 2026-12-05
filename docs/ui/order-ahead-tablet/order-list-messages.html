@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-GB" data-device="tablet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T1f Message strip · Counter tablet · Order-ahead UI preview</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
+<symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+<symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+<div class="doc">
+
+<div class="doc-head">
+  <p class="doc-title">T1f Message strip (on the order list)</p>
+  <dl class="doc-meta">
+    <dt>Feature</dt><dd>order-ahead-tablet. <a href="index.html">All screens</a>. T1f-4 (menu result after Mark unavailable from an order) is with the T3 dialog: <a href="mark-unavailable-order.html#T1f-4">mark-unavailable-order.html#T1f-4</a>.</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/flow.md</code> (Phase 4, revision 2026-12-04d): §2.15 "When these messages clear", §3.1 rows T1f-1 to T1f-3; copy <code>refusal.barista</code>, <code>action.failed</code>, <code>action.try_again</code>.</dd>
+    <dt>Design system</dt><dd>0.3.1. Patterns §18 "Tablet message strip": not a component. Refusals and failures are Error banners inline in the order card (page-level only when the card has left the board, see <a href="order-card.html#OC-31">OC-31</a>); confirmations are toasts.</dd>
+    <dt>States</dt><dd>T1f-1, T1f-2, T1f-3</dd>
+    <dt>Clearing rule</dt><dd>Refusal and failure banners are never cleared by a timer. They clear on the barista's next action on that card ("Try again" banners also clear when the retry succeeds). Page-level ones clear on the next action anywhere.</dd>
+    <dt>Proposed additions</dt><dd>None. The "Order {n}" link to T2 (was PA-1) is accepted: components.md §7, "Open link (tablet board)".</dd>
+  </dl>
+  <nav class="doc-toc" aria-label="States in this file"><a href="#T1f-1">T1f-1</a><a href="#T1f-2">T1f-2</a><a href="#T1f-3">T1f-3</a></nav>
+</div>
+
+<div class="frames">
+
+<!-- ============================== T1f-1 ============================== -->
+<figure class="frame" id="T1f-1">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T1f-1</span> T1f Message strip: Conflict refused</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> a barista action refused because the order changed first. Example: the barista tapped "Start making" on Order 44 just as Siobhan swapped an item (C5). <b>Shows:</b> the card in its current state (still Received, now with the swap and "Check this order") and an inline Error banner above the actions, <code>role="alert"</code>. No retry: the barista decides again from what the card shows.</p>
+      <p><b>Clears:</b> on the barista's next action on this card ("Got it" or "Start making"), never on a timer. Other refusal examples: <a href="order-card.html#OC-16">OC-16</a>, <a href="order-card.html#OC-20">OC-20</a>, <a href="order-card.html#OC-31">OC-31</a> (page-level), <a href="order-card.html#OC-34">OC-34</a>.</p>
+    </div>
+  </figcaption>
+  <div class="screen screen--short"><div class="screen__scroll">
+    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:33">10:33</time></p><span class="spacer"></span>
+      <button type="button" class="btn btn--secondary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>1 change to check</button>
+      <a class="btn btn--secondary" href="finished-today.html">Finished today</a><a class="btn btn--secondary" href="menu.html">Menu</a></header></div>
+    <main class="app-main">
+      <div class="board">
+        <section aria-labelledby="f1-g1"><h2 class="group__title" id="f1-g1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</h2><ul class="group__list">
+          <li><article class="ocard ocard--change" aria-labelledby="f1-o44"><div class="ocard__head"><h3 class="ocard__num" id="f1-o44"><a class="ocard__open" href="order-detail.html">Order 44</a></h3><p class="ocard__name">Siobhan</p></div>
+            <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:41</p><p class="os-ts"><span>Placed 10:31</span></p></div>
+            <ul class="items"><li class="item item--changed"><p class="item__title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="item__name">1 x Cappuccino</span><span class="tag itag itag--swapped"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left-right"/></svg>Swapped</span></p><p class="item__from">Swapped from Latte</p><p class="item__opts">Large</p></li></ul>
+            <div class="banner banner--error" role="alert"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p>Order 44 changed before your tap went through. It's now Received.</p></div></div>
+            <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Got it, Order 44">Got it</button><button type="button" class="btn btn--primary" aria-label="Start making, Order 44">Start making</button></div></article></li></ul></section>
+        <section aria-labelledby="f1-g2"><h2 class="group__title" id="f1-g2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</h2><ul class="group__list">
+          <li><article class="ocard" aria-labelledby="f1-o42"><div class="ocard__head"><h3 class="ocard__num" id="f1-o42"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span></p></div>
+            <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
+            <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 42">Mark ready</button></div></article></li></ul></section>
+        <section aria-labelledby="f1-g3"><h2 class="group__title" id="f1-g3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</h2><ul class="group__list">
+          <li><article class="ocard" aria-labelledby="f1-o37"><div class="ocard__head"><h3 class="ocard__num" id="f1-o37"><a class="ocard__open" href="order-detail.html">Order 37</a></h3><p class="ocard__name">Jo</p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18</span> <span>Started 10:21</span> <span>Ready 10:29</span></p></div>
+            <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Extra shot</p></li></ul>
+            <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark picked up, Order 37">Mark picked up</button></div></article></li></ul></section>
+      </div>
+      <div class="sr-only" aria-live="polite" aria-atomic="true"></div><!-- App live region (components.md §12), present from load. Left empty here: the Error banner's own role="alert" announces its text, so it is not repeated here. -->
+    </main>
+  </div></div>
+</figure>
+
+<!-- ============================== T1f-2 ============================== -->
+<figure class="frame" id="T1f-2">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T1f-2</span> T1f Message strip: Duplicate refused</p>
+    <div class="frame-notes"><p><b>Trigger:</b> a repeated tap; the order is already in the requested state. <b>Shows:</b> nothing extra; the card quietly shows its current state (contract §5.7). The button's loading state already ignores repeat taps from the first tap.</p></div>
+  </figcaption>
+  <div class="anno anno--nothing" style="max-width: 1194px;"><p><strong>Nothing rendered for this state.</strong> No banner, no toast, no announcement. The app live region stays in place and empty.</p>
+    <div class="sr-only" aria-live="polite" aria-atomic="true"></div><!-- App live region (components.md §12), present from load. Empty: nothing is announced. -->
+  </div>
+</figure>
+
+<!-- ============================== T1f-3 ============================== -->
+<figure class="frame" id="T1f-3">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T1f-3</span> T1f Message strip: Action failed</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> server error or no reply while connected. Example: "Mark ready" on Order 42. <b>Shows:</b> the button back to normal, the card in the server's last known state (still Being made), and an inline Error banner with secondary "Try again", <code>role="alert"</code>. "Try again" has the banner message as its description (<code>aria-describedby</code>), so "Try again" is tied to Order 42. If the result was unknown, the tablet re-fetches the order before "Try again" or "Mark ready" can be tapped (Build: show the buttons in their loading state while re-checking).</p>
+      <p><b>Clears:</b> when "Try again" succeeds or on the barista's next action on this card, never on a timer. Same pattern for "Got it": <a href="order-card.html#OC-24">OC-24</a>.</p>
+    </div>
+  </figcaption>
+  <div class="screen screen--short"><div class="screen__scroll">
+    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:37">10:37</time></p><span class="spacer"></span>
+      <a class="btn btn--secondary" href="finished-today.html">Finished today</a><a class="btn btn--secondary" href="menu.html">Menu</a></header></div>
+    <main class="app-main">
+      <div class="board">
+        <section aria-labelledby="f3-g1"><h2 class="group__title" id="f3-g1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</h2><ul class="group__list">
+          <li><article class="ocard" aria-labelledby="f3-o46"><div class="ocard__head"><h3 class="ocard__num" id="f3-o46"><a class="ocard__open" href="order-detail.html">Order 46</a></h3><p class="ocard__name">Tom</p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42</p><p class="os-ts"><span>Placed 10:32</span></p></div>
+            <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Large</p></li></ul>
+            <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 46">Start making</button></div></article></li></ul></section>
+        <section aria-labelledby="f3-g2"><h2 class="group__title" id="f3-g2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</h2><ul class="group__list">
+          <li><article class="ocard" aria-labelledby="f3-o42"><div class="ocard__head"><h3 class="ocard__num" id="f3-o42"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span></p></div>
+            <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
+            <div class="banner banner--error" role="alert"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p id="f3-m42">Couldn't update Order 42. Try again.</p></div><div class="banner__actions"><button type="button" class="btn btn--secondary" aria-describedby="f3-m42">Try again</button></div></div>
+            <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 42">Mark ready</button></div></article></li></ul></section>
+        <section aria-labelledby="f3-g3"><h2 class="group__title" id="f3-g3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</h2><ul class="group__list">
+          <li><article class="ocard" aria-labelledby="f3-o37"><div class="ocard__head"><h3 class="ocard__num" id="f3-o37"><a class="ocard__open" href="order-detail.html">Order 37</a></h3><p class="ocard__name">Jo</p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18</span> <span>Started 10:21</span> <span>Ready 10:29</span></p></div>
+            <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Extra shot</p></li></ul>
+            <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark picked up, Order 37">Mark picked up</button></div></article></li></ul></section>
+      </div>
+      <div class="sr-only" aria-live="polite" aria-atomic="true"></div><!-- App live region (components.md §12), present from load. Left empty here: the Error banner's own role="alert" announces its text, so it is not repeated here. -->
+    </main>
+  </div></div>
+</figure>
+
+</div>
+</div>
+</body>
+</html>

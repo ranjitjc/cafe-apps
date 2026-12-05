@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P3 Your basket · order-ahead-phone UI preview</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-door-closed" viewBox="0 0 24 24"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"/><path d="M2 20h20"/><path d="M14 12v.01"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
+</svg>
+
+<header class="pv-header">
+  <p class="caption"><a href="index.html">All order-ahead phone screens</a></p>
+  <h1>P3 Your basket</h1>
+  <dl class="pv-meta">
+    <dt>Feature</dt><dd>order-ahead-phone</dd>
+    <dt>Screen</dt><dd>P3 Your basket (checkout state <code>basket</code>), including the landing states after a refusal before payment (R1 to R3) and a dropped connection.</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (Phase 4, revision 2026-12-04e) §4.4, F1, copy deck §5.1 and §5.2; spec <code>features/order-ahead-phone.md</code> "P3"; patterns.md §10</dd>
+    <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
+    <dt>Frames</dt><dd>390 × 844 px phone.</dd>
+    <dt>Assumptions</dt><dd>Sample basket: 2 x Latte (Regular, Oat milk) £7.60 and 1 x Almond croissant £3.20, total £10.80. Options are listed under the item in caption size. "Change" only navigates (to P2 edit, every one with a real <code>href</code>), so it uses the quiet button "as link"; "Remove" changes the basket, so it is a <code>&lt;button&gt;</code>. Back action: "Back" (<code>common.back</code>), accessible name "Back to menu".</dd>
+    <dt>Proposed additions</dt><dd>None.</dd>
+  </dl>
+</header>
+
+<main>
+<section class="pv-section" aria-labelledby="s-states">
+  <h2 id="s-states">States</h2>
+  <div class="pv-frames">
+
+    <!-- P3-1 / P3-6 -->
+    <article class="pv-frame" aria-labelledby="f-p3-1">
+      <h3 id="f-p3-1"><span class="pv-id">P3-1</span><span class="pv-id">P3-6</span> Has items · Back after payment failed</h3>
+      <div class="phone phone--viewport">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="app-main">
+          <h1 class="t-heading">Your basket</h1>
+          <ul class="rows">
+            <li><div class="row row--item">
+              <span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span>
+              <span class="row__price">£7.60</span>
+              <div class="row__actions"><a class="btn btn--quiet" href="p2-item-options.html#f-p2-6" aria-label="Change Latte">Change</a><button type="button" class="btn btn--quiet" aria-label="Remove Latte">Remove</button></div>
+            </div></li>
+            <li><div class="row row--item">
+              <span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span>
+              <span class="row__price">£3.20</span>
+              <div class="row__actions"><a class="btn btn--quiet" href="p2-item-options.html#f-p2-6" aria-label="Change Almond croissant">Change</a><button type="button" class="btn btn--quiet" aria-label="Remove Almond croissant">Remove</button></div>
+            </div></li>
+          </ul>
+          <p class="t-title">Total <span class="num">£10.80</span></p>
+        </div>
+        <div class="bottom-bar">
+          <button type="button" class="btn btn--primary btn--full">Choose pickup time</button>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Components:</b> item rows with actions area (quiet "Change", "Remove", <code>--space-target-gap</code> apart); total; primary "Choose pickup time" in the sticky bar. No stepper in the basket.</li>
+        <li>"Choose pickup time" is a primary <code>&lt;button&gt;</code> that moves to P4 (step-forward primaries stay buttons, Design Systems decision 2, 0.3.0).</li>
+        <li><b>P3-6:</b> after "Back to basket" on P5-12 the basket looks exactly like this, and the chosen pickup time is kept for P4.</li>
+      </ul>
+    </article>
+
+    <!-- P3-2 -->
+    <article class="pv-frame" aria-labelledby="f-p3-2">
+      <h3 id="f-p3-2"><span class="pv-id">P3-2</span> Item removed</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="app-main">
+          <h1 class="t-heading" tabindex="-1">Your basket</h1>
+          <ul class="rows">
+            <li><div class="row row--item">
+              <span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span>
+              <span class="row__price">£7.60</span>
+              <div class="row__actions"><a class="btn btn--quiet" href="p2-item-options.html#f-p2-6" aria-label="Change Latte">Change</a><button type="button" class="btn btn--quiet" aria-label="Remove Latte">Remove</button></div>
+            </div></li>
+          </ul>
+          <p class="t-title">Total <span class="num">£7.60</span></p>
+          <p class="sr-only" aria-live="polite">Almond croissant removed from your basket.</p>
+        </div>
+        <div class="bottom-bar">
+          <button type="button" class="btn btn--primary btn--full">Choose pickup time</button>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>The row goes and the total updates. No banner.</li>
+        <li><b>Announce (polite):</b> "Almond croissant removed from your basket."</li>
+        <li><b>Focus:</b> the next row's "Change", or the heading when it was the last row in the list.</li>
+      </ul>
+    </article>
+
+    <!-- P3-3 -->
+    <article class="pv-frame" aria-labelledby="f-p3-3">
+      <h3 id="f-p3-3"><span class="pv-id">P3-3</span> Empty (first use or cleared)</h3>
+      <div class="phone phone--viewport">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="app-main">
+          <h1 class="t-heading">Your basket</h1>
+          <div class="empty">
+            <p class="empty__title">Your basket is empty.</p>
+            <p class="empty__body">Add something from the menu to get started.</p>
+            <a class="btn btn--secondary" href="p1-menu.html#f-p1-2">Back to menu</a>
+          </div>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Pattern:</b> empty state, <code>--space-7</code> from the top; secondary as link "Back to menu". No "Choose pickup time" and no sticky bar.</li>
+      </ul>
+    </article>
+
+    <!-- P3-4 -->
+    <article class="pv-frame" aria-labelledby="f-p3-4">
+      <h3 id="f-p3-4"><span class="pv-id">P3-4</span> Item unavailable</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="app-main">
+          <h1 class="t-heading">Your basket</h1>
+          <ul class="rows">
+            <li><div class="row row--item">
+              <span class="row__main">
+                <span class="row__title"><span class="row__name">2 x Latte</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span>
+                <span class="row__sub">Regular, Oat milk</span>
+                <span class="row__line">Oat milk isn't available right now.</span>
+              </span>
+              <span class="row__price">£7.60</span>
+              <div class="row__actions"><a class="btn btn--quiet" href="p2-item-options.html#f-p2-6" aria-label="Change Latte">Change</a><button type="button" class="btn btn--quiet" aria-label="Remove Latte">Remove</button></div>
+            </div></li>
+            <li><div class="row row--item">
+              <span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span>
+              <span class="row__price">£3.20</span>
+              <div class="row__actions"><a class="btn btn--quiet" href="p2-item-options.html#f-p2-6" aria-label="Change Almond croissant">Change</a><button type="button" class="btn btn--quiet" aria-label="Remove Almond croissant">Remove</button></div>
+            </div></li>
+          </ul>
+          <p class="t-title">Total <span class="num">£10.80</span></p>
+        </div>
+        <div class="bottom-bar">
+          <button type="button" class="btn btn--primary btn--full" aria-disabled="true" aria-describedby="p3-4-reason">Choose pickup time</button>
+          <p class="blocked-reason" id="p3-4-reason">Remove or change the items marked Unavailable to carry on.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Item row <code>unavailable</code>: tag after the name; the option at fault named on its own line (<code>--type-body-size</code>, <code>--color-text</code>).</li>
+        <li>"Change" opens P2 with the unavailable option cleared. Primary blocked with its reason until every affected item is removed or changed.</li>
+        <li><b>Announce (polite):</b> "Latte, Unavailable." Updates live.</li>
+      </ul>
+    </article>
+
+    <!-- P3-5 -->
+    <article class="pv-frame" aria-labelledby="f-p3-5">
+      <h3 id="f-p3-5"><span class="pv-id">P3-5</span> Item available again</h3>
+      <div class="pv-transition">
+        <p><b>Looks exactly like <a href="#f-p3-1">P3-1</a>.</b> When Oat milk is made available again (B9), the "Unavailable" tag, the option line and the blocked reason go, and "Choose pickup time" becomes usable in place.</p>
+        <p>No announcement (patterns.md §15).</p>
+      </div>
+    </article>
+
+    <!-- P3-7 -->
+    <article class="pv-frame" aria-labelledby="f-p3-7">
+      <h3 id="f-p3-7"><span class="pv-id">P3-7</span> Back, connection dropped, not charged</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="page-banners">
+          <div class="banner banner--warning" role="alert" tabindex="-1">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+            <div class="banner__body"><p>We couldn't send your order because the connection dropped. You haven't been charged. Your basket is saved. Please try again.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <h1 class="t-heading">Your basket</h1>
+          <ul class="rows">
+            <li><div class="row row--item">
+              <span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span>
+              <span class="row__price">£7.60</span>
+              <div class="row__actions"><a class="btn btn--quiet" href="p2-item-options.html#f-p2-6" aria-label="Change Latte">Change</a><button type="button" class="btn btn--quiet" aria-label="Remove Latte">Remove</button></div>
+            </div></li>
+            <li><div class="row row--item">
+              <span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span>
+              <span class="row__price">£3.20</span>
+              <div class="row__actions"><a class="btn btn--quiet" href="p2-item-options.html#f-p2-6" aria-label="Change Almond croissant">Change</a><button type="button" class="btn btn--quiet" aria-label="Remove Almond croissant">Remove</button></div>
+            </div></li>
+          </ul>
+          <p class="t-title">Total <span class="num">£10.80</span></p>
+        </div>
+        <div class="bottom-bar">
+          <button type="button" class="btn btn--primary btn--full">Choose pickup time</button>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Component:</b> Warning banner at the top (not error: nothing was charged). <b>Focus</b> moves to it (<code>tabindex="-1"</code>, focus ring).</li>
+        <li>"Choose pickup time" keeps their time; P5 then pays with a new key.</li>
+      </ul>
+    </article>
+
+    <!-- P3-8 -->
+    <article class="pv-frame" aria-labelledby="f-p3-8">
+      <h3 id="f-p3-8"><span class="pv-id">P3-8</span> Back, R1 closed</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="page-banners page-banners--sticky">
+          <div class="banner banner--closed" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-door-closed"/></svg>
+            <div class="banner__body"><p>We're closed. Ordering ahead opens at <span class="num">07:30</span>.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <div class="banner banner--warning" role="alert" tabindex="-1">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+            <div class="banner__body"><p>We're closed. Ordering ahead opens at <span class="num">07:30</span>. You haven't been charged. Your basket is saved.</p></div>
+          </div>
+          <h1 class="t-heading">Your basket</h1>
+          <ul class="rows">
+            <li><div class="row row--item">
+              <span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span>
+              <span class="row__price">£7.60</span>
+              <div class="row__actions"><a class="btn btn--quiet" href="p2-item-options.html#f-p2-6" aria-label="Change Latte">Change</a><button type="button" class="btn btn--quiet" aria-label="Remove Latte">Remove</button></div>
+            </div></li>
+          </ul>
+          <p class="t-title">Total <span class="num">£7.60</span></p>
+        </div>
+        <div class="bottom-bar">
+          <button type="button" class="btn btn--primary btn--full">Choose pickup time</button>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Page-level Closed banner (P0-1) plus the R1 Warning banner at the top of the content. <b>Focus</b> to the warning banner. <b>Announce (assertive):</b> refused before payment.</li>
+        <li>The basket stays usable; paying stays blocked on P5 (P5-8) until opening.</li>
+      </ul>
+    </article>
+
+    <!-- P3-9 -->
+    <article class="pv-frame" aria-labelledby="f-p3-9">
+      <h3 id="f-p3-9"><span class="pv-id">P3-9</span> Back, R2 paused</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="page-banners page-banners--sticky">
+          <div class="banner banner--paused" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg>
+            <div class="banner__body"><p>Ordering ahead is paused right now. Your basket is saved. Please try again in a few minutes.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <div class="banner banner--warning" role="alert" tabindex="-1">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+            <div class="banner__body"><p>Ordering ahead is paused right now. You haven't been charged. Your basket is saved. Please try again in a few minutes.</p></div>
+          </div>
+          <h1 class="t-heading">Your basket</h1>
+          <ul class="rows">
+            <li><div class="row row--item">
+              <span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span>
+              <span class="row__price">£7.60</span>
+              <div class="row__actions"><a class="btn btn--quiet" href="p2-item-options.html#f-p2-6" aria-label="Change Latte">Change</a><button type="button" class="btn btn--quiet" aria-label="Remove Latte">Remove</button></div>
+            </div></li>
+          </ul>
+          <p class="t-title">Total <span class="num">£7.60</span></p>
+        </div>
+        <div class="bottom-bar">
+          <button type="button" class="btn btn--primary btn--full">Choose pickup time</button>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Paused banner (P0-2) plus the R2 Warning banner. <b>Focus</b> to the warning banner; <b>announce (assertive)</b>.</li>
+        <li>"Choose pickup time" still works here; paying stays blocked on P5 (P5-9) until P0-3.</li>
+        <li>The two messages repeat some words; both are locked copy (contract R2 and S5) and the flow asks for both, so both show.</li>
+      </ul>
+    </article>
+
+    <!-- P3-10 -->
+    <article class="pv-frame" aria-labelledby="f-p3-10">
+      <h3 id="f-p3-10"><span class="pv-id">P3-10</span> Back, R3 unavailable (two affected items)</h3>
+      <div class="phone">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="page-banners">
+          <div class="banner banner--warning" role="alert" tabindex="-1">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+            <div class="banner__body"><p>Sorry, Oat milk isn't available any more. You haven't been charged. Remove it or change it, then try again.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <h1 class="t-heading">Your basket</h1>
+          <ul class="rows">
+            <li><div class="row row--item">
+              <span class="row__main">
+                <span class="row__title"><span class="row__name">2 x Latte</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span>
+                <span class="row__sub">Regular, Oat milk</span>
+                <span class="row__line">Oat milk isn't available right now.</span>
+              </span>
+              <span class="row__price">£7.60</span>
+              <div class="row__actions"><a class="btn btn--quiet" href="p2-item-options.html#f-p2-6" aria-label="Change Latte">Change</a><button type="button" class="btn btn--quiet" aria-label="Remove Latte">Remove</button></div>
+            </div></li>
+            <li><div class="row row--item">
+              <span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span></span>
+              <span class="row__price">£3.20</span>
+              <div class="row__actions"><a class="btn btn--quiet" href="p2-item-options.html#f-p2-6" aria-label="Change Almond croissant">Change</a><button type="button" class="btn btn--quiet" aria-label="Remove Almond croissant">Remove</button></div>
+            </div></li>
+          </ul>
+          <p class="t-title">Total <span class="num">£10.80</span></p>
+        </div>
+        <div class="bottom-bar">
+          <button type="button" class="btn btn--primary btn--full" aria-disabled="true" aria-describedby="p3-10-reason">Choose pickup time</button>
+          <p class="blocked-reason" id="p3-10-reason">Remove or change the items marked Unavailable to carry on.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>The banner names the <b>first</b> affected item (here an option, so the option wording); <b>every</b> affected item is tagged (CI-16).</li>
+        <li>For a whole menu item the banner reads "Sorry, {menu item} isn't available any more. You haven't been charged. Remove it or change it, then try again."</li>
+        <li><b>Focus</b> to the banner; <b>announce (assertive)</b>. Primary blocked with its reason.</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+</main>
+</body>
+</html>

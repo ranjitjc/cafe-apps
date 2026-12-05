@@ -1,7 +1,7 @@
 # Order-ahead phone: flow, states and copy
 
 **Feature:** `order-ahead-phone` (customer phone, mobile website, 375 px reference width).
-**Status:** Phase 2, second draft. Updated to contract revision 4 and the Chief of Staff's answers to the first draft's open questions. Not yet reviewed.
+**Status:** Phase 4, revision 2026-12-04e (QA Checkpoint 4 fixes; P6-S5 focus rule). Matches contract revision 4 (including the Phase 4 clarification on the ready-by line and Total refunded) and the Chief of Staff's answers to the first and second drafts' open questions. Answers to Design System 0.2.0 open questions 3 and 6, and to the phone UI open questions (UI Q1, Q2, Q3, Q5, Q6), are applied (see section 11, change log).
 **Built from:** [order contract, revision 4](../order-ahead/order-contract.md), [glossary](../order-ahead/glossary.md) (revision 4), [approved brief](../../briefs/order-ahead.md), plus Design Systems guidance relayed by the Chief of Staff (announcement content, Pickup overdue as an info banner, countdown rounding and 1-minute warning).
 **Sister document:** [tablet flow](../order-ahead-tablet/flow.md), designed from the same contract. Every shared label in this file is word for word from the contract and must match the tablet.
 
@@ -94,7 +94,7 @@ Evidence: brief decisions 2, 3, 7, 8 and 11, and the Chief of Staff's context ("
 | 6 | P5 Check and pay: first name (pre-filled if used on this phone before, CoS Q4), the order summary, the pickup time ("ASAP" or "Pickup at {time}"), a "Test payment" note (CoS Q8), "Total {amount}", "Pay and place order". | Types a first name and taps "Pay and place order". | The phone creates a new checkout attempt key (§5.7). State **Paying**: the button shows "Paying…" and can't be tapped again. The server runs R1 to R4 in order, then takes the test payment. |
 | 7 | Payment succeeds. P6 Order page: "Order {n}", "for {first name}", status **Received**, "We've got your order. We'll start making it soon.", "Ready around {time}", "Placed {time}", the items, "Paid", "Total {amount}". An offer to turn on notifications (CoS Q10), and a one-time note that the order is saved on this phone. | Turns on notifications if they want; puts the phone away. | The server creates the order (C1), and the tablet shows it with an alert. The phone remembers the order for P7 and empties the basket. |
 | 8 | The status changes live to **Being made**: "Your order is being made now." "Cancel order" goes away. | Nothing. | B1. |
-| 9 | The status changes live to **Ready**: "Your order is ready. Pick it up at the counter." and "Ready {time}". Ten seconds later, on **ready confirmed**: the in-page Ready alert (visual plus vibration, no sound; CoS Q11), the urgent screen-reader announcement, and the push "Order {n} is ready. Pick it up at the counter." if notifications are on. | Walks to the counter and gives their first name or order number. | B3, then S10. |
+| 9 | The status changes live to **Ready**: "Your order is ready. Pick it up at the counter." and "Ready {time}". "Ready around {time}" goes (the ready-by line shows only while Received or Being made, 4.7). Ten seconds later, on **ready confirmed**: the in-page Ready alert (visual plus vibration, no sound; CoS Q11), the urgent screen-reader announcement, and the push "Order {n} is ready. Pick it up at the counter." if notifications are on. | Walks to the counter and gives their first name or order number. | B3, then S10. |
 | 10 | The status changes live to **Picked up**: "You've picked up this order. Enjoy!" and "Picked up {time}". | Taps "Back to menu" or leaves. | B5. In P7 the order moves under "Earlier today". |
 
 **Scheduled variant:** at step 5 the customer chooses "Later today" and a time. P5 and P6 show "Pickup at {time}", and the Received description is "We've got your order for {time}. We'll have it ready then." There is no separate "Ready around" line, because the pickup time is the ready-by time. On the tablet the order waits in Later today until its start-by time (S8). **The customer sees nothing change at the start-by time.**
@@ -106,6 +106,8 @@ These are numbered so the state inventory can refer to them.
 **Building the basket**
 
 - F1 **Going back.** Every screen before payment has a back action that keeps what's been entered. P2 back goes to P1 (nothing added). P3 back goes to P1. P4 back goes to P3 (choice kept). P5 back goes to P4 (first name kept). The browser back button does the same.
+  - **Label (UI Q1):** the back action always reads "Back" (`common.back`). Its accessible name starts with "Back" and names where it goes, so it passes "label in name": P2 add mode and P3 "Back to menu"; P2 edit mode and P4 "Back to basket"; P2 swap mode "Back to swaps"; P5 "Back to pickup time"; P6-S "Back to Order {n}".
+  - P1 and P6 have no back action (P1 is the start; P6 uses "Back to menu" where an order ends). P5 has no back action while **Paying** or **Checking payment** (P5-4, P5-6, P5-7), because nothing can be changed then.
 - F2 **Editing a basket item.** "Change" on P3 opens P2 with the item's options and quantity; the button is "Update item". "Remove" takes the item out of the basket.
 - F3 **Empty basket.** Removing the last item shows the empty basket with a way back to the menu. "Choose pickup time" isn't offered.
 - F4 **Quantity.** 1 to 10 per item (contract §3). At 1, "Decrease quantity" can't be used; at 10, "Increase quantity" can't be used. Each says why.
@@ -164,7 +166,7 @@ These are numbered so the state inventory can refer to them.
 - F32 **Running late and time added (S2, B7, §5.3).**
   - The ready-by time passes: "Running late. We're working on it."
   - The barista adds time: the time-added line "Now ready around {time}." replaces it, with no "Running late." in front. On scheduled orders, "Pickup at {time}" stays above it.
-  - If the new time passes too: "Running late. We're working on it." again.
+  - If the new time passes too: "Running late. We're working on it." again, and the time-added line goes. On ASAP orders the ready-by line then shows "Ready around {time}" with the current (moved) ready-by time, alongside the Running late wording, so there is still exactly one ready-by line. Scheduled orders show "Pickup at {time}" only (DS 0.2.0 OQ 3).
 - F33 **Pickup overdue (S3, OQ 13).** The info banner "Your order is waiting at the counter." shows on the order page while the condition holds. One push is sent.
 - F34 **Closing sweep (S4, OQ 4, confirmed).** The order is Cancelled with "Not made before closing" (full refund) or "Not picked up" (no automatic refund; the description points them to the counter). A push is sent.
 - F35 **Refund confirmed (S7).** The payment state moves from Refund in progress to Partly refunded or Refunded.
@@ -173,6 +175,7 @@ These are numbered so the state inventory can refer to them.
   - Retrying: "Reconnecting…"
   - Back online: the full current order is fetched and shown. Ready shows even if the push was missed.
   - First load with no connection: "Can't load your order. You're offline."
+  - Offline while the swap picker is open (P6-S5): the list stays but can't be chosen from, with "You can choose a swap once you're back online." (or, when nothing can be swapped, "You can refund once you're back online."). The time left keeps counting locally. Back still goes to P6. Back online, the list refreshes.
 - F37 **Action sent just before the connection dropped (§5.5).** On reconnect the phone shows what actually happened. If the order was cancelled, it first says "Order {n} was cancelled: {customer reason label}." and then shows the Cancelled view. Otherwise it shows the unchanged status. It never shows a success it didn't receive.
 - F38 **Notifications (C7, §5.9, OQ 7 confirmed).** The offer appears on P6 after placing (CoS Q10). Notifications can be turned on or off there. Phones that block or don't support web push are told to keep the page open. There is no add-to-home-screen prompt.
 
@@ -323,7 +326,7 @@ Only one ordering banner shows at a time, in this priority order: offline / reco
 | ID | Screen | State | Trigger | What the customer sees | Copy | Action | Contract ref |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | P1-1 | Menu | First load | Site opened (E1) | Heading, and a loading indicator where the menu will be. | new: "Loading the menu…" | None | — |
-| P1-2 | Menu | Loaded | Menu returned | Sections of menu items with name and price ("from {amount}" if options change the price). A basket button with the count once the basket isn't empty. Placeholder menu content from Build (CoS Q2). | new: heading "Menu"; "from {amount}"; button "Basket ({count})", accessible name "Basket, {count} items" | Tap an available item: P2. "Basket": P3. | glossary "menu" |
+| P1-2 | Menu | Loaded | Menu returned | Sections of menu items with name and price ("from {amount}" if options change the price). A basket button with the count once the basket isn't empty. Placeholder menu content from Build (CoS Q2). | new: heading "Menu"; "from {amount}"; button "Basket ({count})", accessible name "Basket, 1 item" when {count} is 1, otherwise "Basket, {count} items" (`menu.basket_button`) | Tap an available item: P2. "Basket": P3. | glossary "menu" |
 | P1-3 | Menu | Item added | Back from P2 after "Add to basket" | A short confirmation; the basket count updates. Announced politely. | new: "{quantity} x {menu item} added to your basket." | "Basket" | — |
 | P1-4 | Menu | Menu item unavailable | The barista marked the menu item unavailable (B8, or B6 under OQ 3) | The item stays listed with its label and can't be opened to add. Updates live. | "Unavailable" | None for that item | B8, §2.5, OQ 14 |
 | P1-5 | Menu | Menu item available again | B9 | The label goes and the item can be added. Updates live, without an announcement. | — | Tap: P2 | B9, §2.5 |
@@ -347,7 +350,7 @@ Only one ordering banner shows at a time, in this priority order: offline / reco
 | P2-8 | Item options (swap mode) | Default (swap) | A menu item chosen in P6-S | As P2-1, but: the quantity is fixed to the unavailable item's quantity and shown, not editable. Only options that keep the unit price at or below the unit price paid can be chosen; others are labelled with the reason. Unavailable options can't be chosen. The price difference to be refunded is shown. | new: heading "Swap for {menu item}"; "{quantity} x, the same as your order"; "We'll refund the difference of {amount}." (only when above zero; {amount} = (unit price paid − new unit price) × quantity); reason on a blocked option: "Costs more than your original item"; button "Swap for {menu item}" | "Swap for {menu item}": C5 (P6-14). Back: P6-S. | C5, §5.1 Swaps, OQ 2 |
 | P2-9 | Item options (swap mode) | Swap in progress | "Swap for {menu item}" tapped | The button shows progress and can't be tapped again. | new: "Swapping…" | Wait | C5, §5.7 |
 | P2-10 | Item options (swap mode) | Window ended / already refunded | S1 fired while open, or the request crossed with S1 | Swap mode closes back to P6, which shows P6-17 or P6-18. | (P6-17 / P6-18) | — | S1, §5.8 |
-| P2-11 | Item options (swap mode) | Offline | The connection drops while open | "Swap for {menu item}" can't be used. | "You're offline. Last updated {time}." + new: "You can choose a swap once you're back online." | Wait. Back: P6. | §5.5 |
+| P2-11 | Item options (swap mode) | Offline | The connection drops while open | "Swap for {menu item}" can't be used. | "You're offline. Last updated {time}." + new: "You can choose a swap once you're back online." | Wait. Back: P6-S ("Back to swaps"). | §5.5 |
 | P2-12 | Item options (swap mode) | Order cancelled meanwhile | Closing sweep, or last item refunded by S1, before or instead of the swap | Closes back to P6 with the conflict message, then the Cancelled view. | "This order was cancelled before your change went through." | — | §5.8, S1, S4 |
 
 ### 4.4 P3 Your basket
@@ -375,13 +378,13 @@ Only one ordering banner shows at a time, in this priority order: offline / reco
 | P4-4 | Pickup time | No later times left today | Fewer than 15 minutes remain before the last pickup time | "Later today" can't be used, and the reason sits next to it. | new: "There are no later pickup times left today." | "ASAP" | OQ 9 |
 | P4-5 | Pickup time | Chosen time no longer valid (phone check) | On "Continue", on returning to P4, or on "Pay and place order" (P5-3) | An inline error; the time is cleared. | new: "{time} isn't available any more. Choose another pickup time." | Choose again | OQ 9 |
 | P4-6 | Pickup time | Back, R4 | The server refused before payment: pickup time not valid | Back on P4 with the time cleared and the message at the top. Focus on the message. | "{time} isn't available any more. Choose another pickup time. You haven't been charged." | Choose, "Continue", then pay again (new key) | R4, C2a, §5.7 |
-| P4-7 | Pickup time | Closed | Outside ordering hours | P0-1 above it. Times can't be chosen; "Continue" still works so the customer can review P5. | (P0-1) | — | S9, OQ 15 |
+| P4-7 | Pickup time | Closed | Outside ordering hours | P0-1 above it. "ASAP" stays chosen. "Later today" can't be chosen, so no times are offered. Its reason is the P0-1 banner itself: no separate reason text (UI Q5). The banner text is tied to "Later today" as its description, so screen-reader users hear why. "Continue" still works so the customer can review P5. Exception to the blocked-controls rule above: the banner is the reason text. | (P0-1) | "Continue" | S9, OQ 15 |
 
 ### 4.6 P5 Check and pay (checkout states)
 
 | ID | Screen | State | Trigger | What the customer sees | Copy | Action | Contract ref |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P5-1 | Check and pay | Ready to pay | From P4 | First name (pre-filled if remembered on this phone), items summary, pickup ("ASAP" or "Pickup at {time}"), the payment section, "Total {amount}", "Pay and place order". | new: heading "Check and pay"; label "Your first name"; hint "We'll call this name at the counter."; payment section "Test payment. No real money is taken."; "Change" links for items (to P3) and pickup (to P4) | "Pay and place order": P5-4. Back: P4. | C1, §3, brief 2 and 8, CoS Q8 |
+| P5-1 | Check and pay | Ready to pay | From P4 | First name (pre-filled if remembered on this phone), items summary, pickup ("ASAP" or "Pickup at {time}"), the payment section, "Total {amount}", "Pay and place order". | new: heading "Check and pay"; label "Your first name"; hint "We'll call this name at the counter."; payment section "Test payment. No real money is taken."; "Change" links for items (to P3) and pickup (to P4), accessible names "Change items" and "Change pickup time" (`pay.change`, UI Q3) | "Pay and place order": P5-4. Back: P4. | C1, §3, brief 2 and 8, CoS Q8 |
 | P5-2 | Check and pay | First name missing or too long | "Pay and place order" with an empty name, or typing past 20 characters | An inline error; focus moves to the field. No payment is attempted. The field stops accepting characters after 20 and says so. | new: empty: "Enter your first name so we know who to call at the counter." Too long: "Use up to 20 characters." | Fix it, then pay | C1, §3 (first-name limit), brief 8 |
 | P5-3 | Check and pay | Pickup time no longer valid (phone check) | Checked on "Pay and place order" | An error by the pickup line. No payment is attempted. | new: "{time} isn't available any more. Choose another pickup time." | "Change pickup time" (new): P4 | OQ 9 |
 | P5-4 | Check and pay | **Paying** | "Pay and place order" (new key) or "Try again" (new key) | The button shows progress and can't be tapped again; nothing else on the screen can be changed. Announced. | new: button "Paying…" | Wait | §2.2 Paying, §5.6, §5.7 |
@@ -405,8 +408,10 @@ Every P6 state shows:
 
 - "Order {n}" and "for {first name}";
 - the status label and description;
-- the pickup line: "ASAP" with one ready-by line ("Ready around {time}", or the time-added line after Add 5 min, P6-20), or "Pickup at {time}";
+- the pickup line, in every status: "ASAP" or "Pickup at {time}";
 - the timestamps, items and payment block.
+
+**Ready-by line (contract §3, Phase 4 clarification; UI Q6):** shown **only while the status is Received or Being made**. On ASAP orders it is one line: "Ready around {time}", or the time-added line after Add 5 min (P6-20); if the moved time passes too, "Ready around {time}" again with the moved time (P6-19). On scheduled orders it is empty unless the time-added line applies (under "Pickup at {time}"). It is **not shown** on Ready, Picked up or Cancelled (P6-6 to P6-10, P6-22 to P6-26): there, "Ready {time}", "Picked up {time}" or "Cancelled {time}" says what happened. If Undo of Mark ready (B4) returns the order to Being made, the ready-by line comes back (P6-5).
 
 The status label is always text (ground rule 7).
 
@@ -420,8 +425,8 @@ The status label is always text (ground rule 7).
 | P6-2 | Order page | **Received** (scheduled) | As P6-1, for a scheduled order. It stays like this through the tablet's Later today and start-by time (S8: the customer sees nothing change). | As P6-1, with the scheduled variant and no separate ready-by line. | "Received" / "We've got your order for {time}. We'll have it ready then." / "Pickup at {time}" / "Placed {time}" / "Cancel order" | "Cancel order": P6-C | C1, S8, §2.2, §6, §3 |
 | P6-3 | Order page | Back to Received after undo | B2 | The status goes back to Received and "Cancel order" is offered again. No extra message; announced as a status change. | (P6-1 / P6-2) | "Cancel order" | B2, §5.2, §5.8, OQ 1 |
 | P6-4 | Order page | **Being made** | B1, or Undo of Mark ready (B4) | The status and description. "Cancel order" isn't offered. | "Being made" / "Your order is being made now." | None (swap or refund if flagged) | B1, B4, §6 |
-| P6-5 | Order page | Back to Being made after undo | B4 within the 10 s window | The status goes back to Being made and "Ready {time}" goes. The Running late wording shows if it applies (P6-19). No in-page alert, urgent announcement or push happened, and none happens. | (P6-4) | — | B4, S10, OQ 1 |
-| P6-6 | Order page | **Ready** (not yet confirmed) | B3 | The status, description and "Ready {time}", straight away. No alert, vibration or urgent announcement yet. | "Ready" / "Your order is ready. Pick it up at the counter." / "Ready {time}" | None | B3, §6 |
+| P6-5 | Order page | Back to Being made after undo | B4 within the 10 s window | The status goes back to Being made and "Ready {time}" goes. The ready-by line comes back (4.7): on ASAP orders "Ready around {time}", or the time-added line if a moved time is still in the future. The Running late wording shows if it applies (P6-19). No in-page alert, urgent announcement or push happened, and none happens. | (P6-4) | — | B4, S10, OQ 1 |
+| P6-6 | Order page | **Ready** (not yet confirmed) | B3 | The status, description and "Ready {time}", straight away. The ready-by line ("Ready around {time}" or the time-added line) is no longer shown; the pickup line ("ASAP" or "Pickup at {time}") stays (4.7). No alert, vibration or urgent announcement yet. | "Ready" / "Your order is ready. Pick it up at the counter." / "Ready {time}" | None | B3, §6 |
 | P6-7 | Order page | **Ready confirmed** | S10: 10 s after B3, and the order is still Ready | The in-page Ready alert (visual plus vibration, no sound). The urgent announcement. Push: "Order {n} is ready. Pick it up at the counter." | (P6-6 copy) + push "Order {n} is ready. Pick it up at the counter." | None | S10, B3, OQ 1, OQ 7, CoS Q11 |
 | P6-8 | Order page | Picked up within the undo window | B5 before S10 | Goes straight to P6-10. No Ready alert or push. | (P6-10) | — | B5, §5.8 |
 | P6-9 | Order page | Ready, pickup overdue | S3: the later of Ready + 15 min, or pickup time + 15 min | As P6-6, plus an info banner on the order page (no flag label), shown while the condition holds. One push: "Order {n} is waiting at the counter." Announced politely, once. | "Your order is waiting at the counter." | None | S3, §5.4, §6, OQ 13 |
@@ -431,22 +436,23 @@ The status label is always text (ground rule 7).
 
 | ID | Screen | State | Trigger | What the customer sees | Copy | Action | Contract ref |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P6-11 | Order page | **Swap or refund needed** | B6 on this order, or B8 affecting an item in it, while the order is Received or Being made | The label shows **once** for the order, with the status (never instead of it). Below it, **one notice per Unavailable item**. Each notice has the item's own minutes, updated each minute without an announcement. The item itself shows "Unavailable". If Received, "Cancel order" is still offered. One push per item. Announced urgently when each item becomes Unavailable. | Label: "Swap or refund needed". Per item: "Sorry, {item} is unavailable. Choose a swap or a refund for it." / "Choose within {m} min or we'll refund it." Item label: "Unavailable". Buttons: "Choose a swap", "Refund this item" (accessible names "Choose a swap for {item}", "Refund {item}"). Push per item: "Sorry, {item} is unavailable. Choose a swap or a refund." | "Choose a swap": P6-S. "Refund this item": P6-15. | B6, B8, §2.5, §5.1, §6, OQ 5, OQ 6 |
+| P6-11 | Order page | **Swap or refund needed** | B6 on this order, or B8 affecting an item in it, while the order is Received or Being made | The label shows **once** for the order, with the status (never instead of it). Below it, **one notice per Unavailable item**. Each notice has the item's own minutes, updated each minute without an announcement. The item itself shows "Unavailable". If Received, "Cancel order" is still offered. One push per item. Announced urgently when each item becomes Unavailable. | Label: "Swap or refund needed". Per item: "Sorry, {item} is unavailable. Choose a swap or a refund for it." / "Choose within {m} min or we'll refund it." Item label: "Unavailable". Buttons: "Choose a swap", "Refund this item" (accessible names "Choose a swap for {item}", "Refund this item, {item}"; QA #1, WCAG 2.5.3). Push per item: "Sorry, {item} is unavailable. Choose a swap or a refund." | "Choose a swap": P6-S. "Refund this item": P6-15. | B6, B8, §2.5, §5.1, §6, OQ 5, OQ 6 |
 | P6-11a | Order page | 1 minute left | An item's window reaches 1 minute or less (the per-item line then reads "Choose within 1 min or we'll refund it.") | A warning shown in that item's notice and announced once. Shown once per window. | new: "1 minute left to choose for {item}. After that, we'll refund it." | As P6-11 | §5.1 Time left, DS countdown guidance |
 | P6-11b | Order page | Order-level summary | P7 panel only (the order page shows per-item notices instead) | The flag label with the soonest window. | "Swap or refund needed" + new: "Choose within {m} min" ({m} = window ending soonest) | "View order" | §5.1 Time left |
 | P6-12 | Order page | Swapped item unavailable again | B6 or B8 on a Swapped item | As P6-11 for the swapped-in item, with a new window. "Swapped from {old item}" stays under it ({old item} = the original). The refund is what was actually paid for it. | As P6-11, with {item} = the swapped-in item; "Swapped from {old item}" | As P6-11 | B6, B8, §2.4, §5.1, OQ 11 |
 | P6-12a | Order page | Menu item made available again | B9, while an item on this order is Unavailable | Nothing changes on the order. The notice and its window carry on. | — | As P6-11 | B9, §2.5 |
 | P6-S1 | Swap picker | List | "Choose a swap" | A heading, then available menu items whose lowest unit price is no more than the unit price paid for the item, each with its price. Unavailable menu items aren't listed. The item's own time left stays visible. | new: heading "Choose a swap for {item}"; hint "You can choose anything that costs the same or less. We'll refund any difference." + "Choose within {m} min or we'll refund it." | Tap a menu item: P2-8. Back: P6. | C5, §5.1 Swaps, OQ 2 |
-| P6-S2 | Swap picker | No swaps available | No available menu item at the same or lower unit price | A message, with the refund choice right there. | new: "There's nothing available to swap at this price." | "Refund this item": P6-15. Back: P6. | C5, OQ 2 |
+| P6-S2 | Swap picker | No swaps available | No available menu item at the same or lower unit price | A message, with the refund choice right there. | new: "There's nothing available to swap at this price." + "Refund this item" (accessible name "Refund this item, {item}") | "Refund this item": P6-15. Back: P6. | C5, OQ 2 |
 | P6-S3 | Swap picker | Loading | Opened while the menu loads | Loading where the list will be. | new: "Loading swaps…" | Back | — |
 | P6-S4 | Swap picker | Window ended or order cancelled while open | S1, or a system cancellation | Closes; P6 shows P6-17, P6-18 or the conflict message. | (as listed) | — | S1, §5.8 |
+| P6-S5 | Swap picker | Offline | The connection drops while the picker is open (it can't be opened while offline, because "Choose a swap" is blocked on P6-N1) | The offline notice shows, as on P6-N1. The list stays as last loaded, so the customer can still look, but no menu item can be chosen: each is blocked, with the reason next to the list and tied to each menu item as its description. If P6-S2 was showing, "Refund this item" can't be used, with its own reason. If the list hadn't loaded yet (P6-S3), the offline notice and the reason replace "Loading swaps…". The item's time left keeps counting down locally, with the P6-N1a note (and its "time's up" note if the local count ends). Focus doesn't move; the offline notice is announced politely (section 6, item 4). **Back online:** the block lifts and the list refreshes (availability and prices), showing P6-S1 or P6-S2; if S1 or a system cancellation happened meanwhile, P6-S4 applies. **Focus on back online:** if the control that had focus is still on screen after the refresh (the same menu item, even if it has moved in the list, or Back), focus stays on it. If it's gone (that menu item is no longer listed, the list changed between P6-S1 and P6-S2, "Refund this item" went away, or the list had not loaded), focus moves to the "Choose a swap for {item}" heading. Moving focus adds no announcement of its own; only the polite back-online announcement is made (section 6, item 4). If P6-S4 applies, focus moves to the message on P6 (section 6, item 6). | "You're offline. Last updated {time}." (`conn.offline`) + new: "You can choose a swap once you're back online." (`blocked.swap_offline`). On P6-S2 instead, new: "You can refund once you're back online." (`blocked.refund_offline`). Time left: "Choose within {m} min or we'll refund it." + new: "You're offline, so this time may be out of date." (`countdown.offline`); after the local end, new: "Time's up. We'll show what happened when you're back online." (`countdown.offline_ended`) | Wait (unblocks on its own). Back: P6 ("Back to Order {n}"), which shows P6-N1. | §5.5, §5.1 Time left |
 | P6-13 | Order page | Swap in progress | "Swap for {menu item}" sent | See P2-9. | "Swapping…" | — | C5 |
-| P6-14 | Order page | **Swapped** (success) | C5 accepted | Back on P6. The item shows the new menu item and options, the same quantity, "Swapped" and "Swapped from {old item}". The confirmation is announced. The label goes if no item is Unavailable. If a difference was refunded: "Partly refunded" and "Total refunded {amount}". | "Thanks, we'll make {new item} instead." / "Swapped" / "Swapped from {old item}" | — | C5, §2.4, §6 |
+| P6-14 | Order page | **Swapped** (success) | C5 accepted | Back on P6. The item shows the new menu item and options, the same quantity, "Swapped" and "Swapped from {old item}". The confirmation is announced. It stays until the customer closes it, another outcome replaces it, or the customer leaves the order page. The label goes if no item is Unavailable. If a difference was refunded: "Partly refunded" and "Total refunded {amount}". | "Thanks, we'll make {new item} instead." / "Swapped" / "Swapped from {old item}" | "Close" on the confirmation (accessible name "Close message") | C5, §2.4, §6 |
 | P6-15 | Order page | Refund in progress (request) | "Refund this item" tapped (no confirmation, CoS Q13) | The button shows progress and can't be tapped again. | new: "Refunding…" | Wait | C6, §5.7 |
-| P6-16 | Order page | **Item refunded** (customer), not the last item | C6 accepted, other items still to be made | The item shows "Item refunded". The confirmation is announced. "Partly refunded" and "Total refunded {amount}". The label goes if no item is Unavailable. | "We've refunded {amount} for {item}." / "Item refunded" / "Partly refunded" | — | C6, §2.4 |
+| P6-16 | Order page | **Item refunded** (customer), not the last item | C6 accepted, other items still to be made | The item shows "Item refunded". The confirmation is announced. It stays until the customer closes it, another outcome replaces it, or the customer leaves the order page. "Partly refunded" and "Total refunded {amount}". The label goes if no item is Unavailable. | "We've refunded {amount} for {item}." / "Item refunded" / "Partly refunded" | "Close" on the confirmation (accessible name "Close message") | C6, §2.4 |
 | P6-17 | Order page | **Item refunded** (system), not the last item | S1: 5 min after B6 or B8 with no choice | The item shows "Item refunded", with a message. Push: "We've refunded {amount} for {item}." Any open swap picker or swap mode closes. | "We didn't hear back, so we've refunded {amount} for {item}." / "Item refunded" | — | S1, §5.1, OQ 5 |
 | P6-18 | Order page | Choice crossed with the end of the window | C5 or C6 reached the server after S1 | A message; the item shows "Item refunded". | "We've already refunded {item}." | — | §5.1, §5.8 |
-| P6-19 | Order page | **Running late** | S2: the ready-by time (original or moved) passed while Received or Being made; or B4 back into Being made after the ready-by time | The status is unchanged, plus the flag wording. It replaces any time-added line. In-app only. Announced politely. | "Running late. We're working on it." | — | S2, B4, §5.3, §6, OQ 6 |
+| P6-19 | Order page | **Running late** | S2: the ready-by time (original or moved) passed while Received or Being made; or B4 back into Being made after the ready-by time | The status is unchanged, plus the flag wording. It replaces any time-added line. ASAP: the ready-by line shows "Ready around {time}" with the current ready-by time (the moved time if Add 5 min was used), so there is still exactly one ready-by line. Scheduled: "Pickup at {time}" only. In-app only. Announced politely. | "Running late. We're working on it." | — | S2, B4, §5.3, §6, OQ 6 |
 | P6-20 | Order page | **Time-added line** | B7 "Add 5 min", while the new ready-by time is in the future | The Running late wording is replaced by the time-added line (not a flag). ASAP: the time-added line **replaces** "Ready around {time}", so there is only one ready-by line. Scheduled: "Pickup at {time}" stays, and the line is added under it. Announced politely. | "Now ready around {time}." | — | B7, §2.1, §3, §5.3, §6, OQ 12 |
 | P6-21 | Order page | Two flags at once | Running late (or the time-added line) and Swap or refund needed at the same time | Both show with the status. Swap or refund comes first, because it needs action. | (P6-11 + P6-19 / P6-20) | As P6-11 | §2.1 |
 
@@ -456,7 +462,7 @@ Shown in this order: the status label, the customer reason label, the customer d
 
 | ID | Screen | State | Trigger | What the customer sees | Copy | Action | Contract ref |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P6-22 | Order page | **Cancelled**, Cancelled by you | C3 accepted | As above, with "Refunded" (or "Refund in progress") and "Total refunded {amount}". Announced. | "Cancelled" / "Cancelled by you" / "You cancelled this order. We've refunded {amount}." / "Cancelled {time}" | "Back to menu" | C3, §2.3, §5.2, §6 |
+| P6-22 | Order page | **Cancelled**, Cancelled by you | C3 accepted | As above, with "Refunded" (or "Refund in progress") and "Total refunded {amount}". Announced. **If cancelled during swap or refund** (C3 while Received with the flag; the phone side of tablet OC-44): the "Swap or refund needed" label, every per-item notice, its time left, 1-minute warning and buttons are dropped, and no choice windows remain. Each item keeps its item state: an Unavailable item still shows "Unavailable", plus "Swapped from {old item}" if it had one, because cancelling isn't a way out of Unavailable (contract §2.4). Items already Swapped or Item refunded keep those labels. Nothing reads as still to be made, since the status is Cancelled. | "Cancelled" / "Cancelled by you" / "You cancelled this order. We've refunded {amount}." / "Cancelled {time}" | "Back to menu" | C3, §2.3, §5.2, §6 |
 | P6-23 | Order page | **Cancelled**, All items unavailable | The last item still to be made was refunded (C6 or S1) | **Only** the Cancelled view. No separate "We've refunded {amount} for {item}." message. {amount} = Total refunded (the whole amount paid). "Refunded". If it came from S1, push: "Order {n} was cancelled: All items unavailable." | "Cancelled" / "All items unavailable" / "Sorry, nothing in this order was available. We've refunded {amount}." | "Back to menu" | C6, S1, §2.3, §5.1, §6 |
 | P6-24 | Order page | **Cancelled**, Not made before closing | S4 while Received or Being made | As above, with "Refunded". Push: "Order {n} was cancelled: Not made before closing." | "Cancelled" / "Not made before closing" / "Sorry, we couldn't make your order before closing. We've refunded {amount}." | "Back to menu" | S4, §2.3, §5.4, §6, OQ 4 |
 | P6-25 | Order page | **Cancelled**, Not picked up | S4 while Ready | As above. The payment state stays "Paid" (no automatic refund). Push: "Order {n} was cancelled: Not picked up." | "Cancelled" / "Not picked up" / "This order wasn't picked up before closing. If you need help, talk to us at the counter." | "Back to menu" | S4, §2.3, §5.4, §6, OQ 4 |
@@ -531,8 +537,8 @@ Shown in this order: the status label, the customer reason label, the customer d
 | S1 / S2 / S3 / S4 / S5 | P6-17, P6-23 / P6-19 / P6-9 / P6-24, P6-25 / P0-2, P5-9 |
 | S6 / S7 / S8 / S9 / S10 | P0-3 / P6-P5 / P6-2 (customer sees nothing) / P0-1, P0-1a, P1-10, P4-7, P5-8 / P6-7 |
 | R1 / R2 / R3 / R4 | P3-8 / P3-9 / P3-10 / P4-6 |
-| §5.1 unavailable, §5.2 cancel, §5.3 late, §5.4 never picked up | P6-11 to P6-18, P6-S1 to S4 / P6-C1 to C8 / P6-19, P6-20 / P6-9, P6-25 |
-| §5.5 offline (including first load), server unreachable, action before dropping | P0-4 to P0-6, P1-7, P1-8, P2-11, P5-7, P5-10, P5-11, P6-0a, P6-0b, P6-N1, P6-N1a, P6-N2 to N4, P6-C7, P7-6 |
+| §5.1 unavailable, §5.2 cancel, §5.3 late, §5.4 never picked up | P6-11 to P6-18, P6-S1 to S5 / P6-C1 to C8 / P6-19, P6-20 / P6-9, P6-25 |
+| §5.5 offline (including first load), server unreachable, action before dropping | P0-4 to P0-6, P1-7, P1-8, P2-11, P5-7, P5-10, P5-11, P6-0a, P6-0b, P6-N1, P6-N1a, P6-N2 to N4, P6-S5, P6-C7, P7-6 |
 | §5.6 checkout outcomes | P5-5, P5-6, P5-12, P5-13, P5-14, P5-15, P3-7 |
 | §5.7 duplicate submit and key rules | P5-4, P5-6, P5-12, P4-6, P2-9, P6-15, P6-C2 |
 | §5.8 conflicts | P6-C4, P6-C5, P6-C6, P6-3, P6-18, P6-26, P2-12, P6-8, P5-14 |
@@ -575,8 +581,8 @@ Shown in this order: the status label, the customer reason label, the customer d
 | item.swapped | Item label | Swapped | §2.4 |
 | item.swapped_from | Under the item | Swapped from {old item} | §2.4 |
 | item.item_refunded | Item label | Item refunded | §2.4 |
-| action.choose_swap | P6-11 | Choose a swap | B6, glossary |
-| action.refund_item | P6-11, P6-S2 | Refund this item | B6, C6 |
+| action.choose_swap | P6-11 | Choose a swap | B6, glossary. Accessible name "Choose a swap for {item}" (contains the visible label). |
+| action.refund_item | P6-11, P6-S2 | Refund this item | B6, C6. Accessible name "Refund this item, {item}" (e.g. "Refund this item, Latte"), on P6-11 and P6-S2 (QA #1, WCAG 2.5.3 Label in Name). |
 | action.swap_for | P2-8 | Swap for {menu item} | C5 |
 | action.cancel_order | P6, P6-C | Cancel order | C3, §5.2 |
 | action.keep_order | P6-C | Keep order | §5.2 |
@@ -602,7 +608,7 @@ Shown in this order: the status label, the customer reason label, the customer d
 | ordering.paused | P0-2 | Ordering ahead is paused right now. Your basket is saved. Please try again in a few minutes. | S5 |
 | ordering.resumed | P0-3 | Ordering ahead is back on. You can place your order now. | S6 |
 | conn.first_load_offline | P6-0a | Can't load your order. You're offline. | §5.5, glossary "offline" |
-| conn.offline | P0-4, P6-N1, P2-11, P6-C7, P5-7 | You're offline. Last updated {time}. | §5.5 |
+| conn.offline | P0-4, P6-N1, P2-11, P6-S5, P6-C7, P5-7 | You're offline. Last updated {time}. | §5.5 |
 | conn.reconnecting | P0-5, P6-N2 | Reconnecting… | §5.5 |
 | conn.server_unreachable | P0-6, P1-8 | We can't take orders right now. Please try again in a few minutes. | §5.5 |
 | conn.cancelled_while_offline | P6-N4 | Order {n} was cancelled: {customer reason label}. | §5.5 |
@@ -611,7 +617,7 @@ Shown in this order: the status label, the customer reason label, the customer d
 | detail.asap | P4, P5, P6 | ASAP | §3 |
 | detail.later_today | P4 | Later today | §3, glossary |
 | detail.pickup_at | P5, P6 | Pickup at {time} | §3 |
-| detail.ready_around | P6 (ASAP only; replaced by line.time_added after Add 5 min) | Ready around {time} | §3 |
+| detail.ready_around | P6 (ASAP only, and only while Received or Being made; replaced by line.time_added after Add 5 min; shown again with the moved time if that time passes, P6-19; not shown on Ready, Picked up or Cancelled, 4.7) | Ready around {time} | §3 |
 | detail.placed | P6 | Placed {time} | §3 |
 | detail.ready_at | P6 | Ready {time} | §3 |
 | detail.picked_up_at | P6 | Picked up {time} | §3 |
@@ -638,14 +644,15 @@ Shown in this order: the status label, the customer reason label, the customer d
 | menu.heading | P1 | Menu | Glossary "menu". |
 | menu.loading | P1-1 | Loading the menu… | |
 | menu.from_price | P1-2 | from {amount} | Only when options change the price. |
-| menu.basket_button | P1-2 | Basket ({count}) | Accessible name "Basket, {count} items". Just "Basket" when empty. {count} = number of items in the basket. |
+| menu.basket_button | P1-2 | Basket ({count}) | Accessible name: "Basket, 1 item" when {count} is 1; "Basket, {count} items" otherwise (UI Q2). Just "Basket" (visible and accessible name) when empty. {count} = number of items in the basket (glossary "item": one line, so "2 x Latte" counts as 1). Translation: use the language's plural rules, not a fixed "s". |
 | menu.item_added | P1-3 | {quantity} x {menu item} added to your basket. | Polite. |
 | menu.none_available | P1-6 | Nothing's available to order right now. Please check back soon. | |
 | menu.first_load_offline | P1-7 | Can't load the menu. You're offline. | Same pattern as the locked "Can't load your order. You're offline." |
 | common.try_again | P1-7, P1-8, P6-0b | Try again | The same verb as the payment button, by design. |
 | order.first_load_server | P6-0b | Can't load your order right now. We'll keep trying. | Order page only. The checkout wording ("We can't take orders right now…") isn't used here. |
 | common.back_to_menu | P2-7, P3-3, P6-0a to P6-0c, P6-10, P6-22 to P6-26 | Back to menu | |
-| common.close_message | P0-3, P6-N9 | Close | Accessible name "Close message". |
+| common.close_message | P0-3, P6-N9, P6-14, P6-16 | Close | Accessible name "Close message". |
+| common.back | Back action on P2, P3, P4, P5, P6-S (F1) | Back | UI Q1. Accessible name by screen: P2 add mode, P3: "Back to menu". P2 edit mode, P4: "Back to basket". P2 swap mode: "Back to swaps". P5: "Back to pickup time". P6-S: "Back to Order {n}". Each starts with the visible "Back". Not shown on P5 while Paying or Checking payment. |
 | item.heading | P2 | {menu item} | |
 | item.quantity_label | P2 | Quantity | Value announced as "Quantity {quantity}" when it changes. |
 | item.decrease | P2 stepper | Decrease quantity | Accessible name of the minus button. |
@@ -664,15 +671,16 @@ Shown in this order: the status label, the customer reason label, the customer d
 | swap.difference | P2-8 | We'll refund the difference of {amount}. | Only when above zero. Glossary "price difference". |
 | blocked.swap_option_price | P2-8 | Costs more than your original item | Reason on an option that would push the unit price over what was paid. |
 | swap.in_progress | P2-9 | Swapping… | |
-| blocked.swap_offline | P2-11 | You can choose a swap once you're back online. | After conn.offline. |
+| blocked.swap_offline | P2-11, P6-S5 | You can choose a swap once you're back online. | After conn.offline. On P6-S5, tied to each blocked menu item in the list. |
+| blocked.refund_offline | P6-S5 (when P6-S2 is showing) | You can refund once you're back online. | Next to the blocked "Refund this item". Follows the `blocked.order_offline` rule of naming only the actions the state allows. |
 | swap.picker_heading | P6-S1 | Choose a swap for {item} | |
 | swap.picker_hint | P6-S1 | You can choose anything that costs the same or less. We'll refund any difference. | OQ 2. |
 | swap.none | P6-S2 | There's nothing available to swap at this price. | Shown with "Refund this item". |
 | swap.loading | P6-S3 | Loading swaps… | |
 | countdown.one_minute | P6-11a | 1 minute left to choose for {item}. After that, we'll refund it. | Shown and announced once per window, when {m} first reads 1. |
 | countdown.summary | P6-11b, P7-3 | Choose within {m} min | Order-level summary, using the soonest window. |
-| countdown.offline | P6-N1a | You're offline, so this time may be out of date. | Under each per-item notice while offline. The local countdown keeps running. |
-| countdown.offline_ended | P6-N1a | Time's up. We'll show what happened when you're back online. | Replaces the time-left line if the local count ends while offline. Never claims a refund. |
+| countdown.offline | P6-N1a, P6-S5 | You're offline, so this time may be out of date. | Under each per-item notice while offline. The local countdown keeps running. |
+| countdown.offline_ended | P6-N1a, P6-S5 | Time's up. We'll show what happened when you're back online. | Replaces the time-left line if the local count ends while offline. Never claims a refund. |
 | basket.heading | P3 | Your basket | |
 | basket.change | P3 | Change | Accessible name "Change {menu item}". |
 | basket.remove | P3 | Remove | Accessible name "Remove {menu item}". |
@@ -694,7 +702,8 @@ Shown in this order: the status label, the customer reason label, the customer d
 | pay.name_missing | P5-2 | Enter your first name so we know who to call at the counter. | |
 | pay.name_too_long | P5-2 | Use up to 20 characters. | The limit comes from contract §3. |
 | pay.test_payment | P5-1 | Test payment. No real money is taken. | The developer-only fail switch is never shown to customers (CoS Q8). |
-| pay.change_pickup | P5-3 | Change pickup time | |
+| pay.change | P5-1 | Change | UI Q3. Two links: items (to P3), accessible name "Change items"; pickup (to P4), accessible name "Change pickup time". |
+| pay.change_pickup | P5-3 | Change pickup time | Visible text of the pickup link in P5-3; same as its accessible name in P5-1. |
 | pay.paying | P5-4 | Paying… | Button text while Paying. |
 | blocked.pay_closed | P5-8 | You can pay when ordering ahead opens at {time}. | |
 | blocked.pay_paused | P5-9 | You can pay once ordering ahead is back on. | |
@@ -730,7 +739,7 @@ Revision 4 added "menu", "order page", "Later today", "time-added line", "orderi
 
 ## 6. Accessibility
 
-1. **Labels.** Every input has a visible label: first name, quantity, option groups (as labelled groups), and pickup time choices. Icon-only controls get names (basket, close, "Decrease quantity", "Increase quantity"). Repeated buttons carry the item or order in their accessible name ("Remove Latte", "Choose a swap for Latte", "Refund Latte", "View order 42"). Unavailable options are named "{option}, unavailable".
+1. **Labels.** Every input has a visible label: first name, quantity, option groups (as labelled groups), and pickup time choices. Icon-only controls get names (basket, close, "Decrease quantity", "Increase quantity"). Repeated buttons carry the item or order in their accessible name ("Remove Latte", "Choose a swap for Latte", "Refund this item, Latte", "View order 42", "Change items", "Change pickup time"). The "Back" action names where it goes ("Back to basket"; F1, `common.back`). Accessible names always contain the visible text, starting with it where possible. Unavailable options are named "{option}, unavailable". Counts use singular and plural correctly ("Basket, 1 item").
 2. **Status is never shown by colour alone** (ground rule 7). The status label, flag label, notices, time-added line and item-state labels are always text. Any icons are decorative and hidden from assistive technology.
 3. **Blocked controls stay visible**, with the reason in text next to them, tied to the control as its description. This covers quantity limits, unavailable items in the basket, closed, paused, offline, server unreachable, swap options that cost more, and cancel or swap while offline.
 4. **Live-region announcements on P6** (Design Systems rule). An announcement gives the order number, the status label, and the reason label or flag label where there is one. Descriptions aren't read out; they're on screen. Examples: "Order 42, Being made." / "Order 42, Cancelled, Cancelled by you." / "Order 42, Being made, Swap or refund needed." / "Order 42, Received, Running late."
@@ -758,6 +767,7 @@ Revision 4 added "menu", "order page", "Later today", "time-added line", "orderi
    - Inline errors move focus to the first field in error.
    - Refusal outcomes (P3-8 to P3-10, P4-6) put focus on the message.
    - After payment, focus starts on the "Order {n}" heading of P6.
+   - Swap picker back online (P6-S5): focus stays on the focused control if it's still there; otherwise it moves to the "Choose a swap for {item}" heading, with no extra announcement.
 7. **One-handed and on the move.** Main actions can be reached and hit easily while walking; sizing is Design's call. There are no gestures without a button. Everything works at 200% text zoom without losing the status or actions.
 8. **In-page Ready alert** (CoS Q11). Visual plus vibration, no sound. It must be perceivable without vibration, respect reduced-motion settings, and fire only on ready confirmed.
 9. **Times and amounts** are read as clock times and currency, not raw digits (A8, A9).
@@ -837,8 +847,12 @@ The first draft's 14 questions are all answered (CoS Q1 to Q14) and built in abo
   - Ready alert and urgent announcement on S10 only.
   - Per-item countdowns, rounded up, with a 1-minute warning.
   - Offline countdown (P6-N1a): keep counting each window down locally from its end time, with "may be out of date" wording. Never show a refund, swap or cancellation the phone hasn't heard from the server. On reconnect, show the server's result.
-  - Pickup line: on ASAP orders after Add 5 min, the time-added line replaces "Ready around {time}" (P6-20).
+  - Pickup line: on ASAP orders after Add 5 min, the time-added line replaces "Ready around {time}" (P6-20). If the moved time passes too, the line goes back to "Ready around {time}" with the moved ready-by time, alongside Running late (P6-19).
+  - Ready-by line only while Received or Being made (4.7, contract §3 Phase 4 clarification): hide it on Ready, Picked up and Cancelled; show it again after B4. The pickup line shows in every status.
+  - The swap and item-refund confirmations (P6-14, P6-16) have "Close" (`common.close_message`), like P0-3 and P6-N9.
   - The order page's first-load server failure uses order-loading copy (P6-0b), not the checkout message.
+  - Swap picker offline (P6-S5): keep the loaded list visible, block every choice (and "Refund this item" on P6-S2) with its reason, keep Back working, and refresh the list on reconnect. After the refresh, keep focus on the focused control if it still exists (match menu items by identity, not position, so a reordered row keeps focus); otherwise move focus to the "Choose a swap for {item}" heading (focusable from script, not in the tab order), with no extra live-region message. P6-S4 keeps its own rule (focus to the message).
+  - Cancelled during swap or refund (P6-22): drop the flag, notices and windows; keep each item's state ("Unavailable", "Swapped from").
   - Store the basket, order links and first name (U3 to U5). The developer-only payment fail switch is never visible to customers.
 - **Build (server):** the phone needs live events for menu availability (B8, B9), ordering hours (S9), pause and resume (S5, S6), and ready confirmed (S10). It also needs each Unavailable item's window end time, so the phone can count down locally.
 - **Tablet UX:** shared labels in 5.1 are identical by contract. CI-16 to CI-18 are settled in revision 4 (§5.6 R3, §5.1, §2.5). Nothing here needs a tablet change.
@@ -848,3 +862,14 @@ The first draft's 14 questions are all answered (CoS Q1 to Q14) and built in abo
   - Announcement content follows section 6, item 4.
 - **Translation:** sections 5.1 and 5.2, plus the placeholders `{first name}`, `{item}`, `{old item}`, `{new item}`, `{menu item}`, `{option}`, `{option group}`, `{amount}`, `{time}`, `{n}`, `{m}`, `{quantity}`, `{count}`, `{unavailable option}`, `{new option}`, `{customer reason label}`, `{cafe site}`.
 - **QA:** section 4.14 maps every revision 4 row to phone states. B8 and B9 need checking on the phone's menu, item options, basket and open orders.
+
+---
+
+## 11. Change log
+
+| Date | Revision | Change |
+| --- | --- | --- |
+| 2026-12-04 | Phase 4, 2026-12-04b | Answers to Design System 0.2.0 open questions 3 and 6, accepted by the user, applied. **DS 0.2.0 OQ 3 (ASAP ready-by line after a moved time passes):** the ready-by line shows "Ready around {time}" with the current (moved) ready-by time alongside the Running late wording, so there is still one ready-by line; scheduled orders show "Pickup at {time}" only. Changed: F32, section 4.7 preamble, P6-19, copy deck `detail.ready_around` location, section 10 Build note. **DS 0.2.0 OQ 6 (dismissible success messages):** P6-14 "Thanks, we'll make {new item} instead." and P6-16 "We've refunded {amount} for {item}." get "Close" (`common.close_message`, accessible name "Close message"), like P0-3 and P6-N9; each stays until closed, replaced by another outcome, or the customer leaves the order page. Changed: P6-14, P6-16, copy deck `common.close_message` location, section 10 Build note. No status, transition, status wording, flag, reason, item state or glossary term changed. |
+| 2026-12-04 | Phase 4, 2026-12-04c | Answers to the phone UI open questions, decided by UX and routed by the Chief of Staff. **C1 / UI Q6 (ready-by line in later statuses):** the ready-by line shows only while Received or Being made; dropped on Ready, Picked up and Cancelled; comes back after B4. Pickup line unchanged, every status. Matches the contract §3 Phase 4 clarification. Changed: 3.2 step 9, 4.7 preamble, P6-5, P6-6, copy deck `detail.ready_around` location, section 10 Build note. **UI Q1 (back action):** visible "Back", accessible name naming the destination; none on P5 while Paying or Checking payment. Changed: F1, new key `common.back`, section 6 item 1. **UI Q2 (singular count):** "Basket, 1 item" when the count is 1; {count} is items (lines), not total quantity. Changed: P1-2, `menu.basket_button`. **UI Q3 (two "Change" links on P5):** accessible names "Change items" and "Change pickup time". Changed: P5-1, new key `pay.change`, `pay.change_pickup` note, section 6 item 1. **UI Q5 (P4-7 Later today blocked):** no new string; "ASAP" stays chosen, "Later today" can't be chosen, and the P0-1 banner is its reason, tied to it as its description. Changed: P4-7. No status, transition, status wording, flag, reason, item state or glossary term changed. |
+| 2026-12-04 | Phase 4, 2026-12-04d | QA Checkpoint 4 fixes assigned to UX, decisions by the Chief of Staff. **QA #1 (WCAG 2.5.3 Label in Name):** the accessible name of "Refund this item" changes from "Refund" followed by the item name (which didn't contain the visible words) to "Refund this item, {item}" (e.g. "Refund this item, Latte"); "Choose a swap for {item}" is kept. Changed: P6-11 Copy, P6-S2 Copy (accessible name now stated), copy deck `action.refund_item` and `action.choose_swap` notes, section 6 item 1 example. **QA Q1 / #3 (Total refunded during a refund in progress):** no change here; P6-P4 already shows "Total refunded {amount}" with the amount as it will be. Contract §3 clarified to match. **QA #14 / P2-11:** P2-11 Back changed from "P6" to "P6-S" ("Back to swaps"), matching F1. New row **P6-S5 Swap picker, Offline**; new key `blocked.refund_offline`; `conn.offline`, `blocked.swap_offline`, `countdown.offline` and `countdown.offline_ended` locations extended; F36 bullet, section 4.14 coverage rows (§5.1, §5.5) and section 10 Build note added. **QA #4 (phone side of tablet OC-44):** P6-22 now states that a cancel during swap or refund drops the flag, notices and windows, and keeps "Unavailable" (and "Swapped from {old item}") on the item. Section 10 Build note added. No status, transition, status wording, flag, reason, item state or glossary term changed. |
+| 2026-12-04 | Phase 4, 2026-12-04e | Answer to the phone UI flow question on P6-S5, decided by UX (UI's recommended default accepted, with detail added). **Focus when the swap picker comes back online:** if the focused control is still on screen after the refresh (the same menu item, even if moved, or Back), focus stays on it; if it's gone, focus moves to the "Choose a swap for {item}" heading, with no announcement beyond the polite back-online one; P6-S4 keeps focus-to-message. Changed: P6-S5 What the customer sees, section 6 item 6, section 10 Build note. No copy, status, transition, status wording, flag, reason, item state or glossary term changed. |

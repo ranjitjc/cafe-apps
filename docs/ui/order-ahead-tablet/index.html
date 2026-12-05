@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-GB" data-device="tablet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counter tablet (order-ahead-tablet): UI previews</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="preview.css">
+<style>
+  .idx { max-width: 1194px; display: grid; gap: var(--space-6); }
+  .idx section { background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-raised); display: grid; gap: var(--space-3); }
+  .idx h2 { font-size: var(--type-title-size); font-weight: var(--font-weight-semibold); line-height: var(--line-height-heading); }
+  .idx table { border-collapse: collapse; width: 100%; font-size: var(--type-caption-size); }
+  .idx th, .idx td { text-align: left; vertical-align: top; padding: var(--space-1) var(--space-2); border-bottom: var(--border-width) solid var(--color-border-subtle); }
+  .idx ol, .idx ul.list { padding-left: var(--space-5); display: grid; gap: var(--space-2); }
+  .idx ol { list-style: decimal; } .idx ul.list { list-style: disc; }
+  .idx .screens a { display: inline-flex; align-items: center; min-height: var(--target-min); font-weight: var(--font-weight-semibold); }
+</style>
+</head>
+<body>
+<div class="doc">
+<main class="idx">
+  <div>
+    <h1 class="doc-title">Counter tablet (order-ahead-tablet): UI previews</h1>
+    <p>Static HTML previews of every screen and every state in the tablet state inventory, at the user's preview size of 1194 × 834 px landscape. Open any file by double-clicking; everything is local (<code>tokens.css</code> is an unchanged copy of the design-system tokens below its header comment; <code>preview.css</code> holds the component styles using role tokens only, apart from the clearly marked preview chrome; icons are inline Lucide SVG).</p>
+  </div>
+
+  <section aria-labelledby="h-src">
+    <h2 id="h-src">Sources</h2>
+    <ul class="list">
+      <li>UX flow, state inventory and copy deck: <code>docs/ux/order-ahead-tablet/flow.md</code>, Phase 4 revision 2026-12-04d (94 state IDs, including T1-9).</li>
+      <li>Order contract revision 4 with its Phase 4 clarification (ready-by line), and glossary: <code>docs/ux/order-ahead/</code>.</li>
+      <li>Design system 0.3.1 (2026-12-04): <code>docs/design-system/</code>, component spec <code>features/order-ahead-tablet.md</code>. <code>tokens.css</code> changed in comments only in 0.3.1 (no values); the local copy is re-copied whole from the 0.3.1 source. <code>data-device="tablet"</code> on <code>&lt;html&gt;</code> switches the tablet sizes (56 px targets, 60 px controls, 16 px minimum type).</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-screens" class="screens">
+    <h2 id="h-screens">Screens</h2>
+    <table>
+      <thead><tr><th scope="col">File</th><th scope="col">Screen or component</th><th scope="col">States</th></tr></thead>
+      <tbody>
+        <tr><td><a href="start.html">start.html</a></td><td>T0 Start screen</td><td>T0-1</td></tr>
+        <tr><td><a href="order-list.html">order-list.html</a></td><td>T1 Order list, T1b Changes summary, T1c Later today</td><td>T1-1 to T1-9, T1b-1, T1b-2, T1c-1 to T1c-3</td></tr>
+        <tr><td><a href="order-list-connection.html">order-list-connection.html</a></td><td>T1d Connection banner</td><td>T1d-1 to T1d-5</td></tr>
+        <tr><td><a href="order-list-messages.html">order-list-messages.html</a></td><td>T1f Message strip</td><td>T1f-1 to T1f-3</td></tr>
+        <tr><td><a href="order-card.html">order-card.html</a></td><td>T1a Order card (also T2): order states</td><td>OC-1 to OC-35</td></tr>
+        <tr><td><a href="order-card-unavailable.html">order-card-unavailable.html</a></td><td>T1a Order card: item unavailable, swap or refund</td><td>OC-36 to OC-47</td></tr>
+        <tr><td><a href="order-detail.html">order-detail.html</a></td><td>T2 Order detail</td><td>T2-1, T2-2</td></tr>
+        <tr><td><a href="mark-unavailable-order.html">mark-unavailable-order.html</a></td><td>T3 Mark unavailable from an order, and T1f-4</td><td>T3-1 to T3-6, T1f-4</td></tr>
+        <tr><td><a href="finished-today.html">finished-today.html</a></td><td>T4 Finished today</td><td>T4-1, T4-2</td></tr>
+        <tr><td><a href="menu.html">menu.html</a></td><td>T5 Menu screen</td><td>T5-1 to T5-8</td></tr>
+        <tr><td><a href="mark-unavailable-menu.html">mark-unavailable-menu.html</a></td><td>T6 Mark unavailable from the Menu screen</td><td>T6-1 to T6-5</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="h-cov">
+    <h2 id="h-cov">Coverage: every state ID, once</h2>
+    <table>
+      <thead><tr><th scope="col">IDs</th><th scope="col">File</th></tr></thead>
+      <tbody>
+        <tr><td><a href="start.html#T0-1">T0-1</a></td><td>start.html</td></tr>
+        <tr><td><a href="order-list.html#T1-1">T1-1</a>, <a href="order-list.html#T1-2">T1-2</a>, <a href="order-list.html#T1-3">T1-3</a>, <a href="order-list.html#T1-4">T1-4</a>, <a href="order-list.html#T1-5">T1-5</a>, <a href="order-list.html#T1-6">T1-6</a>, <a href="order-list.html#T1-7">T1-7</a>, <a href="order-list.html#T1-8">T1-8</a>, <a href="order-list.html#T1-9">T1-9</a> (shares a frame with T1b-1, labelled "T1b-1 + T1-9")</td><td>order-list.html</td></tr>
+        <tr><td><a href="order-list.html#T1b-1">T1b-1</a>, <a href="order-list.html#T1b-2">T1b-2</a></td><td>order-list.html</td></tr>
+        <tr><td><a href="order-list.html#T1c-1">T1c-1</a>, <a href="order-list.html#T1c-2">T1c-2</a>, <a href="order-list.html#T1c-3">T1c-3</a></td><td>order-list.html</td></tr>
+        <tr><td><a href="order-list-connection.html#T1d-1">T1d-1</a>, <a href="order-list-connection.html#T1d-2">T1d-2</a>, <a href="order-list-connection.html#T1d-3">T1d-3</a>, <a href="order-list-connection.html#T1d-4">T1d-4</a>, <a href="order-list-connection.html#T1d-5">T1d-5</a></td><td>order-list-connection.html</td></tr>
+        <tr><td><a href="order-list-messages.html#T1f-1">T1f-1</a>, <a href="order-list-messages.html#T1f-2">T1f-2</a>, <a href="order-list-messages.html#T1f-3">T1f-3</a></td><td>order-list-messages.html</td></tr>
+        <tr><td><a href="mark-unavailable-order.html#T1f-4">T1f-4</a></td><td>mark-unavailable-order.html</td></tr>
+        <tr><td><a href="order-detail.html#T2-1">T2-1</a>, <a href="order-detail.html#T2-2">T2-2</a></td><td>order-detail.html</td></tr>
+        <tr><td><a href="mark-unavailable-order.html#T3-1">T3-1</a>, <a href="mark-unavailable-order.html#T3-2">T3-2</a>, <a href="mark-unavailable-order.html#T3-3">T3-3</a>, <a href="mark-unavailable-order.html#T3-4">T3-4</a>, <a href="mark-unavailable-order.html#T3-5">T3-5</a>, <a href="mark-unavailable-order.html#T3-6">T3-6</a></td><td>mark-unavailable-order.html</td></tr>
+        <tr><td><a href="finished-today.html#T4-1">T4-1</a>, <a href="finished-today.html#T4-2">T4-2</a></td><td>finished-today.html</td></tr>
+        <tr><td><a href="menu.html#T5-1">T5-1</a>, <a href="menu.html#T5-2">T5-2</a>, <a href="menu.html#T5-3">T5-3</a>, <a href="menu.html#T5-4">T5-4</a>, <a href="menu.html#T5-5">T5-5</a>, <a href="menu.html#T5-6">T5-6</a>, <a href="menu.html#T5-7">T5-7</a>, <a href="menu.html#T5-8">T5-8</a></td><td>menu.html</td></tr>
+        <tr><td><a href="mark-unavailable-menu.html#T6-1">T6-1</a>, <a href="mark-unavailable-menu.html#T6-2">T6-2</a>, <a href="mark-unavailable-menu.html#T6-3">T6-3</a>, <a href="mark-unavailable-menu.html#T6-4">T6-4</a>, <a href="mark-unavailable-menu.html#T6-5">T6-5</a></td><td>mark-unavailable-menu.html</td></tr>
+        <tr><td><a href="order-card.html#OC-1">OC-1</a> to <a href="order-card.html#OC-35">OC-35</a> (each has its own frame and anchor <code>#OC-n</code>)</td><td>order-card.html</td></tr>
+        <tr><td><a href="order-card-unavailable.html#OC-36">OC-36</a> to <a href="order-card-unavailable.html#OC-47">OC-47</a> (anchors <code>#OC-n</code>)</td><td>order-card-unavailable.html</td></tr>
+      </tbody>
+    </table>
+    <p>Total: 47 screen and component IDs + 47 order card IDs = 94. States where the flow says nothing is shown (T1-7, T1b-1 hidden, T1c-3, T1f-2, OC-5, OC-6, OC-21, OC-35) have a labelled frame saying so.</p>
+  </section>
+
+  <section aria-labelledby="proposed" id="proposed-section">
+    <h2 id="proposed">Proposed additions</h2>
+    <p>None open.</p>
+    <p><b>PA-1, order card open link: Accepted (components.md §7, Open link).</b> On full order cards on the board (Received, Being made, Ready, Later today) the "Order {n}" heading is an <code>&lt;a href&gt;</code> to T2: <code>--color-text</code>, always underlined (<code>--border-width-control</code> thick, offset <code>--space-1</code>), at least <code>--target-min</code> tall and wide, standard focus ring with <code>--radius-sm</code>, <code>--color-action-primary</code> on hover. Accessible name "Order {n}". Not in T2 or on summary cards. The dashed "proposed" marks are removed from every file.</p>
+  </section>
+
+  <section aria-labelledby="h-dev">
+    <h2 id="h-dev">Where the flow and the component spec differ</h2>
+    <p>None known. The 0.3.1 spec cites flow revision 2026-12-04d, as these designs do. 2026-12-04d changed only the "Add 5 min, Order {n}" accessible name (copy deck 4.1) and the OC-32 money row ("Total refunded {amount}" also during "Refund in progress"); both are in the designs. It changed nothing in T4, T5 or T6.</p>
+  </section>
+
+  <section aria-labelledby="h-q">
+    <h2 id="h-q">Questions from the previous round, with their answers</h2>
+    <ol>
+      <li><b>Empty group text</b> (UX, T1). Answered: heading only, nothing under it, nothing announced. New state T1-9, shown in the "T1b-1 + T1-9" frame.</li>
+      <li><b>Accessible names for repeated buttons</b> (UX, T2). Answered: "Start making, Order {n}", "Mark ready, Order {n}", "Mark picked up, Order {n}", "Mark unavailable, {menu item}" / "Mark unavailable, {option}", "Make available, {menu item}" / "Make available, {option}" (copy deck 4.1). The T3 and T6 confirms keep the plain "Mark unavailable"; the T1f-4 shortcut is "Make available, {menu item}".</li>
+      <li><b>Shared option on the Menu screen</b> (Design Systems, Q3). Answered: keep as designed. Rows show the same state, change and load together; one toast and one announcement; focus stays on the tapped button.</li>
+      <li><b>Order card open affordance</b> (Design Systems). Answered: PA-1 accepted as components.md §7 "Open link (tablet board)".</li>
+      <li><b>Blocked reason while re-fetching after reconnect</b> (UX, T5). Answered: new reason "Can't be used until the tablet is back online." (<code>blocked.refreshing</code>) on T1, T2 and T5; the "Tablet offline…" line goes once connected; "Reconnecting…" and any paused line stay until the fetch finishes. Shown in T1-6.</li>
+      <li><b>Other actions while one is pending</b> (Design Systems, Q6, OC-26). Answered: as designed; <code>aria-disabled</code> at once with no written reason; taps ignored at once, grey only after <code>--loading-show-delay</code>.</li>
+      <li><b>T3-5 / T6-5 error layout</b> (Design Systems, Q7). Answered: as designed; "Try again" and the confirm both retry; whichever is tapped loads, the other and the dismiss are blocked; the banner goes on success or when the dialog closes. Same for "Try again" / "Got it" on a card (OC-24).</li>
+      <li><b>Item state after a cancel during swap or refund</b> (UX, T8, OC-44). Answered: as designed; the item keeps "Unavailable" (and any "Swapped from").</li>
+      <li><b>Ready-by line on Ready and Cancelled cards</b> (UX, C1). Answered: shown only while Received or Being made; hidden on Ready, Picked up and Cancelled (including Cancelled cards waiting for "Got it" and T4); back after Undo of Mark ready (OC-13). "ASAP" / "Pickup at {time}" always shows.</li>
+    </ol>
+    <p>No questions are open in this round.</p>
+  </section>
+
+  <section aria-labelledby="h-qa4">
+    <h2 id="h-qa4">QA Checkpoint 4 fixes (2026-12-04)</h2>
+    <table>
+      <thead><tr><th scope="col">QA item</th><th scope="col">Fix</th><th scope="col">Where</th></tr></thead>
+      <tbody>
+        <tr><td>#2 "Swapped from" position</td><td>"Swapped from {old item}" sits directly under the item title, before the options line, everywhere (components.md §6, as on the phone).</td><td>OC-23, OC-39, OC-40, OC-45, OC-46, T2-1, T2-2, T1d-4, T1f-1</td></tr>
+        <tr><td>#3 Refund in progress</td><td>"Refund in progress" shows "Total refunded {amount}" with the amount it will be (as phone P6-P4). T2 points to OC-32 for every money state.</td><td><a href="order-card.html#OC-32">OC-32</a> (4th panel), T2 header</td></tr>
+        <tr><td>#5 Focus Not Obscured (WCAG 2.4.11)</td><td><code>scroll-padding-top</code> / <code>scroll-padding-bottom</code> on the scroll container reserve the sticky <code>.app-top</code> (header plus banners) and the bottom-right toast, plus the focus ring. Token-derived values for the common case.</td><td><code>preview.css</code>, after the toast styles</td></tr>
+        <tr><td>#8 Start screen spacing</td><td>Off-scale <code>calc(var(--space-7) * 4)</code> and the borrowed <code>--dialog-max-width</code> removed. The block uses columns 5 to 8 of the 12-column grid and is centred vertically by grid alignment.</td><td><a href="start.html#T0-1">T0-1</a>, <code>preview.css</code> "Start screen"</td></tr>
+        <tr><td>#9 Add 5 min name</td><td>Every "Add 5 min" button's accessible name is "Add 5 min, Order {n}".</td><td>T1-5, OC-13, OC-25, OC-26</td></tr>
+        <tr><td>#10 Announce once</td><td>T1d-1 and T1d-4: banner text is announced only by the banner's own <code>role="status"</code>; the app live region carries only order changes.</td><td><a href="order-list-connection.html#T1d-1">T1d-1</a>, <a href="order-list-connection.html#T1d-4">T1d-4</a></td></tr>
+        <tr><td>Notes: T2 heading</td><td>T2 keeps only the visible <code>&lt;h1&gt;</code>; the hidden duplicate <code>&lt;h2&gt;</code> is gone and the card is labelled by the <code>&lt;h1&gt;</code>.</td><td>T2-1, T2-2, T3-6, T1f-4</td></tr>
+        <tr><td>Notes: card label</td><td>Board cards are labelled by the heading's id (<code>aria-labelledby</code> on the <code>&lt;h3&gt;</code>), not the open link's id.</td><td>All board cards</td></tr>
+        <tr><td>Notes: class names</td><td>Status classes use the contract key form: <code>badge--being_made</code>, <code>badge--picked_up</code>, <code>itag--item_refunded</code>.</td><td>All files, <code>preview.css</code></td></tr>
+        <tr><td>Match the phone (WCAG 1.4.4)</td><td>Badges, tags and flags have no <code>white-space: nowrap</code>; text wraps inside the box with the icon at the start, aligned to the first line. One-line look unchanged.</td><td><code>preview.css</code> badge and tag rules</td></tr>
+        <tr><td>Re-check N1, app live region</td><td>Every T1 frame now has the app live region (<code>.sr-only</code>, <code>aria-live="polite"</code>, <code>aria-atomic="true"</code>) at the end of <code>&lt;main&gt;</code>, as in T1-5 (components.md §12, present from load). Empty unless the frame announces something; empty where a banner or loading indicator with <code>role="status"</code> already announces the text (as T1d-1). T1-7 and T1f-2 render nothing, so their region sits in the note.</td><td><a href="order-list.html">order-list.html</a> T1-1 to T1-9, T1b, T1c; <a href="order-list-connection.html">order-list-connection.html</a> T1d-2, T1d-3, T1d-5; <a href="order-list-messages.html">order-list-messages.html</a> T1f-1 to T1f-3</td></tr>
+        <tr><td>Re-check N4, 200% text (WCAG 1.4.4)</td><td>No <code>nowrap</code> on <code>.btn</code> or <code>.ocard__num</code>. Button labels wrap inside the button (centred, never wider than the container); "Order {n}" wraps to two lines inside the card; the card actions row stacks (the blocked reason takes its own line, buttons drop below it, right-aligned). Look at 100% unchanged.</td><td><code>preview.css</code> "Button", "Order card", <code>.actions &gt; .blocked</code></td></tr>
+        <tr><td>0.3.1 rule check</td><td>Checked against components.md §8 "Key form" and "Badges, tags and flags wrap" and patterns.md §1 "Sticky parts and focus" and "Large text": snake-case keys only (no hyphenated status values in markup); tags and badges use <code>min-height</code>, <code>max-width: 100%</code>, top-aligned content, icon centred on the first line, edge width taken out of the padding on edged tags; title-plus-tag rows wrap; scroll padding reserves header, banner strip and toast plus the focus ring. No change needed.</td><td><code>preview.css</code>, all files</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="h-build">
+    <h2 id="h-build">Notes for Build</h2>
+    <ul class="list">
+      <li><b>Sticky header, toast and focus (QA #5, WCAG 2.4.11):</b> set <code>scroll-padding-top</code> and <code>scroll-padding-bottom</code> on the app's real scroll container (normally <code>html</code>) from the custom properties <code>--sticky-top-offset</code> and <code>--sticky-bottom-offset</code>. The preview gives token-derived values for the common case only (header with one row of controls, plus one one-line banner when banners show; a one-line toast). The sticky <code>.app-top</code> grows with banners (two banners, a banner with an action, the paused line, a wrapped header) and with text size, and the toast grows with its text, so measure <code>.app-top</code> and the visible toast at runtime (for example with a ResizeObserver) and update both properties, adding the focus ring width and offset and, for the toast, its bottom offset (<code>--space-page-margin</code>). Set the bottom value back to 0 when no toast is showing.</li>
+      <li><b>Wrapping status labels:</b> do not truncate or put <code>nowrap</code> on badge, tag or flag text; let it wrap inside the box with the icon at the start. Check at 200% text.</li>
+      <li><b>Buttons, order number and card actions at 200% text (QA re-check N4, WCAG 1.4.4):</b> never put <code>white-space: nowrap</code> on buttons or on "Order {n}". At 200% text "Order 40" (40 px bold, doubled) is about 350 px wide but a board card has about 318 px of content, so it must wrap ("Order" / "40"). Buttons: <code>max-width: 100%</code>, centred label that wraps, <code>flex-shrink: 0</code> (so a button is never squeezed while it still fits), block padding <code>--space-2</code> so wrapped labels don't touch the edge; height stays <code>--control-height</code> at 100%. The card actions row wraps; the blocked reason has a floor of <code>calc(var(--type-body-size) * 6)</code> so at 200% it takes its own line instead of being squeezed into the button. Check every card state at 200% text in a 366 px column.</li>
+      <li><b>App live region:</b> render one polite, atomic, visually hidden live region in T1 from load, in every state, even when empty. Don't put text in it that a <code>role="status"</code> banner or loading indicator on screen already announces (components.md §12).</li>
+      <li><b>Status class names:</b> badge modifiers use the contract key form, for example <code>badge--being_made</code>, <code>badge--picked_up</code>; item-state tags use <code>itag--item_refunded</code>.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-a">
+    <h2 id="h-a">Assumptions</h2>
+    <ul class="list">
+      <li>Sample data is invented (names, menu, prices); 24-hour clock (contract A8); £ (A9); closing 17:00. The phone designs may use different sample data; sync checks should compare slots and wording, not data.</li>
+      <li>Timestamps (slot 8) are one line of spans with gap <code>--space-3</code> and no visible separators, matching the phone's slot 8 markup; a space between spans keeps them apart for screen readers.</li>
+      <li><code>tokens.css</code> and <code>preview.css</code> are linked relatively rather than inlined (accepted by Design Systems). Inline <code>style</code> attributes use tokens only (layout of T2 and preview boxes).</li>
+      <li>Blocks that shouldn't span the whole board (the T1-2 first-load message, the Menu intro and the T5-2 load error) sit on the 12-column grid (<code>--layout-tablet-columns</code>, 8 of 12 columns) instead of a raw max-width.</li>
+      <li>Frames that show several screens on one page contain several <code>&lt;h1&gt;</code>/<code>&lt;main&gt;</code> elements; inside each frame the structure is what Build should produce.</li>
+    </ul>
+  </section>
+</main>
+</div>
+</body>
+</html>

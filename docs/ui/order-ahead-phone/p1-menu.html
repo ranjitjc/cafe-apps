@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P1 Menu · order-ahead-phone UI preview</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+<symbol id="i-door-closed" viewBox="0 0 24 24"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"/><path d="M2 20h20"/><path d="M14 12v.01"/></symbol>
+<symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></symbol>
+</svg>
+
+<header class="pv-header">
+  <p class="caption"><a href="index.html">All order-ahead phone screens</a></p>
+  <h1>P1 Menu</h1>
+  <dl class="pv-meta">
+    <dt>Feature</dt><dd>order-ahead-phone</dd>
+    <dt>Screen</dt><dd>P1 Menu. Entry point (E1). The P7 "Your orders" panel sits at the top when this phone has orders today: see <a href="p7-your-orders.html">P7 Your orders</a>.</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (Phase 4, revision 2026-12-04e) §4.2, copy deck §5.2; spec <code>features/order-ahead-phone.md</code> "P1"</dd>
+    <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
+    <dt>Frames</dt><dd>390 × 844 px phone. On wider screens the content stays one centred column, max <code>--layout-content-max-width</code> (480 px).</dd>
+    <dt>Assumptions</dt><dd>Sample menu items, sections ("Coffee", "Tea and more", "Food") and prices are placeholder data (CoS Q2), not copy. Currency £ and 24-hour times (A8, A9). Fixed-price items show the price trailing; items whose options change the price show "from {amount}" under the name. No app header on P1 (no back action; the flow gives no app name).</dd>
+    <dt>Proposed additions</dt><dd>None.</dd>
+  </dl>
+</header>
+
+<main>
+<section class="pv-section" aria-labelledby="s-states">
+  <h2 id="s-states">States</h2>
+  <div class="pv-frames">
+
+    <!-- P1-1 -->
+    <article class="pv-frame" aria-labelledby="f-p1-1">
+      <h3 id="f-p1-1"><span class="pv-id">P1-1</span> First load</h3>
+      <div class="phone phone--viewport">
+        <div class="app-main">
+          <h1 class="t-heading">Menu</h1>
+          <div class="loading-block"><span class="spinner" aria-hidden="true"></span><p>Loading the menu…</p></div>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Component:</b> Loading indicator, block. Shown only after <code>--loading-show-delay</code>. Heading stays visible.</li>
+        <li><b>Announce (polite):</b> "Loading the menu…" once.</li>
+      </ul>
+    </article>
+
+    <!-- P1-2 -->
+    <article class="pv-frame" aria-labelledby="f-p1-2">
+      <h3 id="f-p1-2"><span class="pv-id">P1-2</span> Loaded (basket has items)</h3>
+      <div class="phone phone--viewport">
+        <div class="app-main">
+          <h1 class="t-heading">Menu</h1>
+          <section class="section" aria-labelledby="p1-2-coffee">
+            <h2 class="t-title" id="p1-2-coffee">Coffee</h2>
+            <ul class="rows">
+              <li><a class="row" href="p2-item-options.html#f-p2-1"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Flat white</span></span><span class="row__sub">from <span class="num">£3.30</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Cappuccino</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Americano</span></span><span class="row__sub">from <span class="num">£2.90</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Iced caramel oat-milk macchiato with cold foam</span></span><span class="row__sub">from <span class="num">£4.60</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+            </ul>
+          </section>
+          <section class="section" aria-labelledby="p1-2-tea">
+            <h2 class="t-title" id="p1-2-tea">Tea and more</h2>
+            <ul class="rows">
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">English breakfast tea</span></span></span><span class="row__price">£2.50</span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Hot chocolate</span></span><span class="row__sub">from <span class="num">£3.20</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+            </ul>
+          </section>
+          <section class="section" aria-labelledby="p1-2-food">
+            <h2 class="t-title" id="p1-2-food">Food</h2>
+            <ul class="rows">
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Almond croissant</span></span></span><span class="row__price">£3.20</span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Cheese and ham toastie</span></span></span><span class="row__price">£5.50</span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Banana bread</span></span></span><span class="row__price">£3.00</span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+            </ul>
+          </section>
+        </div>
+        <div class="bottom-bar">
+          <a class="btn btn--secondary btn--full" href="p3-basket.html#f-p3-1" aria-label="Basket, 2 items">Basket (<span class="num">2</span>)</a>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Components:</b> navigation rows grouped under <code>&lt;h2&gt;</code> section headings; secondary button as link "Basket ({count})" in the sticky bottom bar. Just "Basket" when the basket is empty (see P1-6).</li>
+        <li><b>{count} = basket lines, not total quantity.</b> The sample basket is the P3 one (2 x Latte, 1 x Almond croissant): 2 lines, so "Basket (2)", accessible name "Basket, 2 items". With one line it is "Basket, 1 item" (P1-10).</li>
+        <li>Long names wrap; they never truncate.</li>
+        <li>Tapping an available row opens P2 Item options.</li>
+      </ul>
+    </article>
+
+    <!-- P1-3 -->
+    <article class="pv-frame" aria-labelledby="f-p1-3">
+      <h3 id="f-p1-3"><span class="pv-id">P1-3</span> Item added</h3>
+      <div class="phone">
+        <div class="app-main">
+          <h1 class="t-heading">Menu</h1>
+          <section class="section" aria-labelledby="p1-3-food">
+            <h2 class="t-title" id="p1-3-food">Food</h2>
+            <ul class="rows">
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Almond croissant</span></span></span><span class="row__price">£3.20</span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Banana bread</span></span></span><span class="row__price">£3.00</span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+            </ul>
+          </section>
+          <p class="sr-only" aria-live="polite">1 x Banana bread added to your basket.</p>
+        </div>
+        <div class="bottom-bar">
+          <a class="btn btn--secondary btn--full" href="p3-basket.html#f-p3-1" aria-label="Basket, 3 items">Basket (<span class="num">3</span>)</a>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>No banner (patterns.md §6): the visible change is the basket count, 2 → 3, updated in place (Banana bread is a new basket line; adding more of an item already in the basket as the same line would leave the count unchanged).</li>
+        <li><b>Announce (polite):</b> "1 x Banana bread added to your basket."</li>
+        <li>Focus returns to the row that was opened (Banana bread).</li>
+      </ul>
+    </article>
+
+    <!-- P1-4 -->
+    <article class="pv-frame" aria-labelledby="f-p1-4">
+      <h3 id="f-p1-4"><span class="pv-id">P1-4</span> Menu item unavailable</h3>
+      <div class="phone">
+        <div class="app-main">
+          <h1 class="t-heading">Menu</h1>
+          <section class="section" aria-labelledby="p1-4-coffee">
+            <h2 class="t-title" id="p1-4-coffee">Coffee</h2>
+            <ul class="rows">
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><div class="row row--unavailable"><span class="row__main"><span class="row__title"><span class="row__name">Flat white</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span><span class="row__sub">from <span class="num">£3.30</span></span></span></div></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Cappuccino</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+            </ul>
+          </section>
+        </div>
+        <div class="bottom-bar">
+          <a class="btn btn--secondary btn--full" href="p3-basket.html#f-p3-1" aria-label="Basket, 2 items">Basket (<span class="num">2</span>)</a>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Component:</b> navigation row, <b>unavailable</b> state: static row (not a link, not focusable, no chevron), name and price in <code>--color-text-muted</code>, item-state tag <code>unavailable</code> (<code>ban</code> icon + text). Read as "Flat white, Unavailable".</li>
+        <li>Updates live, without an announcement.</li>
+      </ul>
+    </article>
+
+    <!-- P1-5 -->
+    <article class="pv-frame" aria-labelledby="f-p1-5">
+      <h3 id="f-p1-5"><span class="pv-id">P1-5</span> Menu item available again</h3>
+      <div class="phone">
+        <div class="app-main">
+          <h1 class="t-heading">Menu</h1>
+          <section class="section" aria-labelledby="p1-5-coffee">
+            <h2 class="t-title" id="p1-5-coffee">Coffee</h2>
+            <ul class="rows">
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Flat white</span></span><span class="row__sub">from <span class="num">£3.30</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Cappuccino</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>Flat white is a link again: tag goes, chevron and full-strength text return. Updates live, no announcement.</li>
+      </ul>
+    </article>
+
+    <!-- P1-6 -->
+    <article class="pv-frame" aria-labelledby="f-p1-6">
+      <h3 id="f-p1-6"><span class="pv-id">P1-6</span> Nothing available (basket empty)</h3>
+      <div class="phone">
+        <div class="app-main">
+          <h1 class="t-heading">Menu</h1>
+          <div class="empty" style="padding-top:0">
+            <p class="empty__title">Nothing's available to order right now. Please check back soon.</p>
+          </div>
+          <section class="section" aria-labelledby="p1-6-coffee">
+            <h2 class="t-title" id="p1-6-coffee">Coffee</h2>
+            <ul class="rows">
+              <li><div class="row row--unavailable"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span></div></li>
+              <li><div class="row row--unavailable"><span class="row__main"><span class="row__title"><span class="row__name">Flat white</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span><span class="row__sub">from <span class="num">£3.30</span></span></span></div></li>
+            </ul>
+          </section>
+          <section class="section" aria-labelledby="p1-6-food">
+            <h2 class="t-title" id="p1-6-food">Food</h2>
+            <ul class="rows">
+              <li><div class="row row--unavailable"><span class="row__main"><span class="row__title"><span class="row__name">Almond croissant</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span></span><span class="row__price">£3.20</span></div></li>
+            </ul>
+          </section>
+        </div>
+        <div class="bottom-bar">
+          <a class="btn btn--secondary btn--full" href="p3-basket.html#f-p3-3">Basket</a>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Pattern:</b> empty state (title only, <code>--type-title-size</code>; spec says <code>--color-text-muted</code> is for the explanation line, and there is only the one message) above the rows, all rows in the unavailable state. No action. Updates live.</li>
+        <li>Empty-basket bottom bar shows "Basket" with no count.</li>
+        <li>The empty-state top spacing is removed here because the message sits above a list, not alone.</li>
+      </ul>
+    </article>
+
+    <!-- P1-7 -->
+    <article class="pv-frame" aria-labelledby="f-p1-7">
+      <h3 id="f-p1-7"><span class="pv-id">P1-7</span> First load, offline</h3>
+      <div class="phone phone--viewport">
+        <div class="app-main">
+          <h1 class="t-heading">Menu</h1>
+          <div class="banner banner--offline" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+            <div class="banner__body">
+              <p>Can't load the menu. You're offline.</p>
+              <div class="banner__actions"><button type="button" class="btn btn--secondary">Try again</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Component:</b> Banner, Offline, in the content area, no "Last updated"; secondary "Try again". Retries automatically too.</li>
+      </ul>
+    </article>
+
+    <!-- P1-8 -->
+    <article class="pv-frame" aria-labelledby="f-p1-8">
+      <h3 id="f-p1-8"><span class="pv-id">P1-8</span> First load, server</h3>
+      <div class="phone phone--viewport">
+        <div class="app-main">
+          <h1 class="t-heading">Menu</h1>
+          <div class="banner banner--offline" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+            <div class="banner__body">
+              <p>We can't take orders right now. Please try again in a few minutes.</p>
+              <div class="banner__actions"><button type="button" class="btn btn--secondary">Try again</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>Component:</b> Banner, Offline (server unreachable, patterns.md §5) in the content area; secondary "Try again".</li>
+      </ul>
+    </article>
+
+    <!-- P1-9 -->
+    <article class="pv-frame" aria-labelledby="f-p1-9">
+      <h3 id="f-p1-9"><span class="pv-id">P1-9</span> Refreshing</h3>
+      <div class="pv-transition">
+        <p><b>Looks exactly like <a href="#f-p1-2">P1-2</a>.</b> Back online, or the tab is shown again: the current menu stays on screen and availability updates quietly in place.</p>
+        <p>No spinner, no overlay, no announcement (patterns.md §4). Any row whose availability changed switches between P1-4 and P1-5 looks.</p>
+      </div>
+    </article>
+
+    <!-- P1-10 -->
+    <article class="pv-frame" aria-labelledby="f-p1-10">
+      <h3 id="f-p1-10"><span class="pv-id">P1-10</span> Closed</h3>
+      <div class="phone">
+        <div class="page-banners page-banners--sticky">
+          <div class="banner banner--closed" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-door-closed"/></svg>
+            <div class="banner__body"><p>We're closed. Ordering ahead opens at <span class="num">07:30</span>.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <h1 class="t-heading">Menu</h1>
+          <section class="section" aria-labelledby="p1-10-coffee">
+            <h2 class="t-title" id="p1-10-coffee">Coffee</h2>
+            <ul class="rows">
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Flat white</span></span><span class="row__sub">from <span class="num">£3.30</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+            </ul>
+          </section>
+        </div>
+        <div class="bottom-bar">
+          <a class="btn btn--secondary btn--full" href="p3-basket.html#f-p3-1" aria-label="Basket, 1 item">Basket (<span class="num">1</span>)</a>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li>As P1-2 with P0-1 above. Rows stay links and the basket stays usable; only paying is blocked (P5-8).</li>
+        <li>Sample with one basket line (for example 2 x Latte), so the accessible name is the singular "Basket, 1 item" (<code>menu.basket_button</code>).</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+</main>
+</body>
+</html>

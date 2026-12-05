@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB" data-device="tablet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T4 Finished today · Counter tablet · Order-ahead UI preview</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+</svg>
+<div class="doc">
+
+<div class="doc-head">
+  <p class="doc-title">T4 Finished today</p>
+  <dl class="doc-meta">
+    <dt>Feature</dt><dd>order-ahead-tablet. <a href="index.html">All screens</a>.</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/flow.md</code> (Phase 4, revision 2026-12-04d): §2.16, §3.1 rows T4-1, T4-2; copy <code>screen.finished_today</code>, <code>finished.empty</code>, <code>nav.back</code>, status and reason labels, <code>ts.picked_up</code>, <code>ts.cancelled</code>.</dd>
+    <dt>Design system</dt><dd>0.3.1. Full screen with secondary as-link "Back to orders"; order cards <code>summary</code> (order status <code>compact</code>, barista: badge and reason label; timestamp), each card one link to a read-only T2 (components.md §7; patterns §14). No search (flow §7 answer 7).</dd>
+    <dt>States</dt><dd>T4-1, T4-2</dd>
+    <dt>Proposed additions</dt><dd>None. The trailing <code>chevron-right</code> on summary cards reuses the navigation-row affordance.</dd>
+  </dl>
+  <nav class="doc-toc" aria-label="States in this file"><a href="#T4-1">T4-1</a><a href="#T4-2">T4-2</a></nav>
+</div>
+
+<div class="frames">
+
+<figure class="frame" id="T4-1">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T4-1</span> T4 Finished today: Empty</p>
+    <div class="frame-notes"><p><b>Trigger:</b> nothing finished today. Empty-state title only (the copy deck gives one line, <code>finished.empty</code>); "Back to orders" in the header.</p></div>
+  </figcaption>
+  <div class="screen"><div class="screen__scroll">
+    <div class="app-top"><header class="app-header"><a class="btn btn--secondary" href="order-list.html">Back to orders</a><h1>Finished today</h1></header></div>
+    <main class="app-main"><div class="empty"><p class="empty__title">No finished orders yet today.</p></div></main>
+  </div></div>
+</figure>
+
+<figure class="frame" id="T4-2">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T4-2</span> T4 Finished today: Populated</p>
+    <div class="frame-notes"><p><b>Shows:</b> Picked up orders, acknowledged cancellations and swept orders, most recent first, three across. Each card: "Order {n}", first name, status badge, reason label if Cancelled, and the finishing timestamp. Each card is one link (accessible name is its text) to a read-only T2 with "Close". Swept examples: <a href="order-card.html#OC-29">OC-29</a>, <a href="order-card.html#OC-30">OC-30</a>.</p></div>
+  </figcaption>
+  <div class="screen"><div class="screen__scroll">
+    <div class="app-top"><header class="app-header"><a class="btn btn--secondary" href="order-list.html">Back to orders</a><h1>Finished today</h1></header></div>
+    <main class="app-main">
+      <ul class="board">
+        <li><a class="ocard ocard--summary" href="order-detail.html"><span class="ocard__head"><span class="ocard__num">Order 37</span><span class="ocard__name">Jo</span></span><span class="ostatus"><span class="os-row"><span class="badge badge--picked_up"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Picked up</span></span></span><span class="os-ts">Picked up 10:40</span><svg class="icon ocard__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+        <li><a class="ocard ocard--summary" href="order-detail.html"><span class="ocard__head"><span class="ocard__num">Order 45</span><span class="ocard__name">Kofi</span></span><span class="ostatus"><span class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">Cancelled by customer</span></span></span><span class="os-ts">Cancelled 10:31</span><svg class="icon ocard__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+        <li><a class="ocard ocard--summary" href="order-detail.html"><span class="ocard__head"><span class="ocard__num">Order 33</span><span class="ocard__name">Maximiliana-Florence</span></span><span class="ostatus"><span class="os-row"><span class="badge badge--picked_up"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Picked up</span></span></span><span class="os-ts">Picked up 10:20</span><svg class="icon ocard__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+        <li><a class="ocard ocard--summary" href="order-detail.html"><span class="ocard__head"><span class="ocard__num">Order 29</span><span class="ocard__name">Noor</span></span><span class="ostatus"><span class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">All items unavailable</span></span></span><span class="os-ts">Cancelled 10:05</span><svg class="icon ocard__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+        <li><a class="ocard ocard--summary" href="order-detail.html"><span class="ocard__head"><span class="ocard__num">Order 31</span><span class="ocard__name">Ben</span></span><span class="ostatus"><span class="os-row"><span class="badge badge--picked_up"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Picked up</span></span></span><span class="os-ts">Picked up 10:02</span><svg class="icon ocard__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+        <li><a class="ocard ocard--summary" href="order-detail.html"><span class="ocard__head"><span class="ocard__num">Order 28</span><span class="ocard__name">Hannah</span></span><span class="ostatus"><span class="os-row"><span class="badge badge--picked_up"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Picked up</span></span></span><span class="os-ts">Picked up 09:51</span><svg class="icon ocard__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+      </ul>
+    </main>
+  </div></div>
+</figure>
+
+</div>
+</div>
+</body>
+</html>

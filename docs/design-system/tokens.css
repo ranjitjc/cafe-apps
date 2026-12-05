@@ -1,6 +1,7 @@
 /*
  * Kirk's Cafe design system: tokens
- * Version 0.2.0 (2026-12-04). Changes since 0.1.0 are listed in README.md, "Changelog".
+ * Version 0.3.1 (2026-12-04). Changes are listed in README.md, "Changelog".
+ * Values unchanged since 0.2.0; 0.3.1 changed comments only (reduced-motion spinner rule).
  *
  * The ONLY place raw values live. Everything else (README.md, components.md,
  * patterns.md, features/*.md, UI designs and code) names the role tokens below.
@@ -98,7 +99,7 @@
 
   /* Selected (option chooser) */
   --color-selected-border: var(--palette-blue-700);    /* 6.15 on selected-bg, 6.70 on surface */
-  --color-selected-bg: var(--palette-blue-50);
+  --color-selected-bg: var(--palette-blue-50);         /* color-text-muted on it 7.10 (option price on a selected row) */
 
   /* Feedback tones: -strong = icon, border, tone text; -subtle = tinted fill; -text = tone text on subtle */
   --color-info-strong: var(--palette-blue-700);        /* 6.15 on info-subtle */
@@ -106,7 +107,7 @@
   --color-info-text: var(--palette-blue-800);          /* 8.01 on info-subtle */
 
   --color-success-strong: var(--palette-green-700);    /* 4.79 on success-subtle, 5.01 on surface */
-  --color-success-subtle: var(--palette-green-50);     /* color-text on it 16.92, color-text-muted 7.38 */
+  --color-success-subtle: var(--palette-green-50);     /* color-text on it 16.92, color-text-muted 7.38, action-primary text 6.40 */
   --color-success-text: var(--palette-green-700);      /* 4.79 on success-subtle */
 
   --color-warning-strong: var(--palette-amber-700);    /* 4.84 on warning-subtle, 5.02 on surface */
@@ -296,7 +297,8 @@
 
 /* ==================================================================== */
 /* REDUCED MOTION: no movement, colour changes are instant, spinners    */
-/* stop rotating (they pulse opacity in steps instead; see components). */
+/* stop rotating and show a static ring; nothing pulses or changes      */
+/* opacity (components.md section 14, Loading indicator).               */
 /* ==================================================================== */
 @media (prefers-reduced-motion: reduce) {
   :root {

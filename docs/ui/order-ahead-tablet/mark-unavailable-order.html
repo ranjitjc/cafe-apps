@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-GB" data-device="tablet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T3 Mark unavailable from an order · Counter tablet · Order-ahead UI preview</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+<div class="doc">
+
+<div class="doc-head">
+  <p class="doc-title">T3 Mark unavailable from an order (dialog), and T1f-4</p>
+  <dl class="doc-meta">
+    <dt>Feature</dt><dd>order-ahead-tablet. <a href="index.html">All screens</a>. Opened from "Mark unavailable" on an item row in <a href="order-detail.html#T2-1">T2</a>.</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/flow.md</code> (Phase 4, revision 2026-12-04d): §2.7, §3.3 rows T3-1 to T3-6 and T1f-4; copy <code>t3.*</code>, <code>blocked.choose_first</code>, <code>menu.done.*</code>, <code>action.failed</code>, <code>refusal.barista</code>.</dd>
+    <dt>Design system</dt><dd>0.3.1. Dialog, confirm with a <b>primary</b> (not destructive) confirm and an option chooser, single choice (components.md §3, §10; patterns §8). Tablet action layout: dismiss left, confirm right, bottom right, <code>--space-target-gap</code> apart. Toast with action for T1f-4 (patterns §18).</dd>
+    <dt>Behaviour</dt><dd>Native <code>&lt;dialog&gt;</code> opened with <code>showModal()</code> in Build (shown here as <code>role="dialog"</code> <code>aria-modal="true"</code>); background inert; tapping the scrim never closes it; Escape = "Keep item". Focus on open: the first option (T3-1), or the confirm when the item has no options (T3-2). Lists of orders wrap, never truncate. Example order: Order 40, Priya, item "2 x Latte, Large, Oat milk, Extra shot".</dd>
+    <dt>States</dt><dd>T3-1, T3-2, T3-3, T3-4, T3-5, T3-6, T1f-4</dd>
+    <dt>Proposed additions</dt><dd>None on this screen.</dd>
+    <dt>Accessible names</dt><dd>The confirm keeps the plain name "Mark unavailable" (the dialog heading gives the context; copy deck 4.1). The T1f-4 toast shortcut is "Make available, {menu item}" / "Make available, {option}".</dd>
+    <dt>Order status in T2</dt><dd>Ready-by line only while Received or Being made (gone on the Cancelled Order 46 in T3-6); every timestamp in the slot 8 line, last in the order status; none in the right column.</dd>
+    <dt>Assumptions</dt><dd>None open. T3-5 (banner "Try again" plus the normal actions) is confirmed as designed by Design Systems 0.3.0.</dd>
+  </dl>
+  <nav class="doc-toc" aria-label="States in this file"><a href="#T3-1">T3-1</a><a href="#T3-2">T3-2</a><a href="#T3-3">T3-3</a><a href="#T3-4">T3-4</a><a href="#T3-5">T3-5</a><a href="#T3-6">T3-6</a><a href="#T1f-4">T1f-4</a></nav>
+</div>
+
+<div class="frames">
+
+<!-- ============================== T3-1 ============================== -->
+<figure class="frame" id="T3-1">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T3-1</span> T3 Order dialog: Choosing</p>
+    <div class="frame-notes"><p><b>Trigger:</b> "Mark unavailable" on an item with options. Choices: the whole menu item and each option on that item; nothing selected. Confirm <code>aria-disabled</code> with the reason beside it. Focus on the first option.</p></div>
+  </figcaption>
+  <div class="screen">
+    <div class="screen__scroll" inert>
+      <div class="app-top"><header class="app-header"><a class="btn btn--secondary" href="order-detail.html">Close</a><h1>Order 40, Priya</h1></header></div>
+      <main class="app-main"><p class="anno">T2 for Order 40 underneath (as <a href="order-detail.html#T2-1">T2-1</a>), inert while the dialog is open.</p></main>
+    </div>
+    <div class="scrim"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="a1-t">
+      <h2 id="a1-t">What can't you make?</h2>
+      <fieldset class="chooser" aria-labelledby="a1-t">
+        <label class="choice"><input type="radio" name="a1-c" autofocus> Latte, whole item</label>
+        <label class="choice"><input type="radio" name="a1-c"> Large only</label>
+        <label class="choice"><input type="radio" name="a1-c"> Oat milk only</label>
+        <label class="choice"><input type="radio" name="a1-c"> Extra shot only</label>
+      </fieldset>
+      <div class="dialog__actions"><p class="blocked" id="a1-b">Choose what can't be made first.</p><button type="button" class="btn btn--secondary">Keep item</button><button type="button" class="btn btn--primary" aria-disabled="true" aria-describedby="a1-b">Mark unavailable</button></div>
+    </div></div>
+  </div>
+</figure>
+
+<!-- ============================== T3-2 ============================== -->
+<figure class="frame" id="T3-2">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T3-2</span> T3 Order dialog: Item has no options</p>
+    <div class="frame-notes"><p><b>Trigger:</b> "Mark unavailable" on an item with no options (1 x Croissant). The whole item is preselected, so the dialog opens straight in the "showing effect" layout (T3-3) with the confirm usable; focus on the confirm. This example also shows the no-other-orders wording.</p></div>
+  </figcaption>
+  <div class="screen">
+    <div class="screen__scroll" inert>
+      <div class="app-top"><header class="app-header"><a class="btn btn--secondary" href="order-detail.html">Close</a><h1>Order 40, Priya</h1></header></div>
+      <main class="app-main"><p class="anno">T2 for Order 40 underneath, inert.</p></main>
+    </div>
+    <div class="scrim"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="a2-t" aria-describedby="a2-d">
+      <h2 id="a2-t">What can't you make?</h2>
+      <fieldset class="chooser" aria-labelledby="a2-t">
+        <label class="choice"><input type="radio" name="a2-c" checked> Croissant, whole item</label>
+      </fieldset>
+      <div class="dialog__body" id="a2-d">
+        <p>On this order: 1 x Croissant. We'll ask Priya to choose a swap or a refund.</p>
+        <p>No other open orders include it.</p>
+        <p>Customers can't order it until you make it available again on the Menu screen.</p>
+      </div>
+      <div class="dialog__actions"><button type="button" class="btn btn--secondary">Keep item</button><button type="button" class="btn btn--primary" autofocus>Mark unavailable</button></div>
+    </div></div>
+  </div>
+</figure>
+
+<!-- ============================== T3-3 ============================== -->
+<figure class="frame" id="T3-3">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T3-3</span> T3 Order dialog: Choice made, showing effect</p>
+    <div class="frame-notes"><p><b>Trigger:</b> a choice is selected ("Oat milk only"). Under the chooser: the items on this order that will become Unavailable, the other affected open orders (Received or Being made, items Normal or Swapped) by number and first name, all listed and wrapping (20-character name shown), and the menu effect. The choice can still be changed. Primary "Mark unavailable" is usable. The effect text is the dialog's description and is announced politely when it appears.</p></div>
+  </figcaption>
+  <div class="screen">
+    <div class="screen__scroll" inert>
+      <div class="app-top"><header class="app-header"><a class="btn btn--secondary" href="order-detail.html">Close</a><h1>Order 40, Priya</h1></header></div>
+      <main class="app-main"><p class="anno">T2 for Order 40 underneath, inert.</p></main>
+    </div>
+    <div class="scrim"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="a3-t" aria-describedby="a3-d">
+      <h2 id="a3-t">What can't you make?</h2>
+      <fieldset class="chooser" aria-labelledby="a3-t">
+        <label class="choice"><input type="radio" name="a3-c"> Latte, whole item</label>
+        <label class="choice"><input type="radio" name="a3-c"> Large only</label>
+        <label class="choice"><input type="radio" name="a3-c" checked> Oat milk only</label>
+        <label class="choice"><input type="radio" name="a3-c"> Extra shot only</label>
+      </fieldset>
+      <div class="dialog__body" id="a3-d" aria-live="polite">
+        <p>On this order: 2 x Latte. We'll ask Priya to choose a swap or a refund.</p>
+        <p>Affects Order 44 (Siobhan), Order 49 (Leo), Order 54 (Maximiliana-Florence). We'll ask each customer to choose a swap or a refund.</p>
+        <p>Customers can't order it until you make it available again on the Menu screen.</p>
+      </div>
+      <div class="dialog__actions"><button type="button" class="btn btn--secondary">Keep item</button><button type="button" class="btn btn--primary">Mark unavailable</button></div>
+    </div></div>
+  </div>
+</figure>
+
+<!-- ============================== T3-4 ============================== -->
+<figure class="frame" id="T3-4">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T3-4</span> T3 Order dialog: In progress</p>
+    <div class="frame-notes"><p><b>Trigger:</b> confirmed. Primary loading (label kept, spinner, can't be tapped twice); "Keep item" <code>aria-disabled</code>; options can't be changed; Escape does nothing. <b>Announces once:</b> "Updating…". Ends in T1f-4 (success), T3-5 (error) or T3-6 (refused).</p></div>
+  </figcaption>
+  <div class="screen">
+    <div class="screen__scroll" inert>
+      <div class="app-top"><header class="app-header"><a class="btn btn--secondary" href="order-detail.html">Close</a><h1>Order 40, Priya</h1></header></div>
+      <main class="app-main"><p class="anno">T2 for Order 40 underneath, inert.</p></main>
+    </div>
+    <div class="scrim"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="a4-t" aria-describedby="a4-d" aria-busy="true">
+      <h2 id="a4-t">What can't you make?</h2>
+      <fieldset class="chooser" aria-labelledby="a4-t" disabled>
+        <label class="choice"><input type="radio" name="a4-c"> Latte, whole item</label>
+        <label class="choice"><input type="radio" name="a4-c"> Large only</label>
+        <label class="choice"><input type="radio" name="a4-c" checked> Oat milk only</label>
+        <label class="choice"><input type="radio" name="a4-c"> Extra shot only</label>
+      </fieldset>
+      <div class="dialog__body" id="a4-d">
+        <p>On this order: 2 x Latte. We'll ask Priya to choose a swap or a refund.</p>
+        <p>Affects Order 44 (Siobhan), Order 49 (Leo), Order 54 (Maximiliana-Florence). We'll ask each customer to choose a swap or a refund.</p>
+        <p>Customers can't order it until you make it available again on the Menu screen.</p>
+      </div>
+      <div class="dialog__actions"><button type="button" class="btn btn--secondary" aria-disabled="true">Keep item</button><button type="button" class="btn btn--primary is-loading" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>Mark unavailable</button></div>
+    </div></div>
+  </div>
+</figure>
+
+<!-- ============================== T3-5 ============================== -->
+<figure class="frame" id="T3-5">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T3-5</span> T3 Order dialog: Error</p>
+    <div class="frame-notes"><p><b>Trigger:</b> server error. The dialog stays open with the choice kept; inline Error banner above the actions with secondary "Try again", <code>role="alert"</code>; "Keep item" usable again. Both "Try again" and "Mark unavailable" retry: whichever is tapped shows loading, and the other and "Keep item" are blocked (as T3-4). The banner goes on success or when the dialog closes (Design Systems 0.3.0, question 7).</p></div>
+  </figcaption>
+  <div class="screen">
+    <div class="screen__scroll" inert>
+      <div class="app-top"><header class="app-header"><a class="btn btn--secondary" href="order-detail.html">Close</a><h1>Order 40, Priya</h1></header></div>
+      <main class="app-main"><p class="anno">T2 for Order 40 underneath, inert.</p></main>
+    </div>
+    <div class="scrim"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="a5-t" aria-describedby="a5-d">
+      <h2 id="a5-t">What can't you make?</h2>
+      <fieldset class="chooser" aria-labelledby="a5-t">
+        <label class="choice"><input type="radio" name="a5-c"> Latte, whole item</label>
+        <label class="choice"><input type="radio" name="a5-c"> Large only</label>
+        <label class="choice"><input type="radio" name="a5-c" checked> Oat milk only</label>
+        <label class="choice"><input type="radio" name="a5-c"> Extra shot only</label>
+      </fieldset>
+      <div class="dialog__body" id="a5-d">
+        <p>On this order: 2 x Latte. We'll ask Priya to choose a swap or a refund.</p>
+        <p>Affects Order 44 (Siobhan), Order 49 (Leo), Order 54 (Maximiliana-Florence). We'll ask each customer to choose a swap or a refund.</p>
+        <p>Customers can't order it until you make it available again on the Menu screen.</p>
+      </div>
+      <div class="banner banner--error" role="alert"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p id="a5-m">Couldn't update Order 40. Try again.</p></div><div class="banner__actions"><button type="button" class="btn btn--secondary" aria-describedby="a5-m">Try again</button></div></div>
+      <div class="dialog__actions"><button type="button" class="btn btn--secondary">Keep item</button><button type="button" class="btn btn--primary">Mark unavailable</button></div>
+    </div></div>
+  </div>
+</figure>
+
+<!-- ============================== T3-6 ============================== -->
+<figure class="frame" id="T3-6">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T3-6</span> T3 Order dialog: Refused</p>
+    <div class="frame-notes"><p><b>Trigger:</b> the order changed first. Example: Tom cancelled Order 46 while the dialog was open. The dialog closes; T2 shows the current state with a page-level Error banner under the header (<code>role="alert"</code>, <code>tabindex="-1"</code>, focus moves to it). The order is Cancelled, so no item has "Mark unavailable" (T2-2 rule). Clears on the next action.</p></div>
+  </figcaption>
+  <div class="screen"><div class="screen__scroll">
+    <div class="app-top"><header class="app-header"><a class="btn btn--secondary" href="order-list.html">Close</a><h1 id="a6-h">Order 46, Tom</h1></header>
+      <div class="page-banners"><div class="banner banner--error" role="alert" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p>Order 46 changed before your tap went through. It's now Cancelled.</p></div></div></div>
+    </div>
+    <main class="app-main">
+      <article class="ocard ocard--change" aria-labelledby="a6-h" style="grid-template-columns: minmax(0, 2fr) minmax(var(--layout-order-card-min-width), 1fr); column-gap: var(--space-6); align-items: start;">        <div style="display:grid; gap: var(--space-5);">
+          <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
+          <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">Cancelled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:32</span> <span>Cancelled 10:34</span></p></div>
+          <ul class="items"><li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Large</p></div><p class="item__price">£3.10</p><span></span></li></ul>
+        </div>
+        <div style="display:grid; gap: var(--space-5);">
+          <div class="money"><p class="money__state">Refunded</p><p>Total £3.10</p><p>Total refunded £3.10</p></div>
+          <div class="actions"><button type="button" class="btn btn--secondary btn--block" aria-label="Got it, Order 46">Got it</button></div>
+        </div>
+      </article>
+    </main>
+  </div></div>
+</figure>
+
+<!-- ============================== T1f-4 ============================== -->
+<figure class="frame" id="T1f-4">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T1f-4</span> T1f Message strip: Menu result after B6</p>
+    <div class="frame-notes"><p><b>Trigger:</b> server accepts B6 (applied as B8). The dialog closes; T2 shows the result (Latte Unavailable, flag, "Mark ready" blocked); a toast with action, bottom right, <code>role="status"</code>: the menu result plus quiet "Make available" (accessible name "Make available, Oat milk", copy deck 4.1), at least <code>--toast-duration</code>, paused while focused. "Make available" is also on the Menu screen. Focus returns to a sensible place on T2 (the "Close" link) because the trigger has gone. No alert on the affected orders. Whole-item wording: "{menu item} is unavailable. Customers can't order it."</p><p><b>Announces:</b> "Order 40, Being made, Swap or refund needed." (and the same for each affected order, batched), plus the toast text.</p></div>
+  </figcaption>
+  <div class="screen"><div class="screen__scroll">
+    <div class="app-top"><header class="app-header"><a class="btn btn--secondary" href="order-list.html">Close</a><h1 id="f4-h">Order 40, Priya</h1></header></div>
+    <main class="app-main">
+      <article class="ocard" aria-labelledby="f4-h" style="grid-template-columns: minmax(0, 2fr) minmax(var(--layout-order-card-min-width), 1fr); column-gap: var(--space-6); align-items: start;">
+        <div style="display:grid; gap: var(--space-5);">
+          <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36</p>
+            <div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed.</span><span>Waiting for Priya <span role="timer">(5 min left)</span>.</span></p></div><p class="os-ts"><span>Placed 10:26</span> <span>Started 10:27</span></p></div>
+          <ul class="items">
+            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">2 x Latte</span><span class="tag itag itag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></p><p class="item__opts">Large, Oat milk, Extra shot</p></div><p class="item__price">£8.20</p><span></span></li>
+            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">1 x Croissant</span></p></div><p class="item__price">£2.60</p><button type="button" class="btn btn--quiet" aria-label="Mark unavailable, Croissant">Mark unavailable</button></li>
+          </ul>
+        </div>
+        <div style="display:grid; gap: var(--space-5);">
+          <div class="money"><p class="money__state">Paid</p><p>Total £10.80</p></div>
+          <div class="actions"><p class="blocked" id="f4-b">Can't mark ready until Priya chooses a swap or refund.</p><button type="button" class="btn btn--primary" aria-disabled="true" aria-describedby="f4-b" aria-label="Mark ready, Order 40">Mark ready</button></div>
+        </div>
+      </article>
+    </main>
+  </div>
+  <div class="toast-region" role="status"><div class="toast"><p>Oat milk is unavailable. Customers can't choose it.</p><button type="button" class="btn btn--quiet" aria-label="Make available, Oat milk">Make available</button></div></div>
+  </div>
+</figure>
+
+</div>
+</div>
+</body>
+</html>

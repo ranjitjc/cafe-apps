@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-GB" data-device="tablet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T1a Order card: item unavailable, swap or refund (OC-36 to OC-47) · Counter tablet · Order-ahead UI preview</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+<symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+<symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+<symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+<div class="doc">
+
+<div class="doc-head">
+  <p class="doc-title">T1a Order card: item unavailable, swap or refund (OC-36 to OC-47)</p>
+  <dl class="doc-meta">
+    <dt>Feature</dt><dd>order-ahead-tablet. <a href="index.html">All screens</a>. Order states OC-1 to OC-35: <a href="order-card.html">order-card.html</a>. T2 item rows and the T3 dialog: <a href="order-detail.html">order-detail.html</a>, <a href="mark-unavailable-order.html">mark-unavailable-order.html</a>.</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/flow.md</code> (Phase 4, revision 2026-12-04d): §2.7, §2.14 step 2, §3.3 rows OC-36 to OC-47; copy <code>flag.swap_or_refund_needed.barista</code>, <code>offline.times_up.flag</code>, <code>offline.times_up</code>, <code>blocked.mark_ready</code>, item states.</dd>
+    <dt>Design system</dt><dd>0.3.1. Order status slot 6 flag <code>swap_or_refund_needed</code>, barista wording, with the minutes countdown (components.md §8, §13); item-state tags and item row "changed" state (§6); order card attention <b>change</b> (§7); blocked controls (patterns §15); timed choice (patterns §11).</dd>
+    <dt>Rendering of the flag</dt><dd>Tag "Swap or refund needed." (label with full stop because detail follows) then the detail "Waiting for {first name} ({m} min left)." where "({m} min left)" is a <code>role="timer"</code>. Read together it equals the contract string. Once per order, using the window that ends soonest.</dd>
+    <dt>Order status</dt><dd>Ready-by line only while Received or Being made (gone on the Cancelled cards OC-43, OC-44); all timestamps in one slot 8 line, last in the order status, in time order.</dd>
+    <dt>Proposed additions</dt><dd>None. The underlined "Order {n}" that opens T2 (was PA-1) is accepted: components.md §7, "Open link (tablet board)".</dd>
+    <dt>Assumptions</dt><dd>None open. OC-44 (item keeps "Unavailable" on a cancelled order) is confirmed by UX (flow 2026-12-04c, UI T8).</dd>
+  </dl>
+  <nav class="doc-toc" aria-label="States in this file"><a href="#OC-36">OC-36</a><a href="#OC-37">OC-37</a><a href="#OC-38">OC-38</a><a href="#OC-39">OC-39</a><a href="#OC-40">OC-40</a><a href="#OC-41">OC-41</a><a href="#OC-42">OC-42</a><a href="#OC-43">OC-43</a><a href="#OC-44">OC-44</a><a href="#OC-45">OC-45</a><a href="#OC-46">OC-46</a><a href="#OC-47">OC-47</a></nav>
+</div>
+
+<p class="doc-section-title">Waiting for the customer</p>
+<div class="frames frames--cards">
+
+<figure class="frame" id="OC-36">
+  <figcaption><p class="frame-label"><span class="frame-id">OC-36</span> Swap or refund needed</p>
+    <div class="frame-notes"><p><b>Trigger:</b> B6 or B8 makes one or more items Unavailable. One flag per order (window ending soonest); each Unavailable item named in its own row with the <code>unavailable</code> tag (<code>ban</code>); "Mark ready" <code>aria-disabled</code> with the reason beside it; the barista can keep making the other items. No alert, no cue (the barista caused it).</p><p><b>Announces:</b> "Order 40, Being made, Swap or refund needed."</p></div></figcaption>
+  <div class="cardstage">
+    <article class="ocard" aria-labelledby="u36-o"><div class="ocard__head"><h3 class="ocard__num" id="u36-o"><a class="ocard__open" href="order-detail.html">Order 40</a></h3><p class="ocard__name">Priya</p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36</p>
+        <div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed.</span><span>Waiting for Priya <span role="timer">(5 min left)</span>.</span></p></div><p class="os-ts"><span>Placed 10:26</span> <span>Started 10:27</span></p></div>
+      <ul class="items">
+        <li class="item"><p class="item__title"><span class="item__name">2 x Latte</span><span class="tag itag itag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></p><p class="item__opts">Large, Oat milk, Extra shot</p></li>
+        <li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span><span class="tag itag itag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></p><p class="item__opts">Oat milk</p></li>
+        <li class="item"><p class="item__title"><span class="item__name">1 x Croissant</span></p></li></ul>
+      <div class="actions"><p class="blocked" id="u36-b">Can't mark ready until Priya chooses a swap or refund.</p><button type="button" class="btn btn--primary" aria-disabled="true" aria-describedby="u36-b" aria-label="Mark ready, Order 40">Mark ready</button></div></article>
+  </div>
+</figure>
+
+<figure class="frame" id="OC-37">
+  <figcaption><p class="frame-label"><span class="frame-id">OC-37</span> Time left updates</p>
+    <div class="frame-notes"><p><b>Trigger:</b> each minute. "{m}" is whole minutes rounded up, never 0 (the last minute shows "(1 min left)", as here). Also counted locally while offline. <code>role="timer"</code>; updated silently, never announced per minute. Tabular figures so nothing jumps.</p></div></figcaption>
+  <div class="cardstage">
+    <article class="ocard" aria-labelledby="u37-o"><div class="ocard__head"><h3 class="ocard__num" id="u37-o"><a class="ocard__open" href="order-detail.html">Order 40</a></h3><p class="ocard__name">Priya</p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36</p>
+        <div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed.</span><span>Waiting for Priya <span role="timer">(1 min left)</span>.</span></p></div><p class="os-ts"><span>Placed 10:26</span> <span>Started 10:27</span></p></div>
+      <ul class="items">
+        <li class="item"><p class="item__title"><span class="item__name">2 x Latte</span><span class="tag itag itag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></p><p class="item__opts">Large, Oat milk, Extra shot</p></li>
+        <li class="item"><p class="item__title"><span class="item__name">1 x Croissant</span></p></li></ul>
+      <div class="actions"><p class="blocked" id="u37-b">Can't mark ready until Priya chooses a swap or refund.</p><button type="button" class="btn btn--primary" aria-disabled="true" aria-describedby="u37-b" aria-label="Mark ready, Order 40">Mark ready</button></div></article>
+  </div>
+</figure>
+
+<figure class="frame" id="OC-38">
+  <figcaption><p class="frame-label"><span class="frame-id">OC-38</span> Time's up while offline</p>
+    <div class="frame-notes"><p><b>Trigger:</b> the local countdown reaches the window's end while the tablet is offline. Minutes stop. The flag detail reads "Swap or refund needed. Waiting for Priya" (no minutes, no full stop) with "Time's up. Waiting to reconnect." as its next line. Offline banner shown for context; all actions blocked. After reconnect the card shows the server's result (OC-40, OC-42, or still waiting).</p></div></figcaption>
+  <div class="cardstage">
+    <div class="banner banner--offline" role="status"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg><div class="banner__body"><p>Tablet offline. Last updated 10:32. Orders may be out of date.</p></div></div>
+    <article class="ocard" aria-labelledby="u38-o"><div class="ocard__head"><h3 class="ocard__num" id="u38-o"><a class="ocard__open" href="order-detail.html">Order 40</a></h3><p class="ocard__name">Priya</p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36</p>
+        <div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed.</span><span>Waiting for Priya</span><span class="os-flag__line">Time's up. Waiting to reconnect.</span></p></div><p class="os-ts"><span>Placed 10:26</span> <span>Started 10:27</span></p></div>
+      <ul class="items">
+        <li class="item"><p class="item__title"><span class="item__name">2 x Latte</span><span class="tag itag itag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></p><p class="item__opts">Large, Oat milk, Extra shot</p></li>
+        <li class="item"><p class="item__title"><span class="item__name">1 x Croissant</span></p></li></ul>
+      <div class="actions"><p class="blocked" id="u38-b">Can't be used while the tablet is offline.</p><button type="button" class="btn btn--primary" aria-disabled="true" aria-describedby="u38-b" aria-label="Mark ready, Order 40">Mark ready</button></div></article>
+  </div>
+</figure>
+
+<figure class="frame" id="OC-39">
+  <figcaption><p class="frame-label"><span class="frame-id">OC-39</span> Swapped item Unavailable again</p>
+    <div class="frame-notes"><p><b>Trigger:</b> B6 or B8 on a Swapped item. As OC-36; the row keeps "Swapped from {old item}" (the item originally ordered, never chained); the tag is now "Unavailable".</p><p><b>Announces:</b> "Order 40, Being made, Swap or refund needed."</p></div></figcaption>
+  <div class="cardstage">
+    <article class="ocard" aria-labelledby="u39-o"><div class="ocard__head"><h3 class="ocard__num" id="u39-o"><a class="ocard__open" href="order-detail.html">Order 40</a></h3><p class="ocard__name">Priya</p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36</p>
+        <div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed.</span><span>Waiting for Priya <span role="timer">(5 min left)</span>.</span></p></div><p class="os-ts"><span>Placed 10:26</span> <span>Started 10:27</span></p></div>
+      <ul class="items">
+        <li class="item"><p class="item__title"><span class="item__name">2 x Flat white</span><span class="tag itag itag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></p><p class="item__from">Swapped from Latte</p><p class="item__opts">Extra shot</p></li>
+        <li class="item"><p class="item__title"><span class="item__name">1 x Croissant</span></p></li></ul>
+      <div class="actions"><p class="blocked" id="u39-b">Can't mark ready until Priya chooses a swap or refund.</p><button type="button" class="btn btn--primary" aria-disabled="true" aria-describedby="u39-b" aria-label="Mark ready, Order 40">Mark ready</button></div></article>
+  </div>
+</figure>
+
+</div>
+
+<p class="doc-section-title">Customer choices (change attention until "Got it")</p>
+<div class="frames frames--cards">
+
+<figure class="frame" id="OC-40">
+  <figcaption><p class="frame-label"><span class="frame-id">OC-40</span> Swap chosen</p>
+    <div class="frame-notes"><p><b>Trigger:</b> C5. Change sound; attention <b>change</b> and "Check this order"; the new item (same quantity) in the item row "changed" state (amber accent edge plus <code>eye</code> icon) with "Swapped" and "Swapped from {old item}". Flag gone; "Mark ready" usable because no item is still Unavailable. "Got it" secondary, "Mark ready" primary.</p><p><b>Announces:</b> "Order 40, Being made. Swapped: Flat white. Swapped from Latte."</p></div></figcaption>
+  <div class="cardstage">
+    <article class="ocard ocard--change" aria-labelledby="u40-o"><div class="ocard__head"><h3 class="ocard__num" id="u40-o"><a class="ocard__open" href="order-detail.html">Order 40</a></h3><p class="ocard__name">Priya</p></div>
+      <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36</p><p class="os-ts"><span>Placed 10:26</span> <span>Started 10:27</span></p></div>
+      <ul class="items">
+        <li class="item item--changed"><p class="item__title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="item__name">2 x Flat white</span><span class="tag itag itag--swapped"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left-right"/></svg>Swapped</span></p><p class="item__from">Swapped from Latte</p><p class="item__opts">Extra shot</p></li>
+        <li class="item"><p class="item__title"><span class="item__name">1 x Croissant</span></p></li></ul>
+      <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Got it, Order 40">Got it</button><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 40">Mark ready</button></div></article>
+  </div>
+</figure>
+
+<figure class="frame" id="OC-41">
+  <figcaption><p class="frame-label"><span class="frame-id">OC-41</span> Item refunded by the customer</p>
+    <div class="frame-notes"><p><b>Trigger:</b> C6, with items left to make. Change alert; the item shows "Item refunded" (<code>undo-2</code>), title and options muted (the tag carries the meaning; no strikethrough) so it reads as not to be made; changed state until "Got it". T2 money updates to "Partly refunded" and "Total refunded {amount}" (see <a href="order-card.html#OC-32">OC-32</a>).</p><p><b>Announces:</b> "Order 40, Being made. Item refunded: Latte."</p></div></figcaption>
+  <div class="cardstage">
+    <article class="ocard ocard--change" aria-labelledby="u41-o"><div class="ocard__head"><h3 class="ocard__num" id="u41-o"><a class="ocard__open" href="order-detail.html">Order 40</a></h3><p class="ocard__name">Priya</p></div>
+      <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36</p><p class="os-ts"><span>Placed 10:26</span> <span>Started 10:27</span></p></div>
+      <ul class="items">
+        <li class="item item--changed item--refunded"><p class="item__title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="item__name">2 x Latte</span><span class="tag itag itag--item_refunded"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo-2"/></svg>Item refunded</span></p><p class="item__opts">Large, Oat milk, Extra shot</p></li>
+        <li class="item"><p class="item__title"><span class="item__name">1 x Croissant</span></p></li></ul>
+      <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Got it, Order 40">Got it</button><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 40">Mark ready</button></div></article>
+  </div>
+</figure>
+
+<figure class="frame" id="OC-42">
+  <figcaption><p class="frame-label"><span class="frame-id">OC-42</span> Item refunded, no answer</p>
+    <div class="frame-notes"><p><b>Trigger:</b> S1 (choice window ended), with items left to make. Looks the same as OC-41 (same tag and change state); shown on a Received order.</p><p><b>Announces:</b> "Order 49, Received. Item refunded: Flat white."</p></div></figcaption>
+  <div class="cardstage">
+    <article class="ocard ocard--change" aria-labelledby="u42-o"><div class="ocard__head"><h3 class="ocard__num" id="u42-o"><a class="ocard__open" href="order-detail.html">Order 49</a></h3><p class="ocard__name">Leo</p></div>
+      <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:44</p><p class="os-ts"><span>Placed 10:34</span></p></div>
+      <ul class="items">
+        <li class="item item--changed item--refunded"><p class="item__title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="item__name">1 x Flat white</span><span class="tag itag itag--item_refunded"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo-2"/></svg>Item refunded</span></p><p class="item__opts">Oat milk</p></li>
+        <li class="item"><p class="item__title"><span class="item__name">1 x Banana bread</span></p></li></ul>
+      <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Got it, Order 49">Got it</button><button type="button" class="btn btn--primary" aria-label="Start making, Order 49">Start making</button></div></article>
+  </div>
+</figure>
+
+<figure class="frame" id="OC-43">
+  <figcaption><p class="frame-label"><span class="frame-id">OC-43</span> All items unavailable</p>
+    <div class="frame-notes"><p><b>Trigger:</b> the last item refunded by C6 or S1. Change alert; Cancelled with "All items unavailable"; stays in place until "Got it" (like C3), then moves to Finished today. T2 money: "Refunded".</p><p><b>Announces:</b> "Order 53 for Noor, Cancelled, All items unavailable."</p></div></figcaption>
+  <div class="cardstage">
+    <article class="ocard ocard--change" aria-labelledby="u43-o"><div class="ocard__head"><h3 class="ocard__num" id="u43-o"><a class="ocard__open" href="order-detail.html">Order 53</a></h3><p class="ocard__name">Noor</p></div>
+      <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">All items unavailable</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:36</span> <span>Cancelled 10:43</span></p></div>
+      <ul class="items">
+        <li class="item item--changed item--refunded"><p class="item__title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="item__name">1 x Hot chocolate</span><span class="tag itag itag--item_refunded"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo-2"/></svg>Item refunded</span></p><p class="item__opts">Oat milk</p></li></ul>
+      <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Got it, Order 53">Got it</button></div></article>
+  </div>
+</figure>
+
+<figure class="frame" id="OC-44">
+  <figcaption><p class="frame-label"><span class="frame-id">OC-44</span> Customer cancels during swap or refund</p>
+    <div class="frame-notes"><p><b>Trigger:</b> C3 on a Received order with the flag. As "Cancelled by customer" (OC-19); the flag and the choice windows are gone. The item keeps its "Unavailable" tag (and "Swapped from {old item}" if it had one): cancelling isn't a way out of Unavailable, and nothing reads as "to make" because the status is Cancelled (flow OC-44, confirmed). The ready-by line is gone (status Cancelled); "ASAP" stays.</p><p><b>Announces:</b> "Order 49 for Leo, Cancelled, Cancelled by customer."</p></div></figcaption>
+  <div class="cardstage">
+    <article class="ocard ocard--change" aria-labelledby="u44-o"><div class="ocard__head"><h3 class="ocard__num" id="u44-o"><a class="ocard__open" href="order-detail.html">Order 49</a></h3><p class="ocard__name">Leo</p></div>
+      <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">Cancelled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:34</span> <span>Cancelled 10:37</span></p></div>
+      <ul class="items">
+        <li class="item"><p class="item__title"><span class="item__name">1 x Flat white</span><span class="tag itag itag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></p><p class="item__opts">Oat milk</p></li>
+        <li class="item"><p class="item__title"><span class="item__name">1 x Banana bread</span></p></li></ul>
+      <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Got it, Order 49">Got it</button></div></article>
+  </div>
+</figure>
+
+<figure class="frame" id="OC-45">
+  <figcaption><p class="frame-label"><span class="frame-id">OC-45</span> Several changes waiting</p>
+    <div class="frame-notes"><p><b>Trigger:</b> more than one change on one order before "Got it" (here a swap and an item refund). Every changed item is marked; one cue; one "Got it" clears them all. The changes summary counts the order once.</p><p><b>Announces (batched):</b> "Order 40, Being made. Swapped: Flat white. Swapped from Latte." and "Order 40, Being made. Item refunded: Hot chocolate."</p></div></figcaption>
+  <div class="cardstage">
+    <article class="ocard ocard--change" aria-labelledby="u45-o"><div class="ocard__head"><h3 class="ocard__num" id="u45-o"><a class="ocard__open" href="order-detail.html">Order 40</a></h3><p class="ocard__name">Priya</p></div>
+      <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36</p><p class="os-ts"><span>Placed 10:26</span> <span>Started 10:27</span></p></div>
+      <ul class="items">
+        <li class="item item--changed"><p class="item__title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="item__name">2 x Flat white</span><span class="tag itag itag--swapped"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left-right"/></svg>Swapped</span></p><p class="item__from">Swapped from Latte</p><p class="item__opts">Extra shot</p></li>
+        <li class="item item--changed item--refunded"><p class="item__title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="item__name">1 x Hot chocolate</span><span class="tag itag itag--item_refunded"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo-2"/></svg>Item refunded</span></p><p class="item__opts">Oat milk</p></li>
+        <li class="item"><p class="item__title"><span class="item__name">1 x Croissant</span></p></li></ul>
+      <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Got it, Order 40">Got it</button><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 40">Mark ready</button></div></article>
+  </div>
+</figure>
+
+<figure class="frame" id="OC-46">
+  <figcaption><p class="frame-label"><span class="frame-id">OC-46</span> Partial: some items refunded, rest still to make</p>
+    <div class="frame-notes"><p><b>Trigger:</b> after C6 or S1 with items left (shown after "Got it"). Refunded rows keep "Item refunded" and muted text, not to be made; the rest normal; "Mark ready" usable when no item is Unavailable. T2 money: "Partly refunded", "Total refunded {amount}".</p></div></figcaption>
+  <div class="cardstage">
+    <article class="ocard" aria-labelledby="u46-o"><div class="ocard__head"><h3 class="ocard__num" id="u46-o"><a class="ocard__open" href="order-detail.html">Order 40</a></h3><p class="ocard__name">Priya</p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36</p><p class="os-ts"><span>Placed 10:26</span> <span>Started 10:27</span></p></div>
+      <ul class="items">
+        <li class="item"><p class="item__title"><span class="item__name">2 x Flat white</span><span class="tag itag itag--swapped"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left-right"/></svg>Swapped</span></p><p class="item__from">Swapped from Latte</p><p class="item__opts">Extra shot</p></li>
+        <li class="item item--refunded"><p class="item__title"><span class="item__name">1 x Hot chocolate</span><span class="tag itag itag--item_refunded"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo-2"/></svg>Item refunded</span></p><p class="item__opts">Oat milk</p></li>
+        <li class="item"><p class="item__title"><span class="item__name">1 x Croissant</span></p></li></ul>
+      <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 40">Mark ready</button></div></article>
+  </div>
+</figure>
+
+<figure class="frame" id="OC-47">
+  <figcaption><p class="frame-label"><span class="frame-id">OC-47</span> Made available again</p>
+    <div class="frame-notes"><p><b>Trigger:</b> B9 for a matching menu item or option (Oat milk). No change to the order: the Unavailable item stays so, its window carries on ("(3 min left)"), "Mark ready" stays blocked. No alert, no announcement. The Menu screen says so (<a href="menu.html#T5-4">T5-4</a>).</p></div></figcaption>
+  <div class="cardstage">
+    <article class="ocard" aria-labelledby="u47-o"><div class="ocard__head"><h3 class="ocard__num" id="u47-o"><a class="ocard__open" href="order-detail.html">Order 40</a></h3><p class="ocard__name">Priya</p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36</p>
+        <div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed.</span><span>Waiting for Priya <span role="timer">(3 min left)</span>.</span></p></div><p class="os-ts"><span>Placed 10:26</span> <span>Started 10:27</span></p></div>
+      <ul class="items">
+        <li class="item"><p class="item__title"><span class="item__name">2 x Latte</span><span class="tag itag itag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></p><p class="item__opts">Large, Oat milk, Extra shot</p></li>
+        <li class="item"><p class="item__title"><span class="item__name">1 x Croissant</span></p></li></ul>
+      <div class="actions"><p class="blocked" id="u47-b">Can't mark ready until Priya chooses a swap or refund.</p><button type="button" class="btn btn--primary" aria-disabled="true" aria-describedby="u47-b" aria-label="Mark ready, Order 40">Mark ready</button></div></article>
+  </div>
+</figure>
+
+</div>
+</div>
+</body>
+</html>
