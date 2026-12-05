@@ -1,6 +1,7 @@
 /**
  * Server settings from environment variables (see the repo's .env.example). No secrets in the
- * repo: VAPID keys come from the environment only. Implemented further in Phase 5 step 2.
+ * repo: VAPID keys come from the environment only. Every variable is listed in .env.example and
+ * in docs/build/order-ahead.md §9.
  */
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,12 +16,15 @@ export interface ServerConfig {
   databasePath: string;
   /** Web push (VAPID). Push is off when any is missing; in-app status always works. */
   vapid: { publicKey: string; privateKey: string; subject: string } | null;
-  /** Accept dev-panel messages (?dev in the apps): fail next payment, move the clock. */
+  /** Accept dev-panel messages (?dev in the apps): fail next payment, move the clock, drop sockets. */
   devTools: boolean;
   orders: OrdersConfig;
 }
 
-const dataDir = resolve(fileURLToPath(new URL('.', import.meta.url)), '../data');
+const serverDir = resolve(fileURLToPath(new URL('.', import.meta.url)), '..');
+const dataDir = resolve(serverDir, 'data');
+/** Relative DATABASE_PATH values are read from the repo root, as written in .env.example. */
+const repoRoot = resolve(serverDir, '../..');
 
 export function loadConfig(env: Record<string, string | undefined> = process.env): ServerConfig {
   const port = Number(env.PORT ?? 8787);
@@ -37,7 +41,11 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   return {
     port,
     host: env.HOST ?? '127.0.0.1',
-    databasePath: env.DATABASE_PATH ?? resolve(dataDir, 'orders.db'),
+    databasePath: env.DATABASE_PATH
+      ? env.DATABASE_PATH === ':memory:'
+        ? ':memory:'
+        : resolve(repoRoot, env.DATABASE_PATH)
+      : resolve(dataDir, 'orders.db'),
     vapid,
     devTools: env.DEV_TOOLS === '1',
     orders: makeConfig({

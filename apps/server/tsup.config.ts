@@ -8,6 +8,8 @@ export default defineConfig({
   target: 'node22',
   noExternal: ['@kirks/orders'],
   external: ['node:sqlite'],
+  // Keep `node:` imports as written: `node:sqlite` has no unprefixed form.
+  removeNodeProtocol: false,
   clean: true,
   sourcemap: true,
 });

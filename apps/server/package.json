@@ -2,15 +2,16 @@
   "name": "@kirks/server",
   "version": "0.1.0",
   "private": true,
-  "description": "Local order server: WebSocket sync, SQLite storage, stubbed payment and web push. Implemented in Phase 5 step 2.",
+  "description": "Local order server: WebSocket sync, SQLite storage, stubbed payment, scheduler and web push.",
   "type": "module",
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=../../.env src/index.ts",
-    "start": "tsx --env-file-if-exists=../../.env src/index.ts",
-    "vapid": "web-push generate-vapid-keys",
+    "start": "node --env-file-if-exists=../../.env dist/index.js",
+    "vapid": "tsx src/scripts/vapid.ts",
     "build": "tsup",
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "start:src": "tsx --env-file-if-exists=../../.env src/index.ts"
   },
   "dependencies": {
     "@kirks/orders": "workspace:*",

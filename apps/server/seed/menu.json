@@ -1,0 +1,428 @@
+{
+  "items": [
+    {
+      "id": "latte",
+      "name": "Latte",
+      "section": "Coffee",
+      "basePrice": 340,
+      "available": true,
+      "optionGroups": [
+        {
+          "id": "size",
+          "name": "Size",
+          "kind": "single",
+          "choices": [
+            {
+              "optionId": "regular",
+              "price": 0
+            },
+            {
+              "optionId": "large",
+              "price": 50
+            }
+          ],
+          "defaultOptionId": "regular"
+        },
+        {
+          "id": "milk",
+          "name": "Milk",
+          "kind": "single",
+          "choices": [
+            {
+              "optionId": "whole",
+              "price": 0
+            },
+            {
+              "optionId": "semi",
+              "price": 0
+            },
+            {
+              "optionId": "oat",
+              "price": 40
+            },
+            {
+              "optionId": "soya",
+              "price": 40
+            }
+          ],
+          "defaultOptionId": "whole"
+        },
+        {
+          "id": "extras",
+          "name": "Extras",
+          "kind": "multiple",
+          "choices": [
+            {
+              "optionId": "extra_shot",
+              "price": 60
+            },
+            {
+              "optionId": "vanilla",
+              "price": 50
+            }
+          ],
+          "defaultOptionId": null
+        }
+      ]
+    },
+    {
+      "id": "flat_white",
+      "name": "Flat white",
+      "section": "Coffee",
+      "basePrice": 330,
+      "available": true,
+      "optionGroups": [
+        {
+          "id": "size",
+          "name": "Size",
+          "kind": "single",
+          "choices": [
+            {
+              "optionId": "regular",
+              "price": 0
+            },
+            {
+              "optionId": "large",
+              "price": 50
+            }
+          ],
+          "defaultOptionId": "regular"
+        },
+        {
+          "id": "milk",
+          "name": "Milk",
+          "kind": "single",
+          "choices": [
+            {
+              "optionId": "whole",
+              "price": 0
+            },
+            {
+              "optionId": "semi",
+              "price": 0
+            },
+            {
+              "optionId": "oat",
+              "price": 40
+            },
+            {
+              "optionId": "soya",
+              "price": 40
+            }
+          ],
+          "defaultOptionId": "whole"
+        },
+        {
+          "id": "extras",
+          "name": "Extras",
+          "kind": "multiple",
+          "choices": [
+            {
+              "optionId": "extra_shot",
+              "price": 60
+            },
+            {
+              "optionId": "vanilla",
+              "price": 50
+            }
+          ],
+          "defaultOptionId": null
+        }
+      ]
+    },
+    {
+      "id": "cappuccino",
+      "name": "Cappuccino",
+      "section": "Coffee",
+      "basePrice": 340,
+      "available": true,
+      "optionGroups": [
+        {
+          "id": "size",
+          "name": "Size",
+          "kind": "single",
+          "choices": [
+            {
+              "optionId": "regular",
+              "price": 0
+            },
+            {
+              "optionId": "large",
+              "price": 50
+            }
+          ],
+          "defaultOptionId": "regular"
+        },
+        {
+          "id": "milk",
+          "name": "Milk",
+          "kind": "single",
+          "choices": [
+            {
+              "optionId": "whole",
+              "price": 0
+            },
+            {
+              "optionId": "semi",
+              "price": 0
+            },
+            {
+              "optionId": "oat",
+              "price": 40
+            },
+            {
+              "optionId": "soya",
+              "price": 40
+            }
+          ],
+          "defaultOptionId": "whole"
+        },
+        {
+          "id": "extras",
+          "name": "Extras",
+          "kind": "multiple",
+          "choices": [
+            {
+              "optionId": "extra_shot",
+              "price": 60
+            },
+            {
+              "optionId": "vanilla",
+              "price": 50
+            }
+          ],
+          "defaultOptionId": null
+        }
+      ]
+    },
+    {
+      "id": "americano",
+      "name": "Americano",
+      "section": "Coffee",
+      "basePrice": 290,
+      "available": true,
+      "optionGroups": [
+        {
+          "id": "size",
+          "name": "Size",
+          "kind": "single",
+          "choices": [
+            {
+              "optionId": "regular",
+              "price": 0
+            },
+            {
+              "optionId": "large",
+              "price": 50
+            }
+          ],
+          "defaultOptionId": "regular"
+        },
+        {
+          "id": "milk",
+          "name": "Milk",
+          "kind": "single",
+          "choices": [
+            {
+              "optionId": "whole",
+              "price": 0
+            },
+            {
+              "optionId": "semi",
+              "price": 0
+            },
+            {
+              "optionId": "oat",
+              "price": 40
+            },
+            {
+              "optionId": "soya",
+              "price": 40
+            }
+          ],
+          "defaultOptionId": "whole"
+        },
+        {
+          "id": "extras",
+          "name": "Extras",
+          "kind": "multiple",
+          "choices": [
+            {
+              "optionId": "extra_shot",
+              "price": 60
+            },
+            {
+              "optionId": "vanilla",
+              "price": 50
+            }
+          ],
+          "defaultOptionId": null
+        }
+      ]
+    },
+    {
+      "id": "iced_macchiato",
+      "name": "Iced caramel oat-milk macchiato with cold foam",
+      "section": "Coffee",
+      "basePrice": 460,
+      "available": true,
+      "optionGroups": [
+        {
+          "id": "size",
+          "name": "Size",
+          "kind": "single",
+          "choices": [
+            {
+              "optionId": "regular",
+              "price": 0
+            },
+            {
+              "optionId": "large",
+              "price": 50
+            }
+          ],
+          "defaultOptionId": "regular"
+        },
+        {
+          "id": "extras",
+          "name": "Extras",
+          "kind": "multiple",
+          "choices": [
+            {
+              "optionId": "extra_shot",
+              "price": 60
+            },
+            {
+              "optionId": "vanilla",
+              "price": 50
+            }
+          ],
+          "defaultOptionId": null
+        }
+      ]
+    },
+    {
+      "id": "tea",
+      "name": "English breakfast tea",
+      "section": "Tea and more",
+      "basePrice": 250,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "hot_chocolate",
+      "name": "Hot chocolate",
+      "section": "Tea and more",
+      "basePrice": 320,
+      "available": true,
+      "optionGroups": [
+        {
+          "id": "size",
+          "name": "Size",
+          "kind": "single",
+          "choices": [
+            {
+              "optionId": "regular",
+              "price": 0
+            },
+            {
+              "optionId": "large",
+              "price": 50
+            }
+          ],
+          "defaultOptionId": "regular"
+        },
+        {
+          "id": "milk",
+          "name": "Milk",
+          "kind": "single",
+          "choices": [
+            {
+              "optionId": "whole",
+              "price": 0
+            },
+            {
+              "optionId": "semi",
+              "price": 0
+            },
+            {
+              "optionId": "oat",
+              "price": 40
+            },
+            {
+              "optionId": "soya",
+              "price": 40
+            }
+          ],
+          "defaultOptionId": "whole"
+        }
+      ]
+    },
+    {
+      "id": "almond_croissant",
+      "name": "Almond croissant",
+      "section": "Food",
+      "basePrice": 320,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "toastie",
+      "name": "Cheese and ham toastie",
+      "section": "Food",
+      "basePrice": 550,
+      "available": true,
+      "optionGroups": []
+    },
+    {
+      "id": "banana_bread",
+      "name": "Banana bread",
+      "section": "Food",
+      "basePrice": 300,
+      "available": true,
+      "optionGroups": []
+    }
+  ],
+  "options": {
+    "regular": {
+      "id": "regular",
+      "name": "Regular",
+      "available": true
+    },
+    "large": {
+      "id": "large",
+      "name": "Large",
+      "available": true
+    },
+    "whole": {
+      "id": "whole",
+      "name": "Whole milk",
+      "available": true
+    },
+    "semi": {
+      "id": "semi",
+      "name": "Semi-skimmed milk",
+      "available": true
+    },
+    "oat": {
+      "id": "oat",
+      "name": "Oat milk",
+      "available": true
+    },
+    "soya": {
+      "id": "soya",
+      "name": "Soya milk",
+      "available": true
+    },
+    "extra_shot": {
+      "id": "extra_shot",
+      "name": "Extra shot",
+      "available": true
+    },
+    "vanilla": {
+      "id": "vanilla",
+      "name": "Vanilla syrup",
+      "available": true
+    }
+  }
+}

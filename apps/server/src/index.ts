@@ -1,13 +1,35 @@
 /**
- * Order server entry point. Phase 5 step 2 implements it: WebSocket sync (ws) speaking the
- * protocol in @kirks/orders, SQLite storage (node:sqlite) under apps/server/data/, the stubbed
- * payment, timers (nextTimerAt), the closing sweep and web push. See docs/build/order-ahead.md.
+ * Order server entry point: `pnpm dev` (repo root) or `pnpm --filter @kirks/server start`.
+ * Reads the root .env (see .env.example). Stops cleanly on Ctrl+C (SIGINT) or SIGTERM.
  */
-import { PROTOCOL_VERSION, SYNC_PATH } from '@kirks/orders';
+import { networkInterfaces } from 'node:os';
 import { loadConfig } from './config.ts';
+import { consoleLogger } from './logger.ts';
+import { startServer } from './server.ts';
 
 const config = loadConfig();
-// TODO(phase5-step2): start the HTTP + WebSocket server here.
-console.log(
-  `@kirks/server shell (protocol v${PROTOCOL_VERSION}). Not implemented yet: Phase 5 step 2 serves ws://${config.host}:${config.port}${SYNC_PATH}`,
-);
+const server = await startServer(config);
+
+if (config.host === '0.0.0.0') {
+  const addresses = Object.values(networkInterfaces())
+    .flat()
+    .filter((a) => a && a.family === 'IPv4' && !a.internal)
+    .map((a) => `ws://${a!.address}:${server.port}/ws`);
+  for (const a of addresses) consoleLogger.info(`on the local network: ${a}`);
+}
+
+let stopping = false;
+const shutdown = (signal: string) => {
+  if (stopping) return;
+  stopping = true;
+  consoleLogger.info(`${signal}: shutting down`);
+  server
+    .stop()
+    .then(() => process.exit(0))
+    .catch((e: unknown) => {
+      consoleLogger.error('shutdown failed', e);
+      process.exit(1);
+    });
+};
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
