@@ -1,0 +1,166 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  CheckboxGroup,
+  RadioGroup,
+  SelectField,
+  type ChoiceOption,
+} from '../components/OptionChooser.tsx';
+import { expectNoAxeViolations } from '../test-utils/index.ts';
+
+const milk: ChoiceOption[] = [
+  { value: 'whole', label: 'Whole milk' },
+  { value: 'oat', label: 'Oat milk', secondary: '+£0.40' },
+  { value: 'soya', label: 'Soya milk', secondary: '+£0.40', unavailable: true },
+];
+
+function Milk() {
+  const [v, setV] = useState<string | null>('whole');
+  return <RadioGroup legend="Milk" name="milk" options={milk} value={v} onChange={setV} />;
+}
+
+describe('Option chooser (components.md §3)', () => {
+  it('single choice: a labelled group of native radios; tapping the row selects; arrow keys move', async () => {
+    render(<Milk />);
+    expect(screen.getByRole('group', { name: 'Milk' })).toBeInTheDocument();
+    const whole = screen.getByRole('radio', { name: 'Whole milk' });
+    const oat = screen.getByRole('radio', { name: 'Oat milk' });
+    expect(whole).toBeChecked();
+    await userEvent.click(screen.getByText('Oat milk'));
+    expect(oat).toBeChecked();
+    expect(oat).toHaveAccessibleDescription('+£0.40');
+    expect(oat.closest('label')).toHaveAttribute('data-state', 'selected');
+    oat.focus();
+    await userEvent.keyboard('{ArrowUp}');
+    expect(whole).toBeChecked();
+  });
+
+  it('unavailable option: shown with the tag, disabled, named "{option}, unavailable"', () => {
+    render(<Milk />);
+    const soya = screen.getByRole('radio', { name: 'Soya milk, unavailable' });
+    expect(soya).toBeDisabled();
+    expect(soya.closest('label')).toHaveAttribute('data-state', 'cant-be-chosen');
+    expect(soya.closest('label')).toHaveTextContent('Unavailable');
+  });
+
+  it('an option that costs more: disabled with the reason as its description', () => {
+    render(
+      <RadioGroup
+        legend="Extras"
+        name="x"
+        value={null}
+        onChange={() => {}}
+        options={[
+          {
+            value: 'shot',
+            label: 'Extra shot',
+            secondary: '+£0.60',
+            blockedReason: 'Costs more than your original item',
+          },
+        ]}
+      />,
+    );
+    const r = screen.getByRole('radio', { name: 'Extra shot' });
+    expect(r).toBeDisabled();
+    expect(r).toHaveAccessibleDescription('+£0.60 Costs more than your original item');
+  });
+
+  it('P4-7: an option can be described by a reason elsewhere (the Closed banner)', () => {
+    render(
+      <>
+        <p id="closed">We're closed. Ordering ahead opens at 07:30.</p>
+        <RadioGroup
+          legend="When"
+          name="w"
+          value="asap"
+          onChange={() => {}}
+          options={[
+            { value: 'asap', label: 'ASAP' },
+            { value: 'later', label: 'Later today', describedById: 'closed' },
+          ]}
+        />
+      </>,
+    );
+    const later = screen.getByRole('radio', { name: 'Later today' });
+    expect(later).toBeDisabled();
+    expect(later).toHaveAccessibleDescription("We're closed. Ordering ahead opens at 07:30.");
+  });
+
+  it('group error under the legend, described on the fieldset; message slot for an inline banner', () => {
+    render(
+      <RadioGroup
+        legend="Milk"
+        name="m"
+        value={null}
+        onChange={() => {}}
+        options={milk}
+        error="Choose a pickup time."
+        message={<p>Moved</p>}
+      />,
+    );
+    expect(screen.getByRole('group', { name: 'Milk' })).toHaveAccessibleDescription(
+      'Choose a pickup time.',
+    );
+    expect(screen.getByText('Moved')).toBeInTheDocument();
+  });
+
+  it('multiple choice: checkboxes toggle with Space', async () => {
+    const onChange = vi.fn();
+    render(
+      <CheckboxGroup
+        legend="Extras"
+        name="e"
+        values={[]}
+        onChange={onChange}
+        options={[
+          { value: 'shot', label: 'Extra shot' },
+          { value: 'vanilla', label: 'Vanilla syrup' },
+        ]}
+      />,
+    );
+    const shot = screen.getByRole('checkbox', { name: 'Extra shot' });
+    shot.focus();
+    await userEvent.keyboard(' ');
+    expect(onChange).toHaveBeenCalledWith(['shot']);
+  });
+
+  it('dropdown: native select with a visible label and error', async () => {
+    const onChange = vi.fn();
+    render(
+      <SelectField
+        label="Pickup time"
+        options={[
+          { value: 'a', label: '10:15' },
+          { value: 'b', label: '10:30' },
+        ]}
+        placeholder=""
+        onChange={(e) => onChange(e.target.value)}
+        error="Choose a pickup time."
+      />,
+    );
+    const select = screen.getByLabelText('Pickup time');
+    expect(select).toHaveAttribute('aria-invalid', 'true');
+    expect(select).toHaveAccessibleDescription('Choose a pickup time.');
+    await userEvent.selectOptions(select, 'b');
+    expect(onChange).toHaveBeenCalledWith('b');
+  });
+
+  it('has no axe violations', async () => {
+    const { container } = render(
+      <div>
+        <Milk />
+        <CheckboxGroup
+          legend="Extras"
+          name="e"
+          values={['shot']}
+          onChange={() => {}}
+          options={[{ value: 'shot', label: 'Extra shot' }]}
+        />
+        <SelectField label="Pickup time" options={[{ value: 'a', label: '10:15' }]} />
+      </div>,
+    );
+    await expectNoAxeViolations(container);
+  });
+});

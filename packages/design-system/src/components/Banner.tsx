@@ -1,0 +1,143 @@
+/**
+ * Banner (components.md §9). Tones: info, closed, success, warning, sound_off, error, offline,
+ * paused. Leading accent edge, icon and text (never colour alone). Optional title, extra lines,
+ * actions and a "Close" dismiss button (accessible name "Close message").
+ */
+import { phoneCopy } from '@kirks/orders';
+import { forwardRef, type ReactNode } from 'react';
+import { Icon, type IconName } from '../icons.tsx';
+import { Button } from './Button.tsx';
+import { Spinner } from './LoadingIndicator.tsx';
+
+export type BannerTone =
+  'info' | 'closed' | 'success' | 'warning' | 'sound_off' | 'error' | 'offline' | 'paused';
+
+const toneClasses: Record<BannerTone, { box: string; icon: string; name: IconName }> = {
+  info: { box: 'bg-info-subtle border-s-info-strong', icon: 'text-info-strong', name: 'info' },
+  closed: {
+    box: 'bg-info-subtle border-s-info-strong',
+    icon: 'text-info-strong',
+    name: 'door-closed',
+  },
+  success: {
+    box: 'bg-success-subtle border-s-success-strong',
+    icon: 'text-success-strong',
+    name: 'circle-check',
+  },
+  warning: {
+    box: 'bg-warning-subtle border-s-warning-strong',
+    icon: 'text-warning-strong',
+    name: 'triangle-alert',
+  },
+  sound_off: {
+    box: 'bg-warning-subtle border-s-warning-strong',
+    icon: 'text-warning-strong',
+    name: 'volume-x',
+  },
+  error: {
+    box: 'bg-error-subtle border-s-error-strong',
+    icon: 'text-error-strong',
+    name: 'circle-x',
+  },
+  offline: {
+    box: 'bg-neutral-subtle border-s-neutral-strong',
+    icon: 'text-neutral-strong',
+    name: 'cloud-off',
+  },
+  paused: {
+    box: 'bg-warning-subtle border-s-warning-strong',
+    icon: 'text-warning-strong',
+    name: 'pause',
+  },
+};
+
+export interface BannerProps {
+  tone: BannerTone;
+  title?: string;
+  /** The message: one or more lines. */
+  children: ReactNode;
+  /** Extra lines, e.g. the tablet's paused line inside the offline banner. */
+  lines?: ReactNode[];
+  /** Secondary buttons, e.g. "Try again", "Turn on sounds", notice actions. */
+  actions?: ReactNode;
+  /** Only where UX gives "Close": shows a quiet "Close" button named "Close message". */
+  onDismiss?: () => void;
+  /**
+   * Live role: status (polite) for info, closed, success, offline, paused, sound off and
+   * can't-load; alert for an error or refusal after the person's own action; off for the
+   * per-item notices inside order status (the app announces those).
+   */
+  live?: 'status' | 'alert' | 'off';
+  /** Receives focus from script (refusal outcomes): tabIndex -1 and a focus ring. */
+  focusable?: boolean;
+  /** Inline loading indicator (offline banner while "Reconnecting…"). */
+  loading?: boolean;
+  /** Offline banner placed on --color-bg-page: decorative subtle edges on the other sides. */
+  onPage?: boolean;
+  id?: string;
+  className?: string;
+}
+
+const defaultLive = (tone: BannerTone): 'status' | 'alert' =>
+  tone === 'error' || tone === 'warning' ? 'alert' : 'status';
+
+export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
+  {
+    tone,
+    title,
+    children,
+    lines = [],
+    actions,
+    onDismiss,
+    live,
+    focusable,
+    loading,
+    onPage,
+    id,
+    className = '',
+  },
+  ref,
+) {
+  const t = toneClasses[tone];
+  const role = (live ?? defaultLive(tone)) === 'off' ? undefined : (live ?? defaultLive(tone));
+  return (
+    <div
+      ref={ref}
+      id={id}
+      role={role}
+      tabIndex={focusable ? -1 : undefined}
+      data-part="banner"
+      data-tone={tone}
+      className={[
+        'flex items-start gap-3 rounded-md border-s-accent p-4 text-body text-text enter-base',
+        t.box,
+        onPage && tone === 'offline'
+          ? 'border-y-base border-e-base border-y-border-subtle border-e-border-subtle'
+          : '',
+        focusable ? 'focus-ring-programmatic' : '',
+        className,
+      ].join(' ')}
+    >
+      <Icon name={t.name} className={`size-icon-size icon-body-first-line ${t.icon}`} />
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        {title ? <p className="text-label font-bold">{title}</p> : null}
+        <div className="flex flex-col gap-1">{children}</div>
+        {lines.map((line, i) => (
+          <div key={i}>{line}</div>
+        ))}
+        {loading ? <Spinner className="text-neutral-strong" /> : null}
+        {actions ? <div className="flex flex-wrap gap-target-gap">{actions}</div> : null}
+      </div>
+      {onDismiss ? (
+        <Button
+          variant="quiet"
+          icon="x"
+          aria-label={phoneCopy['common.close_message.a11y']}
+          onClick={onDismiss}
+        >
+          {phoneCopy['common.close_message']}
+        </Button>
+      ) : null}
+    </div>
+  );
+});

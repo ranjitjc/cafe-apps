@@ -1,0 +1,149 @@
+// @vitest-environment node
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  buildUtilities,
+  checkWorkspaceCss,
+  classTokensFromSource,
+  findViolations,
+  readHandWrittenUtilities,
+  unknownClasses,
+} from '../scripts/css-check.ts';
+import {
+  findDrift,
+  packageRoot,
+  parseTokens,
+  repoRoot,
+  sourcePath,
+} from '../scripts/token-pipeline.ts';
+
+function files(dir: string, ext = /\.tsx?$/): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name);
+    return statSync(p).isDirectory()
+      ? files(p, ext)
+      : ext.test(name) && !name.endsWith('.test.tsx') && !name.endsWith('.test.ts')
+        ? [p]
+        : [];
+  });
+}
+
+describe('token pipeline (docs/design-system/tokens.css is the source)', () => {
+  it('generated tokens match the source: no drift', () => {
+    expect(findDrift((p) => (existsSync(p) ? readFileSync(p, 'utf8') : undefined))).toEqual([]);
+  });
+
+  it('the generated tokens.css is the source, byte for byte, below its provenance comment', () => {
+    const generated = readFileSync(resolve(packageRoot, 'src/tokens/tokens.css'), 'utf8');
+    expect(generated.endsWith(readFileSync(sourcePath, 'utf8'))).toBe(true);
+  });
+
+  it('is built from design system 0.3.1 and keeps prefers-reduced-motion', () => {
+    const t = parseTokens(readFileSync(sourcePath, 'utf8'));
+    expect(t.version).toBe('0.3.1');
+    expect(t.reducedMotion.get('--duration-fast')).toBe('0ms');
+    expect(t.reducedMotion.get('--spinner-duration')).toBe('0ms');
+    expect(t.tablet.get('--target-min')).toBe('56px');
+  });
+
+  it('never maps a palette token into the Tailwind theme', () => {
+    const theme = readFileSync(resolve(packageRoot, 'src/tokens/theme.css'), 'utf8');
+    expect(theme).not.toMatch(/var\(--palette-/);
+    expect(theme).toContain('--*: initial;');
+  });
+});
+
+describe('Tailwind default theme is off; every utility resolves to a token', () => {
+  it('default palette, spacing and type classes compile to nothing', async () => {
+    const css = await buildUtilities([
+      'bg-red-500',
+      'text-blue-700',
+      'p-13',
+      'text-xl',
+      'rounded-full',
+      'shadow-lg',
+      'font-sans',
+      'gap-10',
+    ]);
+    expect(css).not.toMatch(
+      /\.bg-red-500|\.text-blue-700|\.p-13|\.text-xl|\.rounded-full|\.shadow-lg|\.font-sans|\.gap-10/,
+    );
+    expect(css).not.toContain('@layer utilities {');
+  });
+
+  it('bare utilities that would carry raw values (border, ring, outline) are never generated', async () => {
+    const css = await buildUtilities([
+      'border',
+      'ring',
+      'outline',
+      'shadow',
+      'rounded',
+      'hover:border',
+    ]);
+    expect(css).not.toContain('@layer utilities {');
+  });
+
+  it('token classes compile to var(--role-token)', async () => {
+    const css = await buildUtilities([
+      'bg-surface',
+      'p-4',
+      'text-body',
+      'rounded-md',
+      'h-control-height',
+      'z-dialog',
+      'border-control',
+    ]);
+    expect(css).toContain('background-color: var(--color-surface)');
+    expect(css).toContain('padding: var(--space-4)');
+    expect(css).toContain('font-size: var(--type-body-size)');
+    expect(css).toContain('border-radius: var(--radius-md)');
+    expect(css).toContain('height: var(--control-height)');
+    expect(css).toContain('z-index: var(--z-dialog)');
+    expect(css).toContain('border-width: var(--border-width-control)');
+  });
+
+  it('the check catches arbitrary values and raw values', async () => {
+    const css = await buildUtilities([
+      'p-[13px]',
+      'border-2',
+      'z-10',
+      'duration-200',
+      'opacity-50',
+      'leading-none',
+      'bg-[var(--color-surface)]',
+    ]);
+    const reasons = findViolations(css).map((v) => `${v.selector} ${v.reason}`);
+    expect(reasons.some((r) => r.includes('p-\\[13px\\]'))).toBe(true);
+    expect(reasons.some((r) => r.startsWith('.border-2 ') && r.includes('2px'))).toBe(true);
+    expect(reasons.some((r) => r.startsWith('.z-10'))).toBe(true);
+    expect(reasons.some((r) => r.startsWith('.duration-200'))).toBe(true);
+    expect(reasons.some((r) => r.startsWith('.opacity-50'))).toBe(true);
+    expect(reasons.some((r) => r.startsWith('.leading-none'))).toBe(true);
+    expect(reasons.some((r) => r.includes('bg-\\[var'))).toBe(true);
+  });
+
+  it('every hand-written utility is token-only', async () => {
+    const names = [...readHandWrittenUtilities().matchAll(/@utility ([\w-]+)/g)].map((m) => m[1]!);
+    expect(names.length).toBeGreaterThan(10);
+    expect(findViolations(await buildUtilities(names))).toEqual([]);
+  });
+
+  it('no class used anywhere in the design system or the apps breaks the rule', async () => {
+    expect(await checkWorkspaceCss()).toEqual([]);
+  });
+
+  it('every utility-looking class in the design system and apps exists in the token theme', async () => {
+    const sources = [
+      ...files(resolve(packageRoot, 'src')),
+      ...files(resolve(repoRoot, 'apps/phone/src')),
+      ...files(resolve(repoRoot, 'apps/tablet/src')),
+    ];
+    const tokens = [
+      ...new Set(sources.flatMap((f) => classTokensFromSource(readFileSync(f, 'utf8')))),
+    ];
+    expect(tokens.length).toBeGreaterThan(50);
+    expect(await unknownClasses(tokens)).toEqual([]);
+  });
+});

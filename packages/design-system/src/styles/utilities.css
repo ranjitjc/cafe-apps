@@ -1,0 +1,181 @@
+/*
+ * Hand-written utilities for rules Tailwind has no namespace for. Values are role tokens only
+ * (var(--...)); the CSS check (src/tailwind.test.ts) fails on any raw value here or in a class.
+ */
+
+/*
+ * Tailwind utilities that carry raw values even with the theme off (e.g. `border` = 1px,
+ * `ring`, `outline`), and whose names are common words in comments that Tailwind's scanner
+ * would otherwise pick up. Never generated: use the token classes (border-base, border-control,
+ * focus-ring) instead.
+ */
+@source not inline("{,hover:,focus:,focus-visible:,active:}{border,border-x,border-y,border-s,border-e,border-t,border-r,border-b,border-l,ring,ring-inset,outline,divide-x,divide-y,rounded-full,shadow,rounded}");
+
+/* Focus (README "Focus"): ring of --focus-ring-width in --color-focus, offset --focus-ring-offset. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+/* On --color-surface-inverse (toast). */
+@utility focus-ring-inverse {
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-inverse);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+/* A row whose native input is visually hidden: ring around the whole row (option chooser). */
+@utility focus-ring-within {
+  &:has(:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+/* Elements that receive focus from script (banners with tabindex="-1", headings) show the ring. */
+@utility focus-ring-programmatic {
+  &:focus {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+/* Toasts sit above the sticky bottom bar (components.md §11 Placement); runtime offset. */
+@utility bottom-sticky-offset {
+  bottom: var(--sticky-bottom-offset, 0rem);
+}
+
+/* Sticky bottom bar padding plus the bottom safe area (patterns.md §1). */
+@utility pb-safe-area {
+  padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+}
+
+/* Lucide icons: stroke width from the token (README "Icons"). */
+@utility icon-stroke {
+  stroke-width: var(--icon-stroke-width);
+}
+
+/* Colour changes on hover and press (components.md shared rules). */
+@utility transition-colors-fast {
+  transition-property:
+    color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--easing-standard);
+}
+
+/* Decorative highlight fade (order status Ready alert, attention change fill): --duration-slow. */
+@utility transition-highlight-slow {
+  transition-property: background-color, border-color;
+  transition-duration: var(--duration-slow);
+  transition-timing-function: var(--easing-standard);
+}
+
+/* Toast, banner and dialog entering (--duration-base). Instant under reduced motion (tokens). */
+@utility enter-base {
+  animation: ds-enter var(--duration-base) var(--easing-standard);
+}
+
+/* Spinner (components.md §14). Reduced motion: no rotation, a static ring. */
+@utility animate-spinner {
+  animation: ds-spin var(--spinner-duration) linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Open link and other always-underlined text links (components.md §7 "Open link"). */
+@utility underline-token {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--border-width-control);
+  text-underline-offset: var(--space-1);
+}
+
+/*
+ * Badges, tags and flags wrap (components.md §8, 0.3.1, WCAG 1.4.4): min-height not height,
+ * block padding = half the difference between the minimum height and one line of the label
+ * (less the edge on edged tags), never nowrap, at most the container's width.
+ */
+@utility badge-box {
+  display: inline-flex;
+  align-items: flex-start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  min-height: var(--status-badge-min-height);
+  padding-inline: var(--space-3);
+  padding-block: max(
+    0rem,
+    calc((var(--status-badge-min-height) - var(--type-label-size) * var(--line-height-body)) / 2)
+  );
+  border-radius: var(--radius-pill);
+}
+
+@utility tag-box-edged {
+  display: inline-flex;
+  align-items: flex-start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  min-height: var(--tag-min-height);
+  padding-inline: var(--space-3);
+  padding-block: max(
+    0rem,
+    calc(
+      (var(--tag-min-height) - var(--type-label-size) * var(--line-height-body)) / 2 -
+        var(--border-width-control)
+    )
+  );
+  border-radius: var(--radius-sm);
+  border-style: solid;
+  border-width: var(--border-width-control);
+}
+
+@utility tag-box {
+  display: inline-flex;
+  align-items: flex-start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  min-height: var(--tag-min-height);
+  padding-inline: var(--space-3);
+  padding-block: max(
+    0rem,
+    calc((var(--tag-min-height) - var(--type-label-size) * var(--line-height-body)) / 2)
+  );
+  border-radius: var(--radius-sm);
+}
+
+/* Icon centred on the first line of a label-size line (not on the whole box). */
+@utility icon-first-line {
+  flex-shrink: 0;
+  margin-block-start: calc(
+    (var(--type-label-size) * var(--line-height-body) - var(--icon-size)) / 2
+  );
+}
+
+@utility icon-status-first-line {
+  flex-shrink: 0;
+  margin-block-start: calc(
+    (var(--type-label-size) * var(--line-height-body) - var(--icon-size-status)) / 2
+  );
+}
+
+/* Icon centred on the first line of body text (banners). */
+@utility icon-body-first-line {
+  flex-shrink: 0;
+  margin-block-start: calc(
+    (var(--type-body-size) * var(--line-height-body) - var(--icon-size)) / 2
+  );
+}
+
+@keyframes ds-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes ds-enter {
+  from {
+    opacity: 0;
+  }
+}
