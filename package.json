@@ -1,0 +1,34 @@
+{
+  "name": "cafe-apps",
+  "private": true,
+  "description": "Kirk's Cafe order-ahead: customer phone app, counter tablet app, sync server and shared packages.",
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=22.13 <23"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "build": "pnpm -r build",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "pnpm -r typecheck",
+    "tokens": "pnpm --filter @kirks/design-system tokens",
+    "tokens:check": "pnpm --filter @kirks/design-system tokens:check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "1.65.2",
+    "@types/node": "^22.19.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.74.0"
+  }
+}

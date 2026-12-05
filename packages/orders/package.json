@@ -1,0 +1,23 @@
+{
+  "name": "@kirks/orders",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The one orders package: types, the order state machine, wording and the sync protocol. Imported by both apps and the server.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./test-fixtures": "./src/test-fixtures.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+pnpm-lock.yaml
+# Owned by other agents or generated: never reformat
+docs/
+.claude/
+tests/qa/
+packages/design-system/src/tokens/tokens.css
+packages/design-system/src/tokens/theme.css
+packages/design-system/src/tokens/tokens.ts
+*.md
