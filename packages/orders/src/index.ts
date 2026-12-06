@@ -12,5 +12,6 @@ export * from './events.ts';
 export * from './machine.ts';
 export * from './checkout.ts';
 export * from './board.ts';
+export * from './cues.ts';
 export * from './strings.ts';
 export * from './protocol.ts';

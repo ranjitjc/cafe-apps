@@ -2,16 +2,24 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  ANNOUNCEMENT_RULES,
+  announcementPriority,
   baristaNextAction,
   customerDescription,
   fill,
   flagLabel,
   itemStateLabel,
   paymentStateLabel,
+  phoneAnnouncement,
+  phoneAnnouncements,
   phoneCopy,
+  phoneText,
   reasonLabel,
+  statusChangeAnnouncementKey,
   statusLabel,
   tabletCopy,
+  tabletText,
+  baristaRefusalLines,
 } from './strings.ts';
 import { CANCELLATION_REASONS, ORDER_STATUSES } from './types.ts';
 
@@ -22,8 +30,6 @@ const contract = readFileSync(resolve(repo, 'docs/ux/order-ahead/order-contract.
 
 /** Keys built from the deck's examples or notes rather than quoted as one string (documented in strings.ts). */
 const derivedPhoneKeys = new Set([
-  'a11y.status',
-  'a11y.status_with_label',
   'item.quantity_announce',
   'menu.basket_button.empty',
   'menu.basket_button.a11y_many',
@@ -49,8 +55,6 @@ describe('copy is word for word from the UX copy decks', () => {
   );
 
   it('derived keys are assembled only from deck wording', () => {
-    expect(phoneFlow).toContain('"Order 42, Being made."');
-    expect(phoneFlow).toContain('"Order 42, Cancelled, Cancelled by you."');
     expect(phoneFlow).toContain('"Quantity {quantity}"');
     expect(phoneFlow).toContain('Just "Basket" (visible and accessible name) when empty');
     expect(phoneFlow).toContain('"Basket, {count} items" otherwise');
@@ -60,6 +64,18 @@ describe('copy is word for word from the UX copy decks', () => {
     expect(tabletFlow).toContain(
       '| a11y.back_online | Back online. / Back online. Customers can order again. |',
     );
+  });
+
+  it('flows include rev 2026-12-05b (the revision this copy follows)', () => {
+    expect(phoneFlow).toContain('| Phase 5, 2026-12-05b |');
+    expect(tabletFlow).toContain('| Phase 5, 2026-12-05b |');
+  });
+
+  it('push.title is the deck row word for word (phone §5.2, §4.15)', () => {
+    expect(phoneFlow).toContain(
+      '| push.title | Push notification title, every kind (PN-1) | Order {n} |',
+    );
+    expect(phoneText('push.title', { n: 42 })).toBe('Order 42');
   });
 
   it('the shared labels match the contract (§6)', () => {
@@ -121,5 +137,147 @@ describe('fill', () => {
 
   it('throws on a missing value so a raw placeholder never reaches the screen', () => {
     expect(() => fill('Order {n}', {})).toThrow(/Missing value/);
+  });
+});
+
+/** Rows of a markdown table section as [cells...], from the heading to the next heading. */
+function tableRows(doc: string, heading: string): string[][] {
+  const start = doc.indexOf(heading);
+  expect(start).toBeGreaterThan(-1);
+  const rest = doc.slice(start + heading.length);
+  const end = rest.search(/\n\*\*5\.4\.|\n#{2,3} /);
+  return rest
+    .slice(0, end === -1 ? undefined : end)
+    .split('\n')
+    .filter((l) => l.startsWith('| ') && !/^\| (Key|---)/.test(l))
+    .map((l) =>
+      l
+        .split('|')
+        .slice(1, -1)
+        .map((c) => c.trim()),
+    );
+}
+
+describe('phone screen-reader announcements (phone flow §5.4, rev 2026-12-05a)', () => {
+  const newRows = tableRows(phoneFlow, '**5.4.1 New announcement strings**');
+  const existingRows = tableRows(phoneFlow, '**5.4.2 Existing copy that is also announced');
+
+  it('5.4.1: every key is in phoneCopy word for word, and nothing else is keyed a11y.*', () => {
+    expect(newRows.map((r) => r[0])).toEqual([
+      'a11y.status',
+      'a11y.cancelled',
+      'a11y.unavailable',
+      'a11y.running_late',
+      'a11y.time_added',
+      'a11y.pickup_overdue',
+      'a11y.payment',
+      'a11y.back_online',
+      'a11y.basket_unavailable',
+    ]);
+    for (const [key, text] of newRows) expect(phoneCopy[key as keyof typeof phoneCopy]).toBe(text);
+    const a11yKeys = Object.keys(phoneCopy).filter((k) => k.startsWith('a11y.'));
+    expect(a11yKeys.sort()).toEqual(newRows.map((r) => r[0]!).sort());
+    expect(phoneCopy).not.toHaveProperty('a11y.status_with_label');
+  });
+
+  it('the list is complete and each priority matches the deck', () => {
+    const deck = new Map<string, string>();
+    for (const r of newRows) deck.set(r[0]!, r[3]!);
+    for (const r of existingRows) for (const k of r[0]!.split(', ')) deck.set(k, r[2]!);
+    expect(phoneAnnouncements.map((a) => a.key).sort()).toEqual([...deck.keys()].sort());
+    for (const a of phoneAnnouncements) {
+      const p = deck.get(a.key)!;
+      expect(p.startsWith('Urgent') ? 'assertive' : 'polite', a.key).toBe(a.priority);
+      expect(a.delivery === 'focus', a.key).toBe(p.includes('(focus)'));
+      expect(a.key in phoneCopy).toBe(true);
+    }
+    // a11y.status: polite, urgent for Ready (ready confirmed only).
+    expect(deck.get('a11y.status')).toBe('Polite; **urgent** for Ready');
+  });
+
+  it('priority per use: a11y.status is assertive only for Ready; unlisted keys are refused', () => {
+    expect(announcementPriority('a11y.status', { status: 'being_made' })).toBe('polite');
+    expect(announcementPriority('a11y.status', { status: 'ready' })).toBe('assertive');
+    expect(announcementPriority('a11y.unavailable')).toBe('assertive');
+    expect(announcementPriority('a11y.back_online')).toBe('polite');
+    expect(phoneAnnouncement('status.ready')).toBeUndefined();
+    expect(() => announcementPriority('status.ready')).toThrow(/not a phone announcement/);
+  });
+
+  it("the four usage rules are the deck's own words", () => {
+    const plain = phoneFlow.replaceAll('**', '');
+    expect(ANNOUNCEMENT_RULES).toHaveLength(4);
+    for (const rule of ANNOUNCEMENT_RULES) expect(plain).toContain(rule);
+  });
+
+  it('rule 2: B4 back into Being made with Running late uses only the flag key', () => {
+    expect(statusChangeAnnouncementKey({ flags: [] }, { flags: ['running_late'] })).toBe(
+      'a11y.running_late',
+    );
+    expect(statusChangeAnnouncementKey({ flags: [] }, { flags: [] })).toBe('a11y.status');
+    expect(
+      statusChangeAnnouncementKey({ flags: ['running_late'] }, { flags: ['running_late'] }),
+    ).toBe('a11y.status');
+  });
+
+  it("fills as the deck's examples read", () => {
+    expect(phoneText('a11y.status', { n: 42, status: 'Being made' })).toBe('Order 42, Being made.');
+    expect(
+      phoneText('a11y.cancelled', {
+        n: 42,
+        'customer reason label': reasonLabel('customer', 'customer'),
+      }),
+    ).toBe('Order 42, Cancelled, Cancelled by you.');
+    expect(phoneText('a11y.unavailable', { n: 42, status: 'Being made', item: 'Latte' })).toBe(
+      'Order 42, Being made, Swap or refund needed. Unavailable: Latte.',
+    );
+    expect(phoneText('a11y.running_late', { n: 42, status: 'Received' })).toBe(
+      'Order 42, Received, Running late.',
+    );
+    for (const example of [
+      'Order 42, Being made.',
+      'Order 42, Cancelled, Cancelled by you.',
+      'Order 42, Being made, Swap or refund needed. Unavailable: Latte.',
+      'Order 42, Received, Running late.',
+    ])
+      expect(phoneFlow).toContain(example);
+  });
+});
+
+describe('tablet changes summary (T1b-2, rev 2026-12-05a)', () => {
+  it('counts orders: "1 order to check" / "{count} orders to check"', () => {
+    expect(tabletText('changes.one')).toBe('1 order to check');
+    expect(tabletText('changes.many', { count: 3 })).toBe('3 orders to check');
+    expect(tabletFlow).toContain('| changes.one | 1 order to check |');
+    expect(tabletFlow).toContain('| changes.many | {count} orders to check |');
+  });
+});
+
+describe('tablet message strip for a refused action (tablet §2.15, OC-48)', () => {
+  const order = { orderNumber: 42, customerFirstName: 'Sam' };
+
+  it('Mark ready crossed with Mark unavailable: refusal.barista, then blocked.mark_ready', () => {
+    expect(
+      baristaRefusalLines({ kind: 'conflict', status: 'being_made', blocked: 'mark_ready' }, order),
+    ).toEqual([
+      "Order 42 changed before your tap went through. It's now Being made.",
+      "Can't mark ready until Sam chooses a swap or refund.",
+    ]);
+  });
+
+  it('a plain conflict is one line; undo too late and failure use their own keys', () => {
+    expect(baristaRefusalLines({ kind: 'conflict', status: 'ready' }, order)).toEqual([
+      "Order 42 changed before your tap went through. It's now Ready.",
+    ]);
+    expect(baristaRefusalLines({ kind: 'undo_too_late', status: 'picked_up' }, order)).toEqual([
+      'Too late to undo. Order 42 is Picked up.',
+    ]);
+    expect(baristaRefusalLines({ kind: 'failed' }, order)).toEqual([
+      "Couldn't update Order 42. Try again.",
+    ]);
+  });
+
+  it('a duplicate tap shows nothing (§5.7)', () => {
+    expect(baristaRefusalLines({ kind: 'duplicate' }, order)).toBeNull();
   });
 });

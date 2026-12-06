@@ -2,8 +2,9 @@
  * Every word both apps show, keyed exactly as the UX copy decks key them. Copied word for word;
  * never rephrase here. Sources:
  *   - contract: docs/ux/order-ahead/order-contract.md, revision 4, §2.3, §2.4, §3, §5, §6
- *   - phone:    docs/ux/order-ahead-phone/flow.md (rev 2026-12-04e) §5.1 locked, §5.2 new
- *   - tablet:   docs/ux/order-ahead-tablet/flow.md (rev 2026-12-04d) §4.1, §4.2, §4.3
+ *   - phone:    docs/ux/order-ahead-phone/flow.md (rev 2026-12-05b) §5.1 locked, §5.2 new,
+ *               §5.4 screen-reader announcements
+ *   - tablet:   docs/ux/order-ahead-tablet/flow.md (rev 2026-12-05b) §4.1, §4.2, §4.3
  * Keys ending in `.a11y` (and the `common.back.*` names) are the accessible names the decks give
  * in their Notes column, also word for word. Placeholders keep the decks' names, e.g. {first name}.
  */
@@ -16,7 +17,7 @@ import type {
   PaymentState,
 } from './types.ts';
 
-/** Customer phone copy deck (phone flow §5.1 and §5.2). */
+/** Customer phone copy deck (phone flow §5.1, §5.2 and §5.4.1). */
 export const phoneCopy = {
   // §5.1 Locked copy
   'status.received': 'Received',
@@ -224,11 +225,21 @@ export const phoneCopy = {
   'orders.earlier': 'Earlier today',
   'orders.view': 'View order',
   'orders.view.a11y': 'View order {n}',
+  // §5.2 push notification title (rev 2026-12-05b, §4.15 PN-1): the title of every push; the body
+  // is the locked push.* text. The server sends it filled in the payload (apps/server push.ts).
+  'push.title': 'Order {n}',
 
-  // §6 item 4: live-region announcements on P6 (format from the deck's examples:
-  // "Order 42, Being made." / "Order 42, Cancelled, Cancelled by you.")
+  // §5.4.1 Screen-reader announcements (rev 2026-12-05a). Priority and usage rules:
+  // phoneAnnouncements and ANNOUNCEMENT_RULES below.
   'a11y.status': 'Order {n}, {status}.',
-  'a11y.status_with_label': 'Order {n}, {status}, {label}.',
+  'a11y.cancelled': 'Order {n}, Cancelled, {customer reason label}.',
+  'a11y.unavailable': 'Order {n}, {status}, Swap or refund needed. Unavailable: {item}.',
+  'a11y.running_late': 'Order {n}, {status}, Running late.',
+  'a11y.time_added': 'Order {n}, {status}. Now ready around {time}.',
+  'a11y.pickup_overdue': 'Order {n}, Ready. Your order is waiting at the counter.',
+  'a11y.payment': 'Order {n}, {payment state}.',
+  'a11y.back_online': 'Back online.',
+  'a11y.basket_unavailable': '{menu item} in your basket is unavailable.',
 } as const;
 
 /** Counter tablet copy deck (tablet flow §4.1, §4.2, §4.3). */
@@ -314,8 +325,8 @@ export const tabletCopy = {
   'cue.arrival': 'Just in',
   'cue.start_by': 'Time to start',
   'cue.change': 'Check this order',
-  'changes.one': '1 change to check',
-  'changes.many': '{count} changes to check',
+  'changes.one': '1 order to check',
+  'changes.many': '{count} orders to check',
   'sound.off': 'Order sounds are off.',
   'sound.turn_on': 'Turn on sounds',
   'undo.countdown': '{s} s left',
@@ -378,6 +389,242 @@ export const tabletCopy = {
   'a11y.back_online': 'Back online.',
   'a11y.back_online_resumed': 'Back online. Customers can order again.',
 } as const;
+
+/* ---------------------------------------------------------------------------------------- */
+/* Tablet message strip: refusal and failure lines (tablet flow §2.15)                        */
+/* ---------------------------------------------------------------------------------------- */
+
+/** Any refusal the tablet receives in `result.refusal` (machine `Refusal` or `WireRefusal`). */
+export interface BaristaRefusal {
+  kind: string;
+  status?: OrderStatus;
+  blocked?: 'mark_ready';
+}
+
+/**
+ * The message-strip lines for a refused barista action on an order, or null when nothing is
+ * shown (a duplicate tap, §5.7, or a kind the tablet never shows). Refusals and failures stay
+ * until the barista's next action, never on a timer (§2.15).
+ *  - conflict: `refusal.barista`; when Mark ready lost to Mark unavailable (OC-48), followed by
+ *    `blocked.mark_ready` as a second line;
+ *  - undo_too_late: `undo.too_late`;
+ *  - failed: `action.failed` (with "Try again", `action.try_again`).
+ */
+export function baristaRefusalLines(
+  refusal: BaristaRefusal,
+  order: { orderNumber: number; customerFirstName: string },
+): string[] | null {
+  const n = order.orderNumber;
+  switch (refusal.kind) {
+    case 'conflict': {
+      const lines = [tabletText('refusal.barista', { n, status: statusLabel(refusal.status!) })];
+      if (refusal.blocked === 'mark_ready')
+        lines.push(tabletText('blocked.mark_ready', { 'first name': order.customerFirstName }));
+      return lines;
+    }
+    case 'undo_too_late':
+      return [tabletText('undo.too_late', { n, status: statusLabel(refusal.status!) })];
+    case 'failed':
+      return [tabletText('action.failed', { n })];
+    default:
+      return null;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------- */
+/* Phone screen-reader announcements (phone flow §5.4, rev 2026-12-05a)                       */
+/* ---------------------------------------------------------------------------------------- */
+
+/** `polite` waits; `assertive` (urgent) interrupts what is being read (§5.4 rule 4). */
+export type AnnouncementPriority = 'polite' | 'assertive';
+
+export interface PhoneAnnouncement {
+  /** Copy key whose own text is announced (filled with phoneText). */
+  key: PhoneCopyKey;
+  priority: AnnouncementPriority;
+  /**
+   * Urgent only for some uses: `a11y.status` is assertive for Ready (on ready confirmed only),
+   * polite otherwise. Use announcementPriority() rather than reading `priority` alone.
+   */
+  assertiveWhen?: 'status_ready';
+  /**
+   * `focus`: focus moves to the message (phone flow §6 item 6), so the focus reads it and it is
+   * NOT also sent to a live region (§5.4 rule 3). Listed so the app knows its priority.
+   */
+  delivery: 'live_region' | 'focus';
+  /** State IDs from §5.4, for tracing. */
+  when: string;
+}
+
+/**
+ * The complete list of what the phone announces (§5.4: "Nothing else is sent to a live region on
+ * the phone"). 5.4.1 new keys first, then 5.4.2 existing copy announced as its own text.
+ */
+export const phoneAnnouncements: readonly PhoneAnnouncement[] = [
+  // 5.4.1
+  {
+    key: 'a11y.status',
+    priority: 'polite',
+    assertiveWhen: 'status_ready',
+    delivery: 'live_region',
+    when: 'P6-4, P6-3, P6-5, P6-7 (ready confirmed only, never at B3), P6-10, P6-8',
+  },
+  {
+    key: 'a11y.cancelled',
+    priority: 'assertive',
+    delivery: 'live_region',
+    when: 'P6-22, P6-23, P6-24, P6-25; after the focused message on P6-26 and P6-C6. Not P6-N4',
+  },
+  {
+    key: 'a11y.unavailable',
+    priority: 'assertive',
+    delivery: 'live_region',
+    when: 'P6-11, P6-12 ({item} = swapped-in item), P6-C8; one per item',
+  },
+  {
+    key: 'a11y.running_late',
+    priority: 'polite',
+    delivery: 'live_region',
+    when: 'P6-19, incl. B4 back into Being made after the ready-by time (instead of a11y.status)',
+  },
+  { key: 'a11y.time_added', priority: 'polite', delivery: 'live_region', when: 'P6-20' },
+  { key: 'a11y.pickup_overdue', priority: 'polite', delivery: 'live_region', when: 'P6-9, once' },
+  { key: 'a11y.payment', priority: 'polite', delivery: 'live_region', when: 'P6-P5 (S7)' },
+  {
+    key: 'a11y.back_online',
+    priority: 'polite',
+    delivery: 'live_region',
+    when: 'P0 and P6-N3, after the refresh; replaces the offline or reconnecting announcement',
+  },
+  {
+    key: 'a11y.basket_unavailable',
+    priority: 'polite',
+    delivery: 'live_region',
+    when: 'P3-4, P5-11a; once per basket item that becomes unavailable',
+  },
+  // 5.4.2
+  {
+    key: 'countdown.one_minute',
+    priority: 'assertive',
+    delivery: 'live_region',
+    when: 'P6-11a, once per window',
+  },
+  { key: 'cancel.too_late', priority: 'assertive', delivery: 'focus', when: 'P6-C4, P6-C5' },
+  {
+    key: 'conflict.system_cancelled',
+    priority: 'assertive',
+    delivery: 'focus',
+    when: 'P6-26, P6-C6, P2-12; then a11y.cancelled',
+  },
+  { key: 'conn.cancelled_while_offline', priority: 'assertive', delivery: 'focus', when: 'P6-N4' },
+  { key: 'checkout.failed', priority: 'assertive', delivery: 'focus', when: 'P5-12' },
+  {
+    key: 'refusal.r1_closed',
+    priority: 'assertive',
+    delivery: 'focus',
+    when: 'P3-8, P3-9, P3-10, P4-6',
+  },
+  {
+    key: 'refusal.r2_paused',
+    priority: 'assertive',
+    delivery: 'focus',
+    when: 'P3-8, P3-9, P3-10, P4-6',
+  },
+  {
+    key: 'refusal.r3_item',
+    priority: 'assertive',
+    delivery: 'focus',
+    when: 'P3-8, P3-9, P3-10, P4-6',
+  },
+  {
+    key: 'refusal.r3_option',
+    priority: 'assertive',
+    delivery: 'focus',
+    when: 'P3-8, P3-9, P3-10, P4-6',
+  },
+  {
+    key: 'refusal.r4_pickup',
+    priority: 'assertive',
+    delivery: 'focus',
+    when: 'P3-8, P3-9, P3-10, P4-6',
+  },
+  { key: 'swap.success', priority: 'polite', delivery: 'live_region', when: 'P6-14' },
+  { key: 'refund.item_success', priority: 'polite', delivery: 'live_region', when: 'P6-16' },
+  { key: 'refund.window_ended', priority: 'polite', delivery: 'live_region', when: 'P6-17' },
+  { key: 'refund.already', priority: 'polite', delivery: 'live_region', when: 'P6-18' },
+  {
+    key: 'conn.offline',
+    priority: 'polite',
+    delivery: 'live_region',
+    when: 'P0-4, P6-N1, P2-11, P6-S5, P6-C7, P5-7 (connection drops while open)',
+  },
+  { key: 'conn.reconnecting', priority: 'polite', delivery: 'live_region', when: 'P0-5, P6-N2' },
+  { key: 'conn.server_unreachable', priority: 'polite', delivery: 'live_region', when: 'P0-6' },
+  {
+    key: 'ordering.closed',
+    priority: 'polite',
+    delivery: 'live_region',
+    when: 'P0-1, when ordering hours end while a pre-order screen is open',
+  },
+  { key: 'ordering.paused', priority: 'polite', delivery: 'live_region', when: 'P0-2' },
+  { key: 'ordering.resumed', priority: 'polite', delivery: 'live_region', when: 'P0-3' },
+  { key: 'menu.item_added', priority: 'polite', delivery: 'live_region', when: 'P1-3' },
+  { key: 'basket.removed', priority: 'polite', delivery: 'live_region', when: 'P3-2' },
+  { key: 'item.option_moved', priority: 'polite', delivery: 'live_region', when: 'P2-3' },
+  { key: 'item.now_unavailable', priority: 'polite', delivery: 'live_region', when: 'P2-7' },
+  {
+    key: 'item.quantity_announce',
+    priority: 'polite',
+    delivery: 'live_region',
+    when: 'P2-5, when the quantity changes',
+  },
+  { key: 'pay.paying', priority: 'polite', delivery: 'live_region', when: 'P5-4' },
+  { key: 'checkout.checking', priority: 'polite', delivery: 'live_region', when: 'P5-6' },
+];
+
+/**
+ * The four usage rules of §5.4, word for word (the strings test checks them against the flow).
+ * Also from §5.4: inline field errors (P4-3, P5-2, P5-13a) are never live-region announcements;
+ * focus moves to the field and its error is read as the field's description.
+ */
+export const ANNOUNCEMENT_RULES = [
+  'Announce only a change that happens while the screen is open. Nothing is announced when a screen first loads, or when it refreshes after reconnecting, unless the state changed meanwhile (then announce that change once).',
+  'One announcement per change. When a status change and a flag come together (for example B4 back into Being made with Running late), use only the flag key, which already contains the status.',
+  "When focus moves to a message (section 6, item 6), the focus reads it. Don't also send it to a live region.",
+  "Urgent interrupts what's being read (assertive). Polite waits (polite).",
+] as const;
+
+const announcementByKey = new Map(phoneAnnouncements.map((a) => [a.key, a]));
+
+/** The listed announcement for a key, or undefined if the phone must not announce it. */
+export function phoneAnnouncement(key: PhoneCopyKey): PhoneAnnouncement | undefined {
+  return announcementByKey.get(key);
+}
+
+/** Priority for one use of a key (`a11y.status` is assertive only for Ready). */
+export function announcementPriority(
+  key: PhoneCopyKey,
+  context: { status?: OrderStatus } = {},
+): AnnouncementPriority {
+  const a = announcementByKey.get(key);
+  if (!a) throw new Error(`${key} is not a phone announcement (phone flow §5.4)`);
+  if (a.assertiveWhen === 'status_ready' && context.status === 'ready') return 'assertive';
+  return a.priority;
+}
+
+/**
+ * Rule 2 helper: the one key for a status change on P6. When Running late starts with the status
+ * change (B4 back into Being made after the ready-by time), use `a11y.running_late`, which already
+ * contains the status. Otherwise `a11y.status`.
+ */
+export function statusChangeAnnouncementKey(
+  before: { flags: readonly Flag[] },
+  after: { flags: readonly Flag[] },
+): 'a11y.status' | 'a11y.running_late' {
+  return after.flags.includes('running_late') && !before.flags.includes('running_late')
+    ? 'a11y.running_late'
+    : 'a11y.status';
+}
 
 export type PhoneCopyKey = keyof typeof phoneCopy;
 export type TabletCopyKey = keyof typeof tabletCopy;

@@ -75,6 +75,9 @@ export type CustomerCommand =
  * Why a request was refused. Wording per kind (strings.ts):
  *  - duplicate        nothing shown (refused quietly, §5.7); show the current state
  *  - conflict         tablet `refusal.barista` "Order {n} changed before your tap went through. It's now {status}."
+ *                     With `blocked: 'mark_ready'` (Mark ready crossed with B6/B8 making an item
+ *                     Unavailable, OC-48) a second line follows: `blocked.mark_ready`. See
+ *                     baristaRefusalLines() in strings.ts.
  *  - undo_too_late    tablet `undo.too_late` "Too late to undo. Order {n} is {status}."
  *  - cancel_too_late  phone `cancel.too_late`
  *  - order_cancelled  phone `conflict.system_cancelled` when reason is not `customer`; then the Cancelled view
@@ -83,7 +86,7 @@ export type CustomerCommand =
  */
 export type Refusal =
   | { kind: 'duplicate' }
-  | { kind: 'conflict'; status: OrderStatus }
+  | { kind: 'conflict'; status: OrderStatus; blocked?: 'mark_ready' }
   | { kind: 'undo_too_late'; status: OrderStatus }
   | { kind: 'cancel_too_late'; status: OrderStatus }
   | { kind: 'order_cancelled'; reason: CancellationReason }
@@ -311,9 +314,10 @@ export function applyBarista(
           o.status === target ? { kind: 'duplicate' } : { kind: 'conflict', status: o.status },
         );
       // Blocked while Swap or refund needed: the tablet blocks the button, so a request that
-      // still arrives crossed with B6/B8 and is told the order changed.
+      // still arrives crossed with B6/B8. The general refusal, plus the blocked reason as its
+      // second line, because the status itself didn't change (tablet flow §2.15, OC-48).
       if (o.items.some((i) => i.state === 'unavailable'))
-        return refuse({ kind: 'conflict', status: o.status });
+        return refuse({ kind: 'conflict', status: o.status, blocked: 'mark_ready' });
       o = {
         ...o,
         status: 'ready',

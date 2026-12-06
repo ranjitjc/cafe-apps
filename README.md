@@ -83,7 +83,7 @@ The server keeps orders in SQLite at `apps/server/data/orders.db` (gitignored; d
 | Folder | What it is |
 | --- | --- |
 | `packages/orders` | The one orders package: types, the order state machine, all wording, the sync protocol |
-| `packages/design-system` | Design system 0.3.1 in code: generated tokens, the token-only Tailwind theme, React components and patterns |
+| `packages/design-system` | Design system 0.3.2 in code: generated tokens, the token-only Tailwind theme, React components and patterns |
 | `apps/phone` | Customer phone app (mobile website), Vite + React |
 | `apps/tablet` | Counter tablet app (full screen in the browser), Vite + React |
 | `apps/server` | Local order server: WebSockets (`ws`), SQLite (`node:sqlite`), scheduler, stubbed payment, web push |

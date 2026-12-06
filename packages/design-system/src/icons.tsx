@@ -3,9 +3,9 @@
  * Inline SVG, 24-unit viewBox, currentColor, stroke width from --icon-stroke-width, sized by the
  * caller with a token class, aria-hidden and not focusable. An icon never replaces a text label.
  *
- * Note: in lucide 1.88 the canonical name of `triangle-alert` is `triangle-exclamation-point`;
- * `TriangleAlert` is kept by Lucide as an alias for the same icon (reported as a gap to Design
- * Systems in docs/build/order-ahead.md).
+ * Canonical Lucide names only, never aliases (README "Icons", design system 0.3.2): in lucide 1.88
+ * `triangle-alert` was renamed `triangle-exclamation-point` (`TriangleExclamationPoint`); the old
+ * name survives only as an alias that a later release may drop.
  */
 import {
   AlarmClock,
@@ -30,7 +30,7 @@ import {
   Plus,
   Sparkles,
   Timer,
-  TriangleAlert,
+  TriangleExclamationPoint,
   Undo2,
   VolumeX,
   X,
@@ -44,7 +44,7 @@ export const icons = {
   'bell-ring': BellRing,
   'circle-check': CircleCheck,
   'circle-x': CircleX,
-  'triangle-alert': TriangleAlert,
+  'triangle-exclamation-point': TriangleExclamationPoint,
   clock: Clock,
   hourglass: Hourglass,
   ban: Ban,

@@ -58,6 +58,21 @@
   stroke-width: var(--icon-stroke-width);
 }
 
+/*
+ * Option chooser radio dot (components.md §3, 0.3.2): half the indicator, so it scales with
+ * --icon-size (10px phone, 12px tablet). A ratio of a token, not a raw value.
+ */
+@utility size-radio-dot {
+  width: calc(var(--icon-size) / 2);
+  height: calc(var(--icon-size) / 2);
+}
+
+/* A page that fills the viewport, so its content can be centred vertically (start screen T0,
+   patterns.md §17). The full viewport, like w-full's 100%, not a size. */
+@utility min-h-viewport {
+  min-height: 100dvh;
+}
+
 /* Colour changes on hover and press (components.md shared rules). */
 @utility transition-colors-fast {
   transition-property:

@@ -190,7 +190,7 @@ export function utilityEntries(
 
 const HEADER = (version: string) => `/*
  * GENERATED FILE. Do not edit by hand: run \`pnpm tokens\` (packages/design-system/scripts/generate-tokens.ts).
- * Source: docs/design-system/tokens.css, design system ${version}.
+ * Source: docs/design-system/tokens.css (its header reads version ${version}).
  * Drift check: \`pnpm tokens:check\` and the design-system test suite.
  */
 `;
@@ -225,7 +225,11 @@ export function generateTokensTs(tokens: ParsedTokens): string {
   const roles = [...tokens.root.keys()].filter((n) => !isPalette(n));
   const lines: string[] = [];
   lines.push(HEADER(tokens.version).replace(/^\/\*/, '/**'));
-  lines.push(`export const DESIGN_SYSTEM_VERSION = '${tokens.version}';`, '');
+  lines.push(
+    '/** The version in the tokens.css header: the last design-system version that changed tokens.css. */',
+    `export const TOKENS_VERSION = '${tokens.version}';`,
+    '',
+  );
   lines.push(
     '/** Every role token as a CSS var() reference, camelCased (--color-text-muted -> colorTextMuted). */',
   );

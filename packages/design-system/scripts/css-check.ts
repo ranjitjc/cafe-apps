@@ -28,7 +28,8 @@ export const defaultSources = [
 
 /** Selectors allowed to carry raw values (Tailwind's own accessibility helper). */
 const allowedSelectors = new Set(['.sr-only', '.not-sr-only']);
-const allowedValues = new Set(['100%']);
+/** Whole-box values: full width (`w-full`) and full viewport height (`min-h-viewport`, T0). */
+const allowedValues = new Set(['100%', '100dvh']);
 
 export interface Violation {
   selector: string;
@@ -99,7 +100,8 @@ export function utilityRules(css: string): Rule[] {
   return rules;
 }
 
-const unitRe = /(?<![\w-])(-?\d*\.?\d+)(px|rem|em|ms|s|vh|vw|vmin|vmax|ch|ex|%|deg)(?![\w-])/g;
+const unitRe =
+  /(?<![\w-])(-?\d*\.?\d+)(px|rem|em|ms|s|vh|vw|dvh|dvw|svh|svw|lvh|lvw|vmin|vmax|ch|ex|%|deg)(?![\w-])/g;
 const colourRe = /#[0-9a-fA-F]{3,8}\b|\b(rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|hwb)\(/;
 const bareNumberProps = new Set([
   'z-index',

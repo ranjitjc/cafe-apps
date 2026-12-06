@@ -11,6 +11,7 @@ vi.mock('web-push', () => ({
 }));
 
 import * as webpush from 'web-push';
+import { pushTag } from './push.ts';
 import type { RunningServer } from './server.ts';
 import {
   advance,
@@ -109,10 +110,14 @@ describe('push on', () => {
     expect(await sent()).toEqual(['Order 1 is ready. Pick it up at the counter.']);
     const [sub, payload, options] = sendNotification.mock.calls[0]!;
     expect(sub).toMatchObject({ endpoint: 'https://push.example.invalid/sub/1' });
-    expect(JSON.parse(payload as string)).toMatchObject({
+    expect(JSON.parse(payload as string)).toEqual({
       key: 'push.ready',
+      title: 'Order 1',
+      body: 'Order 1 is ready. Pick it up at the counter.',
       orderId: order.id,
       orderNumber: 1,
+      tag: `order-${order.id}`,
+      renotify: true,
     });
     expect(options).toMatchObject({ urgency: 'high' });
   });
@@ -140,6 +145,29 @@ describe('push on', () => {
       'Sorry, Almond croissant is unavailable. Choose a swap or a refund.',
       'Order 1 was cancelled: All items unavailable.',
     ]);
+  });
+
+  it('4.15: one tag per order for every kind, title "Order {n}", re-alert on replace', async () => {
+    const { tablet, phone, order, subscribe } = await setup(true);
+    await subscribe();
+    await markUnavailable(tablet, { kind: 'option', optionId: 'oat' }); // push.item_unavailable
+    await advance(tablet, 5 * MIN); // push.window_ended
+    await markUnavailable(tablet, { kind: 'menu_item', menuItemId: 'almond_croissant' });
+    await advance(tablet, 5 * MIN); // push.item_unavailable, push.window_ended_last
+    await server.push.idle();
+    const payloads = sendNotification.mock.calls.map(
+      (c) => JSON.parse(c[1] as string) as Record<string, unknown>,
+    );
+    expect(payloads.map((p) => p.key)).toEqual([
+      'push.item_unavailable',
+      'push.window_ended',
+      'push.item_unavailable',
+      'push.window_ended_last',
+    ]);
+    for (const p of payloads)
+      expect(p).toMatchObject({ title: 'Order 1', tag: pushTag(order.id), renotify: true });
+    expect(pushTag(order.id)).toBe(`order-${order.id}`);
+    void phone;
   });
 
   it('customer actions (cancel, refund the last item) send nothing', async () => {

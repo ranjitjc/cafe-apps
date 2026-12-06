@@ -136,6 +136,21 @@ describe('sync protocol schemas', () => {
     expect(parseServerMessage({ type: 'error', code: 'not_allowed', message: 'x' }).ok).toBe(true);
   });
 
+  it('a conflict refusal may carry blocked: mark_ready (OC-48), and nothing else', () => {
+    const result = (refusal: unknown) =>
+      parseServerMessage({ type: 'result', requestId: 'r1', ok: false, refusal });
+    expect(result({ kind: 'conflict', status: 'being_made', blocked: 'mark_ready' })).toMatchObject(
+      {
+        ok: true,
+        message: { refusal: { blocked: 'mark_ready' } },
+      },
+    );
+    expect(result({ kind: 'conflict', status: 'ready' })).toMatchObject({ ok: true });
+    expect(result({ kind: 'conflict', status: 'ready', blocked: 'start_making' })).toMatchObject({
+      ok: false,
+    });
+  });
+
   it('reconnectDelay backs off with jitter and a cap', () => {
     expect(reconnectDelay(0, () => 1)).toBe(500);
     expect(reconnectDelay(3, () => 1)).toBe(4000);

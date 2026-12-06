@@ -44,7 +44,7 @@ describe('Status badge, flag, item-state and cue tags (components.md §7, §8)',
   });
 
   it.each([
-    ['swap_or_refund_needed', 'Swap or refund needed', 'triangle-alert'],
+    ['swap_or_refund_needed', 'Swap or refund needed', 'triangle-exclamation-point'],
     ['running_late', 'Running late', 'clock'],
     ['pickup_overdue', 'Pickup overdue', 'hourglass'],
   ] as const)('flag %s', (flag, label, icon) => {

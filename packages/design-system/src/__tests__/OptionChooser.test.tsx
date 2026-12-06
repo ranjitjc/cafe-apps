@@ -37,6 +37,20 @@ describe('Option chooser (components.md §3)', () => {
     expect(whole).toBeChecked();
   });
 
+  it('radio dot: half the indicator (size-radio-dot), centred, --color-selected-border, shown when selected (0.3.2)', () => {
+    render(<Milk />);
+    const row = screen.getByRole('radio', { name: 'Whole milk' }).closest('label')!;
+    const dot = row.querySelector('[data-part="radio-dot"]')!;
+    expect(dot.className.split(' ')).toEqual(
+      expect.arrayContaining(['size-radio-dot', 'rounded-pill', 'bg-selected-border']),
+    );
+    expect(dot.className).not.toMatch(/(^|\s)size-2(\s|$)/);
+    expect(dot.className).toContain('group-has-checked:block');
+    expect(dot.parentElement!.className.split(' ')).toEqual(
+      expect.arrayContaining(['size-icon-size', 'items-center', 'justify-center']),
+    );
+  });
+
   it('unavailable option: shown with the tag, disabled, named "{option}, unavailable"', () => {
     render(<Milk />);
     const soya = screen.getByRole('radio', { name: 'Soya milk, unavailable' });

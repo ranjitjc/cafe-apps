@@ -27,7 +27,7 @@ const toneClasses: Record<BannerTone, { box: string; icon: string; name: IconNam
   warning: {
     box: 'bg-warning-subtle border-s-warning-strong',
     icon: 'text-warning-strong',
-    name: 'triangle-alert',
+    name: 'triangle-exclamation-point',
   },
   sound_off: {
     box: 'bg-warning-subtle border-s-warning-strong',

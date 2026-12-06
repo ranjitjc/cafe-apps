@@ -46,7 +46,7 @@ export function StatusBadge({ status }: { status: OrderStatus }) {
 }
 
 export const flagIcon: Record<Flag, IconName> = {
-  swap_or_refund_needed: 'triangle-alert',
+  swap_or_refund_needed: 'triangle-exclamation-point',
   running_late: 'clock',
   pickup_overdue: 'hourglass',
 };

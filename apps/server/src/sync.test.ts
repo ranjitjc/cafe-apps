@@ -6,7 +6,7 @@
  * Test names start with the contract row they cover.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { OrderView } from '@kirks/orders';
+import { baristaRefusalLines, type OrderView } from '@kirks/orders';
 import type { RunningServer } from './server.ts';
 import {
   advance,
@@ -157,12 +157,19 @@ describe('§4.1 barista actions -> what the customer sees', () => {
       expect(phone.menu!.items.find((i) => i.id === 'latte')!.available).toBe(false),
     );
     expect(tablet.menu!.items.find((i) => i.id === 'latte')!.available).toBe(false);
-    // Mark ready is refused while an item is Unavailable.
+    // Mark ready is refused while an item is Unavailable (OC-48): the general refusal plus the
+    // blocked reason, which the tablet shows as a second line (tablet §2.15).
     await tablet.request(barista(order.id, 'start_making', 'received'));
-    expect(await tablet.request(barista(order.id, 'mark_ready', 'being_made'))).toMatchObject({
+    const refused = await tablet.request(barista(order.id, 'mark_ready', 'being_made'));
+    expect(refused).toMatchObject({
       ok: false,
-      refusal: { kind: 'conflict', status: 'being_made' },
+      refusal: { kind: 'conflict', status: 'being_made', blocked: 'mark_ready' },
     });
+    if (refused.type !== 'result' || refused.ok) throw new Error('expected a refusal');
+    expect(baristaRefusalLines(refused.refusal, refused.order!)).toEqual([
+      `Order ${order.orderNumber} changed before your tap went through. It's now Being made.`,
+      `Can't mark ready until ${order.customerFirstName} chooses a swap or refund.`,
+    ]);
     await agree(server, phone, tablet, order.id);
   });
 

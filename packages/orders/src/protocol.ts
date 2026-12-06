@@ -136,7 +136,12 @@ export const basketLineSchema = z.object({
 
 export const refusalSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('duplicate') }),
-  z.object({ kind: z.literal('conflict'), status: orderStatusSchema }),
+  z.object({
+    kind: z.literal('conflict'),
+    status: orderStatusSchema,
+    /** Mark ready refused because an item became Unavailable first (OC-48): add `blocked.mark_ready`. */
+    blocked: z.literal('mark_ready').optional(),
+  }),
   z.object({ kind: z.literal('undo_too_late'), status: orderStatusSchema }),
   z.object({ kind: z.literal('cancel_too_late'), status: orderStatusSchema }),
   z.object({ kind: z.literal('order_cancelled'), reason: z.enum(CANCELLATION_REASONS) }),

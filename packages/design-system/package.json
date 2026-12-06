@@ -1,8 +1,8 @@
 {
   "name": "@kirks/design-system",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
-  "description": "Kirk's Cafe design system 0.3.1 in code: generated tokens, the Tailwind theme mapping, React components and patterns.",
+  "description": "Kirk's Cafe design system 0.3.2 in code: generated tokens, the Tailwind theme mapping, React components and patterns.",
   "type": "module",
   "sideEffects": [
     "*.css"

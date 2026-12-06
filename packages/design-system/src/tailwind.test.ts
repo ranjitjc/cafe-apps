@@ -17,6 +17,8 @@ import {
   repoRoot,
   sourcePath,
 } from '../scripts/token-pipeline.ts';
+import { DESIGN_SYSTEM_VERSION } from './version.ts';
+import { TOKENS_VERSION } from './tokens/tokens.ts';
 
 function files(dir: string, ext = /\.tsx?$/): string[] {
   if (!existsSync(dir)) return [];
@@ -40,9 +42,10 @@ describe('token pipeline (docs/design-system/tokens.css is the source)', () => {
     expect(generated.endsWith(readFileSync(sourcePath, 'utf8'))).toBe(true);
   });
 
-  it('is built from design system 0.3.1 and keeps prefers-reduced-motion', () => {
+  it('tokens.css (header 0.3.1, unchanged in 0.3.2) keeps prefers-reduced-motion', () => {
     const t = parseTokens(readFileSync(sourcePath, 'utf8'));
     expect(t.version).toBe('0.3.1');
+    expect(TOKENS_VERSION).toBe(t.version);
     expect(t.reducedMotion.get('--duration-fast')).toBe('0ms');
     expect(t.reducedMotion.get('--spinner-duration')).toBe('0ms');
     expect(t.tablet.get('--target-min')).toBe('56px');
@@ -52,6 +55,30 @@ describe('token pipeline (docs/design-system/tokens.css is the source)', () => {
     const theme = readFileSync(resolve(packageRoot, 'src/tokens/theme.css'), 'utf8');
     expect(theme).not.toMatch(/var\(--palette-/);
     expect(theme).toContain('--*: initial;');
+  });
+});
+
+describe('design-system version (0.3.2)', () => {
+  const semver = (v: string) => v.split('.').map(Number) as [number, number, number];
+  const atLeast = (a: string, b: string) => {
+    const [x, y] = [semver(a), semver(b)];
+    for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i]! > y[i]!;
+    return true;
+  };
+
+  it('the package version is a released design-system version, never ahead of the README', () => {
+    const readme = readFileSync(resolve(repoRoot, 'docs/design-system/README.md'), 'utf8');
+    const pkg = JSON.parse(readFileSync(resolve(packageRoot, 'package.json'), 'utf8')) as {
+      version: string;
+    };
+    expect(pkg.version).toBe(DESIGN_SYSTEM_VERSION);
+    expect(DESIGN_SYSTEM_VERSION).toBe('0.3.2');
+    // The changelog has a row for the version built from.
+    expect(readme).toContain(`| ${DESIGN_SYSTEM_VERSION} |`);
+    // The docs may move ahead of the code (a later version not built yet), never the reverse.
+    const docs = /^\*\*Version:\*\* (\d+\.\d+\.\d+) /m.exec(readme)?.[1];
+    expect(docs).toBeDefined();
+    expect(atLeast(docs!, DESIGN_SYSTEM_VERSION)).toBe(true);
   });
 });
 
@@ -122,6 +149,23 @@ describe('Tailwind default theme is off; every utility resolves to a token', () 
     expect(reasons.some((r) => r.startsWith('.opacity-50'))).toBe(true);
     expect(reasons.some((r) => r.startsWith('.leading-none'))).toBe(true);
     expect(reasons.some((r) => r.includes('bg-\\[var'))).toBe(true);
+  });
+
+  it('0.3.2 utilities: radio dot is half --icon-size; the start screen fills the viewport', async () => {
+    const css = await buildUtilities([
+      'size-radio-dot',
+      'min-h-viewport',
+      'col-start-5',
+      'col-span-4',
+    ]);
+    expect(css).toContain('width: calc(var(--icon-size) / 2)');
+    expect(css).toContain('height: calc(var(--icon-size) / 2)');
+    expect(css).toContain('min-height: 100dvh');
+    expect(css).toContain('grid-column-start: 5');
+    expect(css).toContain('grid-column: span 4 / span 4');
+    expect(findViolations(css)).toEqual([]);
+    // Other viewport units are still raw values.
+    expect(findViolations(await buildUtilities(['min-h-screen'])).length).toBeGreaterThan(0);
   });
 
   it('every hand-written utility is token-only', async () => {

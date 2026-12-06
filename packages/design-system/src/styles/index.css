@@ -1,5 +1,5 @@
 /*
- * Kirk's Cafe design system 0.3.1: the one stylesheet both apps import.
+ * Kirk's Cafe design system 0.3.2: the one stylesheet both apps import.
  *   @import "@kirks/design-system/styles.css";
  *   @source "./";            (in the app's own CSS, so Tailwind scans the app's files)
  *

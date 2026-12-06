@@ -1,10 +1,11 @@
 /**
- * @kirks/design-system: Kirk's Cafe design system 0.3.1 in code.
+ * @kirks/design-system: Kirk's Cafe design system 0.3.2 in code.
  * See docs/build/order-ahead.md, "Package API: @kirks/design-system".
  * Stylesheet: import '@kirks/design-system/styles.css' once in each app's CSS entry.
  */
+export { DESIGN_SYSTEM_VERSION } from './version.ts';
 export {
-  DESIGN_SYSTEM_VERSION,
+  TOKENS_VERSION,
   tokens,
   timing,
   breakpointPhoneMax,

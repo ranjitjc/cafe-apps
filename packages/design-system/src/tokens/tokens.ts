@@ -1,10 +1,11 @@
 /**
  * GENERATED FILE. Do not edit by hand: run `pnpm tokens` (packages/design-system/scripts/generate-tokens.ts).
- * Source: docs/design-system/tokens.css, design system 0.3.1.
+ * Source: docs/design-system/tokens.css (its header reads version 0.3.1).
  * Drift check: `pnpm tokens:check` and the design-system test suite.
  */
 
-export const DESIGN_SYSTEM_VERSION = '0.3.1';
+/** The version in the tokens.css header: the last design-system version that changed tokens.css. */
+export const TOKENS_VERSION = '0.3.1';
 
 /** Every role token as a CSS var() reference, camelCased (--color-text-muted -> colorTextMuted). */
 export const tokens = {

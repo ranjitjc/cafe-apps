@@ -23,24 +23,48 @@ import {
 import type { Logger } from './logger.ts';
 import type { PushSubscriptionJson, Store } from './store.ts';
 
-/** What the phone's service worker receives (JSON). The worker shows `body`. */
+/**
+ * The one notification tag per order (phone flow 4.15, rev 2026-12-05b): every kind of push for an
+ * order shares it, so a newer notification replaces the older one. Defined here only; the service
+ * worker uses the payload's `tag`, never builds its own.
+ */
+export const pushTag = (orderId: string): string => `order-${orderId}`;
+
+/**
+ * What the phone's service worker receives (JSON). The worker calls
+ * `showNotification(title, { body, tag, renotify, data: { orderId } })` with these fields as sent.
+ */
 export interface PushPayload {
-  /** Copy-deck key, e.g. "push.ready". */
+  /** Copy-deck key of the body, e.g. "push.ready". */
   key: PhoneCopyKey;
-  /** The filled text, word for word from the copy deck. */
+  /** `push.title` "Order {n}", filled. The same for every kind (4.15 PN-1). */
+  title: string;
+  /** The filled body text, word for word from the copy deck (locked `push.*`). */
   body: string;
   orderId: string;
   orderNumber: number;
-  /** One notification per order and kind; a newer one replaces an older one. */
+  /** `pushTag(orderId)`: one notification per order; a newer one replaces an older one. */
   tag: string;
+  /** Always true: a replacing notification alerts again (4.15). */
+  renotify: true;
 }
 
 /** The push-worthy messages for one order update, in event order. */
 export function pushMessagesFor(order: Order, events: DomainEvent[]): PushPayload[] {
   const n = order.orderNumber;
   const out: PushPayload[] = [];
-  const make = (key: PhoneCopyKey, values: Record<string, string | number>, tag: string) =>
-    out.push({ key, body: phoneText(key, values), orderId: order.id, orderNumber: n, tag });
+  const title = phoneText('push.title', { n });
+  const tag = pushTag(order.id);
+  const make = (key: PhoneCopyKey, values: Record<string, string | number>) =>
+    out.push({
+      key,
+      title,
+      body: phoneText(key, values),
+      orderId: order.id,
+      orderNumber: n,
+      tag,
+      renotify: true,
+    });
   const mine = events.filter((e) => 'orderId' in e && e.orderId === order.id);
   const systemRefund = mine.some((e) => e.type === 'item_refunded' && e.by === 'system');
   const cancelledLast = mine.some(
@@ -49,32 +73,27 @@ export function pushMessagesFor(order: Order, events: DomainEvent[]): PushPayloa
   for (const e of mine) {
     switch (e.type) {
       case 'ready_confirmed':
-        make('push.ready', { n }, `ready-${order.id}`);
+        make('push.ready', { n });
         break;
       case 'item_unavailable':
-        make('push.item_unavailable', { item: e.itemName }, `unavailable-${e.itemId}`);
+        make('push.item_unavailable', { item: e.itemName });
         break;
       case 'item_refunded':
         // Not the last item: one per item. The last item gets only the cancellation push (S1).
         if (e.by === 'system' && !cancelledLast)
-          make(
-            'push.window_ended',
-            { amount: formatMoney(e.amount), item: e.itemName },
-            `refunded-${e.itemId}`,
-          );
+          make('push.window_ended', { amount: formatMoney(e.amount), item: e.itemName });
         break;
       case 'order_cancelled':
         if (e.sweep)
-          make(
-            'push.closing_sweep',
-            { n, 'customer reason label': reasonLabel(e.reason, 'customer') },
-            `cancelled-${order.id}`,
-          );
+          make('push.closing_sweep', {
+            n,
+            'customer reason label': reasonLabel(e.reason, 'customer'),
+          });
         else if (e.reason === 'all_items_unavailable' && systemRefund)
-          make('push.window_ended_last', { n }, `cancelled-${order.id}`);
+          make('push.window_ended_last', { n });
         break;
       case 'pickup_overdue_started':
-        make('push.pickup_overdue', { n }, `overdue-${order.id}`);
+        make('push.pickup_overdue', { n });
         break;
       default:
         break;

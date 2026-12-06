@@ -126,7 +126,10 @@ function OptionRow({
         aria-hidden="true"
         className="flex size-icon-size shrink-0 items-center justify-center rounded-pill border-control border-border-control group-has-checked:border-selected-border"
       >
-        <span className="hidden size-2 rounded-pill bg-selected-border group-has-checked:block" />
+        <span
+          data-part="radio-dot"
+          className="hidden size-radio-dot rounded-pill bg-selected-border group-has-checked:block"
+        />
       </span>
     ) : (
       <span

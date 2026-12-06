@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { render } from '@testing-library/react';
+import { TriangleExclamationPoint } from 'lucide-react';
 import { describe, expect, it } from 'vitest';
 import { Icon, icons, type IconName } from '../icons.tsx';
 
@@ -9,7 +12,7 @@ const readmeIcons: IconName[] = [
   'bell-ring',
   'circle-check',
   'circle-x',
-  'triangle-alert',
+  'triangle-exclamation-point',
   'clock',
   'hourglass',
   'ban',
@@ -18,7 +21,7 @@ const readmeIcons: IconName[] = [
   'info',
   'door-closed',
   'circle-check',
-  'triangle-alert',
+  'triangle-exclamation-point',
   'volume-x',
   'circle-x',
   'cloud-off',
@@ -38,6 +41,25 @@ const readmeIcons: IconName[] = [
 describe('Icons (README "Icons": Lucide, inline SVG)', () => {
   it('every README icon exists in the pinned Lucide set', () => {
     for (const name of readmeIcons) expect(icons[name]).toBeTruthy();
+  });
+
+  it('uses the canonical Lucide names (0.3.2), not aliases', () => {
+    expect(icons['triangle-exclamation-point']).toBe(TriangleExclamationPoint);
+    expect(Object.keys(icons)).not.toContain('triangle-alert');
+  });
+
+  it('every icon named in the README "Icons" table is in the map, under that exact name', () => {
+    const readme = readFileSync(
+      resolve(import.meta.dirname, '../../../../docs/design-system/README.md'),
+      'utf8',
+    );
+    const section = readme.split(/^### Icons$/m)[1]!.split(/^Build: /m)[0]!;
+    const rows = section.split('\n').filter((l) => l.startsWith('| ') && !l.startsWith('| Use'));
+    const names = new Set(
+      rows.flatMap((r) => [...r.split('|')[2]!.matchAll(/`([a-z0-9-]+)`/g)].map((m) => m[1]!)),
+    );
+    expect(names.size).toBeGreaterThan(20);
+    for (const name of names) expect(Object.keys(icons)).toContain(name);
   });
 
   it.each(Object.keys(icons) as IconName[])(

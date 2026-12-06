@@ -99,4 +99,23 @@ describe('Start screen (patterns.md §17)', () => {
     await userEvent.keyboard('{Enter}');
     expect(onStart).toHaveBeenCalled();
   });
+
+  it('lays the block out on the tablet 12-column grid, columns 5 to 8, centred vertically (0.3.2)', async () => {
+    renderWithProviders(<StartScreen onStart={() => {}} />);
+    const main = screen.getByRole('main');
+    expect(main.className.split(' ')).toEqual(
+      expect.arrayContaining(['grid', 'min-h-viewport', 'content-center', 'px-page-margin']),
+    );
+    expect(main.className).not.toMatch(/max-w-layout-content-max-width|pt-7/);
+    const grid = main.querySelector('[data-part="start-grid"]')!;
+    expect(grid.className.split(' ')).toEqual(
+      expect.arrayContaining(['grid', 'grid-cols-layout-tablet-columns', 'gap-x-layout-grid-gap']),
+    );
+    const block = grid.querySelector('[data-part="start-block"]')!;
+    expect(block.className.split(' ')).toEqual(
+      expect.arrayContaining(['col-start-5', 'col-span-4']),
+    );
+    expect(block).toContainElement(screen.getByRole('button', { name: 'Show orders' }));
+    await expectNoAxeViolations(document.body);
+  });
 });

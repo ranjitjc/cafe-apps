@@ -8,7 +8,7 @@ const tones: [BannerTone, string, 'status' | 'alert'][] = [
   ['info', 'info', 'status'],
   ['closed', 'door-closed', 'status'],
   ['success', 'circle-check', 'status'],
-  ['warning', 'triangle-alert', 'alert'],
+  ['warning', 'triangle-exclamation-point', 'alert'],
   ['sound_off', 'volume-x', 'status'],
   ['error', 'circle-x', 'alert'],
   ['offline', 'cloud-off', 'status'],

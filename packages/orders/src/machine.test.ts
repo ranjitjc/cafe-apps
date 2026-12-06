@@ -408,13 +408,20 @@ describe('item unavailable, swap or refund (§2.5, §5.1, B6, B8, C5, C6, S1)', 
     expect(r.refusal?.kind).toBe('invalid');
   });
 
-  it('Mark ready is blocked while Swap or refund needed (refused as a conflict if it still arrives)', () => {
+  it('Mark ready is blocked while Swap or refund needed (refused as a conflict with blocked: mark_ready, OC-48)', () => {
     const started = orderIn('being_made');
     const marked = markUnavailable(testMenu(), [started], oat, ctxAt(T0)).orders[0]!;
     expect(refused(applyBarista(marked, 'mark_ready', ctxAt(T0)))).toEqual({
       kind: 'conflict',
       status: 'being_made',
+      blocked: 'mark_ready',
     });
+  });
+
+  it('a plain conflict (status already moved on) carries no blocked reason', () => {
+    const r = refused(applyBarista(orderIn('cancelled'), 'mark_ready', ctxAt(T0)));
+    expect(r).toMatchObject({ kind: 'conflict' });
+    expect(r).not.toHaveProperty('blocked');
   });
 
   it('B9 Make available changes the menu only; open Unavailable items stay Unavailable', () => {
@@ -812,6 +819,26 @@ describe('closing sweep (S4, confirmed OQ 4, §5.4)', () => {
     const swapped = ok(applyCustomer(marked, { type: 'refund_item', itemId: 'item-1' }, ctxAt(T0)));
     expect(swapped.changesToCheck).toHaveLength(1);
     expect(closingSweep(swapped, ctxAt(at(min(1)))).order.changesToCheck).toEqual([]);
+  });
+});
+
+describe('closing sweep and "Got it" (contract §5.4, Phase 5 clarification 2026-12-05)', () => {
+  it('an order Cancelled before closing and still waiting for "Got it" is not swept and stays marked', () => {
+    const c = orderIn('cancelled');
+    expect(c.changesToCheck.length).toBeGreaterThan(0);
+    const r = closingSweep(c, ctxAt(at(min(1))));
+    expect(r.order).toBe(c);
+    expect(r.order.changesToCheck).toEqual(c.changesToCheck);
+    expect(r.events).toEqual([]);
+    expect(
+      ok(
+        acknowledge(
+          c,
+          c.changesToCheck.map((x) => x.id),
+          ctxAt(T0),
+        ),
+      ).changesToCheck,
+    ).toEqual([]);
   });
 });
 
