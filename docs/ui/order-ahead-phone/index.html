@@ -12,8 +12,9 @@
   <h1>Kirk's Cafe order-ahead: customer phone UI previews</h1>
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone (Phase 4)</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07c, including §2.1 Sample menu; 07c adds the refusal states listed under "Added for flow 2026-12-07c" below); contract rev 5 (US English and 12-hour times) and glossary rev 5 (<code>docs/ux/order-ahead/</code>); brief <code>docs/briefs/order-ahead.md</code>; spec <code>docs/design-system/features/order-ahead-phone.md</code></dd>
-    <dt>Design system</dt><dd>0.3.1 (2026-12-04). <code>tokens.css</code> here is an unchanged copy of the 0.3.1 source below its provenance comment (values unchanged since 0.2.0; 0.3.1 changed comments only); <code>preview.css</code> holds the component styles and uses role tokens only, apart from clearly marked preview chrome (decision 8).</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07e, including §2.1 Sample menu; 07e focuses P6-14 and P6-16 on every route, sets focus after "Refund this item" in P6-S2, and leaves P6-N9 unannounced; 07d settles the banner focus rules in §5.4 and §6 item 6; 07c adds the refusal states listed under "Added for flow 2026-12-07c" below); contract rev 5 (US English and 12-hour times) and glossary rev 5 (<code>docs/ux/order-ahead/</code>); brief <code>docs/briefs/order-ahead.md</code>; spec <code>docs/design-system/features/order-ahead-phone.md</code></dd>
+    <dt>Design system</dt><dd>0.3.1 (2026-12-04). <code>tokens.css</code> here is an unchanged copy of the 0.3.1 source below its provenance comment (values unchanged since 0.2.0; 0.3.1 changed comments only); <code>preview.css</code> holds the component styles and uses role tokens only, apart from clearly marked preview chrome (decision 8). <b>Banner announcement markup follows 0.6.2</b> (2026-12-07, components.md §9 "How a banner is announced"); see "Banner announcements (DS 0.6.2)" below. That pass changed markup and notes only: no visual or style change, <code>tokens.css</code> untouched.</dd>
+    <dt>Banner announcements</dt><dd>Banner announcements follow design system 0.6.2 (components.md §9)</dd>
     <dt>How to view</dt><dd>Open any file by double-click; no server or network. Each file shows every state of one screen as a 390 px phone frame (user's 390 × 844 viewport), labelled with its state ID. States that only route elsewhere are dashed note frames linking to the target state.</dd>
     <dt>US conventions (2026-12-07)</dt><dd>Every page is <code>lang="en-US"</code>. Amounts are US dollars, same numbers as before ("$4.60", "+$0.50", "$51.00"; never "US$") (contract A9). Every time is 12-hour <code>en-US</code> ("7:30&#8239;AM", "2:30&#8239;PM"; contract A8 and §3), with a narrow no-break space (U+202F, as <code>Intl.DateTimeFormat('en-US')</code> outputs) between the time and AM/PM, so AM/PM never wraps onto its own line. Copy uses "Canceled" / "Canceling…", "cart", "anymore" and "to continue" word for word from the copy deck; sample menu names "2% milk", "Soy milk" and "Grilled ham and cheese". File names are unchanged (<code>p3-basket.html</code> keeps its name); copy keys, class names and the status data key (<code>cancelled</code>, <code>badge--cancelled</code>) keep their names, as flow "How to read this file" says.</dd>
     <dt>Deviations from spec</dt><dd>None.</dd>
@@ -43,7 +44,7 @@
 
 <section class="pv-section" aria-labelledby="s-07c">
   <h2 id="s-07c">Added for flow 2026-12-07c: refusals that had no copy</h2>
-  <p>No new component, token or style: each state reuses an existing part (flow §10, "Design Systems and UI"). Copy is word for word from copy deck §5.2. Every message is urgent (focus): focus moves to it and the focus reads it (§5.4.2, §6 item 6).</p>
+  <p>No new component, token or style: each state reuses an existing part (flow §10, "Design Systems and UI"). Copy is word for word from copy deck §5.2. Every message is urgent (focus): focus moves to it and the focus reads it (§5.4.2, §6 item 6). Banners are focused per DS 0.6.2: <code>tabindex="-1"</code>, no <code>role</code>, not sent to a live region.</p>
   <table class="pv-table">
     <thead><tr><th scope="col">State</th><th scope="col">Frame</th><th scope="col">Part reused</th><th scope="col">Copy key</th></tr></thead>
     <tbody>
@@ -57,6 +58,23 @@
     </tbody>
   </table>
   <p>P5-13 now also routes <code>invalid</code> to P3-11 or P3-11a (<a href="p5-check-and-pay.html#f-p5-13">p5-check-and-pay.html#f-p5-13</a>).</p>
+</section>
+
+<section class="pv-section" aria-labelledby="s-ds062">
+  <h2 id="s-ds062">Banner announcements (DS 0.6.2)</h2>
+  <p>Every banner is announced once, in one of four ways (components.md §9, "How a banner is announced", 0.6.2), except the one banner flow 2026-12-07e leaves unannounced (P6-N9, last row). A banner never has both <code>tabindex="-1"</code> and a <code>role</code>.</p>
+  <table class="pv-table">
+    <thead><tr><th scope="col">Way</th><th scope="col">Markup</th><th scope="col">Frames in these previews</th></tr></thead>
+    <tbody>
+      <tr><td>Focused</td><td><code>tabindex="-1"</code>; no <code>role</code>, no <code>aria-live</code>, no accessible name. Focus reads it; nothing goes to a live region.</td><td>P3-7, P3-8, P3-9, P3-10, P3-11, P3-11a; P4-6; P5-12 (and P5-13 routes); P6-C4 (and P6-C5); P6-C9; P6-18 (also when reached straight from "Refund this item"); P6-26 (from P6-C6, P2-12, P6-S4); P6-27; P6-28; P6-N4; P6-17 when reached from P2-10 or P6-S4; P6-14 and P6-16 on every route (flow 2026-12-07e; focus after "Close": the "Order {n}" heading)</td></tr>
+      <tr><td>Urgent live</td><td><code>role="alert"</code>; no <code>tabindex</code></td><td>None on the phone</td></tr>
+      <tr><td>Polite live</td><td><code>role="status"</code>; no <code>tabindex</code></td><td>Closed, paused, info, offline and can't-load banners (P0, P1, P2-3, P2-7, P2-11, P3-8/P3-9 page banners, P4-7, P5, P6-0b, P6-N1, P6-S5, P6-C7, P7)</td></tr>
+      <tr><td>Silent</td><td>No <code>role</code>, no <code>tabindex</code>; the app live region announces it</td><td>P6-17 when no picker or swap mode was open; per-item notices inside order status</td></tr>
+      <tr><td>Not announced (first load)</td><td>No <code>role</code>, no <code>tabindex</code>, nothing sent to a live region; read in page order</td><td>P6-N9 (part of the order page's first load after placing; focus after "Close": the "Order {n}" heading; flow 2026-12-07e §5.4.2, §6 item 6)</td></tr>
+    </tbody>
+  </table>
+  <p>Flow 2026-12-07e also says: "Refund this item" in the swap picker (P6-S2) closes the picker straight away and moves focus to that item's "Refunding…" button on P6 (P6-15). Components.md §9 has not caught up with 07e yet; these previews follow the flow.</p>
+  <p><b>Follow-on announcement:</b> after P6-26 (whether from P6-C6, P2-12 or P6-S4), <code>a11y.cancelled</code> is sent politely to the app live region only after focus has moved to the banner, so it is read after the banner.</p>
 </section>
 
 <section class="pv-section" aria-labelledby="s-questions">

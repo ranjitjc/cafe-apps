@@ -21,8 +21,9 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P4 Pickup time: "ASAP" or "Later today" with a time in 15-minute steps.</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07b) §4.5, F1, copy deck §5.1 and §5.2; contract rev 5; spec <code>features/order-ahead-phone.md</code> "P4"</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07d) §4.5, F1, copy deck §5.1 and §5.2; contract rev 5; spec <code>features/order-ahead-phone.md</code> "P4"</dd>
     <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
+    <dt>Banner announcements</dt><dd>Banner announcements follow design system 0.6.2 (components.md §9)</dd>
     <dt>Frames</dt><dd>390 × 844 px phone. The time list is a native <code>&lt;select&gt;</code>, so the phone's own picker opens; the frame shows it closed.</dd>
     <dt>Form</dt><dd>Every frame wraps the choices (fieldset and time select) and "Continue" in one <code>&lt;form&gt;</code>; "Continue" is a primary <code>&lt;button type="submit"&gt;</code>, so the P4-3 and P4-5 checks run on submit (Design Systems decision 2). The form uses <code>display: contents</code> in the preview so the sticky bottom bar keeps its place; Build can structure the layout as it likes as long as the button stays inside the form.</dd>
     <dt>Assumptions</dt><dd>Sample clock: now 10:08&#8239;AM, last pickup 4:30&#8239;PM (30 minutes before a sample 5:00&#8239;PM close, A1 unconfirmed). The select's empty first option has no text (no copy needed). Back action: "Back" (<code>common.back</code>), accessible name "Back to cart".</dd>
@@ -190,7 +191,7 @@
       <div class="phone">
         <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to cart">Back</a></header>
         <div class="page-banners">
-          <div class="banner banner--warning" role="alert" tabindex="-1">
+          <div class="banner banner--warning" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
             <div class="banner__body"><p><span class="num">12:30&#8239;PM</span> isn't available anymore. Choose another pickup time. You haven't been charged.</p></div>
           </div>
@@ -218,7 +219,7 @@
         </form>
       </div>
       <ul class="pv-notes">
-        <li>Warning banner at the top (refused before payment, not charged). Time cleared. <b>Focus</b> to the banner; <b>announce (assertive)</b>.</li>
+        <li>Warning banner at the top (refused before payment, not charged). Time cleared. <b>Focus</b> to the banner (<code>tabindex="-1"</code>, no <code>role</code>); focus reads it; not sent to a live region.</li>
         <li>Then choose, "Continue", and pay again with a new checkout attempt key.</li>
       </ul>
     </article>

@@ -31,8 +31,9 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P6 Order page: the live order. Order card <code>full</code> (money shown) holding the shared order-status component <code>full</code>, <code>audience="customer"</code>. Cancel confirmation and swap picker are separate files: <a href="p6c-cancel-confirmation.html">P6-C</a>, <a href="p6s-swap-picker.html">P6-S</a>.</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07c; P6-27 to P6-29 are the 07c additions, §4.9a) §4.7 to §4.12, §5.4, §6; contract rev 5 §3 and §6; spec <code>features/order-ahead-phone.md</code> "P6"; components.md §7, §8</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07e; 07e focuses P6-14 and P6-16 and leaves P6-N9 unannounced; P6-27 to P6-29 are the 07c additions, §4.9a) §4.7 to §4.12, §5.4, §6; contract rev 5 §3 and §6; spec <code>features/order-ahead-phone.md</code> "P6"; components.md §7, §8</dd>
     <dt>Design system</dt><dd>0.3.1 (2026-12-04); the 2026-12-07c frames were checked against 0.6.0 (2026-12-07) and use only existing parts (Error banner, order card, P6-0c empty state).</dd>
+    <dt>Banner announcements</dt><dd>Banner announcements follow design system 0.6.2 (components.md §9)</dd>
     <dt>Order-status slots</dt><dd>Every order-status block is marked up with <code>data-slot</code> 1 to 8 exactly as components.md §8 (1 badge, 2 reason, 3 description, 4 pickup, 5 ready-by, 6 flags, 7 notices, 8 timestamps), in that reading order. <b>Slot 5</b> (ready-by line) shows only while the status is Received or Being made: it is absent on Ready, Picked up and Canceled, and comes back after Undo of Mark ready (P6-5). Slot 4 (pickup line) shows in every status. <b>Slot 8</b> holds every timestamp the order has ("Placed", "Ready", "Picked up", "Canceled"), in time order, on one line that wraps, <code>--space-3</code> apart; no timestamp appears anywhere else on the card. Tick <label class="pv-toggle"><input type="checkbox" id="pv-slots"> Show order-status slots</label> to outline them for the cross-device check with the tablet designs.</dd>
     <dt>Page order</dt><dd>Page-level outcome banners (one at a time) → order card (header, order status, items, money, actions) → notifications card (P6-N5 to N8) → one-time "saved on this phone" note (P6-N9). To keep frames short, the notifications card is drawn only in P6-1 and the P6-N frames; in a live page it is always present below the order card.</dd>
     <dt>Deviations from the spec</dt><dd>None.</dd>
@@ -147,7 +148,7 @@
             <p>Get a notification when your order is ready.</p>
             <div class="btn-row"><button type="button" class="btn btn--secondary">Turn on notifications</button><button type="button" class="btn btn--quiet">Not now</button></div>
           </section>
-          <div class="banner banner--info" role="status">
+          <div class="banner banner--info">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
             <div class="banner__body"><p>This order is saved on this phone. Open {cafe site} again to find it.</p></div>
             <button type="button" class="btn btn--quiet banner__close" aria-label="Close message"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Close</button>
@@ -158,7 +159,7 @@
         <li><b>Order card full</b>: header ("Order {n}" in <code>--type-display-size</code>, "for {first name}"), order status, items, money ("Paid", "Total {amount}", plain text, never a badge), actions. No primary button on P6; "Cancel order" is secondary and opens P6-C.</li>
         <li><b>Order status slots:</b> 1 badge <code>received</code> (<code>inbox</code> + label) · 3 description · 4 pickup "ASAP" · 5 ready-by "Ready around {time}" (Received and Being made only) · 8 "Placed {time}". Slots 2, 6, 7 empty.</li>
         <li><b>P6-N5</b> notifications offer: flat card, secondary "Turn on notifications" (opens the phone's permission prompt), quiet "Not now". Only where web push is supported.</li>
-        <li><b>P6-N9</b> Info banner, dismissible, shown once after placing. <code>{cafe site}</code> stays a placeholder (CoS Q12).</li>
+        <li><b>P6-N9</b> Info banner, dismissible, shown once after placing. <code>{cafe site}</code> stays a placeholder (CoS Q12). <b>Not announced; read in page order; focus after Close: "Order {n}" heading.</b> No <code>role</code>, no <code>tabindex</code>, nothing sent to a live region, never takes focus: it is part of the order page's first load (phone flow 2026-12-07e §5.4.2 "Not announced", §6 item 6).</li>
         <li><b>Focus</b> starts on "Order 42" after payment. Also the state after B2 undo (P6-3).</li>
       </ul>
     </article>
@@ -528,7 +529,7 @@
       <h3 id="f-p6-14"><span class="pv-id">P6-14</span><span class="pv-id">P6-P2</span> Swapped (success) · Partly refunded</h3>
       <div class="phone">
         <div class="page-banners">
-          <div class="banner banner--success" role="status">
+          <div class="banner banner--success" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>
             <div class="banner__body"><p>Thanks, we'll make Flat white instead.</p></div>
             <button type="button" class="btn btn--quiet banner__close" aria-label="Close message"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Close</button>
@@ -558,7 +559,8 @@
         <li>Page-level <b>Success</b> banner, <b>dismissible</b> with "Close" (accessible name "Close message"), per the flow and spec 0.3.0. Stays until closed, replaced by another outcome, or the customer leaves the order page. Focus after Close: the "Order 42" heading.</li>
         <li>Item row <code>swapped</code>: new item and options, same quantity, tag "Swapped" (<code>arrow-left-right</code>), "Swapped from {old item}". The flag goes because no item is Unavailable.</li>
         <li><b>P6-P2</b> money block: "Partly refunded", "Total {amount}", "Total refunded {amount}" (the $1.00 difference).</li>
-        <li><b>Announce (polite):</b> "Thanks, we'll make Flat white instead."</li>
+        <li><b>Announce: Urgent (focus)</b>, on every route. <b>Focused banner</b>: <code>tabindex="-1"</code>, no <code>role</code>, no <code>aria-live</code>; focus moves to the banner (focus ring) and the focus reads "Thanks, we'll make Flat white instead."; nothing is sent to a live region (phone flow 2026-12-07e §5.4.2 <code>swap.success</code>, §6 item 6). Focus after "Close": the "Order 42" heading.</li>
+        <li><b>Entry routes (flow 2026-12-07e):</b> only C5 accepted, after "Swap for {menu item}" in swap mode (<a href="p2-item-options.html#f-p2-8">P2-8</a> / P2-9, or P6-13). Swap mode always closes on success, so this banner is always the focused variant.</li>
       </ul>
     </article>
 
@@ -586,6 +588,7 @@
       <ul class="pv-notes">
         <li>No confirmation step (CoS Q13). The secondary button shows its loading state with the copy-deck label "Refunding…", width unchanged, repeat taps ignored. The other action in this notice is blocked while the request is in flight: "Choose a swap" is a blocked link (no <code>href</code>, <code>role="link"</code>, <code>aria-disabled="true"</code>, <code>tabindex="0"</code>, name kept) with no written reason (patterns.md §15 exception).</li>
         <li><b>Announce (polite):</b> "Refunding…" once.</li>
+        <li><b>Reached from the swap picker (<a href="p6s-swap-picker.html#f-p6-s2">P6-S2</a>):</b> "Refund this item" closes the picker straight away, and focus lands on this item's "Refunding…" button (the same place as after tapping it on P6). On success, <a href="#f-p6-16">P6-16</a> takes focus (phone flow 2026-12-07e, P6-S2 and P6-15 rows, §6 item 6).</li>
       </ul>
     </article>
 
@@ -594,7 +597,7 @@
       <h3 id="f-p6-16"><span class="pv-id">P6-16</span> Item refunded (customer), not the last item</h3>
       <div class="phone">
         <div class="page-banners">
-          <div class="banner banner--success" role="status">
+          <div class="banner banner--success" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>
             <div class="banner__body"><p>We've refunded $7.60 for Latte.</p></div>
             <button type="button" class="btn btn--quiet banner__close" aria-label="Close message"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>Close</button>
@@ -621,7 +624,8 @@
       </div>
       <ul class="pv-notes">
         <li>Success banner, <b>dismissible</b> (as P6-14). Item row <code>item_refunded</code>: tag "Item refunded" (<code>undo-2</code>), title, options and price in <code>--color-text-muted</code>, no strikethrough. Flag goes; payment "Partly refunded".</li>
-        <li><b>Announce (polite):</b> "We've refunded $7.60 for Latte."</li>
+        <li><b>Announce: Urgent (focus)</b>, on every route. <b>Focused banner</b>: <code>tabindex="-1"</code>, no <code>role</code>, no <code>aria-live</code>; focus moves to the banner (focus ring) and the focus reads "We've refunded $7.60 for Latte."; nothing is sent to a live region (phone flow 2026-12-07e §5.4.2 <code>refund.item_success</code>, §6 item 6). The "Refunding…" button that held focus goes away on success. Focus after "Close": the "Order 42" heading.</li>
+        <li><b>Entry routes (flow 2026-12-07e):</b> C6 accepted after "Refund this item", either on the order page's notice (<a href="#f-p6-15">P6-15</a>) or from the swap picker's no-swaps state (<a href="p6s-swap-picker.html#f-p6-s2">P6-S2</a>, which closes the picker and leads to P6-15). Focused the same way on both routes.</li>
       </ul>
     </article>
 
@@ -630,7 +634,7 @@
       <h3 id="f-p6-17"><span class="pv-id">P6-17</span> Item refunded (system), not the last item</h3>
       <div class="phone">
         <div class="page-banners">
-          <div class="banner banner--info" role="status" tabindex="-1">
+          <div class="banner banner--info">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
             <div class="banner__body"><p>We didn't hear back, so we've refunded $7.60 for Latte.</p></div>
           </div>
@@ -655,8 +659,9 @@
         </div>
       </div>
       <ul class="pv-notes">
-        <li>Info banner (the customer didn't act), not dismissible (the flow gives no Close). Any open swap picker or swap mode closes and focus moves to this banner (P2-10, P6-S4).</li>
-        <li><b>Announce (polite).</b> <b>Push:</b> "We've refunded $7.60 for Latte."</li>
+        <li>Info banner (the customer didn't act), not dismissible (the flow gives no Close).</li>
+        <li><b>Shown here: silent</b> (no picker or swap mode was open): no <code>role</code>, no <code>tabindex</code>; the app's polite live region announces it once (components.md §9, 0.6.2). <b>Push:</b> "We've refunded $7.60 for Latte."</li>
+        <li><b>When reached from <a href="p2-item-options.html#f-p2-10">P2-10</a> or <a href="p6s-swap-picker.html#f-p6-s4">P6-S4</a></b> (an open swap picker or swap mode closes): the banner is shown <b>focused</b> instead, <code>tabindex="-1"</code>, no <code>role</code>; focus moves to it and reads it, and it is not sent to a live region. The mode is chosen when the banner appears and never switched on the same element.</li>
       </ul>
     </article>
 
@@ -665,7 +670,7 @@
       <h3 id="f-p6-18"><span class="pv-id">P6-18</span> Choice crossed with the end of the window</h3>
       <div class="phone">
         <div class="page-banners">
-          <div class="banner banner--error" role="alert" tabindex="-1">
+          <div class="banner banner--error" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
             <div class="banner__body"><p>We've already refunded Latte.</p></div>
           </div>
@@ -690,7 +695,7 @@
         </div>
       </div>
       <ul class="pv-notes">
-        <li>Error banner (the action was refused because the order moved on); no retry. <b>Focus</b> to the banner; shown with the server's current state.</li>
+        <li>Error banner (the action was refused because the order moved on); no retry. <b>Focus</b> to the banner (<code>tabindex="-1"</code>, no <code>role</code>), including when reached straight from "Refund this item"; focus reads it; not sent to a live region. Shown with the server's current state.</li>
       </ul>
     </article>
 
@@ -960,7 +965,7 @@
       <h3 id="f-p6-26"><span class="pv-id">P6-26</span> Customer action lost to a system cancellation</h3>
       <div class="phone">
         <div class="page-banners">
-          <div class="banner banner--error" role="alert" tabindex="-1">
+          <div class="banner banner--error" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
             <div class="banner__body"><p>This order was canceled before your change went through.</p></div>
           </div>
@@ -980,7 +985,7 @@
         </div>
       </div>
       <ul class="pv-notes">
-        <li>Error banner first, <b>focus</b> to it, <b>announce (assertive)</b>; then the Canceled view (P6-23, P6-24 or P6-25). Reached from a refused cancel, swap or refund (P6-C6, P2-12, P6-S4).</li>
+        <li>Error banner first, <b>focus</b> to it (<code>tabindex="-1"</code>, no <code>role</code>); focus reads it; the banner is not sent to a live region. Once focus has moved, <code>a11y.cancelled</code> follows politely in the app live region, so it is read after the banner. Then the Canceled view (P6-23, P6-24 or P6-25). Reached from a refused cancel, swap or refund (P6-C6, P2-12, P6-S4).</li>
       </ul>
     </article>
 
@@ -1002,7 +1007,7 @@
       <h3 id="f-p6-27"><span class="pv-id">P6-27</span> Change didn't go through: no longer fits (swap refused as <code>invalid</code>)</h3>
       <div class="phone phone--viewport">
         <div class="page-banners">
-          <div class="banner banner--error" role="alert" tabindex="-1">
+          <div class="banner banner--error" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
             <div class="banner__body"><p>Sorry, your change didn't go through. Here's your order as it is now.</p></div>
           </div>
@@ -1052,7 +1057,7 @@
       <h3 id="f-p6-28"><span class="pv-id">P6-28</span> Change didn't go through: server error, (b) the same action is still offered (refund)</h3>
       <div class="phone phone--viewport">
         <div class="page-banners">
-          <div class="banner banner--error" role="alert" tabindex="-1">
+          <div class="banner banner--error" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
             <div class="banner__body"><p>Sorry, something went wrong on our side and your change didn't go through. Please try again.</p></div>
           </div>
@@ -1279,7 +1284,7 @@
       <h3 id="f-p6-n4"><span class="pv-id">P6-N4</span> Action result unknown, order now canceled</h3>
       <div class="phone">
         <div class="page-banners">
-          <div class="banner banner--info" role="status">
+          <div class="banner banner--info" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
             <div class="banner__body"><p>Order 42 was canceled: Not made before closing.</p></div>
           </div>
@@ -1300,7 +1305,7 @@
       </div>
       <ul class="pv-notes">
         <li><b>Before reconnect:</b> the button that was tapped ("Refunding…", "Swapping…" or "Canceling…") stays in its loading state; nothing claims success.</li>
-        <li><b>After reconnect, if the order is now Canceled:</b> Info banner "Order {n} was canceled: {customer reason label}." first, then the Canceled view (shown). <b>Otherwise:</b> the unchanged status, with the action offered again if still allowed.</li>
+        <li><b>After reconnect, if the order is now Canceled:</b> Info banner "Order {n} was canceled: {customer reason label}." first, then the Canceled view (shown). <b>Focus to the banner</b> (<code>tabindex="-1"</code>, no <code>role</code>; flow §5.4.2 "Urgent (focus)"); focus reads it; not sent to a live region. <b>Otherwise:</b> the unchanged status, with the action offered again if still allowed.</li>
       </ul>
     </article>
 

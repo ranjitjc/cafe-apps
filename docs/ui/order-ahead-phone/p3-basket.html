@@ -21,8 +21,9 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P3 Your cart (the checkout state before paying), including the landing states after a refusal before payment (R1 to R3, and <code>invalid</code>: P3-11, P3-11a) and a dropped connection. Browser page title in every state, including empty: "Your cart · Kirk's Cafe" (flow §5.5).</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07c; P3-11 and P3-11a are the 07c additions) §4.4, F1, copy deck §5.1 and §5.2, §5.4.2, §6 item 6; contract rev 5; spec <code>features/order-ahead-phone.md</code> "P3"; patterns.md §10</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07d; P3-11 and P3-11a are the 07c additions) §4.4, F1, copy deck §5.1 and §5.2, §5.4.2, §6 item 6; contract rev 5; spec <code>features/order-ahead-phone.md</code> "P3"; patterns.md §10</dd>
     <dt>Design system</dt><dd>0.3.1 (2026-12-04); the 2026-12-07c frames were checked against 0.6.0 (2026-12-07) and use only existing parts (Warning banner, item-row <code>unavailable</code> tag, blocked primary).</dd>
+    <dt>Banner announcements</dt><dd>Banner announcements follow design system 0.6.2 (components.md §9)</dd>
     <dt>Frames</dt><dd>390 × 844 px phone.</dd>
     <dt>Assumptions</dt><dd>Sample cart: 2 x Latte (Regular, Oat milk) $7.60 and 1 x Almond croissant $3.20, total $10.80. Options are listed under the item in caption size. "Change" only navigates (to P2 edit, every one with a real <code>href</code>), so it uses the quiet button "as link"; "Remove" changes the cart, so it is a <code>&lt;button&gt;</code>. Back action: "Back" (<code>common.back</code>), accessible name "Back to menu". Times are 12-hour <code>en-US</code> with a narrow no-break space (U+202F) before AM/PM so it never wraps alone.</dd>
     <dt>Proposed additions</dt><dd>None.</dd>
@@ -165,7 +166,7 @@
       <div class="phone">
         <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
         <div class="page-banners">
-          <div class="banner banner--warning" role="alert" tabindex="-1">
+          <div class="banner banner--warning" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
             <div class="banner__body"><p>We couldn't send your order because the connection dropped. You haven't been charged. Your cart is saved. Please try again.</p></div>
           </div>
@@ -191,7 +192,7 @@
         </div>
       </div>
       <ul class="pv-notes">
-        <li><b>Component:</b> Warning banner at the top (not error: nothing was charged). <b>Focus</b> moves to it (<code>tabindex="-1"</code>, focus ring).</li>
+        <li><b>Component:</b> Warning banner at the top (not error: nothing was charged). <b>Focus</b> moves to it (<code>tabindex="-1"</code>, focus ring, no <code>role</code>); focus reads it; not sent to a live region (components.md §9, focused, 0.6.2).</li>
         <li>"Choose pickup time" keeps their time; P5 then pays with a new key.</li>
       </ul>
     </article>
@@ -208,7 +209,7 @@
           </div>
         </div>
         <div class="app-main">
-          <div class="banner banner--warning" role="alert" tabindex="-1">
+          <div class="banner banner--warning" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
             <div class="banner__body"><p>We're closed. Ordering ahead opens at <span class="num">7:30&#8239;AM</span>. You haven't been charged. Your cart is saved.</p></div>
           </div>
@@ -227,7 +228,7 @@
         </div>
       </div>
       <ul class="pv-notes">
-        <li>Page-level Closed banner (P0-1) plus the R1 Warning banner at the top of the content. <b>Focus</b> to the warning banner. <b>Announce (assertive):</b> refused before payment.</li>
+        <li>Page-level Closed banner (P0-1) plus the R1 Warning banner at the top of the content. <b>Focus</b> to the warning banner (<code>tabindex="-1"</code>, no <code>role</code>): refused before payment; focus reads it; not sent to a live region.</li>
         <li>The cart stays usable; paying stays blocked on P5 (P5-8) until opening.</li>
       </ul>
     </article>
@@ -244,7 +245,7 @@
           </div>
         </div>
         <div class="app-main">
-          <div class="banner banner--warning" role="alert" tabindex="-1">
+          <div class="banner banner--warning" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
             <div class="banner__body"><p>Ordering ahead is paused right now. You haven't been charged. Your cart is saved. Please try again in a few minutes.</p></div>
           </div>
@@ -263,7 +264,7 @@
         </div>
       </div>
       <ul class="pv-notes">
-        <li>Paused banner (P0-2) plus the R2 Warning banner. <b>Focus</b> to the warning banner; <b>announce (assertive)</b>.</li>
+        <li>Paused banner (P0-2) plus the R2 Warning banner. <b>Focus</b> to the warning banner (<code>tabindex="-1"</code>, no <code>role</code>); focus reads it; not sent to a live region.</li>
         <li>"Choose pickup time" still works here; paying stays blocked on P5 (P5-9) until P0-3.</li>
         <li>The two messages repeat some words; both are locked copy (contract R2 and S5) and the flow asks for both, so both show.</li>
       </ul>
@@ -275,7 +276,7 @@
       <div class="phone">
         <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
         <div class="page-banners">
-          <div class="banner banner--warning" role="alert" tabindex="-1">
+          <div class="banner banner--warning" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
             <div class="banner__body"><p>Sorry, Oat milk isn't available anymore. You haven't been charged. Remove it or change it, then try again.</p></div>
           </div>
@@ -308,7 +309,7 @@
       <ul class="pv-notes">
         <li>The banner names the <b>first</b> affected item (here an option, so the option wording); <b>every</b> affected item is tagged (CI-16).</li>
         <li>For a whole menu item the banner reads "Sorry, {menu item} isn't available anymore. You haven't been charged. Remove it or change it, then try again."</li>
-        <li><b>Focus</b> to the banner; <b>announce (assertive)</b>. Primary blocked with its reason.</li>
+        <li><b>Focus</b> to the banner (<code>tabindex="-1"</code>, no <code>role</code>); focus reads it; not sent to a live region. Primary blocked with its reason.</li>
       </ul>
     </article>
 
@@ -318,7 +319,7 @@
       <div class="phone">
         <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
         <div class="page-banners">
-          <div class="banner banner--warning" role="alert" tabindex="-1">
+          <div class="banner banner--warning" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
             <div class="banner__body"><p>Sorry, something in your cart doesn't match our menu anymore. You haven't been charged. Remove it or change it, then try again.</p></div>
           </div>
@@ -357,7 +358,7 @@
         <li><b>Sample, two kinds of mismatch:</b> "Vanilla syrup" is no longer on the menu, so the Latte row gets the tag only (no "{option} isn't available right now." line: that line is only for an option still on the menu and marked unavailable, P3-4). Banana bread is no longer on the menu at all, so its row offers <b>only "Remove"</b>. The croissant matches and is unmarked.</li>
         <li>"Change" opens P2 edit mode with the item's choices where they still exist and defaults elsewhere.</li>
         <li>The banner never names an item (the copy deck says a gone item may have no name the phone can trust); the tags show which items.</li>
-        <li><b>Focus</b> to the banner (<code>tabindex="-1"</code>, focus ring); the focus reads it (urgent, flow §5.4.2). The next "Pay and place order" uses a new key.</li>
+        <li><b>Focus</b> to the banner (<code>tabindex="-1"</code>, focus ring, no <code>role</code>); the focus reads it (urgent, flow §5.4.2); not sent to a live region. The next "Pay and place order" uses a new key.</li>
       </ul>
     </article>
 
@@ -367,7 +368,7 @@
       <div class="phone">
         <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
         <div class="page-banners">
-          <div class="banner banner--warning" role="alert" tabindex="-1">
+          <div class="banner banner--warning" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
             <div class="banner__body"><p>Sorry, we couldn't place your order. You haven't been charged. Your cart is saved. Please try again. If it happens again, talk to us at the counter.</p></div>
           </div>
@@ -395,7 +396,7 @@
       <ul class="pv-notes">
         <li><b>When:</b> the server refused the checkout as <code>invalid</code>, but the phone's menu check finds nothing to mark (for example the phone's menu is out of date). Warning banner at the top (<code>refusal.invalid_unknown</code>); the cart as it was; <b>nothing is marked</b> and "Choose pickup time" works as usual, so the customer can try again.</li>
         <li><b>Empty cart variant:</b> if the cart is empty, the same banner sits above the <a href="#f-p3-3">P3-3</a> empty state ("Your cart is empty." and "Back to menu"), with no sticky bar.</li>
-        <li><b>Focus</b> to the banner (<code>tabindex="-1"</code>, focus ring); the focus reads it (urgent, flow §5.4.2). The next "Pay and place order" uses a new key.</li>
+        <li><b>Focus</b> to the banner (<code>tabindex="-1"</code>, focus ring, no <code>role</code>); the focus reads it (urgent, flow §5.4.2); not sent to a live region. The next "Pay and place order" uses a new key.</li>
       </ul>
     </article>
 

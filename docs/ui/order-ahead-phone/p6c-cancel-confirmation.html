@@ -23,8 +23,9 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P6-C: destructive confirm dialog opened by "Cancel order" on a Received order (<a href="p6-order-page.html#f-p6-1">P6-1</a>).</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07c; P6-C9 is the 07c addition) §4.10, §4.9a, §6 item 6; contract rev 5 §5.2; spec <code>features/order-ahead-phone.md</code> "P6-C"; components.md §10; patterns.md §8</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07d; P6-C9 is the 07c addition) §4.10, §4.9a, §6 item 6; contract rev 5 §5.2; spec <code>features/order-ahead-phone.md</code> "P6-C"; components.md §10; patterns.md §8</dd>
     <dt>Design system</dt><dd>0.3.1 (2026-12-04); P6-C9 was checked against 0.6.0 (2026-12-07) and uses only existing parts (Error banner, order card).</dd>
+    <dt>Banner announcements</dt><dd>Banner announcements follow design system 0.6.2 (components.md §9)</dd>
     <dt>Frames</dt><dd>390 px phone, cropped. The dialog is drawn as <code>role="dialog" aria-modal="true"</code> inside the frame; Build uses native <code>&lt;dialog&gt;</code> with <code>showModal()</code>, focus trapped, Escape = "Keep order", background inert, scrim tap does <b>not</b> close.</dd>
     <dt>Assumptions</dt><dd>The single copy string "Cancel order {n}? We'll refund {amount}." is the dialog title (the dialog has no separate body copy). Sample order 42, $10.80. Times are 12-hour <code>en-US</code> with a narrow no-break space (U+202F) before AM/PM.</dd>
     <dt>Proposed additions</dt><dd>None.</dd>
@@ -98,7 +99,7 @@
       <h3 id="f-p6-c4"><span class="pv-id">P6-C4</span> Too late (barista started while it was open)</h3>
       <div class="phone">
         <div class="page-banners">
-          <div class="banner banner--error" role="alert" tabindex="-1">
+          <div class="banner banner--error" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
             <div class="banner__body"><p>We've already started making your order, so it can't be canceled now. If you need help, talk to us at the counter.</p></div>
           </div>
@@ -117,7 +118,7 @@
         </div>
       </div>
       <ul class="pv-notes">
-        <li>The dialog closes by itself; Error banner on P6; status Being made. <b>Focus</b> to the banner; <b>announce (assertive)</b>. No retry.</li>
+        <li>The dialog closes by itself; Error banner on P6; status Being made. <b>Focus</b> to the banner (<code>tabindex="-1"</code>, no <code>role</code>); focus reads it; not sent to a live region. No retry.</li>
       </ul>
     </article>
 
@@ -133,7 +134,7 @@
     <article class="pv-frame" aria-labelledby="f-p6-c6">
       <h3 id="f-p6-c6"><span class="pv-id">P6-C6</span> System cancellation got there first</h3>
       <div class="pv-transition">
-        <p><b>The dialog closes and P6 shows <a href="p6-order-page.html#f-p6-26">P6-26</a></b>: Error banner "This order was canceled before your change went through." (focus, assertive), then the Canceled view.</p>
+        <p><b>The dialog closes and P6 shows <a href="p6-order-page.html#f-p6-26">P6-26</a></b>: Error banner "This order was canceled before your change went through." (focus), then the Canceled view. Once focus has moved to the banner, <code>a11y.cancelled</code> follows politely in the app live region, so it is read after the banner.</p>
       </div>
     </article>
 
@@ -209,7 +210,7 @@
       <h3 id="f-p6-c9"><span class="pv-id">P6-C9</span> Refused as not valid, server error or order not found (shown: server error, cancel still offered)</h3>
       <div class="phone">
         <div class="page-banners">
-          <div class="banner banner--error" role="alert" tabindex="-1">
+          <div class="banner banner--error" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
             <div class="banner__body"><p>Sorry, something went wrong on our side and your change didn't go through. Please try again.</p></div>
           </div>
@@ -232,7 +233,7 @@
         <li><b>On <code>failed</code>:</b> "Canceling…" stays in the dialog, exactly as <a href="#f-p6-c2">P6-C2</a>, while the order is fetched again. Then the dialog closes and P6 shows the outcome. Shown here: <b><a href="p6-order-page.html#f-p6-28">P6-28</a> (b)</b>, the order is still Received, so "Cancel order" works again and a tap reopens the dialog (<a href="#f-p6-c1">P6-C1</a>) and sends a new request.</li>
         <li><b>Other outcomes:</b> canceled after all → <a href="p6-order-page.html#f-p6-22">P6-22</a> (no failure message); order moved on → <a href="p6-order-page.html#f-p6-28c">P6-28 (c)</a>, the <a href="p6-order-page.html#f-p6-27">P6-27</a> look and message; connection drops before the fetch → <a href="p6-order-page.html#f-p6-n4">P6-N4</a>.</li>
         <li><b>On <code>invalid</code>:</b> the dialog closes and P6 shows <a href="p6-order-page.html#f-p6-27">P6-27</a> ("Sorry, your change didn't go through. Here's your order as it is now.") with the order the refusal carries. <b>On <code>not_found</code>:</b> the dialog closes and P6 shows <a href="p6-order-page.html#f-p6-29">P6-29</a>.</li>
-        <li><b>Focus</b> moves to the message (the banner, or the P6-29 heading), <b>not</b> back to "Cancel order"; the focus reads it (urgent, focus). The title stays "Order 42 · Kirk's Cafe".</li>
+        <li><b>Focus</b> moves to the message (the banner, or the P6-29 heading), <b>not</b> back to "Cancel order"; the focus reads it (urgent, focus; the banner has <code>tabindex="-1"</code> and no <code>role</code>, and is not sent to a live region). The title stays "Order 42 · Kirk's Cafe".</li>
       </ul>
     </article>
 

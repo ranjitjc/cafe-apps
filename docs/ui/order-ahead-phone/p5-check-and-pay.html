@@ -22,8 +22,9 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P5 Check and pay, with checkout states Paying, Checking payment and Payment failed, and the outcomes of a refusal before payment. Checkout states are never shown in the order-status component (patterns.md §10).</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07b; P5-13 routing updated to 2026-12-07c) §4.6, F1, copy deck §5.1 and §5.2; contract rev 5; spec <code>features/order-ahead-phone.md</code> "P5"; patterns.md §2, §10, §15</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07d; P5-13 routing updated in 2026-12-07c) §4.6, F1, copy deck §5.1 and §5.2; contract rev 5; spec <code>features/order-ahead-phone.md</code> "P5"; patterns.md §2, §10, §15</dd>
     <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
+    <dt>Banner announcements</dt><dd>Banner announcements follow design system 0.6.2 (components.md §9)</dd>
     <dt>Frames</dt><dd>390 × 844 px phone.</dd>
     <dt>Assumptions</dt>
     <dd><ul>
@@ -319,7 +320,7 @@
       <div class="phone phone--viewport">
         <header class="app-header"><a class="btn btn--quiet" href="p4-pickup-time.html#f-p4-1" aria-label="Back to pickup time">Back</a></header>
         <div class="app-main">
-          <div class="banner banner--error" role="alert" tabindex="-1">
+          <div class="banner banner--error" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
             <div class="banner__body"><p>Your payment didn't go through. You haven't been charged. Check your details and try again.</p></div>
           </div>
@@ -337,7 +338,7 @@
         </div>
       </div>
       <ul class="pv-notes">
-        <li><b>Component:</b> Error banner (the one checkout error), <code>role="alert"</code>; <b>focus</b> moves to it; <b>announce (assertive)</b>.</li>
+        <li><b>Component:</b> Error banner (the one checkout error), <code>tabindex="-1"</code>, no <code>role</code>; <b>focus</b> moves to it; focus reads it; not sent to a live region (components.md §9, focused, 0.6.2).</li>
         <li>The progress button is replaced by primary "Try again" (new checkout attempt key → P5-4) and secondary as link "Back to cart" (→ P3-6).</li>
         <li>The banner sits at the top of the content so it is read first; the two actions stay in thumb reach.</li>
       </ul>
@@ -349,7 +350,7 @@
       <div class="pv-transition">
         <p><b>Routes away from P5</b>, not charged:</p>
         <p>R1 closed → <a href="p3-basket.html#f-p3-8">P3-8</a> · R2 paused → <a href="p3-basket.html#f-p3-9">P3-9</a> · R3 unavailable → <a href="p3-basket.html#f-p3-10">P3-10</a> · R4 pickup time → <a href="p4-pickup-time.html#f-p4-6">P4-6</a> · <code>invalid</code> (2026-12-07c) → <a href="p3-basket.html#f-p3-11">P3-11</a>, or <a href="p3-basket.html#f-p3-11a">P3-11a</a> if the phone finds nothing to mark.</p>
-        <p>Each lands with a Warning banner, focus on it, announced assertively. The next "Pay and place order" uses a new key.</p>
+        <p>Each lands with a Warning banner and focus on it; focus reads it, and it is not sent to a live region. The next "Pay and place order" uses a new key.</p>
       </div>
     </article>
 

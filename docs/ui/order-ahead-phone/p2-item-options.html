@@ -24,8 +24,9 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P2 Item options. A sub-page with a back action (not a dialog). Swap mode is opened from <a href="p6s-swap-picker.html">P6-S Swap picker</a>.</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07b; P2-13 added from 2026-12-07c) §2.1 Sample menu, §4.3, F1, copy deck §5.2; contract rev 5; spec <code>features/order-ahead-phone.md</code> "P2"</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07e; P2-13 added from 2026-12-07c; P2-9 focus note from 2026-12-07e) §2.1 Sample menu, §4.3, F1, copy deck §5.2; contract rev 5; spec <code>features/order-ahead-phone.md</code> "P2"</dd>
     <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
+    <dt>Banner announcements</dt><dd>Banner markup per 0.6.5 (components.md §9, patterns.md)</dd>
     <dt>Back action</dt><dd>App header, quiet button as link, visible text "Back" (<code>common.back</code>). Accessible name by mode: add mode "Back to menu" (P2-1 to P2-5, P2-7); edit mode "Back to cart" (P2-6); swap mode "Back to swaps" (P2-8, P2-9, P2-11). P2-11 Back goes to the swap picker (P6-S, "Back to swaps"), as F1 says; the phone flow (2026-12-07b) P2-11 row says the same ("Back: P6-S"), so the flow and this design agree, with no correction pending (Phase 4 decision).</dd>
     <dt>Frames</dt><dd>390 × 844 px phone. Option chooser rows are the whole tap target (48 px tall).</dd>
     <dt>Assumptions</dt>
@@ -343,6 +344,7 @@
       <ul class="pv-notes">
         <li>Primary loading state: copy-deck label "Swapping…", same width, repeat taps ignored (§5.7). Keeps focus.</li>
         <li><b>Announce (polite):</b> "Swapping…" once. Result: P6-14 (success), P6-18 / P2-10, or P6-26 / P2-12.</li>
+        <li><b>Focus on success (flow 2026-12-07e, §6 item 6):</b> swap mode closes back to the order page, which shows the P6-14 banner "Thanks, we'll make {new item} instead." Render it, then move focus to it once swap mode has closed. The banner has <code>tabindex="-1"</code> and <b>no <code>role</code></b>; focus reads it once and nothing is sent to a live region (Urgent (focus); design system 0.6.5). After its "Close" (accessible name "Close message"), focus moves to the "Order {n}" heading.</li>
         <li>P6-13 in the inventory is this same state ("See P2-9"), so it is designed here only.</li>
       </ul>
     </article>
@@ -392,7 +394,7 @@
       <h3 id="f-p2-12"><span class="pv-id">P2-12</span> Order canceled meanwhile</h3>
       <div class="pv-transition">
         <p><b>No screen of its own.</b> Swap mode closes back to the order page with the Error banner "This order was canceled before your change went through." and then the Canceled view: <a href="p6-order-page.html#f-p6-26">P6-26</a>.</p>
-        <p><b>Focus:</b> to the error banner. <b>Announce (assertive).</b></p>
+        <p><b>Focus:</b> to the error banner; focus reads it (no <code>role</code>, not sent to a live region). The polite <code>a11y.cancelled</code> follows after focus, as on P6-26.</p>
       </div>
     </article>
 

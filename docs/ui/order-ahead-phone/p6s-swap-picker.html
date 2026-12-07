@@ -19,8 +19,9 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P6-S: a sub-page (not a dialog) opened by "Choose a swap" in a swap-or-refund notice. Choosing a row opens <a href="p2-item-options.html#f-p2-8">P2-8</a> (swap mode).</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07b) §4.8 (P6-S1 to S5), F1, F36, copy deck §5.2; contract rev 5; P6-S5 copy keys <code>conn.offline</code>, <code>blocked.swap_offline</code>, <code>blocked.refund_offline</code>, <code>countdown.offline</code>, <code>countdown.offline_ended</code>; spec <code>features/order-ahead-phone.md</code> "P6-S" (including row P6-S5, 0.3.1); patterns.md §11, §15 ("A blocked list"), §10 (connection); components.md §1 "A blocked link", §6 "Navigation row that can't be used".</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07e; 07e sets focus after "Refund this item" in P6-S2) §4.8 (P6-S1 to S5), F1, F36, copy deck §5.2; contract rev 5; P6-S5 copy keys <code>conn.offline</code>, <code>blocked.swap_offline</code>, <code>blocked.refund_offline</code>, <code>countdown.offline</code>, <code>countdown.offline_ended</code>; spec <code>features/order-ahead-phone.md</code> "P6-S" (including row P6-S5, 0.3.1); patterns.md §11, §15 ("A blocked list"), §10 (connection); components.md §1 "A blocked link", §6 "Navigation row that can't be used".</dd>
     <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
+    <dt>Banner announcements</dt><dd>Banner announcements follow design system 0.6.2 (components.md §9)</dd>
     <dt>Frames</dt><dd>390 × 844 px phone.</dd>
     <dt>Assumptions</dt><dd>Sample: swapping 2 x Latte paid at $3.80 each. Listed: available menu items whose lowest unit price is $3.80 or less, each with its price ("from {amount}" when options change the price, as on P1). Unavailable menu items and the unavailable item itself aren't listed. Back action: "Back" (<code>common.back</code>), accessible name "Back to Order {n}" (here "Back to Order 42").
       <br><b>P6-S5:</b> sample last updated 10:16&#8239;AM (12-hour <code>en-US</code>, narrow no-break space before AM/PM). Blocked rows and reason placement follow Design Systems' 0.3.1 decisions (components.md §6; patterns.md §15), no longer assumptions.</dd>
@@ -80,6 +81,7 @@
       </div>
       <ul class="pv-notes">
         <li>Empty state with the refund choice right there: secondary "Refund this item" (accessible name "Refund this item, {item}", here "Refund this item, Latte": it starts with the visible text, WCAG 2.5.3, QA #1). Tapping it returns to P6 in P6-15 ("Refunding…").</li>
+        <li><b>Focus (flow 2026-12-07e):</b> "Refund this item" closes the picker straight away and moves focus to that item's "Refunding…" button on P6 (<a href="p6-order-page.html#f-p6-15">P6-15</a>). On success, the P6-16 banner takes focus (<a href="p6-order-page.html#f-p6-16">P6-16</a>).</li>
       </ul>
     </article>
 

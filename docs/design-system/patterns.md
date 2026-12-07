@@ -1,6 +1,6 @@
 # Patterns
 
-Version 0.6.1. Recurring combinations of [components](./components.md) for order-ahead. Tokens from [`tokens.css`](./tokens.css); foundations in [`README.md`](./README.md). Patterns say which parts to use and how; they don't lay out screens (UI) or write copy (UX; fixed wording comes from the order contract and the UX copy decks, quoted exactly).
+Version 0.6.5. Recurring combinations of [components](./components.md) for order-ahead. Tokens from [`tokens.css`](./tokens.css); foundations in [`README.md`](./README.md). Patterns say which parts to use and how; they don't lay out screens (UI) or write copy (UX; fixed wording comes from the order contract and the UX copy decks, quoted exactly).
 
 1. [Page layouts](#1-page-layouts)
 2. [Forms and validation](#2-forms-and-validation)
@@ -115,14 +115,14 @@ For: an empty cart (P3-3), nothing available on the menu (P1-6), no orders (T1-3
 | --- | --- | --- |
 | A field is wrong | Under the field | Field error ([text input](./components.md#2-text-input), [option chooser](./components.md#3-option-chooser)) |
 | Payment failed | Page-level on P5 | Error banner with the contract message, "Try again" (primary) and "Back to cart" (secondary) |
-| An action was refused because the order moved on (contract §5.8; too-late cancel §5.2; already refunded §5.1) | Phone: page-level on the order page, focus to it. Tablet: inline for the order, on its card and in T2 ([order card](./components.md#7-order-card) "Action refused"; focus stays where it was, [§18](#18-tablet-message-strip)) or page-level, focus to it, when the card has left the board | Error banner with the exact message; the screen shows the server's current state at the same time; no retry (the action is no longer allowed) |
+| An action was refused because the order moved on (contract §5.8; too-late cancel §5.2; already refunded §5.1) | Phone: page-level on the order page, focus to it. Tablet: inline for the order, on its card and in T2 ([order card](./components.md#7-order-card) "Action refused"; focus stays where it was, [§18](#18-tablet-message-strip)) or page-level, focus to it, when the card has left the board (OC-34's late result: focused only if focus was still on that card, else `role="alert"`; [§18](#18-tablet-message-strip), 0.6.4) | Error banner with the exact message; the screen shows the server's current state at the same time; no retry (the action is no longer allowed) |
 | An action failed (server error, tablet) | Inline in the order card, dialog or Menu screen | Error banner with the copy deck message and "Try again" (secondary) |
 | Can't load a screen, connected (P6-0b, T5-2) | Content area | Error banner with "Try again"; keep whatever was already on screen; `role="status"` (a load failure is not the result of an action, even when the person opened the screen) |
 | Can't load, offline on first load (P1-7, P6-0a, T1 Error first load offline) | Content area | Offline banner (no "Last updated"); retries automatically |
 | Server unreachable (contract §5.5), including the menu's first load (P1-8) | Page-level (P0-6), or in the content area on a first load (P1-8, with "Try again") | Offline banner with `conn.server_unreachable` "We can't take orders right now. Please try again in a few minutes." |
 
 - Errors never use color alone: icon, message and edge.
-- `role="alert"` only when the error follows the person's own action; otherwise `role="status"`.
+- **Announced once, one way** (components.md §9, "How a banner is announced", 0.6.2). If focus moves to the error banner, it has **no `role`** and `tabindex="-1"`: focus reads it, and nothing is sent to a live region. If focus doesn't move, it announces itself: `role="alert"` when the error follows the person's own action, otherwise `role="status"`. Never `role="alert"` and focus together.
 - Never show success that wasn't confirmed by the server (contract §5.5).
 
 ---
@@ -133,8 +133,8 @@ For: an empty cart (P3-3), nothing available on the menu (P1-6), no orders (T1-3
 
 | Message (exact) | Where | Tone |
 | --- | --- | --- |
-| "Thanks, we'll make {new item} instead." | Phone order page, page-level | Success, **dismissible** with "Close" (accessible name "Close message"); stays until closed, replaced by another outcome, or the person leaves the page (phone P6-14) |
-| "We've refunded {amount} for {item}." | Phone order page, page-level | Success, dismissible (as above; P6-16) |
+| "Thanks, we'll make {new item} instead." | Phone order page, page-level | Success, **dismissible** with "Close" (accessible name "Close message"); stays until closed, replaced by another outcome, or the person leaves the page (phone P6-14). A **focused** banner on every route (no `role`, `tabindex="-1"`, nothing sent to a live region; components.md §9; phone flow 2026-12-07e, 0.6.5); after "Close", focus to the "Order {n}" heading |
+| "We've refunded {amount} for {item}." | Phone order page, page-level | Success, dismissible, focused (as above; P6-16) |
 | "We didn't hear back, so we've refunded {amount} for {item}." | Phone order page | Info (the customer didn't act) |
 | "Order {n} was canceled: {customer reason label}." | Phone order page, after reconnect, then the Canceled view | Info |
 | "{quantity} x {menu item} added to your cart." / "{menu item} removed from your cart." | Phone P1 / P3 | No banner: the visible change plus a polite live-region announcement |
@@ -170,7 +170,7 @@ For: the barista's 10-second undo after "Start making" and "Mark ready" (contrac
 | Mark unavailable from the Menu screen (tablet T6) | Secondary "Mark unavailable" on a menu entry row | Primary "Mark unavailable" | Secondary "Keep available" | Confirm |
 
 - While confirming: confirm button loading; dismiss blocked.
-- Overtaken (B1 while the cancel confirm is open, C4, a system cancellation): close the dialog and show the message in an error banner on the screen beneath; focus to it. **Tablet T3 overtaken (T3-6, order now Ready or Canceled):** the dialog closes and the refusal is an inline order message in T2, above the actions; focus returns to the item's "Mark unavailable" that opened T3, or, if it's gone, follows the fallback in [§18](#18-tablet-message-strip) "Inline order messages" (0.6.1, tablet flow §2.15).
+- Overtaken (B1 while the cancel confirm is open, C4, a system cancellation): close the dialog and show the message in an error banner on the screen beneath; focus to it (a focused banner: no `role`, `tabindex="-1"`; components.md §9, 0.6.2). **Tablet T3 overtaken (T3-6, order now Ready or Canceled):** the dialog closes and the refusal is an inline order message in T2, above the actions; focus returns to the item's "Mark unavailable" that opened T3, or, if it's gone, follows the fallback in [§18](#18-tablet-message-strip) "Inline order messages" (0.6.1, tablet flow §2.15).
 - Offline while open (P6-C7): confirm blocked with its reason; dismiss still works.
 - "Make available" has no confirm: one tap, loading state, result toast (tablet flow §2.11).
 - Server error while confirming (T3-5, T6-5): the dialog stays; inline error banner with "Try again"; the confirm stays and does the same (components.md §10, "Error").
@@ -223,6 +223,8 @@ Checkout states are not orders and **never appear in the order-status component*
 | Paid just before a pause or change (P5-14) | P6 | Order page as normal; an item that became unavailable goes through [timed choice](#11-timed-choice-swap-or-refund) | — |
 
 Why warning, not error, for R1 to R4 and the dropped connection: nothing was charged and the customer only needs to change something or wait. Payment failed is the one checkout error.
+
+"Focus to the banner; urgent" in this table means a **focused** banner (components.md §9, 0.6.2): no `role`, `tabindex="-1"`, focus reads it; it is not also `role="alert"` and is not sent to the assertive live region (phone flow §5.4 rule 3). The same applies to "invalid" refusals P3-11 and P3-11a (phone flow 2026-12-07c), which follow R3's shape.
 
 ---
 
@@ -297,6 +299,8 @@ The tablet flow (§2.5 rules 3 and 4) asks for **two distinct sounds**: one for 
 
 Countdowns are never announced per tick. Each change is announced once.
 
+**A message that takes focus is not announced** (0.6.2): focus reads it. It has no live role and is not sent to either app region (components.md §9, "How a banner is announced"; phone flow §5.4 rule 3). An announcement that follows it (phone `a11y.cancelled` after P6-26 and P6-C6) is sent only after focus has moved.
+
 ---
 
 ## 14. Lists of orders
@@ -367,7 +371,7 @@ The tablet flow's "message strip" (T1f) is **not a separate component**: each me
 | The same message after **T6** (T6-4, on the Menu screen) | Toast, message only (the row's own "Make available" is on screen and has focus; components.md §11) | Bottom right | After `--toast-duration` |
 | "{menu item} is available again." / "{option} is available again." | Toast, message only | Bottom right | After `--toast-duration` |
 | "Order {n} moved to Finished today." | Toast, message only | Bottom right | After `--toast-duration` |
-| "Order {n} changed before your tap went through. It's now {status}." (with the `blocked.mark_ready` second line on OC-48) | Error banner | Inline for the order (below) if its card is still on the board; else page-level under the header (OC-31) | Inline: see "Inline order messages" below. Page-level: on the barista's next action anywhere |
+| "Order {n} changed before your tap went through. It's now {status}." (with the `blocked.mark_ready` second line on OC-48) | Error banner | Inline for the order (below) if its card is still on the board; else page-level under the header (OC-31; OC-34, whose mode is chosen when it appears, below) | Inline: see "Inline order messages" below. Page-level: on the barista's next action anywhere |
 | "Too late to undo. Order {n} is {status}." | Error banner | Inline for the order (below) | See "Inline order messages" below |
 | "Couldn't update Order {n}. Try again." with "Try again" | Error banner with secondary "Try again" | Inline for the order (below) | See "Inline order messages" below |
 | "Couldn't update the menu. Try again." with "Try again" | Error banner with secondary "Try again" | Inline on the Menu screen (or in T6) | On "Try again" success, or when the barista leaves T5 (or closes T6) |
@@ -383,7 +387,27 @@ The tablet flow's "message strip" (T1f) is **not a separate component**: each me
 - **Clears when** the barista's next action **on that order**, on the card or in T2, succeeds (or is refused quietly as a duplicate). An action that is refused or fails replaces it with the new message instead. It stays in place while that action is in progress.
 - **Also clears when** the order changes on its own so the message is **no longer true** (for example its `{status}` is no longer the one named, or "Mark ready" is no longer blocked on OC-48), with no announcement of its own; and on a **reload**.
 - **Doesn't clear on:** opening or closing T2, opening T3 then "Keep item", going to T4 or T5 and back, expanding Later today, an action on **another** order, menu actions, a tap on a blocked (`aria-disabled`) control, going offline and reconnecting by itself, or a **timer**.
-- **Focus:** never moved to an inline message; its `role="alert"` announces it once. Focus **stays on the control the barista tapped** while it is still on screen, usable or `aria-disabled` with its blocked reason (for T3-6 that control is the item's "Mark unavailable" in T2 that opened T3). If that control is **gone**, focus goes to the order's main action now shown in the same card or T2; if the order has no action left, to the card's "Order {n}" open link on T1, or the T2 `<h1>` (`tabindex="-1"`, §1). Only the **page-level** message (card has left the board, OC-31) receives focus, made focusable with `tabindex="-1"`. A message appearing or clearing never moves focus or the scroll position otherwise.
+- **Focus:** never moved to an inline message; its `role="alert"` announces it once. Focus **stays on the control the barista tapped** while it is still on screen, usable or `aria-disabled` with its blocked reason (for T3-6 that control is the item's "Mark unavailable" in T2 that opened T3). If that control is **gone**, focus goes to the **order's main action** in the same card or T2: the first of these the order shows (tablet flow §2.15 focus rule 2, 2026-12-07d; 0.6.3):
+  1. its primary [button](./components.md#1-button) ("Start making", "Mark ready", "Mark picked up") if it can be used;
+  2. "Got it", whenever the order shows it (secondary, but chosen before a blocked primary);
+  3. its primary button shown blocked (`aria-disabled`, described by its blocked reason; it stays focusable, [§15](#15-blocked-controls));
+  4. any other action left for the order, the first in reading order ("Add 5 min" on the card, another item's "Mark unavailable" in T2);
+  5. if the order has no action left: the card's "Order {n}" open link on T1, or the T2 `<h1>` (`tabindex="-1"`, §1).
+
+  Offline doesn't change the choice (blocked controls stay focusable). This applies only while the card is still on the board, or in T2; if the action took the card off the board, the "card leaves the board" rule below applies instead. Only the **page-level** message (card has left the board: OC-31, and OC-34 when focus rule 3 applies, below) receives focus, made focusable with `tabindex="-1"`; because focus reads it, it has **no `role`** (not `role="alert"`), so it is read once (components.md §9, "Focused", 0.6.2). A message appearing or clearing never moves focus or the scroll position otherwise.
+- **OC-34 page-level message: its mode is decided when it appears (0.6.4; components.md §9, "Never switch modes on the same element"; tablet flow OC-34).** When a result fetched after a reconnect refuses an action on an order that has already left the board, the page-level message is rendered in one of two modes, chosen at the moment it is shown, and never switched afterwards:
+  - **Focused**, when focus rule 3 moves focus to it (focus was still on that order's card when the result arrived; tablet flow OC-34): `tabindex="-1"`, **no `role`**, standard focus ring; insert, then focus it in the next frame; focus reads it; nothing sent to the live region. Same markup as OC-31.
+  - **Urgent live**, when focus is **not** moved (the late result arrives while the barista has moved focus elsewhere, so focus stays there): `role="alert"`, **no `tabindex`**, never focused; the alert announces it once. The `role="alert"` container is in the page before its text is set (components.md §9, "Live banners are in the page before their content").
+
+  Either way it looks the same (page-level Error banner under the header) and clears the same way as OC-31 (the barista's next action anywhere). A later message replacing it is a new element in its own mode.
+- **When a card leaves the board while focus is in it** (tablet flow §2.15 **focus rule 5**, 2026-12-07e; 0.6.3; the flow has the full rule). If focus is on the card or a control in it when the order leaves T1, and there is no page-level message (OC-31 takes focus instead), focus moves to the first of these **still on T1**:
+  1. the **next card in the same group** (the card that now follows the removed card's place, in the group's sort order);
+  2. the **previous card** in that group, if the removed card was the last;
+  3. that **group's heading** (`<h2>`; an empty status group keeps it, [§3](#3-empty-state), T1-9), or for Later today its show and hide [button](./components.md#1-button) ([§16](#16-collapsible-group)); if Later today is no longer rendered (T1c-3), go on to step 4;
+  4. the **list heading**, the T1 `<h1>` "Orders" (for example when the board now shows T1-3 or T1-4).
+
+  On a card, focus lands on its "Order {n}" open link ([order card](./components.md#7-order-card), "Open link"), so the order is named. A heading that takes focus this way gets `tabindex="-1"` (out of the tab order) and the standard focus ring (`--color-focus`, `--focus-ring-width`, `--focus-ring-offset`); the show and hide button is already focusable. The move scrolls the target into view clear of the sticky header ([§1](#1-page-layouts), "Sticky parts and focus"). It applies whatever took the card off: "Mark picked up" (OC-18), "Got it" on a Canceled order (OC-23), a "Try again" that completes either, the closing sweep (OC-29, OC-30) or the state fetched after a reconnect (OC-34), including when that action also cleared the card's inline message (the message leaving with its card is not "a message clearing"). If focus wasn't in the card, it stays where it is. Announcements are the flow's, unchanged by this rule.
+  - **In T2:** the order leaving the board doesn't close T2; T2 shows the final state, read-only, with focus on the T2 `<h1>` (main-action step 5 above). When the barista then taps "Close", focus on T1 goes where this rule would have sent it, from the place the card had.
 
 ---
 
