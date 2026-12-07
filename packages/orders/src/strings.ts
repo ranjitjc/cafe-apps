@@ -228,6 +228,21 @@ export const phoneCopy = {
   // §5.2 push notification title (rev 2026-12-05b, §4.15 PN-1): the title of every push; the body
   // is the locked push.* text. The server sends it filled in the payload (apps/server push.ts).
   'push.title': 'Order {n}',
+  // §5.2 app name (rev 2026-12-05c): manifest name / short_name, apple-mobile-web-app-title, <title>.
+  'app.name': "Kirk's Cafe",
+  'app.short_name': "Kirk's Cafe",
+  'app.title': "Kirk's Cafe",
+  // §5.5 Page titles (rev 2026-12-05d): "{screen title} · {app title}", set on every screen change.
+  'title.format': '{screen title} · {app title}',
+  'title.menu': 'Menu',
+  'title.item': '{menu item}',
+  'title.item_swap': 'Swap for {menu item}',
+  'title.basket': 'Your basket',
+  'title.pickup': 'Pickup time',
+  'title.pay': 'Check and pay',
+  'title.order': 'Order {n}',
+  'title.order_unknown': 'Your order',
+  'title.swap': 'Choose a swap for {item}',
 
   // §5.4.1 Screen-reader announcements (rev 2026-12-05a). Priority and usage rules:
   // phoneAnnouncements and ANNOUNCEMENT_RULES below.

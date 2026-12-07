@@ -78,6 +78,36 @@ describe('copy is word for word from the UX copy decks', () => {
     expect(phoneText('push.title', { n: 42 })).toBe('Order 42');
   });
 
+  it('phone app name and page titles are the deck rows word for word (phone §5.2, §5.5, rev 2026-12-05d)', () => {
+    expect(phoneFlow).toContain('| Phase 5, 2026-12-05d |');
+    expect(phoneFlow).toContain(`| app.name | Web app manifest \`name\``);
+    expect(phoneFlow).toMatch(/\| app\.name \| [^|]+\| Kirk's Cafe \|/);
+    expect(phoneFlow).toMatch(/\| app\.short_name \| [^|]+\| Kirk's Cafe \|/);
+    expect(phoneFlow).toMatch(/\| app\.title \| [^|]+\| Kirk's Cafe \|/);
+    expect(phoneFlow).toContain(`| title.format | ${phoneCopy['title.format']} |`);
+    const rows: [string, string][] = [
+      ['title.menu', 'Menu'],
+      ['title.item', '{menu item}'],
+      ['title.item_swap', 'Swap for {menu item}'],
+      ['title.basket', 'Your basket'],
+      ['title.pickup', 'Pickup time'],
+      ['title.pay', 'Check and pay'],
+      ['title.order', 'Order {n}'],
+      ['title.order_unknown', 'Your order'],
+      ['title.swap', 'Choose a swap for {item}'],
+    ];
+    for (const [key, text] of rows) {
+      expect(phoneCopy[key as keyof typeof phoneCopy]).toBe(text);
+      expect(phoneFlow).toMatch(new RegExp(`\\| ${key.replace('.', '\\.')} \\| ${text.replace(/[{}]/g, '\\$&')} \\|`));
+    }
+    expect(
+      phoneText('title.format', {
+        'screen title': phoneText('title.order', { n: 42 }),
+        'app title': phoneCopy['app.title'],
+      }),
+    ).toBe("Order 42 · Kirk's Cafe");
+  });
+
   it('the shared labels match the contract (§6)', () => {
     for (const s of ORDER_STATUSES) expect(contract).toContain(`| ${statusLabel(s)} |`);
     for (const r of CANCELLATION_REASONS) {
