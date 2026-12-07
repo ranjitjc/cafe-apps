@@ -256,7 +256,7 @@ No visual comparison with the designs was possible in this step: there are no sc
 | 6 | Should "Just in" / "Time to start" survive a tablet reload? Ground rule 4 stores only "Got it" on the server. | UX | **Resolved (tablet 2026-12-05a, §2.5 rule 8, TA9):** kept in the tablet's browser storage for today, restored silently after a reload; no record means no arrival or start-by cues. Helper `cues.ts` (§10.2). The earlier plan to mark every unseen Received order "Just in" is dropped. |
 | 7 | A Mark ready that crosses with B6/B8 is refused with the general refusal, which reads "It's now Being made." (the status didn't change; an item did). | UX | **Resolved (tablet 2026-12-05a, §2.15, OC-48):** `refusal.barista` then `blocked.mark_ready` as a second line; the refusal carries `blocked: 'mark_ready'` (§10.3). |
 | 8 | Proposals applied as defaults: OQ 1, 2, 5, 6, 8, 9, 10, 11, 12, 13, 15 (contract still labels them proposals). OQ 3 follows the tablet flow (B6 applied as B8). | Chief of Staff / UX | All values in `OrdersConfig`, one place to change. |
-| 9 | Opening hours (A1), currency (A9), time zone (A8) are placeholders: 07:30 to 17:00, GBP, Europe/London (`.env.example` currently has an uncommitted local edit to `United States/New_York`, which is not an IANA zone name; see §10.6). | Chief of Staff (owner) | Env `CAFE_OPENS`, `CAFE_CLOSES`, `CAFE_TIME_ZONE`; currency in `formatMoney`. |
+| 9 | Opening hours (A1) and currency (A9) are placeholders: 07:30 to 17:00, GBP. Time zone (A8) confirmed by the user on 2026-12-07: the cafe is in New York, `America/New_York` (default in `OrdersConfig` and `.env.example`). | Chief of Staff (owner) | Env `CAFE_OPENS`, `CAFE_CLOSES`, `CAFE_TIME_ZONE`; currency in `formatMoney`. |
 | 10 | `node:sqlite` is experimental in Node 22 (one warning at start). | Build (step 2) | Used; all SQL is in `apps/server/src/store.ts`. |
 | 11 | No screens yet, so no comparison with `docs/ui/`. | Build (steps 3, 4) | Shell placeholders marked `TODO(phase5-step3)`. |
 
@@ -293,7 +293,7 @@ Reset all data: stop the server and delete `apps/server/data/orders.db*` (gitign
 | `PORT` | `8787` | HTTP and WebSocket port. |
 | `HOST` | `127.0.0.1` | This computer only. `0.0.0.0` also serves the local network (phones and tablets on the same Wi-Fi; set the apps' `VITE_SYNC_URL` to `ws://<computer's IP>:8787/ws`). |
 | `DATABASE_PATH` | `apps/server/data/orders.db` | SQLite file. A relative path is read from the repo root. `:memory:` for a throwaway run. |
-| `CAFE_TIME_ZONE` | `Europe/London` | Cafe time zone (A8, placeholder). |
+| `CAFE_TIME_ZONE` | `America/New_York` | Cafe time zone, IANA name (A8; confirmed by the user 2026-12-07). |
 | `CAFE_OPENS` / `CAFE_CLOSES` | `07:30` / `17:00` | Opening hours (A1, placeholders). Ordering ends 30 min before closing (OQ 15); the closing sweep runs at closing. |
 | `DEV_TOOLS` | off | `1` accepts `dev` messages (§9.7) and applies the stored dev clock offset. Leave off outside local development. |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | empty | Web push. Push is on only when all three are set (§9.8). Never commit real keys. |
@@ -559,5 +559,5 @@ Already correct in step 2; now covered explicitly. `closingSweep` sets `changesT
 
 ### 10.7 Open items
 
-- `.env.example` has an uncommitted local change `CAFE_TIME_ZONE=United States/New_York`, not made by Build and not committed. It is not an IANA time zone name (`America/New_York` is), so a `.env` copied from it would give the server an invalid zone. Owner: Chief of Staff (the user). Build's default: leave the committed `Europe/London` placeholder until the owner confirms (A8).
+- Resolved 2026-12-07: the user confirmed the cafe is in New York. `CAFE_TIME_ZONE` is `America/New_York` in `.env.example` and as the `OrdersConfig` default (replacing the `Europe/London` placeholder and the invalid local edit `United States/New_York`).
 - Design system 0.4.0 (phone app icon, manifest, notification icons) is not in `@kirks/design-system`; it is step 3 phone-app work.

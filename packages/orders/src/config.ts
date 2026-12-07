@@ -45,7 +45,7 @@ export interface OrdersConfig {
 const MIN = 60_000;
 
 export const defaultConfig: OrdersConfig = {
-  timeZone: 'Europe/London',
+  timeZone: 'America/New_York',
   openingHours: { open: '07:30', close: '17:00' },
   orderingEndsBeforeCloseMs: 30 * MIN,
   prepMs: 10 * MIN,
