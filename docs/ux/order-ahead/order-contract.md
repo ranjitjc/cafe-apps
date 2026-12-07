@@ -1,6 +1,6 @@
 # Order-ahead order contract
 
-**Status:** Revision 4, awaiting Checkpoint 2 sign-off.
+**Status:** Revision 5 (2026-12-07: US English wording and 12-hour times, approved by the user; wording and format only; no status, transition, flag, reason or behavior changed). Previous status line: "Revision 4, awaiting Checkpoint 2 sign-off."
 **Applies to:** customer phone app (`order-ahead-phone`), counter tablet app (`order-ahead-tablet`), the order server (`apps/server/`) and the shared orders package (`packages/orders/`).
 **Source brief:** [docs/briefs/order-ahead.md](../../briefs/order-ahead.md) (approved 2026-12-03).
 **Terms:** every bold term follows [glossary.md](./glossary.md) exactly.
@@ -25,6 +25,33 @@ Labels in this document:
 - **Revision 4, Checkpoint 2 fixes:** on ASAP orders the time-added line replaces "Ready around {time}" (§3); the countdown keeps counting locally while offline (§5.1, §5.5); late-Undo refusal (§5.8); quantity and first-name limits enforced by the server, with no customer message (§3); stale citation removed (§2.5).
 - **Revision 4, QA gaps:** the countdown reaching zero while offline shows "Time's up" on both apps (§5.1); late-Undo refusal limited to Undo after the window, with other refused Undos using the general message (§5.8); limit guard G1 listed after R1 to R4 (§5.6).
 - **Revision 4, Phase 4 clarification (2026-12-04):** the ready-by line ("Ready around {time}" on ASAP orders, or the time-added line) shows only while the status is Received or Being made, on both apps. It is dropped on Ready, Picked up and Cancelled, and comes back if an Undo of Mark ready returns the order to Being made. The pickup line ("ASAP" or "Pickup at {time}") is unchanged and shows in every status (§3). Also (QA Checkpoint 4, Q1 / #3): "Total refunded {amount}" counts a refund that is still **Refund in progress**, so both apps show the line while a refund is in progress, with {amount} as it will be once confirmed; S7 then changes only the payment state (§3). No status, transition, wording, flag, reason or glossary term changed.
+- **Revision 4, Phase 5 clarification (2026-12-05):** when the closing sweep cancels an order that still has a change waiting for "Got it" (for example an unacknowledged swap or item refund), the sweep also clears that change on the server, so it no longer needs "Got it" and a tablet reload doesn't bring it back. This applies §5.4 ("no 'Got it'" for swept orders) alongside ground rule 4. Orders already Cancelled before closing (C3, or all items unavailable) are not swept and still need "Got it" (§5.4). No status, transition, wording, flag, reason or glossary term changed.
+- **Revision 4, Phase 5 currency note (2026-12-07):** Assumption A9 confirmed by the user: Kirk's Cafe is in New York, so the cafe's one currency is US dollars and `{amount}` is shown as, for example, "$4.60" (format in the phone flow, "How to read this file", revision 2026-12-07a). This contract had no "£" in its text or examples, so no wording changed; only A9's "How to validate" cell records the confirmation. A8 (time format) and A10 (spelling) are unchanged and under review. No status, transition, wording, flag, reason or glossary term changed.
+- **Revision 5 (2026-12-07): US English and 12-hour times.** Approved by the user through the Chief of Staff ("go ahead all apply recommended US changes"; Kirk's Cafe is in New York). Wording and format only: no status, transition, flag, reason, item state, owner, timer or behavior changed, and no data key changed.
+  - **Locked strings changed (old → new):**
+    1. Status label, both apps (§2, §6): "Cancelled" → "Canceled".
+    2. Customer reason label, `customer` (§2.3, §6): "Cancelled by you" → "Canceled by you".
+    3. Barista reason label, `customer` (§2.3, §6): "Cancelled by customer" → "Canceled by customer".
+    4. Customer description, `customer` (C3, §6): "You cancelled this order. We've refunded {amount}." → "You canceled this order. We've refunded {amount}."
+    5. Timestamp (§3): "Cancelled {time}" → "Canceled {time}".
+    6. Too-late message (§5.2): "We've already started making your order, so it can't be cancelled now. If you need help, talk to us at the counter." → "We've already started making your order, so it can't be canceled now. If you need help, talk to us at the counter."
+    7. System-cancellation conflict (§5.8): "This order was cancelled before your change went through." → "This order was canceled before your change went through."
+    8. Action sent before dropping (§5.5) and closing-sweep push (S4, §6): "Order {n} was cancelled: {customer reason label}." → "Order {n} was canceled: {customer reason label}."
+    9. Last-item push (S1, §6): "Order {n} was cancelled: All items unavailable." → "Order {n} was canceled: All items unavailable."
+    10. Barista refusal example (§5.8): "It's now Cancelled." → "It's now Canceled." (the template "Order {n} changed before your tap went through. It's now {status}." is unchanged; {status} now renders "Canceled").
+    11. R1 (§5.6): "We're closed. Ordering ahead opens at {time}. You haven't been charged. Your basket is saved." → "We're closed. Ordering ahead opens at {time}. You haven't been charged. Your cart is saved."
+    12. R2 (§5.6): "Ordering ahead is paused right now. You haven't been charged. Your basket is saved. Please try again in a few minutes." → "Ordering ahead is paused right now. You haven't been charged. Your cart is saved. Please try again in a few minutes."
+    13. R3, menu item (§5.6): "Sorry, {menu item} isn't available any more. You haven't been charged. Remove it or change it, then try again." → "Sorry, {menu item} isn't available anymore. You haven't been charged. Remove it or change it, then try again."
+    14. R3, option (§5.6): "Sorry, {option} isn't available any more. You haven't been charged. Remove it or change it, then try again." → "Sorry, {option} isn't available anymore. You haven't been charged. Remove it or change it, then try again."
+    15. R4 (§5.6): "{time} isn't available any more. Choose another pickup time. You haven't been charged." → "{time} isn't available anymore. Choose another pickup time. You haven't been charged."
+    16. Ordering paused, customer (S5): "Ordering ahead is paused right now. Your basket is saved. Please try again in a few minutes." → "Ordering ahead is paused right now. Your cart is saved. Please try again in a few minutes."
+    17. Request never arrived (§5.6): "We couldn't send your order because the connection dropped. You haven't been charged. Your basket is saved. Please try again." → "We couldn't send your order because the connection dropped. You haven't been charged. Your cart is saved. Please try again."
+    18. Payment failed button (§2.1, §2.2, §5.6): "Back to basket" → "Back to cart".
+  - **Format:** new `{time}` rule in §3: 12-hour `en-US`, "7:30 AM" / "2:30 PM" (no leading zero, space, capital AM or PM), next to the `{amount}` rule. A8 confirmed: the "device preference" wording stays, with a note that `en-US` decides in practice.
+  - **Assumption A10** changed from British to US English (confirmed). New "Spelling and keys" note in §6.
+  - **Keys kept:** the status key `cancelled`, the field `cancelledAt`, the reason keys, the internal checkout state `Basket` and the phone copy keys (`basket.*`, `checkout.back_to_basket`) don't change; only shown text does.
+  - **Prose (not locked copy) updated to match:** "basket" → "cart" where it means the customer's cart (ground rule 6, §2.1, §2.2, §2.5, C1, C2, C2a, B8, B9, S5, S6, §5.6), "Basket" kept where it names the internal checkout state; "Cancelled" / "cancelled" → "Canceled" / "canceled" throughout (status name in prose, "Customer canceled" reason name); "colour" → "color" (ground rule 7, §9); "dearer" → "more expensive" (OQ 2). Earlier changelog entries keep their original spelling as history.
+- **Revision 5, Phase 5 clarification (2026-12-07):** §5.6 records the server's `invalid` checkout refusal (a cart that no longer matches the menu, or an empty cart): checked before payment, never charged, back to the cart with phone-flow copy (phone flow 2026-12-07c, P3-11 and P3-11a), a new checkout attempt afterwards, and a possible Checking payment outcome. No status, transition, locked wording, flag, reason or glossary term changed.
 
 ---
 
@@ -32,11 +59,11 @@ Labels in this document:
 
 1. **The order server is the only source of truth.** Both apps show what the server says. Neither app changes an order's status locally and then "tells" the server; every action is a request the server accepts or refuses, and both apps then show the server's result.
 2. **One status at a time.** Every order has exactly one of the five statuses (brief, decision 4). Extra situations are **flags** shown alongside the status, never instead of it.
-3. **Same words on both sides.** The five status labels, the flag labels and the item-state labels are identical on the phone and the tablet. The only label that differs by audience is the cancellation reason for a customer's own cancellation ("Cancelled by you" on the phone, "Cancelled by customer" on the tablet); both are recorded in the glossary as the two audience labels of one reason. Descriptions and action buttons also differ by audience.
+3. **Same words on both sides.** The five status labels, the flag labels and the item-state labels are identical on the phone and the tablet. The only label that differs by audience is the cancellation reason for a customer's own cancellation ("Canceled by you" on the phone, "Canceled by customer" on the tablet); both are recorded in the glossary as the two audience labels of one reason. Descriptions and action buttons also differ by audience.
 4. **Nothing unseen.** Every action that changes an order or the menu on one side shows on the other side (section 4). Purely local view actions (opening an order, scrolling, filtering) don't change anything and are not mirrored. Acknowledging a change with "Got it" is stored on the server per order, so a tablet reload neither loses an unacknowledged change nor shows an acknowledged one again. It is tablet-only data: it doesn't change the order and the customer never sees it.
 5. **First request wins.** If two requests conflict (for example the customer cancels at the same moment the barista taps Start making), the server applies whichever arrives first and refuses the other. The refused side is told why in plain words and shown the current state (section 5.8).
-6. **An order exists only once it is paid.** Until payment succeeds, the customer has a **basket**, not an order, and the barista sees nothing (brief, decisions 2 and 13; section 5.6).
-7. **Status is never shown by colour alone.** Both apps always show the status label as text. Status changes are announced to assistive technology on both apps (detail in the Phase 2 flows).
+6. **An order exists only once it is paid.** Until payment succeeds, the customer has a **cart**, not an order, and the barista sees nothing (brief, decisions 2 and 13; section 5.6).
+7. **Status is never shown by color alone.** Both apps always show the status label as text. Status changes are announced to assistive technology on both apps (detail in the Phase 2 flows).
 8. **Flags are conditions, not events.** The server works out each flag from the order's current data every time the order changes or a timer fires. If the condition is true the flag is shown; if not, it isn't. Nobody sets or clears a flag by hand.
 
 ---
@@ -45,7 +72,7 @@ Labels in this document:
 
 ### 2.1 State diagram
 
-Checkout states (Basket, Paying, Checking payment, Payment failed) exist only on the customer's phone and the server. None of them is an order, and the tablet never sees them. "Basket" includes the steps before paying (basket, pickup time, payment details); the phone flow decides which step the customer returns to.
+Checkout states (Basket, Paying, Checking payment, Payment failed) exist only on the customer's phone and the server. None of them is an order, and the tablet never sees them. "Basket" includes the steps before paying (cart, pickup time, payment details); the phone flow decides which step the customer returns to. "Basket" is the internal name of this checkout state and stays as it is in data and code (revision 5); customers only ever see the word "cart".
 
 ```mermaid
 stateDiagram-v2
@@ -71,7 +98,7 @@ stateDiagram-v2
     Checking --> Basket : system, request never arrived, not charged
     Checking --> Basket : system, refused before payment, not charged (see 5.6)
     PaymentFailed --> Paying : customer, Try again (new checkout attempt)
-    PaymentFailed --> Basket : customer, Back to basket
+    PaymentFailed --> Basket : customer, Back to cart
 
     Received --> BeingMade : barista, Start making
     BeingMade --> Received : barista, Undo within 10 s (proposal OQ 1)
@@ -79,24 +106,24 @@ stateDiagram-v2
     Ready --> BeingMade : barista, Undo within 10 s (proposal OQ 1)
     Ready --> PickedUp : barista, Mark picked up
 
-    Received --> Cancelled : customer, Cancel order
-    Received --> Cancelled : system, every item refunded
-    BeingMade --> Cancelled : system, every item refunded
-    Received --> Cancelled : system, closing sweep (confirmed OQ 4)
-    BeingMade --> Cancelled : system, closing sweep (confirmed OQ 4)
-    Ready --> Cancelled : system, closing sweep, Not picked up (confirmed OQ 4)
+    Received --> Canceled : customer, Cancel order
+    Received --> Canceled : system, every item refunded
+    BeingMade --> Canceled : system, every item refunded
+    Received --> Canceled : system, closing sweep (confirmed OQ 4)
+    BeingMade --> Canceled : system, closing sweep (confirmed OQ 4)
+    Ready --> Canceled : system, closing sweep, Not picked up (confirmed OQ 4)
 
     PickedUp --> [*]
-    Cancelled --> [*]
+    Canceled --> [*]
 ```
 
 Flags (not statuses). Each flag is a condition (ground rule 8): it shows whenever its condition is true.
 
 | Flag | Condition (flag shows while all of this is true) | Becomes true when | Stops being true when |
 | --- | --- | --- | --- |
-| **Swap or refund needed** | Status is Received or Being made, and at least one item has item state **Unavailable** | Barista marks an item unavailable on the order (B6) or marks a menu item or option unavailable on the **Menu screen** (B8, confirmed OQ 14), including for a swapped item (proposal, OQ 11) | Customer swaps or refunds every unavailable item (C5, C6); the choice window ends and the system refunds the item (S1); or the order is Cancelled |
-| **Running late** | Status is Received or Being made, and the current time is after the **ready-by time** | The ready-by time passes (S2), including a ready-by time already moved by Add 5 min; or an Undo of Mark ready (B4) puts an order whose ready-by time has passed back into Being made | Order becomes Ready or Cancelled; or barista uses "Add 5 min" (proposal, OQ 12) and the new ready-by time is in the future |
-| **Pickup overdue** (proposal, OQ 13) | Status is Ready, and the current time is after the later of: Ready time plus the **pickup grace period** (15 min), or scheduled pickup time plus the pickup grace period | The grace period passes (S3) | Order becomes Picked up or Cancelled; or an Undo of Mark ready (B4) |
+| **Swap or refund needed** | Status is Received or Being made, and at least one item has item state **Unavailable** | Barista marks an item unavailable on the order (B6) or marks a menu item or option unavailable on the **Menu screen** (B8, confirmed OQ 14), including for a swapped item (proposal, OQ 11) | Customer swaps or refunds every unavailable item (C5, C6); the choice window ends and the system refunds the item (S1); or the order is Canceled |
+| **Running late** | Status is Received or Being made, and the current time is after the **ready-by time** | The ready-by time passes (S2), including a ready-by time already moved by Add 5 min; or an Undo of Mark ready (B4) puts an order whose ready-by time has passed back into Being made | Order becomes Ready or Canceled; or barista uses "Add 5 min" (proposal, OQ 12) and the new ready-by time is in the future |
+| **Pickup overdue** (proposal, OQ 13) | Status is Ready, and the current time is after the later of: Ready time plus the **pickup grace period** (15 min), or scheduled pickup time plus the pickup grace period | The grace period passes (S3) | Order becomes Picked up or Canceled; or an Undo of Mark ready (B4) |
 
 The **time-added line** ("Now ready around {time}.") is not a flag. It shows on both apps while the status is Received or Being made, the ready-by time has been moved by Add 5 min, and the new time is still in the future (section 5.3).
 
@@ -104,17 +131,17 @@ The **time-added line** ("Now ready around {time}.") is not a flag. It shows on 
 
 | Status | Type | Entered by (owner) | Exits to (owner, trigger) | Customer can | Barista can |
 | --- | --- | --- | --- | --- | --- |
-| *Basket* (internal, pre-order) | Not an order | Customer adds the first item (customer); Back to basket from Payment failed (customer); refused before payment from Paying or Checking payment (system, 5.6); Checking payment finds the request never arrived (system) | Paying (customer: Pay and place order); leaves (customer; nothing is created) | Change items, options, pickup time; pay (only during **ordering hours**, proposal OQ 15, and when ordering isn't paused) | Nothing; doesn't exist on tablet |
+| *Basket* (internal, pre-order) | Not an order | Customer adds the first item (customer); Back to cart from Payment failed (customer); refused before payment from Paying or Checking payment (system, 5.6); Checking payment finds the request never arrived (system) | Paying (customer: Pay and place order); leaves (customer; nothing is created) | Change items, options, pickup time; pay (only during **ordering hours**, proposal OQ 15, and when ordering isn't paused) | Nothing; doesn't exist on tablet |
 | *Paying* (internal, pre-order) | Not an order | Customer taps "Pay and place order" (customer); Try again (customer) | Received (system: payment succeeds); Payment failed (system: payment tried and declined); Basket (system: refused before payment, not charged, 5.6); Checking payment (phone, as system: connection lost before the result arrived; or customer: reopens the app before the result arrived) | Wait; the button can't be tapped again (no double submit) | Nothing; doesn't exist on tablet |
 | *Checking payment* (internal, pre-order) | Not an order | Phone (system): connection lost during Paying; or customer: reopens the app with a checkout whose result never arrived | Received (system: the payment had succeeded, the order exists); Payment failed (system: the payment was tried and declined); Basket (system: the request never reached the server, not charged); Basket (system: refused before payment, not charged, 5.6) | Wait; the phone keeps asking the server with the same checkout attempt (5.7) | Nothing (if the payment succeeded, the order is already on the tablet as Received) |
-| *Payment failed* (internal, pre-order) | Not an order | Payment tried and declined (system), from Paying or Checking payment | Paying (customer: Try again, which starts a new checkout attempt, 5.7); Basket (customer: Back to basket) | Try again; go back to the basket | Nothing; doesn't exist on tablet |
-| **Received** | Active | Payment succeeds (system); Undo of Start making (barista, proposal OQ 1) | Being made (barista: Start making); Cancelled (customer: Cancel order); Cancelled (system: every item refunded); Cancelled (system: closing sweep, confirmed OQ 4) | Cancel order; choose swap or refund if asked | Start making; mark item unavailable; Add 5 min when Running late (proposal, OQ 12) |
-| **Being made** | Active | Start making (barista); Undo of Mark ready (barista, proposal OQ 1) | Ready (barista: Mark ready, only without the Swap or refund needed flag); Received (barista: Undo, proposal OQ 1); Cancelled (system: every item refunded); Cancelled (system: closing sweep, confirmed OQ 4) | Choose swap or refund if asked. **Cannot cancel** (brief, decision 6) | Mark ready; mark item unavailable; Add 5 min when Running late (proposal, OQ 12); Undo within 10 s of Start making (proposal, OQ 1) |
-| **Ready** | Active | Mark ready (barista) | Picked up (barista: Mark picked up); Being made (barista: Undo, proposal OQ 1); Cancelled (system: closing sweep, reason Not picked up, confirmed OQ 4) | Go to the counter. Cannot cancel | Mark picked up; Undo within 10 s of Mark ready (proposal, OQ 1) |
+| *Payment failed* (internal, pre-order) | Not an order | Payment tried and declined (system), from Paying or Checking payment | Paying (customer: Try again, which starts a new checkout attempt, 5.7); Basket (customer: Back to cart) | Try again; go back to the cart | Nothing; doesn't exist on tablet |
+| **Received** | Active | Payment succeeds (system); Undo of Start making (barista, proposal OQ 1) | Being made (barista: Start making); Canceled (customer: Cancel order); Canceled (system: every item refunded); Canceled (system: closing sweep, confirmed OQ 4) | Cancel order; choose swap or refund if asked | Start making; mark item unavailable; Add 5 min when Running late (proposal, OQ 12) |
+| **Being made** | Active | Start making (barista); Undo of Mark ready (barista, proposal OQ 1) | Ready (barista: Mark ready, only without the Swap or refund needed flag); Received (barista: Undo, proposal OQ 1); Canceled (system: every item refunded); Canceled (system: closing sweep, confirmed OQ 4) | Choose swap or refund if asked. **Cannot cancel** (brief, decision 6) | Mark ready; mark item unavailable; Add 5 min when Running late (proposal, OQ 12); Undo within 10 s of Start making (proposal, OQ 1) |
+| **Ready** | Active | Mark ready (barista) | Picked up (barista: Mark picked up); Being made (barista: Undo, proposal OQ 1); Canceled (system: closing sweep, reason Not picked up, confirmed OQ 4) | Go to the counter. Cannot cancel | Mark picked up; Undo within 10 s of Mark ready (proposal, OQ 1) |
 | **Picked up** | Terminal | Mark picked up (barista) | None | View only | View only |
-| **Cancelled** | Terminal | Cancel order (customer); every item refunded (system); closing sweep (system, confirmed OQ 4) | None | View only | View only; "Got it" to acknowledge a new cancellation (not for closing-sweep cancellations, 5.4) |
+| **Canceled** | Terminal | Cancel order (customer); every item refunded (system); closing sweep (system, confirmed OQ 4) | None | View only | View only; "Got it" to acknowledge a new cancellation (not for closing-sweep cancellations, 5.4) |
 
-**Every active status reaches a terminal one:** Received and Being made can always reach Cancelled (customer cancel, all items refunded, or closing sweep) and normally reach Picked up via Ready; Ready reaches Picked up or, at worst, Cancelled by the closing sweep. The **Swap or refund needed** flag can't hold an order forever: each choice window ends with an automatic refund (section 5.1), and even if items keep being marked unavailable, the closing sweep ends the order. Undo moves only backwards one step and only within 10 seconds. Every checkout state either creates an order (Received) or returns to the basket, which the customer can leave.
+**Every active status reaches a terminal one:** Received and Being made can always reach Canceled (customer cancel, all items refunded, or closing sweep) and normally reach Picked up via Ready; Ready reaches Picked up or, at worst, Canceled by the closing sweep. The **Swap or refund needed** flag can't hold an order forever: each choice window ends with an automatic refund (section 5.1), and even if items keep being marked unavailable, the closing sweep ends the order. Undo moves only backwards one step and only within 10 seconds. Every checkout state either creates an order (Received) or returns to the cart, which the customer can leave.
 
 **Who can't do what (brief):** the barista can never cancel or reject an order (decision 5). The customer can't cancel once the order is Being made (decision 6). Only the barista moves an order forward.
 
@@ -122,11 +149,11 @@ The **time-added line** ("Now ready around {time}.") is not a flag. It shows on 
 
 ### 2.3 Cancellation reasons
 
-Every Cancelled order has exactly one reason. The customer sees the status label **Cancelled**, then the **customer reason label**, then the customer description from section 6. The barista sees **Cancelled** and the **barista reason label**.
+Every Canceled order has exactly one reason. The customer sees the status label **Canceled**, then the **customer reason label**, then the customer description from section 6. The barista sees **Canceled** and the **barista reason label**.
 
 | Reason | Suggested key | Customer reason label | Barista reason label | Set when | Refund |
 | --- | --- | --- | --- | --- | --- |
-| Customer cancelled | `customer` | Cancelled by you | Cancelled by customer | Customer cancels while Received | Full refund, automatic |
+| Customer canceled | `customer` | Canceled by you | Canceled by customer | Customer cancels while Received | Full refund, automatic |
 | All items unavailable | `all_items_unavailable` | All items unavailable | All items unavailable | Every item in the order has item state **Item refunded** after being marked unavailable | Full refund, automatic (already refunded item by item) |
 | Not made before closing (confirmed, OQ 4) | `not_made_before_closing` | Not made before closing | Not made before closing | Closing sweep finds the order still Received or Being made | Full refund, automatic |
 | Not picked up (confirmed, OQ 4) | `not_picked_up` | Not picked up | Not picked up | Closing sweep finds the order still Ready | **No automatic refund** (confirmed, OQ 4) |
@@ -151,9 +178,9 @@ Every item in an order has one item state. Labels are identical on both apps.
 Replaces the old assumption A5.
 
 - **Who and when:** on the tablet's **Menu screen**, the barista can mark any **menu item** or any single **option** (for example "Oat milk") unavailable, or make it available again, at any time, with or without an order.
-- **New orders:** an unavailable menu item shows as unavailable on the phone's **menu** and can't be added. An unavailable option is still shown when the customer chooses options, labelled "Unavailable", and can't be chosen. A basket item that uses something which becomes unavailable is shown as unavailable in the basket (section 5.6, R3).
-- **Open orders:** marking something unavailable (B8) puts every matching item in every Received or Being made order into item state **Unavailable**: items that are that menu item, or that use that option. Each one then goes through the normal swap-or-refund flow (5.1). Ready, Picked up and Cancelled orders aren't affected. Items already Unavailable or Item refunded aren't affected.
-- **Make available (B9):** new orders can include it again, and basket items that use it stop showing as unavailable. Open orders don't change: items already Unavailable stay Unavailable and their choice windows carry on.
+- **New orders:** an unavailable menu item shows as unavailable on the phone's **menu** and can't be added. An unavailable option is still shown when the customer chooses options, labelled "Unavailable", and can't be chosen. A cart item that uses something which becomes unavailable is shown as unavailable in the cart (section 5.6, R3).
+- **Open orders:** marking something unavailable (B8) puts every matching item in every Received or Being made order into item state **Unavailable**: items that are that menu item, or that use that option. Each one then goes through the normal swap-or-refund flow (5.1). Ready, Picked up and Canceled orders aren't affected. Items already Unavailable or Item refunded aren't affected.
+- **Make available (B9):** new orders can include it again, and cart items that use it stop showing as unavailable. Open orders don't change: items already Unavailable stay Unavailable and their choice windows carry on.
 - **From an order (B6):** the barista marks the item, or one option on it, unavailable for that order. Whether B6 also changes the menu, as B8 does, is OQ 3.
 
 ---
@@ -170,11 +197,11 @@ Both apps show the same facts with the same names. The Phase 2 flows decide layo
 | Options | (listed under each item) | `items[].options[]` | Yes | Yes | Listed in menu order, e.g. "Large, Oat milk, Extra shot". |
 | Item state | Unavailable / Swapped / Item refunded (section 2.4) | `items[].state` | Yes | Yes | Normal items show nothing extra. A swapped item shows the new item and "Swapped from {old item}", following the "Swapped from" rule in 2.4. |
 | Pickup time | "ASAP" or "Pickup at {time}" | `pickupTime` (`asap` or a time) | Yes | Yes | Scheduled only later the same day (brief, decision 3). The customer picks a scheduled time with the "Later today" choice. "Pickup at {time}" is always kept for scheduled orders, even after Add 5 min. Shown in every status. |
-| Ready-by time | ASAP: "Ready around {time}". Scheduled: not shown separately (the pickup time is the ready-by time). After Add 5 min: the time-added line "Now ready around {time}." | `readyBy` | Yes, while Received or Being made | Yes, while Received or Being made | One ready-by line at a time, the same on both apps. On ASAP orders the time-added line **replaces** "Ready around {time}" while the moved time is in the future (5.3). Scheduled orders keep "Pickup at {time}" and add the time-added line under it. **Which statuses (Phase 4 clarification):** the ready-by line shows only while the status is Received or Being made. On Ready, Picked up and Cancelled it is not shown on either app; the timestamps ("Ready {time}", "Picked up {time}", "Cancelled {time}") say what happened instead. If an Undo of Mark ready (B4) returns the order to Being made, the ready-by line comes back (with Running late if the ready-by time has passed). `readyBy` itself is still kept in the data. |
+| Ready-by time | ASAP: "Ready around {time}". Scheduled: not shown separately (the pickup time is the ready-by time). After Add 5 min: the time-added line "Now ready around {time}." | `readyBy` | Yes, while Received or Being made | Yes, while Received or Being made | One ready-by line at a time, the same on both apps. On ASAP orders the time-added line **replaces** "Ready around {time}" while the moved time is in the future (5.3). Scheduled orders keep "Pickup at {time}" and add the time-added line under it. **Which statuses (Phase 4 clarification):** the ready-by line shows only while the status is Received or Being made. On Ready, Picked up and Canceled it is not shown on either app; the timestamps ("Ready {time}", "Picked up {time}", "Canceled {time}") say what happened instead. If an Undo of Mark ready (B4) returns the order to Being made, the ready-by line comes back (with Running late if the ready-by time has passed). `readyBy` itself is still kept in the data. |
 | Start-by time | "Start by {time}" | `startBy` | No | Yes, scheduled orders only | Pickup time minus the fixed preparation time (A2). Drives the Later today rule (2.2). |
 | Status | One of the five labels | `status` | Yes, with customer description | Yes, label only (plus action buttons) | See section 6. |
 | Flags | Swap or refund needed / Running late / Pickup overdue | `flags[]` (worked out by the server, ground rule 8) | Swap or refund needed, Running late; Pickup overdue as a reminder line, no label | All three | Pickup overdue reminder: proposal, OQ 13. |
-| Cancellation reason | Customer or barista reason label (section 2.3) | `cancellationReason` | Yes, when Cancelled | Yes, when Cancelled | |
+| Cancellation reason | Customer or barista reason label (section 2.3) | `cancellationReason` | Yes, when Canceled | Yes, when Canceled | |
 | Payment state | Paid / Partly refunded / Refunded / Refund in progress | `paymentState` | Yes, with amounts | Yes, label only | Tablet doesn't need card details; there are none in the stub. |
 | Total paid | "Total {amount}" | `totalPaid` | Yes | Yes | Currency per Assumption A9. |
 | Total refunded | "Total refunded {amount}" | `totalRefunded` | Yes, when above zero | Yes, when above zero | Sum of all item refunds, swap price differences and full refunds, **including any still in Refund in progress** (Phase 4 clarification): while a refund is in progress both apps show the amount as it will be, and S7 changes only the payment state. |
@@ -182,11 +209,13 @@ Both apps show the same facts with the same names. The Phase 2 flows decide layo
 | Started at | "Started {time}" | `startedAt` | No (status is enough) | Yes | A timestamp, not a status. Cleared if Start making is undone. |
 | Ready at | "Ready {time}" | `readyAt` | Yes, once Ready | Yes | A timestamp shown next to the status. Cleared if Mark ready is undone. |
 | Picked up at | "Picked up {time}" | `pickedUpAt` | Yes | Yes | |
-| Cancelled at | "Cancelled {time}" | `cancelledAt` | Yes | Yes | |
+| Canceled at | "Canceled {time}" | `cancelledAt` | Yes | Yes | Field name keeps its spelling (revision 5): data keys and field names don't change; only the shown text does. |
 | Last updated | "Last updated {time}" | (client-side) | Only while offline or reconnecting, after a first load | Only while offline or reconnecting, after a first load | See 5.5, including the first-load variant. |
 | Acknowledged | (not shown as text) | `acknowledgedChanges` (server, tablet-only) | No | Used to decide which changes still need "Got it" | Ground rule 4. |
 
-Times are shown as clock times in the cafe's local time (Assumption A8). Internally every order also has an **order ID** (unique, never shown to people; see glossary) and a version number the server increases on every change (used for first-request-wins, section 5.8).
+Times are shown as clock times in the cafe's local time (Assumption A8).
+
+**How `{time}` is written (revision 5):** 12-hour clock, `en-US`, the default for both apps: "7:30 AM", "12:15 PM", "2:30 PM". Hour with no leading zero, always two-digit minutes ("7:00 AM", never "7 AM"), a space, then capital "AM" or "PM" with no periods. Never the 24-hour clock. This applies to every `{time}` in this contract and both flows: "Ready around {time}", "Now ready around {time}.", "Pickup at {time}", "Start by {time}", "opens at {time}", "We've got your order for {time}.", "{time} isn't available anymore.", "Last updated {time}" and every timestamp ("Placed {time}", "Started {time}", "Ready {time}", "Picked up {time}", "Canceled {time}"). It sits alongside the `{amount}` rule ("$4.60", Assumption A9): both use `en-US`. Internally every order also has an **order ID** (unique, never shown to people; see glossary) and a version number the server increases on every change (used for first-request-wins, section 5.8).
 
 ---
 
@@ -205,8 +234,8 @@ Every action that changes an order or the menu, and what the other side sees. "P
 | B5 | Mark picked up ("Mark picked up") | Ready | Status → Picked up; `pickedUpAt` set. If this happens inside the undo window of B3, no ready confirmed is emitted | Status **Picked up**: "You've picked up this order. Enjoy!" | No (and no late Ready push) | Order leaves the active list and appears in **Finished today** |
 | B6 | Mark item unavailable ("Mark unavailable", on an item in an order) | Received or Being made; item state is Normal, or Swapped (proposal, OQ 11) | Item state → Unavailable; flag **Swap or refund needed** applies; a new choice window starts for that item (proposal, OQ 5). Menu effect: OQ 3 | Status unchanged. The flag label shows once for the order, then one notice per Unavailable item: "Sorry, {item} is unavailable. Choose a swap or a refund for it." and "Choose within {m} min or we'll refund it." Actions per item: "Choose a swap", "Refund this item". If Received, "Cancel order" is still offered. For a swapped item, {item} is the swapped-in item. | **Yes**, one per item (proposal, OQ 6) | Item shows "Unavailable"; the order shows **Swap or refund needed**, waiting for {first name}, with the time left in the choice window that ends soonest. "Mark ready" is blocked until no item is Unavailable. |
 | B7 | Add time ("Add 5 min") (proposal, OQ 12) | Received or Being made with the **Running late** flag | `readyBy` + 5 min; Running late stops applying while the new time is in the future | The "Running late" wording is replaced by the time-added line: "Now ready around {time}." Scheduled orders keep "Pickup at {time}" as well. When the new time passes, Running late applies again (S2). | No (proposal, OQ 6) | The same time-added line, "Now ready around {time}.", and no flag until the new time passes |
-| B8 | Mark unavailable on the Menu screen ("Mark unavailable", on a menu item or option) (confirmed, OQ 14) | Any time, with or without an order; the menu item or option is available | Menu item or option → unavailable for new orders. Every matching item in Received or Being made orders → Unavailable, as B6 (2.5) | Phone menu: the menu item shows as unavailable and can't be added, or the option is shown labelled "Unavailable" and can't be chosen. Basket: matching items show "Unavailable" (5.6). Open orders with matching items: exactly as B6, for each item. | As B6, for each affected order item (proposal, OQ 6). None for menu or basket changes | Menu screen shows it as unavailable. Each affected order shows as in B6. |
-| B9 | Make available on the Menu screen ("Make available") (confirmed, OQ 14) | Any time; the menu item or option is unavailable | Menu item or option → available for new orders. Open orders unchanged | Phone menu offers it again; basket items that use it stop showing "Unavailable". Open orders: nothing changes (items already Unavailable stay so). | No | Menu screen shows it as available. Open orders unchanged. |
+| B8 | Mark unavailable on the Menu screen ("Mark unavailable", on a menu item or option) (confirmed, OQ 14) | Any time, with or without an order; the menu item or option is available | Menu item or option → unavailable for new orders. Every matching item in Received or Being made orders → Unavailable, as B6 (2.5) | Phone menu: the menu item shows as unavailable and can't be added, or the option is shown labelled "Unavailable" and can't be chosen. Cart: matching items show "Unavailable" (5.6). Open orders with matching items: exactly as B6, for each item. | As B6, for each affected order item (proposal, OQ 6). None for menu or cart changes | Menu screen shows it as unavailable. Each affected order shows as in B6. |
+| B9 | Make available on the Menu screen ("Make available") (confirmed, OQ 14) | Any time; the menu item or option is unavailable | Menu item or option → available for new orders. Open orders unchanged | Phone menu offers it again; cart items that use it stop showing "Unavailable". Open orders: nothing changes (items already Unavailable stay so). | No | Menu screen shows it as available. Open orders unchanged. |
 
 The barista cannot cancel, reject, or edit items directly (brief, decision 5). Every barista action that changes an order or the menu has a customer-side effect.
 
@@ -214,25 +243,25 @@ The barista cannot cancel, reject, or edit items directly (brief, decision 5). E
 
 | # | Customer action (button) | Allowed when | Server result | Barista sees | Customer sees after |
 | --- | --- | --- | --- | --- | --- |
-| C1 | Place order ("Pay and place order") | Basket not empty; within ordering hours (proposal, OQ 15); ordering not paused; every item available; pickup time valid. The server checks these before taking payment (5.6). | Payment succeeds → order created, status **Received** | New order with tablet alert: in Received, or for a scheduled order not yet at its start-by time, in Later today (2.2). Scheduled orders show "Pickup at {time}" and "Start by {time}". | Order page, status **Received**: "We've got your order. We'll start making it soon." (scheduled variant in section 6) |
-| C2 | Place order, payment fails | Same as C1 | No order created | **Nothing**, by design: there is no order. (This is the defined barista-side effect.) | **Payment failed**, with its message (5.6). Basket and pickup time kept. |
-| C2a | Place order, refused before payment | One of the C1 checks fails at the server | No order created; not charged | **Nothing**, by design: there is no order. | Back to the basket (or the pickup-time step) with the matching message from 5.6. |
-| C3 | Cancel order ("Cancel order", then confirm) | Received only | Status → Cancelled, reason `customer`; full refund issued; open choice windows close | Tablet alert. Order shows **Cancelled**, "Cancelled by customer", and stays visible where it was in the list until the barista acknowledges it ("Got it"), so no one starts making it. Then it moves to Finished today. | **Cancelled**, "Cancelled by you": "You cancelled this order. We've refunded {amount}." |
+| C1 | Place order ("Pay and place order") | Cart not empty; within ordering hours (proposal, OQ 15); ordering not paused; every item available; pickup time valid. The server checks these before taking payment (5.6). | Payment succeeds → order created, status **Received** | New order with tablet alert: in Received, or for a scheduled order not yet at its start-by time, in Later today (2.2). Scheduled orders show "Pickup at {time}" and "Start by {time}". | Order page, status **Received**: "We've got your order. We'll start making it soon." (scheduled variant in section 6) |
+| C2 | Place order, payment fails | Same as C1 | No order created | **Nothing**, by design: there is no order. (This is the defined barista-side effect.) | **Payment failed**, with its message (5.6). Cart and pickup time kept. |
+| C2a | Place order, refused before payment | One of the C1 checks fails at the server | No order created; not charged | **Nothing**, by design: there is no order. | Back to the cart (or the pickup-time step) with the matching message from 5.6. |
+| C3 | Cancel order ("Cancel order", then confirm) | Received only | Status → Canceled, reason `customer`; full refund issued; open choice windows close | Tablet alert. Order shows **Canceled**, "Canceled by customer", and stays visible where it was in the list until the barista acknowledges it ("Got it"), so no one starts making it. Then it moves to Finished today. | **Canceled**, "Canceled by you": "You canceled this order. We've refunded {amount}." |
 | C4 | Cancel order, too late | Customer's request reaches the server while Being made or later (crossed requests or an out-of-date screen) | Refused; order unchanged | Nothing changes; no alert, because nothing happened. | The too-late message (5.2). Status shown as **Being made** (or the current status). |
 | C5 | Choose a swap ("Swap for {menu item}") | Item is Unavailable, choice window open | Item → chosen menu item and options, **same quantity**; item state **Swapped**; any price difference refunded (5.1, proposal OQ 2); flag stops applying when no item is Unavailable | Tablet alert on that order. Item shows the new item with "Swapped from {old item}", highlighted until the barista acknowledges it. If no other item is Unavailable, **Swap or refund needed** goes and "Mark ready" can be used. | Item shows the swap. "Thanks, we'll make {new item} instead." Payment state becomes **Partly refunded** if a difference was refunded. |
-| C6 | Refund this item ("Refund this item") | Item is Unavailable, choice window open | Item state → **Item refunded**; refund issued; payment state → Partly refunded. If no item is left to make: payment state → Refunded and order → Cancelled, reason `all_items_unavailable` (5.1, "Last item refunded") | Tablet alert. Item shows "Item refunded" and is no longer to be made (how it looks is Phase 2). Flag goes when no item is Unavailable. If the order became Cancelled, same treatment as C3 with the reason "All items unavailable". | Not the last item: "We've refunded {amount} for {item}." Payment state **Partly refunded**. Last item: only the Cancelled view (5.1). |
+| C6 | Refund this item ("Refund this item") | Item is Unavailable, choice window open | Item state → **Item refunded**; refund issued; payment state → Partly refunded. If no item is left to make: payment state → Refunded and order → Canceled, reason `all_items_unavailable` (5.1, "Last item refunded") | Tablet alert. Item shows "Item refunded" and is no longer to be made (how it looks is Phase 2). Flag goes when no item is Unavailable. If the order became Canceled, same treatment as C3 with the reason "All items unavailable". | Not the last item: "We've refunded {amount} for {item}." Payment state **Partly refunded**. Last item: only the Canceled view (5.1). |
 | C7 | Turn notifications on or off | Any time | Customer's push permission stored | Nothing changes on the order. (A customer setting, not an order action. Listed so it's clearly intended.) | Confirmation of the setting |
 
 ### 4.3 System events → both sides
 
 | # | Event | When | Customer sees | Push | Barista sees |
 | --- | --- | --- | --- | --- | --- |
-| S1 | Choice window ends with no choice (proposal, OQ 5) | 5 min after B6 or B8, with the item still Unavailable and the order still Received or Being made. When an order becomes Cancelled for any reason, its open choice windows close and nothing more is refunded for them (the cancellation already refunded everything owed) | Not the last item: "We didn't hear back, so we've refunded {amount} for {item}." Item shows "Item refunded". Last item: only the Cancelled view, "All items unavailable" (5.1). | Not the last item: "We've refunded {amount} for {item}." Last item: "Order {n} was cancelled: All items unavailable." (proposal, OQ 6) | Item shows "Item refunded"; flag goes if no item is Unavailable; tablet alert. Last item: as C3 with "All items unavailable". |
+| S1 | Choice window ends with no choice (proposal, OQ 5) | 5 min after B6 or B8, with the item still Unavailable and the order still Received or Being made. When an order becomes Canceled for any reason, its open choice windows close and nothing more is refunded for them (the cancellation already refunded everything owed) | Not the last item: "We didn't hear back, so we've refunded {amount} for {item}." Item shows "Item refunded". Last item: only the Canceled view, "All items unavailable" (5.1). | Not the last item: "We've refunded {amount} for {item}." Last item: "Order {n} was canceled: All items unavailable." (proposal, OQ 6) | Item shows "Item refunded"; flag goes if no item is Unavailable; tablet alert. Last item: as C3 with "All items unavailable". |
 | S2 | Running late starts to apply | Ready-by time (original or moved by Add 5 min) passes, status Received or Being made | Status unchanged plus "Running late. We're working on it." (replaces any time-added line) | No (proposal, OQ 6) | **Running late** flag and "Add 5 min" (proposal, OQ 12) |
 | S3 | Pickup overdue starts to apply (proposal, OQ 13) | The later of Ready time + 15 min, or scheduled pickup time + 15 min | In-app reminder line "Your order is waiting at the counter.", shown for as long as the condition holds | Yes, once only: "Order {n} is waiting at the counter." (proposal, OQ 6 and OQ 13) | **Pickup overdue** flag |
-| S4 | Closing sweep (confirmed, OQ 4) | At closing time, for every order not Picked up or Cancelled | **Cancelled** with "Not made before closing" (full refund) or "Not picked up" (no automatic refund) and the matching description (section 6) | Yes: "Order {n} was cancelled: {customer reason label}." (proposal, OQ 6) | **Cancelled** with the same reason. The order goes straight to Finished today, **with no tablet alert and no "Got it"** (intended: see 5.4). |
-| S5 | Ordering paused (proposal, OQ 8) | Counter tablet offline for more than 2 minutes | Customers on the menu, basket or checkout: "Ordering ahead is paused right now. Your basket is saved. Please try again in a few minutes." "Pay and place order" can't be used. Existing orders unaffected. A checkout already in Paying: see 5.6. | No | Tablet shows it is offline (5.5). From its own count of 2 minutes offline (it can't hear from the server), it adds: "Customers can't order ahead until the tablet is back online." |
-| S6 | Ordering resumes (proposal, OQ 8) | The tablet is back online after a pause and has fetched all open orders | Customers who saw the paused message: "Ordering ahead is back on. You can place your order now." Basket kept. "Pay and place order" can be used again. | No | "Back online. Customers can order again." (If ordering never paused, the tablet shows only "Back online.", 5.5.) |
+| S4 | Closing sweep (confirmed, OQ 4) | At closing time, for every order not Picked up or Canceled | **Canceled** with "Not made before closing" (full refund) or "Not picked up" (no automatic refund) and the matching description (section 6) | Yes: "Order {n} was canceled: {customer reason label}." (proposal, OQ 6) | **Canceled** with the same reason. The order goes straight to Finished today, **with no tablet alert and no "Got it"** (intended: see 5.4). |
+| S5 | Ordering paused (proposal, OQ 8) | Counter tablet offline for more than 2 minutes | Customers on the menu, cart or checkout: "Ordering ahead is paused right now. Your cart is saved. Please try again in a few minutes." "Pay and place order" can't be used. Existing orders unaffected. A checkout already in Paying: see 5.6. | No | Tablet shows it is offline (5.5). From its own count of 2 minutes offline (it can't hear from the server), it adds: "Customers can't order ahead until the tablet is back online." |
+| S6 | Ordering resumes (proposal, OQ 8) | The tablet is back online after a pause and has fetched all open orders | Customers who saw the paused message: "Ordering ahead is back on. You can place your order now." Cart kept. "Pay and place order" can be used again. | No | "Back online. Customers can order again." (If ordering never paused, the tablet shows only "Back online.", 5.5.) |
 | S7 | Refund confirmed | Refund was Refund in progress and the provider confirms (instant in the stub) | Payment state updates to Partly refunded or Refunded | No | Payment state updates |
 | S8 | Start-by time reached (proposal, OQ 10) | A scheduled order in Later today reaches its start-by time | Nothing. Status stays Received (2.2). | No | Order moves from Later today into the Received group, with a tablet alert |
 | S9 | Ordering hours end or start (proposal, OQ 15) | 30 minutes before closing (end); opening time (start) | End: menu stays viewable; "We're closed. Ordering ahead opens at {time}."; "Pay and place order" can't be used. Start: the message goes and ordering is possible. Existing orders unaffected. | No | Nothing extra: the tablet shows its normal list, or its normal empty state when there are no orders |
@@ -246,13 +275,13 @@ Each exception: what happens, what the customer sees, what the barista sees, and
 
 ### 5.1 Item unavailable (swap or refund for that item) (brief, decision 5)
 
-- **Trigger:** the barista marks an item, or one option on it, unavailable on a Received or Being made order (B6), or marks a menu item or option unavailable on the Menu screen (B8, confirmed OQ 14), which affects every matching item in open orders (2.5). Several items can be Unavailable at once. Not possible in Ready, Picked up or Cancelled, or on an item that is already Unavailable or Item refunded.
+- **Trigger:** the barista marks an item, or one option on it, unavailable on a Received or Being made order (B6), or marks a menu item or option unavailable on the Menu screen (B8, confirmed OQ 14), which affects every matching item in open orders (2.5). Several items can be Unavailable at once. Not possible in Ready, Picked up or Canceled, or on an item that is already Unavailable or Item refunded.
 - **Unit:** the whole item, including its quantity. If only an option is the problem (e.g. no oat milk), the item is still marked Unavailable; the customer can swap to the same menu item with different options.
 - **Customer side:** the label "Swap or refund needed" shows **once per order**. Under it, **one notice per Unavailable item**:
   - "Sorry, {item} is unavailable. Choose a swap or a refund for it."
   - "Choose within {m} min or we'll refund it."
   - Buttons: "Choose a swap" (shows available menu items, see Swaps below) and "Refund this item".
-  One push per item (B6). If the order is Received, "Cancel order" (full refund) is still offered. If the order is Being made, cancel is not offered (brief, decision 6), but refunding every item ends in Cancelled anyway.
+  One push per item (B6). If the order is Received, "Cancel order" (full refund) is still offered. If the order is Being made, cancel is not offered (brief, decision 6), but refunding every item ends in Canceled anyway.
 - **Time left ({m}), both apps:** whole minutes, rounded up, so it never shows "0 min" (under one minute shows 1). Each item's notice on the phone shows the time left for that item's window. Wherever a single time is shown for the whole order (the tablet's flag line, and any order-level summary on the phone), it is the window that ends soonest. The time updates each minute without being announced each minute. Each app counts down to the window end time the server sent. While either app is offline, it keeps counting locally to that end time, under the existing offline wording ("may be out of date", 5.5). If the local countdown reaches the window end while the app is still offline, both apps stop showing minutes:
   - phone: "Time's up. We'll show what happened when you're back online."
   - tablet: "Time's up. Waiting to reconnect."
@@ -265,15 +294,15 @@ Each exception: what happens, what the customer sees, what the barista sees, and
 - **Accessibility, time limit (WCAG 2.2 success criterion 2.2.1 Timing Adjustable):** the 5-minute choice window relies on the real-time exception. The barista is waiting on a drink being made now, so the time limit can't be turned off or extended. There is **no "More time" action**. The mitigations are the warning when 1 minute is left (as defined in the phone flow) and the push sent when the item is marked unavailable (B6, B8). The time left is always shown as text ("Choose within {m} min or we'll refund it."). When the window ends the customer is refunded, never charged.
 - **Nobody answers:** at the end of the choice window (proposal: 5 minutes, OQ 5) the system refunds the item (S1). A refund, not a swap, because the system can't guess what the customer wants and a refund never charges them more.
 - **Swapped item turns out to be unavailable too (proposal, OQ 11):** a Swapped item can be marked unavailable (B6 or B8). The same flow repeats in full: item state back to Unavailable, the flag applies again, a new choice window starts, the customer gets the notice and push for the swapped-in item, and can swap again or refund. If nobody answers, the system refunds it. The refund is the amount actually paid for that item (original price minus any swap price difference already refunded). On both apps the item shows "Unavailable" with "Swapped from {old item}" kept (the "Swapped from" rule in 2.4).
-- **Last item refunded (by C6 or S1):** the order becomes **Cancelled**, reason **All items unavailable**, payment state **Refunded**. The customer sees **only the Cancelled view**: status "Cancelled", reason label "All items unavailable", description "Sorry, nothing in this order was available. We've refunded {amount}." Here {amount} is **Total refunded**, which is the whole amount paid. No separate "We've refunded {amount} for {item}." message is shown. The tablet treats it like C3.
+- **Last item refunded (by C6 or S1):** the order becomes **Canceled**, reason **All items unavailable**, payment state **Refunded**. The customer sees **only the Canceled view**: status "Canceled", reason label "All items unavailable", description "Sorry, nothing in this order was available. We've refunded {amount}." Here {amount} is **Total refunded**, which is the whole amount paid. No separate "We've refunded {amount} for {item}." message is shown. The tablet treats it like C3.
 - **Conflict:** if the customer's choice and the end of the choice window reach the server together, first request wins; the customer is told the result ("We've already refunded {item}.").
 
 ### 5.2 Customer cancels (allowed until making starts) (brief, decision 6)
 
 - **Allowed:** only while **Received**, including scheduled orders (in Later today or Received on the tablet) and orders with **Swap or refund needed**.
-- **Customer side:** "Cancel order" asks for confirmation: "Cancel order {n}? We'll refund {amount}." Buttons "Cancel order" and "Keep order". On success: **Cancelled**, "Cancelled by you", full refund.
-- **Barista side:** tablet alert; the order stays where it was in the list, marked **Cancelled** ("Cancelled by customer"), until the barista taps "Got it", so it can't be missed or started by mistake. Then it moves to Finished today. The acknowledgement is stored on the server (ground rule 4).
-- **Too late, one message for every case:** once the order is Being made, "Cancel order" is not offered. If the customer had the confirmation open when the barista tapped Start making (B1), or their request crossed with it or came from an out-of-date screen (C4), they see the same message: "We've already started making your order, so it can't be cancelled now. If you need help, talk to us at the counter." The barista sees nothing change.
+- **Customer side:** "Cancel order" asks for confirmation: "Cancel order {n}? We'll refund {amount}." Buttons "Cancel order" and "Keep order". On success: **Canceled**, "Canceled by you", full refund.
+- **Barista side:** tablet alert; the order stays where it was in the list, marked **Canceled** ("Canceled by customer"), until the barista taps "Got it", so it can't be missed or started by mistake. Then it moves to Finished today. The acknowledgement is stored on the server (ground rule 4).
+- **Too late, one message for every case:** once the order is Being made, "Cancel order" is not offered. If the customer had the confirmation open when the barista tapped Start making (B1), or their request crossed with it or came from an out-of-date screen (C4), they see the same message: "We've already started making your order, so it can't be canceled now. If you need help, talk to us at the counter." The barista sees nothing change.
 - **Undo interplay (proposal, OQ 1):** if the barista undoes Start making within 10 s, the order is Received again and the customer can cancel again.
 
 ### 5.3 Order running late
@@ -282,28 +311,28 @@ Each exception: what happens, what the customer sees, what the barista sees, and
 - **Customer side:** status unchanged; "Running late. We're working on it." In-app only by default (OQ 6).
 - **Barista side:** **Running late** flag on the order; action "Add 5 min" (proposal, OQ 12) to give the customer a new honest time. Adding time is optional; without it the flag stays until Ready.
 - **After Add 5 min:** the flag stops applying while the new time is in the future. Both apps show the time-added line "Now ready around {time}." with no "Running late." in front. On scheduled orders, "Pickup at {time}" stays and the time-added line is added under it. If the new time passes too, the flag applies again: "Running late. We're working on it." on the phone, and "Running late" with "Add 5 min" on the tablet.
-- **Ends:** when the order becomes Ready (normal path) or Cancelled.
+- **Ends:** when the order becomes Ready (normal path) or Canceled.
 
 ### 5.4 Order never picked up
 
 - **Pickup overdue (proposal, OQ 13):** once the **pickup grace period** (15 minutes) has passed after Ready, or after the scheduled pickup time if that is later, the tablet shows **Pickup overdue**. The customer's order page shows "Your order is waiting at the counter." for as long as the condition holds, and gets **one** push.
 - **Customer arrives later the same day:** barista marks picked up as normal.
 - **At closing (confirmed, OQ 4):** the closing sweep cancels every order still Ready with reason **Not picked up**, with **no automatic refund** because the order was made. The customer description adds a next step: "This order wasn't picked up before closing. If you need help, talk to us at the counter." This guarantees Ready never stays open forever, without giving the barista a cancel button they're not allowed to have.
-- Orders still Received or Being made at closing are cancelled with reason **Not made before closing** and fully refunded (should be rare; the cafe's fault, not the customer's).
-- **Tablet treatment of swept orders (intended):** closing-sweep cancellations go straight to **Finished today** with their status, reason label and "Cancelled {time}", **with no tablet alert and no "Got it"**. Unlike a customer cancellation, there is nothing the barista could make by mistake: the sweep runs at closing, when the barista is present and nothing more is being made. The customer still gets the in-app change and a push (S4).
+- Orders still Received or Being made at closing are canceled with reason **Not made before closing** and fully refunded (should be rare; the cafe's fault, not the customer's).
+- **Tablet treatment of swept orders (intended):** closing-sweep cancellations go straight to **Finished today** with their status, reason label and "Canceled {time}", **with no tablet alert and no "Got it"**. Unlike a customer cancellation, there is nothing the barista could make by mistake: the sweep runs at closing, when the barista is present and nothing more is being made. The customer still gets the in-app change and a push (S4). **Phase 5 clarification (2026-12-05):** any change on a swept order that was still waiting for "Got it" is cleared by the sweep on the server, so it needs no "Got it" and a reload doesn't show it again. The sweep skips orders that are already Canceled, so a Canceled order still waiting for "Got it" at closing stays marked until the barista taps it.
 
 ### 5.5 Either device offline or reconnecting
 
-The server holds the truth; apps never queue order actions to send later, because a queued action could be applied to a state the person never saw (for example, starting an order that was cancelled while offline).
+The server holds the truth; apps never queue order actions to send later, because a queued action could be applied to a state the person never saw (for example, starting an order that was canceled while offline).
 
 | | Customer phone | Counter tablet |
 | --- | --- | --- |
 | **Offline on first load** (nothing loaded yet) | "Can't load your order. You're offline." No "Last updated". Retries automatically. | "Can't load orders. The tablet is offline." No "Last updated". Retries automatically. |
-| **Goes offline** (after a load) | Keeps showing the last known order and status with "You're offline. Last updated {time}." Order actions (cancel, swap, refund, place order) can't be used, and the offline message says why. | Keeps showing all orders with a clear, persistent "Tablet offline. Last updated {time}. Orders may be out of date." Order and menu actions can't be used until reconnected. "Got it" can't be used either, because acknowledgements are stored on the server (ground rule 4): it shows "Can't be used while the tablet is offline." like the other actions, and any cancelled or changed order stays marked until the tablet reconnects and the barista taps "Got it". After 2 minutes offline, adds "Customers can't order ahead until the tablet is back online." (S5). |
+| **Goes offline** (after a load) | Keeps showing the last known order and status with "You're offline. Last updated {time}." Order actions (cancel, swap, refund, place order) can't be used, and the offline message says why. | Keeps showing all orders with a clear, persistent "Tablet offline. Last updated {time}. Orders may be out of date." Order and menu actions can't be used until reconnected. "Got it" can't be used either, because acknowledgements are stored on the server (ground rule 4): it shows "Can't be used while the tablet is offline." like the other actions, and any canceled or changed order stays marked until the tablet reconnects and the barista taps "Got it". After 2 minutes offline, adds "Customers can't order ahead until the tablet is back online." (S5). |
 | **Reconnecting** | "Reconnecting…" Retries automatically; no action needed. | "Reconnecting…" Retries automatically. |
 | **Back online** | Fetches the full current order (not a replay). Shows the latest status. If the order became Ready, shows Ready even if the push was missed. | Fetches all open orders and the stored acknowledgements. Orders that arrived while offline get the normal new-order alert; cancellations and customer choices made while offline get their normal alerts and stay highlighted until acknowledged. Then shows "Back online." if ordering never paused, or "Back online. Customers can order again." after a pause (S6). |
 | **Effect on the other side** | Nothing changes for the barista; the order carries on. Choice windows (5.1) keep running on the server. Both apps keep counting {m} down locally to the end time the server sent, under the offline wording. If the customer misses the window, the system refund applies and they see it when back. | Customers see their orders as normal. If the tablet is offline for more than 2 minutes, **ordering is paused** for new orders (S5, proposal OQ 8), so nobody pays for an order no one can see. Existing orders may become Running late, which customers see as usual. |
-| **Action sent just before dropping** | If the result didn't arrive, the app checks the order on reconnect and shows what actually happened. If the order was cancelled, it first says "Order {n} was cancelled: {customer reason label}." and then shows the Cancelled view. Otherwise it shows the unchanged status. It never shows success it didn't receive. For a checkout, this is Checking payment (5.6). | Same: on reconnect the tablet shows the server's state for that order, with the barista refusal message if its action didn't apply (5.8). |
+| **Action sent just before dropping** | If the result didn't arrive, the app checks the order on reconnect and shows what actually happened. If the order was canceled, it first says "Order {n} was canceled: {customer reason label}." and then shows the Canceled view. Otherwise it shows the unchanged status. It never shows success it didn't receive. For a checkout, this is Checking payment (5.6). | Same: on reconnect the tablet shows the server's state for that order, with the barista refusal message if its action didn't apply (5.8). |
 
 **Server unreachable for both:** customers can't place orders ("We can't take orders right now. Please try again in a few minutes."); both apps behave as offline above.
 
@@ -317,20 +346,22 @@ The server holds the truth; apps never queue order actions to send later, becaus
 
 | # | Check fails | Customer goes back to | Message |
 | --- | --- | --- | --- |
-| R1 | Outside ordering hours (proposal, OQ 15) | Basket | "We're closed. Ordering ahead opens at {time}. You haven't been charged. Your basket is saved." |
-| R2 | Ordering paused (proposal, OQ 8) | Basket | "Ordering ahead is paused right now. You haven't been charged. Your basket is saved. Please try again in a few minutes." When ordering resumes, S6 applies. |
-| R3 | An item, or an option on it, is unavailable (confirmed, OQ 14) | Basket, with each affected item marked "Unavailable" | "Sorry, {menu item} isn't available any more. You haven't been charged. Remove it or change it, then try again." (For an option: "Sorry, {option} isn't available any more. You haven't been charged. Remove it or change it, then try again.") If several items are affected, the message names the first affected item or option, and every affected item is marked "Unavailable" in the basket. The customer must remove or change every affected item before "Pay and place order" can be used again. |
-| R4 | The pickup time is no longer valid (it has passed, is now too soon, or is after the last pickup time) | The pickup-time step | "{time} isn't available any more. Choose another pickup time. You haven't been charged." |
+| R1 | Outside ordering hours (proposal, OQ 15) | Cart (checkout state Basket) | "We're closed. Ordering ahead opens at {time}. You haven't been charged. Your cart is saved." |
+| R2 | Ordering paused (proposal, OQ 8) | Cart (checkout state Basket) | "Ordering ahead is paused right now. You haven't been charged. Your cart is saved. Please try again in a few minutes." When ordering resumes, S6 applies. |
+| R3 | An item, or an option on it, is unavailable (confirmed, OQ 14) | Cart (checkout state Basket), with each affected item marked "Unavailable" | "Sorry, {menu item} isn't available anymore. You haven't been charged. Remove it or change it, then try again." (For an option: "Sorry, {option} isn't available anymore. You haven't been charged. Remove it or change it, then try again.") If several items are affected, the message names the first affected item or option, and every affected item is marked "Unavailable" in the cart. The customer must remove or change every affected item before "Pay and place order" can be used again. |
+| R4 | The pickup time is no longer valid (it has passed, is now too soon, or is after the last pickup time) | The pickup-time step | "{time} isn't available anymore. Choose another pickup time. You haven't been charged." |
 | G1 (guard) | Quantity outside 1 to 10, or no valid first name (up to 20 characters) (§3). Checked last, after R1 to R4. | Check and pay, not charged | The limit message for that field, from the phone flow. This is a server-only guard: the phone prevents it, so customers shouldn't normally see it. |
+
+**Phase 5 clarification (2026-12-07):** the server also refuses, before payment, a cart it can't price against the current menu: a menu item or option that is no longer on the menu, choices the menu item no longer accepts, or an empty cart (refusal `invalid`; build doc §9.3). It happens only if the menu changed under a saved cart. The customer is not charged and goes back to the cart; the phone marks the items that no longer match the menu "Unavailable" where it can, and the message comes from the phone flow (P3-11, P3-11a). As after R1 to R4 and G1, the next "Pay and place order" is a new checkout attempt (5.7), and Checking payment can end in this outcome too. Tablet: nothing, as for every outcome except success. No status, transition, locked wording, flag, reason or glossary term changed.
 
 If payment was already taken before a pause, an availability change or the end of ordering hours, the order is created as normal and the customer sees **Received**. An item that became unavailable then goes through 5.1. During a pause, the barista sees the order with the new-order alert as soon as the tablet reconnects.
 
-**Payment failed (payment tried and declined).** One message wherever it appears (C2 and here): "Your payment didn't go through. You haven't been charged. Check your details and try again." Basket and pickup time are kept. Actions: "Try again" (a new checkout attempt, 5.7) or "Back to basket".
+**Payment failed (payment tried and declined).** One message wherever it appears (C2 and here): "Your payment didn't go through. You haven't been charged. Check your details and try again." Cart and pickup time are kept. Actions: "Try again" (a new checkout attempt, 5.7) or "Back to cart".
 
 **Unknown outcome (Checking payment).** If the connection drops before the result arrives, or the customer reopens the app mid-checkout, the phone shows "Checking your payment…" and asks the server using the **same** checkout attempt (5.7). It never charges twice, and it ends in exactly one of these outcomes:
 - **Payment had succeeded:** the order, status **Received**.
 - **Payment was tried and declined:** **Payment failed**, with its message above. "Check your details" applies here because the payment really was tried.
-- **The request never reached the server:** back to the basket, not charged, with a message that doesn't blame the customer: "We couldn't send your order because the connection dropped. You haven't been charged. Your basket is saved. Please try again." The button is "Pay and place order" as usual.
+- **The request never reached the server:** back to the cart, not charged, with a message that doesn't blame the customer: "We couldn't send your order because the connection dropped. You haven't been charged. Your cart is saved. Please try again." The button is "Pay and place order" as usual.
 - **Refused before payment (R1 to R4, or guard G1):** the matching row above.
 
 **Stub:** the stub must be able to simulate both success and failure so both states can be built and tested (note for Build).
@@ -353,11 +384,11 @@ When a barista action is refused because the order changed first, the tablet sho
 
 | Conflict | Wins | Loser is told |
 | --- | --- | --- |
-| Customer cancels / barista starts making | Whichever reaches the server first | Customer: the too-late message (5.2). Barista: the barista refusal message; the order shows Cancelled (C3 alert) instead of moving to Being made. |
+| Customer cancels / barista starts making | Whichever reaches the server first | Customer: the too-late message (5.2). Barista: the barista refusal message; the order shows Canceled (C3 alert) instead of moving to Being made. |
 | Customer chooses swap or refund / choice window ends | First | Customer: "We've already refunded {item}." |
-| Customer action (cancel, swap, refund) / system cancellation (closing sweep, or last item refunded by S1) | First | **System first:** the customer's request is refused. The phone shows "This order was cancelled before your change went through." and then the Cancelled view with its reason. Barista: nothing extra beyond the cancellation itself (a swept order is in Finished today with no alert, 5.4; an all-items-unavailable order gets the C3 treatment). **Customer first:** their action applies and the barista sees it as normal (C3, C5 or C6). The system event then acts on the updated order. If the customer cancelled first, the order is already Cancelled with reason "Cancelled by you" and the sweep skips it. |
+| Customer action (cancel, swap, refund) / system cancellation (closing sweep, or last item refunded by S1) | First | **System first:** the customer's request is refused. The phone shows "This order was canceled before your change went through." and then the Canceled view with its reason. Barista: nothing extra beyond the cancellation itself (a swept order is in Finished today with no alert, 5.4; an all-items-unavailable order gets the C3 treatment). **Customer first:** their action applies and the barista sees it as normal (C3, C5 or C6). The system event then acts on the updated order. If the customer canceled first, the order is already Canceled with reason "Canceled by you" and the sweep skips it. |
 | Barista undoes Start making / customer's earlier cancel was refused | No conflict: after the undo the order is Received again and a new cancel request is accepted | Customer sees "Cancel order" offered again |
-| Closing sweep / barista marks picked up | First | Barista: the barista refusal message ("It's now Cancelled."), or the sweep skips the order if it was Picked up first. |
+| Closing sweep / barista marks picked up | First | Barista: the barista refusal message ("It's now Canceled."), or the sweep skips the order if it was Picked up first. |
 | Barista taps Undo / the 10 s undo window has already ended (proposal, OQ 1) | The window end | Barista: the late-Undo refusal "Too late to undo. Order {n} is {status}." The order stays as it is, and the customer sees nothing change. |
 | Barista taps Undo within the window / the order moved on for another reason, e.g. S1 or a cancellation (proposal, OQ 1) | The other change | Barista: the general barista refusal message, "Order {n} changed before your tap went through. It's now {status}." The customer sees only the other change. |
 | Checkout reaches the server / ordering pauses, ordering hours end, or an item becomes unavailable | Whichever happens first (5.6) | Customer: the matching refusal message (R1 to R3), or nothing if the order was created |
@@ -379,13 +410,13 @@ Locked wording for the shared order-status component (brief: one shared componen
 | Being made | Being made | Your order is being made now. | (same) | Being made | Mark ready |
 | Ready | Ready | Your order is ready. Pick it up at the counter. | (same) | Ready | Mark picked up |
 | Picked up | Picked up | You've picked up this order. Enjoy! | (same) | Picked up | (none) |
-| Cancelled | Cancelled | Reason label plus description, below. | (same) | Cancelled | (none; "Got it" to acknowledge a new cancellation, except closing-sweep cancellations) |
+| Canceled | Canceled | Reason label plus description, below. | (same) | Canceled | (none; "Got it" to acknowledge a new cancellation, except closing-sweep cancellations) |
 
-Cancelled: what each side sees, in this order (status label, reason label, description).
+Canceled: what each side sees, in this order (status label, reason label, description).
 
 | Reason key | Customer reason label | Customer description | Barista reason label |
 | --- | --- | --- | --- |
-| `customer` | Cancelled by you | You cancelled this order. We've refunded {amount}. | Cancelled by customer |
+| `customer` | Canceled by you | You canceled this order. We've refunded {amount}. | Canceled by customer |
 | `all_items_unavailable` | All items unavailable | Sorry, nothing in this order was available. We've refunded {amount}. ({amount} = Total refunded.) | All items unavailable |
 | `not_made_before_closing` (confirmed, OQ 4) | Not made before closing | Sorry, we couldn't make your order before closing. We've refunded {amount}. | Not made before closing |
 | `not_picked_up` (confirmed, OQ 4) | Not picked up | This order wasn't picked up before closing. If you need help, talk to us at the counter. | Not picked up |
@@ -410,11 +441,13 @@ Push notification text (proposal, OQ 6; matches in-app copy):
 | Ready confirmed (B3, S10) | Order {n} is ready. Pick it up at the counter. |
 | Item unavailable (B6, B8), one per item | Sorry, {item} is unavailable. Choose a swap or a refund. |
 | Choice window ended (S1), not the last item | We've refunded {amount} for {item}. |
-| Choice window ended (S1), last item | Order {n} was cancelled: All items unavailable. |
+| Choice window ended (S1), last item | Order {n} was canceled: All items unavailable. |
 | Pickup overdue (S3), once | Order {n} is waiting at the counter. |
-| Closing sweep (S4) | Order {n} was cancelled: {customer reason label}. |
+| Closing sweep (S4) | Order {n} was canceled: {customer reason label}. |
 
 Words never to use for statuses are listed in the glossary.
+
+**Spelling and keys (revision 5):** the status label is "Canceled" (US English, A10), and so are "Canceled by you", "Canceled by customer", "Canceled {time}" and "was canceled" / "can't be canceled". The data key stays `cancelled` (status), as do `cancelledAt` and the reason keys; only shown text changed. Likewise the customer's pre-order collection is called "cart" in all copy, while the internal checkout state stays `Basket` and the phone's copy keys keep their names (`basket.*`, `checkout.back_to_basket`).
 
 ---
 
@@ -429,9 +462,9 @@ Words never to use for statuses are listed in the glossary.
 | A5 | *Retired in revision 4.* Replaced by menu availability (section 2.5, confirmed OQ 14). | — | — |
 | A6 | The customer can't edit an order after placing it (other than swap or refund for unavailable items, and cancel). | Not requested in the brief; editing would need a new transition and payment change. | Confirm with owner. |
 | A7 | Stubbed refunds always succeed instantly; real refund failure handling is deferred until a provider is chosen. | Brief stubs payment. | Revisit when a provider is chosen. |
-| A8 | Times are shown in the cafe's local time using the phone's or tablet's 12- or 24-hour preference. | Customer and barista must see the same clock time. | Confirm cafe locale. |
-| A9 | One currency, the cafe's local currency, shown as `{amount}` in this contract. | Copy needs a currency format. | Confirm with owner. |
-| A10 | Copy uses British English spelling ("Cancelled", as in the brief). | The brief spells it "Cancelled"; keeps one spelling everywhere. | Confirm cafe locale with owner. |
+| A8 | Times are shown in the cafe's local time using the phone's or tablet's 12- or 24-hour preference. | Customer and barista must see the same clock time. | Confirmed by the user (2026-12-07, revision 5): 12-hour times. **Note:** the "device preference" wording is kept, but `en-US` decides in practice: both apps format every time with `en-US` (their default), so the customer and the barista always see the same 12-hour time ("7:30 AM", "2:30 PM"; rule in §3), whatever the device is set to. |
+| A9 | One currency, the cafe's local currency, shown as `{amount}` in this contract. | Copy needs a currency format. | Confirmed by the user (2026-12-07): US dollars, for example "$4.60". |
+| A10 | Copy uses US English (`en-US`): US spelling ("Canceled", "Canceling", "color"), US words ("cart", not "basket"; "anymore", not "any more"). *Changed in revision 5;* revision 4 said British English ("Cancelled", as in the brief). Data keys and field names keep their existing spelling and are never shown: the status key `cancelled`, the field `cancelledAt`, the internal checkout state `Basket` and the phone copy keys `basket.*`. | Kirk's Cafe is in New York; one spelling everywhere. The brief still spells it "Cancelled" (decision 4); for copy, this contract wins. | Confirmed by the user (2026-12-07): "go ahead all apply recommended US changes". |
 | A11 | Customers never mark their own order as picked up; only the barista does, at handover. | Keeps Picked up truthful and owned by one side. | Confirm with owner. |
 | A12 | A guest can find their open order again on the same phone (for example after closing the browser) without an account. | Status and swap or refund choices are useless if a guest loses the order page; Checking payment also relies on it. | Phone flow designs the mechanism; Build confirms feasibility. |
 
@@ -447,14 +480,14 @@ Each open one has a recommended default that applies until answered. Confirmed o
 
 2. **Swaps: which items can the customer swap to, and what about price differences?**
    *Why it matters:* changes the swap list, whether the difference is refunded or a second payment is needed, and the payment states.
-   *Recommended:* any available menu item whose unit price (with options) is the same as or lower than the unit price paid; quantity kept; difference × quantity refunded automatically (payment state Partly refunded). No swaps to dearer items in v1 (that would need a second payment).
+   *Recommended:* any available menu item whose unit price (with options) is the same as or lower than the unit price paid; quantity kept; difference × quantity refunded automatically (payment state Partly refunded). No swaps to more expensive items in v1 (that would need a second payment).
 
 3. **Does marking an item unavailable on an order (B6) also change the menu?**
    *Why it matters:* with menu availability now confirmed (OQ 14), the barista can always use the Menu screen. If B6 also changes the menu, one tap from an order takes the menu item (or option) off for new orders and starts the swap-or-refund flow on every other open order that has it. That saves a step, but it is a bigger effect than the barista may expect from one order. If B6 doesn't change the menu, the next customer can order the same thing until the barista visits the Menu screen.
    *Recommended:* yes. B6 asks whether the whole menu item or one option is out, then works exactly like B8 for that choice. The tablet confirmation names the other affected orders before it applies.
 
 4. **Orders never picked up: when is the closing sweep, and is the customer refunded?** **Confirmed by the user.**
-   *Decision:* sweep at closing time; orders still Ready are Cancelled with reason Not picked up and **no automatic refund**. Orders still Received or Being made get a full refund. The Not picked up description tells the customer to talk to the cafe at the counter if they need help.
+   *Decision:* sweep at closing time; orders still Ready are Canceled with reason Not picked up and **no automatic refund**. Orders still Received or Being made get a full refund. The Not picked up description tells the customer to talk to the cafe at the counter if they need help.
 
 5. **How long is the swap-or-refund choice window, and what happens at the end?**
    *Why it matters:* the barista can't mark the order ready while waiting; too long holds up the counter, too short rushes the customer.
@@ -469,7 +502,7 @@ Each open one has a recommended default that applies until answered. Confirmed o
 
 8. **Pausing ordering when the tablet is offline: yes, and after how long?**
    *Why it matters:* without it, customers can pay for orders that no barista can see. It also adds the "paused" outcome to checkout (5.6, R2).
-   *Recommended:* yes, after 2 minutes offline; resume automatically once the tablet is back online and has fetched open orders. A checkout that reaches the server during a pause is not charged and returns to the basket.
+   *Recommended:* yes, after 2 minutes offline; resume automatically once the tablet is back online and has fetched open orders. A checkout that reaches the server during a pause is not charged and returns to the cart.
 
 9. **Scheduled pickup times: what granularity and limits?**
    *Why it matters:* defines valid pickup times on the phone (and R4) and when scheduled orders appear due on the tablet.
@@ -489,7 +522,7 @@ Each open one has a recommended default that applies until answered. Confirmed o
 
 13. **Pickup overdue: how long is the pickup grace period, and how many reminders?**
     *Why it matters:* decides when the tablet flags an order as Pickup overdue and when (and how often) the customer is reminded. Too short nags customers on their way; too long leaves drinks going cold with no nudge.
-    *Recommended:* 15 minutes after Ready, or after the scheduled pickup time if that is later. The in-app reminder shows while the condition holds; one push only. The flag stays on the tablet until Picked up or Cancelled.
+    *Recommended:* 15 minutes after Ready, or after the scheduled pickup time if that is later. The in-app reminder shows while the condition holds; one push only. The flag stays on the tablet until Picked up or Canceled.
 
 14. **Menu availability: can the barista mark menu items and single options unavailable or available at any time?** **Confirmed by the user.**
     *Decision:* yes. The tablet gets a Menu screen where the barista can mark any menu item or a single option (for example oat milk) unavailable or available at any time, with or without an order. Unavailable menu items and options can't be ordered. Open orders that include them go through the swap-or-refund flow. Making something available again doesn't change open orders. Written up in section 2.5 (B8, B9); replaces assumption A5.
@@ -509,17 +542,17 @@ Each open one has a recommended default that applies until answered. Confirmed o
   - **Events and timers:** a ready confirmed event 10 s after Mark ready, only if the order is still Ready, which drives the push and the phone's in-page Ready alert. The pause after 2 minutes offline and resume on reconnect. Ordering hours (OQ 15). The closing sweep. The start-by move for Later today.
   - **Menu and swaps:** B8 applies to every matching item in open Received or Being made orders; B9 changes nothing on open orders. Swap price compared per unit, quantity kept, earlier price differences taken into account.
   - **Tablet-only data:** "Got it" acknowledgements stored per order.
-- **Design Systems / UI:** one shared order-status component shows the five labels, the flag list (Swap or refund needed once per order), the time-added line, the cancellation reason label for the audience, and the customer description. It must not rely on colour alone. Labels and descriptions in section 6 are fixed text.
+- **Design Systems / UI:** one shared order-status component shows the five labels, the flag list (Swap or refund needed once per order), the time-added line, the cancellation reason label for the audience, and the customer description. It must not rely on color alone. Labels and descriptions in section 6 are fixed text.
 - **Phone and tablet flows:** update to revision 4. Points that land on both apps:
   - time-added line (5.3);
   - per-item notices with time left (5.1);
   - ready confirmed (B3, S10);
   - refusal outcomes R1 to R4 (5.6);
-  - last-item Cancelled view (5.1);
+  - last-item Canceled view (5.1);
   - system-cancellation conflict messages (5.8);
   - first-load offline wording (5.5);
   - Menu screen and menu effects (2.5);
   - Later today (2.2);
   - closing-sweep treatment (5.4).
-- **QA:** use sections 4 and 5 as the cross-device sync checklist at checkpoints 2, 4 and 6: for every row, perform the action on one device and check the other. B8 and B9 also need checking against the phone's menu and basket.
+- **QA:** use sections 4 and 5 as the cross-device sync checklist at checkpoints 2, 4 and 6: for every row, perform the action on one device and check the other. B8 and B9 also need checking against the phone's menu and cart.
 - **Translation:** all text in section 6 and the quoted messages in sections 4 and 5, plus the `{first name}`, `{item}`, `{old item}`, `{new item}`, `{menu item}`, `{option}`, `{amount}`, `{time}`, `{n}`, `{m}`, `{status}`, `{customer reason label}` placeholders.

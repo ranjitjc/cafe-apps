@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB" data-device="tablet">
+<html lang="en-US" data-device="tablet">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,13 +22,13 @@
   <p class="doc-title">T3 Mark unavailable from an order (dialog), and T1f-4</p>
   <dl class="doc-meta">
     <dt>Feature</dt><dd>order-ahead-tablet. <a href="index.html">All screens</a>. Opened from "Mark unavailable" on an item row in <a href="order-detail.html#T2-1">T2</a>.</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/flow.md</code> (Phase 4, revision 2026-12-04d): §2.7, §3.3 rows T3-1 to T3-6 and T1f-4; copy <code>t3.*</code>, <code>blocked.choose_first</code>, <code>menu.done.*</code>, <code>action.failed</code>, <code>refusal.barista</code>.</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/flow.md</code> (Phase 4, revision 2026-12-04d; copy, money, times and spelling updated to Phase 5 revision 2026-12-07b and order contract revision 5): §2.7, §3.3 rows T3-1 to T3-6 and T1f-4; T3-6 Focus and Clears notes from tablet flow revision 2026-12-07c, §2.15 "Inline order messages: what clears them" and "Focus when an inline order message appears"; copy <code>t3.*</code>, <code>blocked.choose_first</code>, <code>menu.done.*</code>, <code>action.failed</code>, <code>refusal.barista</code>.</dd>
     <dt>Design system</dt><dd>0.3.1. Dialog, confirm with a <b>primary</b> (not destructive) confirm and an option chooser, single choice (components.md §3, §10; patterns §8). Tablet action layout: dismiss left, confirm right, bottom right, <code>--space-target-gap</code> apart. Toast with action for T1f-4 (patterns §18).</dd>
-    <dt>Behaviour</dt><dd>Native <code>&lt;dialog&gt;</code> opened with <code>showModal()</code> in Build (shown here as <code>role="dialog"</code> <code>aria-modal="true"</code>); background inert; tapping the scrim never closes it; Escape = "Keep item". Focus on open: the first option (T3-1), or the confirm when the item has no options (T3-2). Lists of orders wrap, never truncate. Example order: Order 40, Priya, item "2 x Latte, Large, Oat milk, Extra shot".</dd>
+    <dt>Behavior</dt><dd>Native <code>&lt;dialog&gt;</code> opened with <code>showModal()</code> in Build (shown here as <code>role="dialog"</code> <code>aria-modal="true"</code>); background inert; tapping the scrim never closes it; Escape = "Keep item". Focus on open: the first option (T3-1), or the confirm when the item has no options (T3-2). Lists of orders wrap, never truncate. Example order: Order 40, Priya, item "2 x Latte, Large, Oat milk, Extra shot".</dd>
     <dt>States</dt><dd>T3-1, T3-2, T3-3, T3-4, T3-5, T3-6, T1f-4</dd>
     <dt>Proposed additions</dt><dd>None on this screen.</dd>
     <dt>Accessible names</dt><dd>The confirm keeps the plain name "Mark unavailable" (the dialog heading gives the context; copy deck 4.1). The T1f-4 toast shortcut is "Make available, {menu item}" / "Make available, {option}".</dd>
-    <dt>Order status in T2</dt><dd>Ready-by line only while Received or Being made (gone on the Cancelled Order 46 in T3-6); every timestamp in the slot 8 line, last in the order status; none in the right column.</dd>
+    <dt>Order status in T2</dt><dd>Ready-by line only while Received or Being made (gone on the Canceled Order 46 in T3-6); every timestamp in the slot 8 line, last in the order status; none in the right column.</dd>
     <dt>Assumptions</dt><dd>None open. T3-5 (banner "Try again" plus the normal actions) is confirmed as designed by Design Systems 0.3.0.</dd>
   </dl>
   <nav class="doc-toc" aria-label="States in this file"><a href="#T3-1">T3-1</a><a href="#T3-2">T3-2</a><a href="#T3-3">T3-3</a><a href="#T3-4">T3-4</a><a href="#T3-5">T3-5</a><a href="#T3-6">T3-6</a><a href="#T1f-4">T1f-4</a></nav>
@@ -178,20 +178,23 @@
 <figure class="frame" id="T3-6">
   <figcaption>
     <p class="frame-label"><span class="frame-id">T3-6</span> T3 Order dialog: Refused</p>
-    <div class="frame-notes"><p><b>Trigger:</b> the order changed first. Example: Tom cancelled Order 46 while the dialog was open. The dialog closes; T2 shows the current state with a page-level Error banner under the header (<code>role="alert"</code>, <code>tabindex="-1"</code>, focus moves to it). The order is Cancelled, so no item has "Mark unavailable" (T2-2 rule). Clears on the next action.</p></div>
+    <div class="frame-notes"><p><b>Trigger:</b> the order changed first. Example: Tom canceled Order 46 while the dialog was open. The dialog closes; T2 shows the current state with the refusal message, <code>role="alert"</code>. The order is Canceled, so no item has "Mark unavailable" (T2-2 rule).</p>
+      <p><b>Out of date in this frame (flow 2026-12-07c):</b> the frame still draws the earlier component-spec layout (<code>features/order-ahead-tablet.md</code> row T3-6): a page-level banner under the header with <code>tabindex="-1"</code> and focus moved to it. Flow §2.15 now treats T3-6 as an inline order message: one per order, shown above the actions in T2 (and on the card on T1), never given focus. Build follows the Focus and Clears notes below; the drawing waits for a Design Systems decision.</p>
+      <p><b>Focus:</b> the tapped control is the item's "Mark unavailable" in T2 that opened T3 (flow §2.15, focus rule 1). Here the item row no longer has it, so focus moves to the order's main action, "Got it" (focus rule 2); with no action left, to the T2 heading. If the item still has "Mark unavailable", focus returns to it. Never moved to the message.</p>
+      <p><b>Clears:</b> when the barista's next action on this order (on the card or in T2, here "Got it") succeeds; or when the status changes from the one it names. A refused or failed action replaces it with the new message. Not by "Close", opening T2 again, tapping a blocked control or acting on another order. Not kept through a reload. Never on a timer (flow §2.15, 2026-12-07c).</p></div>
   </figcaption>
   <div class="screen"><div class="screen__scroll">
     <div class="app-top"><header class="app-header"><a class="btn btn--secondary" href="order-list.html">Close</a><h1 id="a6-h">Order 46, Tom</h1></header>
-      <div class="page-banners"><div class="banner banner--error" role="alert" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p>Order 46 changed before your tap went through. It's now Cancelled.</p></div></div></div>
+      <div class="page-banners"><div class="banner banner--error" role="alert" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p>Order 46 changed before your tap went through. It's now Canceled.</p></div></div></div>
     </div>
     <main class="app-main">
       <article class="ocard ocard--change" aria-labelledby="a6-h" style="grid-template-columns: minmax(0, 2fr) minmax(var(--layout-order-card-min-width), 1fr); column-gap: var(--space-6); align-items: start;">        <div style="display:grid; gap: var(--space-5);">
           <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
-          <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">Cancelled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:32</span> <span>Cancelled 10:34</span></p></div>
-          <ul class="items"><li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Large</p></div><p class="item__price">£3.10</p><span></span></li></ul>
+          <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Canceled</span><span class="os-reason">Canceled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:32&#8239;AM</span> <span>Canceled 10:34&#8239;AM</span></p></div>
+          <ul class="items"><li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Large</p></div><p class="item__price">$3.10</p><span></span></li></ul>
         </div>
         <div style="display:grid; gap: var(--space-5);">
-          <div class="money"><p class="money__state">Refunded</p><p>Total £3.10</p><p>Total refunded £3.10</p></div>
+          <div class="money"><p class="money__state">Refunded</p><p>Total $3.10</p><p>Total refunded $3.10</p></div>
           <div class="actions"><button type="button" class="btn btn--secondary btn--block" aria-label="Got it, Order 46">Got it</button></div>
         </div>
       </article>
@@ -210,15 +213,15 @@
     <main class="app-main">
       <article class="ocard" aria-labelledby="f4-h" style="grid-template-columns: minmax(0, 2fr) minmax(var(--layout-order-card-min-width), 1fr); column-gap: var(--space-6); align-items: start;">
         <div style="display:grid; gap: var(--space-5);">
-          <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36</p>
-            <div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed.</span><span>Waiting for Priya <span role="timer">(5 min left)</span>.</span></p></div><p class="os-ts"><span>Placed 10:26</span> <span>Started 10:27</span></p></div>
+          <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36&#8239;AM</p>
+            <div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed.</span><span>Waiting for Priya <span role="timer">(5 min left)</span>.</span></p></div><p class="os-ts"><span>Placed 10:26&#8239;AM</span> <span>Started 10:27&#8239;AM</span></p></div>
           <ul class="items">
-            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">2 x Latte</span><span class="tag itag itag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></p><p class="item__opts">Large, Oat milk, Extra shot</p></div><p class="item__price">£8.20</p><span></span></li>
-            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">1 x Croissant</span></p></div><p class="item__price">£2.60</p><button type="button" class="btn btn--quiet" aria-label="Mark unavailable, Croissant">Mark unavailable</button></li>
+            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">2 x Latte</span><span class="tag itag itag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></p><p class="item__opts">Large, Oat milk, Extra shot</p></div><p class="item__price">$8.20</p><span></span></li>
+            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">1 x Croissant</span></p></div><p class="item__price">$2.60</p><button type="button" class="btn btn--quiet" aria-label="Mark unavailable, Croissant">Mark unavailable</button></li>
           </ul>
         </div>
         <div style="display:grid; gap: var(--space-5);">
-          <div class="money"><p class="money__state">Paid</p><p>Total £10.80</p></div>
+          <div class="money"><p class="money__state">Paid</p><p>Total $10.80</p></div>
           <div class="actions"><p class="blocked" id="f4-b">Can't mark ready until Priya chooses a swap or refund.</p><button type="button" class="btn btn--primary" aria-disabled="true" aria-describedby="f4-b" aria-label="Mark ready, Order 40">Mark ready</button></div>
         </div>
       </article>

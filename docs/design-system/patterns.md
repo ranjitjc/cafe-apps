@@ -1,6 +1,6 @@
 # Patterns
 
-Version 0.3.1. Recurring combinations of [components](./components.md) for order-ahead. Tokens from [`tokens.css`](./tokens.css); foundations in [`README.md`](./README.md). Patterns say which parts to use and how; they don't lay out screens (UI) or write copy (UX; fixed wording comes from the order contract and the UX copy decks, quoted exactly).
+Version 0.6.1. Recurring combinations of [components](./components.md) for order-ahead. Tokens from [`tokens.css`](./tokens.css); foundations in [`README.md`](./README.md). Patterns say which parts to use and how; they don't lay out screens (UI) or write copy (UX; fixed wording comes from the order contract and the UX copy decks, quoted exactly).
 
 1. [Page layouts](#1-page-layouts)
 2. [Forms and validation](#2-forms-and-validation)
@@ -20,6 +20,7 @@ Version 0.3.1. Recurring combinations of [components](./components.md) for order
 16. [Collapsible group](#16-collapsible-group) (new in 0.2.0)
 17. [Start screen (tablet sound unlock)](#17-start-screen-tablet-sound-unlock) (new in 0.2.0)
 18. [Tablet message strip](#18-tablet-message-strip) (new in 0.2.0)
+19. [App icon and notifications (phone; placeholder until the rebrand)](#19-app-icon-and-notifications-phone-placeholder-until-the-rebrand) (new in 0.4.0)
 
 ---
 
@@ -27,7 +28,22 @@ Version 0.3.1. Recurring combinations of [components](./components.md) for order
 
 **Phone page:** app header; page-level banners (one ordering banner at a time) directly under it; one content column (max `--layout-content-max-width`, margins `--space-page-margin`); sections separated by `--space-6`; the screen's one primary [button](./components.md#1-button) at the end of the content or in a sticky bottom bar (`--color-surface`, top edge `--border-width` `--color-border-subtle`, padding `--space-4` plus the bottom safe area). Content must not hide behind the sticky bar: add matching bottom padding. Sub-pages (item options P2, swap picker P6-S1) are full pages with a back action, not dialogs.
 
-**Tablet page:** app header with the heading, the current clock time (`--type-title-size`, `--font-numeric`, always visible on T1, tablet flow §2.3 rule 6), the changes summary, and links to "Finished today" and "Menu" ([button](./components.md#1-button) secondary, as link); page-level banners under it; the board fills the rest (12 columns, `--layout-grid-gap`, margins `--space-page-margin`). Received, Being made, Ready and the changes summary must be visible together without switching screens. [Order cards](./components.md#7-order-card) never narrower than `--layout-order-card-min-width`. Toasts bottom right. Order detail (T2), Finished today (T4) and the Menu screen (T5) are full screens with one always-visible "Back to orders" or "Close". The board layout itself is UI's decision.
+**Tablet page:** app header with the heading, the current clock time (`--type-title-size`, `--font-numeric`, always visible on T1, tablet flow §2.3 rule 6; 12-hour "12:45 PM", see "Times" below), the changes summary, and links to "Finished today" and "Menu" ([button](./components.md#1-button) secondary, as link); page-level banners under it; the board fills the rest (12 columns, `--layout-grid-gap`, margins `--space-page-margin`). Received, Being made, Ready and the changes summary must be visible together without switching screens. [Order cards](./components.md#7-order-card) never narrower than `--layout-order-card-min-width`. Toasts bottom right. Order detail (T2), Finished today (T4) and the Menu screen (T5) are full screens with one always-visible "Back to orders" or "Close". The board layout itself is UI's decision.
+
+**Tablet page header (0.6.0, as the approved previews draw: `docs/ui/order-ahead-tablet/order-list.html`, `order-detail.html`, `finished-today.html`, `menu.html`).** One shape for every tablet screen after T0:
+
+| Part | Rule |
+| --- | --- |
+| Sticky top | The header and the page-level banner strip together, `position: sticky`, `top: 0`, `--z-banner`, on a **`--color-surface` bar** with a bottom edge of `--border-width` `--color-border-subtle`. The board below stays on `--color-bg-page`. The banners sit **on the bar**, under the header row (padding `0 var(--space-page-margin) var(--space-3)`, gap `--space-3`). The offline banner on the surface bar needs no extra edges (components.md §9). |
+| Header row | One wrapping row, items centered, gap `--space-target-gap`, padding `--space-3` (block) and `--space-page-margin` (inline). |
+| 1. Leading slot (optional) | **One** secondary [button](./components.md#1-button) with the as-link option, **before** the heading: "Close" on T2 (its destination is the tablet flow's), "Back to orders" on T4 and T5. Nothing else goes here. Not on T1. It is the first thing in the reading and focus order, then the heading. |
+| 2. Heading | The screen's one `<h1>` at `--type-heading-size`, `--font-weight-bold` ("Orders", "Order {n}, {first name}", "Finished today", "Menu"); `tabindex="-1"` where focus moves to it on open (T2). Wraps; never truncated. |
+| 3. Clock (T1 only) | Directly **after the heading**, in the same row (`--type-title-size`, `--font-weight-semibold`, `--font-numeric`). See "Times" below. |
+| 4. Flexible space | Takes all remaining width (`flex: 1 1 0`), so everything after it sits at the inline end, and the clock's width change is absorbed by it. |
+| 5. Trailing items (T1 only) | Changes summary (when shown), "Finished today", "Menu" / "Menu ({count} unavailable)", gap `--space-target-gap`. |
+
+- Build: this is one page component with a leading slot, a heading, an optional clock, trailing items and banners; T1, T2, T4 and T5 all use it (no screen-local copy of the header).
+- At large text the row wraps: the trailing items move to a second row (at the inline end); the leading slot, heading and clock stay first. Scroll padding follows the measured height (below, "Sticky parts and focus").
 
 **Both:** one `<h1>` per screen (`--type-heading-size`); landmarks (`<header>`, `<main>`); a logical focus order that follows the reading order.
 
@@ -36,7 +52,7 @@ Version 0.3.1. Recurring combinations of [components](./components.md) for order
 | Sticky part | Edge | Reserve |
 | --- | --- | --- |
 | App header (when sticky) and the page-level banner strip (offline, reconnecting, closed, paused, sound off; phone: one ordering banner) | top | `scroll-padding-top` = their combined height |
-| Bottom bar (phone primary action, "Basket ({count})") | bottom | `scroll-padding-bottom` = its height including the bottom safe area (`env(safe-area-inset-bottom)`) |
+| Bottom bar (phone primary action, "Cart ({count})") | bottom | `scroll-padding-bottom` = its height including the bottom safe area (`env(safe-area-inset-bottom)`) |
 | Toast, while shown | bottom (phone: above the bottom bar) | added to `scroll-padding-bottom` |
 
 - Add `--focus-ring-width` plus `--focus-ring-offset` to each reserve, so the focus ring is not clipped either.
@@ -44,6 +60,8 @@ Version 0.3.1. Recurring combinations of [components](./components.md) for order
 - Applies to the page scroll container and to any inner scroll area that sits under a sticky part. The content-padding rule above (content not hidden behind the sticky bar) still applies; scroll padding covers keyboard and screen-reader focus moves as well.
 
 **Large text (0.3.1, WCAG 1.4.4 Resize Text).** Layouts must hold at 200% text: lines and rows wrap, nothing is cut off or overlaps. Status badges, flag tags, item-state tags and cue tags wrap **inside their own box** with the icon at the start, aligned to the first line (components.md §8, "Badges, tags and flags wrap"); a row holding a title and a tag lets the tag drop to the next line.
+
+**Times (0.5.0, contract §3 revision 5).** Every `{time}` is 12-hour `en-US`, up to 8 characters ("12:45 PM"), and is one unit whose "AM"/"PM" never wraps onto a line of its own, while the line around it still wraps between words (components.md §8, "Times on one line"). On the tablet header, the **T1 clock** sits directly after the heading and before the flexible space ("Tablet page header" above; corrected in 0.6.0 to match the approved previews, where 0.5.0 said "at the inline end"), so the one-digit width change between "9:59 AM" and "10:00 AM" is absorbed by the flexible space and never shifts the heading, the changes summary or the header links under a finger. It is plain text, not a live region, and never wraps (it is a single time unit at `--type-title-size`: about 115 px at 100% text, about 230 px at 200%, both far inside the header). If the header runs out of room at large text, the header links and the changes summary wrap to a second row; the clock is never truncated.
 
 ---
 
@@ -62,9 +80,9 @@ Version 0.3.1. Recurring combinations of [components](./components.md) for order
 
 **Uses:** text in the content column, optional [button](./components.md#1-button).
 
-For: an empty basket (P3-3), nothing available on the menu (P1-6), no orders (T1-3), nothing to make now (T1-4), no finished orders (T4-1), order not found (P6-0c).
+For: an empty cart (P3-3), nothing available on the menu (P1-6), no orders (T1-3), nothing to make now (T1-4), no finished orders (T4-1), order not found (P6-0c).
 
-- Centred block, `--space-7` from the top.
+- Centered block, `--space-7` from the top.
 - A short title (`--type-title-size`), one line of explanation (`--color-text-muted`), and at most one action that gets the person going (secondary, as link when it navigates). Words from UX.
 - Not used for "can't load": that's the error state.
 
@@ -96,14 +114,14 @@ For: an empty basket (P3-3), nothing available on the menu (P1-6), no orders (T1
 | Error | Where | Shape |
 | --- | --- | --- |
 | A field is wrong | Under the field | Field error ([text input](./components.md#2-text-input), [option chooser](./components.md#3-option-chooser)) |
-| Payment failed | Page-level on P5 | Error banner with the contract message, "Try again" (primary) and "Back to basket" (secondary) |
-| An action was refused because the order moved on (contract §5.8; too-late cancel §5.2; already refunded §5.1) | Phone: page-level on the order page, focus to it. Tablet: inline in the order card ([order card](./components.md#7-order-card) "Action refused") or page-level when the card has left the board | Error banner with the exact message; the screen shows the server's current state at the same time; no retry (the action is no longer allowed) |
+| Payment failed | Page-level on P5 | Error banner with the contract message, "Try again" (primary) and "Back to cart" (secondary) |
+| An action was refused because the order moved on (contract §5.8; too-late cancel §5.2; already refunded §5.1) | Phone: page-level on the order page, focus to it. Tablet: inline for the order, on its card and in T2 ([order card](./components.md#7-order-card) "Action refused"; focus stays where it was, [§18](#18-tablet-message-strip)) or page-level, focus to it, when the card has left the board | Error banner with the exact message; the screen shows the server's current state at the same time; no retry (the action is no longer allowed) |
 | An action failed (server error, tablet) | Inline in the order card, dialog or Menu screen | Error banner with the copy deck message and "Try again" (secondary) |
 | Can't load a screen, connected (P6-0b, T5-2) | Content area | Error banner with "Try again"; keep whatever was already on screen; `role="status"` (a load failure is not the result of an action, even when the person opened the screen) |
 | Can't load, offline on first load (P1-7, P6-0a, T1 Error first load offline) | Content area | Offline banner (no "Last updated"); retries automatically |
 | Server unreachable (contract §5.5), including the menu's first load (P1-8) | Page-level (P0-6), or in the content area on a first load (P1-8, with "Try again") | Offline banner with `conn.server_unreachable` "We can't take orders right now. Please try again in a few minutes." |
 
-- Errors never use colour alone: icon, message and edge.
+- Errors never use color alone: icon, message and edge.
 - `role="alert"` only when the error follows the person's own action; otherwise `role="status"`.
 - Never show success that wasn't confirmed by the server (contract §5.5).
 
@@ -118,8 +136,8 @@ For: an empty basket (P3-3), nothing available on the menu (P1-6), no orders (T1
 | "Thanks, we'll make {new item} instead." | Phone order page, page-level | Success, **dismissible** with "Close" (accessible name "Close message"); stays until closed, replaced by another outcome, or the person leaves the page (phone P6-14) |
 | "We've refunded {amount} for {item}." | Phone order page, page-level | Success, dismissible (as above; P6-16) |
 | "We didn't hear back, so we've refunded {amount} for {item}." | Phone order page | Info (the customer didn't act) |
-| "Order {n} was cancelled: {customer reason label}." | Phone order page, after reconnect, then the Cancelled view | Info |
-| "{quantity} x {menu item} added to your basket." / "{menu item} removed from your basket." | Phone P1 / P3 | No banner: the visible change plus a polite live-region announcement |
+| "Order {n} was canceled: {customer reason label}." | Phone order page, after reconnect, then the Canceled view | Info |
+| "{quantity} x {menu item} added to your cart." / "{menu item} removed from your cart." | Phone P1 / P3 | No banner: the visible change plus a polite live-region announcement |
 | Tablet menu results and "Order {n} moved to Finished today." | Tablet | Toast ([message strip](#18-tablet-message-strip)) |
 
 - The best confirmation is the changed thing: after "Pay and place order" the order page with status Received; after "Mark ready" the card in Ready.
@@ -152,7 +170,7 @@ For: the barista's 10-second undo after "Start making" and "Mark ready" (contrac
 | Mark unavailable from the Menu screen (tablet T6) | Secondary "Mark unavailable" on a menu entry row | Primary "Mark unavailable" | Secondary "Keep available" | Confirm |
 
 - While confirming: confirm button loading; dismiss blocked.
-- Overtaken (B1 while the cancel confirm is open, C4, a system cancellation, T3 order now Ready or Cancelled): close the dialog and show the message in an error banner on the screen beneath; focus to it.
+- Overtaken (B1 while the cancel confirm is open, C4, a system cancellation): close the dialog and show the message in an error banner on the screen beneath; focus to it. **Tablet T3 overtaken (T3-6, order now Ready or Canceled):** the dialog closes and the refusal is an inline order message in T2, above the actions; focus returns to the item's "Mark unavailable" that opened T3, or, if it's gone, follows the fallback in [§18](#18-tablet-message-strip) "Inline order messages" (0.6.1, tablet flow §2.15).
 - Offline while open (P6-C7): confirm blocked with its reason; dismiss still works.
 - "Make available" has no confirm: one tap, loading state, result toast (tablet flow §2.11).
 - Server error while confirming (T3-5, T6-5): the dialog stays; inline error banner with "Try again"; the confirm stays and does the same (components.md §10, "Error").
@@ -173,7 +191,7 @@ For: the barista's 10-second undo after "Start making" and "Mark ready" (contrac
 | First load offline (§5.5) | Offline banner in the content area, no "Last updated", automatic retry | Same, with the copy deck's retry line |
 | Server unreachable (§5.5) | Offline banner, "We can't take orders right now. Please try again in a few minutes." | Behaves as offline |
 | Closed (S9, OQ 15) | Page-level **closed** banner on P1 to P5, "We're closed. Ordering ahead opens at {time}."; paying blocked (P5-8) | Nothing extra (tablet flow §2.13) |
-| Ordering paused (S5) | Page-level paused banner on P1 to P5; paying blocked (P5-9); basket kept | (offline banner, above) |
+| Ordering paused (S5) | Page-level paused banner on P1 to P5; paying blocked (P5-9); cart kept | (offline banner, above) |
 | Ordering resumes (S6) | Info banner, dismissible with a "Close" button (accessible name "Close message"), replaces the paused banner | (back online, above) |
 | Sound blocked (tablet flow §2.5 rule 6) | — | Page-level **sound off** banner, "Order sounds are off." with secondary "Turn on sounds"; stays until sound works |
 
@@ -191,17 +209,17 @@ Checkout states are not orders and **never appear in the order-status component*
 
 | Checkout state or outcome | Where the customer lands | Shown as | Focus and announcement |
 | --- | --- | --- | --- |
-| `basket` | P3 | Item rows with "Change" and "Remove", total, primary "Choose pickup time" | — |
+| `basket` (the cart; internal state key, never shown; contract §2.1) | P3 | Item rows with "Change" and "Remove", total, primary "Choose pickup time" | — |
 | `paying` | P5 | "Pay and place order" in its loading state, label "Paying…"; nothing else on the screen can be changed | Announced |
 | `checking_payment` | P5 | Block loading indicator, "Checking your payment…"; no actions; with the offline banner if offline (P5-7) | Announced |
-| `payment_failed` | P5 | Error banner, "Your payment didn't go through. You haven't been charged. Check your details and try again."; "Try again" (primary), "Back to basket" (secondary) | Focus to the banner; urgent |
+| `payment_failed` | P5 | Error banner, "Your payment didn't go through. You haven't been charged. Check your details and try again."; "Try again" (primary), "Back to cart" (secondary) | Focus to the banner; urgent |
 | Success | P6 | Order page, order status `received` | Focus to the "Order {n}" heading |
-| **R1** outside ordering hours | P3 (P3-8) | Warning banner at the top, "We're closed. Ordering ahead opens at {time}. You haven't been charged. Your basket is saved."; plus the page-level closed banner (P0-1) | Focus to the warning banner; urgent |
-| **R2** ordering paused | P3 (P3-9) | Warning banner, "Ordering ahead is paused right now. You haven't been charged. Your basket is saved. Please try again in a few minutes."; plus the paused banner (P0-2) | Focus to the banner; urgent |
-| **R3** item or option unavailable | P3 (P3-10) | Warning banner, "Sorry, {menu item} isn't available any more. You haven't been charged. Remove it or change it, then try again." (option wording for an option; names the first affected); every affected item row gets the `unavailable` tag; "Choose pickup time" blocked with "Remove or change the items marked Unavailable to carry on." | Focus to the banner; urgent |
-| **R4** pickup time no longer valid | P4 (P4-6) | Warning banner at the top, "{time} isn't available any more. Choose another pickup time. You haven't been charged."; the time is cleared | Focus to the banner; urgent |
+| **R1** outside ordering hours | P3 (P3-8) | Warning banner at the top, "We're closed. Ordering ahead opens at {time}. You haven't been charged. Your cart is saved."; plus the page-level closed banner (P0-1) | Focus to the warning banner; urgent |
+| **R2** ordering paused | P3 (P3-9) | Warning banner, "Ordering ahead is paused right now. You haven't been charged. Your cart is saved. Please try again in a few minutes."; plus the paused banner (P0-2) | Focus to the banner; urgent |
+| **R3** item or option unavailable | P3 (P3-10) | Warning banner, "Sorry, {menu item} isn't available anymore. You haven't been charged. Remove it or change it, then try again." (option wording for an option; names the first affected); every affected item row gets the `unavailable` tag; "Choose pickup time" blocked with "Remove or change the items marked Unavailable to continue." | Focus to the banner; urgent |
+| **R4** pickup time no longer valid | P4 (P4-6) | Warning banner at the top, "{time} isn't available anymore. Choose another pickup time. You haven't been charged."; the time is cleared | Focus to the banner; urgent |
 | **G1** limit broken (server-only guard) | P5 (P5-13a) | No banner: the field at fault shows its error (first name in the [text input](./components.md#2-text-input); quantity as an error under the affected item in the summary, with "Change" to P3), using the phone flow's limit messages | Focus to the field or item at fault |
-| Request never arrived | P3 (P3-7) | Warning banner, "We couldn't send your order because the connection dropped. You haven't been charged. Your basket is saved. Please try again." | Focus to the banner |
+| Request never arrived | P3 (P3-7) | Warning banner, "We couldn't send your order because the connection dropped. You haven't been charged. Your cart is saved. Please try again." | Focus to the banner |
 | Paid just before a pause or change (P5-14) | P6 | Order page as normal; an item that became unavailable goes through [timed choice](#11-timed-choice-swap-or-refund) | — |
 
 Why warning, not error, for R1 to R4 and the dropped connection: nothing was charged and the customer only needs to change something or wait. Payment failed is the one checkout error.
@@ -221,7 +239,7 @@ Contract §5.1, B6, B8, C5, C6, S1.
 - **Barista (tablet):** the flag line "Swap or refund needed. Waiting for {first name} ({m} min left)."; each Unavailable item named in its own row; "Mark ready" blocked with "Can't mark ready until {first name} chooses a swap or refund."
 - **Offline:** both apps keep counting locally; the phone adds the offline note under each notice; when the local count ends, the phone shows "Time's up. We'll show what happened when you're back online." and the tablet's flag detail reads "Swap or refund needed. Waiting for {first name}" with "Time's up. Waiting to reconnect." as its next line (OC-38); on reconnect the server's result replaces them.
 - **Result:** the item tag changes (`swapped` with "Swapped from {old item}", or `item_refunded`), the flag goes when no item is Unavailable; the phone shows the outcome banner ([section 6](#6-success-and-outcome-messages)); the tablet card enters the change attention state.
-- **Conflict:** "We've already refunded {item}." error banner; system cancellation first: "This order was cancelled before your change went through." error banner, then the Cancelled view.
+- **Conflict:** "We've already refunded {item}." error banner; system cancellation first: "This order was canceled before your change went through." error banner, then the Canceled view.
 
 ---
 
@@ -235,10 +253,35 @@ Contract §5.1, B6, B8, C5, C6, S1.
 | "Time to start" | S8 (with "Start by {time}") | Attention: new (info edge, `alarm-clock` tag) | First touch of that order |
 | "Check this order" | C3, C5, C6, S1, last item refunded; the same while offline | Attention: change (amber edge and fill, `eye` tag, changed items marked) | "Got it" accepted by the server |
 
-- **Changes summary (T1b):** a secondary [button](./components.md#1-button) with the `eye` icon in the T1 header, label "1 change to check" / "{count} changes to check"; hidden at 0; counts changes in collapsed Later today too; tap goes to and opens the next marked order.
+- **Changes summary (T1b):** a secondary [button](./components.md#1-button) with the `eye` icon in the T1 header, label "1 order to check" / "{count} orders to check" (counts orders, each once; tablet flow 2026-12-05a); hidden at 0; counts orders in collapsed Later today too; tap goes to and opens the next marked order.
 - **Got it:** secondary, one per card, clears every change marked at that moment; "Updating…" while loading; blocked offline.
 - No alert, cue or attention state for Running late, Pickup overdue, the closing sweep, ordering hours, or items the barista made Unavailable.
-- Sound is Build's and UX's; it is never the only cue, and visual cues work with sound off. Nothing flashes more than three times a second.
+- Sound is never the only cue, and visual cues work with sound off. Nothing flashes more than three times a second.
+
+### 12.1 Order sounds (tablet; placeholder until the rebrand, 0.6.0)
+
+> **Placeholder.** Neutral tones generated in code with the Web Audio API: no audio files, no new dependency. Replace them at the rebrand (or when UX asks for different sounds); keep the rules under the table.
+
+The tablet flow (§2.5 rules 3 and 4) asks for **two distinct sounds**: one for **arrival and start-by** (the "new" cues "Just in" and "Time to start"), played once; one for **changes to check** ("Check this order"), played when the change arrives and again **every 60 seconds** while any change waits for "Got it". Arrival and start-by share one sound on purpose (the flow's rule); their cue text tells them apart.
+
+| | Sound A, "new order" | Sound B, "check this order" |
+| --- | --- | --- |
+| Plays for | Arrival and start-by (once per event) | A change to check, and the 60-second reminder |
+| Notes | **Two** notes, **rising**: 660 Hz for 180 ms, then 990 Hz for 280 ms, 20 ms apart | **Three** notes, **falling**: 880 Hz for 160 ms, 660 Hz for 160 ms, 440 Hz for 300 ms, 30 ms apart |
+| Waveform | Sine (soft, bell-like) | Triangle (fuller, a little buzzy) |
+| Total length | about 0.5 s | about 0.7 s |
+| Peak level | gain 0.4 (about −8 dBFS) | gain 0.3 (about −10 dBFS; the triangle has more harmonics, so it sounds about as loud as A) |
+| Envelope per note | Rise to the peak in 15 ms, then an exponential fall to silence by the note's end (no click at either end) | Same |
+
+**How a barista tells them apart without looking:** three differences at once, so any one is enough: the number of notes (two or three), the direction (up or down), and the tone (smooth or buzzy). All notes are between 440 and 990 Hz: under the range age-related hearing loss affects first (above about 2 kHz), and clear of most of an espresso machine's hiss.
+
+**Rules**
+- **Never overlap and never stack.** Several events of the same kind in one update play that sound once. If both sounds are due together, play B, then A 250 ms after B ends. The reminder (B) is skipped if B has just played for a new change within the last 60 seconds; the 60-second timer restarts from the last B.
+- **No sound** when nothing is new: restoring cues after a reload, Running late, Pickup overdue, the closing sweep, ordering hours, or the barista's own Mark unavailable (tablet flow §2.5 rules 7 and 8).
+- **Sound off** ("Order sounds are off.", T1-8) plays nothing; the visual cues and the live region carry everything.
+- **Volume.** The app plays at the fixed peak levels above and never changes the tablet's own volume; it has no volume control (none in the flow). The café sets the tablet's volume once at setup so Sound B is clearly heard over a running espresso machine from the far end of the counter, about 3 m. Don't turn the app's gain above the levels above: louder tones clip and sound harsh.
+- **Accessibility.** Each sound is under 1 second, so WCAG 1.4.2 (audio that plays for more than 3 seconds) does not apply; nothing loops. The visual cue and the announcement come with every sound (tablet flow §2.5 rules 1 and 5).
+- **Not tokens.** These are audio values with no CSS use, so they live here and in Build's sound module (as the app icon file specs live in §19), not in `tokens.css`.
 
 ---
 
@@ -249,7 +292,7 @@ Contract §5.1, B6, B8, C5, C6, S1.
 | App | What is announced | How |
 | --- | --- | --- |
 | Phone, order page | Order number, status label, reason or flag label (phone flow §6.4); descriptions aren't read | Assertive region for UX's urgent list; polite for the rest |
-| Phone, elsewhere | Banners (own roles); stepper values ("Quantity {quantity}"); basket added and removed; loading start and result | Polite |
+| Phone, elsewhere | Banners (own roles); stepper values ("Quantity {quantity}"); items added to and removed from the cart; loading start and result | Polite |
 | Tablet | Arrivals, start-by, status changes, cancellations, customer choices, flags appearing, Undo opening, offline and back online (tablet flow §4.3) | Polite, starting with "Order {n}", batched if several arrive together |
 
 Countdowns are never announced per tick. Each change is announced once.
@@ -262,8 +305,8 @@ Countdowns are never announced per tick. Each change is announced once.
 
 - **Tablet board (T1):** one section per group (Received, Being made, Ready, Later today), each an `<h2>` and a `<ul>` of full order cards (money hidden, timestamps shown in order-status slot 8). Each card opens T2 through its "Order {n}" open link ([order card](./components.md#7-order-card)). Sort order is the tablet flow's (§2.3). An empty Received, Being made or Ready group shows its heading only ([§3](#3-empty-state), T1-9). Nothing moves under a finger. An order's position is never the only way its status is shown.
 - **Later today (T1c):** a [collapsible group](#16-collapsible-group), **collapsed when the app loads** (T1c-1), then kept as the barista leaves it until the app is reloaded; collapsed it still shows "Later today ({count})", "Next start by {time}" and, when a card inside has a change, the "Check this order" cue tag.
-- **Finished today (T4):** order cards, summary variant (compact order status, barista reason, timestamp), most recent first, each a link to read-only T2.
-- **Phone "Your orders" panel (P7):** a [card](./components.md#5-card) at the top of P1 titled "Your order" (one) or "Your orders" (several), with a list of navigation rows; each row shows "Order {n}" and the compact order status (badge, plus the flag label and "Choose within {m} min" when Swap or refund needed applies); visible trailing text "View order" and the chevron; accessible name "View order {n}", with the row's status linked by `aria-describedby`. Open orders first, then an `<h3>` "Earlier today" and its rows. Offline: a caption "Last updated {time}" under the title. No panel when there are no orders.
+- **Finished today (T4):** order cards, summary variant (compact order status, barista reason, timestamp), most recent first, each a link to read-only T2. "Order {n}" at the board's display size and a trailing `chevron-right` (components.md §7, "Summary variant look", 0.6.0).
+- **Phone "Your orders" panel (P7):** a [card](./components.md#5-card) at the top of P1 titled "Your order" (one) or "Your orders" (several), with a list of navigation rows; each row shows "Order {n}" and the compact order status (badge, plus the flag label and "Choose within {m} min" when Swap or refund needed applies); visible trailing text "View order" and the chevron; accessible name "View order {n}", with the row's status linked by `aria-describedby`. The rows sit **flush with the card's content edge** (no inline padding of their own; components.md §6, "List inside a card", 0.6.0) and follow the navigation row's large-text rule ("View order" and the chevron wrap under the order number and status at 200% text; components.md §6, "Navigation row layout and large text"). Open orders first, then an `<h3>` "Earlier today" and its rows. Offline: a caption "Last updated {time}" under the title. No panel when there are no orders.
 - Changes in place: when an order moves between groups, keep focus on it if it had focus (or on the next order), and announce the move.
 
 ---
@@ -279,7 +322,7 @@ For every place a flow says a control "can't be used" (phone flow §4 "Blocked c
 - One reason may serve every blocked control in the same action area (an offline order card, the offline order page), and names only the actions the state allows (phone `blocked.order_offline`).
 - **A blocked list** (0.3.1, phone P6-S5 swap picker offline): one reason for the whole list, placed directly above the list's rows (after the time-left line) so it is seen before a long list, and linked from **every** row with `aria-describedby`. Each row is a [navigation row that can't be used](./components.md#6-list-row) (no `href`, `role="link"`, `aria-disabled`, still focusable, text kept readable in `--color-text-muted`). When the list unblocks and refreshes, focus stays on the focused control if it still exists (rows matched by item identity, not position); otherwise it moves to the list's heading (`tabindex="-1"`), with no extra announcement (phone flow 2026-12-04e, P6-S5).
 - When the condition clears, the control becomes usable in place and the reason goes; no announcement needed unless UX lists one. When one blocking condition gives way to another (tablet offline to refreshing, T1-6), the reason text is **replaced in place** under the same id, so `aria-describedby` keeps working.
-- **Exception: another action in the same area is in progress** (0.3.0). While one button in an action area is loading (a card's actions, a swap-or-refund notice, a dialog), the others are `aria-disabled` with **no written reason**: the loading button and its announced busy text are the reason, and the wait is short. They ignore taps at once, but take the "can't be used" look only once the wait passes `--loading-show-delay`, so a quick reply doesn't flash the area grey. If the result is unknown and the app re-checks first (tablet flow §2.15), the same rule holds until the check ends.
+- **Exception: another action in the same area is in progress** (0.3.0). While one button in an action area is loading (a card's actions, a swap-or-refund notice, a dialog), the others are `aria-disabled` with **no written reason**: the loading button and its announced busy text are the reason, and the wait is short. They ignore taps at once, but take the "can't be used" look only once the wait passes `--loading-show-delay`, so a quick reply doesn't flash the area gray. If the result is unknown and the app re-checks first (tablet flow §2.15), the same rule holds until the check ends.
 - A blocked control drawn with the button's as-link option has no `href` while blocked (components.md §1, "A blocked link").
 
 ---
@@ -292,7 +335,7 @@ For: the tablet's Later today group (T1c). Reuse it for any group that may be fo
 
 - The heading contains one quiet button: leading icon `chevron-right` (collapsed) or `chevron-down` (expanded), label = the group label with count ("Later today ({count})"), `aria-expanded`, `aria-controls` the list. Target `--control-height` tall. The button's label takes the **heading's** type size (`--type-title-size` for an `<h2>` group heading) rather than `--type-label-size`, so the group heading reads like the other group headings (0.3.0).
 - **Initial state:** collapsed when the screen first loads; after that it keeps whatever the person chose for the session (until reload). Tablet T1c-1, T1c-2.
-- Directly under it, always visible: the summary line in `--type-body-size`, `--color-text` ("Next start by {time}"), and the "Check this order" cue tag when any order inside has a change waiting for "Got it".
+- **Right after the heading, in the same wrapping row** (0.6.0, as the approved T1 previews draw; 0.2.0 to 0.5.0 said "directly under it"), always visible: the summary line in `--type-body-size`, `--color-text`, `--font-numeric` ("Next start by {time}", for example "Next start by 12:45 PM"; never wraps inside the time: components.md §8, "Times on one line"), then the "Check this order" cue tag when any order inside has a change waiting for "Got it". The row: items centered, row gap `--space-2`, column gap `--space-target-gap`. The summary sits **beside** "Later today ({count})" when there is room (always at 100% text on the tablet) and drops **under** it only when the row is full (large text). It is a `<p>` after the `<h2>`, not inside it, so the heading's name stays "Later today ({count})".
 - Expanded: the list of order cards below. Collapsed: the list is hidden (`hidden`), not just visually.
 - Toggling never moves focus; under reduced motion it opens instantly.
 - Empty group: not shown (T1c Empty).
@@ -305,7 +348,8 @@ For: the tablet's Later today group (T1c). Reuse it for any group that may be fo
 
 For: T0, shown when the tablet app opens or reloads, so one tap lets the browser play order sounds.
 
-- Centred block like the empty state: `<h1>` "Orders" (`--type-heading-size`), one line of body text, and one primary button "Show orders" (`--control-height`, at least `--target-min`, wide enough to hit easily; full width of the block is fine).
+- Centered block like the empty state: `<h1>` "Orders" (`--type-heading-size`), one line of body text, and one primary button "Show orders" (`--control-height`, at least `--target-min`, wide enough to hit easily; full width of the block is fine).
+- **Block width (0.3.2):** the middle 4 of the tablet's `--layout-tablet-columns` (12) columns, that is columns 5 to 8, with `--layout-grid-gap` between columns and `--space-page-margin` outside them, as on the board. Across the tablet's 1024 to 1366 px range this is about 310 to 420 px: a comfortable line length for the body text and a large, easy button, and never narrower than `--layout-order-card-min-width`. **Not** `--layout-content-max-width`: that is the phone's content column (README "Layout") and would make the tablet's only screen of this kind follow a phone value; **not** `--dialog-max-width` (T0 is a page, not a dialog; QA #8). This is what the approved T0 preview draws (`docs/ui/order-ahead-tablet/preview.css`, `.cols--start`). The block is centered vertically in the full-height page, as in the preview; "like the empty state" refers to its contents, not to the empty state's `--space-7` top spacing.
 - Focus starts on the button. Nothing else on the screen is interactive.
 - After the tap, T1's loading state, then the board. If sound is still blocked, T1 shows the sound off banner.
 
@@ -323,12 +367,104 @@ The tablet flow's "message strip" (T1f) is **not a separate component**: each me
 | The same message after **T6** (T6-4, on the Menu screen) | Toast, message only (the row's own "Make available" is on screen and has focus; components.md §11) | Bottom right | After `--toast-duration` |
 | "{menu item} is available again." / "{option} is available again." | Toast, message only | Bottom right | After `--toast-duration` |
 | "Order {n} moved to Finished today." | Toast, message only | Bottom right | After `--toast-duration` |
-| "Order {n} changed before your tap went through. It's now {status}." | Error banner | Inline in the order card if it is still on the board; else page-level under the header | On the barista's next action (on that card, or anywhere when page-level) |
-| "Too late to undo. Order {n} is {status}." | Error banner | Inline in the order card | On the next action on that card |
-| "Couldn't update Order {n}. Try again." with "Try again" | Error banner with secondary "Try again" | Inline in the order card | On "Try again" success or the next successful action |
+| "Order {n} changed before your tap went through. It's now {status}." (with the `blocked.mark_ready` second line on OC-48) | Error banner | Inline for the order (below) if its card is still on the board; else page-level under the header (OC-31) | Inline: see "Inline order messages" below. Page-level: on the barista's next action anywhere |
+| "Too late to undo. Order {n} is {status}." | Error banner | Inline for the order (below) | See "Inline order messages" below |
+| "Couldn't update Order {n}. Try again." with "Try again" | Error banner with secondary "Try again" | Inline for the order (below) | See "Inline order messages" below |
 | "Couldn't update the menu. Try again." with "Try again" | Error banner with secondary "Try again" | Inline on the Menu screen (or in T6) | On "Try again" success, or when the barista leaves T5 (or closes T6) |
 | Duplicate refused | Nothing (refused quietly) | — | — |
 
 - Undo never uses the strip (it lives on the card).
 - Errors never go in a toast.
-- Refusal and failure banners are **never cleared by a timer** (tablet flow §2.15, T1f-1, T1f-3): only by the barista's next action (on that card, or anywhere when page-level), a successful "Try again", or leaving the screen or dialog they belong to.
+- Refusal and failure banners are **never cleared by a timer** (tablet flow §2.15, T1f-1, T1f-3). The menu failure clears on "Try again" success or leaving T5 (or closing T6); the page-level refusal on the barista's next action anywhere; inline order messages as below.
+
+**Inline order messages (0.6.1; tablet flow §2.15, 2026-12-07c, which has the full rule and decides wherever this summary is shorter).** Applies to the barista refusal message (T1f-1, OC-16, OC-20, OC-34, T3-6; OC-48 with its second line), "Too late to undo…" (OC-15) and "Couldn't update Order {n}…" (T1f-3, OC-24).
+
+- **One per order.** It belongs to the order, not the screen: shown on its card on T1 and, while the order is open, in T2, in the same place (above the actions). A new message for the same order replaces it. OC-48's two lines always clear together.
+- **Clears when** the barista's next action **on that order**, on the card or in T2, succeeds (or is refused quietly as a duplicate). An action that is refused or fails replaces it with the new message instead. It stays in place while that action is in progress.
+- **Also clears when** the order changes on its own so the message is **no longer true** (for example its `{status}` is no longer the one named, or "Mark ready" is no longer blocked on OC-48), with no announcement of its own; and on a **reload**.
+- **Doesn't clear on:** opening or closing T2, opening T3 then "Keep item", going to T4 or T5 and back, expanding Later today, an action on **another** order, menu actions, a tap on a blocked (`aria-disabled`) control, going offline and reconnecting by itself, or a **timer**.
+- **Focus:** never moved to an inline message; its `role="alert"` announces it once. Focus **stays on the control the barista tapped** while it is still on screen, usable or `aria-disabled` with its blocked reason (for T3-6 that control is the item's "Mark unavailable" in T2 that opened T3). If that control is **gone**, focus goes to the order's main action now shown in the same card or T2; if the order has no action left, to the card's "Order {n}" open link on T1, or the T2 `<h1>` (`tabindex="-1"`, §1). Only the **page-level** message (card has left the board, OC-31) receives focus, made focusable with `tabindex="-1"`. A message appearing or clearing never moves focus or the scroll position otherwise.
+
+---
+
+## 19. App icon and notifications (phone; placeholder until the rebrand)
+
+> **Placeholder (brief decision 10, no brand).** Everything in this section is a neutral stand-in, to be replaced at the rebrand. Keep the file names, sizes and safe-zone rules; replace the artwork and re-check the contrast rows below. Nothing here changes what the app's screens look like.
+
+**Uses:** [icon set](./README.md#icons) (Lucide `coffee`), color role tokens `--color-action-primary`, `--color-text-on-fill`, `--color-bg-page`. No component.
+
+For: the customer phone app as a website added to the Home Screen (needed for web push on iPhone; phone flow PN-10), and the push notifications in phone flow 4.15 (PN-1 to PN-10). The counter tablet needs none of this; if Build gives it a tab icon, it reuses the favicon files below unchanged.
+
+**Colors come from tokens, never typed by hand.** The manifest, PNG and SVG files can't read CSS custom properties, so Build resolves each token to its current value when the files are generated (the token pipeline in `packages/design-system/`) and the drift check covers them. A rebrand that changes `--palette-*` then regenerates the files.
+
+### 19.1 Web app manifest
+
+| Member | Value | Why |
+| --- | --- | --- |
+| `name` | "Kirk's Cafe" (**copy: UX to confirm**) | The cafe name from the brief; shown on Android's install prompt and splash |
+| `short_name` | "Kirk's Cafe" (**copy: UX to confirm**) | 11 characters, so it fits under a Home Screen icon without being cut off (about 12 on most phones). Same words as `name` so the customer sees one name everywhere |
+| `theme_color` | `--color-bg-page` | The phone app's own background (README "Layout": no app header on P1 and P6), so the status bar runs into the page instead of drawing a colored band the screens don't have. The phone draws dark status-bar icons on it |
+| `background_color` | `--color-bg-page` | The splash and first paint match the page that loads next, so there's no flash of a different color |
+| `display` | `standalone` | Required for web push on an iPhone Home Screen app; gives a full-screen app with the phone's status bar. Not `fullscreen` (hides the clock and battery the customer may need on the move); not `minimal-ui` (not supported on iPhone) |
+| `orientation` | **not set** | WCAG 1.3.4 Orientation: the app must work in portrait and landscape. The layout is designed for portrait but doesn't lock it |
+| `start_url`, `scope`, `id` | The phone app's root (Build confirms the route) | Opens on the menu, as a fresh visit does |
+| `lang`, `dir` | `en-US`, `ltr` | Contract A10 (US English, revision 5); phone flow §10 (2026-12-07b) |
+| `icons` | The four entries in 19.2 | |
+
+Also in the phone app's `<head>`: `<meta name="theme-color">` with the same `--color-bg-page` value; `<link rel="apple-touch-icon">` to the 180 px file; `<meta name="apple-mobile-web-app-title">` with the `short_name`; and `<meta name="apple-mobile-web-app-status-bar-style" content="default">` (dark status-bar text on a light bar, matching `theme_color`). Don't add an add-to-home-screen prompt (CoS Q10).
+
+### 19.2 App icon (Home Screen, manifest, splash)
+
+**Artwork (one design for every app icon file):**
+
+- **Fill:** the whole square canvas, edge to edge, in `--color-action-primary`. Opaque: no transparency, no rounded corners and no drop shadow drawn into the file. The phone applies its own mask (rounded square on iPhone, circle or squircle on Android); an iPhone turns transparent pixels black.
+- **Glyph:** Lucide `coffee` in `--color-text-on-fill`, drawn exactly as in the README "Icons" rule: 24-unit `viewBox`, stroke only, `stroke-width` = `--icon-stroke-width` in viewBox units (so the stroke scales with the glyph), round caps and joins, no fill.
+- **Layout:** the glyph's 24-unit box is **60% of the canvas width**, centered horizontally and vertically on the canvas. No optical nudge: Lucide's glyph is centered in its box to within half a unit.
+- **No text, no monogram.** Letters need a font baked into the artwork, read badly at notification size, and would be the first thing a rebrand changes.
+
+**Safe zone.** The maskable rule is that everything important sits inside a centered circle 80% of the canvas wide (radius 40% of the canvas). With the box at 60%, the farthest ink of `coffee` (stroke and round cap included: the top of the left steam line, about 12.7 of the 24 units from the center; the cup's bottom-left corner is next at about 12.1) is about 32% of the canvas from the center, so the glyph is safe under every mask, including the Android circle. The same artwork therefore serves `any`, `maskable` and the Apple touch icon; only the declared purpose differs. Don't make the glyph bigger than 60%: at about 75% the top of the steam line reaches the circle (39.6%), leaving no margin.
+
+**Files:**
+
+| File (suggested name, `apps/phone/public/`) | Size (px) | Format | Manifest `purpose` | Used for |
+| --- | --- | --- | --- | --- |
+| `icon-192.png` | 192 x 192 | PNG, opaque, sRGB | `any` | Android Home Screen and app list; notification large icon (19.3) |
+| `icon-512.png` | 512 x 512 | PNG, opaque, sRGB | `any` | Android splash screen, install prompt |
+| `icon-maskable-512.png` | 512 x 512 | PNG, opaque, sRGB | `maskable` | Android adaptive icon shapes. Same artwork as `icon-512.png`; a separate file so the rebrand can give it its own safe-zone layout. List `any` and `maskable` as separate manifest entries, never `"any maskable"` in one |
+| `apple-touch-icon.png` | 180 x 180 | PNG, opaque, sRGB | (not in the manifest; `<link rel="apple-touch-icon">`) | iPhone Home Screen. iPhone doesn't accept SVG here |
+
+**Contrast (README "Color", pairs already in the table):** glyph `--color-text-on-fill` on fill `--color-action-primary` **6.70:1** (the glyph is a graphic, needs 3:1; also passes 4.5:1). Icon fill against the splash `background_color` `--color-bg-page` **6.09:1** (as "Primary button fill" on the page), so the icon's edge is clear on the Android splash. The wallpaper behind a Home Screen icon is the customer's and can't be checked; the white-on-blue glyph doesn't rely on it. No new pair, no new color.
+
+### 19.3 Notifications
+
+What the notification says, its tag and what a tap does are UX's (phone flow 4.15; title `push.title` "Order {n}", body the `push.*` text). This section sets only how it looks and alerts.
+
+| Option (Notifications API) | Value | Why |
+| --- | --- | --- |
+| `icon` (large icon) | `icon-192.png` (19.2) | The app's own icon, so the notification is recognizably Kirk's. No separate artwork to keep in step |
+| `badge` (Android status bar, monochrome) | `badge-96.png`: 96 x 96 PNG, **transparent** background, Lucide `coffee` in a single opaque color (`--color-text-on-fill`), the glyph's 24-unit box filling the whole canvas, stroke `--icon-stroke-width` in viewBox units, round caps and joins. Android uses only the shape (alpha) and tints it itself, so the color doesn't show; no fill square, or the badge becomes a solid blob | Same glyph as the app icon, so the status bar and the Home Screen agree. Lucide's own one-unit margin keeps the stroke off the edge |
+| `vibrate` | **Not set** (no custom pattern) | The phone's own alert, as the customer has set it (sound, vibration or neither; Do Not Disturb respected), is what alerts again on replacement (4.15 "Grouping"). A custom pattern would add haptics beyond the customer's settings, which goes against the reduced-motion expectation; a service worker can't read `prefers-reduced-motion`, and many platforms ignore `vibrate` anyway (iPhone always; Android Chrome uses its notification channel). |
+| `renotify` | `true` (with the `order-{orderId}` tag from 4.15) | Makes the replacing notification alert again, as 4.15 requires. `renotify` only works with a `tag` |
+| `silent` | Not set (false) | It must alert |
+| `requireInteraction` | Not set (false) | The order page is the truth (phone flow U11); the notification can leave on its own |
+| `image`, `actions` | Not set | Nothing in 4.15 needs a picture or buttons; the tap target is the whole notification |
+| `lang`, `dir` | `en-US`, `auto` | Contract A10 (US English, revision 5); the same `lang` as the document and the manifest |
+
+The in-page Ready alert's single vibration (components.md §8, "Ready alert (phone, ready confirmed)") is a separate, in-app rule and is unchanged.
+
+### 19.4 Favicon (browser tab, bookmarks)
+
+| File (suggested name, `apps/phone/public/`) | Spec |
+| --- | --- |
+| `favicon.svg` | Same fill and glyph as 19.2, but the glyph's 24-unit box is **75% of the canvas** (centered), so the strokes stay visible at 16 to 32 px. Square, no rounded corners. Colors written in as the resolved token values; keep the Lucide license comment (below) in the file. `<link rel="icon" href="…/favicon.svg" type="image/svg+xml">` |
+| `favicon.ico` | 32 x 32 rendering of `favicon.svg` (one 32 px image is enough). Served at the root for browsers that ask for `/favicon.ico` on their own; `<link rel="icon" href="…/favicon.ico" sizes="32x32">` listed before the SVG link |
+
+Contrast as 19.2 (6.70:1 glyph on fill). Against the browser's tab bar the blue square needs nothing: the tab title names the page.
+
+### 19.5 License
+
+Lucide `coffee` came from Feather (it has been in Lucide since 0.0.0, first drawn by Feather's author), so it needs **both** notices from the README "Icons" rule: Lucide ISC and Feather MIT. Keep both with the source the icon files are generated from in `packages/design-system/` (where the other Lucide notices already are), and put a one-line comment naming Lucide (ISC) and Feather (MIT) in `favicon.svg`, the only icon file a person can open as text. Nothing in the app's UI.
+
+### 19.6 At the rebrand
+
+Replace the artwork, keep the file names, sizes, purposes and the 80% safe circle, re-check the glyph-on-fill and fill-on-`background_color` contrast rows, and ask UX whether `name` and `short_name` change. If the new brand mark isn't a single color shape, the Android badge still has to be one: design a monochrome version for it.

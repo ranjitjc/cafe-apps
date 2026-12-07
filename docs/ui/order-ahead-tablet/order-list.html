@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB" data-device="tablet">
+<html lang="en-US" data-device="tablet">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,18 +31,18 @@
   <p class="doc-title">T1 Order list, T1b Changes summary, T1c Later today</p>
   <dl class="doc-meta">
     <dt>Feature</dt><dd>order-ahead-tablet (counter tablet). <a href="index.html">All screens</a>. Connection banner states: <a href="order-list-connection.html">order-list-connection.html</a>. Message strip states: <a href="order-list-messages.html">order-list-messages.html</a>. Every order card state: <a href="order-card.html">order-card.html</a>, <a href="order-card-unavailable.html">order-card-unavailable.html</a>.</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/flow.md</code> (Phase 4, revision 2026-12-04d): §2.3, §2.4, §2.5, §2.14, §3.1 rows T1-1 to T1-9, T1b-1, T1b-2, T1c-1 to T1c-3; copy §4.</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/flow.md</code> (Phase 4, revision 2026-12-04d; copy, money, times and spelling updated to Phase 5 revision 2026-12-07b and order contract revision 5): §2.3, §2.4, §2.5, §2.14, §3.1 rows T1-1 to T1-9, T1b-1, T1b-2, T1c-1 to T1c-3; copy §4.</dd>
     <dt>Design system</dt><dd>0.3.1 (2026-12-04). Spec <code>docs/design-system/features/order-ahead-tablet.md</code>; patterns §1 (tablet page), §3, §4, §9, §14, §16; components §1, §7 (including "Open link (tablet board)"), §8, §9, §14. <code>data-device="tablet"</code> on <code>&lt;html&gt;</code>.</dd>
     <dt>States</dt><dd>T1-1, T1-2, T1-3, T1-4, T1-5, T1-6, T1-7, T1-8, T1-9, T1b-1, T1b-2, T1c-1, T1c-2, T1c-3</dd>
     <dt>Layout decisions</dt><dd><ul>
-      <li>Sticky header: "Orders", the clock, the changes summary, "Finished today" and "Menu". Page-level banners sit inside the sticky header area, on the surface colour.</li>
+      <li>Sticky header: "Orders", the clock, the changes summary, "Finished today" and "Menu". Page-level banners sit inside the sticky header area, on the surface color.</li>
       <li>Later today sits at the top of the board, full width, collapsed on load. Below it, three equal columns: Received, Being made, Ready (366 px each at 1194 px; never under <code>--layout-order-card-min-width</code>; 309 px at 1024 px). The page scrolls under the sticky header.</li>
       <li>Group headings carry the status icon as well as the word; every card also carries its own status badge.</li>
-      <li>Order status on every card: badge, reason (Cancelled), pickup line, ready-by line <b>only while Received or Being made</b>, flags, then one slot 8 timestamp line in time order ("Placed {time}", "Started {time}", "Ready {time}", "Cancelled {time}").</li>
+      <li>Order status on every card: badge, reason (Canceled), pickup line, ready-by line <b>only while Received or Being made</b>, flags, then one slot 8 timestamp line in time order ("Placed {time}", "Started {time}", "Ready {time}", "Canceled {time}").</li>
     </ul></dd>
     <dt>Proposed additions</dt><dd>None. The "Order {n}" link on every board card (was PA-1) is <b>accepted</b>: components.md §7, "Open link (tablet board)".</dd>
     <dt>Assumptions</dt><dd><ul>
-      <li>Sample data: clock at 10:32, 24-hour times (contract A8: tablet setting), money in £ (A9). Names, items and the menu are invented sample data.</li>
+      <li>Sample data: clock at 10:32&#8239;AM, 12-hour <code>en-US</code> times with a narrow no-break space (U+202F, <code>&amp;#8239;</code>) before "AM"/"PM" (contract A8, revision 5), money in US dollars (A9). Names, items and the menu are invented sample data.</li>
       <li>Accessible names "Start making, Order {n}", "Mark ready, Order {n}" and "Mark picked up, Order {n}" come from copy deck 4.1 (flow 2026-12-04c).</li>
       <li>T1-1 and T1-2 show no "Finished today" or "Menu" links, because nothing has loaded yet ("no actions").</li>
       <li>T1-3 shows the empty message instead of three empty columns.</li>
@@ -65,7 +65,7 @@
     </div>
   </figcaption>
   <div class="screen"><div class="screen__scroll">
-    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32</time></p></header></div>
+    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32&#8239;AM</time></p></header></div>
     <main class="app-main">
       <div class="loading-block" role="status"><span class="spinner" aria-hidden="true"></span><p>Loading orders…</p></div>
       <div class="sr-only" aria-live="polite" aria-atomic="true"></div><!-- App live region (components.md §12), present from load. Left empty here: the loading indicator's own role="status" announces "Loading orders…", so it is not repeated here. -->
@@ -82,7 +82,7 @@
     </div>
   </figcaption>
   <div class="screen"><div class="screen__scroll">
-    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32</time></p></header></div>
+    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32&#8239;AM</time></p></header></div>
     <main class="app-main">
       <div class="cols cols--centred" style="margin-top: var(--space-7);">
       <div class="banner banner--offline" role="status">
@@ -107,7 +107,7 @@
     </div>
   </figcaption>
   <div class="screen"><div class="screen__scroll">
-    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="17:05">17:05</time></p><span class="spacer"></span>
+    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="17:05">5:05&#8239;PM</time></p><span class="spacer"></span>
       <a class="btn btn--secondary" href="finished-today.html">Finished today</a><a class="btn btn--secondary" href="menu.html">Menu</a></header></div>
     <main class="app-main">
       <div class="empty"><h2 class="empty__title">No orders right now.</h2><p class="empty__body">Orders appear here as soon as customers pay.</p></div>
@@ -125,17 +125,17 @@
     </div>
   </figcaption>
   <div class="screen"><div class="screen__scroll">
-    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32</time></p><span class="spacer"></span>
+    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32&#8239;AM</time></p><span class="spacer"></span>
       <a class="btn btn--secondary" href="finished-today.html">Finished today</a><a class="btn btn--secondary" href="menu.html">Menu</a></header></div>
     <main class="app-main">
       <section class="later" aria-labelledby="t14-lt">
         <div class="later__head">
           <h2 id="t14-lt"><button type="button" class="btn btn--quiet" aria-expanded="false" aria-controls="t14-ltl"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg>Later today (2)</button></h2>
-          <p class="later__summary">Next start by 11:05</p>
+          <p class="later__summary">Next start by 11:05&#8239;AM</p>
         </div>
         <ul class="later__list" id="t14-ltl" hidden></ul>
       </section>
-      <div class="empty"><h2 class="empty__title">Nothing to make right now.</h2><p class="empty__body">Next: Order 47 for Grace, start by 11:05.</p></div>
+      <div class="empty"><h2 class="empty__title">Nothing to make right now.</h2><p class="empty__body">Next: Order 47 for Grace, start by 11:05&#8239;AM.</p></div>
       <div class="sr-only" aria-live="polite" aria-atomic="true"></div><!-- App live region (components.md §12), present from load. Empty: nothing to announce in this state. -->
     </main>
   </div></div>
@@ -146,21 +146,21 @@
   <figcaption>
     <p class="frame-label"><span class="frame-id">T1-5</span> T1 Order list: Populated</p>
     <div class="frame-notes">
-      <p><b>Shows:</b> groups per flow §2.3, the clock, links, changes summary, Later today collapsed. Sort: Received by ready-by time (Running late Order 43 is at the top by its own time; ties by "Placed"); Being made by ready-by; Ready by "Ready {time}" (Pickup overdue Order 35 at the top). Cancelled Order 45 stays where it was until "Got it".</p>
+      <p><b>Shows:</b> groups per flow §2.3, the clock, links, changes summary, Later today collapsed. Sort: Received by ready-by time (Running late Order 43 is at the top by its own time; ties by "Placed"); Being made by ready-by; Ready by "Ready {time}" (Pickup overdue Order 35 at the top). Canceled Order 45 stays where it was until "Got it".</p>
       <p><b>Open link</b> (components.md §7, accepted from PA-1): each underlined "Order {n}" opens order detail (T2). Opening the card or tapping any action counts as the "first touch" that clears "Just in" and "Time to start".</p>
       <p><b>Nothing moves under a finger:</b> Order 42 is in its Undo countdown and keeps its place; new arrivals and re-sorts wait until the tap and the countdown are over.</p>
       <p><b>Card states shown here</b> (each designed in full in the order card files): <a href="order-card.html#OC-25">OC-25</a>, <a href="order-card.html#OC-4">OC-4</a>, <a href="order-card.html#OC-19">OC-19</a>, <a href="order-card.html#OC-1">OC-1</a>, <a href="order-card-unavailable.html#OC-36">OC-36</a>, <a href="order-card.html#OC-8">OC-8</a>, <a href="order-card.html#OC-28">OC-28</a>, <a href="order-card.html#OC-14">OC-14</a>.</p>
     </div>
   </figcaption>
   <div class="screen"><div class="screen__scroll">
-    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32</time></p><span class="spacer"></span>
-      <button type="button" class="btn btn--secondary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>1 change to check</button>
+    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32&#8239;AM</time></p><span class="spacer"></span>
+      <button type="button" class="btn btn--secondary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>1 order to check</button>
       <a class="btn btn--secondary" href="finished-today.html">Finished today</a><a class="btn btn--secondary" href="menu.html">Menu (1 unavailable)</a></header></div>
     <main class="app-main">
       <section class="later" aria-labelledby="t15-lt">
         <div class="later__head">
           <h2 id="t15-lt"><button type="button" class="btn btn--quiet" aria-expanded="false" aria-controls="t15-ltl"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg>Later today (2)</button></h2>
-          <p class="later__summary">Next start by 11:05</p>
+          <p class="later__summary">Next start by 11:05&#8239;AM</p>
         </div>
         <ul class="later__list" id="t15-ltl" hidden></ul>
       </section>
@@ -168,23 +168,23 @@
         <section aria-labelledby="t15-g1"><h2 class="group__title" id="t15-g1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</h2>
           <ul class="group__list">
             <li><article class="ocard" aria-labelledby="t15-o43"><div class="ocard__head"><h3 class="ocard__num" id="t15-o43"><a class="ocard__open" href="order-detail.html">Order 43</a></h3><p class="ocard__name">Ben</p></div>
-              <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:30</p><div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Running late</span></p></div><p class="os-ts"><span>Placed 10:20</span></p></div>
+              <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:30&#8239;AM</p><div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Running late</span></p></div><p class="os-ts"><span>Placed 10:20&#8239;AM</span></p></div>
               <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Flat white</span></p><p class="item__opts">Extra shot</p></li></ul>
               <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Add 5 min, Order 43">Add 5 min</button><button type="button" class="btn btn--primary" aria-label="Start making, Order 43">Start making</button></div></article></li>
             <li><article class="ocard ocard--new" aria-labelledby="t15-o39"><div class="ocard__head"><h3 class="ocard__num" id="t15-o39"><a class="ocard__open" href="order-detail.html">Order 39</a></h3><p class="ocard__name">Ellie</p></div>
               <p class="ocard__cue"><span class="tag tag--new"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alarm-clock"/></svg>Time to start</span></p>
-              <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">Pickup at 10:40</p><p class="os-ts"><span>Placed 09:15</span></p></div>
-              <p class="startby">Start by 10:30</p>
+              <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">Pickup at 10:40&#8239;AM</p><p class="os-ts"><span>Placed 9:15&#8239;AM</span></p></div>
+              <p class="startby">Start by 10:30&#8239;AM</p>
               <ul class="items"><li class="item"><p class="item__title"><span class="item__name">2 x Cappuccino</span></p><p class="item__opts">Large</p></li><li class="item"><p class="item__title"><span class="item__name">1 x Banana bread</span></p></li></ul>
               <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 39">Start making</button></div></article></li>
             <li><article class="ocard ocard--change" aria-labelledby="t15-o45"><div class="ocard__head"><h3 class="ocard__num" id="t15-o45"><a class="ocard__open" href="order-detail.html">Order 45</a></h3><p class="ocard__name">Kofi</p></div>
               <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
-              <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">Cancelled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:30</span> <span>Cancelled 10:31</span></p></div>
+              <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Canceled</span><span class="os-reason">Canceled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:30&#8239;AM</span> <span>Canceled 10:31&#8239;AM</span></p></div>
               <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Latte</span></p><p class="item__opts">Large</p></li></ul>
               <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Got it, Order 45">Got it</button></div></article></li>
             <li><article class="ocard ocard--new" aria-labelledby="t15-o46"><div class="ocard__head"><h3 class="ocard__num" id="t15-o46"><a class="ocard__open" href="order-detail.html">Order 46</a></h3><p class="ocard__name">Tom</p></div>
               <p class="ocard__cue"><span class="tag tag--new"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg>Just in</span></p>
-              <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42</p><p class="os-ts"><span>Placed 10:32</span></p></div>
+              <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42&#8239;AM</p><p class="os-ts"><span>Placed 10:32&#8239;AM</span></p></div>
               <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Large</p></li></ul>
               <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 46">Start making</button></div></article></li>
           </ul>
@@ -192,12 +192,12 @@
         <section aria-labelledby="t15-g2"><h2 class="group__title" id="t15-g2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</h2>
           <ul class="group__list">
             <li><article class="ocard" aria-labelledby="t15-o40"><div class="ocard__head"><h3 class="ocard__num" id="t15-o40"><a class="ocard__open" href="order-detail.html">Order 40</a></h3><p class="ocard__name">Priya</p></div>
-              <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36</p>
-                <div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed.</span><span>Waiting for Priya <span role="timer">(4 min left)</span>.</span></p></div><p class="os-ts"><span>Placed 10:26</span> <span>Started 10:27</span></p></div>
+              <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36&#8239;AM</p>
+                <div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed.</span><span>Waiting for Priya <span role="timer">(4 min left)</span>.</span></p></div><p class="os-ts"><span>Placed 10:26&#8239;AM</span> <span>Started 10:27&#8239;AM</span></p></div>
               <ul class="items"><li class="item"><p class="item__title"><span class="item__name">2 x Latte</span><span class="tag itag itag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></p><p class="item__opts">Large, Oat milk, Extra shot</p></li><li class="item"><p class="item__title"><span class="item__name">1 x Croissant</span></p></li></ul>
               <div class="actions"><p class="blocked" id="t15-b40">Can't mark ready until Priya chooses a swap or refund.</p><button type="button" class="btn btn--primary" aria-disabled="true" aria-describedby="t15-b40" aria-label="Mark ready, Order 40">Mark ready</button></div></article></li>
             <li><article class="ocard" aria-labelledby="t15-o42"><div class="ocard__head"><h3 class="ocard__num" id="t15-o42"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-              <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span></p></div>
+              <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38&#8239;AM</p><p class="os-ts"><span>Placed 10:28&#8239;AM</span> <span>Started 10:32&#8239;AM</span></p></div>
               <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
               <div class="actions"><div class="undo"><button type="button" class="btn btn--quiet" aria-label="Undo, Order 42, 7 seconds left">Undo</button><span class="countdown"><span role="timer">7 s left</span><span class="countdown__bar" aria-hidden="true"><span class="countdown__fill" style="width:70%"></span></span></span></div><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 42">Mark ready</button></div></article></li>
           </ul>
@@ -205,11 +205,11 @@
         <section aria-labelledby="t15-g3"><h2 class="group__title" id="t15-g3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</h2>
           <ul class="group__list">
             <li><article class="ocard" aria-labelledby="t15-o35"><div class="ocard__head"><h3 class="ocard__num" id="t15-o35"><a class="ocard__open" href="order-detail.html">Order 35</a></h3><p class="ocard__name">Maximiliana-Florence</p></div>
-              <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hourglass"/></svg>Pickup overdue</span></p></div><p class="os-ts"><span>Placed 10:02</span> <span>Started 10:05</span> <span>Ready 10:12</span></p></div>
+              <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hourglass"/></svg>Pickup overdue</span></p></div><p class="os-ts"><span>Placed 10:02&#8239;AM</span> <span>Started 10:05&#8239;AM</span> <span>Ready 10:12&#8239;AM</span></p></div>
               <ul class="items"><li class="item"><p class="item__title"><span class="item__name">10 x Cappuccino</span></p></li></ul>
               <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark picked up, Order 35">Mark picked up</button></div></article></li>
             <li><article class="ocard" aria-labelledby="t15-o37"><div class="ocard__head"><h3 class="ocard__num" id="t15-o37"><a class="ocard__open" href="order-detail.html">Order 37</a></h3><p class="ocard__name">Jo</p></div>
-              <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18</span> <span>Started 10:21</span> <span>Ready 10:29</span></p></div>
+              <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18&#8239;AM</span> <span>Started 10:21&#8239;AM</span> <span>Ready 10:29&#8239;AM</span></p></div>
               <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Extra shot</p></li></ul>
               <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark picked up, Order 37">Mark picked up</button></div></article></li>
           </ul>
@@ -230,7 +230,7 @@
     </div>
   </figcaption>
   <div class="screen"><div class="screen__scroll">
-    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:36">10:36</time></p><span class="spacer"></span>
+    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:36">10:36&#8239;AM</time></p><span class="spacer"></span>
       <a class="btn btn--secondary" href="finished-today.html">Finished today</a><a class="btn btn--secondary" href="menu.html">Menu</a></header>
       <div class="page-banners"><div class="banner banner--offline" role="status"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg><div class="banner__body"><p class="banner__line"><span class="spinner" aria-hidden="true"></span><span>Reconnecting…</span></p></div></div></div>
     </div>
@@ -238,17 +238,17 @@
       <div class="board">
         <section aria-labelledby="t16-g1"><h2 class="group__title" id="t16-g1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</h2><ul class="group__list">
           <li><article class="ocard" aria-labelledby="t16-o46"><div class="ocard__head"><h3 class="ocard__num" id="t16-o46"><a class="ocard__open" href="order-detail.html">Order 46</a></h3><p class="ocard__name">Tom</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42</p><p class="os-ts"><span>Placed 10:32</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42&#8239;AM</p><p class="os-ts"><span>Placed 10:32&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Large</p></li></ul>
             <div class="actions"><p class="blocked" id="t16-b46">Can't be used until the tablet is back online.</p><button type="button" class="btn btn--primary" aria-disabled="true" aria-describedby="t16-b46" aria-label="Start making, Order 46">Start making</button></div></article></li></ul></section>
         <section aria-labelledby="t16-g2"><h2 class="group__title" id="t16-g2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</h2><ul class="group__list">
           <li><article class="ocard" aria-labelledby="t16-o42"><div class="ocard__head"><h3 class="ocard__num" id="t16-o42"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38&#8239;AM</p><p class="os-ts"><span>Placed 10:28&#8239;AM</span> <span>Started 10:32&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
             <div class="actions"><p class="blocked" id="t16-b42">Can't be used until the tablet is back online.</p><button type="button" class="btn btn--primary" aria-disabled="true" aria-describedby="t16-b42" aria-label="Mark ready, Order 42">Mark ready</button></div></article></li></ul></section>
         <section aria-labelledby="t16-g3"><h2 class="group__title" id="t16-g3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</h2><ul class="group__list">
           <li><article class="ocard" aria-labelledby="t16-o37"><div class="ocard__head"><h3 class="ocard__num" id="t16-o37"><a class="ocard__open" href="order-detail.html">Order 37</a></h3><p class="ocard__name">Jo</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18</span> <span>Started 10:21</span> <span>Ready 10:29</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18&#8239;AM</span> <span>Started 10:21&#8239;AM</span> <span>Ready 10:29&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Extra shot</p></li></ul>
             <div class="actions"><p class="blocked" id="t16-b37">Can't be used until the tablet is back online.</p><button type="button" class="btn btn--primary" aria-disabled="true" aria-describedby="t16-b37" aria-label="Mark picked up, Order 37">Mark picked up</button></div></article></li></ul></section>
       </div>
@@ -277,7 +277,7 @@
     </div>
   </figcaption>
   <div class="screen"><div class="screen__scroll">
-    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32</time></p><span class="spacer"></span>
+    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32&#8239;AM</time></p><span class="spacer"></span>
       <a class="btn btn--secondary" href="finished-today.html">Finished today</a><a class="btn btn--secondary" href="menu.html">Menu</a></header>
       <div class="page-banners"><div class="banner banner--warning" role="status"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-volume-x"/></svg><div class="banner__body"><p>Order sounds are off.</p></div><div class="banner__actions"><button type="button" class="btn btn--secondary">Turn on sounds</button></div></div></div>
     </div>
@@ -286,17 +286,17 @@
         <section aria-labelledby="t18-g1"><h2 class="group__title" id="t18-g1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</h2><ul class="group__list">
           <li><article class="ocard ocard--new" aria-labelledby="t18-o46"><div class="ocard__head"><h3 class="ocard__num" id="t18-o46"><a class="ocard__open" href="order-detail.html">Order 46</a></h3><p class="ocard__name">Tom</p></div>
             <p class="ocard__cue"><span class="tag tag--new"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg>Just in</span></p>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42</p><p class="os-ts"><span>Placed 10:32</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42&#8239;AM</p><p class="os-ts"><span>Placed 10:32&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Large</p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 46">Start making</button></div></article></li></ul></section>
         <section aria-labelledby="t18-g2"><h2 class="group__title" id="t18-g2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</h2><ul class="group__list">
           <li><article class="ocard" aria-labelledby="t18-o42"><div class="ocard__head"><h3 class="ocard__num" id="t18-o42"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38&#8239;AM</p><p class="os-ts"><span>Placed 10:28&#8239;AM</span> <span>Started 10:32&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 42">Mark ready</button></div></article></li></ul></section>
         <section aria-labelledby="t18-g3"><h2 class="group__title" id="t18-g3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</h2><ul class="group__list">
           <li><article class="ocard" aria-labelledby="t18-o37"><div class="ocard__head"><h3 class="ocard__num" id="t18-o37"><a class="ocard__open" href="order-detail.html">Order 37</a></h3><p class="ocard__name">Jo</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18</span> <span>Started 10:21</span> <span>Ready 10:29</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18&#8239;AM</span> <span>Started 10:21&#8239;AM</span> <span>Ready 10:29&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Extra shot</p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark picked up, Order 37">Mark picked up</button></div></article></li></ul></section>
       </div>
@@ -315,18 +315,18 @@
     </div>
   </figcaption>
   <div class="screen"><div class="screen__scroll">
-    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32</time></p><span class="spacer"></span>
+    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32&#8239;AM</time></p><span class="spacer"></span>
       <a class="btn btn--secondary" href="finished-today.html">Finished today</a><a class="btn btn--secondary" href="menu.html">Menu</a></header></div>
     <main class="app-main">
       <div class="board">
         <section aria-labelledby="t1b1-g1"><h2 class="group__title" id="t1b1-g1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</h2><ul class="group__list">
           <li><article class="ocard" aria-labelledby="t1b1-o46"><div class="ocard__head"><h3 class="ocard__num" id="t1b1-o46"><a class="ocard__open" href="order-detail.html">Order 46</a></h3><p class="ocard__name">Tom</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42</p><p class="os-ts"><span>Placed 10:32</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42&#8239;AM</p><p class="os-ts"><span>Placed 10:32&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Large</p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 46">Start making</button></div></article></li></ul></section>
         <section aria-labelledby="t1b1-g2"><h2 class="group__title" id="t1b1-g2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</h2><ul class="group__list">
           <li><article class="ocard" aria-labelledby="t1b1-o42"><div class="ocard__head"><h3 class="ocard__num" id="t1b1-o42"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38&#8239;AM</p><p class="os-ts"><span>Placed 10:28&#8239;AM</span> <span>Started 10:32&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 42">Mark ready</button></div></article></li></ul></section>
         <section aria-labelledby="t1b1-g3"><h2 class="group__title" id="t1b1-g3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</h2>
@@ -342,19 +342,19 @@
   <figcaption>
     <p class="frame-label"><span class="frame-id">T1b-2</span> T1b Changes summary: Shown</p>
     <div class="frame-notes">
-      <p><b>Trigger:</b> one or more orders have changes waiting for "Got it", including in collapsed Later today. Here: Order 45 on the board and one order inside collapsed Later today, so "2 changes to check". Singular form: "1 change to check" (see T1-5).</p>
-      <p><b>Component:</b> secondary button with the <code>eye</code> icon, in the sticky header, so it's visible from anywhere on T1. It is a <code>&lt;button&gt;</code> (components.md §1 exception). <b>Tap:</b> goes to and opens the next marked order (T2). Repeated taps step through. <b>Sound:</b> change sound on each change, then a reminder every 60 s while any change waits. <b>Live region:</b> no announcement for the count itself; each change is announced by its own event (e.g. "Order 45 for Kofi, Cancelled, Cancelled by customer.").</p>
+      <p><b>Trigger:</b> one or more orders have changes waiting for "Got it", including in collapsed Later today. Here: Order 45 on the board and one order inside collapsed Later today, so "2 orders to check" (<code>changes.many</code>). Singular form: "1 order to check" (<code>changes.one</code>, see T1-5). The count is of orders, each order once however many changes it has.</p>
+      <p><b>Component:</b> secondary button with the <code>eye</code> icon, in the sticky header, so it's visible from anywhere on T1. It is a <code>&lt;button&gt;</code> (components.md §1 exception). <b>Tap:</b> goes to and opens the next marked order (T2). Repeated taps step through. <b>Sound:</b> change sound on each change, then a reminder every 60 s while any change waits. <b>Live region:</b> no announcement for the count itself; each change is announced by its own event (e.g. "Order 45 for Kofi, Canceled, Canceled by customer.").</p>
     </div>
   </figcaption>
   <div class="screen"><div class="screen__scroll">
-    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32</time></p><span class="spacer"></span>
-      <button type="button" class="btn btn--secondary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>2 changes to check</button>
+    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32&#8239;AM</time></p><span class="spacer"></span>
+      <button type="button" class="btn btn--secondary"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>2 orders to check</button>
       <a class="btn btn--secondary" href="finished-today.html">Finished today</a><a class="btn btn--secondary" href="menu.html">Menu</a></header></div>
     <main class="app-main">
       <section class="later" aria-labelledby="t1b2-lt">
         <div class="later__head">
           <h2 id="t1b2-lt"><button type="button" class="btn btn--quiet" aria-expanded="false" aria-controls="t1b2-ltl"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg>Later today (2)</button></h2>
-          <p class="later__summary">Next start by 11:05</p>
+          <p class="later__summary">Next start by 11:05&#8239;AM</p>
           <span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span>
         </div>
         <ul class="later__list" id="t1b2-ltl" hidden></ul>
@@ -363,21 +363,21 @@
         <section aria-labelledby="t1b2-g1"><h2 class="group__title" id="t1b2-g1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</h2><ul class="group__list">
           <li><article class="ocard ocard--change" aria-labelledby="t1b2-o45"><div class="ocard__head"><h3 class="ocard__num" id="t1b2-o45"><a class="ocard__open" href="order-detail.html">Order 45</a></h3><p class="ocard__name">Kofi</p></div>
             <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">Cancelled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:30</span> <span>Cancelled 10:31</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Canceled</span><span class="os-reason">Canceled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:30&#8239;AM</span> <span>Canceled 10:31&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Latte</span></p><p class="item__opts">Large</p></li></ul>
             <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Got it, Order 45">Got it</button></div></article></li>
           <li><article class="ocard" aria-labelledby="t1b2-o46"><div class="ocard__head"><h3 class="ocard__num" id="t1b2-o46"><a class="ocard__open" href="order-detail.html">Order 46</a></h3><p class="ocard__name">Tom</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42</p><p class="os-ts"><span>Placed 10:32</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42&#8239;AM</p><p class="os-ts"><span>Placed 10:32&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Large</p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 46">Start making</button></div></article></li></ul></section>
         <section aria-labelledby="t1b2-g2"><h2 class="group__title" id="t1b2-g2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</h2><ul class="group__list">
           <li><article class="ocard" aria-labelledby="t1b2-o42"><div class="ocard__head"><h3 class="ocard__num" id="t1b2-o42"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38&#8239;AM</p><p class="os-ts"><span>Placed 10:28&#8239;AM</span> <span>Started 10:32&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 42">Mark ready</button></div></article></li></ul></section>
         <section aria-labelledby="t1b2-g3"><h2 class="group__title" id="t1b2-g3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</h2><ul class="group__list">
           <li><article class="ocard" aria-labelledby="t1b2-o37"><div class="ocard__head"><h3 class="ocard__num" id="t1b2-o37"><a class="ocard__open" href="order-detail.html">Order 37</a></h3><p class="ocard__name">Jo</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18</span> <span>Started 10:21</span> <span>Ready 10:29</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18&#8239;AM</span> <span>Started 10:21&#8239;AM</span> <span>Ready 10:29&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Extra shot</p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark picked up, Order 37">Mark picked up</button></div></article></li></ul></section>
       </div>
@@ -396,13 +396,13 @@
     </div>
   </figcaption>
   <div class="screen screen--short"><div class="screen__scroll">
-    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32</time></p><span class="spacer"></span>
+    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32&#8239;AM</time></p><span class="spacer"></span>
       <a class="btn btn--secondary" href="finished-today.html">Finished today</a><a class="btn btn--secondary" href="menu.html">Menu</a></header></div>
     <main class="app-main">
       <section class="later" aria-labelledby="t1c1-lt">
         <div class="later__head">
           <h2 id="t1c1-lt"><button type="button" class="btn btn--quiet" aria-expanded="false" aria-controls="t1c1-ltl"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg>Later today (2)</button></h2>
-          <p class="later__summary">Next start by 11:05</p>
+          <p class="later__summary">Next start by 11:05&#8239;AM</p>
         </div>
         <ul class="later__list" id="t1c1-ltl" hidden></ul>
       </section>
@@ -421,23 +421,23 @@
     </div>
   </figcaption>
   <div class="screen"><div class="screen__scroll">
-    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32</time></p><span class="spacer"></span>
+    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32&#8239;AM</time></p><span class="spacer"></span>
       <a class="btn btn--secondary" href="finished-today.html">Finished today</a><a class="btn btn--secondary" href="menu.html">Menu</a></header></div>
     <main class="app-main">
       <section class="later" aria-labelledby="t1c2-lt">
         <div class="later__head">
           <h2 id="t1c2-lt"><button type="button" class="btn btn--quiet" aria-expanded="true" aria-controls="t1c2-ltl"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>Later today (2)</button></h2>
-          <p class="later__summary">Next start by 11:05</p>
+          <p class="later__summary">Next start by 11:05&#8239;AM</p>
         </div>
         <ul class="later__list" id="t1c2-ltl">
           <li><article class="ocard" aria-labelledby="t1c2-o47"><div class="ocard__head"><h3 class="ocard__num" id="t1c2-o47"><a class="ocard__open" href="order-detail.html">Order 47</a></h3><p class="ocard__name">Grace</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">Pickup at 11:15</p><p class="os-ts"><span>Placed 10:10</span></p></div>
-            <p class="startby">Start by 11:05</p>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">Pickup at 11:15&#8239;AM</p><p class="os-ts"><span>Placed 10:10&#8239;AM</span></p></div>
+            <p class="startby">Start by 11:05&#8239;AM</p>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Latte</span></p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 47">Start making</button></div></article></li>
           <li><article class="ocard" aria-labelledby="t1c2-o48"><div class="ocard__head"><h3 class="ocard__num" id="t1c2-o48"><a class="ocard__open" href="order-detail.html">Order 48</a></h3><p class="ocard__name">Hannah</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">Pickup at 12:30</p><p class="os-ts"><span>Placed 10:25</span></p></div>
-            <p class="startby">Start by 12:20</p>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">Pickup at 12:30&#8239;PM</p><p class="os-ts"><span>Placed 10:25&#8239;AM</span></p></div>
+            <p class="startby">Start by 12:20&#8239;PM</p>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">2 x Flat white</span></p><p class="item__opts">Extra shot</p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 48">Start making</button></div></article></li>
         </ul>
@@ -445,17 +445,17 @@
       <div class="board">
         <section aria-labelledby="t1c2-g1"><h2 class="group__title" id="t1c2-g1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</h2><ul class="group__list">
           <li><article class="ocard" aria-labelledby="t1c2-o46"><div class="ocard__head"><h3 class="ocard__num" id="t1c2-o46"><a class="ocard__open" href="order-detail.html">Order 46</a></h3><p class="ocard__name">Tom</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42</p><p class="os-ts"><span>Placed 10:32</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42&#8239;AM</p><p class="os-ts"><span>Placed 10:32&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Large</p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 46">Start making</button></div></article></li></ul></section>
         <section aria-labelledby="t1c2-g2"><h2 class="group__title" id="t1c2-g2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</h2><ul class="group__list">
           <li><article class="ocard" aria-labelledby="t1c2-o42"><div class="ocard__head"><h3 class="ocard__num" id="t1c2-o42"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38&#8239;AM</p><p class="os-ts"><span>Placed 10:28&#8239;AM</span> <span>Started 10:32&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 42">Mark ready</button></div></article></li></ul></section>
         <section aria-labelledby="t1c2-g3"><h2 class="group__title" id="t1c2-g3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</h2><ul class="group__list">
           <li><article class="ocard" aria-labelledby="t1c2-o37"><div class="ocard__head"><h3 class="ocard__num" id="t1c2-o37"><a class="ocard__open" href="order-detail.html">Order 37</a></h3><p class="ocard__name">Jo</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18</span> <span>Started 10:21</span> <span>Ready 10:29</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18&#8239;AM</span> <span>Started 10:21&#8239;AM</span> <span>Ready 10:29&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Extra shot</p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark picked up, Order 37">Mark picked up</button></div></article></li></ul></section>
       </div>
@@ -471,23 +471,23 @@
     <div class="frame-notes"><p><b>Trigger:</b> no scheduled orders waiting. <b>Shows:</b> the group is not rendered; the board starts with the three columns. When the first scheduled order arrives, the group appears above the board (collapsed if it was never expanded this session).</p></div>
   </figcaption>
   <div class="screen screen--short"><div class="screen__scroll">
-    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32</time></p><span class="spacer"></span>
+    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="10:32">10:32&#8239;AM</time></p><span class="spacer"></span>
       <a class="btn btn--secondary" href="finished-today.html">Finished today</a><a class="btn btn--secondary" href="menu.html">Menu</a></header></div>
     <main class="app-main">
       <div class="board">
         <section aria-labelledby="t1c3-g1"><h2 class="group__title" id="t1c3-g1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</h2><ul class="group__list">
           <li><article class="ocard" aria-labelledby="t1c3-o46"><div class="ocard__head"><h3 class="ocard__num" id="t1c3-o46"><a class="ocard__open" href="order-detail.html">Order 46</a></h3><p class="ocard__name">Tom</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42</p><p class="os-ts"><span>Placed 10:32</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42&#8239;AM</p><p class="os-ts"><span>Placed 10:32&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Large</p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 46">Start making</button></div></article></li></ul></section>
         <section aria-labelledby="t1c3-g2"><h2 class="group__title" id="t1c3-g2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</h2><ul class="group__list">
           <li><article class="ocard" aria-labelledby="t1c3-o42"><div class="ocard__head"><h3 class="ocard__num" id="t1c3-o42"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38&#8239;AM</p><p class="os-ts"><span>Placed 10:28&#8239;AM</span> <span>Started 10:32&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 42">Mark ready</button></div></article></li></ul></section>
         <section aria-labelledby="t1c3-g3"><h2 class="group__title" id="t1c3-g3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</h2><ul class="group__list">
           <li><article class="ocard" aria-labelledby="t1c3-o37"><div class="ocard__head"><h3 class="ocard__num" id="t1c3-o37"><a class="ocard__open" href="order-detail.html">Order 37</a></h3><p class="ocard__name">Jo</p></div>
-            <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18</span> <span>Started 10:21</span> <span>Ready 10:29</span></p></div>
+            <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18&#8239;AM</span> <span>Started 10:21&#8239;AM</span> <span>Ready 10:29&#8239;AM</span></p></div>
             <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Extra shot</p></li></ul>
             <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark picked up, Order 37">Mark picked up</button></div></article></li></ul></section>
       </div>

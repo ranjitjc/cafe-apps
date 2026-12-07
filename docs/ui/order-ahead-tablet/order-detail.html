@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB" data-device="tablet">
+<html lang="en-US" data-device="tablet">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,9 +21,9 @@
   <p class="doc-title">T2 Order detail</p>
   <dl class="doc-meta">
     <dt>Feature</dt><dd>order-ahead-tablet. <a href="index.html">All screens</a>. Every order state on the card also applies here (<a href="order-card.html">OC-1 to OC-35</a>, <a href="order-card-unavailable.html">OC-36 to OC-47</a>); the T3 dialog opened from here: <a href="mark-unavailable-order.html">mark-unavailable-order.html</a>.</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/flow.md</code> (Phase 4, revision 2026-12-04d): §2.7 step 1, §2.14 step 5, §2.16, §3.2 preamble, §3.3 rows T2-1, T2-2; copy <code>detail.heading</code>, <code>nav.close</code>, <code>action.mark_unavailable</code>, <code>pay.*</code>.</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/flow.md</code> (Phase 4, revision 2026-12-04d; copy, money, times and spelling updated to Phase 5 revision 2026-12-07b and order contract revision 5): §2.7 step 1, §2.14 step 5, §2.16, §3.2 preamble, §3.3 rows T2-1, T2-2; copy <code>detail.heading</code>, <code>nav.close</code>, <code>action.mark_unavailable</code>, <code>pay.*</code>.</dd>
     <dt>Design system</dt><dd>0.3.1. Full screen (not a dialog): secondary as-link "Close"; order card <code>full</code> with money shown; item rows with an actions area holding a quiet "Mark unavailable" (components.md §6, §7). No open link here: the order number is the screen heading (components.md §7, "Open link", Where).</dd>
-    <dt>Layout</dt><dd>The heading "Order {n}, {first name}" is the card header here (the number isn't repeated). Two columns inside the card: left the order status (with every timestamp in its slot 8 line, last in the status) and the items; right money and the card's actions (same actions as on the board). "Mark unavailable" sits on each item row, away from the main actions. Timestamps are not repeated in the right column. The visible <code>&lt;h1&gt;</code> is the only heading with this text; the card (<code>article</code>) is labelled by it through <code>aria-labelledby</code> (no hidden duplicate heading).</dd>
+    <dt>Layout</dt><dd>The heading "Order {n}, {first name}" is the card header here (the number isn't repeated). Two columns inside the card: left the order status (with every timestamp in its slot 8 line, last in the status) and the items; right money and the card's actions (same actions as on the board). "Mark unavailable" sits on each item row, away from the main actions. Timestamps are not repeated in the right column. The visible <code>&lt;h1&gt;</code> is the only heading with this text; the card (<code>article</code>) is labeled by it through <code>aria-labelledby</code> (no hidden duplicate heading).</dd>
     <dt>Money states</dt><dd>Every payment state of the right-column money block, including "Refund in progress" with "Total refunded {amount}" at the amount it will be, is shown in <a href="order-card.html#OC-32">OC-32</a>.</dd>
     <dt>States</dt><dd>T2-1, T2-2</dd>
     <dt>Offline and refreshing</dt><dd>As on the board: while offline every action, including each item's "Mark unavailable", is <code>aria-disabled</code> with "Can't be used while the tablet is offline."; while refreshing after reconnect (T1-6) the reason is "Can't be used until the tablet is back online." until the fetch finishes.</dd>
@@ -45,15 +45,15 @@
     <main class="app-main">
       <article class="ocard" aria-labelledby="d1-h" style="grid-template-columns: minmax(0, 2fr) minmax(var(--layout-order-card-min-width), 1fr); column-gap: var(--space-6); align-items: start;">
         <div style="display:grid; gap: var(--space-5);">
-          <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36</p><p class="os-ts"><span>Placed 10:26</span> <span>Started 10:27</span></p></div>
+          <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36&#8239;AM</p><p class="os-ts"><span>Placed 10:26&#8239;AM</span> <span>Started 10:27&#8239;AM</span></p></div>
           <ul class="items">
-            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">2 x Latte</span></p><p class="item__opts">Large, Oat milk, Extra shot</p></div><p class="item__price">£8.20</p><button type="button" class="btn btn--quiet" aria-label="Mark unavailable, Latte">Mark unavailable</button></li>
-            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">1 x Cappuccino</span><span class="tag itag itag--swapped"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left-right"/></svg>Swapped</span></p><p class="item__from">Swapped from Hot chocolate</p><p class="item__opts">Large</p></div><p class="item__price">£3.30</p><button type="button" class="btn btn--quiet" aria-label="Mark unavailable, Cappuccino">Mark unavailable</button></li>
-            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">1 x Croissant</span></p></div><p class="item__price">£2.60</p><button type="button" class="btn btn--quiet" aria-label="Mark unavailable, Croissant">Mark unavailable</button></li>
+            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">2 x Latte</span></p><p class="item__opts">Large, Oat milk, Extra shot</p></div><p class="item__price">$8.20</p><button type="button" class="btn btn--quiet" aria-label="Mark unavailable, Latte">Mark unavailable</button></li>
+            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">1 x Cappuccino</span><span class="tag itag itag--swapped"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left-right"/></svg>Swapped</span></p><p class="item__from">Swapped from Hot chocolate</p><p class="item__opts">Large</p></div><p class="item__price">$3.30</p><button type="button" class="btn btn--quiet" aria-label="Mark unavailable, Cappuccino">Mark unavailable</button></li>
+            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">1 x Croissant</span></p></div><p class="item__price">$2.60</p><button type="button" class="btn btn--quiet" aria-label="Mark unavailable, Croissant">Mark unavailable</button></li>
           </ul>
         </div>
         <div style="display:grid; gap: var(--space-5);">
-          <div class="money"><p class="money__state">Paid</p><p>Total £14.10</p></div>
+          <div class="money"><p class="money__state">Paid</p><p>Total $14.10</p></div>
           <div class="actions"><button type="button" class="btn btn--primary btn--block" aria-label="Mark ready, Order 40">Mark ready</button></div>
         </div>
       </article>
@@ -64,23 +64,23 @@
 <figure class="frame" id="T2-2">
   <figcaption>
     <p class="frame-label"><span class="frame-id">T2-2</span> T2 item row: Can't mark unavailable</p>
-    <div class="frame-notes"><p><b>Trigger:</b> item Unavailable or Item refunded; or the whole order is Ready, Picked up or Cancelled. Those rows have <b>no</b> button (not a blocked button: there is nothing to explain). Here: Latte is Unavailable and Croissant is Item refunded, so only the swapped Cappuccino keeps "Mark unavailable". For Ready, Picked up and Cancelled orders no row has it (see <a href="mark-unavailable-order.html#T3-6">T3-6</a>, and every read-only T2 opened from Finished today).</p></div>
+    <div class="frame-notes"><p><b>Trigger:</b> item Unavailable or Item refunded; or the whole order is Ready, Picked up or Canceled. Those rows have <b>no</b> button (not a blocked button: there is nothing to explain). Here: Latte is Unavailable and Croissant is Item refunded, so only the swapped Cappuccino keeps "Mark unavailable". For Ready, Picked up and Canceled orders no row has it (see <a href="mark-unavailable-order.html#T3-6">T3-6</a>, and every read-only T2 opened from Finished today).</p></div>
   </figcaption>
   <div class="screen"><div class="screen__scroll">
     <div class="app-top"><header class="app-header"><a class="btn btn--secondary" href="order-list.html">Close</a><h1 id="d2-h">Order 40, Priya</h1></header></div>
     <main class="app-main">
       <article class="ocard" aria-labelledby="d2-h" style="grid-template-columns: minmax(0, 2fr) minmax(var(--layout-order-card-min-width), 1fr); column-gap: var(--space-6); align-items: start;">
         <div style="display:grid; gap: var(--space-5);">
-          <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36</p>
-            <div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed.</span><span>Waiting for Priya <span role="timer">(4 min left)</span>.</span></p></div><p class="os-ts"><span>Placed 10:26</span> <span>Started 10:27</span></p></div>
+          <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36&#8239;AM</p>
+            <div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed.</span><span>Waiting for Priya <span role="timer">(4 min left)</span>.</span></p></div><p class="os-ts"><span>Placed 10:26&#8239;AM</span> <span>Started 10:27&#8239;AM</span></p></div>
           <ul class="items">
-            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">2 x Latte</span><span class="tag itag itag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></p><p class="item__opts">Large, Oat milk, Extra shot</p></div><p class="item__price">£8.20</p><span></span></li>
-            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">1 x Cappuccino</span><span class="tag itag itag--swapped"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left-right"/></svg>Swapped</span></p><p class="item__from">Swapped from Hot chocolate</p><p class="item__opts">Large</p></div><p class="item__price">£3.30</p><button type="button" class="btn btn--quiet" aria-label="Mark unavailable, Cappuccino">Mark unavailable</button></li>
-            <li class="item item--row item--refunded"><div class="item__main"><p class="item__title"><span class="item__name">1 x Croissant</span><span class="tag itag itag--item_refunded"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo-2"/></svg>Item refunded</span></p></div><p class="item__price">£2.60</p><span></span></li>
+            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">2 x Latte</span><span class="tag itag itag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></p><p class="item__opts">Large, Oat milk, Extra shot</p></div><p class="item__price">$8.20</p><span></span></li>
+            <li class="item item--row"><div class="item__main"><p class="item__title"><span class="item__name">1 x Cappuccino</span><span class="tag itag itag--swapped"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left-right"/></svg>Swapped</span></p><p class="item__from">Swapped from Hot chocolate</p><p class="item__opts">Large</p></div><p class="item__price">$3.30</p><button type="button" class="btn btn--quiet" aria-label="Mark unavailable, Cappuccino">Mark unavailable</button></li>
+            <li class="item item--row item--refunded"><div class="item__main"><p class="item__title"><span class="item__name">1 x Croissant</span><span class="tag itag itag--item_refunded"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo-2"/></svg>Item refunded</span></p></div><p class="item__price">$2.60</p><span></span></li>
           </ul>
         </div>
         <div style="display:grid; gap: var(--space-5);">
-          <div class="money"><p class="money__state">Partly refunded</p><p>Total £14.10</p><p>Total refunded £2.60</p></div>
+          <div class="money"><p class="money__state">Partly refunded</p><p>Total $14.10</p><p>Total refunded $2.60</p></div>
           <div class="actions"><p class="blocked" id="d2-b">Can't mark ready until Priya chooses a swap or refund.</p><button type="button" class="btn btn--primary" aria-disabled="true" aria-describedby="d2-b" aria-label="Mark ready, Order 40">Mark ready</button></div>
         </div>
       </article>

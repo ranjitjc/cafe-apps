@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,7 +25,7 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P7: card at the top of <a href="p1-menu.html">P1 Menu</a> listing today's orders on this phone (A12). Each row is a navigation row with "Order {n}" and the order status <code>compact</code>, <code>audience="customer"</code> (slots 1, 2, 6 only).</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (Phase 4, revision 2026-12-04e) §4.13 and P6-11b; spec <code>features/order-ahead-phone.md</code> "P7"; patterns.md §14; components.md §8 (compact)</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07b) §4.13 and P6-11b; contract rev 5; spec <code>features/order-ahead-phone.md</code> "P7"; patterns.md §14; components.md §8 (compact)</dd>
     <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
     <dt>Frames</dt><dd>390 px phone, cropped to the top of P1.</dd>
     <dt>Assumptions</dt><dd>The panel sits directly under the "Menu" <code>&lt;h1&gt;</code> so headings stay in order (h1 Menu, h2 panel title, h3 "Earlier today", then h2 menu sections). Order numbers and statuses are sample data.</dd>
@@ -91,7 +91,7 @@
               </a></li>
               <li><a class="row" href="p6-order-page.html#f-p6-22" aria-label="View order 9" aria-describedby="p7-2-s9">
                 <span class="row__main"><span class="row__title num">Order 9</span>
-                  <span class="os os--compact" id="p7-2-s9"><span class="badge badge--cancelled" data-slot="1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os__reason" data-slot="2">Cancelled by you</span></span></span>
+                  <span class="os os--compact" id="p7-2-s9"><span class="badge badge--cancelled" data-slot="1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Canceled</span><span class="os__reason" data-slot="2">Canceled by you</span></span></span>
                 <span class="row__trail">View order<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span>
               </a></li>
             </ul>
@@ -99,7 +99,7 @@
         </div>
       </div>
       <ul class="pv-notes">
-        <li>Title "Your orders". Open orders first, then the <code>&lt;h3&gt;</code> "Earlier today" with Picked up and Cancelled orders. Cancelled shows the reason label (compact slot 2).</li>
+        <li>Title "Your orders". Open orders first, then the <code>&lt;h3&gt;</code> "Earlier today" with Picked up and Canceled orders. Canceled shows the reason label (compact slot 2).</li>
       </ul>
     </article>
 
@@ -167,7 +167,7 @@
         <div class="page-banners page-banners--sticky">
           <div class="banner banner--offline" role="status">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
-            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:16</span>.</p></div>
+            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:16&#8239;AM</span>.</p></div>
           </div>
         </div>
         <div class="app-main">
@@ -175,7 +175,7 @@
           <section class="card" aria-labelledby="p7-6-t">
             <div class="stack-2">
               <h2 class="card__title" id="p7-6-t">Your order</h2>
-              <p class="caption num">Last updated 10:16</p>
+              <p class="caption num">Last updated 10:16&#8239;AM</p>
             </div>
             <ul class="rows rows--plain">
               <li><a class="row" href="p6-order-page.html#f-p6-n1" aria-label="View order 42" aria-describedby="p7-6-s42">

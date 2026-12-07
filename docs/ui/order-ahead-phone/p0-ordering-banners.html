@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,10 +23,10 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P0 Ordering banners. Page-level, under the app header, sticky (<code>--z-banner</code>). Only one at a time: offline / reconnecting / server unreachable, then closed, then paused.</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (Phase 4, revision 2026-12-04e) §4.1, copy deck §5.1; spec <code>docs/design-system/features/order-ahead-phone.md</code> "P0"</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07b) §4.1, copy deck §5.1; contract rev 5; spec <code>docs/design-system/features/order-ahead-phone.md</code> "P0"</dd>
     <dt>Design system</dt><dd>0.3.1 (2026-12-04). Tokens copied unchanged from the 0.3.1 source into <code>tokens.css</code> here.</dd>
     <dt>Frames</dt><dd>390 px wide phone (user's 390 × 844 viewport), cropped to the top of P1 Menu to show the banner in place. The same banners sit in the same place on P2 to P5.</dd>
-    <dt>Assumptions</dt><dd>Sample data: currency shown as £ and 24-hour times (contract A8, A9 unconfirmed); sample menu (CoS Q2: Build supplies placeholder menu).</dd>
+    <dt>Assumptions</dt><dd>Sample data: US dollars, for example "$3.40" (contract A9, confirmed), and 12-hour <code>en-US</code> times, for example "7:30&#8239;AM", with a narrow no-break space (U+202F) before AM/PM so it never wraps alone (A8, confirmed); sample menu (CoS Q2: Build supplies placeholder menu).</dd>
     <dt>Proposed additions</dt><dd>None.</dd>
   </dl>
 </header>
@@ -43,7 +43,7 @@
         <div class="page-banners page-banners--sticky">
           <div class="banner banner--closed" role="status">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-door-closed"/></svg>
-            <div class="banner__body"><p>We're closed. Ordering ahead opens at <span class="num">07:30</span>.</p></div>
+            <div class="banner__body"><p>We're closed. Ordering ahead opens at <span class="num">7:30&#8239;AM</span>.</p></div>
           </div>
         </div>
         <div class="app-main">
@@ -51,15 +51,15 @@
           <section class="section" aria-labelledby="p0-1-coffee">
             <h2 class="t-title" id="p0-1-coffee">Coffee</h2>
             <ul class="rows">
-              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
-              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Flat white</span></span><span class="row__sub">from <span class="num">£3.30</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">$3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Flat white</span></span><span class="row__sub">from <span class="num">$3.30</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
             </ul>
           </section>
         </div>
       </div>
       <ul class="pv-notes">
         <li><b>Component:</b> Banner, Closed variant (<code>door-closed</code>), Ban-info tokens, sticky, not dismissible, <code>role="status"</code>.</li>
-        <li>Menu stays browsable and the basket can be built. "Pay and place order" is blocked on P5 (P5-8). Existing orders and P7 are unaffected.</li>
+        <li>Menu stays browsable and the cart can be built. "Pay and place order" is blocked on P5 (P5-8). Existing orders and P7 are unaffected.</li>
         <li><b>Announce (polite):</b> the banner text, once.</li>
       </ul>
     </article>
@@ -73,8 +73,8 @@
           <section class="section" aria-labelledby="p0-1a-coffee">
             <h2 class="t-title" id="p0-1a-coffee">Coffee</h2>
             <ul class="rows">
-              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
-              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Flat white</span></span><span class="row__sub">from <span class="num">£3.30</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">$3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Flat white</span></span><span class="row__sub">from <span class="num">$3.30</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
             </ul>
           </section>
         </div>
@@ -91,7 +91,7 @@
         <div class="page-banners page-banners--sticky">
           <div class="banner banner--paused" role="status">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg>
-            <div class="banner__body"><p>Ordering ahead is paused right now. Your basket is saved. Please try again in a few minutes.</p></div>
+            <div class="banner__body"><p>Ordering ahead is paused right now. Your cart is saved. Please try again in a few minutes.</p></div>
           </div>
         </div>
         <div class="app-main">
@@ -99,14 +99,14 @@
           <section class="section" aria-labelledby="p0-2-coffee">
             <h2 class="t-title" id="p0-2-coffee">Coffee</h2>
             <ul class="rows">
-              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">$3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
             </ul>
           </section>
         </div>
       </div>
       <ul class="pv-notes">
         <li><b>Component:</b> Banner, Paused variant (<code>pause</code>), Ban-warning tokens, sticky, not dismissible, <code>role="status"</code>.</li>
-        <li>Basket can still be changed. Paying blocked on P5 (P5-9). Clears on its own (P0-3).</li>
+        <li>Cart can still be changed. Paying blocked on P5 (P5-9). Clears on its own (P0-3).</li>
       </ul>
     </article>
 
@@ -126,7 +126,7 @@
           <section class="section" aria-labelledby="p0-3-coffee">
             <h2 class="t-title" id="p0-3-coffee">Coffee</h2>
             <ul class="rows">
-              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">$3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
             </ul>
           </section>
         </div>
@@ -145,7 +145,7 @@
         <div class="page-banners page-banners--sticky">
           <div class="banner banner--offline" role="status">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
-            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:08</span>.</p></div>
+            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:08&#8239;AM</span>.</p></div>
           </div>
         </div>
         <div class="app-main">
@@ -153,14 +153,14 @@
           <section class="section" aria-labelledby="p0-4-coffee">
             <h2 class="t-title" id="p0-4-coffee">Coffee</h2>
             <ul class="rows">
-              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">$3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
             </ul>
           </section>
         </div>
       </div>
       <ul class="pv-notes">
         <li><b>Component:</b> Banner, Offline variant (<code>cloud-off</code>), Ban-neutral, sticky, <code>role="status"</code>. Retries automatically.</li>
-        <li>Menu and basket stay usable. Paying blocked on P5 (P5-10). Takes priority over Closed and Paused.</li>
+        <li>Menu and cart stay usable. Paying blocked on P5 (P5-10). Takes priority over Closed and Paused.</li>
       </ul>
     </article>
 
@@ -179,7 +179,7 @@
           <section class="section" aria-labelledby="p0-5-coffee">
             <h2 class="t-title" id="p0-5-coffee">Coffee</h2>
             <ul class="rows">
-              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">$3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
             </ul>
           </section>
         </div>
@@ -204,7 +204,7 @@
           <section class="section" aria-labelledby="p0-6-coffee">
             <h2 class="t-title" id="p0-6-coffee">Coffee</h2>
             <ul class="rows">
-              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">£3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
+              <li><a class="row" href="#"><span class="row__main"><span class="row__title"><span class="row__name">Latte</span></span><span class="row__sub">from <span class="num">$3.40</span></span></span><svg class="icon row__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a></li>
             </ul>
           </section>
         </div>

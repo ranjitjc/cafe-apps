@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,11 +21,11 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P4 Pickup time: "ASAP" or "Later today" with a time in 15-minute steps.</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (Phase 4, revision 2026-12-04e) §4.5, F1, copy deck §5.2; spec <code>features/order-ahead-phone.md</code> "P4"</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07b) §4.5, F1, copy deck §5.1 and §5.2; contract rev 5; spec <code>features/order-ahead-phone.md</code> "P4"</dd>
     <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
     <dt>Frames</dt><dd>390 × 844 px phone. The time list is a native <code>&lt;select&gt;</code>, so the phone's own picker opens; the frame shows it closed.</dd>
     <dt>Form</dt><dd>Every frame wraps the choices (fieldset and time select) and "Continue" in one <code>&lt;form&gt;</code>; "Continue" is a primary <code>&lt;button type="submit"&gt;</code>, so the P4-3 and P4-5 checks run on submit (Design Systems decision 2). The form uses <code>display: contents</code> in the preview so the sticky bottom bar keeps its place; Build can structure the layout as it likes as long as the button stays inside the form.</dd>
-    <dt>Assumptions</dt><dd>Sample clock: now 10:08, last pickup 16:30 (30 minutes before a sample 17:00 close, A1 unconfirmed). The select's empty first option has no text (no copy needed). Back action: "Back" (<code>common.back</code>), accessible name "Back to basket".</dd>
+    <dt>Assumptions</dt><dd>Sample clock: now 10:08&#8239;AM, last pickup 4:30&#8239;PM (30 minutes before a sample 5:00&#8239;PM close, A1 unconfirmed). The select's empty first option has no text (no copy needed). Back action: "Back" (<code>common.back</code>), accessible name "Back to cart".</dd>
     <dt>Proposed additions</dt><dd>None.</dd>
   </dl>
 </header>
@@ -39,7 +39,7 @@
     <article class="pv-frame" aria-labelledby="f-p4-1">
       <h3 id="f-p4-1"><span class="pv-id">P4-1</span> Default</h3>
       <div class="phone phone--viewport">
-        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to basket">Back</a></header>
+        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to cart">Back</a></header>
         <form class="form-contents">
         <div class="app-main">
           <fieldset class="fieldset">
@@ -63,7 +63,7 @@
     <article class="pv-frame" aria-labelledby="f-p4-2">
       <h3 id="f-p4-2"><span class="pv-id">P4-2</span> Later today chosen</h3>
       <div class="phone phone--viewport">
-        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to basket">Back</a></header>
+        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to cart">Back</a></header>
         <form class="form-contents">
         <div class="app-main">
           <fieldset class="fieldset">
@@ -76,9 +76,9 @@
             <div class="select-wrap">
               <select class="select num" id="p4-2-time">
                 <option value=""></option>
-                <option>10:30</option><option>10:45</option><option>11:00</option><option>11:15</option>
-                <option>12:15</option><option selected>12:30</option><option>12:45</option>
-                <option>16:15</option><option>16:30</option>
+                <option>10:30&#8239;AM</option><option>10:45&#8239;AM</option><option>11:00&#8239;AM</option><option>11:15&#8239;AM</option>
+                <option>12:15&#8239;PM</option><option selected>12:30&#8239;PM</option><option>12:45&#8239;PM</option>
+                <option>4:15&#8239;PM</option><option>4:30&#8239;PM</option>
               </select>
               <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
             </div>
@@ -90,7 +90,7 @@
         </form>
       </div>
       <ul class="pv-notes">
-        <li><b>Component:</b> dropdown (native select) labelled "Pickup time", shown under the choice once "Later today" is chosen. Options "{time}" from 15 minutes from now (10:30, rounded to the next 15-minute step) to the last pickup time (16:30); the sample list is shortened.</li>
+        <li><b>Component:</b> dropdown (native select) labelled "Pickup time", shown under the choice once "Later today" is chosen. Options "{time}" from 15 minutes from now (10:30&#8239;AM, rounded to the next 15-minute step) to the last pickup time (4:30&#8239;PM); the sample list is shortened. Each option is a 12-hour <code>en-US</code> time with a narrow no-break space (U+202F) before AM/PM.</li>
       </ul>
     </article>
 
@@ -98,7 +98,7 @@
     <article class="pv-frame" aria-labelledby="f-p4-3">
       <h3 id="f-p4-3"><span class="pv-id">P4-3</span> No time chosen</h3>
       <div class="phone">
-        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to basket">Back</a></header>
+        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to cart">Back</a></header>
         <form class="form-contents">
         <div class="app-main">
           <fieldset class="fieldset">
@@ -111,7 +111,7 @@
             <label class="label" for="p4-3-time">Pickup time</label>
             <div class="select-wrap">
               <select class="select num" id="p4-3-time" aria-invalid="true" aria-describedby="p4-3-err">
-                <option value="" selected></option><option>10:30</option><option>10:45</option>
+                <option value="" selected></option><option>10:30&#8239;AM</option><option>10:45&#8239;AM</option>
               </select>
               <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
             </div>
@@ -132,7 +132,7 @@
     <article class="pv-frame" aria-labelledby="f-p4-4">
       <h3 id="f-p4-4"><span class="pv-id">P4-4</span> No later times left today</h3>
       <div class="phone">
-        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to basket">Back</a></header>
+        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to cart">Back</a></header>
         <form class="form-contents">
         <div class="app-main">
           <fieldset class="fieldset">
@@ -155,7 +155,7 @@
     <article class="pv-frame" aria-labelledby="f-p4-5">
       <h3 id="f-p4-5"><span class="pv-id">P4-5</span> Chosen time no longer valid (phone check)</h3>
       <div class="phone">
-        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to basket">Back</a></header>
+        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to cart">Back</a></header>
         <form class="form-contents">
         <div class="app-main">
           <fieldset class="fieldset">
@@ -167,11 +167,11 @@
             <label class="label" for="p4-5-time">Pickup time</label>
             <div class="select-wrap">
               <select class="select num" id="p4-5-time" aria-invalid="true" aria-describedby="p4-5-err">
-                <option value="" selected></option><option>10:45</option><option>11:00</option>
+                <option value="" selected></option><option>10:45&#8239;AM</option><option>11:00&#8239;AM</option>
               </select>
               <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
             </div>
-            <p class="field-error" id="p4-5-err"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span><span class="num">10:30</span> isn't available any more. Choose another pickup time.</span></p>
+            <p class="field-error" id="p4-5-err"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span><span class="num">10:30&#8239;AM</span> isn't available anymore. Choose another pickup time.</span></p>
           </div>
         </div>
         <div class="bottom-bar">
@@ -188,11 +188,11 @@
     <article class="pv-frame" aria-labelledby="f-p4-6">
       <h3 id="f-p4-6"><span class="pv-id">P4-6</span> Back, R4</h3>
       <div class="phone">
-        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to basket">Back</a></header>
+        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to cart">Back</a></header>
         <div class="page-banners">
           <div class="banner banner--warning" role="alert" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
-            <div class="banner__body"><p><span class="num">12:30</span> isn't available any more. Choose another pickup time. You haven't been charged.</p></div>
+            <div class="banner__body"><p><span class="num">12:30&#8239;PM</span> isn't available anymore. Choose another pickup time. You haven't been charged.</p></div>
           </div>
         </div>
         <form class="form-contents">
@@ -206,7 +206,7 @@
             <label class="label" for="p4-6-time">Pickup time</label>
             <div class="select-wrap">
               <select class="select num" id="p4-6-time">
-                <option value="" selected></option><option>12:45</option><option>13:00</option>
+                <option value="" selected></option><option>12:45&#8239;PM</option><option>1:00&#8239;PM</option>
               </select>
               <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
             </div>
@@ -227,11 +227,11 @@
     <article class="pv-frame" aria-labelledby="f-p4-7">
       <h3 id="f-p4-7"><span class="pv-id">P4-7</span> Closed</h3>
       <div class="phone">
-        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to basket">Back</a></header>
+        <header class="app-header"><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Back to cart">Back</a></header>
         <div class="page-banners page-banners--sticky">
           <div class="banner banner--closed" role="status" id="p4-7-closed">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-door-closed"/></svg>
-            <div class="banner__body"><p>We're closed. Ordering ahead opens at <span class="num">07:30</span>.</p></div>
+            <div class="banner__body"><p>We're closed. Ordering ahead opens at <span class="num">7:30&#8239;AM</span>.</p></div>
           </div>
         </div>
         <form class="form-contents">

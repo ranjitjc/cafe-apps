@@ -1,6 +1,6 @@
 # Counter tablet: order-ahead flow (`order-ahead-tablet`)
 
-**Status:** Phase 4, revision 2026-12-04d (QA Checkpoint 4 fixes). Matches order contract **revision 4** (Checkpoint 1 signed off), including its Phase 4 clarification on the ready-by line and Total refunded. Answers to the tablet UI open questions T1, T2, T5, T8 and the ready-by question are applied (change log, section 10). OQ 4, OQ 7 and OQ 14 are confirmed by the user; every other contract open question stands at its recommended default. The Chief of Staff has answered this flow's earlier open questions 1 to 9 (recorded in section 7). Answers to Design System 0.2.0 open questions 1 to 8 are applied (see the change log at the end).
+**Status:** Phase 5, revision 2026-12-07d (where focus goes when the tapped control is gone: an order of preference in 2.15 focus rule 2, with "Got it" as the main action when there's no usable primary button; behavior only, no copy changed, see the change log). Previous: 2026-12-07c (what clears an inline order message, and where focus goes when one appears: 2.15; behavior only, no copy changed, see the change log). Previous: 2026-12-07b (US English and 12-hour times, contract revision 5: "Canceled" for "Cancelled", `{time}` as "7:30 AM" / "2:30 PM", "color", "period"; wording and format only); 2026-12-07a (money in US dollars: `{amount}` follows the phone flow's format rule, for example "Total $10.80"; no other wording changed); 2026-12-05c (a page title for every screen, WCAG 2.2 criterion 2.4.2: new copy deck 4.5 with the tablet's base title `app.title` "Kirk's Cafe counter", **new app-name wording for the Chief of Staff to confirm**). Previous: 2026-12-05b (Build step 2 gaps: the ordering pause counted from server start confirmed, 2.14; sample menu recorded in the phone flow 2.1); 2026-12-05a (Build gaps 1, 3, 4 and 5 settled; see the change log). Matches order contract **revision 5** (US English wording and 12-hour times on top of revision 4; Checkpoint 1 signed off), including its Phase 4 clarification on the ready-by line and Total refunded and its Phase 5 clarification on the closing sweep and "Got it". Answers to the tablet UI open questions T1, T2, T5, T8 and the ready-by question are applied (change log, section 10). OQ 4, OQ 7 and OQ 14 are confirmed by the user; every other contract open question stands at its recommended default. The Chief of Staff has answered this flow's earlier open questions 1 to 9 (recorded in section 7). Answers to Design System 0.2.0 open questions 1 to 8 are applied (see the change log at the end).
 **Sources:** [brief](../../briefs/order-ahead.md), [order contract](../order-ahead/order-contract.md) (called "the contract", sections as §n), [glossary](../order-ahead/glossary.md).
 **Twin document:** the customer phone flow (`order-ahead-phone`) is built from the same contract. Anything here that touches the customer is quoted from the contract, never newly defined here.
 
@@ -8,7 +8,10 @@ How to read this file:
 
 - **Contract copy (C)** is quoted word for word from the contract or glossary. It must not change in build or translation.
 - **Tablet copy (T)** is new, screen-specific wording added here (the contract allows Phase 2 to add screen copy, §6). It never renames a status, flag, item state, reason or glossary term.
-- This file describes what the barista needs to see and do. How it looks (layout, colour, type, sound design) is for Design.
+- This file describes what the barista needs to see and do. How it looks (layout, color, type, sound design) is for Design.
+- `{amount}` (T2's "Total {amount}" and "Total refunded {amount}", and any other money the tablet shows) is in US dollars, formatted exactly as in the phone flow's "How to read this file" (2026-12-07a): "$10.80", "+$0.50", never "US$" or "USD". Both apps show the same amount the same way.
+- `{time}` (every clock time: "Ready around {time}", "Now ready around {time}.", "Pickup at {time}", "Start by {time}", "Next start by {time}", "Last updated {time}", the timestamps, and the clock always shown on T1) is 12-hour `en-US` in the cafe's time zone, the same as the phone and contract §3 (revision 5, 2026-12-07b): "7:30 AM", "12:15 PM", "2:30 PM". No leading zero, always two-digit minutes ("7:00 AM"), a space, then capital "AM" or "PM". Never 24-hour. Example card lines: "Ready around 10:25 AM", "Pickup at 2:30 PM", "Start by 2:20 PM", "Placed 9:58 AM".
+- Copy is US English (contract A10, revision 5): "Canceled", "color", "anymore". The status key stays `cancelled` and the copy keys below keep their names (for example `status.cancelled`, `ts.cancelled`, `a11y.cancelled`); only the text changed.
 
 ---
 
@@ -23,7 +26,7 @@ How to read this file:
 | Context | Standing, busy, making drinks between glances. Hands may be wet or full. The cafe can be loud (grinder, steam wand, music). The tablet is read from arm's length or further, not held. |
 | Frequency | All day, dozens of glances an hour. Must be learnable in one shift and fast after a week. |
 | What they know | The menu, the drinks, the cafe's routine. They don't know or care about payment, servers or push notifications. |
-| Accessibility needs | Must work without sound (noise, hearing loss), without telling colours apart, with imprecise taps (wet or gloved hands), and at a glance from a distance. Screen-reader support is required (contract ground rule 7), although the main use is visual. |
+| Accessibility needs | Must work without sound (noise, hearing loss), without telling colors apart, with imprecise taps (wet or gloved hands), and at a glance from a distance. Screen-reader support is required (contract ground rule 7), although the main use is visual. |
 
 ### 1.2 Jobs to be done
 
@@ -40,7 +43,7 @@ How to read this file:
 
 ### 1.3 Success and giving up
 
-- **Success:** every paid order is noticed, made in a sensible order and handed to the right person; the customer's phone showed the truth all along; nothing is made after it was cancelled; customers can't order what the cafe can't make.
+- **Success:** every paid order is noticed, made in a sensible order and handed to the right person; the customer's phone showed the truth all along; nothing is made after it was canceled; customers can't order what the cafe can't make.
 - **Gives up or works around the tablet when:** alerts are missed in the noise; the order they need moves while they're tapping; a mis-tap can't be fixed; they have to hunt for a change; buttons are too small for wet fingers; the screen shows stale data without saying so.
 
 Evidence: the brief and the contract (A4, §2.5, §5). Anything beyond that is an assumption in section 6.
@@ -56,13 +59,13 @@ Evidence: the brief and the contract (A4, §2.5, §5). Anything beyond that is a
 | T0 | Start screen | Shown when the app opens. One tap lets the browser play order sounds (browsers block sound until someone taps) and opens the order list. |
 | T1 | Order list (heading "Orders") | The main screen during service. All active orders, grouped and sorted (2.3), the changes summary, the connection banner, and links to Finished today and the Menu screen. |
 | T1a | Order card | One order in the list: identity, pickup time, items, status, flags, the next action, Undo with its countdown, Got it, attention cue. |
-| T1b | Changes summary | A persistent count of orders with changes waiting for "Got it"; takes the barista to them. |
+| T1b | Changes summary | A persistent count of **orders** with changes waiting for "Got it" (an order counts once, however many changes it has, because one "Got it" clears them all); takes the barista to them. |
 | T1c | Later today group | Scheduled orders whose start-by time hasn't arrived (§2.2 Later today rule). |
 | T1d | Connection banner | First-load offline, offline, reconnecting, ordering paused, back online (§5.5). |
 | T1f | Message strip | Short messages: refusals, failures, menu results. Confirmations clear by themselves; refusals and failures stay until the barista's next action, never on a timer (2.15). Never used for Undo (Undo lives on the card). |
 | T2 | Order detail | Everything about one order, including "Mark unavailable" per item, timestamps and payment. |
 | T3 | Mark unavailable from an order (dialog) | Asks whether the whole item or one option is out, names everything else it affects, then applies it (B6 under OQ 3). |
-| T4 | Finished today | Today's Picked up and Cancelled orders, view only (glossary). |
+| T4 | Finished today | Today's Picked up and Canceled orders, view only (glossary). |
 | T5 | Menu screen (heading "Menu") | Every menu item and option, with "Mark unavailable" or "Make available" at any time (B8, B9; confirmed OQ 14). |
 | T6 | Mark unavailable from the Menu screen (dialog) | Names the open orders it affects before applying B8. |
 
@@ -70,9 +73,9 @@ Every screen other than T1 has one always-visible way back ("Back to orders" or 
 
 ### 2.2 Entry points
 
-1. **Opening the app (start of day or after a reload):** T0, then loading, then T1. The barista expects all open orders as the server has them, with unacknowledged changes still marked (acknowledgements are stored on the server, ground rule 4).
+1. **Opening the app (start of day or after a reload):** T0, then loading, then T1. The barista expects all open orders as the server has them, with unacknowledged changes still marked (acknowledgements are stored on the server, ground rule 4), and "Just in" and "Time to start" cues kept as they were before the reload (2.5 rule 8).
 2. **An alert while working:** the barista glances at T1; the order carries its attention cue and is counted in the changes summary.
-3. **A customer at the counter:** the barista looks in Ready (or Finished today if already handed over or cancelled).
+3. **A customer at the counter:** the barista looks in Ready (or Finished today if already handed over or canceled).
 4. **Something runs out or comes back:** from an order (T2, then T3) or from the "Menu" link on T1 (T5).
 
 ### 2.3 Order list: grouping and sort order
@@ -88,9 +91,9 @@ Received, Being made, Ready and the changes summary must all be visible together
 
 Rules:
 
-1. **Cancelled orders waiting for "Got it" stay where they were** (same group and position) with the Cancelled label, reason label and attention cue (C3, §5.2). After "Got it" they move to Finished today.
+1. **Canceled orders waiting for "Got it" stay where they were** (same group and position) with the Canceled label, reason label and attention cue (C3, §5.2). After "Got it" they move to Finished today.
 2. **Picked up orders leave the list at once** (B5) and appear in Finished today.
-3. **Closing-sweep cancellations go straight to Finished today**, with no alert and no "Got it" (S4, §5.4).
+3. **Closing-sweep cancellations go straight to Finished today**, with no alert and no "Got it" (S4, §5.4). If a swept order still had a change waiting for "Got it" (for example an unacknowledged swap or item refund), the sweep clears it too: the cue "Check this order" goes, the order stops counting in the changes summary, and the reminder sound stops if nothing else is waiting. The server records this, so a reload doesn't bring the change back (contract §5.4, Phase 5 clarification). Orders that were **already Canceled** and still waiting for "Got it" at closing (C3, or all items unavailable) are not swept: they stay in place, marked, until the barista taps "Got it", as in rule 1.
 4. **Nothing moves under a finger.** An order being touched, or within its Undo countdown, keeps its place until the tap and the countdown are over. New arrivals and re-sorts must not shift the order being tapped. Re-sorts caused by "Add 5 min" happen after the tap completes.
 5. **Status is always text** on every card (ground rule 7). Groups help, but they are never the only way status is shown.
 6. **The current time is always visible** on T1, so "Ready around {time}", "Now ready around {time}." and "Start by {time}" can be compared at a glance.
@@ -111,19 +114,25 @@ The contract names which events get a tablet alert. This section defines what th
 
 | Alert | Events (contract ref) | Visible cue text on the card (T) | Clears when |
 | --- | --- | --- | --- |
-| Arrival | C1; orders that arrived while offline (§5.5); orders created before a pause, shown on reconnect (§5.6) | "Just in" | A barista first touches the order (opens it or taps an action) |
-| Start-by | S8 | "Time to start" (with "Start by {time}") | A barista first touches the order |
+| Arrival | C1; orders that arrived while offline (§5.5); orders created before a pause, shown on reconnect (§5.6); orders that arrived while the tablet was reloading (rule 8) | "Just in" | A barista first touches the order (opens it or taps an action). Kept through a reload (rule 8) |
+| Start-by | S8, including an S8 that happened while the tablet was reloading (rule 8) | "Time to start" (with "Start by {time}") | A barista first touches the order. Kept through a reload (rule 8) |
 | Change to check | C3; C5; C6; S1; last item refunded by C6 or S1 (treated like C3, §5.1); the same events made while offline (§5.5) | "Check this order" | A barista taps "Got it" on that order (stored on the server, ground rule 4) |
 
 Requirements for every alert:
 
-1. **Never sound alone, never colour alone.** Each alert has a sound, a visual marker that works without colour (Design chooses: shape, icon, motion or position), and the cue text above.
+1. **Never sound alone, never color alone.** Each alert has a sound, a visual marker that works without color (Design chooses: shape, icon, motion or position), and the cue text above.
 2. **Persistent until handled,** as in the table. One "Got it" per order acknowledges every change marked on it at that moment; a later change marks it again.
 3. **Reminder sound every 60 seconds** while any change waits for "Got it" (confirmed by the Chief of Staff). Arrival and start-by sounds play once.
 4. **Two distinct sounds:** one for arrival and start-by, one for changes to check.
 5. **Announced to assistive technology** (ground rule 7). Every announcement gives the order number, the status label, and the reason or flag label where there is one (4.3).
 6. **Sound unlock:** T0 lets the browser play sound. If sound is still blocked, T1 shows "Order sounds are off." until it's fixed.
 7. **No alert** for Running late (S2), Pickup overdue (S3), the closing sweep (S4), ordering hours (S9), or items made Unavailable by the barista's own B6 or B8 (confirmed by the Chief of Staff; the contract gives them none).
+8. **"Just in" and "Time to start" survive a reload** (Build gap 4; TA9). They are not stored on the server (ground rule 4 stores only "Got it"). The tablet keeps them in its own browser storage, for today only: which orders it has already shown, and which of their cues a barista has cleared by touching the order. After a reload (T0, then T1):
+   - an order the tablet had already shown keeps its cue exactly as it was: a cue not yet cleared shows again, a cleared cue stays cleared. No sound is replayed for it;
+   - an order the tablet had never shown (it arrived while the tablet was reloading) gets the normal arrival alert, sound and "Just in", like an order that arrived while offline (§5.5);
+   - an order the tablet had shown in Later today and that reached its start-by time while the tablet was reloading gets the normal start-by alert and "Time to start";
+   - if the tablet's own record is missing (browser data cleared, or a replacement tablet), it shows no "Just in" or "Time to start" on orders already open and plays no arrival sounds for them, so a reload never floods the list with cues. Orders that arrive after that get cues as normal. "Check this order" is unaffected, because it comes from the server.
+   The record is cleared at the end of the day. Whether Later today is collapsed stays session-only (TA8).
 
 ### 2.6 Per-order flow on the tablet
 
@@ -143,8 +152,8 @@ flowchart TD
     RD -- "S10 ready confirmed: Undo goes" --> RD2["Ready. Button: Mark picked up"]
     RD -- "Mark picked up within 10 s (B5): no ready confirmed" --> FIN
     RD2 -- "Mark picked up (B5)" --> FIN["Leaves list. Finished today: Picked up"]
-    R -- "Customer cancels (C3)" --> CX["Cancelled, Cancelled by customer. Change alert, cue Check this order. Stays in place"]
-    CX -- "Got it" --> FIN2["Finished today: Cancelled"]
+    R -- "Customer cancels (C3)" --> CX["Canceled, Canceled by customer. Change alert, cue Check this order. Stays in place"]
+    CX -- "Got it" --> FIN2["Finished today: Canceled"]
     R -- "B6 or B8 makes an item Unavailable" --> UN["See 2.7"]
     BM -- "B6 or B8 makes an item Unavailable" --> UN
     R -- "Ready-by time passes (S2)" --> LATE["Running late. Button: Add 5 min"]
@@ -153,9 +162,9 @@ flowchart TD
     NEWT -- "New time passes (S2)" --> LATE
     RD2 -- "Grace period passes (S3)" --> OD["Pickup overdue. Mark picked up still available"]
     OD -- "Mark picked up (B5)" --> FIN
-    R -- "Closing sweep (S4)" --> SW["Cancelled, Not made before closing. Straight to Finished today, no alert"]
+    R -- "Closing sweep (S4)" --> SW["Canceled, Not made before closing. Straight to Finished today, no alert"]
     BM -- "Closing sweep (S4)" --> SW
-    RD2 -- "Closing sweep (S4)" --> SW2["Cancelled, Not picked up. Straight to Finished today, no alert"]
+    RD2 -- "Closing sweep (S4)" --> SW2["Canceled, Not picked up. Straight to Finished today, no alert"]
 ```
 
 Happy path, step by step (ASAP order):
@@ -180,9 +189,9 @@ flowchart TD
     F --> W{"For each Unavailable item"}
     W -- "Customer swaps (C5)" --> SW["Change alert. New item, Swapped, Swapped from old item. Cue Check this order"]
     W -- "Customer refunds (C6) or choice window ends (S1)" --> IR["Change alert. Item refunded. Cue Check this order"]
-    W -- "Customer cancels, Received only (C3)" --> CX["Cancelled, Cancelled by customer. Change alert"]
+    W -- "Customer cancels, Received only (C3)" --> CX["Canceled, Canceled by customer. Change alert"]
     IR --> Q2{"Any item left to make?"}
-    Q2 -- No --> AU["Cancelled, All items unavailable. Change alert. Stays until Got it"]
+    Q2 -- No --> AU["Canceled, All items unavailable. Change alert. Stays until Got it"]
     Q2 -- Yes --> Q
     SW --> Q{"Any item still Unavailable?"}
     Q -- Yes --> F
@@ -192,7 +201,7 @@ flowchart TD
 
 Steps:
 
-1. The barista opens the order (T2). Each item that is Normal or Swapped has "Mark unavailable". Items that are Unavailable or Item refunded don't have it, and nor does any item in a Ready, Picked up or Cancelled order (§5.1).
+1. The barista opens the order (T2). Each item that is Normal or Swapped has "Mark unavailable". Items that are Unavailable or Item refunded don't have it, and nor does any item in a Ready, Picked up or Canceled order (§5.1).
 2. They tap "Mark unavailable". The dialog T3 asks "What can't you make?" and lists the choices: the whole menu item ("{menu item}, whole item") and each option on that item ("{option} only"). Nothing is selected yet, and "Mark unavailable" is blocked until a choice is made, with the reason shown. If the item has no options, the whole item is selected for them. For a swapped item, the menu item is the swapped-in one.
 3. Once a choice is selected, T3 shows everything it will affect before anything happens (OQ 3):
    - the items on this order that will become Unavailable (more than one if, say, two items use oat milk);
@@ -207,13 +216,13 @@ Steps:
    - **Item refund (C6), or no answer when the choice window ends (S1):** change alert. The item shows "Item refunded" and must clearly read as not to be made. The payment lines update ("Partly refunded", "Total refunded {amount}").
    - **Customer cancels (C3, Received only):** as 2.8.
 7. When no item is Unavailable, the flag goes and "Mark ready" can be used.
-8. If every item ends up Item refunded, the order is Cancelled with "All items unavailable" and treated like C3: marked, kept in place until "Got it" (§5.1).
+8. If every item ends up Item refunded, the order is Canceled with "All items unavailable" and treated like C3: marked, kept in place until "Got it" (§5.1).
 9. The menu item or option is made available again later on the Menu screen (2.11). That changes no open order (B9).
 
 ### 2.8 Customer cancellation and "Got it"
 
-1. The customer cancels a Received order (C3). Change alert. The card stays where it was with "Cancelled", "Cancelled by customer", "Cancelled {time}" and the cue "Check this order". "Start making" is replaced by "Got it" (§5.2, §6).
-2. If the barista tapped "Start making" at the same moment and the cancel won (§5.8), they see the barista refusal message, "Order {n} changed before your tap went through. It's now Cancelled.", and the same cancelled card.
+1. The customer cancels a Received order (C3). Change alert. The card stays where it was with "Canceled", "Canceled by customer", "Canceled {time}" and the cue "Check this order". "Start making" is replaced by "Got it" (§5.2, §6).
+2. If the barista tapped "Start making" at the same moment and the cancel won (§5.8), they see the barista refusal message, "Order {n} changed before your tap went through. It's now Canceled.", and the same canceled card.
 3. The barista taps "Got it". The acknowledgement is stored on the server (ground rule 4) and the order moves to Finished today. The customer sees nothing.
 
 ### 2.9 Running late and Add 5 min (§5.3)
@@ -221,7 +230,7 @@ Steps:
 1. The ready-by time passes on a Received or Being made order (S2). The card shows "Running late" and "Add 5 min" next to the main action. There is no alert.
 2. The barista taps "Add 5 min" (B7). The ready-by time moves 5 minutes later. The flag goes and the card shows the time-added line "Now ready around {time}." On ASAP orders it replaces "Ready around {time}", so there is only ever one ready-by line. Scheduled orders keep "Pickup at {time}" with the time-added line under it (§3).
 3. If the new time also passes, "Running late" and "Add 5 min" come back (S2) and the time-added line goes. On ASAP orders the ready-by line then shows "Ready around {time}" with the current (moved) ready-by time, alongside "Running late", so there is still exactly one ready-by line. Scheduled orders show "Pickup at {time}" only. There is no limit on taps.
-4. If the barista does nothing, the flag stays until the order is Ready or Cancelled.
+4. If the barista does nothing, the flag stays until the order is Ready or Canceled.
 5. Undoing Mark ready (B4) on an order past its ready-by time brings the flag back.
 
 ### 2.10 Pickup overdue (§5.4)
@@ -244,7 +253,7 @@ Steps:
 
 ### 2.12 Undo (OQ 1, B2, B4, S10)
 
-1. After "Start making" or "Mark ready" succeeds, the card itself shows "Undo" and a countdown, "{s} s left", from 10 to 0. Undo is never a toast or message strip (Design Systems). The countdown is text, so it doesn't rely on colour or motion.
+1. After "Start making" or "Mark ready" succeeds, the card itself shows "Undo" and a countdown, "{s} s left", from 10 to 0. Undo is never a toast or message strip (Design Systems). The countdown is text, so it doesn't rely on color or motion.
 2. Tapping "Undo" (B2 or B4) moves the order back one step. "Started {time}" or "Ready {time}" is cleared. After B4 no ready confirmed is sent, so there is no Ready push.
 3. Undo disappears when:
    - the countdown reaches 0;
@@ -257,9 +266,9 @@ Steps:
 ### 2.13 Ordering hours and closing sweep (S9, S4; proposal OQ 15, confirmed OQ 4)
 
 1. **Ordering hours end** 30 minutes before closing, and start again at opening time (S9). The tablet shows nothing extra: its normal list, or its normal empty state when there are no orders (Chief of Staff answer). Existing orders carry on.
-2. **At closing,** the sweep cancels every order not Picked up or Cancelled (S4). Each goes straight to Finished today with "Cancelled", "Not made before closing" or "Not picked up", and "Cancelled {time}", with no alert and no "Got it" (§5.4).
-3. If the barista taps an action at the same moment and the sweep wins (§5.8), the message strip shows the barista refusal message ("Order {n} changed before your tap went through. It's now Cancelled.") and the order is in Finished today. If "Mark picked up" won, the sweep skips the order.
-4. After the sweep, T1 shows its normal empty state.
+2. **At closing,** the sweep cancels every order not Picked up or Canceled (S4). Each goes straight to Finished today with "Canceled", "Not made before closing" or "Not picked up", and "Canceled {time}", with no alert and no "Got it" (§5.4). Any change still waiting for "Got it" on a swept order is cleared with it (2.3 rule 3); in Finished today its items keep their item states ("Swapped", "Swapped from {old item}", "Item refunded", "Unavailable") with no "Check this order" cue.
+3. If the barista taps an action at the same moment and the sweep wins (§5.8), the message strip shows the barista refusal message ("Order {n} changed before your tap went through. It's now Canceled.") and the order is in Finished today. If "Mark picked up" won, the sweep skips the order.
+4. After the sweep, T1 shows its normal empty state, unless an order that was already Canceled is still waiting for "Got it" (2.3 rule 3). That order stays in place with its cue, the changes summary and the 60-second reminder until the barista taps "Got it"; then T1 shows its empty state.
 
 ### 2.14 Offline, reconnecting and the ordering pause (§5.5, S5, S6)
 
@@ -293,6 +302,9 @@ flowchart TD
    - offline-time arrivals get the arrival alert, and offline-time cancellations, swaps and item refunds get the change alert and cue until "Got it";
    - it then shows "Back online. Customers can order again." if the pause state it fetches from the server says ordering was paused (S6), or "Back online." if it wasn't.
    - An action sent just before the drop shows the server's state. If it didn't apply, the barista refusal message is shown (§5.5, §5.8). It never shows a success it didn't receive.
+6. **When the order server starts (confirmed 2026-12-05b, Build S3):** until a tablet connects, the server counts the tablet as offline from the moment it starts. If no tablet connects within 2 minutes, ordering pauses (S5) and customers see the paused banner (phone P0-2; outside ordering hours they see the closed banner instead). This is intended: with no tablet, nobody would see paid orders.
+   - **Tablet opened after that (T0, T1-1):** its first connection resumes ordering (S6), and customers who saw the paused banner get "Ordering ahead is back on…" on their phones. The tablet itself shows **no** back-online message: T1d-4 and T1d-5 are only for reconnecting after the list had loaded. The barista simply sees the list (T1-3 to T1-5), including any orders paid in the first 2 minutes, with their arrival alerts.
+   - **Server restarted during the day while the tablet is open:** the tablet shows offline and "Reconnecting…" (T1d-1, T1d-2) and normally reconnects within seconds, so ordering doesn't pause. If the server was down long enough for the tablet's own 2-minute count to add the paused line (T1d-3), the back-online wording still comes from the server's pause state, as in step 5; a just-restarted server hasn't paused yet, so the tablet shows "Back online." Both statements were true at the time (customers couldn't order while the server was down, and they can now).
 
 ### 2.15 Action results that aren't success
 
@@ -300,13 +312,45 @@ flowchart TD
 | --- | --- | --- |
 | Duplicate tap (the order is already in the requested state) | Nothing extra; the current state is shown quietly | §5.7 |
 | Conflict (the order changed first, including Start making vs cancel, and sweep vs Mark picked up) | Card updates to the current state; message strip shows the barista refusal message: "Order {n} changed before your tap went through. It's now {status}." | §5.8 |
+| Mark ready refused because an item on the order became Unavailable first (B6 or B8 reached the server before B3; Build gap 5) | The status hasn't changed, so the general message alone would read oddly. The card updates (OC-36: the flag, each Unavailable item, "Mark ready" blocked with its reason). The message strip shows the barista refusal message **followed by** the blocked reason as its second line: "Order {n} changed before your tap went through. It's now Being made." then "Can't mark ready until {first name} chooses a swap or refund." (`refusal.barista` + `blocked.mark_ready`, OC-48). No extra alert or sound; the B6 or B8 announcement (`a11y.unavailable`) is made as usual. The reverse case, B3 first: the order is Ready, so B8 doesn't touch it (§2.5) and a B6 from T3 on it gets T3-6 ("It's now Ready.") | §5.8, B3, B6, B8 |
 | Undo after the 10 s window | "Too late to undo. Order {n} is {status}." | OQ 1, S10, §5.8 |
 | Undo refused because the order moved on another way (for example crossed with S1) | The barista refusal message: "Order {n} changed before your tap went through. It's now {status}." | §5.8 |
 | Server error or no reply while connected | The button returns to normal; "Couldn't update Order {n}. Try again." with "Try again". If the result is unknown, the tablet re-fetches the order before allowing another tap. | §1 rule 1, §5.5 |
 | Menu action fails | "Couldn't update the menu. Try again." with "Try again" | B8, B9 |
 | Offline | Actions can't be used (2.14) | §5.5 |
 
-**When these messages clear:** refusal and failure messages (the barista refusal message, "Too late to undo…", "Couldn't update Order {n}…", "Couldn't update the menu…") are never cleared by a timer, so they can't vanish unread. They stay until the barista's next action: on that card if the message is shown on the card, or anywhere if it's shown for the whole screen. "Try again" messages also clear when the retry succeeds. Confirmations ("Order {n} moved to Finished today.", the menu results) clear by themselves. The exact rule per message is in Design System patterns.md §18 "Tablet message strip" (DS 0.2.0 OQ 5).
+**When these messages clear:** refusal and failure messages (the barista refusal message, with its second line when it has one, "Too late to undo…", "Couldn't update Order {n}…", "Couldn't update the menu…") are never cleared by a timer, so they can't vanish unread. They stay until the barista's next action: on that order if the message is shown inline for one order (exact rule below, 2026-12-07c), or anywhere if it's shown for the whole screen (the card has left the board, OC-31). "Try again" messages also clear when the retry succeeds. Confirmations ("Order {n} moved to Finished today.", the menu results) clear by themselves. The placement and component per message are in Design System patterns.md §18 "Tablet message strip" (DS 0.2.0 OQ 5); where its "Clears" wording is shorter, the rule below decides.
+
+**Inline order messages: what clears them (2026-12-07c).** This applies to every refusal or failure message shown inline for one order, on its card (T1a) or in T2: the barista refusal message (T1f-1, OC-16, OC-20, OC-34, T3-6), its two-line form with `blocked.mark_ready` (OC-48), "Too late to undo. Order {n} is {status}." (OC-15) and "Couldn't update Order {n}. Try again." (T1f-3, OC-24). OC-48 follows the same rule as the others; both of its lines always clear together.
+
+1. **One message per order, wherever that order is shown.** The message belongs to the order, not to the screen it appeared on. It shows on the order's card on T1 and, while that order is open, in T2, in the same place (above the actions). Opening T2 and closing it again doesn't clear it. A new message for the same order replaces the old one, so an order never shows more than one. Different orders can each show their own message at the same time.
+2. **The barista's next action on the same order, on the card or in T2, clears it.** An "action" is a control that sends a request for this order: "Start making", "Mark ready", "Mark picked up", "Undo", "Add 5 min", "Got it", "Try again", and confirming "Mark unavailable" in T3 for one of its items. The message stays while that action is in progress (so a "Try again" inside it keeps its place and shows its progress), then:
+   - the action succeeds, or is refused quietly as a duplicate (§5.7): the message clears;
+   - the action is refused or fails: the new message replaces the old one (rule 1).
+3. **These are not actions and leave the message in place:** opening T2 (the card, the "Order {n}" link or the changes summary), "Close", opening T3 and then "Keep item", expanding or collapsing Later today, going to T4 or T5 and back, scrolling, moving focus, and tapping a blocked (`aria-disabled`) control, which sends nothing. So tapping the blocked "Mark ready" again on OC-48 keeps the message; its reason is shown beside it anyway.
+4. **An action on a different order doesn't clear it.** Baristas work across several cards at once, and a message on Order 40 mustn't vanish unread because they started Order 41. Menu actions (B8 and B9 on T5 and T6) aren't actions on the order either; if B8 changes this order, rule 5 applies.
+5. **The order changing on its own clears it only when the message is no longer true.** When the order changes after the message appeared, by something other than the barista's own action on it (C3, C5, C6, S1, S4, B8 from the Menu screen, or the state fetched after a reconnect), the message clears, with no announcement of its own, if:
+   - the order's status is no longer the `{status}` the message names (barista refusal message, "Too late to undo…"); or
+   - for OC-48, "Mark ready" is no longer blocked (every Unavailable item has been swapped or refunded); or
+   - for "Couldn't update Order {n}. Try again.", the order's status has changed (the retry no longer applies to it).
+
+   The change brings its own alert, cue and "Got it" where it has one (2.5, OC-40 to OC-43, OC-19), so the barista still learns what happened. Changes that leave the message true don't clear it: Running late (S2), Pickup overdue (S3), the minutes left counting down, a refund being confirmed (S7), or a swap that leaves another item on the order still Unavailable. Example: OC-48 is showing and Priya swaps the latte (C5): the swap's change alert plays, "Mark ready" can be used again, and both message lines go.
+6. **A reload clears it.** Messages aren't kept through a reload (unlike cues, 2.5 rule 8). The reloaded card shows the server's current state, including any blocked control with its reason, so nothing the barista needs is lost. Going offline and reconnecting doesn't clear a message by itself; rule 5 applies to the state fetched on reconnect.
+7. **Never a timer**, as above.
+
+**Focus when an inline order message appears (2026-12-07c).** Confirmed: focus is never moved to an inline message. It announces itself once through its own `role="alert"` (DS patterns.md §18), and keeping focus where it was keeps the board steady while the barista works (section 9, "keep the list stable while it's being touched").
+
+1. **Focus stays on the control the barista tapped, while it is still on screen**, whether it can still be used (T1f-1 "Start making") or is now blocked, when it stays focusable as `aria-disabled` and is described by its blocked reason (OC-48 "Mark ready"). For T3-6, the tapped control is the item's "Mark unavailable" in T2 that opened T3, as for any dialog closing.
+2. **If that control is gone** (OC-20: "Start making" replaced by "Got it"; OC-16 and OC-15: "Undo" gone; "Try again" after it succeeds; T3-6 when the item row no longer has "Mark unavailable"), focus moves to the order's main action now shown in the same card or T2 (2026-12-07d). The main action is the first of these that the order shows, in this order of preference:
+   1. **its primary button, if it can be used** ("Start making", "Mark ready" or "Mark picked up");
+   2. **"Got it"**, whenever the order shows it, even though it isn't a primary button (OC-20 and T3-6 on a Canceled order waiting for "Got it": focus goes to "Got it");
+   3. **its primary button shown blocked** (`aria-disabled`, described by its blocked reason, as in rule 1; for example "Mark ready" on OC-36 with no "Got it");
+   4. **any other action left for the order**, the first in reading order (for example "Add 5 min" on the card, or another item's "Mark unavailable" in T2);
+   5. **if the order has no action left**, the card's "Order {n}" link on T1, or the T2 heading in T2 (for example T3-6 when T2 is read-only).
+
+   Offline (2.14) doesn't change the order: blocked controls stay focusable, so the same choice is made.
+3. **If the card has left the board** (the page-level message, OC-31), focus moves to that page-level message, made focusable for this (`tabindex="-1"`), so focus is never lost. This is the only case where focus goes to a message.
+4. **A message clearing never moves focus.** No scroll position changes because a message appears or clears.
 
 ### 2.16 Exits (no dead ends)
 
@@ -319,7 +363,7 @@ flowchart TD
 | T4 Finished today | "Back to orders" to T1; each order opens a read-only T2. |
 | T5 Menu screen | "Back to orders" to T1; "Mark unavailable" to T6. |
 | T6 Mark unavailable (menu) | "Mark unavailable" or "Keep available"; both return to T5. |
-| Every order | Reaches Finished today through Picked up, "Got it" on Cancelled, or the closing sweep (§2.2). |
+| Every order | Reaches Finished today through Picked up, "Got it" on Canceled, or the closing sweep (§2.2). |
 
 ---
 
@@ -327,7 +371,7 @@ flowchart TD
 
 **C** = contract or glossary copy (word for word). **T** = tablet copy (section 4).
 
-**State IDs** (DS 0.2.0 OQ 1) mirror the phone's P-IDs: `{screen or component}-{n}`, numbered top to bottom. T0, T1, T1b, T1c, T1d, T1f, T2, T3, T4, T5 and T6 use the IDs in 2.1 (for example T1-3, T1c-2). Order card rows use **OC**, apply to both the card (T1a) and the detail (T2), and are numbered in one run across 3.2 and 3.3 (OC-1 to OC-47). The T1f rows also run across 3.1 and 3.3 (T1f-1 to T1f-4). IDs are for tracing only and never appear on screen. New rows get the next free number; existing IDs are never reused or renumbered.
+**State IDs** (DS 0.2.0 OQ 1) mirror the phone's P-IDs: `{screen or component}-{n}`, numbered top to bottom. T0, T1, T1b, T1c, T1d, T1f, T2, T3, T4, T5 and T6 use the IDs in 2.1 (for example T1-3, T1c-2). Order card rows use **OC**, apply to both the card (T1a) and the detail (T2), and are numbered in one run across 3.2 and 3.3 (OC-1 to OC-48). The T1f rows also run across 3.1 and 3.3 (T1f-1 to T1f-4). IDs are for tracing only and never appear on screen. New rows get the next free number; existing IDs are never reused or renumbered.
 
 **Refusal and failure messages** anywhere in this section ("Order {n} changed before your tap went through…", "Too late to undo…", "Couldn't update…", "Couldn't load the menu…") are never cleared by a timer. They stay until the barista's next action, as set out in 2.15 (DS 0.2.0 OQ 5).
 
@@ -346,7 +390,7 @@ flowchart TD
 | T1-8 | T1 Order list | Sound blocked | Browser refused to play sound | Persistent notice | T: "Order sounds are off."; "Turn on sounds" | Turn on sounds | 2.5 rule 6 |
 | T1-9 | T1 Order list | Populated, one or two groups empty | Received, Being made or Ready has no orders while another of them has orders (UI T1) | The empty group keeps its heading in place, with no cards and no text under it (2.3 rule 7). Nothing extra is announced | C: the group heading only ("Received", "Being made" or "Ready"); no empty-state text | None | §2.2 |
 | T1b-1 | T1b Changes summary | Hidden | No change waiting for "Got it" | Nothing | None | None | Ground rule 4 |
-| T1b-2 | T1b Changes summary | Shown | One or more orders have changes waiting, including in collapsed Later today | Count, visible from anywhere on T1 | T: "1 change to check" / "{count} changes to check" | Tap: go to and open the next marked order | C3, C5, C6, S1, §5.5 |
+| T1b-2 | T1b Changes summary | Shown | One or more orders have changes waiting, including in collapsed Later today | Count of **orders** with changes waiting (each order once, however many changes it has), visible from anywhere on T1 | T: "1 order to check" / "{count} orders to check" (`changes.one` / `changes.many`) | Tap: go to and open the next marked order | C3, C5, C6, S1, §5.5 |
 | T1c-1 | T1c Later today | Collapsed with orders | Scheduled orders before their start-by time, and either the app has just loaded (collapsed is the default on load) or the barista collapsed it | Heading with count; next start-by. Stays collapsed until the barista expands it (2.3) | C: "Later today"; T: "Later today ({count})", "Next start by {time}" | Expand | §2.2 Later today rule |
 | T1c-2 | T1c Later today | Expanded | Barista expands; stays expanded until collapsed or the app is reloaded (2.3) | Cards by pickup time, each with pickup and start-by. Stays expanded until the barista collapses it or the app is reloaded (then collapsed again, 2.3) | C: "Pickup at {time}", "Start by {time}" | Collapse; card actions | §3, §2.2 |
 | T1c-3 | T1c Later today | Empty | No scheduled orders waiting | Group not shown | None | None | §2.2 |
@@ -359,7 +403,7 @@ flowchart TD
 | T1f-2 | T1f Message strip | Duplicate refused | Repeated tap; order already in requested state | Nothing extra | None ("refused quietly") | None | §5.7 |
 | T1f-3 | T1f Message strip | Action failed | Server error or no reply while connected | Message with retry; card shows the server's last known state. Message stays until the barista's next action or a successful retry, never on a timer (2.15) | T: "Couldn't update Order {n}. Try again."; "Try again" | Try again (re-checks first if the result was unknown) | §1 rule 1, §5.5 |
 | T4-1 | T4 Finished today | Empty | Nothing finished today | Message | T: "No finished orders yet today." (`finished.empty`) | Back to orders | B5 |
-| T4-2 | T4 Finished today | Populated | Picked up orders, acknowledged cancellations, swept orders | Read-only list, most recent first; status, reason label if Cancelled, timestamp | C: "Finished today", "Picked up", "Picked up {time}", "Cancelled", "Cancelled {time}", reason labels | Open (read-only T2); Back to orders | B5, C3, S4, §5.4 |
+| T4-2 | T4 Finished today | Populated | Picked up orders, acknowledged cancellations, swept orders | Read-only list, most recent first; status, reason label if Canceled, timestamp | C: "Finished today", "Picked up", "Picked up {time}", "Canceled", "Canceled {time}", reason labels | Open (read-only T2); Back to orders | B5, C3, S4, §5.4 |
 | T5-1 | T5 Menu screen | Loading | Opened | Loading message | T: "Loading menu…" | Back to orders | B8, B9 |
 | T5-2 | T5 Menu screen | Load error | Menu can't be fetched while connected | Message with retry | T: "Couldn't load the menu. Try again."; "Try again" | Try again; Back to orders | B8, B9 |
 | T5-3 | T5 Menu screen | All available | Nothing marked unavailable | Full menu; every entry shows "Mark unavailable" | C: "Menu", "Mark unavailable"; T: "Mark anything you can't make right now. Customers can't order it until you make it available again." | Mark unavailable; Back to orders | B8, OQ 14 |
@@ -380,11 +424,11 @@ Each row applies to the card (T1a) and the detail (T2).
 
 - **Shown in every state on the board card (T1a) and in T2:**
   - C: "Order {n}", the first name (prominent), "ASAP" or "Pickup at {time}";
-  - **only while the status is Received or Being made** (contract §3, Phase 4 clarification): the ready-by line on ASAP orders ("Ready around {time}" or the time-added line), and the time-added line under "Pickup at {time}" on scheduled orders when it applies. It is not shown on Ready, Picked up or Cancelled cards (including Cancelled cards waiting for "Got it" and T4); "Ready {time}", "Picked up {time}" or "Cancelled {time}" is shown instead. It comes back if Undo of Mark ready (B4) returns the order to Being made;
+  - **only while the status is Received or Being made** (contract §3, Phase 4 clarification): the ready-by line on ASAP orders ("Ready around {time}" or the time-added line), and the time-added line under "Pickup at {time}" on scheduled orders when it applies. It is not shown on Ready, Picked up or Canceled cards (including Canceled cards waiting for "Got it" and T4); "Ready {time}", "Picked up {time}" or "Canceled {time}" is shown instead. It comes back if Undo of Mark ready (B4) returns the order to Being made;
   - "Start by {time}" on scheduled orders while Received;
   - items ("2 x Latte", then options in menu order) with their item-state labels;
   - the status label and any flags;
-  - the timestamps the order has so far: C: "Placed {time}", "Started {time}", "Ready {time}", "Picked up {time}", "Cancelled {time}" (as the rows below show).
+  - the timestamps the order has so far: C: "Placed {time}", "Started {time}", "Ready {time}", "Picked up {time}", "Canceled {time}" (as the rows below show).
 - **Added in T2 only (money never shows on the board card):**
   - the payment state, "Total {amount}", and "Total refunded {amount}" (when above zero, including while a refund is in progress: OC-32).
 
@@ -410,19 +454,19 @@ Each row applies to the card (T1a) and the detail (T2).
 | OC-16 | Order card | Undo refused, order moved on | Undo refused because the order changed another way first (for example crossed with S1) | Current state; message | C: "Order {n} changed before your tap went through. It's now {status}." | Carry on | §5.8 |
 | OC-17 | Order card | Mark picked up in progress | "Mark picked up" tapped | Button shows progress; can't be tapped again | T (screen reader): "Updating…" | Wait | B5, §5.7 |
 | OC-18 | Order card | Picked up | Server accepts B5 (also inside the Ready countdown, when no ready confirmed is sent) | Card leaves the list; brief message; in T4 | C: "Picked up", "Picked up {time}", "Finished today"; T: "Order {n} moved to Finished today." | Finished today | B5, §5.8 |
-| OC-19 | Order card | Cancelled by customer | C3, including after a crossed Start making | Change alert; card stays in place; Start making replaced by Got it; cue until Got it | C: "Cancelled", "Cancelled by customer", "Cancelled {time}", "Got it"; T: "Check this order" | Got it (moves to T4) | C3, §5.2 |
-| OC-20 | Order card | Start making lost to a cancel | Barista's B1 refused because C3 arrived first | As above, plus the refusal message | C: "Order {n} changed before your tap went through. It's now Cancelled." | Got it | §5.8 |
+| OC-19 | Order card | Canceled by customer | C3, including after a crossed Start making | Change alert; card stays in place; Start making replaced by Got it; cue until Got it | C: "Canceled", "Canceled by customer", "Canceled {time}", "Got it"; T: "Check this order" | Got it (moves to T4) | C3, §5.2 |
+| OC-20 | Order card | Start making lost to a cancel | Barista's B1 refused because C3 arrived first | As above, plus the refusal message. "Start making" is gone, so focus moves to "Got it" (2.15 focus rule 2, preference 2) | C: "Order {n} changed before your tap went through. It's now Canceled." | Got it | §5.8 |
 | OC-21 | Order card | Customer cancel refused | C4 | Nothing changes; no alert | None | None | C4 |
 | OC-22 | Order card | Got it in progress | "Got it" tapped | Button shows progress; can't be tapped twice | T (screen reader): "Updating…" | Wait | Ground rule 4 |
-| OC-23 | Order card | Acknowledged | Server stores the acknowledgement | Cue clears; reminder sound stops if nothing else is waiting; Cancelled orders move to T4 | None | None | Ground rule 4, glossary "acknowledge" |
+| OC-23 | Order card | Acknowledged | Server stores the acknowledgement | Cue clears; reminder sound stops if nothing else is waiting; Canceled orders move to T4 | None | None | Ground rule 4, glossary "acknowledge" |
 | OC-24 | Order card | Got it failed | Server error | Cue stays; message | T: "Couldn't update Order {n}. Try again."; "Try again" | Try again | Ground rule 4 |
 | OC-25 | Order card | Running late | S2: ready-by time (original or moved) passes while Received or Being made | Flag; Add 5 min beside the main action; no alert. Any time-added line goes. ASAP: the ready-by line shows "Ready around {time}" with the current ready-by time (the moved time if Add 5 min was used), so there is still one ready-by line. Scheduled: "Pickup at {time}" only | C: "Running late", "Add 5 min", "Ready around {time}" (ASAP) | Add 5 min; main action | S2, §5.3 |
 | OC-26 | Order card | Add 5 min in progress | "Add 5 min" tapped | Button shows progress; can't be tapped again | T (screen reader): "Updating…" | Wait | B7, §5.7 |
 | OC-27 | Order card | Time added | Server accepts B7 | Flag gone. ASAP: the time-added line replaces "Ready around {time}" (one ready-by line). Scheduled: "Pickup at {time}" stays, with the time-added line under it. Card may move after the tap | C: "Now ready around {time}."; scheduled also "Pickup at {time}" | Main action | B7, §5.3, §3 |
-| OC-28 | Order card | Pickup overdue | S3 | Flag; stays until Picked up or Cancelled; no alert | C: "Pickup overdue", "Mark picked up" | Mark picked up | S3, §5.4 |
-| OC-29 | Order card | Swept, not made | S4 on a Received or Being made order | Goes straight to T4; no alert, no Got it | C: "Cancelled", "Not made before closing", "Cancelled {time}" | None | S4, §5.4 |
-| OC-30 | Order card | Swept, not picked up | S4 on a Ready order | Goes straight to T4; no alert, no Got it | C: "Cancelled", "Not picked up", "Cancelled {time}" | None | S4, §5.4 |
-| OC-31 | Order card | Sweep wins over a tap | Barista action refused because S4 arrived first | Refusal message; order in T4 | C: "Order {n} changed before your tap went through. It's now Cancelled." | Finished today | §5.8 |
+| OC-28 | Order card | Pickup overdue | S3 | Flag; stays until Picked up or Canceled; no alert | C: "Pickup overdue", "Mark picked up" | Mark picked up | S3, §5.4 |
+| OC-29 | Order card | Swept, not made | S4 on a Received or Being made order | Goes straight to T4; no alert, no Got it. Any change still waiting for "Got it" on it is cleared too (cue gone, not counted in T1b, reminder stops if nothing else waits; 2.3 rule 3) | C: "Canceled", "Not made before closing", "Canceled {time}" | None | S4, §5.4 (Phase 5 clarification) |
+| OC-30 | Order card | Swept, not picked up | S4 on a Ready order | Goes straight to T4; no alert, no Got it. Any change still waiting for "Got it" on it is cleared too (2.3 rule 3) | C: "Canceled", "Not picked up", "Canceled {time}" | None | S4, §5.4 (Phase 5 clarification) |
+| OC-31 | Order card | Sweep wins over a tap | Barista action refused because S4 arrived first | Refusal message; order in T4 | C: "Order {n} changed before your tap went through. It's now Canceled." | Finished today | §5.8 |
 | OC-32 | Order card | Payment state changes | Item refund, swap price difference, cancellation, or S7 | Payment label and totals update (T2). While a refund is in progress (before S7), T2 shows "Refund in progress" and "Total refunded {amount}", with {amount} as it will be once the refund is confirmed, the same as the phone (P6-P4). S7 then changes only the payment label | C: "Paid", "Partly refunded", "Refunded", "Refund in progress", "Total {amount}", "Total refunded {amount}" | None | §3, S7 |
 | OC-33 | Order card | Offline | Tablet offline | Last known state; buttons, including Got it, can't be used, with the reason | C: banner (3.1); T: "Can't be used while the tablet is offline." | Open | §5.5 |
 | OC-34 | Order card | Action sent before dropping | Offline before a result arrived | After reconnect: the server's state, with the refusal message if the action didn't apply | C: "Order {n} changed before your tap went through. It's now {status}." (if refused) | Next action as normal | §5.5 |
@@ -433,26 +477,27 @@ Each row applies to the card (T1a) and the detail (T2).
 | ID | Screen or component | State | Trigger | What the barista sees | Copy | Action | Contract ref |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | T2-1 | T2 item row | Can mark unavailable | Order Received or Being made; item Normal or Swapped | Button for that item | C: "Mark unavailable" | Mark unavailable (to T3) | B6, OQ 11 |
-| T2-2 | T2 item row | Can't mark unavailable | Item Unavailable or Item refunded; or order Ready, Picked up or Cancelled | No button on that item | None | None | §5.1 |
+| T2-2 | T2 item row | Can't mark unavailable | Item Unavailable or Item refunded; or order Ready, Picked up or Canceled | No button on that item | None | None | §5.1 |
 | T3-1 | T3 Order dialog | Choosing | "Mark unavailable" on an item with options | Choices: whole item and each option; nothing selected; confirm blocked, with the reason | T: "What can't you make?"; "{menu item}, whole item"; "{option} only"; "Choose what can't be made first."; C: "Mark unavailable"; T: "Keep item" | Choose; Keep item | B6, OQ 3 |
 | T3-2 | T3 Order dialog | Item has no options | As above, no options | Whole item preselected; goes straight to the next row | As the next row | As the next row | B6, OQ 3 |
 | T3-3 | T3 Order dialog | Choice made, showing effect | A choice is selected | Affected items on this order; other affected open orders; menu effect | T: "On this order: {item list}. We'll ask {first name} to choose a swap or a refund."; "Affects {order list}. We'll ask each customer to choose a swap or a refund." or "No other open orders include it."; "Customers can't order it until you make it available again on the Menu screen."; C: "Mark unavailable" (primary); T: "Keep item" | Mark unavailable; change choice; Keep item | B6, OQ 3, §2.5 |
 | T3-4 | T3 Order dialog | In progress | Confirmed | Button shows progress; can't be tapped twice | T (screen reader): "Updating…" | Wait | B6, §5.7 |
 | T3-5 | T3 Order dialog | Error | Server error | Stays open; message | T: "Couldn't update Order {n}. Try again."; "Try again" | Try again; Keep item | §1 rule 1 |
-| T3-6 | T3 Order dialog | Refused | Order changed first (now Ready or Cancelled, say) | Back to T2 with the current state; message | C: "Order {n} changed before your tap went through. It's now {status}." | Close | §5.8 |
+| T3-6 | T3 Order dialog | Refused | Order changed first (now Ready or Canceled, say) | T3 closes; back to T2 with the current state; the message shows inline in T2 above the actions (an inline order message, 2.15). Focus returns to the item's "Mark unavailable" if it's still there (focus rule 1); otherwise it follows focus rule 2: for example "Got it" on a Canceled order waiting for it, "Mark picked up" on a Ready order, the T2 heading if no action is left | C: "Order {n} changed before your tap went through. It's now {status}." | The order's current actions in T2 (for example Got it); Close | §5.8 |
 | T1f-4 | T1f Message strip | Menu result after B6 | Server accepts B6 | Short message with shortcut | T: "{menu item} is unavailable. Customers can't order it." / "{option} is unavailable. Customers can't choose it."; C: "Make available" | Make available (B9) | B6, B9, OQ 3 |
 | OC-36 | Order card | Swap or refund needed | B6 or B8 makes one or more items Unavailable | One flag per order (window ending soonest); each Unavailable item named in its own row; Mark ready blocked, with the reason; other items still to make; no alert | C: "Unavailable", "Swap or refund needed. Waiting for {first name} ({m} min left)."; T: "Can't mark ready until {first name} chooses a swap or refund." | Keep making other items; Mark unavailable on others | B6, B8, §5.1 |
 | OC-37 | Order card | Time left updates | Each minute, rounded up, never 0 (also counted locally while offline) | "{m}" updates silently (not announced every minute) | C: "({m} min left)" | None | §5.1 time left |
-| OC-38 | Order card | Time's up while offline | The local countdown reaches a choice window's end while the tablet is offline | Minutes stop. The flag detail reads "Swap or refund needed. Waiting for {first name}" (no minutes, no full stop), with "Time's up. Waiting to reconnect." as its next line. Offline banner says "may be out of date". After reconnect, the server result (swap, item refund or still waiting) | T: "Swap or refund needed. Waiting for {first name}" (`offline.times_up.flag`), then next line "Time's up. Waiting to reconnect." (`offline.times_up`); C: "Tablet offline. Last updated {time}. Orders may be out of date." | None; automatic on reconnect | §5.1, §5.5 |
+| OC-38 | Order card | Time's up while offline | The local countdown reaches a choice window's end while the tablet is offline | Minutes stop. The flag detail reads "Swap or refund needed. Waiting for {first name}" (no minutes, no period), with "Time's up. Waiting to reconnect." as its next line. Offline banner says "may be out of date". After reconnect, the server result (swap, item refund or still waiting) | T: "Swap or refund needed. Waiting for {first name}" (`offline.times_up.flag`), then next line "Time's up. Waiting to reconnect." (`offline.times_up`); C: "Tablet offline. Last updated {time}. Orders may be out of date." | None; automatic on reconnect | §5.1, §5.5 |
 | OC-39 | Order card | Swapped item Unavailable again | B6 or B8 on a Swapped item | As above, with the history line kept | C: "Unavailable", "Swapped from {old item}" | As above | B6, B8, OQ 11, §2.4 |
 | OC-40 | Order card | Swap chosen | C5 | Change alert; new item (same quantity) marked until Got it; flag goes and Mark ready can be used if no item is still Unavailable | C: "Swapped", "Swapped from {old item}", "Got it"; T: "Check this order" | Got it; Mark ready when allowed | C5 |
 | OC-41 | Order card | Item refunded by the customer | C6, with items left to make | Change alert; item marked and clearly not to be made; payment updates | C: "Item refunded", "Partly refunded", "Total refunded {amount}", "Got it"; T: "Check this order" | Got it; Mark ready when allowed | C6 |
 | OC-42 | Order card | Item refunded, no answer | S1, with items left to make | As above | C: "Item refunded", "Got it"; T: "Check this order" | Got it | S1, §5.1 |
-| OC-43 | Order card | All items unavailable | Last item refunded by C6 or S1 | Change alert; Cancelled card stays in place until Got it (like C3) | C: "Cancelled", "All items unavailable", "Refunded", "Got it"; T: "Check this order" | Got it (moves to T4) | C6, S1, §5.1 |
-| OC-44 | Order card | Customer cancels during swap or refund | C3 on a Received order with the flag | As "Cancelled by customer"; flag and choice windows gone. Items keep their item states: an Unavailable item still shows "Unavailable" (and "Swapped from {old item}" if it had one), because cancelling isn't a way out of Unavailable (contract §2.4) and the order shows the truth. Nothing reads as "to make", since the status is Cancelled. The phone shows the same item states (P6-22). The same applies to OC-29 (UI T8, as designed) | C: "Cancelled", "Cancelled by customer", "Got it" | Got it | C3, §5.1 |
+| OC-43 | Order card | All items unavailable | Last item refunded by C6 or S1 | Change alert; Canceled card stays in place until Got it (like C3) | C: "Canceled", "All items unavailable", "Refunded", "Got it"; T: "Check this order" | Got it (moves to T4) | C6, S1, §5.1 |
+| OC-44 | Order card | Customer cancels during swap or refund | C3 on a Received order with the flag | As "Canceled by customer"; flag and choice windows gone. Items keep their item states: an Unavailable item still shows "Unavailable" (and "Swapped from {old item}" if it had one), because cancelling isn't a way out of Unavailable (contract §2.4) and the order shows the truth. Nothing reads as "to make", since the status is Canceled. The phone shows the same item states (P6-22). The same applies to OC-29 (UI T8, as designed) | C: "Canceled", "Canceled by customer", "Got it" | Got it | C3, §5.1 |
 | OC-45 | Order card | Several changes waiting | More than one change on one order before Got it | Every changed item marked; one Got it clears them all | C: "Got it" | Got it | C5, C6, S1 |
 | OC-46 | Order card | Partial: some items refunded, rest still to make | After C6 or S1 with items left | Refunded items read "Item refunded", not to be made; the rest normal | C: "Item refunded", "Partly refunded", "Total refunded {amount}" | Mark ready (if no item Unavailable) | C6, S1 |
 | OC-47 | Order card | Made available again | B9 for a matching menu item or option | No change to the order: Unavailable items stay so, windows carry on | None | As before | B9, §2.5 |
+| OC-48 | Order card | Mark ready lost to Mark unavailable | Barista's B3 refused because B6 or B8 made an item on this order Unavailable first (2.15) | Card shows OC-36 (flag, Unavailable items, "Mark ready" blocked with its reason). Message strip: the refusal message with the blocked reason as its second line, inline on the card and in T2 if open. Focus stays on the blocked "Mark ready". Both lines clear together on the barista's next action on this order (card or T2), or when "Mark ready" stops being blocked or the status changes; not by opening T2, tapping the blocked "Mark ready" again or acting on another order; never on a timer (2.15, 2026-12-07c). No extra alert | C: "Order {n} changed before your tap went through. It's now Being made."; T: second line "Can't mark ready until {first name} chooses a swap or refund." | Keep making other items; Mark unavailable on others | §5.8, B3, B6, B8 |
 
 ---
 
@@ -466,7 +511,7 @@ Each row applies to the card (T1a) and the detail (T2).
 | status.being_made | Being made | |
 | status.ready | Ready | |
 | status.picked_up | Picked up | |
-| status.cancelled | Cancelled | |
+| status.cancelled | Canceled | |
 | group.later_today | Later today | Tablet group; not a status |
 | screen.finished_today | Finished today | |
 | screen.menu | Menu | Menu screen heading |
@@ -478,7 +523,7 @@ Each row applies to the card (T1a) and the detail (T2).
 | action.make_available | Make available | B9. Accessible name: "Make available, {menu item}" / "Make available, {option}" (changed in 2026-12-04c from "Make {menu item} available" so the name starts with the visible text, WCAG 2.5.3 Label in Name). The T1f-4 shortcut uses the same name |
 | action.add_time | Add 5 min | B7. Accessible name: "Add 5 min, Order {n}" (QA #9: follows the "{visible label}, {target}" pattern, so the name contains the visible label) |
 | action.acknowledge | Got it | Accessible name: "Got it, Order {n}" |
-| reason.customer.barista | Cancelled by customer | Tablet only |
+| reason.customer.barista | Canceled by customer | Tablet only |
 | reason.all_items_unavailable | All items unavailable | |
 | reason.not_made_before_closing | Not made before closing | |
 | reason.not_picked_up | Not picked up | |
@@ -494,13 +539,13 @@ Each row applies to the card (T1a) and the detail (T2).
 | order.item_line | {quantity} x {menu item} | Options below, in menu order |
 | order.pickup.asap | ASAP | |
 | order.pickup.scheduled | Pickup at {time} | Always kept, even after Add 5 min |
-| order.ready_by.asap | Ready around {time} | ASAP only, and only while Received or Being made: not shown on Ready, Picked up or Cancelled cards, or in T4 (contract §3, Phase 4 clarification; 3.2). {time} is the current ready-by time: after Add 5 min, when the moved time passes and Running late shows again, this line comes back with the moved time (OC-25) |
+| order.ready_by.asap | Ready around {time} | ASAP only, and only while Received or Being made: not shown on Ready, Picked up or Canceled cards, or in T4 (contract §3, Phase 4 clarification; 3.2). {time} is the current ready-by time: after Add 5 min, when the moved time passes and Running late shows again, this line comes back with the moved time (OC-25) |
 | order.start_by | Start by {time} | Scheduled orders only |
 | ts.placed | Placed {time} | |
 | ts.started | Started {time} | A timestamp, never a status |
 | ts.ready | Ready {time} | Always with a time |
 | ts.picked_up | Picked up {time} | |
-| ts.cancelled | Cancelled {time} | |
+| ts.cancelled | Canceled {time} | |
 | pay.paid | Paid | |
 | pay.partly_refunded | Partly refunded | |
 | pay.refunded | Refunded | |
@@ -530,18 +575,18 @@ Each row applies to the card (T1a) and the detail (T2).
 | list.empty_later.body | Next: Order {n} for {first name}, start by {time}. | |
 | list.later_today.count | Later today ({count}) | |
 | list.later_today.next | Next start by {time} | |
-| cue.arrival | Just in | Attention cue; clears on first touch |
-| cue.start_by | Time to start | Attention cue at S8; clears on first touch |
-| cue.change | Check this order | Attention cue; clears on Got it |
-| changes.one | 1 change to check | |
-| changes.many | {count} changes to check | |
+| cue.arrival | Just in | Attention cue; clears on first touch. Kept through a reload by the tablet's own record, not the server (2.5 rule 8) |
+| cue.start_by | Time to start | Attention cue at S8; clears on first touch. Kept through a reload as cue.arrival (2.5 rule 8) |
+| cue.change | Check this order | Attention cue; clears on Got it, or when the closing sweep cancels the order (2.3 rule 3) |
+| changes.one | 1 order to check | T1b when exactly one order has changes waiting. Counts orders, not changes (2026-12-05a; was "1 change to check") |
+| changes.many | {count} orders to check | {count} = number of orders with changes waiting, each order once (2026-12-05a; was "{count} changes to check"). Translation: use the language's plural rules |
 | sound.off | Order sounds are off. | |
 | sound.turn_on | Turn on sounds | |
 | undo.countdown | {s} s left | On the card next to "Undo", 10 to 0. Announced once at the start, not every second |
 | undo.too_late | Too late to undo. Order {n} is {status}. | Only for an Undo after the 10 s window. An Undo refused because the order moved on uses refusal.barista |
-| offline.times_up.flag | Swap or refund needed. Waiting for {first name} | OC-38. Exact string, no minutes and no final full stop. Shown instead of flag.swap_or_refund_needed.barista when the local countdown ends while offline; the words are the contract flag's, only "({m} min left)." is dropped |
+| offline.times_up.flag | Swap or refund needed. Waiting for {first name} | OC-38. Exact string, no minutes and no final period. Shown instead of flag.swap_or_refund_needed.barista when the local countdown ends while offline; the words are the contract flag's, only "({m} min left)." is dropped |
 | offline.times_up | Time's up. Waiting to reconnect. | OC-38. The next line of the flag detail, directly under offline.times_up.flag; shown until reconnect, then the server result |
-| blocked.mark_ready | Can't mark ready until {first name} chooses a swap or refund. | Next to the blocked "Mark ready" |
+| blocked.mark_ready | Can't mark ready until {first name} chooses a swap or refund. | Next to the blocked "Mark ready". Also the second line of the message strip, under refusal.barista, when Mark ready is refused because an item became Unavailable first (OC-48) |
 | blocked.offline | Can't be used while the tablet is offline. | Next to every blocked action while the tablet has no connection, including while it retries (T1d-1, T1d-2) |
 | blocked.refreshing | Can't be used until the tablet is back online. | T1-6 (UI T5). Replaces blocked.offline next to every blocked action, including "Got it", once the connection is back but open orders are still being fetched. Goes when the fetch finishes. "Back online" as in the glossary (connected and fetched) |
 | blocked.choose_first | Choose what can't be made first. | Next to the blocked confirm in T3 |
@@ -589,7 +634,7 @@ Each one gives the order number, the status label, and the reason or flag label 
 | a11y.start_by | Order {n} for {first name}, Received. Start by {time}. | S8 |
 | a11y.status | Order {n}, {status}. | B1–B5, S10 not announced separately |
 | a11y.undo_open | Order {n}, {status}. Undo for 10 seconds. | After B1, B3 (once) |
-| a11y.cancelled | Order {n} for {first name}, Cancelled, {barista reason label}. | C3; last item refunded; S4 (S4 has no alert but is still announced) |
+| a11y.cancelled | Order {n} for {first name}, Canceled, {barista reason label}. | C3; last item refunded; S4 (S4 has no alert but is still announced) |
 | a11y.swapped | Order {n}, {status}. Swapped: {new item}. Swapped from {old item}. | C5 |
 | a11y.item_refunded | Order {n}, {status}. Item refunded: {item}. | C6, S1 |
 | a11y.unavailable | Order {n}, {status}, Swap or refund needed. | B6, B8, per affected order |
@@ -600,7 +645,38 @@ Each one gives the order number, the status label, and the reason or flag label 
 
 ### 4.4 Glossary
 
-Revision 4 of the glossary covers every term this file uses: Menu screen, Later today, Finished today, start-by time, time-added line, make available, back online, acknowledge, ready confirmed (internal). No new glossary terms are needed. The cue texts ("Just in", "Time to start", "Check this order") are screen copy, not named things, and stay in this copy deck only (answered in section 7).
+Revision 4 of the glossary covers every term this file uses: Menu screen, Later today, Finished today, start-by time, time-added line, make available, back online, acknowledge, ready confirmed (internal). No new glossary terms are needed. The cue texts ("Just in", "Time to start", "Check this order") are screen copy, not named things, and stay in this copy deck only (answered in section 7). The tablet's base title "Kirk's Cafe counter" (4.5) is an app name, not a glossary term.
+
+### 4.5 Page titles (2026-12-05c, WCAG 2.2 criterion 2.4.2)
+
+The browser tab title (`<title>`) says which screen the tablet is on, so a screen-reader user can tell the screens apart and the tablet can't be mistaken for the customer site in the browser's tab list or history. Same pattern as the phone (phone flow 5.5): the screen's name first, then the app's name.
+
+**4.5.1 Base title and format**
+
+| Key | Text | Notes |
+| --- | --- | --- |
+| app.title | Kirk's Cafe counter | **New app-name wording (T copy), for the Chief of Staff to confirm.** The tablet's name: the static `<title>` before the app draws a screen, the fallback when no screen title applies, and the `{app title}` part of every screen title. "counter" because the tablet lives at the counter and this file already calls it the counter tablet; it tells the tablet apart from the customer site "Kirk's Cafe" (phone `app.title`). Not "Kirk's Cafe orders" (what the tablet shell's `index.html` says today): every T1 title would read "Orders · Kirk's Cafe orders". Straight apostrophe, lowercase "counter", no period. Not a glossary term. The tablet has no install name (no manifest), so this is its only app-name key. |
+| title.format | {screen title} · {app title} | Same as the phone. {screen title} = the screen's `title.*` key below, filled in; {app title} = `app.title`. Separator: space, middle dot (·, U+00B7), space. The "no ·" rule in Design System components.md §8 covers visible timestamps only. |
+
+**4.5.2 Title for each screen**
+
+| Screen | Key | {screen title} | Full title example | Notes |
+| --- | --- | --- | --- | --- |
+| T0 Start screen | title.orders | Orders | Orders · Kirk's Cafe counter | Same words as `start.heading`. T0 and T1 share the heading, so they share the title: T0 is the way in to the order list, not a different place. |
+| T1 Order list | title.orders | Orders | Orders · Kirk's Cafe counter | Same words as `start.heading`. Unchanged by loading, empty, offline, reconnecting, sound blocked, Later today open or closed, and new orders or changes waiting (no counts in the title). T1a to T1f are parts of T1 and never change it. |
+| T2 Order detail | title.order | Order {n}, {first name} | Order 42, Sam · Kirk's Cafe counter | Same words as `detail.heading`. Also for the read-only T2 opened from T4. Unchanged by any order state, including when the order leaves the list while T2 is open (2.16). |
+| T3 Mark unavailable from an order | none | — | Order 42, Sam · Kirk's Cafe counter | A dialog on T2: keeps `title.order`. |
+| T4 Finished today | title.finished | Finished today | Finished today · Kirk's Cafe counter | Same words as `screen.finished_today`. Also when empty (T4-1). |
+| T5 Menu screen | title.menu | Menu | Menu · Kirk's Cafe counter | Same words as `screen.menu`. Unchanged by loading, failure or menu results. |
+| T6 Mark unavailable from the Menu screen | none | — | Menu · Kirk's Cafe counter | A dialog on T5: keeps `title.menu`. |
+
+**4.5.3 When the title changes**
+
+1. **On every screen change, and only then.** Set the title when T0, T1, T2, T4 or T5 is shown, by any route ("Show orders", an order card, the changes summary, "Close", "Back to orders", the browser's back button, a reload). Set it in the same step as the screen's focus handling, so it's already right when focus lands.
+2. **Dialogs and parts of a screen don't change it.** T3, T6, the connection banner, the message strip, the changes summary and Later today keep the title of the screen they're on.
+3. **States don't change it.** Loading, empty, offline, reconnecting, status changes, flags, cues, Undo, "Got it", arrivals and changes waiting leave the title as it is. The announcements (4.3), sounds and attention cues (2.5) already cover these. No counts, status words or symbols are added to the title (no "(2) Orders"): a changing title would be a second, unreliable alert channel.
+4. **No announcement.** A title change is never sent to a live region and never moves focus.
+5. **Fallback.** `app.title` "Kirk's Cafe counter" on its own is the static title before the app has drawn a screen, and is used if a screen's placeholder can't be filled. T2 always has {n} and {first name}, because it only opens from an order the tablet already shows.
 
 ---
 
@@ -611,14 +687,15 @@ These are requirements for Design and Build. How they look is Design's decision.
 1. **Large, well-separated targets** sized for wet or imprecise fingers. "Mark unavailable" (which notifies customers and changes the menu) lives behind T2 and a dialog, never next to the main actions.
 2. **One tap per main action.** No swipes, long presses, double taps or drags. Undo, not confirmation, protects "Start making" and "Mark ready". The dialogs for "Mark unavailable" use a primary, non-destructive confirm.
 3. **Readable at a glance from arm's length.** Order number and first name come first, then the status label, then flags and pickup time. Status, flags, item states and cues are always text.
-4. **Never sound alone, never colour alone** (2.5). Distinct sounds for arrivals and for changes. A visual marker that works without colour vision. The Undo countdown is text.
+4. **Never sound alone, never color alone** (2.5). Distinct sounds for arrivals and for changes. A visual marker that works without color vision. The Undo countdown is text.
 5. **Persistent attention** for anything that needs "Got it": the cue, the changes summary and the 60-second reminder.
 6. **Stable list:** nothing moves under a finger (2.3 rule 4).
 7. **Screen stays awake** during service and the app stays full screen (Build: a screen wake lock where the browser supports it).
 8. **Screen reader:** announcements as in 4.3. Every repeated button's accessible name names the order or item, starting with the visible text ("Start making, Order 42", "Mark unavailable, Latte", "Make available, Oat milk"; copy deck 4.1). The "{m} min left" countdown and the Undo seconds are not announced on every tick.
-9. **Clock times** in the cafe's local time and the tablet's 12- or 24-hour setting (A8).
+9. **Clock times** in the cafe's local time (A8), always 12-hour `en-US` ("7:30 AM", "2:30 PM"; "How to read this file"). Contract A8 still mentions the tablet's 12- or 24-hour setting, but `en-US` decides in practice, so the tablet matches the customer's phone whatever the tablet is set to. Screen readers read "2:30 PM" as a time.
 10. **Plain words:** no codes, no jargon, never blaming the barista.
-11. **Contract limits for layout:** first names can be up to 20 characters and quantities up to 10. Cards, dialogs (including the T3 and T6 affected-orders lists), Finished today and announcements must fit a 20-character first name and a two-digit quantity ("10 x") without cutting off the order number, status label or main action.
+11. **Contract limits for layout:** first names can be up to 20 characters and quantities up to 10. Cards, dialogs (including the T3 and T6 affected-orders lists), Finished today and announcements must fit a 20-character first name and a two-digit quantity ("10 x") without cutting off the order number, status label or main action. Times are now 12-hour and up to 8 characters ("12:45 PM", three more than before), so lines such as "Ready around 12:45 PM", "Now ready around 12:45 PM.", "Start by 12:45 PM" and the timestamps must fit too, and "AM" or "PM" must never wrap away from its time (2026-12-07b).
+12. **Page titles** (WCAG 2.4.2, 2026-12-05c). Every screen has its own title in the form "{screen title} · Kirk's Cafe counter". The keys, exact words and update rules are in copy deck 4.5. Dialogs and state changes don't change the title, and a title change is never announced.
 
 ---
 
@@ -634,6 +711,7 @@ These are requirements for Design and Build. How they look is Design's decision.
 | TA6 | The affected-orders list in T3 and T6 is a preview from the tablet's current data. The server applies B8 to whatever matches when the request arrives, and the result shows on the cards. A difference can only come from changes in the last few seconds. | Build confirms. A server-side preview could be added if needed. |
 | TA7 | Few enough orders are affected by one B8 that listing them all in the dialog is readable. | Observe; if lists get long, show a count with the first few. |
 | TA8 | Whether Later today is collapsed or expanded is kept on the tablet for the session only (until a reload brings back T0), not stored on the server. With one shared tablet (TA3), that is enough. | Build confirms; revisit if a second tablet is added. |
+| TA9 | With one shared tablet (TA3), keeping "Just in" and "Time to start" in the tablet's own browser storage (2.5 rule 8) is enough to carry them through a reload; they don't need the server. Browser storage normally survives a reload. | Build checks on the target tablet browser that storage survives a reload and a browser restart. Revisit (move cues to the server) if a second tablet is added. |
 
 ---
 
@@ -646,7 +724,9 @@ These are requirements for Design and Build. How they look is Design's decision.
 1. **Can "Got it" be used while the tablet is offline?** **Answered:** no. It can't be used while offline, like every other server action, and shows "Can't be used while the tablet is offline." This is in contract revision 4 §5.5.
 2. **Do the attention cue texts "Just in", "Time to start" and "Check this order" need glossary entries?** **Answered:** no. They stay as tablet screen copy in this copy deck only.
 
-No open questions remain.
+**Third round (2026-12-05c):**
+
+1. **Is "Kirk's Cafe counter" the right base title for the tablet (`app.title`, 4.5)?** It's the end of every tablet tab title, so it shows in the tab list and history. **Recommended:** yes. It names the device by where it lives, matches "counter tablet" in this file, and keeps it apart from the customer site "Kirk's Cafe". Build uses it unless the Chief of Staff says otherwise.
 
 ---
 
@@ -668,14 +748,26 @@ Every issue from the previous version (CI 1 to CI 12) is resolved in revision 4:
   - **Undo countdown.** Shown on the card and tied to the server's 10 s window. Ended by ready confirmed (S10) or by any other change.
   - **Later today and start-by.** Use `startBy` from the server (S8).
   - **Mark unavailable dialogs.** T3 lists the whole item and each option. Both T3 and T6 preview affected orders (TA6). B6 is applied exactly as B8.
-  - **"Got it"** is stored on the server, per order.
+  - **"Got it"** is stored on the server, per order. The closing sweep clears any change still waiting on a swept order, on the server; orders already Canceled before closing still need "Got it" (2.3 rule 3).
+  - **Changes summary** counts orders, not changes: "1 order to check" / "{count} orders to check" (T1b-2).
+  - **Cues through a reload** (2.5 rule 8, TA9): keep, in browser storage for today, the order IDs the tablet has shown and which cues are cleared. On reload, restore cues without sound; give orders never shown before the arrival alert, and orders that reached start-by during the reload the start-by alert. With no record, show no arrival or start-by cues on orders already open.
+  - **Mark ready refused by an earlier Mark unavailable** (OC-48): the refusal message plus `blocked.mark_ready` as its second line.
+  - **Inline order messages (2026-12-07c, 2.15):** keep at most one refusal or failure message per order, keyed by order, and render it on the T1 card and in T2 when that order is open. Clear it when the barista's next request for that order succeeds (or is a quiet duplicate); replace it when that request is refused or fails; keep it while the request is in progress. Opening T2, dialogs opened and cancelled, blocked taps, other orders and menu actions don't touch it. On any other update to the order (server event, or the fetch after reconnect), clear it only if the status differs from the `{status}` it names (for the failure message: from the status when it appeared), or for OC-48 if "Mark ready" is no longer blocked. Don't persist it through a reload. Focus: leave it on the tapped control if still rendered (even `aria-disabled`); else, in this order (2026-12-07d): the order's primary button if usable, "Got it", the primary button if blocked (`aria-disabled`), the first other action for the order in reading order, then the card's "Order {n}" link (T1) or the T2 heading; page-level message (card gone) gets `tabindex="-1"` and focus. Clearing never moves focus or scroll.
   - **Sound and screen.** Unlock sound on T0, detect when sound is blocked, keep the screen awake, and keep the list stable while it's being touched.
+  - **Ordering pause from server start** (2.14 step 6, 2026-12-05b): confirmed as built; no change. No back-online message on the tablet's first load.
+  - **Page titles (2026-12-05c, 4.5):** change the static `<title>` in `apps/tablet/index.html` from "Kirk's Cafe orders" to `app.title` "Kirk's Cafe counter" (once the Chief of Staff confirms the wording). Set `document.title` to `title.format` on each screen change, in the same step as focus handling: T0 and T1 `title.orders`, T2 `title.order`, T4 `title.finished`, T5 `title.menu`. T3, T6 and every state leave it alone. No live-region message for a title change.
+  - **Menu screen content:** the sample menu (items, option groups, prices) is in the phone flow, section 2.1 (placeholder content the owner will replace). Since 2026-12-07b three display names are US English: "2% milk", "Soy milk" and "Grilled ham and cheese" (ids unchanged); the T5 Menu screen, T3 choices and T6 headings show the new names once the seed is updated. The macchiato has no Milk group, so marking "Oat milk" unavailable doesn't affect it (phone U10).
+  - **Currency (2026-12-07a):** amounts are US dollars ("Total $10.80", "Total refunded $7.60"), using the same money formatter as the phone (`en-US`, `USD`; an `en-GB` format with `USD` gives "US$10.80"). Tablet tests that expect the old currency symbol change to "$" with the same numbers.
+  - **US English and 12-hour times (2026-12-07b, contract revision 5):**
+    - **Text only.** Update the strings listed in the change log (2026-12-07b): "Canceled", "Canceled by customer", "Canceled {time}" and the `a11y.cancelled` announcement. Keys keep their names (`status.cancelled`, `ts.cancelled`, `a11y.cancelled`), and the status data key stays `cancelled`.
+    - **Times:** format every `{time}` and the T1 clock with `en-US` in the cafe's time zone (`hour: 'numeric', minute: '2-digit'`), giving "7:30 AM" / "2:30 PM". Current browsers put a narrow no-break space (U+202F) before "AM"/"PM"; keep it (it stops "AM" wrapping onto its own line), and have tests compare times after normalizing that space, or build the string with an ordinary no-break space consistently on both apps. Never a 24-hour format, whatever the tablet's own setting: today the tablet reads the device's 12- or 24-hour preference (`deviceHour12()` in `apps/tablet/src/App.tsx`) and the test harness forces `hour12={false}`; both should give way to `en-US` 12-hour. Internal parsing that uses a 24-hour format and never reaches the screen can stay.
+    - **Language (`lang`):** the tablet's HTML document uses `lang="en-US"`. Today `apps/tablet/index.html` says `lang="en-GB"`; change it to `en-US` (that file belongs to UI and Build, not this one). The tablet has no manifest and no notifications; if either is added, it uses `en-US` too.
 - **Design:**
-  - Yours to design: alert treatments, the non-colour marker for the three cues, the changes summary, the Undo countdown on the card, the offline banner, and the Menu screen layout (menu items with their options).
+  - Yours to design: alert treatments, the non-color marker for the three cues, the changes summary, the Undo countdown on the card, the offline banner, and the Menu screen layout (menu items with their options).
   - The requirements are in 2.5 and section 5, including the layout limits (first names up to 20 characters, quantities up to 10). Confirm buttons in T3 and T6 are primary, not destructive.
 - **Phone UX run:** nothing new here affects the phone. All customer effects of B6, B8 and B9 are the contract's.
-- **QA:** trace states by the IDs in section 3 (T0-1 to T6-5, OC-1 to OC-47). Check the "Contract ref" column in section 3 against contract §4 and §5. B8 and B9 also need checking against the phone's menu and basket. Cover T3 for both whole-item and option choices, with and without other affected orders.
-- **Translation:** sections 4.1 (fixed text), 4.2 and 4.3, plus the placeholders {n}, {first name}, {item}, {old item}, {new item}, {menu item}, {option}, {amount}, {time}, {m}, {s}, {count}, {status}, {pickup time}, {barista reason label}, {flag label}, {quantity}, {item list}, {order list}.
+- **QA:** trace states by the IDs in section 3 (T0-1 to T6-5, OC-1 to OC-48). Check the "Contract ref" column in section 3 against contract §4 and §5. B8 and B9 also need checking against the phone's menu and cart. Cover T3 for both whole-item and option choices, with and without other affected orders.
+- **Translation:** sections 4.1 (fixed text), 4.2, 4.3 and 4.5 (`title.format` and the `title.*` keys, each matching the translated heading it copies; `app.title` contains the cafe's name, which stays as it is, and "counter", which is translated), plus the placeholders {n}, {first name}, {item}, {old item}, {new item}, {menu item}, {option}, {amount}, {time}, {m}, {s}, {count}, {status}, {pickup time}, {barista reason label}, {flag label}, {quantity}, {item list}, {order list}.
 
 ---
 
@@ -687,3 +779,10 @@ Every issue from the previous version (CI 1 to CI 12) is resolved in revision 4:
 | 2026-12-04 | Phase 4, 2026-12-04b | Removed a duplicated ID column and paragraph left by overlapping edits; no content change. |
 | 2026-12-04 | Phase 4, 2026-12-04c | Answers to the tablet UI open questions, decided by UX and routed by the Chief of Staff. **C1 / UI ready-by question:** the ready-by line ("Ready around {time}" or the time-added line) shows only while Received or Being made; not on Ready, Picked up or Cancelled cards (including Cancelled cards waiting for "Got it") or T4; comes back after B4. "ASAP" / "Pickup at {time}" unchanged in every status. Matches the contract §3 Phase 4 clarification. Changed: 3.2 preamble, OC-12, OC-13, `order.ready_by.asap` and `line.time_added` notes. **UI T1 (empty group):** heading only, no text. New rule 2.3 rule 7 and new row T1-9 (the UI frame marked in "T1b-1" belongs to T1-9). **UI T2 (accessible names):** "Start making, Order {n}", "Mark ready, Order {n}", "Mark picked up, Order {n}", "Mark unavailable, {menu item}" / "Mark unavailable, {option}"; dialog confirms stay plain. `action.make_available` accessible name changed to "Make available, {menu item}" / "Make available, {option}" for Label in Name. Changed: copy deck 4.1, section 5 item 8. **UI T5 (blocked reason while fetching after reconnect):** new key `blocked.refreshing` "Can't be used until the tablet is back online."; the "Tablet offline…" line goes once connected, "Reconnecting…" and any paused line stay until the fetch finishes. Changed: 2.14 step 5, T1-6, copy deck 4.2 (`blocked.offline` note too). **UI T8 (item state after a cancel during swap or refund):** as designed; Unavailable items keep "Unavailable" on the Cancelled order, on both apps. Changed: OC-44. No status, transition, status wording, flag, reason, item state or glossary term changed. |
 | 2026-12-04 | Phase 4, 2026-12-04d | QA Checkpoint 4 fixes assigned to UX, decisions by the Chief of Staff. **QA #9:** `action.add_time` accessible name changed from the spelled-out "minutes" form to "Add 5 min, Order {n}", following the "{visible label}, {target}" pattern. Changed: copy deck 4.1. **QA Q1 / #3:** while a refund is in progress (before S7), T2 shows "Total refunded {amount}" with the amount as it will be, the same as the phone (P6-P4). Changed: OC-32, 3.2 preamble ("Added in T2 only"), `pay.total_refunded` note; contract §3 clarified to match. **QA #4:** the phone's P6-22 now states the phone side of OC-44; no tablet change. No status, transition, status wording, flag, reason, item state or glossary term changed. |
+| 2026-12-05 | Phase 5, 2026-12-05a | Build gaps from the shared orders package, decided by UX. **Gap 1 (changes summary count):** counts orders, each once, as 2.1 already said; the words now match the count. `changes.one` "1 change to check" → "1 order to check"; `changes.many` "{count} changes to check" → "{count} orders to check". Changed: 2.1 (T1b), T1b-2, copy deck 4.2. **Gap 3 (closing sweep and "Got it"):** the sweep clears any change still waiting for "Got it" on a swept order (cue, count, reminder), recorded on the server; orders already Cancelled and waiting for "Got it" at closing are not swept and still need "Got it". Changed: 2.3 rule 3, 2.13 steps 2 and 4, OC-29, OC-30, `cue.change` note, section 9; contract §5.4 Phase 5 clarification. **Gap 4 ("Just in" and "Time to start" after a reload):** kept through a reload in the tablet's own browser storage for today, not on the server; orders that arrived, or reached start-by, during the reload get their normal alert; with no record, no arrival or start-by cues on already-open orders. Changed: 2.2 entry 1, 2.5 table and new rule 8, `cue.arrival` and `cue.start_by` notes, new assumption TA9, section 9. **Gap 5 (Mark ready crossing with Mark unavailable):** the general barista refusal message stays (contract §5.8), with `blocked.mark_ready` "Can't mark ready until {first name} chooses a swap or refund." as its second line. Changed: 2.15 (new row and the clearing note), new row OC-48 (ID range now OC-1 to OC-48), `blocked.mark_ready` note, section 9. Gap 2 is phone-only (see the phone flow). No status, transition, status wording, flag, reason, item state or glossary term changed. |
+| 2026-12-05 | Phase 5, 2026-12-05b | Build step 2 gaps (build doc §9.11), decided by UX. **S3 (ordering pause at server start):** confirmed: until a tablet connects, the 2 minutes count from server start, so ordering pauses if no tablet connects within 2 minutes; the tablet's first connection resumes ordering with no back-online message on the tablet; after a server restart the back-online wording still follows the server's pause state. Changed: new 2.14 step 6, section 9 Build note. **S1 (sample menu):** recorded in the phone flow 2.1; section 9 points to it. **S2 (push)** is phone-only (phone flow 4.15). No new copy. No contract change. No status, transition, status wording, flag, reason, item state or glossary term changed. |
+| 2026-12-05 | Phase 5, 2026-12-05c | Page titles for WCAG 2.2 criterion 2.4.2, requested by the Chief of Staff before Build step 3, matching phone revision 2026-12-05d (phone flow 5.5). New copy deck **4.5 Page titles**: new base title `app.title` "Kirk's Cafe counter" (**new app-name wording, for the Chief of Staff to confirm**; replaces the shell's "Kirk's Cafe orders"); `title.format` "{screen title} · {app title}"; screen keys `title.orders` "Orders" (T0 and T1), `title.order` "Order {n}, {first name}" (T2, including read-only from T4), `title.finished` "Finished today" (T4), `title.menu` "Menu" (T5). T3 and T6 are dialogs and keep the title of the screen they're on. Update rules: changes on screen change only, not for dialogs, parts of T1 or any state; no counts in the title; never announced; `app.title` is the static fallback. Changed: header status, 4.4 note, new 4.5, section 5 item 12, section 9 Build and Translation notes. No contract change. No status, transition, status wording, flag, reason, item state or glossary term changed. |
+| 2026-12-07 | Phase 5, 2026-12-07a | Currency switched to US dollars, confirmed by the user through the Chief of Staff (Kirk's Cafe is in New York), matching phone revision 2026-12-07a. This file showed no "£" (amounts are only the `{amount}` placeholder), so nothing was replaced. New bullet under "How to read this file": `{amount}` is US dollars in the phone flow's format. Section 9 Build note added. No copy key text changed (`pay.total`, `pay.total_refunded` render dollars through `{amount}`). Time format, spelling and `lang` (contract A8, A10) are unchanged and under review by the Chief of Staff. No status, transition, status wording, flag, reason, item state or glossary term changed. |
+| 2026-12-07 | Phase 5, 2026-12-07b | US English and 12-hour times, approved by the user through the Chief of Staff ("go ahead all apply recommended US changes"), matching contract revision 5 and phone revision 2026-12-07b. Wording and format only. **Copy keys changed (keys keep their names):** `status.cancelled` "Cancelled" → "Canceled"; `reason.customer.barista` "Cancelled by customer" → "Canceled by customer"; `ts.cancelled` "Cancelled {time}" → "Canceled {time}"; `a11y.cancelled` "Order {n} for {first name}, Cancelled, {barista reason label}." → "Order {n} for {first name}, Canceled, {barista reason label}."; `refusal.barista` unchanged as a template, but "It's now {status}." now renders "It's now Canceled." **Times:** new `{time}` bullet under "How to read this file" (12-hour `en-US`, "7:30 AM" / "2:30 PM", with example card lines); section 5 item 9 (A8 note: `en-US` decides in practice); section 5 item 11 (12-hour times up to 8 characters must fit and "AM"/"PM" must not wrap). **Spelling sweep (prose and notes):** "Cancelled"/"cancelled" → "Canceled"/"canceled" in every state, flow and note (status name in prose, Mermaid labels, T4, OC rows); "colour" → "color" (How to read this file, 1.1, 2.5 rule 1, 2.12, section 5 item 4, section 9); "full stop" → "period" and "lower-case" → "lowercase" (OC-38, `offline.times_up.flag` note, `app.title` note); "basket" → "cart" (section 9 QA). New US English bullet under "How to read this file". **Build (section 9):** text-only key updates, `en-US` time format (and the device 12/24-hour preference no longer applies), `lang="en-US"` for the tablet document. Earlier change-log rows keep their original spelling as history. No status, transition, flag, reason, item state, alert, timer or behavior changed. |
+| 2026-12-07 | Phase 5, 2026-12-07c | Gap found by UI while drawing the OC-48 frame, routed by the Chief of Staff: the flow didn't define the "next action" that clears a refusal message, or where focus goes. Decided by UX, for every inline order message (barista refusal message, its OC-48 two-line form, "Too late to undo…", "Couldn't update Order {n}. Try again."), not OC-48 alone. **Clearing (2.15, new "Inline order messages: what clears them"):** one message per order, shown on the T1 card and in T2; cleared by the barista's next request for that order, on the card or in T2, once it succeeds or is a quiet duplicate (replaced if refused or failed; kept while in progress); not by opening T2, cancelled dialogs, blocked taps, other orders or menu actions; cleared by the order changing on its own only when that makes the message untrue (status changed, or OC-48's "Mark ready" no longer blocked); cleared by a reload; never by a timer. **Focus (2.15, new "Focus when an inline order message appears"):** UI's approach confirmed: focus stays on the tapped control, including when it is now `aria-disabled`; new fallbacks when that control is gone (the order's main action, then the "Order {n}" link or T2 heading) and for the page-level message (focus to it). Changed: header status, 2.15 clearing paragraph and two new rule lists, OC-48 row, section 9 Build note. No copy, contract string, status, transition, flag, reason, item state, alert or timer changed. Design System patterns.md §18 and components.md §7 "Action refused" say "next action on that card"; the 2.15 rule refines it (for Design System to align). |
+| 2026-12-07 | Phase 5, 2026-12-07d | Gap found by Design Systems while applying 2026-12-07c (DS 0.6.1), routed by the Chief of Staff: focus rule 2 defined the "main action" as the order's primary button, but its own example OC-20, and T3-6 on a Canceled order, leave only the secondary "Got it". Decided by UX, matching the Design Systems default. **2.15 focus rule 2** now gives an order of preference: (1) the primary button if it can be used; (2) "Got it"; (3) the primary button shown blocked (`aria-disabled`, with its reason); (4) any other action left for the order, first in reading order; (5) the "Order {n}" link on T1 or the T2 heading. Usable controls come before blocked ones so focus lands where the barista can act; offline doesn't change the order. **OC-20:** focus moves to "Got it". **T3-6:** stated as an inline order message in T2 (as in DS 0.6.1); focus returns to the item's "Mark unavailable" if still there, otherwise follows rule 2; action column now lists the order's current actions in T2 with Close. Changed: header status, 2.15 focus rule 2, OC-20, T3-6, section 9 Build note (inline order messages, focus). No copy, contract string, status, transition, flag, reason, item state, alert or timer changed. |

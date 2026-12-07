@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB" data-device="tablet">
+<html lang="en-US" data-device="tablet">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,7 +20,7 @@
   <p class="doc-title">T5 Menu screen</p>
   <dl class="doc-meta">
     <dt>Feature</dt><dd>order-ahead-tablet. <a href="index.html">All screens</a>. Dialog T6: <a href="mark-unavailable-menu.html">mark-unavailable-menu.html</a>.</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/flow.md</code> (Phase 4, revision 2026-12-04d): §2.11, §2.14 step 5, §3.1 rows T5-1 to T5-8; copy <code>screen.menu</code>, <code>menu.*</code>, <code>item.unavailable</code>, <code>action.mark_unavailable</code>, <code>action.make_available</code>, <code>blocked.offline</code>, <code>blocked.refreshing</code>, <code>nav.back</code>.</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/flow.md</code> (Phase 4, revision 2026-12-04d; copy, money, times and spelling updated to Phase 5 revision 2026-12-07b and order contract revision 5): §2.11, §2.14 step 5, §3.1 rows T5-1 to T5-8; copy <code>screen.menu</code>, <code>menu.*</code>, <code>item.unavailable</code>, <code>action.mark_unavailable</code>, <code>action.make_available</code>, <code>blocked.offline</code>, <code>blocked.refreshing</code>, <code>nav.back</code>.</dd>
     <dt>Design system</dt><dd>0.3.1. Full screen with secondary as-link "Back to orders"; menu entry rows (components.md §6): one row per menu item, its options nested in a sub-list indented by <code>--space-5</code>; optional <code>unavailable</code> tag after the title; <b>one</b> trailing secondary button, "Mark unavailable" or "Make available", always in the same place. Info banner for the note; Error banner for failures; toast for results.</dd>
     <dt>Layout</dt><dd>Menu items in menu order as flat cards, two columns at 1194 px, so the whole sample menu fits with little scrolling. Within a card: the menu item row, then its option rows.</dd>
     <dt>States</dt><dd>T5-1, T5-2, T5-3, T5-4, T5-5, T5-6, T5-7, T5-8</dd>
@@ -175,7 +175,7 @@
     <div class="frame-notes"><p><b>Trigger:</b> tablet offline. Page-level Offline banner; the menu stays readable; every row button <code>aria-disabled</code>, with one reason shown once at the top of the list and linked to every button with <code>aria-describedby</code> (patterns §15, one reason per action area). "Back to orders" works.</p></div></figcaption>
   <div class="screen screen--short"><div class="screen__scroll">
     <div class="app-top"><header class="app-header"><a class="btn btn--secondary" href="order-list.html">Back to orders</a><h1>Menu</h1></header>
-      <div class="page-banners"><div class="banner banner--offline" role="status"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg><div class="banner__body"><p>Tablet offline. Last updated 10:32. Orders may be out of date.</p></div></div></div></div>
+      <div class="page-banners"><div class="banner banner--offline" role="status"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg><div class="banner__body"><p>Tablet offline. Last updated 10:32&#8239;AM. Orders may be out of date.</p></div></div></div></div>
     <main class="app-main">
       <div class="menu-intro"><p>Mark anything you can't make right now. Customers can't order it until you make it available again.</p>
         <p class="blocked" id="m8-b">Can't be used while the tablet is offline.</p></div>
