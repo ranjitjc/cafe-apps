@@ -16,7 +16,7 @@ export const BOARD_GROUPS: readonly Exclude<BoardGroup, 'finished_today'>[] = [
 ];
 
 /**
- * Where an order sits. Cancelled orders waiting for "Got it" stay where they were (rule 1);
+ * Where an order sits. Canceled orders waiting for "Got it" stay where they were (rule 1);
  * Picked up and closing-sweep cancellations go to Finished today (rules 2, 3).
  */
 export function boardGroup(order: Order, now: Date | number): BoardGroup {

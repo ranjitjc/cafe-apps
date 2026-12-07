@@ -29,7 +29,7 @@ describe('List row (components.md §6)', () => {
   it('navigation row: the whole row is one link with a chevron', () => {
     render(
       <List>
-        <NavigationRow href="/item/latte" title="Latte" secondary="from £3.40" />
+        <NavigationRow href="/item/latte" title="Latte" secondary="from $3.40" />
       </List>,
     );
     const link = screen.getByRole('link', { name: /Latte/ });
@@ -58,7 +58,7 @@ describe('List row (components.md §6)', () => {
   it('unavailable navigation row: static, not a link, muted, with the tag read with the title', () => {
     render(
       <List>
-        <NavigationRow href="/item/fw" title="Flat white" state="unavailable" trailing="£3.30" />
+        <NavigationRow href="/item/fw" title="Flat white" state="unavailable" trailing="$3.30" />
       </List>,
     );
     expect(screen.queryByRole('link')).toBeNull();
@@ -101,7 +101,7 @@ describe('List row (components.md §6)', () => {
           quantity={2}
           name="Latte"
           options={['Regular', 'Oat milk']}
-          price="£7.60"
+          price="$7.60"
           state="unavailable"
         />
       </List>,
@@ -109,7 +109,7 @@ describe('List row (components.md §6)', () => {
     const row = screen.getByRole('listitem');
     expect(row).toHaveTextContent(/^2 x LatteUnavailable/);
     expect(row).toHaveTextContent('Regular, Oat milk');
-    expect(row).toHaveTextContent('£7.60');
+    expect(row).toHaveTextContent('$7.60');
   });
 
   it('item row keeps "Swapped from {old item}" in every later state and mutes Item refunded', () => {
@@ -122,7 +122,7 @@ describe('List row (components.md §6)', () => {
     expect(screen.getByText('1 x Flat white').className).toContain('text-text-muted');
   });
 
-  it('item row "changed" state (tablet): accent edge and eye icon; basket option line', () => {
+  it('item row "changed" state (tablet): accent edge and eye icon; cart option line', () => {
     const { container } = render(
       <List>
         <ItemRow quantity={1} name="Latte" state="swapped" changed unavailableOption="Oat milk" />
@@ -154,6 +154,93 @@ describe('List row (components.md §6)', () => {
     const b = screen.getByRole('button', { name: 'Make available, Latte' });
     expect(b).toHaveAttribute('aria-disabled', 'true');
     expect(b).toHaveTextContent('Updating…');
+  });
+
+  it('navigation row layout (0.6.0): wrapping row; leading content with a floor; trailing group never shrinks, at the end', () => {
+    render(
+      <List>
+        <NavigationRow
+          href="/orders/42"
+          title="Order 42"
+          trailingText="View order"
+          accessibleName="View order 42"
+          itemKey="42"
+        />
+        <NavigationRow href="/item/latte" title="Latte" trailing="$3.40" itemKey="latte" />
+      </List>,
+    );
+    const link = screen.getByRole('link', { name: 'View order 42' });
+    expect(link.className).toContain('flex-wrap');
+    expect(link.className).toContain('gap-3');
+    expect(link.className).toContain('items-center');
+    expect(link.className).toContain('px-4');
+    const leading = link.querySelector('[data-part="row-leading"]')!;
+    expect(leading.className).toContain('row-leading');
+    const trailing = link.querySelector('[data-part="row-trailing"]')!;
+    expect(trailing.className).toContain('flex-none');
+    expect(trailing.className).toContain('ms-auto');
+    // "View order" and the chevron stay together in the trailing group.
+    expect(trailing).toHaveTextContent('View order');
+    expect(trailing.querySelector('[data-icon="chevron-right"]')).toBeTruthy();
+    // The price is in the trailing group too, with the chevron.
+    const price = screen
+      .getByRole('link', { name: /Latte/ })
+      .querySelector('[data-part="row-trailing"]')!;
+    expect(price).toHaveTextContent('$3.40');
+    expect(price.querySelector('[data-icon="chevron-right"]')).toBeTruthy();
+  });
+
+  it('list inside a card (0.6.0, M-2): rows lose their inline padding and fill, keep block padding and hover', () => {
+    render(
+      <List inCard label="Your orders">
+        <NavigationRow href="/orders/42" title="Order 42" itemKey="42" />
+      </List>,
+    );
+    expect(screen.getByRole('list')).toHaveAttribute('data-in-card', 'true');
+    const link = screen.getByRole('link', { name: /Order 42/ });
+    expect(link.className).toContain('px-0');
+    expect(link.className).not.toContain('px-4');
+    expect(link.className).toContain('bg-transparent');
+    expect(link.className).not.toContain('bg-surface ');
+    expect(link.className).toContain('py-3');
+    expect(link.className).toContain('hover:bg-surface-sunken');
+    // Ring outside the row (offset --focus-ring-offset): the standard ring.
+    expect(link.className).toContain('focus-ring');
+  });
+
+  it('item row actions placement (0.6.0): below by default; trailing puts them on the row after the price, wrapping', () => {
+    const { rerender } = render(
+      <List>
+        <ItemRow
+          quantity={2}
+          name="Latte"
+          price="$8.20"
+          actions={<button type="button">Change</button>}
+        />
+      </List>,
+    );
+    let row = document.querySelector('[data-part="item-row"]')!;
+    expect(row).toHaveAttribute('data-actions', 'below');
+    expect(row.className).toContain('flex-col');
+    rerender(
+      <List>
+        <ItemRow
+          quantity={2}
+          name="Latte"
+          price="$8.20"
+          actionsPlacement="trailing"
+          actions={<button type="button">Mark unavailable</button>}
+        />
+      </List>,
+    );
+    row = document.querySelector('[data-part="item-row"]')!;
+    expect(row).toHaveAttribute('data-actions', 'trailing');
+    expect(row.className).toContain('flex-wrap');
+    expect(row.className).toContain('gap-x-target-gap');
+    const parts = [...row.children].map((c) => c.getAttribute('data-part'));
+    expect(parts).toEqual(['item-text', 'item-price', 'item-actions']);
+    expect(row.querySelector('[data-part="item-text"]')!.className).toContain('row-leading');
+    expect(row.querySelector('[data-part="item-actions"]')!.className).toContain('ms-auto');
   });
 
   it('has no axe violations', async () => {

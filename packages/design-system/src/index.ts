@@ -1,5 +1,5 @@
 /**
- * @kirks/design-system: Kirk's Cafe design system 0.3.2 in code.
+ * @kirks/design-system: Kirk's Cafe design system 0.6.3 in code.
  * See docs/build/order-ahead.md, "Package API: @kirks/design-system".
  * Stylesheet: import '@kirks/design-system/styles.css' once in each app's CSS entry.
  */
@@ -39,6 +39,7 @@ export * from './components/Toast.tsx';
 export * from './components/LiveRegion.tsx';
 export * from './components/Countdown.tsx';
 export * from './components/LoadingIndicator.tsx';
+export * from './components/TimeText.tsx';
 
 export * from './patterns/EmptyState.tsx';
 export * from './patterns/PageLayout.tsx';

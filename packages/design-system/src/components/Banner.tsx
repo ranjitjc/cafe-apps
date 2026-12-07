@@ -1,6 +1,6 @@
 /**
  * Banner (components.md §9). Tones: info, closed, success, warning, sound_off, error, offline,
- * paused. Leading accent edge, icon and text (never colour alone). Optional title, extra lines,
+ * paused. Leading accent edge, icon and text (never color alone). Optional title, extra lines,
  * actions and a "Close" dismiss button (accessible name "Close message").
  */
 import { phoneCopy } from '@kirks/orders';
@@ -63,12 +63,25 @@ export interface BannerProps {
   /** Only where UX gives "Close": shows a quiet "Close" button named "Close message". */
   onDismiss?: () => void;
   /**
-   * Live role: status (polite) for info, closed, success, offline, paused, sound off and
-   * can't-load; alert for an error or refusal after the person's own action; off for the
-   * per-item notices inside order status (the app announces those).
+   * How the banner is announced (components.md §9 "How a banner is announced", 0.6.2): exactly
+   * one mode, chosen when the banner appears, never switched on the same element.
+   *  - `focus`: the app moves focus to it (insert, then focus in the next frame). `tabindex="-1"`
+   *    and a focus ring; no `role`, no `aria-live`, no accessible name. Focus reads its text.
+   *  - `alert`: `role="alert"`, never focused. An error or refusal after the person's own
+   *    action just now that doesn't take focus (tablet inline order messages, dialog errors,
+   *    menu failure).
+   *  - `status`: `role="status"`, never focused. Info, closed, success, offline, paused, sound
+   *    off, can't-load.
+   *  - `off` (silent): no role. Per-item notices, or the app's live region says it instead.
+   * Default: `alert` for the error and warning tones, `status` for the rest.
    */
+  announce?: BannerAnnounce;
+  /** @deprecated Use `announce`. Ignored when `announce` or `focusable` is set. */
   live?: 'status' | 'alert' | 'off';
-  /** Receives focus from script (refusal outcomes): tabIndex -1 and a focus ring. */
+  /**
+   * @deprecated Use `announce="focus"`. Same as `announce="focus"` (whatever `live` says: a
+   * focused banner never has a live role).
+   */
   focusable?: boolean;
   /** Inline loading indicator (offline banner while "Reconnecting…"). */
   loading?: boolean;
@@ -78,8 +91,20 @@ export interface BannerProps {
   className?: string;
 }
 
-const defaultLive = (tone: BannerTone): 'status' | 'alert' =>
+export type BannerAnnounce = 'focus' | 'alert' | 'status' | 'off';
+
+const defaultAnnounce = (tone: BannerTone): BannerAnnounce =>
   tone === 'error' || tone === 'warning' ? 'alert' : 'status';
+
+/** The one mode a banner is announced in (focused and live are mutually exclusive). */
+export function bannerAnnounceMode(
+  tone: BannerTone,
+  props: Pick<BannerProps, 'announce' | 'live' | 'focusable'>,
+): BannerAnnounce {
+  if (props.announce) return props.announce;
+  if (props.focusable) return 'focus';
+  return props.live ?? defaultAnnounce(tone);
+}
 
 export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
   {
@@ -89,6 +114,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
     lines = [],
     actions,
     onDismiss,
+    announce,
     live,
     focusable,
     loading,
@@ -99,22 +125,25 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
   ref,
 ) {
   const t = toneClasses[tone];
-  const role = (live ?? defaultLive(tone)) === 'off' ? undefined : (live ?? defaultLive(tone));
+  const mode = bannerAnnounceMode(tone, { announce, live, focusable });
+  const role = mode === 'alert' || mode === 'status' ? mode : undefined;
+  const focused = mode === 'focus';
   return (
     <div
       ref={ref}
       id={id}
       role={role}
-      tabIndex={focusable ? -1 : undefined}
+      tabIndex={focused ? -1 : undefined}
       data-part="banner"
       data-tone={tone}
+      data-announce={mode}
       className={[
         'flex items-start gap-3 rounded-md border-s-accent p-4 text-body text-text enter-base',
         t.box,
         onPage && tone === 'offline'
           ? 'border-y-base border-e-base border-y-border-subtle border-e-border-subtle'
           : '',
-        focusable ? 'focus-ring-programmatic' : '',
+        focused ? 'focus-ring-programmatic' : '',
         className,
       ].join(' ')}
     >

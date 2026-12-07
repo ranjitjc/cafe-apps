@@ -104,11 +104,25 @@ describe('snapshots and who sees what', () => {
       orders: [],
       pushPublicKey: null,
       devTools: true,
+      // The cafe time zone (Phase 5, optional field on protocol 1): apps don't need .env for it.
+      timeZone: 'UTC',
     });
     if (snap.type !== 'snapshot') throw new Error();
     expect(Date.parse(snap.serverTime) - Date.parse('2026-12-05T10:00:00.000Z')).toBeLessThan(5000);
-    expect(snap.menu.items.map((i) => i.name)).toContain('Cheese and ham toastie');
+    expect(snap.menu.items.map((i) => i.name)).toContain('Grilled ham and cheese');
     expect(snap.ordering).toMatchObject({ open: true, paused: false });
+  });
+
+  it("the snapshot carries the cafe's configured time zone", async () => {
+    const ny = await startTestServer({ orders: { timeZone: 'America/New_York' } });
+    try {
+      const phone = await TestClient.open(ny.url, 'customer');
+      const snap = await phone.hello();
+      expect(snap).toMatchObject({ type: 'snapshot', timeZone: 'America/New_York' });
+      await phone.close();
+    } finally {
+      await ny.stop();
+    }
   });
 
   it('tablet sees every order; a phone sees only the orders it has access to', async () => {

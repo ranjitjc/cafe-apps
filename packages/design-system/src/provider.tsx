@@ -1,13 +1,13 @@
-import { formatMoney, formatTime, type Iso, type Pence } from '@kirks/orders';
+import { formatMoney, formatTime, type Iso, type Cents } from '@kirks/orders';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { LiveRegionProvider } from './components/LiveRegion.tsx';
 import { ToastProvider, type ToastPlacement } from './components/Toast.tsx';
 
 export interface FormatContextValue {
-  /** Clock time in the cafe's time zone and the device's 12/24-hour preference (A8). */
+  /** `{time}`: 12-hour `en-US` in the cafe's time zone, U+202F before AM/PM (A8, contract §3). */
   time: (iso: Iso | Date | number) => string;
-  /** "{amount}" in the cafe's currency (A9). */
-  money: (pence: Pence) => string;
+  /** "{amount}" in the cafe's currency, US dollars: "$4.60" (A9). */
+  money: (cents: Cents) => string;
 }
 
 const FormatContext = createContext<FormatContextValue | null>(null);
@@ -15,14 +15,14 @@ const FormatContext = createContext<FormatContextValue | null>(null);
 export interface DesignSystemProviderProps {
   /** IANA time zone of the cafe, from the server config. */
   timeZone: string;
-  /** Defaults to the device locale. */
+  /** @deprecated Leave unset: both apps format in `en-US` (contract A8 and A9, revision 5). */
   locale?: string;
-  /** Force 12- or 24-hour clock (tests); defaults to the device preference. */
+  /** @deprecated Leave unset: times are always 12-hour (contract A8 note, revision 5). */
   hour12?: boolean;
   currency?: string;
   /** The phone has an assertive live region for urgent announcements (components.md §12). */
   assertive?: boolean;
-  /** Toasts bottom centre on the phone, bottom right ("end") on the tablet. */
+  /** Toasts bottom center on the phone, bottom right ("end") on the tablet. */
   toastPlacement?: ToastPlacement;
   children: ReactNode;
 }
@@ -45,8 +45,8 @@ export function DesignSystemProvider({
           ...(locale ? { locale } : {}),
           ...(hour12 === undefined ? {} : { hour12 }),
         }),
-      money: (pence) =>
-        formatMoney(pence, { ...(currency ? { currency } : {}), ...(locale ? { locale } : {}) }),
+      money: (cents) =>
+        formatMoney(cents, { ...(currency ? { currency } : {}), ...(locale ? { locale } : {}) }),
     }),
     [timeZone, locale, hour12, currency],
   );

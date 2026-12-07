@@ -24,6 +24,16 @@ export const PROTOCOL_VERSION = 1;
 export const SYNC_PATH = '/ws';
 
 const iso = z.iso.datetime({ offset: true });
+
+/** True for a time zone `Intl` knows (IANA names such as "America/New_York", or "UTC"). */
+export function isTimeZone(value: string): boolean {
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: value });
+    return true;
+  } catch {
+    return false;
+  }
+}
 const id = z.string().min(1).max(100);
 const requestId = z.string().min(1).max(100);
 
@@ -146,11 +156,45 @@ export const refusalSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('cancel_too_late'), status: orderStatusSchema }),
   z.object({ kind: z.literal('order_cancelled'), reason: z.enum(CANCELLATION_REASONS) }),
   z.object({ kind: z.literal('already_refunded'), itemId: id, itemName: z.string() }),
+  /**
+   * The request no longer fits the order or the menu (for example a swap to something marked
+   * unavailable a moment before). Comes with the current `order`. Phone: P6-27
+   * `action.not_applied`. Tablet: nothing shown. `detail` is for logs, never for copy.
+   */
   z.object({ kind: z.literal('invalid'), detail: z.string() }),
-  /** Server error or no access: tablet `action.failed` / `menu.failed` with "Try again". */
+  /**
+   * The server hit an error (build notes §9.3 "Server errors"). Comes with NO order: fetch it
+   * again before saying anything (the change may have been saved; phone U14). Phone: P6-28
+   * (`action.failed` or `action.not_applied`, see `customerActionRefusalKey`). Tablet:
+   * `action.failed` / `menu.failed` with "Try again".
+   */
   z.object({ kind: z.literal('failed'), detail: z.string() }),
+  /**
+   * No such order, or (phone) a wrong token: existence is never revealed. Comes with no order.
+   * Phone: P6-29 `action.order_not_found`, drop the order from this phone (P7-7).
+   */
   z.object({ kind: z.literal('not_found') }),
 ]);
+
+/**
+ * Every refusal a `customer_action` (cancel, choose_swap, refund_item) can get (build notes
+ * §9.3). The first four have their own phone rows (`duplicate` quietly shows the current state,
+ * `cancel_too_late` P6-C5, `order_cancelled` P6-26, `already_refunded` P6-18); the last three are
+ * P6-27 to P6-29 (phone flow 2026-12-07c).
+ */
+export const CUSTOMER_ACTION_REFUSAL_KINDS = [
+  'duplicate',
+  'cancel_too_late',
+  'order_cancelled',
+  'already_refunded',
+  'invalid',
+  'failed',
+  'not_found',
+] as const;
+export type CustomerActionRefusalKind = (typeof CUSTOMER_ACTION_REFUSAL_KINDS)[number];
+
+/** The refusal kinds phone flow 4.9a covers: "a customer change that didn't go through". */
+export const CUSTOMER_CHANGE_NOT_APPLIED_KINDS = ['invalid', 'failed', 'not_found'] as const;
 
 export const checkoutRefusalSchema = z.discriminatedUnion('code', [
   z.object({ code: z.literal('R1'), opensAt: iso }),
@@ -177,7 +221,16 @@ export const checkoutRefusalSchema = z.discriminatedUnion('code', [
       ]),
     ),
   }),
-  z.object({ code: z.literal('invalid'), detail: z.string() }),
+  /**
+   * The cart doesn't match the current menu, or is empty (contract §5.6 Phase 5 clarification).
+   * Never charged. `lineIndexes` (every failing line) was added in Phase 5 (2026-12-07) and is
+   * optional, so protocol 1 stays compatible; the phone runs `cartLineProblems` itself either way.
+   */
+  z.object({
+    code: z.literal('invalid'),
+    detail: z.string(),
+    lineIndexes: z.array(z.number().int().nonnegative()).optional(),
+  }),
 ]);
 
 /** Events forwarded with updates so apps announce and alert once (see events.ts). */
@@ -365,6 +418,17 @@ export const snapshotSchema = z.object({
   pushPublicKey: z.string().nullable(),
   /** True when the server accepts `dev` messages. */
   devTools: z.boolean(),
+  /**
+   * The cafe's IANA time zone (A8), e.g. "America/New_York": every `{time}` on both apps is shown
+   * in it. Added in Phase 5 (2026-12-07) as an optional field, so protocol 1 stays compatible;
+   * the server always sends it. Apps use it instead of a build-time setting (`.env`).
+   */
+  timeZone: z
+    .string()
+    .min(1)
+    .max(100)
+    .refine(isTimeZone, { message: 'not an IANA time zone' })
+    .optional(),
 });
 
 export const orderUpdatedSchema = z.object({
@@ -450,6 +514,22 @@ export type OrderUpdatedMessage = z.infer<typeof orderUpdatedSchema>;
 export type ResultMessage = z.infer<typeof resultSchema>;
 export type CheckoutResultMessage = z.infer<typeof checkoutResultSchema>;
 export type WireRefusal = z.infer<typeof refusalSchema>;
+export type CheckoutWireRefusal = z.infer<typeof checkoutRefusalSchema>;
+/** A refusal a phone can receive for a `customer_action`. */
+export type CustomerActionRefusal = Extract<WireRefusal, { kind: CustomerActionRefusalKind }>;
+/** `invalid`, `failed` or `not_found` on a customer action (phone P6-27 to P6-29). */
+export type CustomerChangeNotApplied = Extract<
+  WireRefusal,
+  { kind: (typeof CUSTOMER_CHANGE_NOT_APPLIED_KINDS)[number] }
+>;
+
+export function isCustomerActionRefusal(r: WireRefusal): r is CustomerActionRefusal {
+  return (CUSTOMER_ACTION_REFUSAL_KINDS as readonly string[]).includes(r.kind);
+}
+
+export function isCustomerChangeNotApplied(r: WireRefusal): r is CustomerChangeNotApplied {
+  return (CUSTOMER_CHANGE_NOT_APPLIED_KINDS as readonly string[]).includes(r.kind);
+}
 
 /** Parse helpers that never throw. */
 export function parseClientMessage(

@@ -1,5 +1,5 @@
 /**
- * Empty state (patterns.md §3): centred block, --space-7 from the top, a short title, one line
+ * Empty state (patterns.md §3): centered block, --space-7 from the top, a short title, one line
  * of explanation and at most one action. Not for "can't load" (error state) and not for an
  * empty tablet status group (heading only, T1-9).
  */

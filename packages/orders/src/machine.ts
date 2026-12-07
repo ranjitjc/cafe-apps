@@ -180,7 +180,7 @@ function refundItem(
     amount,
     by,
   });
-  // Last item refunded (by C6 or S1): Cancelled, All items unavailable (§5.1).
+  // Last item refunded (by C6 or S1): Canceled, All items unavailable (§5.1).
   if (!hasItemToMake(next)) next = cancel(next, 'all_items_unavailable', ctx, events);
   return next;
 }
@@ -489,8 +489,8 @@ export function confirmRefund(
 }
 
 /**
- * Closing sweep (S4, confirmed OQ 4): Received or Being made -> Cancelled, Not made before
- * closing (full refund); Ready -> Cancelled, Not picked up (no automatic refund).
+ * Closing sweep (S4, confirmed OQ 4): Received or Being made -> Canceled, Not made before
+ * closing (full refund); Ready -> Canceled, Not picked up (no automatic refund).
  */
 export function closingSweep(
   order: Order,

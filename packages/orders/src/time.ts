@@ -35,6 +35,7 @@ const partsFormatters = new Map<string, Intl.DateTimeFormat>();
 export function zonedParts(date: Date | number, timeZone: string): ZonedParts {
   let f = partsFormatters.get(timeZone);
   if (!f) {
+    // Internal parsing only (24-hour parts, never shown): display uses formatTime, en-US.
     f = new Intl.DateTimeFormat('en-GB', {
       timeZone,
       hourCycle: 'h23',
@@ -84,18 +85,56 @@ export function businessDay(now: Date | number, timeZone: string): string {
 }
 
 /**
- * Clock time for display, in the cafe's time zone and the device's 12- or 24-hour preference
- * (A8). Pass `hour12` to force a style (tests).
+ * The space between the time and "AM"/"PM": U+202F NARROW NO-BREAK SPACE, as `Intl` gives it in
+ * `en-US` on some engines. `formatTime` always uses it, so "AM"/"PM" never wraps away from its
+ * time (DS components.md §8, "Times on one line"). Rendered text keeps it; tests compare against
+ * it explicitly or normalise it.
+ */
+export const TIME_SPACE = '\u202F';
+
+/**
+ * `{time}` for display: 12-hour `en-US` in the cafe's time zone (contract §3 and A8, revision 5):
+ * "7:30 AM", "12:15 PM", "2:30 PM". No leading zero, two-digit minutes, U+202F (`TIME_SPACE`)
+ * before capital "AM"/"PM". Never 24-hour, whatever the device setting.
+ *
+ * `locale` and `hour12` exist only for the transition: no app should pass them (both apps use
+ * the default). Internal 24-hour parsing (`zonedParts`, `atClockTime`) never reaches the screen.
  */
 export function formatTime(
   iso: Iso | Date | number,
-  opts: { timeZone: string; locale?: string; hour12?: boolean },
+  opts: {
+    timeZone: string;
+    /** @deprecated Leave unset: `en-US` decides (contract A8 note, revision 5). */
+    locale?: string;
+    /** @deprecated Leave unset: times are always 12-hour. */
+    hour12?: boolean;
+  },
 ): string {
   const d = typeof iso === 'string' ? new Date(iso) : new Date(iso);
-  return new Intl.DateTimeFormat(opts.locale, {
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: opts.timeZone,
-    ...(opts.hour12 === undefined ? {} : { hour12: opts.hour12 }),
-  }).format(d);
+  const parts = timeFormatter(
+    opts.timeZone,
+    opts.locale ?? 'en-US',
+    opts.hour12 ?? true,
+  ).formatToParts(d);
+  // Engines differ: some ICU builds give U+202F before "AM"/"PM", others (current Node and
+  // Chrome) a plain space. Always use U+202F, so the time is one unit everywhere.
+  return parts
+    .map((p, i) =>
+      p.type === 'literal' && parts[i + 1]?.type === 'dayPeriod' && /^\s+$/.test(p.value)
+        ? TIME_SPACE
+        : p.value,
+    )
+    .join('');
+}
+
+const timeFormatters = new Map<string, Intl.DateTimeFormat>();
+
+function timeFormatter(timeZone: string, locale: string, hour12: boolean): Intl.DateTimeFormat {
+  const key = `${timeZone}|${locale}|${hour12}`;
+  let f = timeFormatters.get(key);
+  if (!f) {
+    f = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit', timeZone, hour12 });
+    timeFormatters.set(key, f);
+  }
+  return f;
 }

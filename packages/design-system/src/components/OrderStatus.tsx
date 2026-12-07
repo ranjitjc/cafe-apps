@@ -23,7 +23,7 @@ import {
   type Flag,
   type Iso,
   type OrderStatus as Status,
-  type Pence,
+  type Cents,
   type Pickup,
 } from '@kirks/orders';
 import type { MouseEventHandler, ReactNode } from 'react';
@@ -34,6 +34,7 @@ import { Banner } from './Banner.tsx';
 import { Button, ButtonLink } from './Button.tsx';
 import { BARISTA_MINUTES_TEMPLATE, MinutesCountdown } from './Countdown.tsx';
 import { FlagTag, StatusBadge } from './Tags.tsx';
+import { fillTime } from './TimeText.tsx';
 
 export interface UnavailableItem {
   itemId: string;
@@ -77,7 +78,7 @@ export interface OrderStatusProps {
   /** {first name} (barista flag line). */
   firstName: string;
   /** {amount} in cancellation descriptions = Total refunded. */
-  totalRefunded: Pence;
+  totalRefunded: Cents;
   /** Supplied by the order card (slot 8, full only). */
   timestamps?: OrderTimestamps;
   /** Server-adjusted current time, for countdowns. */
@@ -112,7 +113,7 @@ function FlagLine({ children }: { children: ReactNode }) {
 
 function Flags({ props }: { props: OrderStatusProps }) {
   const { audience, variant, flags, unavailableItems, firstName, now, connection, status } = props;
-  // Cancelled orders keep item states but drop the flag (P6-22, OC-44); the server sends no flags then.
+  // Canceled orders keep item states but drop the flag (P6-22, OC-44); the server sends no flags then.
   const shown = FLAGS.filter(
     (f) => flags.includes(f) && (f !== 'swap_or_refund_needed' || isMaking(status)),
   );
@@ -259,7 +260,7 @@ function Notice({ item, props }: { item: UnavailableItem; props: OrderStatusProp
     </>
   ) : undefined;
   return (
-    <Banner tone="warning" live="off" lines={lines} actions={actions}>
+    <Banner tone="warning" announce="off" lines={lines} actions={actions}>
       <span>{fill(phoneCopy['notice.item_unavailable'], { item: item.name })}</span>
     </Banner>
   );
@@ -305,16 +306,16 @@ export function OrderStatus(props: OrderStatusProps) {
       ? customer
         ? phoneCopy['detail.asap']
         : tabletCopy['order.pickup.asap']
-      : fill(customer ? phoneCopy['detail.pickup_at'] : tabletCopy['order.pickup.scheduled'], {
+      : fillTime(customer ? phoneCopy['detail.pickup_at'] : tabletCopy['order.pickup.scheduled'], {
           time: f.time(pickup.time),
         });
 
   // Slot 5: status gate, then the ready-by line rule.
-  let readyByLine: string | null = null;
+  let readyByLine: ReactNode = null;
   if (isMaking(status)) {
-    if (timeAdded) readyByLine = fill(phoneCopy['line.time_added'], { time: f.time(readyBy) });
+    if (timeAdded) readyByLine = fillTime(phoneCopy['line.time_added'], { time: f.time(readyBy) });
     else if (pickup.kind === 'asap')
-      readyByLine = fill(
+      readyByLine = fillTime(
         customer ? phoneCopy['detail.ready_around'] : tabletCopy['order.ready_by.asap'],
         { time: f.time(readyBy) },
       );
@@ -328,7 +329,7 @@ export function OrderStatus(props: OrderStatusProps) {
   const overdue = customer && full && status === 'ready' && flags.includes('pickup_overdue');
 
   // Slot 8 (full): every timestamp so far, in time order.
-  const stamps: { at: Iso; text: string }[] = [];
+  const stamps: { at: Iso; text: ReactNode; key: string }[] = [];
   if (full && timestamps) {
     type PhoneTs =
       'detail.placed' | 'detail.ready_at' | 'detail.picked_up_at' | 'detail.cancelled_at';
@@ -336,7 +337,12 @@ export function OrderStatus(props: OrderStatusProps) {
     const add = (at: Iso | null | undefined, phoneKey: PhoneTs | null, tabletKey: TabletTs) => {
       if (!at) return;
       const template = customer ? (phoneKey ? phoneCopy[phoneKey] : null) : tabletCopy[tabletKey];
-      if (template) stamps.push({ at, text: fill(template, { time: f.time(at) }) });
+      if (template)
+        stamps.push({
+          at,
+          key: template,
+          text: fillTime(template, { time: f.time(at) }),
+        });
     };
     add(timestamps.placedAt, 'detail.placed', 'ts.placed');
     add(timestamps.startedAt, null, 'ts.started'); // barista only
@@ -385,7 +391,7 @@ export function OrderStatus(props: OrderStatusProps) {
         <div data-slot="notices" className="flex flex-col gap-2">
           {notices}
           {overdue ? (
-            <Banner tone="info" live="off">
+            <Banner tone="info" announce="off">
               <span>{phoneCopy['flag.pickup_overdue.customer']}</span>
             </Banner>
           ) : null}
@@ -397,7 +403,7 @@ export function OrderStatus(props: OrderStatusProps) {
           className="flex flex-wrap gap-3 text-caption text-text-muted font-numeric"
         >
           {stamps.map((s) => (
-            <span key={s.text}>{s.text}</span>
+            <span key={s.key}>{s.text}</span>
           ))}
         </p>
       ) : null}

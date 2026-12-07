@@ -1,4 +1,4 @@
-import type { CancellationReason, Flag, OrderStatus, Pence } from './types.ts';
+import type { CancellationReason, Flag, OrderStatus, Cents } from './types.ts';
 
 /**
  * Domain events returned by the state machine alongside the new order. The server uses them
@@ -36,21 +36,21 @@ export type DomainEvent =
       itemId: string;
       newItemName: string;
       oldItemName: string;
-      refunded: Pence;
+      refunded: Cents;
     }
   | {
       type: 'item_refunded';
       orderId: string;
       itemId: string;
       itemName: string;
-      amount: Pence;
+      amount: Cents;
       by: 'customer' | 'system';
     }
   | {
       type: 'order_cancelled';
       orderId: string;
       reason: CancellationReason;
-      refunded: Pence;
+      refunded: Cents;
       /** Closing sweep: no tablet alert and no "Got it" (§5.4). */
       sweep: boolean;
     }

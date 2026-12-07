@@ -9,18 +9,15 @@ describe('Status badge, flag, item-state and cue tags (components.md §7, §8)',
     ['being_made', 'Being made', 'coffee', 'bg-status-being-made'],
     ['ready', 'Ready', 'bell-ring', 'bg-status-ready'],
     ['picked_up', 'Picked up', 'circle-check', 'bg-status-picked-up'],
-    ['cancelled', 'Cancelled', 'circle-x', 'bg-status-cancelled'],
-  ] as const)(
-    'badge %s: label, icon and fill (never colour alone)',
-    (status, label, icon, fill) => {
-      const { container } = render(<StatusBadge status={status} />);
-      const badge = container.querySelector('[data-part="status-badge"]')!;
-      expect(badge).toHaveTextContent(label);
-      expect(badge).toHaveAttribute('data-status', status);
-      expect(badge.className).toContain(fill);
-      expect(badge.querySelector(`[data-icon="${icon}"]`)).toHaveAttribute('aria-hidden', 'true');
-    },
-  );
+    ['cancelled', 'Canceled', 'circle-x', 'bg-status-cancelled'],
+  ] as const)('badge %s: label, icon and fill (never color alone)', (status, label, icon, fill) => {
+    const { container } = render(<StatusBadge status={status} />);
+    const badge = container.querySelector('[data-part="status-badge"]')!;
+    expect(badge).toHaveTextContent(label);
+    expect(badge).toHaveAttribute('data-status', status);
+    expect(badge.className).toContain(fill);
+    expect(badge.querySelector(`[data-icon="${icon}"]`)).toHaveAttribute('aria-hidden', 'true');
+  });
 
   it('badges and tags wrap inside their box: min-height boxes, never nowrap', () => {
     const { container } = render(

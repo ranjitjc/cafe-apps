@@ -205,6 +205,7 @@ export async function startServer(
     ordering: service.ordering(),
     pushPublicKey: push.publicKey,
     devTools: config.devTools,
+    timeZone: config.orders.timeZone,
   });
 
   const refused = (role: Role, clientId: string) => {

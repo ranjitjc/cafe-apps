@@ -19,12 +19,14 @@ import {
 } from '@kirks/orders';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { useStableId } from '../hooks/useStableId.ts';
+import { Icon } from '../icons.tsx';
 import { useFormat } from '../provider.tsx';
 import { Button } from './Button.tsx';
 import { SecondsCountdown } from './Countdown.tsx';
 import { ItemRow, List } from './ListRow.tsx';
 import { OrderStatus, type NoticeActions } from './OrderStatus.tsx';
 import { CueTag, type CueKind } from './Tags.tsx';
+import { fillTime } from './TimeText.tsx';
 
 export type HeaderMode = 'phone' | 'board' | 'detail';
 
@@ -32,7 +34,12 @@ export interface OrderCardProps {
   order: OrderView;
   audience: Audience;
   variant?: 'full' | 'summary';
-  /** phone: h1 "Order {n}" + "for {first name}"; board: h3 open link + name + cue; detail: h1 "Order {n}, {first name}". */
+  /**
+   * phone: h1 "Order {n}" with "for {first name}" on its own line under it (P6).
+   * board: h3 open link + name + cue (T1a).
+   * detail: the T2 detail layout (0.6.0): two columns, no heading inside the card; the card is
+   * labeled by the page's h1 ("Order {n}, {first name}" in `TabletPage`), passed as `headingId`.
+   */
   header: HeaderMode;
   /** Server-adjusted now (countdowns). */
   now: number;
@@ -58,6 +65,11 @@ export interface OrderCardProps {
   itemActions?: (item: OrderItem) => ReactNode;
   /** Extra content under an item (e.g. a G1 quantity error). */
   itemExtra?: (item: OrderItem) => ReactNode;
+  /**
+   * The id of the element that names the card. phone and board: the card's own heading takes
+   * it. detail: the id of the page's `<h1>` (the card has no heading of its own); without it the
+   * card is named by `aria-label` with the same words.
+   */
   headingId?: string;
 }
 
@@ -144,10 +156,13 @@ export function OrderCard(props: OrderCardProps) {
   if (variant === 'summary') {
     const end = order.pickedUpAt ?? order.cancelledAt;
     const endText = end
-      ? fill(order.pickedUpAt ? tabletCopy['ts.picked_up'] : tabletCopy['ts.cancelled'], {
+      ? fillTime(order.pickedUpAt ? tabletCopy['ts.picked_up'] : tabletCopy['ts.cancelled'], {
           time: f.time(end),
         })
       : null;
+    // Summary look (components.md §7, 0.6.0, T4): one link; "Order {n}" at the board's display
+    // size, the name at title size, compact status, the finishing time, then a primary-colored
+    // chevron at the inline end. Gap --space-3; hover --color-surface-sunken.
     return (
       <article
         aria-labelledby={headingId}
@@ -158,30 +173,108 @@ export function OrderCard(props: OrderCardProps) {
         <a
           href={href}
           onClick={onOpen}
-          className={`${cardClasses} min-h-target-min focus-ring hover:bg-surface-sunken`}
+          className="flex min-h-target-min flex-col gap-3 rounded-lg bg-surface p-card-padding text-text shadow-raised hover:bg-surface-sunken focus-ring transition-colors-fast"
         >
-          <span className="flex flex-wrap items-baseline gap-3">
-            <span id={headingId} className="text-title font-bold font-numeric text-text">
+          <span className="flex flex-wrap items-baseline gap-3" data-part="summary-header">
+            <span id={headingId} className="text-display font-bold font-numeric text-text">
               {number}
             </span>
             <span className="text-title font-semibold text-text">{order.customerFirstName}</span>
           </span>
           <OrderStatus {...statusProps} variant="compact" />
           {endText ? (
-            <span className="text-caption text-text-muted font-numeric">{endText}</span>
+            <span className="text-caption text-text-muted font-numeric" data-part="summary-time">
+              {endText}
+            </span>
           ) : null}
+          <Icon name="chevron-right" className="size-icon-size self-end text-action-primary" />
         </a>
       </article>
     );
   }
 
-  const headingText =
-    header === 'detail'
-      ? fill(tabletCopy['detail.heading'], {
-          n: order.orderNumber,
-          'first name': order.customerFirstName,
-        })
-      : number;
+  const status = (
+    <OrderStatus
+      {...statusProps}
+      variant="full"
+      timestamps={{
+        placedAt: order.placedAt,
+        startedAt: order.startedAt,
+        readyAt: order.readyAt,
+        pickedUpAt: order.pickedUpAt,
+        cancelledAt: order.cancelledAt,
+      }}
+      readyAlert={readyAlert}
+      noticeActions={noticeActions}
+    />
+  );
+  const startBy =
+    audience === 'barista' && order.status === 'received' && order.startBy ? (
+      <p className="text-body text-text font-numeric" data-part="start-by">
+        {fillTime(tabletCopy['order.start_by'], { time: f.time(order.startBy) })}
+      </p>
+    ) : null;
+  const items = (
+    <List>
+      {order.items.map((item) => (
+        <ItemRow
+          key={item.id}
+          quantity={item.quantity}
+          name={item.name}
+          options={item.options.map((o) => o.name)}
+          price={showMoney ? f.money(item.unitPricePaid * item.quantity) : undefined}
+          state={item.state}
+          swappedFrom={item.swappedFrom?.name ?? null}
+          changed={changedItemIds.includes(item.id)}
+          actions={itemActions?.(item)}
+          actionsPlacement={header === 'detail' ? 'trailing' : 'below'}
+        >
+          {itemExtra?.(item)}
+        </ItemRow>
+      ))}
+    </List>
+  );
+  const cueTag = audience === 'barista' && cue ? <CueTag cue={cue} /> : null;
+
+  if (header === 'detail') {
+    // Detail layout (components.md §7, 0.6.0, tablet T2): main column (status, start-by, items
+    // with trailing actions) and side column (money, refusal, actions), gap --space-6 between
+    // and --space-5 within; one column when two card minimums don't fit. No heading inside.
+    const named = props.headingId
+      ? { 'aria-labelledby': props.headingId }
+      : {
+          'aria-label': fill(tabletCopy['detail.heading'], {
+            n: order.orderNumber,
+            'first name': order.customerFirstName,
+          }),
+        };
+    return (
+      <article
+        {...named}
+        className={cardClasses.replace('flex flex-col gap-4', 'flex flex-wrap items-start gap-6')}
+        data-part="order-card"
+        data-variant="full"
+        data-layout="detail"
+        data-status={order.status}
+        data-attention={level ?? undefined}
+      >
+        <div className="detail-col-main flex flex-col gap-5" data-part="detail-main">
+          {/* TODO(design-gap DS-T2-cue): the detail layout has no header, so the cue tag's place
+              in T2 isn't drawn; it stays first in the main column until Design Systems says. */}
+          {cueTag ? <div className="flex flex-wrap gap-2">{cueTag}</div> : null}
+          {status}
+          {startBy}
+          {items}
+        </div>
+        <div className="detail-col-side flex flex-col gap-5" data-part="detail-side">
+          {showMoney ? <Money order={order} audience={audience} /> : null}
+          {refusal}
+          {actions}
+        </div>
+      </article>
+    );
+  }
+
   const HeadingTag = header === 'board' ? 'h3' : 'h1';
   const headingInner =
     header === 'board' && href ? (
@@ -190,10 +283,10 @@ export function OrderCard(props: OrderCardProps) {
         onClick={onOpen}
         className="inline-flex min-h-target-min min-w-target-min items-center rounded-sm text-text underline-token hover:text-action-primary focus-ring"
       >
-        {headingText}
+        {number}
       </a>
     ) : (
-      headingText
+      number
     );
 
   return (
@@ -205,59 +298,38 @@ export function OrderCard(props: OrderCardProps) {
       data-status={order.status}
       data-attention={level ?? undefined}
     >
-      <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <HeadingTag
-          id={headingId}
-          tabIndex={header === 'board' ? undefined : -1}
-          className="text-display font-bold font-numeric text-text focus-ring-programmatic"
-        >
-          {headingInner}
-        </HeadingTag>
-        {header === 'phone' ? (
-          <span className="text-body text-text">
-            {fill(phoneCopy['detail.for_name'], { 'first name': order.customerFirstName })}
-          </span>
-        ) : null}
-        {header === 'board' ? (
-          <span className="text-title font-semibold text-text">{order.customerFirstName}</span>
-        ) : null}
-        {audience === 'barista' && cue ? <CueTag cue={cue} /> : null}
-      </header>
-      <OrderStatus
-        {...statusProps}
-        variant="full"
-        timestamps={{
-          placedAt: order.placedAt,
-          startedAt: order.startedAt,
-          readyAt: order.readyAt,
-          pickedUpAt: order.pickedUpAt,
-          cancelledAt: order.cancelledAt,
-        }}
-        readyAlert={readyAlert}
-        noticeActions={noticeActions}
-      />
-      {audience === 'barista' && order.status === 'received' && order.startBy ? (
-        <p className="text-body text-text font-numeric" data-part="start-by">
-          {fill(tabletCopy['order.start_by'], { time: f.time(order.startBy) })}
-        </p>
-      ) : null}
-      <List>
-        {order.items.map((item) => (
-          <ItemRow
-            key={item.id}
-            quantity={item.quantity}
-            name={item.name}
-            options={item.options.map((o) => o.name)}
-            price={showMoney ? f.money(item.unitPricePaid * item.quantity) : undefined}
-            state={item.state}
-            swappedFrom={item.swappedFrom?.name ?? null}
-            changed={changedItemIds.includes(item.id)}
-            actions={itemActions?.(item)}
+      {header === 'phone' ? (
+        // Phone (P6, 0.6.0): a column; "for {first name}" on its own line under the heading.
+        <header className="flex flex-col gap-1" data-part="order-card-header">
+          <h1
+            id={headingId}
+            tabIndex={-1}
+            className="text-display font-bold font-numeric text-text focus-ring-programmatic"
           >
-            {itemExtra?.(item)}
-          </ItemRow>
-        ))}
-      </List>
+            {headingInner}
+          </h1>
+          <p className="text-title font-regular leading-heading text-text" data-part="for-name">
+            {fill(phoneCopy['detail.for_name'], { 'first name': order.customerFirstName })}
+          </p>
+        </header>
+      ) : (
+        <header
+          className="flex flex-wrap items-center gap-x-3 gap-y-2"
+          data-part="order-card-header"
+        >
+          <HeadingTag
+            id={headingId}
+            className="text-display font-bold font-numeric text-text focus-ring-programmatic"
+          >
+            {headingInner}
+          </HeadingTag>
+          <span className="text-title font-semibold text-text">{order.customerFirstName}</span>
+          {cueTag}
+        </header>
+      )}
+      {status}
+      {startBy}
+      {items}
       {showMoney ? <Money order={order} audience={audience} /> : null}
       {refusal}
       {actions}
@@ -282,6 +354,11 @@ export interface BaristaActionsProps {
   onAction: (action: BaristaActionName) => void;
   /** Length of the Undo window for the countdown bar (server config; default 10 s, OQ 1). */
   undoWindowSeconds?: number;
+  /**
+   * `detail`: the side column of the T2 detail layout, where a button on its own takes the
+   * column's full width (as the T2 previews draw). Default `card` (board).
+   */
+  layout?: 'card' | 'detail';
 }
 
 /**
@@ -296,6 +373,7 @@ export function BaristaActions({
   pendingAction,
   onAction,
   undoWindowSeconds = defaultConfig.undoWindowMs / 1000,
+  layout = 'card',
 }: BaristaActionsProps) {
   const reasonId = useStableId('blocked');
   const n = order.orderNumber;
@@ -330,6 +408,15 @@ export function BaristaActions({
       : next === 'mark_ready'
         ? 'action.mark_ready'
         : 'action.mark_picked_up';
+  const controls = [
+    next && order.status !== 'cancelled',
+    order.flags.includes('running_late'),
+    hasChanges,
+    !!undoOpen,
+  ].filter(Boolean).length;
+  // T2: a button on its own (no reason beside it) takes the side column's full width.
+  const alone = layout === 'detail' && controls === 1 && !reason;
+
   const primary =
     next && !(order.status === 'cancelled') ? (
       <Button
@@ -338,6 +425,7 @@ export function BaristaActions({
         {...common(next)}
         blocked={disconnected || (next === 'mark_ready' && swapNeeded)}
         describedBy={reason ? reasonId : undefined}
+        fullWidth={alone}
       >
         {tabletCopy[primaryLabel]}
       </Button>
@@ -348,6 +436,7 @@ export function BaristaActions({
       variant="secondary"
       aria-label={fill(tabletCopy['action.add_time.a11y'], { n })}
       {...common('add_time')}
+      fullWidth={alone}
     >
       {tabletCopy['action.add_time']}
     </Button>
@@ -358,13 +447,15 @@ export function BaristaActions({
       variant="secondary"
       aria-label={fill(tabletCopy['action.acknowledge.a11y'], { n })}
       {...common('acknowledge')}
+      fullWidth={alone}
     >
       {tabletCopy['action.acknowledge']}
     </Button>
   ) : null;
 
   const undo = undoOpen ? (
-    <span className="flex items-center gap-3">
+    // Undo with its countdown: pushed to the inline start, opposite the primary.
+    <span className="me-auto flex items-center gap-3" data-part="undo">
       <Button
         variant="quiet"
         aria-label={fill(tabletCopy['action.undo.a11y'], {
@@ -380,26 +471,32 @@ export function BaristaActions({
   ) : null;
 
   if (!primary && !addTime && !gotIt && !undo) return null;
+  // Actions area layout (components.md §7, 0.6.0): one wrapping row aligned to the inline end:
+  // Undo, the blocked reason (beside the buttons, floor of six body-size units), "Got it",
+  // "Add 5 min", the primary.
   return (
     <div
-      className="flex flex-wrap items-center justify-between gap-target-gap"
+      className="flex flex-wrap items-center justify-end gap-target-gap"
       data-part="barista-actions"
+      data-layout={layout}
     >
-      <div className="flex items-center gap-target-gap">{undo}</div>
-      <div className="flex flex-wrap items-center justify-end gap-target-gap">
-        {/* Tablet: the one reason for the action area sits beside the controls (patterns.md §15). */}
-        {reason ? <BlockedReasonLine id={reasonId}>{reason}</BlockedReasonLine> : null}
-        {gotIt}
-        {addTime}
-        {primary}
-      </div>
+      {undo}
+      {/* Tablet: the one reason for the action area sits beside the controls (patterns.md §15). */}
+      {reason ? <BlockedReasonLine id={reasonId}>{reason}</BlockedReasonLine> : null}
+      {gotIt}
+      {addTime}
+      {primary}
     </div>
   );
 }
 
 function BlockedReasonLine({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <p id={id} className="text-body text-text-muted" data-part="blocked-reason">
+    <p
+      id={id}
+      className="blocked-reason-beside text-body text-text-muted"
+      data-part="blocked-reason"
+    >
       {children}
     </p>
   );

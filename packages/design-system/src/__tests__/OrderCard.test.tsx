@@ -40,7 +40,7 @@ describe('Order card (components.md §7)', () => {
     expect(article).toHaveTextContent('Regular, Oat milk');
     const money = article.querySelector('[data-part="money"]')!;
     expect(money).toHaveTextContent('Paid');
-    expect(money).toHaveTextContent('Total £10.80');
+    expect(money).toHaveTextContent('Total $10.80');
     expect(money).not.toHaveTextContent('Total refunded');
   });
 
@@ -58,7 +58,7 @@ describe('Order card (components.md §7)', () => {
     );
     const money = document.querySelector('[data-part="money"]')!;
     expect(money).toHaveTextContent('Refund in progress');
-    expect(money).toHaveTextContent('Total refunded £10.80');
+    expect(money).toHaveTextContent('Total refunded $10.80');
   });
 
   it('tablet board: the "Order {n}" heading is an underlined open link named "Order {n}"; money hidden', () => {
@@ -122,11 +122,60 @@ describe('Order card (components.md §7)', () => {
         connection="online"
       />,
     );
-    expect(document.querySelector('[data-part="start-by"]')).toHaveTextContent('Start by 10:50');
-    expect(screen.getByText('Pickup at 11:00')).toBeInTheDocument();
+    expect(document.querySelector('[data-part="start-by"]')).toHaveTextContent('Start by 10:50 AM');
+    expect(document.querySelector('[data-slot="pickup"]')).toHaveTextContent('Pickup at 11:00 AM');
+    expect(document.querySelector('[data-part="start-by"] [data-part="time"]')).toHaveClass(
+      'whitespace-nowrap',
+    );
   });
 
-  it('order detail (T2): h1 "Order {n}, {first name}", no open link', () => {
+  it('order detail (T2, 0.6.0): two columns, no heading inside, labeled by the page h1', () => {
+    renderWithProviders(
+      <>
+        <h1 id="t2-h">Order 42, Sam</h1>
+        <OrderCard
+          order={view(started())}
+          audience="barista"
+          header="detail"
+          headingId="t2-h"
+          now={+at(sec(20))}
+          connection="online"
+          showMoney
+          refusal={<div data-testid="refusal">refusal</div>}
+          actions={<button type="button">Mark ready</button>}
+          itemActions={(item) => <button type="button">Mark unavailable, {item.name}</button>}
+        />
+      </>,
+    );
+    const article = screen.getByRole('article', { name: 'Order 42, Sam' });
+    expect(within(article).queryByRole('heading')).toBeNull();
+    expect(within(article).queryByRole('link')).toBeNull();
+    expect(article).toHaveAttribute('data-layout', 'detail');
+    expect(article.className).toContain('flex-wrap');
+    expect(article.className).toContain('gap-6');
+    const main = article.querySelector('[data-part="detail-main"]')!;
+    const side = article.querySelector('[data-part="detail-side"]')!;
+    // Reading order: main column first, then side.
+    expect([...article.children]).toEqual([main, side]);
+    expect(main.className).toContain('detail-col-main');
+    expect(main.className).toContain('gap-5');
+    expect(side.className).toContain('detail-col-side');
+    expect(side.className).toContain('gap-5');
+    // Main: status, items with trailing actions. Side: money, refusal, actions.
+    expect(main.querySelector('[data-part="order-status"]')).toBeTruthy();
+    const row = main.querySelector('[data-part="item-row"]')!;
+    expect(row).toHaveAttribute('data-actions', 'trailing');
+    expect(within(row as HTMLElement).getByRole('button')).toHaveTextContent(
+      'Mark unavailable, Latte',
+    );
+    expect([...side.children].map((c) => c.getAttribute('data-part') ?? c.tagName)).toEqual([
+      'money',
+      'DIV',
+      'BUTTON',
+    ]);
+  });
+
+  it('order detail without a headingId is still named "Order {n}, {first name}"', () => {
     renderWithProviders(
       <OrderCard
         order={view(receivedOrder())}
@@ -134,11 +183,30 @@ describe('Order card (components.md §7)', () => {
         header="detail"
         now={now}
         connection="online"
-        showMoney
       />,
     );
-    expect(screen.getByRole('heading', { level: 1, name: 'Order 42, Sam' })).toBeInTheDocument();
-    expect(screen.queryByRole('link')).toBeNull();
+    expect(screen.getByRole('article', { name: 'Order 42, Sam' })).toBeInTheDocument();
+  });
+
+  it('phone header (0.6.0, M-1): a column; "for {first name}" on its own line at title size', () => {
+    renderWithProviders(
+      <OrderCard
+        order={toCustomerView(receivedOrder())}
+        audience="customer"
+        header="phone"
+        now={now}
+        connection="online"
+      />,
+    );
+    const h1 = screen.getByRole('heading', { level: 1, name: 'Order 42' });
+    expect(h1).toHaveAttribute('tabindex', '-1');
+    const header = h1.parentElement!;
+    expect(header.className).toContain('flex-col');
+    expect(header.className).toContain('gap-1');
+    const forName = header.querySelector('[data-part="for-name"]')!;
+    expect(forName).toHaveTextContent('for Sam');
+    expect(forName.className).toContain('text-title');
+    expect(forName.className).toContain('font-regular');
   });
 
   it('summary (T4): the whole card is one link with compact status and the finishing timestamp', () => {
@@ -160,8 +228,24 @@ describe('Order card (components.md §7)', () => {
     expect(links).toHaveLength(1);
     expect(links[0]).toHaveTextContent('Order 42');
     expect(links[0]).toHaveTextContent('Picked up');
-    expect(links[0]).toHaveTextContent('Picked up 10:05');
+    expect(links[0]).toHaveTextContent('Picked up 10:05 AM');
     expect(links[0]).not.toHaveTextContent('Ready around');
+    // Summary look (0.6.0, M3): display-size number, title-size name, gap-3, primary chevron last.
+    const a = links[0]!;
+    expect(a.className).toContain('gap-3');
+    expect(a.className).toContain('hover:bg-surface-sunken');
+    expect(within(a).getByText('Order 42').className).toContain('text-display');
+    expect(within(a).getByText('Order 42').className).toContain('font-numeric');
+    expect(within(a).getByText('Sam').className).toContain('text-title');
+    const chevron = a.lastElementChild!;
+    expect(chevron).toHaveAttribute('data-icon', 'chevron-right');
+    expect(chevron).toHaveAttribute('aria-hidden', 'true');
+    expect(chevron.getAttribute('class')).toContain('text-action-primary');
+    // The time value stays on one line; the line around it doesn't.
+    const time = a.querySelector('[data-part="summary-time"] [data-part="time"]')!;
+    expect(time).toHaveTextContent('10:05 AM');
+    expect(time.textContent).toBe('10:05\u202FAM');
+    expect(time.className).toContain('whitespace-nowrap');
   });
 
   it('has no axe violations (phone and board)', async () => {
@@ -221,10 +305,16 @@ describe('Barista actions (components.md §7 actions, patterns.md §7, §15)', (
     const undo = screen.getByRole('button', { name: 'Undo, Order 42, 7 seconds left' });
     expect(undo).toHaveAttribute('data-variant', 'quiet');
     expect(screen.getByRole('timer')).toHaveTextContent('7 s left');
+    // One wrapping row aligned to the end; Undo first, pushed to the inline start (0.6.0).
     const area = document.querySelector('[data-part="barista-actions"]')!;
-    const [left, right] = [...area.children];
-    expect(left).toContainElement(undo);
-    expect(right).toContainElement(screen.getByRole('button', { name: 'Mark ready, Order 42' }));
+    expect(area.className).toContain('flex-wrap');
+    expect(area.className).toContain('justify-end');
+    const first = area.firstElementChild!;
+    expect(first).toContainElement(undo);
+    expect(first.className).toContain('me-auto');
+    expect(area.lastElementChild).toBe(
+      screen.getByRole('button', { name: 'Mark ready, Order 42' }),
+    );
   });
 
   it('Undo goes when the window ends and when offline', () => {
@@ -277,6 +367,63 @@ describe('Barista actions (components.md §7 actions, patterns.md §7, §15)', (
     const b = screen.getByRole('button', { name: 'Mark ready, Order 42' });
     expect(b).toHaveAttribute('aria-disabled', 'true');
     expect(b).toHaveAccessibleDescription("Can't mark ready until Sam chooses a swap or refund.");
+    // Beside the button in the same row, taking the remaining width with a floor (0.6.0, M5).
+    const reason = document.querySelector('[data-part="blocked-reason"]')!;
+    expect(reason.parentElement).toBe(b.parentElement);
+    expect(reason.nextElementSibling).toBe(b);
+    expect(reason.className).toContain('blocked-reason-beside');
+  });
+
+  it('T2 side column (layout "detail"): a lone button is full width; with a reason it is not', () => {
+    const { rerender } = renderWithProviders(
+      <BaristaActions
+        order={view(started())}
+        now={+at(sec(20))}
+        connection="online"
+        onAction={() => {}}
+        layout="detail"
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Mark ready, Order 42' }).className).toContain(
+      'w-full',
+    );
+    // Undo still open: two controls, so not full width.
+    rerender(
+      <BaristaActions
+        order={view(started())}
+        now={+at(sec(3))}
+        connection="online"
+        onAction={() => {}}
+        layout="detail"
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Mark ready, Order 42' }).className).not.toContain(
+      'w-full',
+    );
+    rerender(
+      <BaristaActions
+        order={view(started())}
+        now={+at(sec(20))}
+        connection="offline"
+        onAction={() => {}}
+        layout="detail"
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Mark ready, Order 42' }).className).not.toContain(
+      'w-full',
+    );
+    // The board card never makes it full width.
+    rerender(
+      <BaristaActions
+        order={view(started())}
+        now={+at(sec(20))}
+        connection="online"
+        onAction={() => {}}
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Mark ready, Order 42' }).className).not.toContain(
+      'w-full',
+    );
   });
 
   it('Running late adds secondary "Add 5 min" named "Add 5 min, Order {n}"; changes add "Got it"', () => {

@@ -368,7 +368,7 @@
     },
     {
       "id": "toastie",
-      "name": "Cheese and ham toastie",
+      "name": "Grilled ham and cheese",
       "section": "Food",
       "basePrice": 550,
       "available": true,
@@ -401,7 +401,7 @@
     },
     "semi": {
       "id": "semi",
-      "name": "Semi-skimmed milk",
+      "name": "2% milk",
       "available": true
     },
     "oat": {
@@ -411,7 +411,7 @@
     },
     "soya": {
       "id": "soya",
-      "name": "Soya milk",
+      "name": "Soy milk",
       "available": true
     },
     "extra_shot": {

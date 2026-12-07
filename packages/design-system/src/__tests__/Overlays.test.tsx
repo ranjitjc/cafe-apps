@@ -22,7 +22,7 @@ function CancelFlow({
       </button>
       <Dialog
         open={open}
-        title="Cancel order 42? We'll refund £10.80."
+        title="Cancel order 42? We'll refund $10.80."
         variant="destructive"
         confirmLabel="Cancel order"
         dismissLabel="Keep order"
@@ -38,7 +38,7 @@ describe('Dialog, confirm (components.md §10)', () => {
   it('destructive confirm: focus to the dismiss button, labelled by its title, background inert', async () => {
     renderWithProviders(<CancelFlow />);
     await userEvent.click(screen.getByRole('button', { name: 'Cancel order' }));
-    const dialog = screen.getByRole('dialog', { name: "Cancel order 42? We'll refund £10.80." });
+    const dialog = screen.getByRole('dialog', { name: "Cancel order 42? We'll refund $10.80." });
     expect(dialog).toHaveAttribute('aria-modal', 'true');
     expect(screen.getByRole('button', { name: 'Keep order' })).toHaveFocus();
     expect(document.querySelector('[data-ds-live]')).not.toHaveAttribute('inert');
@@ -87,6 +87,30 @@ describe('Dialog, confirm (components.md §10)', () => {
     expect(onConfirm).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole('button', { name: 'Keep order' }));
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('inline layout (tablet T3): the blocked reason takes its own full line above the actions, at the end', () => {
+    renderWithProviders(
+      <Dialog
+        open
+        title="Mark Oat milk unavailable?"
+        variant="confirm"
+        confirmLabel="Mark unavailable"
+        dismissLabel="Keep available"
+        onConfirm={() => {}}
+        onDismiss={() => {}}
+        confirmBlockedReason="Can't be used while the tablet is offline."
+        layout="inline"
+      />,
+    );
+    const reason = screen.getByText("Can't be used while the tablet is offline.");
+    expect(reason).toHaveAttribute('data-part', 'blocked-reason');
+    expect(reason).toHaveClass('basis-full', 'text-end');
+    // First in the actions row, so it sits above the buttons.
+    expect(reason.parentElement!.firstElementChild).toBe(reason);
+    expect(screen.getByRole('button', { name: 'Mark unavailable' })).toHaveAccessibleDescription(
+      "Can't be used while the tablet is offline.",
+    );
   });
 
   it('confirming: confirm loading, dismiss blocked, Escape ignored; primary confirm gets focus on open', async () => {
@@ -195,7 +219,7 @@ function Announcer() {
       <button
         type="button"
         onClick={() => {
-          announce('Order 42, Cancelled, Cancelled by customer.');
+          announce('Order 42, Canceled, Canceled by customer.');
           announce('Order 43, Received.');
         }}
       >
@@ -221,7 +245,7 @@ describe('Live region (components.md §12)', () => {
     await userEvent.click(screen.getByRole('button', { name: 'batch' }));
     await act(() => new Promise((r) => setTimeout(r, 200)));
     expect(screen.getByTestId('live-polite')).toHaveTextContent(
-      'Order 42, Cancelled, Cancelled by customer. Order 43, Received.',
+      'Order 42, Canceled, Canceled by customer. Order 43, Received.',
     );
   });
 });

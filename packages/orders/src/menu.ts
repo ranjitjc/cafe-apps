@@ -1,4 +1,4 @@
-import type { ChosenOption, OrderItem, Pence } from './types.ts';
+import type { ChosenOption, OrderItem, Cents } from './types.ts';
 
 /**
  * The menu (glossary "menu"): menu items and their options. Availability is per menu item and
@@ -18,7 +18,7 @@ export interface OptionGroup {
   /** single = radio group (exactly one), multiple = checkboxes (any number). */
   kind: 'single' | 'multiple';
   /** Option ids in menu order, with the price each adds per unit in this group. */
-  choices: { optionId: string; price: Pence }[];
+  choices: { optionId: string; price: Cents }[];
   /** Single-choice default (every group has one, phone CoS Q2). */
   defaultOptionId: string | null;
 }
@@ -28,7 +28,7 @@ export interface MenuItem {
   name: string;
   /** Section heading on the phone menu, e.g. "Coffee". */
   section: string;
-  basePrice: Pence;
+  basePrice: Cents;
   available: boolean;
   optionGroups: OptionGroup[];
 }
@@ -94,7 +94,7 @@ export function itemMatchesTarget(
 }
 
 export type ResolveResult =
-  | { ok: true; options: ChosenOption[]; unitPrice: Pence }
+  | { ok: true; options: ChosenOption[]; unitPrice: Cents }
   | { ok: false; problem: 'unknown_menu_item' | 'unknown_option' | 'invalid_choice' };
 
 /**
@@ -123,7 +123,7 @@ export function resolveOptions(menu: Menu, menuItemId: string, optionIds: string
   return { ok: true, options, unitPrice };
 }
 
-/** First unavailable thing about a menu item with these options, for R3 and basket labels. */
+/** First unavailable thing about a menu item with these options, for R3 and cart labels. */
 export function firstUnavailable(
   menu: Menu,
   menuItemId: string,
@@ -143,7 +143,7 @@ export function firstUnavailable(
 }
 
 /** Lowest possible unit price, for "from {amount}" on the menu. */
-export function fromPrice(item: MenuItem): Pence {
+export function fromPrice(item: MenuItem): Cents {
   let price = item.basePrice;
   for (const g of item.optionGroups) {
     if (g.kind === 'single') {

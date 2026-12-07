@@ -33,15 +33,17 @@ describe('Order status: the one shared component (components.md §8)', () => {
     expect(container).toHaveTextContent("We've got your order. We'll start making it soon.");
     expect(container.querySelector('[data-slot="pickup"]')).toHaveTextContent('ASAP');
     expect(container.querySelector('[data-slot="ready-by"]')).toHaveTextContent(
-      'Ready around 10:10',
+      'Ready around 10:10 AM',
     );
-    expect(container.querySelector('[data-slot="timestamps"]')).toHaveTextContent('Placed 10:00');
+    expect(container.querySelector('[data-slot="timestamps"]')).toHaveTextContent(
+      'Placed 10:00 AM',
+    );
   });
 
   it('the same slots and words on the tablet; no description for the barista', () => {
     const { container } = r({ audience: 'barista' });
     expect(slots(container)).toEqual(['badge', 'pickup', 'ready-by', 'timestamps']);
-    expect(container).toHaveTextContent('Ready around 10:10');
+    expect(container).toHaveTextContent('Ready around 10:10 AM');
   });
 
   it('keys go in as snake case and show in markup that way', () => {
@@ -72,14 +74,14 @@ describe('Order status: the one shared component (components.md §8)', () => {
   it('slot 5 comes back after Undo of Mark ready (status being_made again)', () => {
     const { container } = r({ status: 'being_made' });
     expect(container.querySelector('[data-slot="ready-by"]')).toHaveTextContent(
-      'Ready around 10:10',
+      'Ready around 10:10 AM',
     );
   });
 
   it('time-added line REPLACES "Ready around" on ASAP orders (one ready-by line only)', () => {
     const { container } = r({ timeAdded: true, readyBy: '2026-12-05T10:15:00.000Z' });
     const line = container.querySelector('[data-slot="ready-by"]')!;
-    expect(line).toHaveTextContent('Now ready around 10:15.');
+    expect(line).toHaveTextContent('Now ready around 10:15 AM.');
     expect(container).not.toHaveTextContent('Ready around 10:15Now');
     expect(container.querySelectorAll('[data-slot="ready-by"]')).toHaveLength(1);
   });
@@ -87,17 +89,17 @@ describe('Order status: the one shared component (components.md §8)', () => {
   it('scheduled: pickup "Pickup at {time}", no separate ready-by unless time added (then under it)', () => {
     const scheduled = { kind: 'scheduled', time: '2026-12-05T11:30:00.000Z' } as const;
     const { container, rerender } = r({ pickup: scheduled, readyBy: scheduled.time });
-    expect(container.querySelector('[data-slot="pickup"]')).toHaveTextContent('Pickup at 11:30');
+    expect(container.querySelector('[data-slot="pickup"]')).toHaveTextContent('Pickup at 11:30 AM');
     expect(container.querySelector('[data-slot="ready-by"]')).toBeNull();
     expect(container).toHaveTextContent(
-      "We've got your order for 11:30. We'll have it ready then.",
+      "We've got your order for 11:30 AM. We'll have it ready then.",
     );
     rerender(
       <OrderStatus {...base} pickup={scheduled} readyBy="2026-12-05T11:35:00.000Z" timeAdded />,
     );
-    expect(container.querySelector('[data-slot="pickup"]')).toHaveTextContent('Pickup at 11:30');
+    expect(container.querySelector('[data-slot="pickup"]')).toHaveTextContent('Pickup at 11:30 AM');
     expect(container.querySelector('[data-slot="ready-by"]')).toHaveTextContent(
-      'Now ready around 11:35.',
+      'Now ready around 11:35 AM.',
     );
   });
 
@@ -107,7 +109,7 @@ describe('Order status: the one shared component (components.md §8)', () => {
     expect(flags).toHaveTextContent("Running late. We're working on it.");
     expect(flags.querySelector('[data-flag="running_late"]')).toHaveTextContent('Running late.');
     expect(container.querySelector('[data-slot="ready-by"]')).toHaveTextContent(
-      'Ready around 09:55',
+      'Ready around 9:55 AM',
     );
   });
 
@@ -243,26 +245,26 @@ describe('Order status: the one shared component (components.md §8)', () => {
     expect(container.querySelector('[data-slot="notices"]')).toBeNull();
   });
 
-  it('Cancelled: status, then reason label for the audience, then the description with Total refunded', () => {
+  it('Canceled: status, then reason label for the audience, then the description with Total refunded', () => {
     const { container, rerender } = r({
       status: 'cancelled',
       cancellationReason: 'customer',
       timestamps: { placedAt: T, cancelledAt: '2026-12-05T10:02:00.000Z' },
     });
     expect(slots(container)).toEqual(['badge', 'reason', 'description', 'pickup', 'timestamps']);
-    expect(container.querySelector('[data-slot="reason"]')).toHaveTextContent('Cancelled by you');
+    expect(container.querySelector('[data-slot="reason"]')).toHaveTextContent('Canceled by you');
     expect(container.querySelector('[data-slot="description"]')).toHaveTextContent(
-      "You cancelled this order. We've refunded £10.80.",
+      "You canceled this order. We've refunded $10.80.",
     );
     rerender(
       <OrderStatus {...base} audience="barista" status="cancelled" cancellationReason="customer" />,
     );
     expect(container.querySelector('[data-slot="reason"]')).toHaveTextContent(
-      'Cancelled by customer',
+      'Canceled by customer',
     );
   });
 
-  it('Cancelled during swap or refund: flag and notices dropped (P6-22, OC-44)', () => {
+  it('Canceled during swap or refund: flag and notices dropped (P6-22, OC-44)', () => {
     const { container } = r({
       status: 'cancelled',
       cancellationReason: 'customer',
@@ -283,18 +285,29 @@ describe('Order status: the one shared component (components.md §8)', () => {
     const { container, rerender } = r({ status: 'picked_up', timestamps });
     const ts = container.querySelector('[data-slot="timestamps"]')!;
     expect([...ts.children].map((c) => c.textContent)).toEqual([
-      'Placed 10:00',
-      'Ready 10:06',
-      'Picked up 10:09',
+      'Placed 10:00\u202FAM',
+      'Ready 10:06\u202FAM',
+      'Picked up 10:09\u202FAM',
     ]);
     expect(ts.textContent).not.toContain('·');
+    // Each time value stays whole; the timestamp items and the row still wrap (0.5.0).
+    for (const item of ts.children) {
+      expect(item.querySelector('[data-part="time"]')).toHaveClass('whitespace-nowrap');
+      expect(item.className).not.toContain('whitespace-nowrap');
+    }
+    expect(ts.className).toContain('flex-wrap');
     expect(ts.className).toContain('gap-3');
     rerender(
       <OrderStatus {...base} audience="barista" status="picked_up" timestamps={timestamps} />,
     );
     expect(
       [...container.querySelector('[data-slot="timestamps"]')!.children].map((c) => c.textContent),
-    ).toEqual(['Placed 10:00', 'Started 10:01', 'Ready 10:06', 'Picked up 10:09']);
+    ).toEqual([
+      'Placed 10:00\u202FAM',
+      'Started 10:01\u202FAM',
+      'Ready 10:06\u202FAM',
+      'Picked up 10:09\u202FAM',
+    ]);
   });
 
   it('compact variant: slots 1, 2 and 6 only, with the customer swap summary', () => {

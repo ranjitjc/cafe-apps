@@ -1,12 +1,16 @@
 /**
  * Every word both apps show, keyed exactly as the UX copy decks key them. Copied word for word;
  * never rephrase here. Sources:
- *   - contract: docs/ux/order-ahead/order-contract.md, revision 4, §2.3, §2.4, §3, §5, §6
- *   - phone:    docs/ux/order-ahead-phone/flow.md (rev 2026-12-05b) §5.1 locked, §5.2 new,
- *               §5.4 screen-reader announcements
- *   - tablet:   docs/ux/order-ahead-tablet/flow.md (rev 2026-12-05b) §4.1, §4.2, §4.3
+ *   - contract: docs/ux/order-ahead/order-contract.md, revision 5 (US English, 12-hour times),
+ *               §2.3, §2.4, §3, §5, §6
+ *   - phone:    docs/ux/order-ahead-phone/flow.md (copy rev 2026-12-07c; announcements rev
+ *               2026-12-07e) §5.1 locked, §5.2 new, §5.4 screen-reader announcements, §5.5 page titles
+ *   - tablet:   docs/ux/order-ahead-tablet/flow.md (copy rev 2026-12-07c; focus rules rev
+ *               2026-12-07e) §4.1, §4.2, §4.3, §4.5, §2.15
  * Keys ending in `.a11y` (and the `common.back.*` names) are the accessible names the decks give
  * in their Notes column, also word for word. Placeholders keep the decks' names, e.g. {first name}.
+ * Keys keep their original names where only the text changed in revision 5 (`basket.*`,
+ * `status.cancelled`, `checkout.back_to_basket`): the text is US English ("cart", "Canceled").
  */
 import type {
   Audience,
@@ -29,9 +33,9 @@ export const phoneCopy = {
   'status.ready.desc': 'Your order is ready. Pick it up at the counter.',
   'status.picked_up': 'Picked up',
   'status.picked_up.desc': "You've picked up this order. Enjoy!",
-  'status.cancelled': 'Cancelled',
-  'reason.customer': 'Cancelled by you',
-  'reason.customer.desc': "You cancelled this order. We've refunded {amount}.",
+  'status.cancelled': 'Canceled',
+  'reason.customer': 'Canceled by you',
+  'reason.customer.desc': "You canceled this order. We've refunded {amount}.",
   'reason.all_items_unavailable': 'All items unavailable',
   'reason.all_items_unavailable.desc':
     "Sorry, nothing in this order was available. We've refunded {amount}.",
@@ -60,8 +64,8 @@ export const phoneCopy = {
   'action.keep_order': 'Keep order',
   'cancel.confirm': "Cancel order {n}? We'll refund {amount}.",
   'cancel.too_late':
-    "We've already started making your order, so it can't be cancelled now. If you need help, talk to us at the counter.",
-  'conflict.system_cancelled': 'This order was cancelled before your change went through.',
+    "We've already started making your order, so it can't be canceled now. If you need help, talk to us at the counter.",
+  'conflict.system_cancelled': 'This order was canceled before your change went through.',
   'swap.success': "Thanks, we'll make {new item} instead.",
   'refund.item_success': "We've refunded {amount} for {item}.",
   'refund.window_ended': "We didn't hear back, so we've refunded {amount} for {item}.",
@@ -71,28 +75,28 @@ export const phoneCopy = {
   'checkout.failed':
     "Your payment didn't go through. You haven't been charged. Check your details and try again.",
   'checkout.try_again': 'Try again',
-  'checkout.back_to_basket': 'Back to basket',
+  'checkout.back_to_basket': 'Back to cart',
   'checkout.connection_dropped':
-    "We couldn't send your order because the connection dropped. You haven't been charged. Your basket is saved. Please try again.",
+    "We couldn't send your order because the connection dropped. You haven't been charged. Your cart is saved. Please try again.",
   'refusal.r1_closed':
-    "We're closed. Ordering ahead opens at {time}. You haven't been charged. Your basket is saved.",
+    "We're closed. Ordering ahead opens at {time}. You haven't been charged. Your cart is saved.",
   'refusal.r2_paused':
-    "Ordering ahead is paused right now. You haven't been charged. Your basket is saved. Please try again in a few minutes.",
+    "Ordering ahead is paused right now. You haven't been charged. Your cart is saved. Please try again in a few minutes.",
   'refusal.r3_item':
-    "Sorry, {menu item} isn't available any more. You haven't been charged. Remove it or change it, then try again.",
+    "Sorry, {menu item} isn't available anymore. You haven't been charged. Remove it or change it, then try again.",
   'refusal.r3_option':
-    "Sorry, {option} isn't available any more. You haven't been charged. Remove it or change it, then try again.",
+    "Sorry, {option} isn't available anymore. You haven't been charged. Remove it or change it, then try again.",
   'refusal.r4_pickup':
-    "{time} isn't available any more. Choose another pickup time. You haven't been charged.",
+    "{time} isn't available anymore. Choose another pickup time. You haven't been charged.",
   'ordering.closed': "We're closed. Ordering ahead opens at {time}.",
   'ordering.paused':
-    'Ordering ahead is paused right now. Your basket is saved. Please try again in a few minutes.',
+    'Ordering ahead is paused right now. Your cart is saved. Please try again in a few minutes.',
   'ordering.resumed': 'Ordering ahead is back on. You can place your order now.',
   'conn.first_load_offline': "Can't load your order. You're offline.",
   'conn.offline': "You're offline. Last updated {time}.",
   'conn.reconnecting': 'Reconnecting…',
   'conn.server_unreachable': "We can't take orders right now. Please try again in a few minutes.",
-  'conn.cancelled_while_offline': 'Order {n} was cancelled: {customer reason label}.',
+  'conn.cancelled_while_offline': 'Order {n} was canceled: {customer reason label}.',
   'detail.order_number': 'Order {n}',
   'detail.for_name': 'for {first name}',
   'detail.asap': 'ASAP',
@@ -102,7 +106,7 @@ export const phoneCopy = {
   'detail.placed': 'Placed {time}',
   'detail.ready_at': 'Ready {time}',
   'detail.picked_up_at': 'Picked up {time}',
-  'detail.cancelled_at': 'Cancelled {time}',
+  'detail.cancelled_at': 'Canceled {time}',
   'detail.last_updated': 'Last updated {time}',
   'detail.item_line': '{quantity} x {menu item}',
   'detail.total': 'Total {amount}',
@@ -114,19 +118,19 @@ export const phoneCopy = {
   'push.ready': 'Order {n} is ready. Pick it up at the counter.',
   'push.item_unavailable': 'Sorry, {item} is unavailable. Choose a swap or a refund.',
   'push.window_ended': "We've refunded {amount} for {item}.",
-  'push.window_ended_last': 'Order {n} was cancelled: All items unavailable.',
+  'push.window_ended_last': 'Order {n} was canceled: All items unavailable.',
   'push.pickup_overdue': 'Order {n} is waiting at the counter.',
-  'push.closing_sweep': 'Order {n} was cancelled: {customer reason label}.',
+  'push.closing_sweep': 'Order {n} was canceled: {customer reason label}.',
 
   // §5.2 New screen copy
   'menu.heading': 'Menu',
   'menu.loading': 'Loading the menu…',
   'menu.from_price': 'from {amount}',
-  'menu.basket_button': 'Basket ({count})',
-  'menu.basket_button.empty': 'Basket',
-  'menu.basket_button.a11y_one': 'Basket, 1 item',
-  'menu.basket_button.a11y_many': 'Basket, {count} items',
-  'menu.item_added': '{quantity} x {menu item} added to your basket.',
+  'menu.basket_button': 'Cart ({count})',
+  'menu.basket_button.empty': 'Cart',
+  'menu.basket_button.a11y_one': 'Cart, 1 item',
+  'menu.basket_button.a11y_many': 'Cart, {count} items',
+  'menu.item_added': '{quantity} x {menu item} added to your cart.',
   'menu.none_available': "Nothing's available to order right now. Please check back soon.",
   'menu.first_load_offline': "Can't load the menu. You're offline.",
   'common.try_again': 'Try again',
@@ -136,7 +140,7 @@ export const phoneCopy = {
   'common.close_message.a11y': 'Close message',
   'common.back': 'Back',
   'common.back.to_menu': 'Back to menu',
-  'common.back.to_basket': 'Back to basket',
+  'common.back.to_basket': 'Back to cart',
   'common.back.to_swaps': 'Back to swaps',
   'common.back.to_pickup_time': 'Back to pickup time',
   'common.back.to_order': 'Back to Order {n}',
@@ -149,12 +153,12 @@ export const phoneCopy = {
   'item.option_moved':
     "{unavailable option} isn't available right now, so we've chosen {new option} instead.",
   'item.group_none': "Sorry, there's no {option group} available right now.",
-  'item.add': 'Add to basket',
+  'item.add': 'Add to cart',
   'item.update': 'Update item',
   'item.now_unavailable': "Sorry, {menu item} isn't available right now.",
   'blocked.qty_max': 'You can order up to 10 of each item.',
   'blocked.qty_min': 'The lowest quantity is 1.',
-  'blocked.qty_min_edit': 'The lowest quantity is 1. To take it out, remove it from your basket.',
+  'blocked.qty_min_edit': 'The lowest quantity is 1. To take it out, remove it from your cart.',
   'swap.heading_mode': 'Swap for {menu item}',
   'swap.quantity': '{quantity} x, the same as your order',
   'swap.difference': "We'll refund the difference of {amount}.",
@@ -171,23 +175,23 @@ export const phoneCopy = {
   'countdown.summary': 'Choose within {m} min',
   'countdown.offline': "You're offline, so this time may be out of date.",
   'countdown.offline_ended': "Time's up. We'll show what happened when you're back online.",
-  'basket.heading': 'Your basket',
+  'basket.heading': 'Your cart',
   'basket.change': 'Change',
   'basket.change.a11y': 'Change {menu item}',
   'basket.remove': 'Remove',
   'basket.remove.a11y': 'Remove {menu item}',
-  'basket.removed': '{menu item} removed from your basket.',
-  'basket.empty_title': 'Your basket is empty.',
+  'basket.removed': '{menu item} removed from your cart.',
+  'basket.empty_title': 'Your cart is empty.',
   'basket.empty_body': 'Add something from the menu to get started.',
   'basket.option_unavailable': "{option} isn't available right now.",
-  'blocked.basket_unavailable': 'Remove or change the items marked Unavailable to carry on.',
+  'blocked.basket_unavailable': 'Remove or change the items marked Unavailable to continue.',
   'basket.continue': 'Choose pickup time',
   'pickup.heading': 'When will you pick up?',
   'pickup.time_label': 'Pickup time',
   'pickup.continue': 'Continue',
   'pickup.choose': 'Choose a pickup time.',
   'blocked.pickup_none_left': 'There are no later pickup times left today.',
-  'pickup.no_longer_valid': "{time} isn't available any more. Choose another pickup time.",
+  'pickup.no_longer_valid': "{time} isn't available anymore. Choose another pickup time.",
   'pay.heading': 'Check and pay',
   'pay.name_label': 'Your first name',
   'pay.name_hint': "We'll call this name at the counter.",
@@ -209,8 +213,22 @@ export const phoneCopy = {
   'blocked.order_offline.swap_refund': "You can swap or refund once you're back online.",
   'blocked.order_offline.cancel': "You can cancel once you're back online.",
   'blocked.cancel_offline': "You can cancel once you're back online.",
-  'cancel.in_progress': 'Cancelling…',
+  'cancel.in_progress': 'Canceling…',
   'refund.in_progress': 'Refunding…',
+  // §5.2 refusals with no copy until 2026-12-07c (P3-11, P3-11a, P6-27 to P6-29; build gap G-3).
+  // Checkout refused as `invalid`: refusal.invalid when the phone's menu check (cartLineProblems)
+  // marks at least one cart item, else refusal.invalid_unknown. Customer action refused as
+  // `invalid` / `failed` / `not_found`: action.not_applied / action.failed / action.order_not_found
+  // (customerActionRefusalKey below picks the key). All urgent (focus).
+  'refusal.invalid':
+    "Sorry, something in your cart doesn't match our menu anymore. You haven't been charged. Remove it or change it, then try again.",
+  'refusal.invalid_unknown':
+    "Sorry, we couldn't place your order. You haven't been charged. Your cart is saved. Please try again. If it happens again, talk to us at the counter.",
+  'action.not_applied': "Sorry, your change didn't go through. Here's your order as it is now.",
+  'action.failed':
+    "Sorry, something went wrong on our side and your change didn't go through. Please try again.",
+  'action.order_not_found':
+    "Sorry, we can't find this order, so your change didn't go through. If you need help, talk to us at the counter.",
   'notify.offer': 'Get a notification when your order is ready.',
   'notify.turn_on': 'Turn on notifications',
   'notify.not_now': 'Not now',
@@ -237,7 +255,7 @@ export const phoneCopy = {
   'title.menu': 'Menu',
   'title.item': '{menu item}',
   'title.item_swap': 'Swap for {menu item}',
-  'title.basket': 'Your basket',
+  'title.basket': 'Your cart',
   'title.pickup': 'Pickup time',
   'title.pay': 'Check and pay',
   'title.order': 'Order {n}',
@@ -247,14 +265,14 @@ export const phoneCopy = {
   // §5.4.1 Screen-reader announcements (rev 2026-12-05a). Priority and usage rules:
   // phoneAnnouncements and ANNOUNCEMENT_RULES below.
   'a11y.status': 'Order {n}, {status}.',
-  'a11y.cancelled': 'Order {n}, Cancelled, {customer reason label}.',
+  'a11y.cancelled': 'Order {n}, Canceled, {customer reason label}.',
   'a11y.unavailable': 'Order {n}, {status}, Swap or refund needed. Unavailable: {item}.',
   'a11y.running_late': 'Order {n}, {status}, Running late.',
   'a11y.time_added': 'Order {n}, {status}. Now ready around {time}.',
   'a11y.pickup_overdue': 'Order {n}, Ready. Your order is waiting at the counter.',
   'a11y.payment': 'Order {n}, {payment state}.',
   'a11y.back_online': 'Back online.',
-  'a11y.basket_unavailable': '{menu item} in your basket is unavailable.',
+  'a11y.basket_unavailable': '{menu item} in your cart is unavailable.',
 } as const;
 
 /** Counter tablet copy deck (tablet flow §4.1, §4.2, §4.3). */
@@ -264,7 +282,7 @@ export const tabletCopy = {
   'status.being_made': 'Being made',
   'status.ready': 'Ready',
   'status.picked_up': 'Picked up',
-  'status.cancelled': 'Cancelled',
+  'status.cancelled': 'Canceled',
   'group.later_today': 'Later today',
   'screen.finished_today': 'Finished today',
   'screen.menu': 'Menu',
@@ -286,7 +304,7 @@ export const tabletCopy = {
   'action.add_time.a11y': 'Add 5 min, Order {n}',
   'action.acknowledge': 'Got it',
   'action.acknowledge.a11y': 'Got it, Order {n}',
-  'reason.customer.barista': 'Cancelled by customer',
+  'reason.customer.barista': 'Canceled by customer',
   'reason.all_items_unavailable': 'All items unavailable',
   'reason.not_made_before_closing': 'Not made before closing',
   'reason.not_picked_up': 'Not picked up',
@@ -309,7 +327,7 @@ export const tabletCopy = {
   'ts.started': 'Started {time}',
   'ts.ready': 'Ready {time}',
   'ts.picked_up': 'Picked up {time}',
-  'ts.cancelled': 'Cancelled {time}',
+  'ts.cancelled': 'Canceled {time}',
   'pay.paid': 'Paid',
   'pay.partly_refunded': 'Partly refunded',
   'pay.refunded': 'Refunded',
@@ -402,7 +420,7 @@ export const tabletCopy = {
   'a11y.start_by': 'Order {n} for {first name}, Received. Start by {time}.',
   'a11y.status': 'Order {n}, {status}.',
   'a11y.undo_open': 'Order {n}, {status}. Undo for 10 seconds.',
-  'a11y.cancelled': 'Order {n} for {first name}, Cancelled, {barista reason label}.',
+  'a11y.cancelled': 'Order {n} for {first name}, Canceled, {barista reason label}.',
   'a11y.swapped': 'Order {n}, {status}. Swapped: {new item}. Swapped from {old item}.',
   'a11y.item_refunded': 'Order {n}, {status}. Item refunded: {item}.',
   'a11y.unavailable': 'Order {n}, {status}, Swap or refund needed.',
@@ -455,7 +473,50 @@ export function baristaRefusalLines(
 }
 
 /* ---------------------------------------------------------------------------------------- */
-/* Phone screen-reader announcements (phone flow §5.4, rev 2026-12-05a)                       */
+/* Phone: refusals with copy since 2026-12-07c (phone flow 4.9a, P3-11, P3-11a)               */
+/* ---------------------------------------------------------------------------------------- */
+
+/**
+ * The phone's message key for a customer action (cancel, swap, refund) refused as `invalid`,
+ * `failed` or `not_found` (P6-27 to P6-29), or null for any other refusal (those have their own
+ * rows: P6-C5, P6-18, P6-26; `duplicate` shows nothing extra).
+ *
+ * `failed` carries no order, so the phone fetches the order first (P6-28, U14) and then:
+ *  - if the fetched order shows the change was made: show that change's usual result instead
+ *    and don't call this;
+ *  - else pass `stillOffered`: whether the fetched order still offers the same action. true:
+ *    `action.failed` ("Please try again"); false: `action.not_applied`.
+ */
+export function customerActionRefusalKey(
+  refusal: { kind: string },
+  after?: { stillOffered: boolean },
+): 'action.not_applied' | 'action.failed' | 'action.order_not_found' | null {
+  switch (refusal.kind) {
+    case 'invalid':
+      return 'action.not_applied';
+    case 'failed':
+      if (!after) throw new Error('failed: fetch the order first, then pass { stillOffered }');
+      return after.stillOffered ? 'action.failed' : 'action.not_applied';
+    case 'not_found':
+      return 'action.order_not_found';
+    default:
+      return null;
+  }
+}
+
+/**
+ * Checkout refused as `invalid` (P3-11, P3-11a): `refusal.invalid` when the phone's own menu
+ * check (`cartLineProblems` with its current menu) marks at least one cart item, else
+ * `refusal.invalid_unknown`. Never names an item.
+ */
+export function checkoutInvalidKey(
+  markedLines: number,
+): 'refusal.invalid' | 'refusal.invalid_unknown' {
+  return markedLines > 0 ? 'refusal.invalid' : 'refusal.invalid_unknown';
+}
+
+/* ---------------------------------------------------------------------------------------- */
+/* Phone screen-reader announcements (phone flow §5.4, rev 2026-12-05a, modes 2026-12-07d)    */
 /* ---------------------------------------------------------------------------------------- */
 
 /** `polite` waits; `assertive` (urgent) interrupts what is being read (§5.4 rule 4). */
@@ -471,10 +532,23 @@ export interface PhoneAnnouncement {
    */
   assertiveWhen?: 'status_ready';
   /**
-   * `focus`: focus moves to the message (phone flow §6 item 6), so the focus reads it and it is
-   * NOT also sent to a live region (§5.4 rule 3). Listed so the app knows its priority.
+   * Polite for one use (§5.4 rule 5, 2026-12-07d): `a11y.cancelled` sent as the follow-on after
+   * the focused system-cancellation message (P6-26, P6-C6, P2-12): only after focus has moved
+   * to the message, and through the polite region.
+   */
+  politeWhen?: 'follow_on_after_focus';
+  /**
+   * `focus`: focus moves to the message (phone flow §6 item 6) and focus does the announcing:
+   * the message has no live role and nothing is sent to a live region (§5.4 rule 3, 2026-12-07d;
+   * DS 0.6.2 components.md §9 "How a banner is announced"). Listed so the app knows its mode.
    */
   delivery: 'live_region' | 'focus';
+  /**
+   * Decided when the message appears (2026-12-07d): `refund.window_ended` is a polite live
+   * announcement, but takes focus (delivery `focus`) when it closes a swap picker or swap mode
+   * (P6-S4, P2-10). Never both. Use announcementDelivery().
+   */
+  focusWhen?: 'closes_swap';
   /** State IDs from §5.4, for tracing. */
   when: string;
 }
@@ -495,8 +569,9 @@ export const phoneAnnouncements: readonly PhoneAnnouncement[] = [
   {
     key: 'a11y.cancelled',
     priority: 'assertive',
+    politeWhen: 'follow_on_after_focus',
     delivery: 'live_region',
-    when: 'P6-22, P6-23, P6-24, P6-25; after the focused message on P6-26 and P6-C6. Not P6-N4',
+    when: 'P6-22 to P6-25 (urgent); polite after focus moved to the P6-26 / P6-C6 / P2-12 message. Not P6-N4',
   },
   {
     key: 'a11y.unavailable',
@@ -523,7 +598,7 @@ export const phoneAnnouncements: readonly PhoneAnnouncement[] = [
     key: 'a11y.basket_unavailable',
     priority: 'polite',
     delivery: 'live_region',
-    when: 'P3-4, P5-11a; once per basket item that becomes unavailable',
+    when: 'P3-4, P5-11a; once per cart item that becomes unavailable',
   },
   // 5.4.2
   {
@@ -537,10 +612,16 @@ export const phoneAnnouncements: readonly PhoneAnnouncement[] = [
     key: 'conflict.system_cancelled',
     priority: 'assertive',
     delivery: 'focus',
-    when: 'P6-26, P6-C6, P2-12; then a11y.cancelled',
+    when: 'P6-26, P6-C6, P2-12; then a11y.cancelled, polite, after focus has moved (rule 5)',
   },
   { key: 'conn.cancelled_while_offline', priority: 'assertive', delivery: 'focus', when: 'P6-N4' },
   { key: 'checkout.failed', priority: 'assertive', delivery: 'focus', when: 'P5-12' },
+  {
+    key: 'checkout.connection_dropped',
+    priority: 'assertive',
+    delivery: 'focus',
+    when: 'P3-7, also from P5-15 (2026-12-07d)',
+  },
   {
     key: 'refusal.r1_closed',
     priority: 'assertive',
@@ -571,10 +652,52 @@ export const phoneAnnouncements: readonly PhoneAnnouncement[] = [
     delivery: 'focus',
     when: 'P3-8, P3-9, P3-10, P4-6',
   },
-  { key: 'swap.success', priority: 'polite', delivery: 'live_region', when: 'P6-14' },
-  { key: 'refund.item_success', priority: 'polite', delivery: 'live_region', when: 'P6-16' },
-  { key: 'refund.window_ended', priority: 'polite', delivery: 'live_region', when: 'P6-17' },
-  { key: 'refund.already', priority: 'polite', delivery: 'live_region', when: 'P6-18' },
+  {
+    key: 'refusal.invalid',
+    priority: 'assertive',
+    delivery: 'focus',
+    when: 'P3-11 (2026-12-07c)',
+  },
+  {
+    key: 'refusal.invalid_unknown',
+    priority: 'assertive',
+    delivery: 'focus',
+    when: 'P3-11a (2026-12-07c)',
+  },
+  {
+    key: 'action.not_applied',
+    priority: 'assertive',
+    delivery: 'focus',
+    when: 'P6-27, P6-28 (c); also from P6-C9 or P2-13 (2026-12-07c)',
+  },
+  {
+    key: 'action.failed',
+    priority: 'assertive',
+    delivery: 'focus',
+    when: 'P6-28 (b); also from P6-C9 or P2-13 (2026-12-07c)',
+  },
+  {
+    key: 'action.order_not_found',
+    priority: 'assertive',
+    delivery: 'focus',
+    when: 'P6-29; also from P6-C9 or P2-13 (2026-12-07c)',
+  },
+  // 2026-12-07e: urgent (focus) on every route (the control that sent the request goes away).
+  { key: 'swap.success', priority: 'assertive', delivery: 'focus', when: 'P6-14' },
+  { key: 'refund.item_success', priority: 'assertive', delivery: 'focus', when: 'P6-16' },
+  {
+    key: 'refund.window_ended',
+    priority: 'polite',
+    delivery: 'live_region',
+    focusWhen: 'closes_swap',
+    when: 'P6-17; takes focus instead when it closes a swap picker or swap mode (P6-S4, P2-10)',
+  },
+  {
+    key: 'refund.already',
+    priority: 'assertive',
+    delivery: 'focus',
+    when: 'P6-18, from "Refund this item" or closing a swap picker or swap mode (2026-12-07d)',
+  },
   {
     key: 'conn.offline',
     priority: 'polite',
@@ -606,15 +729,17 @@ export const phoneAnnouncements: readonly PhoneAnnouncement[] = [
 ];
 
 /**
- * The four usage rules of §5.4, word for word (the strings test checks them against the flow).
- * Also from §5.4: inline field errors (P4-3, P5-2, P5-13a) are never live-region announcements;
- * focus moves to the field and its error is read as the field's description.
+ * The five usage rules of §5.4 (rev 2026-12-07d), word for word (the strings test checks them
+ * against the flow). Also from §5.4: inline field errors (P4-3, P5-2, P5-13a) are never
+ * live-region announcements; focus moves to the field and its error is read as the field's
+ * description.
  */
 export const ANNOUNCEMENT_RULES = [
   'Announce only a change that happens while the screen is open. Nothing is announced when a screen first loads, or when it refreshes after reconnecting, unless the state changed meanwhile (then announce that change once).',
   'One announcement per change. When a status change and a flag come together (for example B4 back into Being made with Running late), use only the flag key, which already contains the status.',
-  "When focus moves to a message (section 6, item 6), the focus reads it. Don't also send it to a live region.",
-  "Urgent interrupts what's being read (assertive). Polite waits (polite).",
+  'When focus moves to a message (section 6, item 6), focus does the announcing (Design System 0.6.2, components.md §9, "How a banner is announced"). The message has no live role (no `role="alert"`, no `role="status"`) and nothing for it is sent to either live region; moving focus to it reads it once, in full. These are marked "Urgent (focus)" below: "Urgent" says the customer hears it straight away, because focus moves at once; it does not mean the assertive live region. (2026-12-07d.)',
+  'Urgent (without "focus") interrupts what\'s being read (the assertive live region). Polite waits (the polite live region).',
+  'Follow-on announcements wait for focus. Where a live-region announcement follows a focused message (only `a11y.cancelled` after the system-cancellation message, P6-26), send it only after focus has moved to the message, and through the polite region, so it queues behind the message instead of cutting it off. Never send a follow-on as urgent: an assertive announcement can interrupt the focused message on TalkBack and JAWS. (2026-12-07d, DS 0.6.2 Q1.)',
 ] as const;
 
 const announcementByKey = new Map(phoneAnnouncements.map((a) => [a.key, a]));
@@ -624,15 +749,34 @@ export function phoneAnnouncement(key: PhoneCopyKey): PhoneAnnouncement | undefi
   return announcementByKey.get(key);
 }
 
-/** Priority for one use of a key (`a11y.status` is assertive only for Ready). */
+/**
+ * Priority for one use of a key: `a11y.status` is assertive only for Ready; `a11y.cancelled` is
+ * polite when it follows the focused system-cancellation message (§5.4 rule 5).
+ */
 export function announcementPriority(
   key: PhoneCopyKey,
-  context: { status?: OrderStatus } = {},
+  context: { status?: OrderStatus; followOnAfterFocus?: boolean } = {},
 ): AnnouncementPriority {
   const a = announcementByKey.get(key);
   if (!a) throw new Error(`${key} is not a phone announcement (phone flow §5.4)`);
   if (a.assertiveWhen === 'status_ready' && context.status === 'ready') return 'assertive';
+  if (a.politeWhen === 'follow_on_after_focus' && context.followOnAfterFocus) return 'polite';
   return a.priority;
+}
+
+/**
+ * How one use of a key is announced, decided when the message appears (2026-12-07d): `focus`
+ * (focus moves to the message, which has no live role) or `live_region`.
+ * `refund.window_ended` takes focus only when it closes a swap picker or swap mode.
+ */
+export function announcementDelivery(
+  key: PhoneCopyKey,
+  context: { closesSwap?: boolean } = {},
+): PhoneAnnouncement['delivery'] {
+  const a = announcementByKey.get(key);
+  if (!a) throw new Error(`${key} is not a phone announcement (phone flow §5.4)`);
+  if (a.focusWhen === 'closes_swap' && context.closesSwap) return 'focus';
+  return a.delivery;
 }
 
 /**
@@ -696,7 +840,7 @@ export function customerDescription(args: {
   amount?: string;
 }): string {
   if (args.status === 'cancelled') {
-    if (!args.reason) throw new Error('Cancelled needs a reason');
+    if (!args.reason) throw new Error('Canceled needs a reason');
     const t = phoneCopy[`reason.${args.reason}.desc`];
     return t.includes('{amount}') ? fill(t, { amount: args.amount ?? '' }) : t;
   }

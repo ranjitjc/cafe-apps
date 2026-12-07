@@ -63,15 +63,18 @@ export type Audience = 'customer' | 'barista';
 /** ISO 8601 timestamp in UTC, e.g. "2026-12-05T10:15:00.000Z". Shown in cafe local time (A8). */
 export type Iso = string;
 
-/** Money in minor units (pence). One currency, the cafe's (A9). */
-export type Pence = number;
+/** Money in minor units (cents). One currency, the cafe's: US dollars (A9, confirmed 2026-12-07). */
+export type Cents = number;
+
+/** @deprecated Use `Cents` (the cafe's currency is US dollars, A9). Kept so the apps still compile until stage B renames it. */
+export type Pence = Cents;
 
 export interface ChosenOption {
   optionId: string;
   groupId: string;
   name: string;
   /** Price added per unit by this option. */
-  price: Pence;
+  price: Cents;
 }
 
 export interface SwappedFrom {
@@ -91,7 +94,7 @@ export interface OrderItem {
   /** 1 to 10 (§3). Kept by a swap. */
   quantity: number;
   /** Unit price paid, net of any swap price difference already refunded for this item (§5.1). */
-  unitPricePaid: Pence;
+  unitPricePaid: Cents;
   state: ItemState;
   /** Set once the item has ever been swapped; stays for the order's life (§2.4). */
   swappedFrom: SwappedFrom | null;
@@ -148,11 +151,11 @@ export interface Order {
   startBy: Iso | null;
   status: OrderStatus;
   cancellationReason: CancellationReason | null;
-  /** The status the order had when it was cancelled (keeps its place on the tablet board). */
+  /** The status the order had when it was canceled (keeps its place on the tablet board). */
   cancelledFromStatus: OrderStatus | null;
-  totalPaid: Pence;
+  totalPaid: Cents;
   /** Includes refunds still in progress (Phase 4 clarification, §3). */
-  totalRefunded: Pence;
+  totalRefunded: Cents;
   /** True from a refund being issued until it is confirmed (S7). */
   refundInProgress: boolean;
   placedAt: Iso;

@@ -1,12 +1,14 @@
 /**
  * Checkout (contract §2.1 checkout states, §5.6, §5.7). An order exists only once payment
  * succeeds (ground rule 6). The server checks R1 to R4 in order, then the G1 guard, BEFORE
- * taking any payment, and reports the first check that fails; none of them charges.
+ * taking any payment, and reports the first check that fails; none of them charges. A cart it
+ * can't price against the current menu (or an empty cart) is refused as `invalid`, also before
+ * payment (contract §5.6 Phase 5 clarification, 2026-12-07; phone P3-11, P3-11a).
  */
 import type { OrdersConfig } from './config.ts';
-import { firstUnavailable, resolveOptions, type Menu } from './menu.ts';
+import { firstUnavailable, resolveOptions, type Menu, type ResolveResult } from './menu.ts';
 import { atClockTime, ms, toIso, zonedParts } from './time.ts';
-import type { ChosenOption, Iso, Order, OrderItem, Pence, Pickup } from './types.ts';
+import type { ChosenOption, Iso, Order, OrderItem, Cents, Pickup } from './types.ts';
 
 export interface BasketLine {
   menuItemId: string;
@@ -29,7 +31,7 @@ export type CheckoutRefusal =
       code: 'R3';
       /** The first affected item or option (named in the message). */
       first: { kind: 'menu_item' | 'option'; name: string };
-      /** Every affected basket line, by index (all are marked "Unavailable"). */
+      /** Every affected cart line, by index (all are marked "Unavailable"). */
       lineIndexes: number[];
     }
   | { code: 'R4'; time: Iso }
@@ -40,8 +42,16 @@ export type CheckoutRefusal =
         | { field: 'quantity'; lineIndex: number; problem: 'too_low' | 'too_high' }
       )[];
     }
-  /** Malformed request the phone never sends (empty basket, unknown ids). No customer copy. */
-  | { code: 'invalid'; detail: string };
+  /**
+   * The cart can't be priced against the current menu (contract §5.6 Phase 5 clarification):
+   * empty, or a line whose menu item or option is no longer on the menu, or whose choices the
+   * menu item no longer accepts. Checked before payment; never charged. The phone runs the same
+   * check (`cartLineProblems`) on its cart with its current menu and marks the failing lines
+   * "Unavailable" (P3-11, `refusal.invalid`), or shows `refusal.invalid_unknown` (P3-11a) when
+   * none fail. `lineIndexes` lists every failing line (empty for an empty cart); `detail` is for
+   * logs only, never for customer copy.
+   */
+  | { code: 'invalid'; detail: string; lineIndexes?: number[] };
 
 export interface OrderingState {
   /** Inside ordering hours (OQ 15): from opening until 30 min before closing. */
@@ -105,16 +115,45 @@ export function isValidPickupTime(time: Iso, now: Date, config: OrdersConfig): b
   return p.minute % config.pickupStepMinutes === 0 && t % 60_000 === 0;
 }
 
+export type CartLineProblem = Extract<ResolveResult, { ok: false }>['problem'];
+
+/**
+ * The shared menu check for one cart line (phone P3-4 and P3-11, server checkout `invalid`):
+ * null when the line can be priced against `menu` (availability aside, which is R3 / P3-4),
+ * else why not. `unknown_menu_item` means the menu item itself is gone, so the phone offers only
+ * "Remove" for it (P3-11).
+ */
+export function cartLineProblem(
+  menu: Menu,
+  line: Pick<BasketLine, 'menuItemId' | 'optionIds'>,
+): CartLineProblem | null {
+  const r = resolveOptions(menu, line.menuItemId, line.optionIds);
+  return r.ok ? null : r.problem;
+}
+
+/** Every cart line that fails the menu check, in cart order. */
+export function cartLineProblems(
+  menu: Menu,
+  lines: readonly Pick<BasketLine, 'menuItemId' | 'optionIds'>[],
+): { lineIndex: number; problem: CartLineProblem }[] {
+  const out: { lineIndex: number; problem: CartLineProblem }[] = [];
+  lines.forEach((line, lineIndex) => {
+    const problem = cartLineProblem(menu, line);
+    if (problem) out.push({ lineIndex, problem });
+  });
+  return out;
+}
+
 export interface PricedLine {
   menuItemId: string;
   name: string;
   options: ChosenOption[];
   quantity: number;
-  unitPrice: Pence;
+  unitPrice: Cents;
 }
 
 export type CheckoutCheck =
-  { ok: true; lines: PricedLine[]; total: Pence } | { ok: false; refusal: CheckoutRefusal };
+  { ok: true; lines: PricedLine[]; total: Cents } | { ok: false; refusal: CheckoutRefusal };
 
 /** R1, R2, R3, R4, then G1 (contract §5.6 table, in that order). */
 export function checkCheckout(
@@ -123,21 +162,29 @@ export function checkCheckout(
 ): CheckoutCheck {
   const { now, config, menu } = ctx;
   if (req.lines.length === 0)
-    return { ok: false, refusal: { code: 'invalid', detail: 'empty basket' } };
+    return { ok: false, refusal: { code: 'invalid', detail: 'empty cart', lineIndexes: [] } };
   const state = orderingState(now, config, ctx.paused);
   if (!state.open) return { ok: false, refusal: { code: 'R1', opensAt: state.opensAt } };
   if (state.paused) return { ok: false, refusal: { code: 'R2' } };
+
+  // A cart that no longer matches the menu can't be priced: refused before payment (§5.6).
+  const mismatched = cartLineProblems(menu, req.lines);
+  if (mismatched.length)
+    return {
+      ok: false,
+      refusal: {
+        code: 'invalid',
+        detail: mismatched.map((p) => `line ${p.lineIndex}: ${p.problem}`).join('; '),
+        lineIndexes: mismatched.map((p) => p.lineIndex),
+      },
+    };
 
   const priced: PricedLine[] = [];
   const affected: number[] = [];
   let first: { kind: 'menu_item' | 'option'; name: string } | null = null;
   for (const [index, line] of req.lines.entries()) {
     const resolved = resolveOptions(menu, line.menuItemId, line.optionIds);
-    if (!resolved.ok)
-      return {
-        ok: false,
-        refusal: { code: 'invalid', detail: `line ${index}: ${resolved.problem}` },
-      };
+    if (!resolved.ok) throw new Error('unreachable: checked by cartLineProblems');
     const unavailable = firstUnavailable(menu, line.menuItemId, line.optionIds);
     if (unavailable) {
       affected.push(index);
@@ -202,7 +249,7 @@ export function createOrder(args: {
   id: string;
   orderNumber: number;
   request: CheckoutRequest;
-  priced: { lines: PricedLine[]; total: Pence };
+  priced: { lines: PricedLine[]; total: Cents };
   now: Date;
   /** Orders currently Received or Being made (A2). */
   activeOrders: number;

@@ -12,8 +12,8 @@ import { expectNoAxeViolations } from '../test-utils/index.ts';
 
 const milk: ChoiceOption[] = [
   { value: 'whole', label: 'Whole milk' },
-  { value: 'oat', label: 'Oat milk', secondary: '+£0.40' },
-  { value: 'soya', label: 'Soya milk', secondary: '+£0.40', unavailable: true },
+  { value: 'oat', label: 'Oat milk', secondary: '+$0.40' },
+  { value: 'soya', label: 'Soy milk', secondary: '+$0.40', unavailable: true },
 ];
 
 function Milk() {
@@ -30,14 +30,14 @@ describe('Option chooser (components.md §3)', () => {
     expect(whole).toBeChecked();
     await userEvent.click(screen.getByText('Oat milk'));
     expect(oat).toBeChecked();
-    expect(oat).toHaveAccessibleDescription('+£0.40');
+    expect(oat).toHaveAccessibleDescription('+$0.40');
     expect(oat.closest('label')).toHaveAttribute('data-state', 'selected');
     oat.focus();
     await userEvent.keyboard('{ArrowUp}');
     expect(whole).toBeChecked();
   });
 
-  it('radio dot: half the indicator (size-radio-dot), centred, --color-selected-border, shown when selected (0.3.2)', () => {
+  it('radio dot: half the indicator (size-radio-dot), centered, --color-selected-border, shown when selected (0.3.2)', () => {
     render(<Milk />);
     const row = screen.getByRole('radio', { name: 'Whole milk' }).closest('label')!;
     const dot = row.querySelector('[data-part="radio-dot"]')!;
@@ -53,7 +53,7 @@ describe('Option chooser (components.md §3)', () => {
 
   it('unavailable option: shown with the tag, disabled, named "{option}, unavailable"', () => {
     render(<Milk />);
-    const soya = screen.getByRole('radio', { name: 'Soya milk, unavailable' });
+    const soya = screen.getByRole('radio', { name: 'Soy milk, unavailable' });
     expect(soya).toBeDisabled();
     expect(soya.closest('label')).toHaveAttribute('data-state', 'cant-be-chosen');
     expect(soya.closest('label')).toHaveTextContent('Unavailable');
@@ -70,7 +70,7 @@ describe('Option chooser (components.md §3)', () => {
           {
             value: 'shot',
             label: 'Extra shot',
-            secondary: '+£0.60',
+            secondary: '+$0.60',
             blockedReason: 'Costs more than your original item',
           },
         ]}
@@ -78,7 +78,7 @@ describe('Option chooser (components.md §3)', () => {
     );
     const r = screen.getByRole('radio', { name: 'Extra shot' });
     expect(r).toBeDisabled();
-    expect(r).toHaveAccessibleDescription('+£0.60 Costs more than your original item');
+    expect(r).toHaveAccessibleDescription('+$0.60 Costs more than your original item');
   });
 
   it('P4-7: an option can be described by a reason elsewhere (the Closed banner)', () => {

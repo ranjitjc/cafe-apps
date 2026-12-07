@@ -22,7 +22,7 @@ export interface LoadingBlockProps {
   delayed?: boolean;
 }
 
-/** Block variant: centred spinner with visible text, for first loads and Checking payment. */
+/** Block variant: centered spinner with visible text, for first loads and Checking payment. */
 export function LoadingBlock({ label, delayed = true }: LoadingBlockProps) {
   const shown = useLoadingDelay(true);
   const visible = !delayed || shown;

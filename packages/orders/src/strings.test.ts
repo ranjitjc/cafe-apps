@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   ANNOUNCEMENT_RULES,
+  announcementDelivery,
   announcementPriority,
   baristaNextAction,
   customerDescription,
@@ -20,6 +21,8 @@ import {
   tabletCopy,
   tabletText,
   baristaRefusalLines,
+  checkoutInvalidKey,
+  customerActionRefusalKey,
 } from './strings.ts';
 import { CANCELLATION_REASONS, ORDER_STATUSES } from './types.ts';
 
@@ -56,8 +59,10 @@ describe('copy is word for word from the UX copy decks', () => {
 
   it('derived keys are assembled only from deck wording', () => {
     expect(phoneFlow).toContain('"Quantity {quantity}"');
-    expect(phoneFlow).toContain('Just "Basket" (visible and accessible name) when empty');
-    expect(phoneFlow).toContain('"Basket, {count} items" otherwise');
+    expect(phoneFlow).toContain('Just "Cart" (visible and accessible name) when empty');
+    expect(phoneFlow).toContain('"Cart, {count} items" otherwise');
+    expect(phoneFlow).toContain('Accessible name: "Cart, 1 item" when {count} is 1');
+    expect(phoneFlow).toContain('P2 edit mode, P4: "Back to cart"');
     expect(phoneFlow).toContain('"You can swap or refund once you\'re back online."');
     expect(phoneFlow).toContain('"You can cancel once you\'re back online."');
     expect(phoneFlow).toContain('P6-S: "Back to Order {n}"');
@@ -66,9 +71,48 @@ describe('copy is word for word from the UX copy decks', () => {
     );
   });
 
-  it('flows include rev 2026-12-05b (the revision this copy follows)', () => {
-    expect(phoneFlow).toContain('| Phase 5, 2026-12-05b |');
-    expect(tabletFlow).toContain('| Phase 5, 2026-12-05b |');
+  it('flows include rev 2026-12-07c and the contract is revision 5 (the revisions this copy follows)', () => {
+    // Later behavior-only revisions (no copy change) may follow; the copy is from 2026-12-07c.
+    expect(phoneFlow).toContain('| Phase 5, 2026-12-07c |');
+    expect(tabletFlow).toContain('| Phase 5, 2026-12-07c |');
+    // Behavior-only revisions this code also follows: phone announcements (P6-14 and P6-16 take
+    // focus) and tablet focus rules 2 and 5.
+    expect(phoneFlow).toContain('| Phase 5, 2026-12-07e |');
+    expect(tabletFlow).toContain('| Phase 5, 2026-12-07e |');
+    expect(contract).toMatch(/^\*\*Status:\*\* Revision 5 /m);
+  });
+
+  it("every key with its own deck row has that row's Text word for word (strict, not just 'somewhere in the file')", () => {
+    const phoneRows = deckTextRows(phoneFlow);
+    const tabletRows = deckTextRows(tabletFlow);
+    // Rows whose Text cell adds an example or holds two forms (built from the row, see strings.ts).
+    const phoneNotExact = new Set(['detail.item_line']);
+    const tabletNotExact = new Set(['a11y.back_online']);
+    let compared = 0;
+    for (const [key, text] of Object.entries(phoneCopy)) {
+      const row = phoneRows.get(key);
+      if (row === undefined || phoneNotExact.has(key)) continue;
+      expect(text, `phone ${key}`).toBe(row);
+      compared++;
+    }
+    for (const [key, text] of Object.entries(tabletCopy)) {
+      const row = tabletRows.get(key);
+      if (row === undefined || tabletNotExact.has(key)) continue;
+      expect(text, `tablet ${key}`).toBe(row);
+      compared++;
+    }
+    expect(compared).toBeGreaterThan(300);
+    // Every deck key is in code (none forgotten, e.g. the five 2026-12-07c keys).
+    for (const key of phoneRows.keys())
+      expect(phoneCopy, `phone deck key ${key}`).toHaveProperty([key]);
+    for (const key of tabletRows.keys())
+      expect(tabletCopy, `tablet deck key ${key}`).toHaveProperty([key]);
+  });
+
+  it('US English (contract revision 5): no old spellings in shown text', () => {
+    for (const text of [...Object.values(phoneCopy), ...Object.values(tabletCopy)]) {
+      expect(text).not.toMatch(/Cancell|cancell|[Bb]asket|any more|carry on|£/);
+    }
   });
 
   it('tablet page titles are the deck rows word for word (tablet §4.5, rev 2026-12-05c)', () => {
@@ -104,7 +148,7 @@ describe('copy is word for word from the UX copy decks', () => {
       ['title.menu', 'Menu'],
       ['title.item', '{menu item}'],
       ['title.item_swap', 'Swap for {menu item}'],
-      ['title.basket', 'Your basket'],
+      ['title.basket', 'Your cart'],
       ['title.pickup', 'Pickup time'],
       ['title.pay', 'Check and pay'],
       ['title.order', 'Order {n}'],
@@ -113,7 +157,9 @@ describe('copy is word for word from the UX copy decks', () => {
     ];
     for (const [key, text] of rows) {
       expect(phoneCopy[key as keyof typeof phoneCopy]).toBe(text);
-      expect(phoneFlow).toMatch(new RegExp(`\\| ${key.replace('.', '\\.')} \\| ${text.replace(/[{}]/g, '\\$&')} \\|`));
+      expect(phoneFlow).toMatch(
+        new RegExp(`\\| ${key.replace('.', '\\.')} \\| ${text.replace(/[{}]/g, '\\$&')} \\|`),
+      );
     }
     expect(
       phoneText('title.format', {
@@ -137,9 +183,10 @@ describe('labels by key', () => {
     for (const s of ORDER_STATUSES) expect(statusLabel(s)).toBe(tabletCopy[`status.${s}`]);
   });
 
-  it('"Cancelled by you" only for the customer, "Cancelled by customer" only for the barista', () => {
-    expect(reasonLabel('customer', 'customer')).toBe('Cancelled by you');
-    expect(reasonLabel('customer', 'barista')).toBe('Cancelled by customer');
+  it('"Canceled by you" only for the customer, "Canceled by customer" only for the barista', () => {
+    expect(statusLabel('cancelled')).toBe('Canceled');
+    expect(reasonLabel('customer', 'customer')).toBe('Canceled by you');
+    expect(reasonLabel('customer', 'barista')).toBe('Canceled by customer');
     expect(reasonLabel('not_picked_up', 'barista')).toBe('Not picked up');
   });
 
@@ -153,8 +200,8 @@ describe('labels by key', () => {
     expect(customerDescription({ status: 'being_made', scheduledTime: '11:30' })).toBe(
       'Your order is being made now.',
     );
-    expect(customerDescription({ status: 'cancelled', reason: 'customer', amount: '£10.80' })).toBe(
-      "You cancelled this order. We've refunded £10.80.",
+    expect(customerDescription({ status: 'cancelled', reason: 'customer', amount: '$10.80' })).toBe(
+      "You canceled this order. We've refunded $10.80.",
     );
     expect(customerDescription({ status: 'cancelled', reason: 'not_picked_up' })).toBe(
       "This order wasn't picked up before closing. If you need help, talk to us at the counter.",
@@ -200,7 +247,34 @@ function tableRows(doc: string, heading: string): string[][] {
         .split('|')
         .slice(1, -1)
         .map((c) => c.trim()),
-    );
+    )
+    .map(([key, ...rest]) => [key!.replace(/ \(\d{4}-\d{2}-\d{2}\w?\)$/, ''), ...rest]);
+}
+
+/**
+ * key -> Text cell, from every copy-deck table that has a "Key" and a "Text" column (phone 5.1,
+ * 5.2, 5.4.1, 5.5.1; tablet 4.1, 4.2, 4.3, 4.5). The first row for a key wins.
+ */
+function deckTextRows(doc: string): Map<string, string> {
+  const out = new Map<string, string>();
+  let textCol = -1;
+  for (const line of doc.split('\n')) {
+    if (!line.startsWith('|')) {
+      textCol = -1;
+      continue;
+    }
+    const cells = line
+      .split('|')
+      .slice(1, -1)
+      .map((c) => c.trim());
+    if (cells[0] === 'Key') {
+      textCol = cells.indexOf('Text');
+      continue;
+    }
+    if (textCol < 0 || cells[0]!.startsWith('---')) continue;
+    if (!out.has(cells[0]!)) out.set(cells[0]!, cells[textCol]!);
+  }
+  return out;
 }
 
 describe('phone screen-reader announcements (phone flow §5.4, rev 2026-12-05a)', () => {
@@ -233,11 +307,28 @@ describe('phone screen-reader announcements (phone flow §5.4, rev 2026-12-05a)'
     for (const a of phoneAnnouncements) {
       const p = deck.get(a.key)!;
       expect(p.startsWith('Urgent') ? 'assertive' : 'polite', a.key).toBe(a.priority);
-      expect(a.delivery === 'focus', a.key).toBe(p.includes('(focus)'));
+      if (a.focusWhen) {
+        // Mode decided when the message appears (2026-12-07d): polite live, or focus.
+        expect(p, a.key).toMatch(/^Polite when .*Urgent \(focus\) when/);
+        expect(a.delivery).toBe('live_region');
+      } else {
+        expect(a.delivery === 'focus', a.key).toBe(p.includes('(focus)'));
+      }
+      if (a.politeWhen) expect(p, a.key).toMatch(/\*\*polite\*\* after/);
       expect(a.key in phoneCopy).toBe(true);
     }
     // a11y.status: polite, urgent for Ready (ready confirmed only).
     expect(deck.get('a11y.status')).toBe('Polite; **urgent** for Ready');
+  });
+
+  it('modes decided per use (2026-12-07d): follow-on a11y.cancelled polite; refund.window_ended focus when it closes a swap', () => {
+    expect(announcementPriority('a11y.cancelled')).toBe('assertive');
+    expect(announcementPriority('a11y.cancelled', { followOnAfterFocus: true })).toBe('polite');
+    expect(announcementDelivery('refund.window_ended')).toBe('live_region');
+    expect(announcementDelivery('refund.window_ended', { closesSwap: true })).toBe('focus');
+    expect(announcementDelivery('refund.already')).toBe('focus');
+    expect(announcementDelivery('checkout.connection_dropped')).toBe('focus');
+    expect(() => announcementDelivery('status.ready')).toThrow(/not a phone announcement/);
   });
 
   it('priority per use: a11y.status is assertive only for Ready; unlisted keys are refused', () => {
@@ -249,9 +340,9 @@ describe('phone screen-reader announcements (phone flow §5.4, rev 2026-12-05a)'
     expect(() => announcementPriority('status.ready')).toThrow(/not a phone announcement/);
   });
 
-  it("the four usage rules are the deck's own words", () => {
+  it("the five usage rules are the deck's own words (rev 2026-12-07d)", () => {
     const plain = phoneFlow.replaceAll('**', '');
-    expect(ANNOUNCEMENT_RULES).toHaveLength(4);
+    expect(ANNOUNCEMENT_RULES).toHaveLength(5);
     for (const rule of ANNOUNCEMENT_RULES) expect(plain).toContain(rule);
   });
 
@@ -272,7 +363,7 @@ describe('phone screen-reader announcements (phone flow §5.4, rev 2026-12-05a)'
         n: 42,
         'customer reason label': reasonLabel('customer', 'customer'),
       }),
-    ).toBe('Order 42, Cancelled, Cancelled by you.');
+    ).toBe('Order 42, Canceled, Canceled by you.');
     expect(phoneText('a11y.unavailable', { n: 42, status: 'Being made', item: 'Latte' })).toBe(
       'Order 42, Being made, Swap or refund needed. Unavailable: Latte.',
     );
@@ -281,7 +372,7 @@ describe('phone screen-reader announcements (phone flow §5.4, rev 2026-12-05a)'
     );
     for (const example of [
       'Order 42, Being made.',
-      'Order 42, Cancelled, Cancelled by you.',
+      'Order 42, Canceled, Canceled by you.',
       'Order 42, Being made, Swap or refund needed. Unavailable: Latte.',
       'Order 42, Received, Running late.',
     ])
@@ -324,5 +415,44 @@ describe('tablet message strip for a refused action (tablet §2.15, OC-48)', () 
 
   it('a duplicate tap shows nothing (§5.7)', () => {
     expect(baristaRefusalLines({ kind: 'duplicate' }, order)).toBeNull();
+  });
+});
+
+describe('phone refusals with copy since 2026-12-07c (phone flow 4.9a, P3-11, P3-11a)', () => {
+  it('the five new keys are the deck rows, and each is urgent and focused', () => {
+    const keys = [
+      'refusal.invalid',
+      'refusal.invalid_unknown',
+      'action.not_applied',
+      'action.failed',
+      'action.order_not_found',
+    ] as const;
+    for (const key of keys) {
+      expect(phoneFlow).toMatch(
+        new RegExp(
+          `\\| ${key.replace('.', '\\.')} \\| [^|]+ \\| ${phoneCopy[key].replace(/[.?]/g, '\\$&')} \\|`,
+        ),
+      );
+      expect(phoneAnnouncement(key)).toMatchObject({ priority: 'assertive', delivery: 'focus' });
+    }
+  });
+
+  it('customer action: invalid, failed (after the fetch) and not_found pick P6-27 to P6-29', () => {
+    expect(customerActionRefusalKey({ kind: 'invalid' })).toBe('action.not_applied');
+    expect(customerActionRefusalKey({ kind: 'failed' }, { stillOffered: true })).toBe(
+      'action.failed',
+    );
+    expect(customerActionRefusalKey({ kind: 'failed' }, { stillOffered: false })).toBe(
+      'action.not_applied',
+    );
+    expect(() => customerActionRefusalKey({ kind: 'failed' })).toThrow(/fetch the order first/);
+    expect(customerActionRefusalKey({ kind: 'not_found' })).toBe('action.order_not_found');
+    for (const kind of ['duplicate', 'cancel_too_late', 'order_cancelled', 'already_refunded'])
+      expect(customerActionRefusalKey({ kind })).toBeNull();
+  });
+
+  it('checkout invalid: refusal.invalid when the menu check marks a line, else refusal.invalid_unknown', () => {
+    expect(checkoutInvalidKey(2)).toBe('refusal.invalid');
+    expect(checkoutInvalidKey(0)).toBe('refusal.invalid_unknown');
   });
 });

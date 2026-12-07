@@ -6,7 +6,7 @@
  * Test names start with the contract row they cover.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { baristaRefusalLines, type OrderView } from '@kirks/orders';
+import { baristaRefusalLines, cartLineProblems, type OrderView } from '@kirks/orders';
 import type { RunningServer } from './server.ts';
 import {
   advance,
@@ -343,7 +343,45 @@ describe('§4.2 customer actions -> what the barista sees', () => {
     expect(tablet.all('order_updated')).toHaveLength(0);
   });
 
-  it('C3 + S7 Cancel order: Cancelled by customer with full refund; stays for "Got it" on the tablet', async () => {
+  it('C2a invalid (§5.6 Phase 5 clarification): refused before payment, never charged; the phone can run the same check', async () => {
+    const lines = [
+      { menuItemId: 'latte', optionIds: ['regular', 'whole', 'gone_syrup'], quantity: 1 },
+      { menuItemId: 'tea', optionIds: [], quantity: 1 },
+      { menuItemId: 'gone_item', optionIds: [], quantity: 1 },
+    ];
+    const msg = checkoutMsg({ lines });
+    const r = await phone.request(msg);
+    expect(r).toEqual({
+      type: 'checkout_result',
+      requestId: msg.requestId,
+      checkoutKey: msg.checkoutKey,
+      outcome: {
+        kind: 'refused',
+        refusal: {
+          code: 'invalid',
+          detail: 'line 0: unknown_option; line 2: unknown_menu_item',
+          lineIndexes: [0, 2],
+        },
+      },
+    });
+    // The phone's own check with the menu the server sent it finds the same lines (P3-11).
+    expect(cartLineProblems(phone.menu!, lines).map((p) => p.lineIndex)).toEqual([0, 2]);
+    // Checking payment can end in this outcome too (contract §5.6).
+    const status = await phone.request({
+      type: 'checkout_status',
+      requestId: rid(),
+      checkoutKey: msg.checkoutKey,
+    });
+    expect(status).toMatchObject({ outcome: { kind: 'refused', refusal: { code: 'invalid' } } });
+    expect(server.payment.charges).toHaveLength(0);
+    expect(server.service.orderCount).toBe(0);
+    expect(tablet.all('order_updated')).toHaveLength(0);
+    // The next "Pay and place order" is a new attempt with a new key (§5.7) and goes through.
+    await placeOrder(phone, { lines: [lines[1]!] });
+    expect(server.payment.charges).toHaveLength(1);
+  });
+
+  it('C3 + S7 Cancel order: Canceled by customer with full refund; stays for "Got it" on the tablet', async () => {
     const { access, order } = await placeOrder(phone);
     expect(await phone.request(customer(access, { type: 'cancel' }))).toMatchObject({ ok: true });
     const v = await agree(server, phone, tablet, order.id);
@@ -809,7 +847,7 @@ describe('§5 shared exceptions', () => {
       await agree(server, phone, tablet, order.id);
     });
 
-    it('closing sweep first: a late Mark picked up is refused ("It\'s now Cancelled.")', async () => {
+    it('closing sweep first: a late Mark picked up is refused ("It\'s now Canceled.")', async () => {
       const { order } = await placeOrder(phone);
       await tablet.request(barista(order.id, 'start_making', 'received'));
       await tablet.request(barista(order.id, 'mark_ready', 'being_made'));

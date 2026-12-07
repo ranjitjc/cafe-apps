@@ -4,6 +4,7 @@
  * the schema migrates once.
  */
 import { DatabaseSync } from 'node:sqlite';
+import { cartLineProblems } from '@kirks/orders';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { RunningServer } from './server.ts';
 import { Store, SCHEMA_VERSION } from './store.ts';
@@ -129,6 +130,55 @@ describe('surviving a restart', () => {
       }),
     ).toMatchObject({ ok: true });
     expect(s2.service.order(cancelled.order.id)!.changesToCheck).toEqual([]);
+  });
+
+  it('U13: the menu changes under a saved cart across a restart: checkout refused as invalid, not charged', async () => {
+    const databasePath = tempDbPath();
+    const s1 = await start(databasePath);
+    const phone = track(await TestClient.connect(s1.url, 'customer'));
+    const cart = [
+      { menuItemId: 'latte', optionIds: ['regular', 'soya'], quantity: 1 },
+      { menuItemId: 'tea', optionIds: [], quantity: 1 },
+      { menuItemId: 'almond_croissant', optionIds: [], quantity: 1 },
+    ];
+    expect(cartLineProblems(phone.menu!, cart)).toEqual([]);
+    await phone.close();
+    await s1.stop();
+
+    // The owner edits the menu while the server is down: Soy milk and the croissant are gone.
+    const store = new Store(databasePath);
+    const menu = store.loadMenu()!;
+    store.saveMenu(
+      {
+        items: menu.items
+          .filter((i) => i.id !== 'almond_croissant')
+          .map((i) => ({
+            ...i,
+            optionGroups: i.optionGroups.map((g) => ({
+              ...g,
+              choices: g.choices.filter((c) => c.optionId !== 'soya'),
+            })),
+          })),
+        options: Object.fromEntries(Object.entries(menu.options).filter(([id]) => id !== 'soya')),
+      },
+      new Date(T0).toISOString(),
+    );
+    store.close();
+
+    const s2 = await start(databasePath);
+    const phone2 = track(await TestClient.connect(s2.url, 'customer'));
+    // The phone's check with the new snapshot menu marks the same lines the server refuses.
+    expect(cartLineProblems(phone2.menu!, cart)).toEqual([
+      // Its milk group no longer offers Soy milk, so the latte has no valid milk choice.
+      { lineIndex: 0, problem: 'invalid_choice' },
+      { lineIndex: 2, problem: 'unknown_menu_item' },
+    ]);
+    const r = await phone2.request(checkoutMsg({ lines: cart }));
+    expect(r).toMatchObject({
+      outcome: { kind: 'refused', refusal: { code: 'invalid', lineIndexes: [0, 2] } },
+    });
+    expect(s2.payment.charges).toHaveLength(0);
+    expect(s2.service.orderCount).toBe(0);
   });
 
   it('a repeated requestId and a repeated checkout key give the same answer after a restart', async () => {

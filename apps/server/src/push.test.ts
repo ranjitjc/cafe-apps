@@ -138,12 +138,12 @@ describe('push on', () => {
     await markUnavailable(tablet, { kind: 'option', optionId: 'oat' });
     expect(await sent()).toEqual(['Sorry, Latte is unavailable. Choose a swap or a refund.']);
     await advance(tablet, 5 * MIN);
-    expect((await sent()).at(-1)).toBe("We've refunded £7.60 for Latte.");
+    expect((await sent()).at(-1)).toBe("We've refunded $7.60 for Latte.");
     await markUnavailable(tablet, { kind: 'menu_item', menuItemId: 'almond_croissant' });
     await advance(tablet, 5 * MIN);
     expect((await sent()).slice(-2)).toEqual([
       'Sorry, Almond croissant is unavailable. Choose a swap or a refund.',
-      'Order 1 was cancelled: All items unavailable.',
+      'Order 1 was canceled: All items unavailable.',
     ]);
   });
 
@@ -219,8 +219,8 @@ describe('push on', () => {
     sendNotification.mockClear();
     await advance(tablet, 7 * 60 * MIN);
     const bodies = await sent();
-    expect(bodies).toContain('Order 1 was cancelled: Not made before closing.');
-    expect(bodies).toContain('Order 2 was cancelled: Not picked up.');
+    expect(bodies).toContain('Order 1 was canceled: Not made before closing.');
+    expect(bodies).toContain('Order 2 was canceled: Not picked up.');
     expect(bodies.filter((b) => b.startsWith('Order 2 is waiting'))).toHaveLength(0);
     void order;
   });

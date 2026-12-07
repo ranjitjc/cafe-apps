@@ -16,6 +16,7 @@ import {
   parseTokens,
   repoRoot,
   sourcePath,
+  zeroUtilities,
 } from '../scripts/token-pipeline.ts';
 import { DESIGN_SYSTEM_VERSION } from './version.ts';
 import { TOKENS_VERSION } from './tokens/tokens.ts';
@@ -58,7 +59,7 @@ describe('token pipeline (docs/design-system/tokens.css is the source)', () => {
   });
 });
 
-describe('design-system version (0.3.2)', () => {
+describe('design-system version (0.6.3)', () => {
   const semver = (v: string) => v.split('.').map(Number) as [number, number, number];
   const atLeast = (a: string, b: string) => {
     const [x, y] = [semver(a), semver(b)];
@@ -72,7 +73,7 @@ describe('design-system version (0.3.2)', () => {
       version: string;
     };
     expect(pkg.version).toBe(DESIGN_SYSTEM_VERSION);
-    expect(DESIGN_SYSTEM_VERSION).toBe('0.3.2');
+    expect(DESIGN_SYSTEM_VERSION).toBe('0.6.3');
     // The changelog has a row for the version built from.
     expect(readme).toContain(`| ${DESIGN_SYSTEM_VERSION} |`);
     // The docs may move ahead of the code (a later version not built yet), never the reverse.
@@ -166,6 +167,39 @@ describe('Tailwind default theme is off; every utility resolves to a token', () 
     expect(findViolations(css)).toEqual([]);
     // Other viewport units are still raw values.
     expect(findViolations(await buildUtilities(['min-h-screen'])).length).toBeGreaterThan(0);
+  });
+
+  it('0.6.0 zero: unitless 0 for offsets and for margin, padding and gap resets, and nothing else', async () => {
+    const names = zeroUtilities.map((z) => z.name);
+    for (const n of [
+      'top-0',
+      'right-0',
+      'bottom-0',
+      'left-0',
+      'start-0',
+      'end-0',
+      'inset-0',
+      'inset-x-0',
+      'inset-y-0',
+      'm-0',
+      'p-0',
+      'px-0',
+      'gap-0',
+    ])
+      expect(names).toContain(n);
+    const css = await buildUtilities(names);
+    expect(css).toContain('top: 0');
+    expect(css).toContain('inset-inline-start: 0');
+    expect(css).toContain('inset: 0');
+    expect(css).toContain('inset-inline: 0');
+    expect(css).toContain('padding-inline: 0');
+    expect(css).toContain('gap: 0');
+    // Every zero utility compiles, and the token-only check accepts it.
+    for (const n of names) expect(css).toContain(`.${n} {`);
+    expect(findViolations(css)).toEqual([]);
+    // Only 0: other raw offsets still fail, and token steps still resolve to the spacing tokens.
+    expect(findViolations(await buildUtilities(['top-[1px]'])).length).toBeGreaterThan(0);
+    expect(await buildUtilities(['top-1'])).toContain('top: var(--space-1)');
   });
 
   it('every hand-written utility is token-only', async () => {

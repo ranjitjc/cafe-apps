@@ -194,8 +194,14 @@ export function Dialog({
           </div>
         ) : (
           <div className="flex flex-wrap items-center justify-end gap-target-gap">
+            {/* In a dialog the blocked reason takes its own full line above the actions, at the
+                inline end (components.md §7 "Actions area layout", 0.6.0; T3 preview). */}
             {blocked ? (
-              <p id={reasonId} className="text-body text-text-muted">
+              <p
+                id={reasonId}
+                className="basis-full text-end text-body text-text-muted"
+                data-part="blocked-reason"
+              >
                 {confirmBlockedReason}
               </p>
             ) : null}

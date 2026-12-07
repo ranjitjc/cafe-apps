@@ -3,6 +3,10 @@ import type { z } from 'zod';
 import { toBaristaView, toCustomerView } from './derive.ts';
 import { applyBarista } from './machine.ts';
 import {
+  CUSTOMER_ACTION_REFUSAL_KINDS,
+  isCustomerActionRefusal,
+  isCustomerChangeNotApplied,
+  isTimeZone,
   PROTOCOL_VERSION,
   parseClientMessage,
   parseServerMessage,
@@ -46,6 +50,100 @@ describe('sync protocol schemas', () => {
       events: r.events,
     });
     expect(update.ok).toBe(true);
+  });
+
+  describe('snapshot timeZone (Phase 5, 2026-12-07: optional, protocol 1 unchanged)', () => {
+    const snap = (extra: Record<string, unknown>) =>
+      parseServerMessage({
+        type: 'snapshot',
+        protocol: PROTOCOL_VERSION,
+        seq: 0,
+        serverTime: T0.toISOString(),
+        orders: [],
+        menu: testMenu(),
+        ordering: {
+          open: true,
+          paused: false,
+          opensAt: T0.toISOString(),
+          orderingEndsAt: T0.toISOString(),
+          closesAt: T0.toISOString(),
+        },
+        pushPublicKey: null,
+        devTools: false,
+        ...extra,
+      });
+
+    it('carries the cafe time zone when the server sends it', () => {
+      const r = snap({ timeZone: 'America/New_York' });
+      expect(r.ok && r.message.type === 'snapshot' && r.message.timeZone).toBe('America/New_York');
+    });
+
+    it('is optional, so an older server stays valid on protocol 1', () => {
+      const r = snap({});
+      expect(r.ok).toBe(true);
+      expect(r.ok && r.message.type === 'snapshot' && r.message.timeZone).toBeUndefined();
+      expect(PROTOCOL_VERSION).toBe(1);
+    });
+
+    it('refuses a value Intl does not know', () => {
+      expect(snap({ timeZone: 'Mars/Olympus_Mons' }).ok).toBe(false);
+      expect(snap({ timeZone: '' }).ok).toBe(false);
+      expect(isTimeZone('UTC')).toBe(true);
+      expect(isTimeZone('Europe/London')).toBe(true);
+      expect(isTimeZone('nope')).toBe(false);
+    });
+  });
+
+  describe('refusals typed for the phone (build notes §9.3; phone flow 4.9a)', () => {
+    const result = (refusal: unknown) =>
+      parseServerMessage({ type: 'result', requestId: 'r1', ok: false, refusal });
+
+    it('invalid, failed and not_found parse, and are the "change didn\'t go through" kinds', () => {
+      for (const refusal of [
+        { kind: 'invalid', detail: 'swap target unavailable' },
+        { kind: 'failed', detail: 'server error' },
+        { kind: 'not_found' },
+      ]) {
+        const r = result(refusal);
+        expect(r.ok).toBe(true);
+        if (!r.ok || r.message.type !== 'result' || r.message.ok)
+          throw new Error('expected a refusal');
+        expect(isCustomerActionRefusal(r.message.refusal)).toBe(true);
+        expect(isCustomerChangeNotApplied(r.message.refusal)).toBe(true);
+      }
+    });
+
+    it('barista-only refusals are not customer-action refusals', () => {
+      expect(isCustomerActionRefusal({ kind: 'conflict', status: 'ready' })).toBe(false);
+      expect(isCustomerActionRefusal({ kind: 'undo_too_late', status: 'ready' })).toBe(false);
+      expect(isCustomerChangeNotApplied({ kind: 'cancel_too_late', status: 'being_made' })).toBe(
+        false,
+      );
+      expect(CUSTOMER_ACTION_REFUSAL_KINDS).toEqual([
+        'duplicate',
+        'cancel_too_late',
+        'order_cancelled',
+        'already_refunded',
+        'invalid',
+        'failed',
+        'not_found',
+      ]);
+    });
+
+    it('checkout invalid may carry lineIndexes (optional, additive)', () => {
+      const parse = (refusal: unknown) =>
+        parseServerMessage({
+          type: 'checkout_result',
+          requestId: 'r1',
+          checkoutKey: 'k1',
+          outcome: { kind: 'refused', refusal },
+        }).ok;
+      expect(parse({ code: 'invalid', detail: 'line 0: unknown_option', lineIndexes: [0] })).toBe(
+        true,
+      );
+      expect(parse({ code: 'invalid', detail: 'empty cart' })).toBe(true);
+      expect(parse({ code: 'invalid', detail: 'x', lineIndexes: [-1] })).toBe(false);
+    });
   });
 
   it('customer views never carry tablet-only data', () => {

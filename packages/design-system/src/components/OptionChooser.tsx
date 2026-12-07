@@ -13,7 +13,7 @@ import { ItemStateTag } from './Tags.tsx';
 export interface ChoiceOption {
   value: string;
   label: string;
-  /** Secondary text, e.g. a price difference "+£0.40". */
+  /** Secondary text, e.g. a price difference "+$0.40". */
   secondary?: string;
   /** Unavailable option (P2-2): shown with the `unavailable` tag, can't be chosen. */
   unavailable?: boolean;

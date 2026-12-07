@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  cartLineProblem,
+  cartLineProblems,
   checkCheckout,
   createOrder,
   isValidPickupTime,
@@ -143,6 +145,55 @@ describe('checkCheckout (contract §5.6: R1, R2, R3, R4 then G1, before any paym
         ) as { refusal: { code: string } }
       ).refusal.code,
     ).toBe('R3');
+  });
+
+  it('invalid (§5.6 Phase 5 clarification): a cart that no longer matches the menu, every failing line listed', () => {
+    // The menu changed under a saved cart: the croissant and oat milk are gone from the menu.
+    const menu = testMenu();
+    menu.items = menu.items.filter((i) => i.id !== 'almond_croissant');
+    delete menu.options.oat;
+    const r = check({}, { menu });
+    expect(r).toEqual({
+      ok: false,
+      refusal: {
+        code: 'invalid',
+        detail: 'line 0: unknown_option; line 1: unknown_menu_item',
+        lineIndexes: [0, 1],
+      },
+    });
+    // The same shared check the phone runs on its cart (P3-11): the same lines fail.
+    expect(cartLineProblems(menu, base.lines)).toEqual([
+      { lineIndex: 0, problem: 'unknown_option' },
+      { lineIndex: 1, problem: 'unknown_menu_item' },
+    ]);
+    // A menu item that no longer accepts the choices (single-choice group missing a choice).
+    expect(cartLineProblem(testMenu(), { menuItemId: 'latte', optionIds: ['oat'] })).toBe(
+      'invalid_choice',
+    );
+    expect(cartLineProblem(testMenu(), base.lines[0]!)).toBeNull();
+  });
+
+  it('invalid is checked before R3 and G1, and an empty cart lists no lines', () => {
+    const menu = setTargetAvailability(
+      testMenu(),
+      { kind: 'menu_item', menuItemId: 'latte' },
+      false,
+    );
+    const r = check(
+      {
+        customerFirstName: '',
+        lines: [
+          { menuItemId: 'latte', optionIds: ['regular', 'whole'], quantity: 1 },
+          { menuItemId: 'gone', optionIds: [], quantity: 1 },
+        ],
+      },
+      { menu },
+    );
+    expect(r).toMatchObject({ ok: false, refusal: { code: 'invalid', lineIndexes: [1] } });
+    expect(check({ lines: [] })).toEqual({
+      ok: false,
+      refusal: { code: 'invalid', detail: 'empty cart', lineIndexes: [] },
+    });
   });
 
   it('rejects malformed requests the phone never sends', () => {

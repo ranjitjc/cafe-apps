@@ -16,10 +16,26 @@ describe('menu seed (seed/menu.json)', () => {
       ['Tea and more', 'English breakfast tea', 250],
       ['Tea and more', 'Hot chocolate', 320],
       ['Food', 'Almond croissant', 320],
-      ['Food', 'Cheese and ham toastie', 550],
+      ['Food', 'Grilled ham and cheese', 550],
       ['Food', 'Banana bread', 300],
     ]);
     expect(seed.items.every((i) => i.available)).toBe(true);
+  });
+
+  it('uses the US display names (phone flow 2.1, 2026-12-07b); ids unchanged', () => {
+    expect(seed.items.find((i) => i.id === 'toastie')!.name).toBe('Grilled ham and cheese');
+    expect(seed.options.semi!.name).toBe('2% milk');
+    expect(seed.options.soya!.name).toBe('Soy milk');
+    expect(Object.values(seed.options).map((o) => o.name)).toEqual([
+      'Regular',
+      'Large',
+      'Whole milk',
+      '2% milk',
+      'Oat milk',
+      'Soy milk',
+      'Extra shot',
+      'Vanilla syrup',
+    ]);
   });
 
   it('keeps every test-fixture item and option exactly, so tests and the server agree', () => {

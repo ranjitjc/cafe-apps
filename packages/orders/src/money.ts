@@ -1,17 +1,31 @@
-import type { Order, PaymentState, Pence } from './types.ts';
+import type { Cents, Order, PaymentState } from './types.ts';
+
+/** The cafe's locale and currency (contract A9 and A10, revision 5; phone flow "How to read this file"). */
+export const CAFE_LOCALE = 'en-US';
+export const CAFE_CURRENCY = 'USD';
 
 /**
- * "{amount}" in the cafe's currency (A9). GBP is a placeholder until the owner confirms;
- * the designs show amounts like "£3.40".
+ * "{amount}" in the cafe's currency (A9: US dollars, Kirk's Cafe is in New York): "$" straight
+ * before the number, two decimals, a comma between thousands: "$4.60", "$1,020.00". Never
+ * "US$" (an `en-GB` format with USD gives that) or a trailing currency code. Option prices add
+ * a "+" in front: use `formatPriceDelta`.
  */
 export function formatMoney(
-  pence: Pence,
+  cents: Cents,
   opts: { currency?: string; locale?: string } = {},
 ): string {
-  return new Intl.NumberFormat(opts.locale ?? 'en-GB', {
+  return new Intl.NumberFormat(opts.locale ?? CAFE_LOCALE, {
     style: 'currency',
-    currency: opts.currency ?? 'GBP',
-  }).format(pence / 100);
+    currency: opts.currency ?? CAFE_CURRENCY,
+  }).format(cents / 100);
+}
+
+/** An option's added price, "+" then the amount: "+$0.50", "+$0.00" (phone flow §2.1). */
+export function formatPriceDelta(
+  cents: Cents,
+  opts: { currency?: string; locale?: string } = {},
+): string {
+  return `+${formatMoney(cents, opts)}`;
 }
 
 /**

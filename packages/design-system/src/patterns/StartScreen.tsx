@@ -3,7 +3,7 @@
  * line of body text and one primary button, which has focus. Nothing else is interactive.
  * Layout as the approved T0 preview (docs/ui/order-ahead-tablet/preview.css `.app-main.start`,
  * `.cols--start`): the tablet's 12-column grid (--layout-tablet-columns, --layout-grid-gap
- * between columns, --space-page-margin outside), the block in columns 5 to 8, centred vertically
+ * between columns, --space-page-margin outside), the block in columns 5 to 8, centered vertically
  * in the full-height page. Not --layout-content-max-width (phone only).
  */
 import { tabletCopy } from '@kirks/orders';

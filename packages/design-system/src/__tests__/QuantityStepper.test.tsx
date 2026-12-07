@@ -38,7 +38,7 @@ describe('Quantity stepper (components.md §4)', () => {
   it('edit mode uses the longer minimum reason', () => {
     renderWithProviders(<Stepper mode="edit" />);
     expect(screen.getByRole('button', { name: 'Decrease quantity' })).toHaveAccessibleDescription(
-      'The lowest quantity is 1. To take it out, remove it from your basket.',
+      'The lowest quantity is 1. To take it out, remove it from your cart.',
     );
   });
 

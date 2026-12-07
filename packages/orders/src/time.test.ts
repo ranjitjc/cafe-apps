@@ -3,6 +3,7 @@ import {
   businessDay,
   formatTime,
   minutesLeft,
+  TIME_SPACE,
   secondsLeft,
   zonedParts,
   zonedTime,
@@ -37,9 +38,39 @@ describe('time helpers', () => {
     expect(businessDay(new Date('2026-12-05T23:30:00Z'), 'Europe/London')).toBe('2026-12-05');
   });
 
-  it('formatTime shows cafe local clock time', () => {
-    expect(
-      formatTime('2026-12-05T10:05:00Z', { timeZone: 'UTC', locale: 'en-GB', hour12: false }),
-    ).toBe('10:05');
+  describe('formatTime: 12-hour en-US in the cafe time zone (contract §3, revision 5)', () => {
+    const t = (iso: string, timeZone = 'UTC') => formatTime(iso, { timeZone });
+
+    it('no leading zero, two-digit minutes, capital AM/PM after U+202F', () => {
+      expect(TIME_SPACE).toBe('\u202F');
+      expect(t('2026-12-05T07:30:00Z')).toBe('7:30\u202FAM');
+      expect(t('2026-12-05T07:00:00Z')).toBe('7:00\u202FAM');
+      expect(t('2026-12-05T13:36:00Z')).toBe('1:36\u202FPM');
+      expect(t('2026-12-05T12:45:00Z')).toBe('12:45\u202FPM');
+      expect(t('2026-12-05T00:05:00Z')).toBe('12:05\u202FAM');
+      expect(t('2026-12-05T14:30:00Z')).not.toMatch(/^0|14:30/);
+    });
+
+    it('always U+202F before AM/PM, never a plain space, whatever the engine gives', () => {
+      const s = t('2026-12-05T09:41:00Z');
+      expect(s).not.toContain(' ');
+      expect(s.replace(TIME_SPACE, ' ')).toBe('9:41 AM');
+      expect(s.length).toBeLessThanOrEqual(8);
+      expect(t('2026-12-05T12:45:00Z')).toHaveLength(8); // the widest time, "12:45 PM"
+    });
+
+    it('in the cafe time zone (America/New_York, DST aware)', () => {
+      expect(t('2026-12-05T15:30:00Z', 'America/New_York')).toBe('10:30\u202FAM');
+      expect(t('2026-07-01T15:30:00Z', 'America/New_York')).toBe('11:30\u202FAM');
+    });
+
+    it('accepts a Date or epoch ms as well as an ISO string', () => {
+      expect(formatTime(new Date('2026-12-05T10:05:00Z'), { timeZone: 'UTC' })).toBe(
+        '10:05\u202FAM',
+      );
+      expect(formatTime(Date.parse('2026-12-05T22:05:00Z'), { timeZone: 'UTC' })).toBe(
+        '10:05\u202FPM',
+      );
+    });
   });
 });

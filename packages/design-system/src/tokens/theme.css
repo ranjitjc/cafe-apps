@@ -149,6 +149,126 @@
   grid-template-columns: repeat(var(--layout-tablet-columns), minmax(0, 1fr));
 }
 
+@utility top-0 {
+  top: 0;
+}
+
+@utility right-0 {
+  right: 0;
+}
+
+@utility bottom-0 {
+  bottom: 0;
+}
+
+@utility left-0 {
+  left: 0;
+}
+
+@utility start-0 {
+  inset-inline-start: 0;
+}
+
+@utility end-0 {
+  inset-inline-end: 0;
+}
+
+@utility inset-0 {
+  inset: 0;
+}
+
+@utility inset-x-0 {
+  inset-inline: 0;
+}
+
+@utility inset-y-0 {
+  inset-block: 0;
+}
+
+@utility m-0 {
+  margin: 0;
+}
+
+@utility mx-0 {
+  margin-inline: 0;
+}
+
+@utility my-0 {
+  margin-block: 0;
+}
+
+@utility ms-0 {
+  margin-inline-start: 0;
+}
+
+@utility me-0 {
+  margin-inline-end: 0;
+}
+
+@utility mt-0 {
+  margin-top: 0;
+}
+
+@utility mr-0 {
+  margin-right: 0;
+}
+
+@utility mb-0 {
+  margin-bottom: 0;
+}
+
+@utility ml-0 {
+  margin-left: 0;
+}
+
+@utility p-0 {
+  padding: 0;
+}
+
+@utility px-0 {
+  padding-inline: 0;
+}
+
+@utility py-0 {
+  padding-block: 0;
+}
+
+@utility ps-0 {
+  padding-inline-start: 0;
+}
+
+@utility pe-0 {
+  padding-inline-end: 0;
+}
+
+@utility pt-0 {
+  padding-top: 0;
+}
+
+@utility pr-0 {
+  padding-right: 0;
+}
+
+@utility pb-0 {
+  padding-bottom: 0;
+}
+
+@utility pl-0 {
+  padding-left: 0;
+}
+
+@utility gap-0 {
+  gap: 0;
+}
+
+@utility gap-x-0 {
+  column-gap: 0;
+}
+
+@utility gap-y-0 {
+  row-gap: 0;
+}
+
 @utility font-numeric {
   font-variant-numeric: var(--font-numeric);
 }

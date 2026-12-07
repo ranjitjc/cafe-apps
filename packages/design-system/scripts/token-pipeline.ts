@@ -157,6 +157,42 @@ export function themeEntries(tokens: ParsedTokens): ThemeEntry[] {
   return entries;
 }
 
+/** Unitless-zero utilities (README "How to use it", rule 1, 0.6.0). The only literal allowed. */
+export const zeroUtilities: { name: string; css: string }[] = [
+  // Position offsets: sticky headers and bars, the toast region, the dialog scrim.
+  { name: 'top-0', css: 'top: 0;' },
+  { name: 'right-0', css: 'right: 0;' },
+  { name: 'bottom-0', css: 'bottom: 0;' },
+  { name: 'left-0', css: 'left: 0;' },
+  { name: 'start-0', css: 'inset-inline-start: 0;' },
+  { name: 'end-0', css: 'inset-inline-end: 0;' },
+  { name: 'inset-0', css: 'inset: 0;' },
+  { name: 'inset-x-0', css: 'inset-inline: 0;' },
+  { name: 'inset-y-0', css: 'inset-block: 0;' },
+  // Resets to nothing: margin, padding, gap.
+  { name: 'm-0', css: 'margin: 0;' },
+  { name: 'mx-0', css: 'margin-inline: 0;' },
+  { name: 'my-0', css: 'margin-block: 0;' },
+  { name: 'ms-0', css: 'margin-inline-start: 0;' },
+  { name: 'me-0', css: 'margin-inline-end: 0;' },
+  { name: 'mt-0', css: 'margin-top: 0;' },
+  { name: 'mr-0', css: 'margin-right: 0;' },
+  { name: 'mb-0', css: 'margin-bottom: 0;' },
+  { name: 'ml-0', css: 'margin-left: 0;' },
+  { name: 'p-0', css: 'padding: 0;' },
+  { name: 'px-0', css: 'padding-inline: 0;' },
+  { name: 'py-0', css: 'padding-block: 0;' },
+  { name: 'ps-0', css: 'padding-inline-start: 0;' },
+  { name: 'pe-0', css: 'padding-inline-end: 0;' },
+  { name: 'pt-0', css: 'padding-top: 0;' },
+  { name: 'pr-0', css: 'padding-right: 0;' },
+  { name: 'pb-0', css: 'padding-bottom: 0;' },
+  { name: 'pl-0', css: 'padding-left: 0;' },
+  { name: 'gap-0', css: 'gap: 0;' },
+  { name: 'gap-x-0', css: 'column-gap: 0;' },
+  { name: 'gap-y-0', css: 'row-gap: 0;' },
+];
+
 /** Role tokens with no Tailwind namespace: exposed as generated `@utility` classes. */
 export function utilityEntries(
   tokens: ParsedTokens,
@@ -178,6 +214,10 @@ export function utilityEntries(
       css: 'grid-template-columns: repeat(var(--layout-tablet-columns), minmax(0, 1fr));',
     });
   }
+  // Zero (README "How to use it", rule 1, 0.6.0): a unitless 0 is allowed, with no token, for
+  // position offsets and for margin, padding and gap resets. The theme has no spacing scale, so
+  // Tailwind emits nothing for `top-0` and friends: generate them here, value 0 only.
+  for (const z of zeroUtilities) out.push({ name: z.name, token: '0', css: z.css });
   if (tokens.root.has('--font-numeric')) {
     out.push({
       name: 'font-numeric',
