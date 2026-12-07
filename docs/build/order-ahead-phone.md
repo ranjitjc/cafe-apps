@@ -1,0 +1,139 @@
+# Build notes: order-ahead phone app (`apps/phone`, Phase 5 step 3)
+
+The customer phone app: every screen and state of the phone flow, on the real sync server (build notes `order-ahead.md` §4 and §9). Read with `docs/build/order-ahead.md` (workspace, protocol, server, dev tools).
+
+**Built from:** phone flow `docs/ux/order-ahead-phone/flow.md` rev **2026-12-05d**; contract rev 4 with the Phase 4 and Phase 5 clarifications; designs `docs/ui/order-ahead-phone/` (P0 to P7, P6-C, P6-S, P6-S5); design system **0.4.0** docs (patterns.md §19 built inside the phone app) on the **`@kirks/design-system` 0.3.2** package. See §8 for the newer US-English revision that appeared during this step.
+
+## 1. Run it
+
+Needs Node 22 (`nvm use`).
+
+```sh
+pnpm install
+cp .env.example .env                     # placeholders; never commit .env
+pnpm dev                                 # repo root: phone 5173, tablet 5174, server 8787
+pnpm --filter @kirks/phone dev           # the phone alone (needs the server)
+pnpm --filter @kirks/phone test          # Vitest + RTL + axe (135 tests)
+pnpm --filter @kirks/phone typecheck
+pnpm --filter @kirks/phone lint
+pnpm --filter @kirks/phone build         # dist/
+pnpm --filter @kirks/phone icons         # regenerate icons, manifest, head tags
+pnpm --filter @kirks/phone icons:check   # drift check (also a test)
+```
+
+- **Developer panel:** open the app with `?dev` (for example `http://localhost:5173/?dev`). It is not rendered without `?dev`. Its server actions need the server started with `DEV_TOOLS=1`; without it the panel says "Server dev tools are OFF" and the server refuses each action.
+- **On a real phone over the LAN:** start the server with `HOST=0.0.0.0` (it prints its LAN addresses), run `pnpm --filter @kirks/phone dev:lan`, and open `http://<computer's IP>:5173` on the phone (same Wi-Fi). `VITE_SYNC_URL` can stay `ws://localhost:8787/ws`: when the page host is not localhost, the app swaps in the page's host (`src/config.ts`). Push needs HTTPS on a phone (§5).
+- **Environment:** `VITE_SYNC_URL` (default `ws://<page host>:8787/ws`) and `CAFE_TIME_ZONE` (the same variable the server reads; an invalid name falls back to `defaultConfig.timeZone` with a console warning). Both are read from the root `.env`. No secrets live in the app.
+
+## 2. Code layout
+
+| Path | What |
+| --- | --- |
+| `src/App.tsx` | Routes (P1 `/`, P2 `/item/:id`, P3 `/basket`, P2 edit `/basket/:lineId/edit`, P4 `/pickup`, P5 `/pay`, P6 `/order/:orderId`, P6-S `/order/:orderId/swap/:itemId`, P2 swap `/order/:orderId/swap/:itemId/:menuItemId`), the design-system provider (assertive region on), `?dev` panel. |
+| `src/sync/SyncClient.ts` | WebSocket client (§3). |
+| `src/app/PhoneProvider.tsx` | App state, connection and ordering announcements, P7-7 pruning, push renewal, PN-8. |
+| `src/app/checkout.ts` | Checkout states and outcomes (§4). |
+| `src/app/orderSessions.ts`, `orderEffects.ts` | Live order changes → announcements, outcome messages, focus, Ready alert; customer actions in flight. |
+| `src/state/saved.ts`, `lib/storage.ts` | What the phone stores (basket, pickup choice, first name, order links, pending checkout, notifications choice). |
+| `src/state/menuModel.ts` | Prices, availability and swap candidates from the live menu. |
+| `src/screens/*` | One file per screen; `NotificationsCard.tsx`, `DevPanel.tsx`, `YourOrders.tsx`. |
+| `src/ui/screen.tsx` | Page titles and focus on screen change (`useScreen`). `ui/parts.tsx`: Back link, P0 banners, pay-block reasons. |
+| `src/push/push.ts`, `public/sw.js` | Web push (§5). |
+| `scripts/` | Icon, manifest and head-tag generator with a drift check (§6). |
+| `src/test/harness.tsx` | The real app and SyncClient on a scripted fake socket; orders made by the real `@kirks/orders` machine. |
+
+## 3. Sync client (build notes §9.3)
+
+- Stable `clientId` in localStorage (`kirks.phone.client.v1`). `hello` first, with every saved `{orderId, token}` (up to 50). Every snapshot replaces all state and is compared with what was on screen (reconnect announcements).
+- `order_updated` applies only when `version` is higher; `seq` is ignored. Replies that carry an order merge by version too.
+- Each request has a fresh `requestId` and is settled by the one reply with that id, including `error`. A close before the reply rejects with `ConnectionLostError` (the caller keeps its progress until the next snapshot decides: P6-N4, Checking payment). Nothing is queued while offline.
+- After checkout the order comes from `checkout_result.outcome.order`.
+- Close codes 1001, 4000 and 4001 (and any other) are normal drops: offline, then reconnect with `reconnectDelay(attempt)`. Ping every 10 s; no pong in 5 s, or no snapshot 8 s after opening, counts as a drop. The browser's `online` event and the tab becoming visible retry at once.
+- States: `connecting` (first load), `online`, `offline`, `reconnecting`, `unreachable` (the phone has a network but three attempts in a row never reached a snapshot).
+- Guest access: order links saved per business day (cafe time zone, server clock); orders from earlier days and orders the server no longer returns are forgotten quietly (P7-7).
+
+## 4. State map
+
+"Dev" = what to press in the `?dev` panel (server with `DEV_TOOLS=1`) or do on the tablet. Every row is covered by a test in the file named, unless marked.
+
+| State IDs | File | Trigger (real cause) | How to reach it | Test |
+| --- | --- | --- | --- | --- |
+| P0-1, P0-1a, P1-10 | `ui/parts.tsx` | `ordering.open` false (server S9) | Dev: move the clock past 30 min before closing; "To opening" ends it | `menu.test.tsx` |
+| P0-2, P0-3 | `ui/parts.tsx` | `ordering.paused` (no tablet 2 min), then resumed for customers who saw it | Dev: "Drop tablets for 2.5 min", then "+4 min"; "Restore connections" and reopen the tablet | `menu.test.tsx` |
+| P0-4, P0-5, P0-6 | `ui/parts.tsx`, `SyncClient.ts` | Socket dropped / retrying / three failed attempts | Dev: "Go offline (this phone only)", "Drop my connection", "Drop me and refuse reconnects for 30 s" | `menu.test.tsx`, `SyncClient.test.ts` |
+| P1-1 to P1-9 | `MenuScreen.tsx` | Snapshot, `menu_updated`, first-load failures | Tablet: mark items unavailable; stop the server for P1-8 | `menu.test.tsx` |
+| P2-1 to P2-7 | `ItemScreen.tsx` (add, edit) | Menu and options from the live menu | Tablet: mark an option or item unavailable while P2 is open | `basket.test.tsx` |
+| P2-8 to P2-12, P6-13 | `ItemScreen.tsx` (swap) | Swap mode for an Unavailable item | Tablet: mark an item unavailable; "Choose a swap"; dev "+5 min" for P2-10 | `swap.test.tsx` |
+| P3-1 to P3-10 | `BasketScreen.tsx` | Basket in localStorage, live availability, checkout outcomes | R1: dev clock to closing during pay; R2: pay while paused; R3: tablet marks unavailable while paying | `basket.test.tsx`, `pay.test.tsx` |
+| P4-1 to P4-7 | `PickupScreen.tsx` | Slots from `pickupSlots` on the server clock | Dev: clock near closing for P4-4; R4 from the server | `basket.test.tsx`, `pay.test.tsx` |
+| P5-1 to P5-15 | `PayScreen.tsx`, `app/checkout.ts` | Checkout replies; drops during Paying; reopen with a pending checkout (E2) | Dev: "Fail the next payment" (P5-12); "Drop my connection" while paying (P5-6, P5-7) | `pay.test.tsx` |
+| P6-0 to P6-0c | `OrderScreen.tsx` | First load (offline / server error / unknown order) | Open `/order/<anything>` for P6-0c | `order.test.tsx` |
+| P6-1 to P6-10 | `OrderScreen.tsx` + design-system `OrderCard` | `order_updated` events | Tablet: Start making, Undo, Mark ready (wait 10 s or dev "+10 s"), Picked up | `order.test.tsx` |
+| P6-11 to P6-21 | `OrderScreen.tsx`, `orderSessions.ts` | B6/B8, S1, S2, B7, S3 | Tablet: mark unavailable; dev "+4 min" (P6-11a), "+5 min" (P6-17), "+15 min" (P6-19), tablet Add 5 min (P6-20); P6-9: Ready then "+15 min" | `order.test.tsx`, `swap.test.tsx` |
+| P6-S1 to P6-S5 | `SwapPickerScreen.tsx` | Swap candidates from the live menu | "Choose a swap"; dev drop for P6-S5 | `swap.test.tsx` |
+| P6-22 to P6-26 | `OrderScreen.tsx` | C3, last item refunded, closing sweep, refusals `order_cancelled` | Cancel; refund the last item; dev clock to 17:00 for the sweep | `order.test.tsx`, `swap.test.tsx` |
+| P6-C1 to P6-C8 | `OrderScreen.tsx` | Cancel dialog | Tablet Start making while the dialog is open (P6-C4); dev drop (P6-C7) | `order.test.tsx` |
+| P6-P1 to P6-P5 | design-system `OrderCard` | Payment state on the order | Refund, cancel, swap with a difference. P6-P4 "Refund in progress" never shows with the instant stub (build notes §9.3) | `order.test.tsx` (P1 to P3); P4/P5 by `orderEffects` rule only |
+| P6-N1 to P6-N4 | `OrderScreen.tsx`, `orderSessions.ts` | Connection states on the order page | Dev: drop; cancel then "Drop my connection" (P6-N4) | `order.test.tsx` |
+| P6-N5 to P6-N9 | `NotificationsCard.tsx`, `OrderScreen.tsx` | Push key in the snapshot, browser support and permission | Server with VAPID keys; P6-N9 after placing | `push.test.tsx`, `pay.test.tsx` |
+| P7-1 to P7-7 | `YourOrders.tsx` | Saved order links + live orders | Place orders on this phone | `menu.test.tsx` |
+| PN-1 to PN-10 | `public/sw.js`, `push/push.ts`, `PhoneProvider.tsx` | Server push payload; tap; order page visible | Server with VAPID keys, Chrome on localhost | `push.test.tsx` |
+
+Also tested: announcements (§5.4; every status, flag, outcome and connection key with its priority, plus rules 1 to 3) in `order.test.tsx`, `swap.test.tsx`, `menu.test.tsx`, `App.test.tsx`; page titles (§5.5) on every screen and unchanged by dialogs and states; focus (§6 item 6) on screen change, refusals, dialogs, messages and P6-S5 back online; axe on P1, P2, P3, P5, P6, P6-S.
+
+## 5. Push (phone §4.15, build notes §9.8, §10.4)
+
+- Server: `pnpm --filter @kirks/server vapid`, paste the three `VAPID_*` lines into the root `.env`, restart (`push: on`). Without a key the snapshot's `pushPublicKey` is `null` and the phone shows nothing about notifications.
+- Phone: `sw.js` is registered at start (push only, no offline caching). "Turn on notifications" asks permission (from the tap), subscribes with the server's key and sends `push_subscribe` with every order saved today; again after each new order and on every reconnect. "Turn off" sends `push_unsubscribe` and drops the browser subscription.
+- `sw.js` shows exactly the payload's `title` ("Order {n}"), `body`, `tag` (`order-{orderId}`) and `renotify: true`, with `icon-192.png` and `badge-96.png`, no `vibrate`. Tap: closes it, focuses a window already on that order page, otherwise opens one; other windows are left alone. The order page closes its order's notification when shown or made visible (PN-8). No announcement or Ready alert on arrival.
+- iPhone Safari outside a Home Screen app shows P6-N8 with no install prompt. iPhone push needs HTTPS plus Home Screen; Android needs HTTPS. Desktop Chrome on `http://localhost:5173` works for testing.
+
+## 6. Home Screen (design system 0.4.0 patterns.md §19)
+
+- `public/manifest.webmanifest`: `name` and `short_name` "Kirk's Cafe" (`app.name`, `app.short_name`), `theme_color` and `background_color` from `--color-bg-page`, `display: standalone`, icons 192, 512 and maskable 512.
+- Icons, Apple touch icon, favicons (`.ico` and `.svg`) and the notification badge are drawn from the tokens (`--color-action-primary`, `--color-text-on-fill`, `--color-bg-page`, `--icon-stroke-width`) and Lucide `coffee` (from the design system's pinned lucide-react) by `scripts/icons.ts`, with a small built-in rasteriser and PNG/ICO encoder (`scripts/raster.ts`). **No new dependency was added.** The head tags in `index.html` sit between `generated:head` markers.
+- Drift: `icons:check` and a test fail when any generated file differs from what the tokens and copy produce. Licence notices (Lucide ISC, Feather MIT): `public/ICONS-LICENSE.md`.
+
+## 7. Real-server check (2026-12-07)
+
+The server ran with `DEV_TOOLS=1` and VAPID keys on its own port. Playwright drove Chromium at 390×844, and a Node WebSocket client acted as the counter tablet.
+
+Tried and passed:
+- Order with options; menu, basket, pickup (ASAP and Later today), then pay.
+- Payment failure from the dev panel, then "Try again" with a new key.
+- P6 with the title, focus on the heading and the phone in agreement with the tablet at each version.
+- Being made, then marked unavailable from the order, the swap picker, swap mode and Swapped (the swap reached the tablet).
+- Drop customers with reconnects refused: offline, then Reconnecting, then back online and agreeing.
+- Clock moved forward: Running late, then Add 5 min, then Ready and ready confirmed, then Picked up.
+- P7 panel.
+- Cancel through the dialog.
+- Item refund, then the 1-minute warning, then the window ended on the last item and the order was cancelled as "All items unavailable".
+- P6-0c.
+- Tablets dropped and the clock moved: paused, then resumed.
+- Clock moved to closing: closed on P1, P4 and P5 (pay blocked).
+- 320 px on P1, P3, P5 and P6.
+- 200% text on P1, P5 and P6.
+- The `?dev` panel (not shown without `?dev`): reset clock, fail the next payment, and drop my connection, then back online.
+
+No console errors.
+
+Not shown in that browser: the P6-N5 offer. Headless Chromium has no usable push service, so the card showed P6-N8 (correct for that browser). The subscribe path is covered by unit tests.
+
+## 8. Mismatches, gaps and open items
+
+| # | What | Owner | In code now |
+| --- | --- | --- | --- |
+| design-gap #1 | The token-only Tailwind theme emits nothing for `top-0`, `bottom-0`, `inset-0`, `inset-x-0`, `inset-y-0` used inside `@kirks/design-system` (sticky bars, dialog scrim). | Design Systems (package `utilities.css`) | Five zero-value utilities defined in `apps/phone/src/index.css`, marked `TODO(design-gap #1)`. |
+| design-gap #2 | At 200% text, `NavigationRow` keeps title, trailing text or price and chevron on one line: P7 status badges squeeze to a sliver and P1 rows overflow (422 px page at 390 px). | Design Systems | Used as specified; `TODO(design-gap #2)` in `YourOrders.tsx`, `MenuScreen.tsx`. |
+| M-1 | P6 header: the design puts "for {first name}" under "Order {n}"; the `OrderCard` phone header puts it beside the heading. | Design Systems (component) / UI | As the component draws it. |
+| M-2 | P7 rows are indented (row padding inside card padding); the design has them flush with the card's content edge. | Design Systems | As the component draws it. |
+| G-3 | Customer-action refusals `invalid`, `failed`, `not_found` and checkout `invalid` have no customer copy. | UX | Logged to the console; the current server state is shown, nothing claimed. |
+| M-3 | Times follow the device locale through the provider (an en-US browser shows "12:20 PM", en-GB "12:20"). | Chief of Staff / UX (see §9) | Device locale. |
+| M-4 | Build warns the JS chunk is 502 kB minified (151 kB gzip). | Build (later) | No code splitting yet. |
+| QA | Design-system radios and checkboxes are visually hidden inputs under a label: Playwright needs `check({ force: true })` or a click on the label text. Everything else is reachable by role and name; no test IDs were added. | QA | — |
+
+## 9. Changes that arrived during this step (not built)
+
+While this step ran, the working tree gained **contract revision 5** and **phone flow rev 2026-12-07a/b**. Both are uncommitted and outside this step's brief. They bring US English ("cart", "Canceled", "anymore"), dollar amounts and en-US 12-hour times. They change the shared `phoneCopy` and `tabletCopy` and the locked contract copy, so `@kirks/orders` `strings.test.ts` now fails 33 checks against the docs on disk. The phone builds from rev 2026-12-05d copy until the Chief of Staff routes the copy change.
+
+Also, the phone strings test committed with this step reads rev 2026-12-05d text from `docs/ux/order-ahead-phone/flow.md`. That revision is not committed yet either.

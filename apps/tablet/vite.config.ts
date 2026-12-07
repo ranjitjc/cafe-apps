@@ -7,6 +7,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   // One .env at the repo root for the server and both apps (see .env.example).
   envDir: '../..',
+  // VITE_* plus the cafe time zone the server reads (CAFE_TIME_ZONE; not a secret).
+  envPrefix: ['VITE_', 'CAFE_TIME_ZONE'],
   server: { port: 5174, strictPort: true },
   preview: { port: 5174, strictPort: true },
   test: {

@@ -12,6 +12,10 @@ import { useLink } from '../ui/screen.tsx';
 
 const OPEN = new Set(['received', 'being_made', 'ready']);
 
+// TODO(design-gap #2): at 200% text the design-system NavigationRow keeps the title column, the
+// "View order" text and the chevron on one line, so the status badge is squeezed to a sliver and
+// the row overflows (phone check 2026-12-07, 390 px). Layout change belongs to Design Systems
+// (components.md NavigationRow); the phone uses the component as specified until then.
 function Row({ order, now, offline }: { order: OrderView; now: number; offline: boolean }) {
   const link = useLink();
   return (

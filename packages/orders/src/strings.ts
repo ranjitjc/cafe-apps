@@ -389,6 +389,14 @@ export const tabletCopy = {
   'nav.close': 'Close',
   'detail.heading': 'Order {n}, {first name}',
 
+  // §4.5 Page titles (rev 2026-12-05c): "{screen title} · {app title}"
+  'app.title': "Kirk's Cafe counter",
+  'title.format': '{screen title} · {app title}',
+  'title.orders': 'Orders',
+  'title.order': 'Order {n}, {first name}',
+  'title.finished': 'Finished today',
+  'title.menu': 'Menu',
+
   // §4.3 Screen-reader announcements
   'a11y.arrived': 'Order {n} for {first name}, Received. {pickup time}.',
   'a11y.start_by': 'Order {n} for {first name}, Received. Start by {time}.',

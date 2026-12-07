@@ -71,6 +71,21 @@ describe('copy is word for word from the UX copy decks', () => {
     expect(tabletFlow).toContain('| Phase 5, 2026-12-05b |');
   });
 
+  it('tablet page titles are the deck rows word for word (tablet §4.5, rev 2026-12-05c)', () => {
+    expect(tabletFlow).toContain(`| app.title | ${tabletCopy['app.title']} |`);
+    expect(tabletFlow).toContain(`| title.format | ${tabletCopy['title.format']} |`);
+    expect(tabletFlow).toContain(`| title.orders | ${tabletCopy['title.orders']} |`);
+    expect(tabletFlow).toContain(`| title.order | ${tabletCopy['title.order']} |`);
+    expect(tabletFlow).toContain(`| title.finished | ${tabletCopy['title.finished']} |`);
+    expect(tabletFlow).toContain(`| title.menu | ${tabletCopy['title.menu']} |`);
+    expect(
+      tabletText('title.format', {
+        'screen title': tabletText('title.order', { n: 42, 'first name': 'Sam' }),
+        'app title': tabletCopy['app.title'],
+      }),
+    ).toBe("Order 42, Sam · Kirk's Cafe counter");
+  });
+
   it('push.title is the deck row word for word (phone §5.2, §4.15)', () => {
     expect(phoneFlow).toContain(
       '| push.title | Push notification title, every kind (PN-1) | Order {n} |',

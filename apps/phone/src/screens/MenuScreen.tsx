@@ -144,6 +144,7 @@ export function MenuScreen() {
               <List className={LIST_BOX}>
                 {items.map((item) => {
                   const priced = hasPriceOptions(item);
+                  // TODO(design-gap #2): see YourOrders.tsx (row overflow at 200% text).
                   return (
                     <NavigationRow
                       key={item.id}
