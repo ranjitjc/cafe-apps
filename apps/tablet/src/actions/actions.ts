@@ -6,11 +6,20 @@
  * is the only truth: a success is shown by the order update that arrives before the result;
  * this class only keeps what the screen needs around a request:
  *  - `pending`     the action whose request is running (its button loads, the card's others wait)
- *  - `card`        a refusal or failure shown inline in that order's card (T1f-1, T1f-3, OC-15,
- *                  OC-16, OC-20, OC-24, OC-34, OC-48). Cleared by the next action on that card,
- *                  or a successful "Try again"; never by a timer.
- *  - `page`        the same message page-level when the order has left the board (OC-31): cleared
- *                  by the next action anywhere.
+ *  - `inline`      one inline order message per order (T1f-1, T1f-3, OC-15, OC-16, OC-20, OC-24,
+ *                  OC-34, OC-48, T3-6), shown on its card and in T2 while open. The rules are the
+ *                  shared `nextInlineMessages` (@kirks/orders, flow §2.15 "what clears them"):
+ *                  cleared when the next action on that order succeeds (or is a quiet duplicate),
+ *                  replaced when it is refused or fails, kept while it runs; cleared by an order
+ *                  change only when the message is no longer true; never by a timer. Opening T2,
+ *                  blocked taps, other orders and menu actions send it nothing. In memory only,
+ *                  so a reload clears it (rule 6).
+ *  - `retry`       "Try again" for a failure message (T1f-3, OC-24): repeats the same request
+ *                  with the same requestId; the card's own button for that action does the same.
+ *  - `page`        the page-level message when the order has left the board (OC-31; OC-34):
+ *                  cleared by the next action anywhere. Its announce mode is chosen when it
+ *                  appears and never switched (DS 0.6.4): `focus` for OC-31, and for OC-34 when
+ *                  focus was still on that order's card; otherwise `alert`.
  *  - `rechecking`  no reply while connected: the result is unknown, so the tablet re-fetches
  *                  (a second hello) before allowing another tap.
  *  - dropped requests (the connection went before the reply) are settled on the reconnect
@@ -18,39 +27,56 @@
  *    a success that never arrived is never shown.
  */
 import {
-  baristaRefusalLines,
   boardGroup,
   fill,
-  statusLabel,
+  inlineMessageLines,
+  nextInlineMessages,
   tabletCopy,
   type BaristaAction,
+  type BaristaRefusal,
+  type InlineMessageEvent,
+  type InlineMessages,
   type OrderView,
   type UnavailableTarget,
 } from '@kirks/orders';
 import type { BaristaActionName } from '@kirks/design-system';
-import type { Reply, SnapshotEvent, TabletConnection } from '../sync/connection.ts';
+import type { OrderEvent, Reply, SnapshotEvent, TabletConnection } from '../sync/connection.ts';
 
-export interface CardMessage {
+/** "Try again" for an inline failure message. */
+export interface RetryInfo {
+  run: () => void;
+  /** The action it repeats: the card's own button for it does the same (OC-24). */
+  action: BaristaActionName;
+  retrying: boolean;
+}
+
+/** A page-level refusal (the order has left the board). */
+export interface PageMessage {
+  /** A new id for every message, so a replacement is a new element (and focuses again). */
+  id: number;
+  orderId: string;
   lines: string[];
-  /** "Try again" (T1f-3, OC-24): retries the same request with the same requestId. */
-  retry?: () => void;
-  retrying?: boolean;
-  /** The action "Try again" repeats: the card's own button for it does the same (OC-24). */
-  action?: BaristaActionName;
-  /** Move focus to the banner when it appears (T3-6). Each message gets a new id. */
-  focus?: boolean;
-  id?: number;
+  /** components.md §9: `focus` (no role, tabindex -1, focused) or `alert` (never focused). */
+  mode: 'focus' | 'alert';
+  retry?: RetryInfo;
+}
+
+/** The Menu screen's failure (T5-7). */
+export interface MenuMessage {
+  lines: string[];
+  retry: () => void;
 }
 
 export interface ActionsState {
   pending: Record<string, BaristaActionName>;
   rechecking: Record<string, BaristaActionName>;
-  card: Record<string, CardMessage>;
-  page: CardMessage | null;
+  inline: InlineMessages;
+  retry: Record<string, RetryInfo>;
+  page: PageMessage | null;
   /** Menu entries whose Make available request is running (T5-5), by target key. */
   menuPending: Record<string, true>;
   /** T5-7: a Menu screen action failed. */
-  menuError: CardMessage | null;
+  menuError: MenuMessage | null;
 }
 
 export interface ActionsUi {
@@ -59,12 +85,14 @@ export interface ActionsUi {
     action?: { label: string; ariaLabel?: string; onClick: () => void };
   }) => void;
   touch: (orderId: string) => void;
+  /** Focus is still on this order's card or T2 (OC-34 page-level mode). */
+  focusIsOn: (orderId: string) => boolean;
 }
 
 export type MenuOutcome =
   | { kind: 'ok' }
-  /** Refused because the order changed first (T3-6): the lines go in a banner on T2. */
-  | { kind: 'refused'; lines: string[] }
+  /** Refused because the order changed first (T3-6): an inline order message in T2. */
+  | { kind: 'refused' }
   | { kind: 'duplicate' }
   | { kind: 'failed' };
 
@@ -79,7 +107,8 @@ export const targetKey = (t: UnavailableTarget) =>
 const empty: ActionsState = {
   pending: {},
   rechecking: {},
-  card: {},
+  inline: {},
+  retry: {},
   page: null,
   menuPending: {},
   menuError: null,
@@ -92,14 +121,18 @@ function omit<T>(rec: Record<string, T>, key: string): Record<string, T> {
   return next;
 }
 
+const FAILED: BaristaRefusal = { kind: 'failed' };
+
 export class ActionsController {
   private state: ActionsState = empty;
   private readonly listeners = new Set<() => void>();
   private unresolved: Unresolved[] = [];
-  ui: ActionsUi = { toast: () => {}, touch: () => {} };
+  private pageId = 0;
+  ui: ActionsUi = { toast: () => {}, touch: () => {}, focusIsOn: () => false };
 
   constructor(private readonly conn: TabletConnection) {
     conn.onSnapshot((e) => this.handleSnapshot(e));
+    conn.onOrder((e) => this.handleOrder(e));
   }
 
   getState = () => this.state;
@@ -116,25 +149,55 @@ export class ActionsController {
     return this.conn.getState().orders[orderId];
   }
 
-  /** The barista's next action clears the page-level message and this card's message. */
-  private clearForAction(orderId: string | null) {
-    const card = orderId ? omit(this.state.card, orderId) : this.state.card;
-    if (card !== this.state.card || this.state.page) this.set({ card, page: null });
+  private onBoard(o: OrderView | undefined): boolean {
+    return !!o && boardGroup(o, this.conn.serverNow()) !== 'finished_today';
   }
 
-  /** Show refusal lines inline on the card if it is still on the board, else page-level. */
-  private place(
+  /** Apply one event to the inline messages; a cleared message takes its "Try again" with it. */
+  private inline(event: InlineMessageEvent, retry?: RetryInfo) {
+    const inline = nextInlineMessages(this.state.inline, event);
+    let next = retry ? { ...this.state.retry, [event.orderId]: retry } : this.state.retry;
+    if (!retry && event.type === 'action_refused') next = omit(next, event.orderId);
+    if (!inline[event.orderId]) next = omit(next, event.orderId);
+    if (inline !== this.state.inline || next !== this.state.retry)
+      this.set({ inline, retry: next });
+  }
+
+  /** The barista's next action anywhere clears the page-level message (patterns.md §18). */
+  private clearPage() {
+    if (this.state.page) this.set({ page: null });
+  }
+
+  /**
+   * A refused or failed action on `orderId`: inline while its card is on the board, else
+   * page-level (OC-31, OC-34). `late`: the result came with the reconnect snapshot (OC-34), so
+   * the page-level message takes focus only if focus is still on that order.
+   */
+  private refused(
     orderId: string,
-    lines: string[],
-    retry?: { run: () => void; action: BaristaActionName },
+    refusal: BaristaRefusal,
+    order: OrderView,
+    opts: { retry?: RetryInfo; late?: boolean } = {},
   ) {
-    const o = this.current(orderId);
-    const onBoard = !!o && boardGroup(o, this.conn.serverNow()) !== 'finished_today';
-    const message: CardMessage = retry
-      ? { lines, retry: retry.run, action: retry.action }
-      : { lines };
-    if (onBoard) this.set({ card: { ...this.state.card, [orderId]: message } });
-    else this.set({ page: message });
+    if (this.onBoard(this.current(orderId) ?? order)) {
+      this.inline({ type: 'action_refused', orderId, refusal, order }, opts.retry);
+      return;
+    }
+    this.inline({ type: 'order_removed', orderId });
+    const event = nextInlineMessages({}, { type: 'action_refused', orderId, refusal, order });
+    const message = event[orderId];
+    if (!message) return; // a duplicate: nothing shown
+    const lines = inlineMessageLines(message, order);
+    const mode = !opts.late || this.ui.focusIsOn(orderId) ? 'focus' : 'alert';
+    this.set({
+      page: {
+        id: ++this.pageId,
+        orderId,
+        lines,
+        mode,
+        ...(opts.retry ? { retry: opts.retry } : {}),
+      },
+    });
   }
 
   /* ------------------------------------------------------------------------------------ */
@@ -144,9 +207,9 @@ export class ActionsController {
   run(order: OrderView, name: BaristaActionName): void {
     if (this.state.pending[order.id] || this.state.rechecking[order.id]) return;
     // After a failure, the card's own button for the same action does what "Try again" does.
-    const failedMsg = this.state.card[order.id];
-    if (failedMsg?.retry && failedMsg.action === name) return failedMsg.retry();
-    this.clearForAction(order.id);
+    const retry = this.state.retry[order.id];
+    if (retry && retry.action === name) return retry.run();
+    this.clearPage();
     this.ui.touch(order.id);
     const requestId = crypto.randomUUID();
     void this.send(order, name, requestId);
@@ -185,34 +248,38 @@ export class ActionsController {
     if (retrying) this.setRetrying(order.id, true);
     const reply = await this.conn.request(msg, requestId);
     this.set({ pending: omit(this.state.pending, order.id) });
+    if (retrying) this.setRetrying(order.id, false);
     this.handleReply(order, name, requestId, reply);
   }
 
   private setRetrying(orderId: string, retrying: boolean) {
-    const m = this.state.card[orderId];
-    if (m) this.set({ card: { ...this.state.card, [orderId]: { ...m, retrying } } });
-    else if (this.state.page) this.set({ page: { ...this.state.page, retrying } });
+    const r = this.state.retry[orderId];
+    if (r) this.set({ retry: { ...this.state.retry, [orderId]: { ...r, retrying } } });
+    const page = this.state.page;
+    if (page?.orderId === orderId && page.retry)
+      this.set({ page: { ...page, retry: { ...page.retry, retrying } } });
   }
 
   private handleReply(order: OrderView, name: BaristaActionName, requestId: string, reply: Reply) {
-    const retry = () => {
-      if (this.state.pending[order.id] || this.state.rechecking[order.id]) return;
-      this.ui.touch(order.id);
-      void this.send(order, name, requestId, true);
+    const retry: RetryInfo = {
+      action: name,
+      retrying: false,
+      run: () => {
+        if (this.state.pending[order.id] || this.state.rechecking[order.id]) return;
+        this.ui.touch(order.id);
+        void this.send(order, name, requestId, true);
+      },
     };
-    const failed = () =>
-      this.place(order.id, [fill(tabletCopy['action.failed'], { n: order.orderNumber })], {
-        run: retry,
-        action: name,
-      });
+    const failed = () => this.refused(order.id, FAILED, this.current(order.id) ?? order, { retry });
 
     switch (reply.kind) {
       case 'result': {
         const m = reply.message;
         if (m.ok) {
-          // A successful retry clears its message (§2.15).
-          this.set({ card: omit(this.state.card, order.id) });
-          if (this.state.page?.retry) this.set({ page: null });
+          // Success (also a successful "Try again"): its message clears (§2.15 rule 2).
+          this.inline({ type: 'action_succeeded', orderId: order.id });
+          if (this.state.page?.orderId === order.id && this.state.page.retry)
+            this.set({ page: null });
           if (name === 'mark_picked_up')
             this.ui.toast({
               message: fill(tabletCopy['picked_up.moved'], { n: order.orderNumber }),
@@ -221,11 +288,8 @@ export class ActionsController {
         }
         if (m.refusal.kind === 'failed') return failed();
         const now = m.order ?? this.current(order.id) ?? order;
-        const lines = baristaRefusalLines(m.refusal, now);
-        // Duplicate (§5.7) and kinds the tablet never shows: nothing, the card shows the truth.
-        this.set({ card: omit(this.state.card, order.id) });
-        if (lines) this.place(order.id, lines);
-        return;
+        // A duplicate (§5.7) clears quietly; conflicts and late Undo replace the message.
+        return this.refused(order.id, m.refusal, now);
       }
       case 'error':
         return failed();
@@ -244,20 +308,44 @@ export class ActionsController {
     }
   }
 
+  /** Rule 5: the order changed on its own; the message goes only if it is no longer true. */
+  private handleOrder(e: OrderEvent) {
+    this.inline({
+      type: 'order_changed',
+      orderId: e.order.id,
+      order: e.order,
+      actionPending: !!this.state.pending[e.order.id],
+    });
+  }
+
   private handleSnapshot(e: SnapshotEvent) {
     if (Object.keys(this.state.rechecking).length) this.set({ rechecking: {} });
+    const byId = new Map(e.orders.map((o) => [o.id, o]));
+    // The state fetched after a reconnect (or a re-check) is an order change (rule 5, rule 6).
+    for (const id of Object.keys(this.state.inline)) {
+      const o = byId.get(id);
+      this.inline(
+        o
+          ? {
+              type: 'order_changed',
+              orderId: id,
+              order: o,
+              actionPending: !!this.state.pending[id],
+            }
+          : { type: 'order_removed', orderId: id },
+      );
+    }
     if (e.kind === 'first' || !this.unresolved.length) return;
     const list = this.unresolved;
     this.unresolved = [];
     for (const u of list) {
-      const now = this.conn.getState().orders[u.before.id];
-      if (!now || applied(u.name, u.before, now)) continue;
-      this.place(now.id, [
-        fill(tabletCopy['refusal.barista'], {
-          n: now.orderNumber,
-          status: statusLabel(now.status),
-        }),
-      ]);
+      const now = byId.get(u.before.id);
+      if (!now) continue;
+      if (applied(u.name, u.before, now)) {
+        this.inline({ type: 'action_succeeded', orderId: now.id });
+        continue;
+      }
+      this.refused(now.id, { kind: 'conflict', status: now.status }, now, { late: true });
     }
   }
 
@@ -265,13 +353,17 @@ export class ActionsController {
   /* Menu actions (B6 from T3, B8 from T6, B9 from T5)                                       */
   /* ------------------------------------------------------------------------------------ */
 
-  /** Mark unavailable (T3 or T6). The dialog shows progress and the outcome. */
+  /**
+   * Mark unavailable (T3 or T6). The dialog shows progress and a failure (T3-5, T6-5). From T3,
+   * confirming is an action on that order (§2.15 rule 2): success clears its message, and a
+   * refusal becomes its inline message in T2 (T3-6).
+   */
   async markUnavailable(
     target: UnavailableTarget,
     fromOrder: { orderId: string; itemId: string } | undefined,
     requestId: string,
   ): Promise<MenuOutcome> {
-    this.clearForAction(fromOrder?.orderId ?? null);
+    this.clearPage();
     this.set({ menuError: null });
     if (fromOrder) this.ui.touch(fromOrder.orderId);
     const reply = await this.conn.request(
@@ -280,13 +372,33 @@ export class ActionsController {
     );
     if (reply.kind !== 'result') return { kind: 'failed' };
     const m = reply.message;
-    if (m.ok) return { kind: 'ok' };
+    if (m.ok || m.refusal.kind === 'duplicate') {
+      if (fromOrder) this.inline({ type: 'action_succeeded', orderId: fromOrder.orderId });
+      return { kind: m.ok ? 'ok' : 'duplicate' };
+    }
     if (m.refusal.kind === 'failed') return { kind: 'failed' };
-    if (m.refusal.kind === 'duplicate') return { kind: 'duplicate' };
-    if (fromOrder) {
-      const order = m.order ?? this.current(fromOrder.orderId);
-      const lines = order ? baristaRefusalLines(m.refusal, order) : null;
-      if (lines) return { kind: 'refused', lines };
+    const order = fromOrder ? (m.order ?? this.current(fromOrder.orderId)) : undefined;
+    if (
+      fromOrder &&
+      order &&
+      (m.refusal.kind === 'conflict' || m.refusal.kind === 'undo_too_late')
+    ) {
+      this.refused(fromOrder.orderId, m.refusal, order);
+      return { kind: 'refused' };
+    }
+    // The server answers `invalid` ("unknown order") when the order has already left the open
+    // orders (canceled or picked up) before this tap arrived. For the barista that is the same
+    // thing as a conflict: the order changed first (T3-6). Raised as a question for the shared
+    // machine (build notes); the tablet reads it by the order the reply carries.
+    if (
+      fromOrder &&
+      order &&
+      m.refusal.kind === 'invalid' &&
+      m.order &&
+      (order.status === 'cancelled' || order.status === 'picked_up')
+    ) {
+      this.refused(fromOrder.orderId, { kind: 'conflict', status: order.status }, order);
+      return { kind: 'refused' };
     }
     return { kind: 'failed' };
   }
@@ -295,7 +407,7 @@ export class ActionsController {
   async makeAvailable(target: UnavailableTarget, name: string, requestId = crypto.randomUUID()) {
     const key = targetKey(target);
     if (this.state.menuPending[key]) return;
-    this.clearForAction(null);
+    this.clearPage();
     this.set({ menuPending: { ...this.state.menuPending, [key]: true }, menuError: null });
     const reply = await this.conn.request({ type: 'make_available', target }, requestId);
     this.set({ menuPending: omit(this.state.menuPending, key) });
@@ -321,12 +433,6 @@ export class ActionsController {
       },
     });
   }
-
-  /** A page-level refusal that takes focus (T3-6: the dialog closed, the order changed first). */
-  showPage(lines: string[]) {
-    this.set({ page: { lines, focus: true, id: ++this.messageId } });
-  }
-  private messageId = 0;
 
   /** Leaving the Menu screen clears its failure message (patterns.md §18). */
   clearMenuError() {

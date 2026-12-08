@@ -96,11 +96,11 @@ describe('"Just in" and "Time to start" through a reload (rule 8)', () => {
     await startWith(second, [view(reached)], { now: at });
     const c = within(screen.getByRole('region', { name: 'Received' })).getByRole('article');
     expect(within(c).getByText('Time to start')).toBeVisible();
-    expect(within(c).getByText('Start by 10:20')).toBeVisible();
+    expect(within(c).getByText(/^Start by/)).toHaveTextContent('Start by 10:20 AM');
     expect(second.sound.played).toEqual(['arrival']);
     await waitFor(() =>
       expect(screen.getByTestId('live-polite')).toHaveTextContent(
-        'Order 39 for Ellie, Received. Start by 10:20.',
+        'Order 39 for Ellie, Received. Start by 10:20 AM.',
       ),
     );
   });
@@ -137,10 +137,10 @@ describe('change alerts', () => {
     act(() => h.server().receive(updatedMsg(view(cancelled.order), cancelled.events)));
     expect(h.sound.played).toEqual(['change']);
     expect(within(card(45)).getByText('Check this order')).toBeVisible();
-    expect(within(card(45)).getByText('Cancelled by customer')).toBeVisible();
+    expect(within(card(45)).getByText('Canceled by customer')).toBeVisible();
     await waitFor(() =>
       expect(screen.getByTestId('live-polite')).toHaveTextContent(
-        'Order 45 for Kofi, Cancelled, Cancelled by customer.',
+        'Order 45 for Kofi, Canceled, Canceled by customer.',
       ),
     );
   });
@@ -163,7 +163,7 @@ describe('change alerts', () => {
 });
 
 describe('closing sweep (§2.13)', () => {
-  it('swept orders go straight to Finished today with no alert; an order already Cancelled stays until Got it; then the empty state', async () => {
+  it('swept orders go straight to Finished today with no alert; an order already Canceled stays until Got it; then the empty state', async () => {
     const h = renderApp();
     const made = barista(newOrder({ number: 1, name: 'Ann' }), 'start_making').order;
     const cancelled = customer(newOrder({ number: 2, name: 'Kofi' }), { type: 'cancel' }).order;
@@ -199,7 +199,7 @@ describe('closing sweep (§2.13)', () => {
     );
     expect(screen.queryByRole('article', { name: /^Order 1\b/ })).toBeNull();
     expect(h.sound.played).toEqual([]); // no alert
-    // Order 2 was already Cancelled: still here, marked, until Got it.
+    // Order 2 was already Canceled: still here, marked, until Got it.
     expect(within(card(2)).getByText('Check this order')).toBeVisible();
     expect(screen.getByRole('button', { name: '1 order to check' })).toBeInTheDocument();
     await h.user.click(screen.getByRole('button', { name: 'Got it, Order 2' }));
@@ -209,7 +209,7 @@ describe('closing sweep (§2.13)', () => {
     await h.user.click(screen.getByRole('link', { name: 'Finished today' }));
     const sweptCard = screen.getByRole('link', { name: /Order 1/ });
     expect(sweptCard).toHaveTextContent('Not made before closing');
-    expect(sweptCard).toHaveTextContent('Cancelled 10:00');
+    expect(sweptCard).toHaveTextContent('Canceled 10:00 AM');
   });
 
   it('a reconnect snapshot with a change made while offline plays the change sound', async () => {

@@ -1,24 +1,6 @@
-/* Design system 0.3.2 (package @kirks/design-system): tokens, the token-only Tailwind theme and base styles. */
+/* Design system 0.6.x (package @kirks/design-system): tokens, the token-only Tailwind theme with
+   its generated zero utilities (top-0, inset-0, …), and base styles. */
 @import '@kirks/design-system/styles.css';
 
 /* Scan this app's own files for Tailwind classes. */
 @source './';
-
-/*
- * TODO(design-gap #DS-2): workaround for two design-system package defects, until the shared
- * package is fixed (owner: Design Systems with Build; see docs/build/order-ahead-tablet.md).
- * With Tailwind's default theme off, `top-0`, `inset-x-0` and `inset-0` compile to nothing (no
- * --spacing), so TabletPage's sticky header (`sticky top-0`) doesn't stick, the toast region
- * (`fixed inset-x-0`) sits bottom left instead of bottom right, and the dialog scrim
- * (`fixed inset-0`) doesn't cover the screen (the dialog opens off screen). Zero offsets only,
- * no design values. Remove these rules when the package generates the offsets itself.
- */
-[data-part='sticky-top'] {
-  top: 0;
-}
-[data-part='toast-region'] {
-  inset-inline: 0;
-}
-[data-part='dialog-scrim'] {
-  inset: 0;
-}

@@ -1,20 +1,16 @@
 /**
  * Counter tablet app (order-ahead-tablet): T0 start screen, then the order list (T1) and its
  * screens T2, T4, T5 with the dialogs T3 and T6, connected to the order server.
- * Flow: docs/ux/order-ahead-tablet/flow.md (rev 2026-12-05c). Designs:
+ * Flow: docs/ux/order-ahead-tablet/flow.md (rev 2026-12-07e). Designs:
  * docs/ui/order-ahead-tablet/. Build notes: docs/build/order-ahead-tablet.md.
+ *
+ * Formats are the shared defaults: `en-US`, 12-hour times, US dollars (contract revision 5).
+ * The cafe's time zone comes from the server's snapshot (`TabletState.timeZone`).
  */
-import {
-  DesignSystemProvider,
-  StartScreen,
-  useAnnounce,
-  useFormat,
-  useToast,
-} from '@kirks/design-system';
+import { DesignSystemProvider, StartScreen, useAnnounce, useToast } from '@kirks/design-system';
 import { tabletCopy, type CueStorage } from '@kirks/orders';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router';
-import { APP_LOCALE, CURRENCY } from './app/format.ts';
 import { paths } from './app/navigation.ts';
 import {
   browserCueStorage,
@@ -25,7 +21,7 @@ import {
   type Services,
 } from './app/services.ts';
 import { SessionContext } from './app/session.ts';
-import { CAFE_TIME_ZONE, stableClientId, SYNC_URL } from './config.ts';
+import { stableClientId, SYNC_URL } from './config.ts';
 import { DevPanel } from './dev/DevPanel.tsx';
 import { BrowserScreenControl, type ScreenControl } from './device/screen.ts';
 import { WebAudioSoundPlayer, type SoundPlayer } from './device/sound.ts';
@@ -33,15 +29,12 @@ import { FinishedTodayScreen } from './screens/FinishedToday.tsx';
 import { MenuScreen } from './screens/MenuScreen.tsx';
 import { OrderDetailScreen } from './screens/OrderDetail.tsx';
 import { OrderListScreen } from './screens/OrderList.tsx';
-import type { WebSocketLike } from './sync/connection.ts';
+import { cafeTimeZone, type WebSocketLike } from './sync/connection.ts';
 
 export interface AppProps {
   /** Test seams; the browser defaults are used when absent. */
   syncUrl?: string;
   clientId?: string;
-  timeZone?: string;
-  locale?: string;
-  hour12?: boolean;
   createSocket?: (url: string) => WebSocketLike;
   cueStorage?: CueStorage;
   sound?: SoundPlayer;
@@ -52,50 +45,51 @@ export interface AppProps {
 }
 
 export function App(props: AppProps) {
-  const timeZone = props.timeZone ?? CAFE_TIME_ZONE;
-  return (
-    <DesignSystemProvider
-      timeZone={timeZone}
-      toastPlacement="end"
-      locale={props.locale ?? APP_LOCALE}
-      currency={CURRENCY}
-      {...(props.hour12 === undefined ? {} : { hour12: props.hour12 })}
-    >
-      <BrowserRouter>
-        <TabletRoot {...props} timeZone={timeZone} />
-      </BrowserRouter>
-    </DesignSystemProvider>
-  );
-}
-
-function TabletRoot(props: AppProps & { timeZone: string }) {
-  const location = useLocation();
   const [services] = useState(() => {
     const storage = typeof localStorage === 'undefined' ? undefined : localStorage;
     const deps: ServiceDeps = {
       syncUrl: props.syncUrl ?? SYNC_URL,
       clientId: props.clientId ?? stableClientId(storage),
-      timeZone: props.timeZone,
       cueStorage: props.cueStorage ?? browserCueStorage(),
       sound: props.sound ?? new WebAudioSoundPlayer(),
       screen: props.screen ?? new BrowserScreenControl(),
-      devMode: new URLSearchParams(location.search).has('dev'),
+      devMode:
+        typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('dev'),
       ...(props.createSocket ? { createSocket: props.createSocket } : {}),
       ...(props.requestTimeoutMs ? { requestTimeoutMs: props.requestTimeoutMs } : {}),
     };
     return createServices(deps);
   });
+  // The snapshot's time zone (the shared default until the first snapshot arrives).
+  const timeZone = useSyncExternalStore(services.conn.subscribe, () =>
+    cafeTimeZone(services.conn.getState()),
+  );
+  return (
+    <DesignSystemProvider timeZone={timeZone} toastPlacement="end">
+      <BrowserRouter>
+        <TabletRoot services={services} onServices={props.onServices} />
+      </BrowserRouter>
+    </DesignSystemProvider>
+  );
+}
+
+function TabletRoot({
+  services,
+  onServices,
+}: {
+  services: Services;
+  onServices: AppProps['onServices'];
+}) {
   const [started, setStarted] = useState(false);
   const [laterExpanded, setLaterExpanded] = useState(false);
   const announce = useAnnounce();
-  const format = useFormat();
   const toast = useToast();
   useEffect(() => {
-    services.setBridge({ announce, formatTime: format.time, toast: toast.show });
-  }, [services, announce, format, toast]);
+    services.setBridge({ announce, toast: toast.show });
+  }, [services, announce, toast]);
 
   useEffect(() => {
-    props.onServices?.(services);
+    onServices?.(services);
     const online = () => services.conn.retryNow();
     window.addEventListener('online', online);
     return () => {
@@ -107,6 +101,7 @@ function TabletRoot(props: AppProps & { timeZone: string }) {
     () => () => {
       services.conn.stop();
       services.alerts.dispose();
+      services.focus.dispose();
     },
     [services],
   );

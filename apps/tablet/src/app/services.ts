@@ -3,20 +3,20 @@
  * screens use to read them. Created once per app start; nothing here talks to the network until
  * the T0 tap calls `start()`.
  */
-import { tabletCopy, fill, webCueStorage, type CueStorage } from '@kirks/orders';
+import { fill, formatTime, tabletCopy, webCueStorage, type CueStorage } from '@kirks/orders';
 import { useNow } from '@kirks/design-system';
 import { createContext, useContext, useLayoutEffect, useSyncExternalStore } from 'react';
 import { ActionsController, type ActionsUi } from '../actions/actions.ts';
 import { AlertsController } from '../alerts/alerts.ts';
-import { TouchHolds } from '../board/stable.ts';
+import { BoardPositions, TouchHolds } from '../board/stable.ts';
 import type { ScreenControl } from '../device/screen.ts';
 import type { SoundPlayer } from '../device/sound.ts';
 import { TabletConnection, type WebSocketLike } from '../sync/connection.ts';
+import { FocusTracker } from './focus.ts';
 
 export interface ServiceDeps {
   syncUrl: string;
   clientId: string;
-  timeZone: string;
   createSocket?: (url: string) => WebSocketLike;
   cueStorage: CueStorage;
   sound: SoundPlayer;
@@ -31,17 +31,20 @@ export interface Services {
   alerts: AlertsController;
   actions: ActionsController;
   holds: TouchHolds;
+  /** Where focus is, by order (tablet flow §2.15 focus rules 1 to 5). */
+  focus: FocusTracker;
+  /** Each card's last group and place on T1 (focus rule 5, also after "Close" from T2). */
+  positions: BoardPositions;
   sound: SoundPlayer;
   screen: ScreenControl;
   devMode: boolean;
   deps: ServiceDeps;
-  /** Set by the React layer: live-region announce and cafe clock formatting. */
+  /** Set by the React layer: live-region announce and toasts. */
   setBridge: (bridge: Bridge) => void;
 }
 
 interface Bridge {
   announce: (m: string) => void;
-  formatTime: (iso: string) => string;
   toast: ActionsUi['toast'];
 }
 
@@ -52,23 +55,32 @@ export function createServices(deps: ServiceDeps): Services {
     ...(deps.createSocket ? { createSocket: deps.createSocket } : {}),
     ...(deps.requestTimeoutMs ? { requestTimeoutMs: deps.requestTimeoutMs } : {}),
   });
-  const bridge: Bridge = { announce: () => {}, formatTime: (iso) => iso, toast: () => {} };
+  const bridge: Bridge = { announce: () => {}, toast: () => {} };
   const alerts = new AlertsController({
     storage: deps.cueStorage,
     sound: deps.sound,
-    timeZone: deps.timeZone,
-    formatTime: (iso) => bridge.formatTime(iso),
+    timeZone: () => conn.timeZone(),
+    // The shared formatter (12-hour en-US) in the zone of the snapshot being handled: the
+    // provider re-renders with a new zone only after this, so announcements don't use it.
+    formatTime: (iso) => formatTime(iso, { timeZone: conn.timeZone() }),
     announce: (m) => bridge.announce(m),
   });
   conn.onSnapshot((e) => alerts.handleSnapshot(e));
   conn.onOrder((e) => alerts.handleOrder(e, Object.values(conn.getState().orders)));
+  const focus = new FocusTracker();
   const actions = new ActionsController(conn);
-  actions.ui = { touch: (id) => alerts.touch(id), toast: (t) => bridge.toast(t) };
+  actions.ui = {
+    touch: (id) => alerts.touch(id),
+    toast: (t) => bridge.toast(t),
+    focusIsOn: (id) => focus.isOn(id),
+  };
   return {
     conn,
     alerts,
     actions,
     holds: new TouchHolds(),
+    focus,
+    positions: new BoardPositions(),
     sound: deps.sound,
     screen: deps.screen,
     devMode: deps.devMode,

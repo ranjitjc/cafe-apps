@@ -3,12 +3,10 @@
  *  - VITE_SYNC_URL: the order server's WebSocket (root .env). When the app is opened from another
  *    device on the local network but the URL says localhost, the page's own host is used instead,
  *    so a real tablet reaches the server on the computer that serves the app.
- *  - CAFE_TIME_ZONE: the same variable the server reads (exposed to the app by `envPrefix` in
- *    vite.config.ts). The snapshot doesn't carry the zone (see docs/build/order-ahead-tablet.md,
- *    open question Q1), so the app reads it from the shared .env and falls back to the server's
- *    default when it is missing or not a valid IANA zone name.
+ * The cafe's time zone is not configured here: it arrives in the server's snapshot
+ * (`TabletState.timeZone`, build notes §11.1, answering tablet Q1).
  */
-import { defaultConfig, SYNC_PATH } from '@kirks/orders';
+import { SYNC_PATH } from '@kirks/orders';
 
 export function resolveSyncUrl(
   configured: string | undefined,
@@ -27,25 +25,10 @@ export function resolveSyncUrl(
   }
 }
 
-export function resolveTimeZone(configured: string | undefined): string {
-  if (configured) {
-    try {
-      new Intl.DateTimeFormat('en-GB', { timeZone: configured });
-      return configured;
-    } catch {
-      console.warn(
-        `[tablet] CAFE_TIME_ZONE "${configured}" is not a valid IANA time zone; using ${defaultConfig.timeZone}.`,
-      );
-    }
-  }
-  return defaultConfig.timeZone;
-}
-
 export const SYNC_URL = resolveSyncUrl(
   import.meta.env.VITE_SYNC_URL,
   typeof window === 'undefined' ? undefined : window.location,
 );
-export const CAFE_TIME_ZONE = resolveTimeZone(import.meta.env.CAFE_TIME_ZONE);
 
 /** No reply to a request within this long while connected = "no reply" (tablet flow §2.15). */
 export const REQUEST_TIMEOUT_MS = 8000;

@@ -90,10 +90,19 @@ export function ordering(paused = false) {
 
 export function snapshotMsg(
   orders: OrderView[],
-  opts: { now?: Date | number; menu?: Menu; paused?: boolean; devTools?: boolean } = {},
+  opts: {
+    now?: Date | number;
+    menu?: Menu;
+    paused?: boolean;
+    devTools?: boolean;
+    /** The cafe's time zone, as the server sends it (UTC in the tests). */
+    timeZone?: string | null;
+  } = {},
 ) {
+  const timeZone = opts.timeZone === undefined ? 'UTC' : opts.timeZone;
   return {
     type: 'snapshot',
+    ...(timeZone ? { timeZone } : {}),
     protocol: 1,
     seq: ++seq,
     serverTime: iso(opts.now ?? T0),
@@ -206,6 +215,76 @@ export class FakeSound implements SoundPlayer {
   }
 }
 
+export interface Note {
+  type: string;
+  freq: number;
+  start: number;
+  stop: number;
+  ramps: [string, number, number][];
+}
+
+/** A Web Audio context that records every note it is asked to play (patterns.md §12.1 tests). */
+export class FakeAudioContext {
+  static last: FakeAudioContext | null = null;
+  state: AudioContextState = 'suspended';
+  currentTime = 0;
+  destination = {} as AudioDestinationNode;
+  notes: Note[] = [];
+  constructor() {
+    FakeAudioContext.last = this;
+  }
+  addEventListener() {}
+  resume() {
+    this.state = 'running';
+    return Promise.resolve();
+  }
+  createBuffer() {
+    return {} as AudioBuffer;
+  }
+  createBufferSource() {
+    return { buffer: null, connect: () => {}, start: () => {} } as unknown as AudioBufferSourceNode;
+  }
+  createGain() {
+    const ramps: [string, number, number][] = [];
+    const rec = (kind: string) => (v: number, t: number) => ramps.push([kind, v, t]);
+    const node = {
+      gain: {
+        setValueAtTime: rec('set'),
+        exponentialRampToValueAtTime: rec('exp'),
+        linearRampToValueAtTime: rec('lin'),
+      },
+      connect: (x: unknown) => x,
+      ramps,
+    };
+    return node as unknown as GainNode;
+  }
+  createOscillator() {
+    const note: Note = { type: '', freq: 0, start: -1, stop: -1, ramps: [] };
+    this.notes.push(note);
+    const osc = {
+      set type(v: string) {
+        note.type = v;
+      },
+      frequency: {
+        setValueAtTime: (v: number) => {
+          note.freq = v;
+        },
+      },
+      connect: (gain: { ramps: Note['ramps'] }) => {
+        note.ramps = gain.ramps;
+        return gain;
+      },
+      start: (t: number) => {
+        note.start = t;
+      },
+      stop: (t: number) => {
+        note.stop = t;
+      },
+    };
+    return osc as unknown as OscillatorNode;
+  }
+}
+
 export function memoryCueStorage(
   initial: string | null = null,
 ): CueStorage & { value: string | null } {
@@ -240,6 +319,8 @@ export function renderApp(
     url?: string;
     storage?: ReturnType<typeof memoryCueStorage>;
     sound?: FakeSound;
+    /** A real player instead of the FakeSound (e.g. WebAudioSoundPlayer on a FakeAudioContext). */
+    player?: SoundPlayer;
   } & Partial<AppProps> = {},
 ): Harness {
   window.history.replaceState(null, '', opts.url ?? '/');
@@ -253,16 +334,13 @@ export function renderApp(
     <App
       syncUrl="ws://test.invalid/ws"
       clientId="tablet-test"
-      timeZone="UTC"
-      locale="en-US"
-      hour12={false}
       createSocket={(url) => {
         const s = new FakeSocket(url);
         sockets.push(s);
         return s;
       }}
       cueStorage={storage}
-      sound={sound}
+      sound={opts.player ?? sound}
       screen={screenControl}
       requestTimeoutMs={opts.requestTimeoutMs ?? 3000}
       onServices={(s) => {

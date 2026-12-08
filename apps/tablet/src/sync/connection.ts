@@ -56,6 +56,17 @@ export interface TabletState {
   pausedLine: boolean;
   /** Back online message (T1d-4 resumed / T1d-5 plain); clears itself. */
   backOnline: null | 'resumed' | 'plain';
+  /**
+   * The cafe's IANA time zone from the snapshot (`SnapshotMessage['timeZone']`, build notes
+   * §11.1); null until the first snapshot, or if a server leaves it out. Times on screen and the
+   * cue record's business day use it (falling back to the shared default, `cafeTimeZone`).
+   */
+  timeZone: string | null;
+}
+
+/** The cafe's time zone for `state`: the snapshot's, else the shared default. */
+export function cafeTimeZone(state: Pick<TabletState, 'timeZone'>): string {
+  return state.timeZone ?? defaultConfig.timeZone;
 }
 
 export type SnapshotKind = 'first' | 'reconnect' | 'recheck';
@@ -137,6 +148,7 @@ const initialState: TabletState = {
   lastUpdatedAt: null,
   pausedLine: false,
   backOnline: null,
+  timeZone: null,
 };
 
 export class TabletConnection {
@@ -203,6 +215,11 @@ export class TabletConnection {
   /** Server-clock now. */
   serverNow(): number {
     return Date.now() + this.state.offsetMs;
+  }
+
+  /** The cafe's time zone: the snapshot's, else the shared default (before the first snapshot). */
+  timeZone(): string {
+    return cafeTimeZone(this.state);
   }
 
   private set(patch: Partial<TabletState>) {
@@ -484,6 +501,7 @@ export class TabletConnection {
       devTools: msg.devTools,
       pausedLine: false,
       backOnline,
+      timeZone: msg.timeZone ?? this.state.timeZone,
     });
     const event: SnapshotEvent = { prev, orders: msg.orders, kind, serverNow: time.lastUpdatedAt };
     for (const l of this.snapshotListeners) l(event);

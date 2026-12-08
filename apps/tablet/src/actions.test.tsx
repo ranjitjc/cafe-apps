@@ -52,7 +52,8 @@ describe('order actions', () => {
     // OC-8
     const c = card(42);
     expect(within(c).getByText('Being made', { selector: 'span' })).toBeInTheDocument();
-    expect(within(c).getByText(/^Started 10:00/)).toBeInTheDocument();
+    // Times are 12-hour en-US; only the time value is in its own span (DS "Times on one line").
+    expect(within(c).getByText(/^Started/)).toHaveTextContent('Started 10:00 AM');
     expect(within(c).getByRole('button', { name: 'Mark ready, Order 42' })).toBeInTheDocument();
     expect(
       within(c).getByRole('button', { name: /^Undo, Order 42, (10|9) seconds left$/ }),
@@ -107,18 +108,31 @@ describe('order actions', () => {
       updatedMsg(view(cancelled.order), cancelled.events),
       refusedMsg(r.requestId, { kind: 'conflict', status: 'cancelled' }, view(cancelled.order)),
     ]);
-    const message = "Order 45 changed before your tap went through. It's now Cancelled.";
-    expect(within(card(45)).getByRole('alert')).toHaveTextContent(message);
+    const message = "Order 45 changed before your tap went through. It's now Canceled.";
+    const alert = within(card(45)).getByRole('alert');
+    expect(alert).toHaveTextContent(message);
+    expect(alert).not.toHaveAttribute('tabindex');
+    // Focus rule 2: "Start making" is gone, so focus goes to "Got it" (preference 2).
+    expect(screen.getByRole('button', { name: 'Got it, Order 45' })).toHaveFocus();
     // An action on another card doesn't clear it; neither does time passing.
     await h.user.click(screen.getByRole('button', { name: 'Start making, Order 46' }));
     expect(within(card(45)).getByRole('alert')).toHaveTextContent(message);
-    // The next action on that card does.
+    // The next action on that card: the message stays while it runs...
     await h.user.click(screen.getByRole('button', { name: 'Got it, Order 45' }));
-    expect(within(card(45)).queryByRole('alert')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Got it, Order 45' })).toHaveAttribute(
+      'aria-busy',
+      'true',
+    );
+    expect(within(card(45)).getByRole('alert')).toHaveTextContent(message);
     expect(h.server().last('acknowledge')).toMatchObject({
       orderId: o.id,
       changeIds: cancelled.order.changesToCheck.map((c) => c.id),
     });
+    // ...and goes when it succeeds (the Canceled card leaves the board with it).
+    const acked = { ...cancelled.order, changesToCheck: [], version: cancelled.order.version + 1 };
+    await reply(h, 'acknowledge', (r) => [updatedMsg(view(acked)), okMsg(r.requestId)]);
+    expect(screen.queryByRole('article', { name: /^Order 45\b/ })).toBeNull();
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 
   it('OC-48: Mark ready lost to Mark unavailable: refusal plus blocked.mark_ready as its second line', async () => {
@@ -151,11 +165,25 @@ describe('order actions', () => {
     expect(markReady).toHaveAccessibleDescription(
       "Can't mark ready until Priya chooses a swap or refund.",
     );
-    // Still there after another update; cleared by the next action on the card (Add 5 min).
+    // Focus rule 1: focus stays on the tapped "Mark ready", now aria-disabled.
+    expect(markReady).toHaveFocus();
+    // Still there after an update that leaves it true, and after a tap on the blocked button.
     act(() => h.server().receive(updatedMsg(view({ ...now, version: now.version + 1 }), [], at)));
     expect(within(card(40)).getByRole('alert')).toBeInTheDocument();
+    await h.user.click(markReady);
+    expect(h.server().all('barista_action')).toHaveLength(1);
+    expect(within(card(40)).getByRole('alert')).toHaveTextContent(/swap or refund\.$/);
+    // Cleared, both lines together, when the next action on the card (Add 5 min) succeeds.
     await h.user.click(screen.getByRole('button', { name: 'Add 5 min, Order 40' }));
+    expect(within(card(40)).getByRole('alert')).toBeInTheDocument(); // in progress: kept
+    const added = barista({ ...now, version: now.version + 1 }, 'add_time', at);
+    await reply(h, 'barista_action', (r) => [
+      updatedMsg(view(added.order), added.events, at),
+      okMsg(r.requestId),
+    ]);
     expect(within(card(40)).queryByRole('alert')).toBeNull();
+    expect(within(card(40)).queryByText(/changed before your tap/)).toBeNull();
+    expect(within(card(40)).getAllByText(/Can't mark ready until Priya/)).toHaveLength(1); // the reason
   });
 
   it('T1f-2: a duplicate tap is refused quietly', async () => {
@@ -193,7 +221,7 @@ describe('order actions', () => {
     expect(h.server().last('acknowledge')!.requestId).toBe(first.requestId);
     const acked = { ...cancelled, changesToCheck: [], version: cancelled.version + 1 };
     await reply(h, 'acknowledge', (r) => [updatedMsg(view(acked)), okMsg(r.requestId)]);
-    // OC-23: the Cancelled order moves to Finished today.
+    // OC-23: the Canceled order moves to Finished today.
     expect(screen.queryByRole('article', { name: /^Order 45/ })).toBeNull();
     expect(screen.getByText('No orders right now.')).toBeVisible();
   });
@@ -261,12 +289,23 @@ describe('order actions', () => {
       ]),
       refusedMsg(r.requestId, { kind: 'conflict', status: 'cancelled' }, view(swept)),
     ]);
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      "Order 42 changed before your tap went through. It's now Cancelled.",
+    // Page-level, focused (focus rule 3): tabindex="-1", no role, not sent to the live region.
+    const banner = screen
+      .getByText(/^Order 42 changed before your tap went through/)
+      .closest<HTMLElement>('[data-part="banner"]')!;
+    expect(banner).toHaveTextContent(
+      "Order 42 changed before your tap went through. It's now Canceled.",
     );
-    expect(screen.queryByRole('article', { name: /^Order 42/ })).toBeNull();
-    await h.user.click(screen.getByRole('button', { name: 'Start making, Order 50' }));
+    expect(banner).toHaveAttribute('tabindex', '-1');
+    expect(banner).not.toHaveAttribute('role');
+    expect(banner.closest('[data-part="page-banners"]')).not.toBeNull();
+    await waitFor(() => expect(banner).toHaveFocus());
     expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.getByTestId('live-polite')).not.toHaveTextContent(/changed before your tap/);
+    expect(screen.queryByRole('article', { name: /^Order 42/ })).toBeNull();
+    // Cleared by the next action anywhere.
+    await h.user.click(screen.getByRole('button', { name: 'Start making, Order 50' }));
+    expect(screen.queryByText(/^Order 42 changed before your tap/)).toBeNull();
   });
 
   it('B7 Add 5 min: the time-added line replaces the ready-by line (OC-27)', async () => {
@@ -284,7 +323,9 @@ describe('order actions', () => {
       updatedMsg(view(added.order), added.events, at),
       okMsg(r.requestId),
     ]);
-    expect(within(card(43)).getByText('Now ready around 10:15.')).toBeVisible();
+    expect(within(card(43)).getByText(/^Now ready around/)).toHaveTextContent(
+      'Now ready around 10:15 AM.',
+    );
     expect(within(card(43)).queryByText(/^Ready around/)).toBeNull();
     expect(within(card(43)).queryByText('Running late')).toBeNull();
   });
@@ -297,9 +338,9 @@ describe('offline, reconnecting and back online (§2.14)', () => {
     const cancelled = customer(newOrder({ number: 45 }), { type: 'cancel' }).order;
     await startWith(h, [view(started.order), view(cancelled)]);
     act(() => h.server().drop());
-    expect(
-      screen.getByText('Tablet offline. Last updated 10:00. Orders may be out of date.'),
-    ).toBeVisible();
+    expect(screen.getByText(/^Tablet offline\. Last updated/)).toHaveTextContent(
+      'Tablet offline. Last updated 10:00 AM. Orders may be out of date.',
+    );
     const markReady = screen.getByRole('button', { name: 'Mark ready, Order 42' });
     expect(markReady).toHaveAttribute('aria-disabled', 'true');
     expect(markReady).toHaveAccessibleDescription("Can't be used while the tablet is offline.");

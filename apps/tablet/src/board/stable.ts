@@ -94,3 +94,22 @@ export class BoardMemory {
     return next;
   }
 }
+
+/**
+ * Each card's group and place on T1 as last drawn (tablet flow §2.15 focus rule 5: "from the
+ * place the card had"). Kept for the session in the services, so "Close" from T2 can still place
+ * focus after the order has left the board while T2 was open. Entries for orders that left stay
+ * (that is what they are for); they are only overwritten when the order is drawn again.
+ */
+export class BoardPositions {
+  private readonly at = new Map<string, { group: string; index: number }>();
+
+  remember(groups: Readonly<Record<string, readonly { id: string }[]>>): void {
+    for (const [group, orders] of Object.entries(groups))
+      orders.forEach((o, index) => this.at.set(o.id, { group, index }));
+  }
+
+  get(orderId: string): { group: string; index: number } | undefined {
+    return this.at.get(orderId);
+  }
+}

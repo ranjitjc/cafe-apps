@@ -23,6 +23,8 @@ afterEach(() => {
 });
 
 const group = (name: string) => screen.getByRole('region', { name });
+const laterSummary = () =>
+  document.querySelector<HTMLElement>('[data-part="group-summary"]') as HTMLElement;
 
 describe('T0 start screen', () => {
   it('T0-1: one button with focus; the tap unlocks sound, goes full screen and connects', async () => {
@@ -104,10 +106,16 @@ describe('T1 order list', () => {
     const later = newOrder({ number: 47, name: 'Grace', scheduled: new Date(+T0 + min(75)) });
     await startWith(h, [view(later)]);
     expect(screen.getByText('Nothing to make right now.')).toBeVisible();
-    expect(screen.getByText('Next: Order 47 for Grace, start by 11:05.')).toBeVisible();
+    expect(screen.getByText('Next: Order 47 for Grace, start by 11:05 AM.')).toBeVisible();
     const toggle = screen.getByRole('button', { name: 'Later today (1)' });
     expect(toggle).toHaveAttribute('aria-expanded', 'false'); // T1c-1: collapsed on load
-    expect(screen.getByText('Next start by 11:05')).toBeVisible();
+    // "Next start by" is a <p> beside the <h2> (patterns.md §16), the time on one line.
+    const summary = laterSummary();
+    expect(summary.tagName).toBe('P');
+    expect(summary).toHaveTextContent('Next start by 11:05 AM');
+    expect(summary.textContent).toBe('Next start by 11:05\u202FAM');
+    expect(summary.previousElementSibling?.tagName).toBe('H2');
+    expect(summary.querySelector('[data-part="time"]')).toHaveTextContent('11:05 AM');
   });
 
   it('T1-5 and T1-9: groups in order, sorted; empty groups keep their heading only', async () => {
@@ -125,9 +133,13 @@ describe('T1 order list', () => {
     // T1-9: Ready has its heading and nothing under it.
     expect(within(group('Ready')).queryAllByRole('listitem')).toHaveLength(0);
     expect(screen.getByRole('heading', { level: 2, name: 'Ready' })).toBeInTheDocument();
-    // Status is text on every card; the clock is visible.
+    // Status is text on every card; the clock is right after the heading (12-hour en-US).
     expect(within(group('Received')).getAllByText('Received').length).toBeGreaterThan(1);
-    expect(screen.getByText('10:00')).toBeInTheDocument();
+    const clock = document.querySelector('[data-part="clock"]')!;
+    expect(clock).toHaveTextContent('10:00 AM');
+    expect(clock.previousElementSibling).toBe(
+      screen.getByRole('heading', { level: 1, name: 'Orders' }),
+    );
     await expectNoAxeViolations(document.body);
   });
 
@@ -139,8 +151,10 @@ describe('T1 order list', () => {
     await h.user.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     expect(toggle).toHaveFocus(); // toggling never moves focus
-    expect(screen.getByText('Pickup at 11:15')).toBeVisible();
-    expect(screen.getByText('Start by 11:05')).toBeVisible();
+    const card = screen.getByRole('article', { name: /^Order 47\b/ });
+    expect(card).toBeVisible();
+    expect(card).toHaveTextContent('Pickup at 11:15 AM');
+    expect(card).toHaveTextContent('Start by 11:05 AM');
     // Leave T1 and come back: still expanded.
     await h.user.click(screen.getByRole('link', { name: 'Finished today' }));
     await h.user.click(screen.getByRole('link', { name: 'Back to orders' }));

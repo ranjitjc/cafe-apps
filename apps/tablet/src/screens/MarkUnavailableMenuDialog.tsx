@@ -67,6 +67,7 @@ export function MarkUnavailableMenuDialog({
         failed ? (
           <Banner
             tone="error"
+            announce="alert"
             actions={
               <Button
                 variant="secondary"

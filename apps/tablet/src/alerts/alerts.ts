@@ -7,7 +7,10 @@
  *    with no stored record, nothing already open gets a cue.
  *  - "Check this order": from the server's `changesToCheck`. A change id the tablet hasn't seen
  *    before (live, or made while offline and seen in the reconnect snapshot) plays the change
- *    sound once; while any order has a change waiting, the change sound repeats every 60 s.
+ *    sound once; while any order has a change waiting, the change sound repeats 60 s after the
+ *    last one (patterns.md §12.1: the reminder timer restarts from the last Sound B).
+ *  - Sounds (patterns.md §12.1): one per kind per update; if both are due, Sound B (change)
+ *    first, then Sound A (arrival / start-by), which the player starts 250 ms after B ends.
  *  - Announcements through the polite live region, starting with "Order {n}", batched by the
  *    live region when several arrive together. Running late and Pickup overdue are announced
  *    (a11y.flag) but have no sound or cue (rule 7). Countdowns are never announced.
@@ -39,8 +42,9 @@ export const REMINDER_INTERVAL_MS = 60_000;
 export interface AlertsOptions {
   storage: CueStorage;
   sound: SoundPlayer;
-  timeZone: string;
-  /** Clock time in the cafe's zone (DesignSystemProvider's `useFormat().time`). */
+  /** The cafe's time zone (the snapshot's), read when the business day is needed. */
+  timeZone: () => string;
+  /** A `{time}` in the cafe's zone, 12-hour en-US (the shared `formatTime`). */
   formatTime: (iso: string) => string;
   announce: (message: string) => void;
   reminderIntervalMs?: number;
@@ -50,7 +54,8 @@ export class AlertsController {
   private record: CueRecord | null;
   private loadedDay: string | null = null;
   private seenChanges = new Set<string>();
-  private reminder: ReturnType<typeof setInterval> | null = null;
+  private reminder: ReturnType<typeof setTimeout> | null = null;
+  private waiting = false;
   private readonly listeners = new Set<() => void>();
   private version = 0;
 
@@ -86,12 +91,12 @@ export class AlertsController {
   }
 
   dispose(): void {
-    if (this.reminder) clearInterval(this.reminder);
+    if (this.reminder) clearTimeout(this.reminder);
     this.reminder = null;
   }
 
   private day(serverNow: number) {
-    return businessDay(serverNow, this.opts.timeZone);
+    return businessDay(serverNow, this.opts.timeZone());
   }
 
   private sync(orders: readonly OrderView[], serverNow: number): CueAlert[] {
@@ -136,10 +141,8 @@ export class AlertsController {
         }
       }
     }
-    if (cueAlerts.length) this.opts.sound.play('arrival');
-    if (newChange) this.opts.sound.play('change');
+    this.playSounds(cueAlerts.length > 0, newChange, e.orders);
     for (const m of messages) this.opts.announce(m);
-    this.updateReminder(e.orders);
   }
 
   handleOrder(e: OrderEvent, allOrders: readonly OrderView[]): void {
@@ -154,23 +157,35 @@ export class AlertsController {
       newChange = true;
     }
     messages.push(...this.eventMessages(e.events, o, cueAlerts.length > 0));
-    if (cueAlerts.length) this.opts.sound.play('arrival');
-    if (newChange) this.opts.sound.play('change');
+    this.playSounds(cueAlerts.length > 0, newChange, allOrders);
     for (const m of messages) this.opts.announce(m);
-    this.updateReminder(allOrders);
   }
 
-  private updateReminder(orders: readonly OrderView[]) {
-    const waiting = orders.some((o) => o.changesToCheck.length > 0);
-    if (waiting && !this.reminder) {
-      this.reminder = setInterval(
-        () => this.opts.sound.play('change'),
-        this.opts.reminderIntervalMs ?? REMINDER_INTERVAL_MS,
-      );
-    } else if (!waiting && this.reminder) {
-      clearInterval(this.reminder);
+  /**
+   * One update's sounds: each kind once; B (change) before A (arrival), never overlapping (the
+   * player queues A 250 ms after B ends). Then the 60-second reminder: it runs while any change
+   * waits for "Got it" and restarts from the last B, so it never follows a fresh B within 60 s.
+   */
+  private playSounds(arrival: boolean, change: boolean, orders: readonly OrderView[]) {
+    if (change) this.opts.sound.play('change');
+    if (arrival) this.opts.sound.play('arrival');
+    this.waiting = orders.some((o) => o.changesToCheck.length > 0);
+    if (!this.waiting) {
+      if (this.reminder) clearTimeout(this.reminder);
       this.reminder = null;
+    } else if (change || !this.reminder) {
+      this.scheduleReminder();
     }
+  }
+
+  private scheduleReminder() {
+    if (this.reminder) clearTimeout(this.reminder);
+    this.reminder = setTimeout(() => {
+      this.reminder = null;
+      if (!this.waiting) return;
+      this.opts.sound.play('change');
+      this.scheduleReminder();
+    }, this.opts.reminderIntervalMs ?? REMINDER_INTERVAL_MS);
   }
 
   /* ------------------------------------------------------------------------------------ */

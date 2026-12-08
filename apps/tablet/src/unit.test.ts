@@ -1,6 +1,7 @@
 /**
- * Unit tests: the connection's phases and timers (fake timers), the 60-second reminder, the
- * board stabiliser, configuration, and how unanswered actions are settled.
+ * Unit tests: the connection's phases and timers (fake timers), the cafe time zone from the
+ * snapshot, the 60-second reminder, the order sounds (a fake Web Audio context), the board
+ * stabiliser, configuration, and how unanswered actions are settled.
  */
 import {
   defaultConfig,
@@ -8,18 +9,28 @@ import {
   formatTime,
   PING_INTERVAL_MS,
   PONG_TIMEOUT_MS,
+  TIME_SPACE,
 } from '@kirks/orders';
-import { APP_LOCALE, CURRENCY } from './app/format.ts';
 import { min, T0 } from '@kirks/orders/test-fixtures';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applied } from './actions/actions.ts';
 import { AlertsController } from './alerts/alerts.ts';
 import { stabilise } from './board/stable.ts';
-import { resolveSyncUrl, resolveTimeZone } from './config.ts';
+import { resolveSyncUrl } from './config.ts';
+import {
+  ATTACK_S,
+  BETWEEN_SOUNDS_S,
+  SOUNDS,
+  soundLength,
+  WebAudioSoundPlayer,
+  type AudioContextLike,
+} from './device/sound.ts';
+import type { Note } from './test/harness.tsx';
 import { TabletConnection } from './sync/connection.ts';
 import {
   barista,
   customer,
+  FakeAudioContext,
   FakeSocket,
   FakeSound,
   memoryCueStorage,
@@ -145,6 +156,20 @@ describe('TabletConnection', () => {
     expect(await p).toEqual({ kind: 'timeout' });
   });
 
+  it("the cafe's time zone comes from the snapshot (the shared default until then)", () => {
+    const { conn, last } = connection();
+    expect(conn.timeZone()).toBe(defaultConfig.timeZone);
+    expect(defaultConfig.timeZone).toBe('America/New_York');
+    conn.start();
+    last().open();
+    last().receive(snapshotMsg([], { timeZone: 'America/Chicago' }));
+    expect(conn.getState().timeZone).toBe('America/Chicago');
+    expect(conn.timeZone()).toBe('America/Chicago');
+    // A snapshot without one (an older server) keeps the zone already known.
+    last().receive(snapshotMsg([], { timeZone: null }));
+    expect(conn.timeZone()).toBe('America/Chicago');
+  });
+
   it('a drop settles waiting requests as dropped', async () => {
     const { conn, last } = connection();
     conn.start();
@@ -165,7 +190,7 @@ describe('60-second reminder (§2.5 rule 3)', () => {
     const alerts = new AlertsController({
       storage: memoryCueStorage(),
       sound,
-      timeZone: 'UTC',
+      timeZone: () => 'UTC',
       formatTime: (iso) => iso,
       announce: () => {},
     });
@@ -188,6 +213,136 @@ describe('60-second reminder (§2.5 rule 3)', () => {
     vi.advanceTimersByTime(120_000);
     expect(sound.played).toHaveLength(3);
     alerts.dispose();
+  });
+
+  it('restarts from the last B: a new change resets the 60 s; B plays before A when both are due', () => {
+    const sound = new FakeSound('on');
+    const alerts = new AlertsController({
+      storage: memoryCueStorage(),
+      sound,
+      timeZone: () => 'UTC',
+      formatTime: (iso) => iso,
+      announce: () => {},
+    });
+    const a = newOrder({ number: 45 });
+    const b = newOrder({ number: 46 });
+    alerts.handleSnapshot({
+      prev: null,
+      orders: [view(a), view(b)],
+      kind: 'first',
+      serverNow: +T0,
+    });
+    const ca = customer(a, { type: 'cancel' });
+    alerts.handleOrder(
+      { prev: view(a), order: view(ca.order), events: ca.events, serverNow: +T0 },
+      [view(ca.order), view(b)],
+    );
+    expect(sound.played).toEqual(['change']);
+    vi.advanceTimersByTime(40_000);
+    const cb = customer(b, { type: 'cancel' });
+    alerts.handleOrder(
+      { prev: view(b), order: view(cb.order), events: cb.events, serverNow: +T0 },
+      [view(ca.order), view(cb.order)],
+    );
+    expect(sound.played).toEqual(['change', 'change']);
+    // 60 s after the first B the reminder doesn't play: it restarted from the second B.
+    vi.advanceTimersByTime(20_000);
+    expect(sound.played).toHaveLength(2);
+    vi.advanceTimersByTime(40_000);
+    expect(sound.played).toHaveLength(3);
+    // A reconnect snapshot with a new change and a new arrival: B, then A.
+    sound.played = [];
+    const c = newOrder({ number: 47 });
+    const prev = { [a.id]: view(ca.order), [b.id]: view(cb.order) };
+    const d = customer(newOrder({ id: 'order-x', number: 48 }), { type: 'cancel' }).order;
+    alerts.handleSnapshot({
+      prev,
+      orders: [view(ca.order), view(cb.order), view(c), view(d)],
+      kind: 'reconnect',
+      serverNow: +T0,
+    });
+    expect(sound.played).toEqual(['change', 'arrival']);
+    alerts.dispose();
+  });
+});
+
+/* ---------------------------------------------------------------------------------------- */
+/* Order sounds through a fake Web Audio context (patterns.md §12.1)                         */
+/* ---------------------------------------------------------------------------------------- */
+
+function unlockedPlayer() {
+  const player = new WebAudioSoundPlayer(FakeAudioContext as unknown as new () => AudioContextLike);
+  player.unlock();
+  const ctx = FakeAudioContext.last!;
+  ctx.state = 'running';
+  return { player, ctx };
+}
+
+const close = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+
+describe('order sounds (patterns.md §12.1, placeholder until the rebrand)', () => {
+  it('Sound A: sine, 660 Hz 180 ms, 20 ms gap, 990 Hz 280 ms; peak 0.4; 15 ms attack, exponential fall', () => {
+    const { player, ctx } = unlockedPlayer();
+    player.play('arrival');
+    expect(ctx.notes.map((n) => [n.type, n.freq])).toEqual([
+      ['sine', 660],
+      ['sine', 990],
+    ]);
+    const [first, second] = ctx.notes as [Note, Note];
+    expect(close(first.stop - first.start, 0.18)).toBe(true);
+    expect(close(second.start - first.stop, 0.02)).toBe(true);
+    expect(close(second.stop - second.start, 0.28)).toBe(true);
+    for (const n of ctx.notes) {
+      const [attack, fall] = n.ramps.filter((r) => r[0] === 'exp');
+      expect(attack![1]).toBe(0.4);
+      expect(close(attack![2] - n.start, ATTACK_S)).toBe(true);
+      expect(fall![1]).toBeLessThan(0.001);
+      expect(close(fall![2], n.stop)).toBe(true);
+    }
+    expect(close(soundLength('arrival'), 0.48)).toBe(true);
+  });
+
+  it('Sound B: triangle, 880 / 660 / 440 Hz for 160 / 160 / 300 ms, 30 ms gaps; peak 0.3', () => {
+    const { player, ctx } = unlockedPlayer();
+    player.play('change');
+    expect(ctx.notes.map((n) => [n.type, n.freq])).toEqual([
+      ['triangle', 880],
+      ['triangle', 660],
+      ['triangle', 440],
+    ]);
+    const lengths = ctx.notes.map((n) => Math.round((n.stop - n.start) * 1000));
+    expect(lengths).toEqual([160, 160, 300]);
+    const gaps = ctx.notes
+      .slice(1)
+      .map((n, i) => Math.round((n.start - ctx.notes[i]!.stop) * 1000));
+    expect(gaps).toEqual([30, 30]);
+    expect(ctx.notes.every((n) => n.ramps.some((r) => r[0] === 'exp' && r[1] === 0.3))).toBe(true);
+    expect(SOUNDS.change.peak).toBe(0.3);
+  });
+
+  it('never overlaps: B then A starts 250 ms after B ends', () => {
+    const { player, ctx } = unlockedPlayer();
+    player.play('change');
+    player.play('arrival');
+    const bEnd = Math.max(...ctx.notes.slice(0, 3).map((n) => n.stop));
+    const aStart = ctx.notes[3]!.start;
+    expect(close(aStart - bEnd, BETWEEN_SOUNDS_S)).toBe(true);
+    // Later, with nothing playing, a sound starts at once.
+    ctx.currentTime = 10;
+    player.play('arrival');
+    expect(ctx.notes[5]!.start).toBeLessThan(10.1);
+  });
+
+  it('plays nothing while sound is off (T1-8)', () => {
+    const player = new WebAudioSoundPlayer(
+      FakeAudioContext as unknown as new () => AudioContextLike,
+    );
+    player.play('change');
+    player.unlock();
+    const ctx = FakeAudioContext.last!;
+    ctx.state = 'suspended';
+    player.play('change');
+    expect(ctx.notes).toHaveLength(0);
   });
 });
 
@@ -219,13 +374,6 @@ describe('config', () => {
     expect(resolveSyncUrl(undefined, { hostname: 'tablet.local', protocol: 'http:' })).toBe(
       'ws://tablet.local:8787/ws',
     );
-  });
-  it('falls back to the server default for a time zone that is not an IANA name', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    expect(resolveTimeZone('United States/New_York')).toBe(defaultConfig.timeZone);
-    expect(resolveTimeZone('Europe/London')).toBe('Europe/London');
-    expect(resolveTimeZone(undefined)).toBe(defaultConfig.timeZone);
-    warn.mockRestore();
   });
 });
 
@@ -262,16 +410,15 @@ describe('TabletConnection: refused reconnects', () => {
   });
 });
 
-describe('US English formats (tablet flow rev 2026-12-07a and 2026-12-07b)', () => {
-  it('money: en-US and USD, "$" before the number, never "US$"', () => {
-    const money = (pence: number) => formatMoney(pence, { currency: CURRENCY, locale: APP_LOCALE });
-    expect(money(1080)).toBe('$10.80');
-    expect(money(50)).toBe('$0.50');
-    expect(money(102000)).toBe('$1,020.00');
+describe('US English formats (contract revision 5; the shared defaults, no app overrides)', () => {
+  it('money: "$" before the number, never "US$"', () => {
+    expect(formatMoney(1080)).toBe('$10.80');
+    expect(formatMoney(50)).toBe('$0.50');
+    expect(formatMoney(102000)).toBe('$1,020.00');
   });
 
-  it('clock times: en-US 12-hour with AM/PM, whatever the device prefers', () => {
-    const t = formatTime('2026-12-05T14:30:00.000Z', { timeZone: 'UTC', locale: APP_LOCALE });
-    expect(t).toMatch(/^0?2:30\sPM$/);
+  it('times: 12-hour en-US, no leading zero, U+202F before AM/PM', () => {
+    expect(formatTime('2026-12-05T14:30:00.000Z', { timeZone: 'UTC' })).toBe(`2:30${TIME_SPACE}PM`);
+    expect(formatTime('2026-12-05T07:05:00.000Z', { timeZone: 'UTC' })).toBe(`7:05${TIME_SPACE}AM`);
   });
 });

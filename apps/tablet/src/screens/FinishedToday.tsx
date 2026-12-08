@@ -1,9 +1,12 @@
 /**
  * T4 Finished today (state inventory T4-1, T4-2): today's Picked up orders, acknowledged
- * cancellations and closing-sweep cancellations, most recent first, view only. Each card is one
- * link to a read-only T2. Design: docs/ui/order-ahead-tablet/finished-today.html.
+ * cancellations and closing-sweep cancellations, most recent first, view only. The DS tablet
+ * page with "Back to orders" in the leading slot; each order is a summary card (components.md
+ * §7 "Summary variant look": display-size "Order {n}", the name, compact status, the finishing
+ * time, a trailing chevron), one link to a read-only T2.
+ * Design: docs/ui/order-ahead-tablet/finished-today.html.
  */
-import { ButtonLink, EmptyState, OrderCard } from '@kirks/design-system';
+import { ButtonLink, EmptyState, OrderCard, TabletPage } from '@kirks/design-system';
 import { groupBoard, tabletCopy, type OrderView } from '@kirks/orders';
 import { useLayoutEffect, useRef } from 'react';
 import { focusElement } from '../app/focus.ts';
@@ -11,7 +14,6 @@ import { paths, useLinkProps } from '../app/navigation.ts';
 import { useConnectionMode, usePageTitle, useServerNow, useTabletState } from '../app/services.ts';
 import { ConnectionBanner, PageMessage } from '../components/Banners.tsx';
 import { usePageBannersShown } from '../components/useBanners.ts';
-import { SubPage } from '../components/SubPage.tsx';
 
 export function FinishedTodayScreen() {
   usePageTitle(tabletCopy['title.finished']);
@@ -28,7 +30,7 @@ export function FinishedTodayScreen() {
   const finished = groupBoard(Object.values(state.orders), now).finished_today as OrderView[];
 
   return (
-    <SubPage
+    <TabletPage
       leading={
         <ButtonLink variant="secondary" {...link(paths.orders)}>
           {tabletCopy['nav.back']}
@@ -36,13 +38,14 @@ export function FinishedTodayScreen() {
       }
       heading={tabletCopy['screen.finished_today']}
       headingRef={heading}
+      headingFocusable
       banners={
         bannersShown ? (
           <>
             <ConnectionBanner />
             <PageMessage />
           </>
-        ) : null
+        ) : undefined
       }
     >
       {finished.length === 0 ? (
@@ -65,6 +68,6 @@ export function FinishedTodayScreen() {
           ))}
         </ul>
       )}
-    </SubPage>
+    </TabletPage>
   );
 }

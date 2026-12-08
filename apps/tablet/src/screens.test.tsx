@@ -45,7 +45,7 @@ describe('T2 order detail', () => {
     expect(document.title).toBe("Orders · Kirk's Cafe counter");
   });
 
-  it('T2-2: no Mark unavailable on Unavailable items, or on a Ready or Cancelled order', async () => {
+  it('T2-2: no Mark unavailable on Unavailable items, or on a Ready or Canceled order', async () => {
     const h = renderApp();
     const made = barista(newOrder({ number: 40 }), 'start_making').order;
     const marked = unavailable([made], { kind: 'option', optionId: 'oat' }).orders[0]!;
@@ -185,7 +185,7 @@ describe('T3 mark unavailable from an order', () => {
     expect(h.server().last('mark_unavailable')!.requestId).toBe(first.requestId);
   });
 
-  it('T3-6: refused because the order changed: dialog closes, page banner on T2 takes focus', async () => {
+  it('T3-6: refused because the order changed: dialog closes; inline message in T2, focus to the main action', async () => {
     const { h, mine } = await openT3();
     const dialog = screen.getByRole('dialog');
     await h.user.click(within(dialog).getByRole('radio', { name: 'Latte, whole item' }));
@@ -196,12 +196,89 @@ describe('T3 mark unavailable from an order', () => {
       refusedMsg(r.requestId, { kind: 'conflict', status: 'ready' }, view(ready.order)),
     ]);
     expect(screen.queryByRole('dialog')).toBeNull();
-    const alert = screen.getByRole('alert');
-    expect(alert).toHaveTextContent(
-      "Order 40 changed before your tap went through. It's now Ready.",
-    );
-    expect(alert).toHaveFocus();
+    // An inline order message in T2, above the actions: role="alert", never focused.
+    const message = "Order 40 changed before your tap went through. It's now Ready.";
+    const article = screen.getByRole('article', { name: 'Order 40, Priya' });
+    const alert = within(article).getByRole('alert');
+    expect(alert).toHaveTextContent(message);
+    expect(alert).not.toHaveAttribute('tabindex');
+    expect(alert.closest('[data-part="detail-side"]')).not.toBeNull();
+    // "Mark unavailable" is gone (T2-2: Ready), so focus rule 2: the usable primary.
     expect(screen.queryByRole('button', { name: /^Mark unavailable/ })).toBeNull();
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Mark picked up, Order 40' })).toHaveFocus(),
+    );
+    await expectNoAxeViolations(document.body);
+    // One message per order: "Close" keeps it, and the board card shows the same message.
+    await h.user.click(screen.getByRole('link', { name: 'Close' }));
+    const card = screen.getByRole('article', { name: /^Order 40\b/ });
+    expect(within(card).getByRole('alert')).toHaveTextContent(message);
+    // Opening T2 again doesn't clear it either.
+    await h.user.click(screen.getByRole('link', { name: 'Order 40' }));
+    expect(screen.getByRole('alert')).toHaveTextContent(message);
+  });
+
+  it('T3-6 on an order canceled meanwhile: focus goes to "Got it" (rule 2, preference 2)', async () => {
+    const h = renderApp();
+    const mine = newOrder({ number: 40, name: 'Priya' });
+    await startWith(h, [view(mine)]);
+    await h.user.click(screen.getByRole('link', { name: 'Order 40' }));
+    await h.user.click(screen.getByRole('button', { name: 'Mark unavailable, Latte' }));
+    const dialog = screen.getByRole('dialog');
+    await h.user.click(within(dialog).getByRole('radio', { name: 'Oat milk only' }));
+    await h.user.click(within(dialog).getByRole('button', { name: 'Mark unavailable' }));
+    const cancelled = customer(mine, { type: 'cancel' });
+    await reply(h, 'mark_unavailable', (r) => [
+      updatedMsg(view(cancelled.order), cancelled.events),
+      refusedMsg(r.requestId, { kind: 'conflict', status: 'cancelled' }, view(cancelled.order)),
+    ]);
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      "Order 40 changed before your tap went through. It's now Canceled.",
+    );
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Got it, Order 40' })).toHaveFocus(),
+    );
+  });
+
+  it('T3-6 when the real server answers "invalid" for an order it no longer holds open', async () => {
+    const h = renderApp();
+    const mine = newOrder({ number: 40, name: 'Priya' });
+    await startWith(h, [view(mine)]);
+    await h.user.click(screen.getByRole('link', { name: 'Order 40' }));
+    await h.user.click(screen.getByRole('button', { name: 'Mark unavailable, Latte' }));
+    const dialog = screen.getByRole('dialog');
+    await h.user.click(within(dialog).getByRole('radio', { name: 'Oat milk only' }));
+    await h.user.click(within(dialog).getByRole('button', { name: 'Mark unavailable' }));
+    const cancelled = customer(mine, { type: 'cancel' });
+    await reply(h, 'mark_unavailable', (r) => [
+      updatedMsg(view(cancelled.order), cancelled.events),
+      refusedMsg(r.requestId, { kind: 'invalid', detail: 'unknown order' }, view(cancelled.order)),
+    ]);
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      "Order 40 changed before your tap went through. It's now Canceled.",
+    );
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('T3-6 when the item still has "Mark unavailable": focus returns to it (rule 1)', async () => {
+    const h = renderApp();
+    const mine = newOrder({ number: 40, name: 'Priya' });
+    await startWith(h, [view(mine)]);
+    await h.user.click(screen.getByRole('link', { name: 'Order 40' }));
+    await h.user.click(screen.getByRole('button', { name: 'Mark unavailable, Latte' }));
+    const dialog = screen.getByRole('dialog');
+    await h.user.click(within(dialog).getByRole('radio', { name: 'Latte, whole item' }));
+    await h.user.click(within(dialog).getByRole('button', { name: 'Mark unavailable' }));
+    // Started meanwhile (another tablet): the item can still be marked unavailable.
+    const started = barista(mine, 'start_making');
+    await reply(h, 'mark_unavailable', (r) => [
+      updatedMsg(view(started.order), started.events),
+      refusedMsg(r.requestId, { kind: 'conflict', status: 'being_made' }, view(started.order)),
+    ]);
+    expect(screen.getByRole('alert')).toHaveTextContent("It's now Being made.");
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Mark unavailable, Latte' })).toHaveFocus(),
+    );
   });
 
   it('T3-2: an item with no options has the whole item chosen already; focus on the confirm', async () => {
@@ -242,7 +319,7 @@ describe('T4 Finished today', () => {
       expect.stringContaining('Order 31'),
       expect.stringContaining('Order 30'),
     ]);
-    expect(links[0]).toHaveTextContent('Picked up 10:05');
+    expect(links[0]).toHaveTextContent('Picked up 10:05 AM');
     await h.user.click(links[0]!);
     expect(screen.getByRole('heading', { level: 1, name: 'Order 31, Sam' })).toHaveFocus();
     expect(screen.queryAllByRole('button')).toHaveLength(0);

@@ -1,7 +1,7 @@
 # Build notes: counter tablet (`apps/tablet`, `@kirks/tablet`)
 
-**Status:** Phase 5 step 3, tablet app complete: every state in the tablet inventory is built and wired to its real trigger against the order server, or listed below as a gap with its owner.
-**Built from:** tablet flow rev **2026-12-05c**, plus the tablet-only parts of **2026-12-07a** (US dollars) and **2026-12-07b** (`lang="en-US"`, en-US 12-hour clock); order contract **revision 4** with its Phase 4 and Phase 5 clarifications. Contract **revision 5** / flow 2026-12-07b's copy changes ("Canceled" and three related strings) and the "7:30 AM" time format live in the shared packages and are **not** applied yet (section 8.1, gap #4); UI designs in `docs/ui/order-ahead-tablet/`, design system **0.3.2** (`@kirks/design-system` 0.3.2; the docs README is at 0.4.0, which adds phone-only work and changes nothing the tablet uses).
+**Status:** Phase 5 stage B, tablet app brought in line with the US conventions and the latest design decisions: every state in the tablet inventory is built and wired to its real trigger against the order server, or listed below as a gap with its owner.
+**Built from:** tablet flow rev **2026-12-07e** (US dollars and 12-hour `en-US` clock, "Canceled", §2.5 cues and sounds, §2.15 inline order messages and focus rules 1 to 5, §4.5 page titles); order contract **revision 5**; design system **0.6.6** (`@kirks/design-system`; patterns.md §1, §12.1, §16, §18, components.md §7 and §9, `features/order-ahead-tablet.md`); UI designs in `docs/ui/order-ahead-tablet/`; shared packages as of stage A (`docs/build/order-ahead.md` §11).
 **Shared notes:** `docs/build/order-ahead.md` (workspace, protocol §4, server §9, gap decisions §10).
 
 ---
@@ -53,15 +53,15 @@ Open `http://localhost:5174/`, tap **Show orders**. Add `?dev` for the dev panel
 | --- | --- |
 | `App.tsx` | Providers (design system with `toastPlacement="end"`, router), T0, routes. The T0 tap calls `sound.unlock()`, `screen.enter()` and `conn.start()`; a reload on any route starts on T0 and then goes to T1. |
 | `app/services.ts` | Long-lived services (connection, alerts, actions, holds, sound, screen) and hooks; `usePageTitle` (§4.5). |
-| `app/format.ts` | US English formats: the design-system provider runs in `en-US` with `USD` (money "$10.80", 12-hour clock); gap #3. |
+| `app/format.ts` | Empty (`export {}`). The US money and clock defaults are now in `@kirks/orders`, so the old workaround is gone. Kept only until deletion is approved. |
 | `app/navigation.ts`, `app/focus.ts`, `app/session.ts` | Paths and links (keeps `?dev`), focus helpers, the session-only Later today state (TA8). |
 | `sync/connection.ts` | `TabletConnection`: hello, snapshot, version-checked updates, requests with `requestId` and a reply timeout, ping/pong, reconnect backoff, phases `loading` / `first_load_offline` / `online` / `offline` / `refreshing`, the 2-minute paused line by the tablet's own count, back-online wording from the fetched pause state, clock offset. |
 | `actions/actions.ts` | `ActionsController`: every barista, acknowledge and menu request; in-progress state; refusals and failures via `baristaRefusalLines()` (card or page level, cleared on the next action, never on a timer); "Try again" repeats the same `requestId`; re-check before another tap when the result is unknown; OC-34 settling from the reconnect snapshot. |
 | `alerts/alerts.ts` | Cues through the shared cue helper (`syncCues`, `touchOrder`, `loadCueRecord`, `saveCueRecord`), arrival and change sounds, the 60-second reminder, polite announcements. |
 | `board/stable.ts` | "Nothing moves under a finger": touched, pending and Undo-counting orders keep their slot while others re-sort. |
-| `components/` | `TabletOrderCard` (DS `OrderCard` + `BaristaActions`), `Banners` (connection banner, sound-off notice, message strip), `SubPage`. |
+| `components/` | `TabletOrderCard` (DS `OrderCard` + `BaristaActions`), `Banners` (connection banner, sound-off notice, page-level message, inline order message), `SubPage.tsx` (no longer used; kept until deletion is approved). |
 | `screens/` | `OrderList` (T1), `OrderDetail` (T2), `MarkUnavailableOrderDialog` (T3), `FinishedToday` (T4), `MenuScreen` (T5), `MarkUnavailableMenuDialog` (T6), `affected.ts` (T3/T6 preview, TA6). |
-| `device/sound.ts` | Web Audio placeholder tones (gap #1). |
+| `device/sound.ts` | Sounds A and B from patterns.md §12.1 (Web Audio), with the no-overlap queue. |
 | `device/screen.ts` | Full screen and screen wake lock with fallbacks. |
 | `dev/DevPanel.tsx`, `dev/devChannel.ts` | The `?dev` panel and its side channel. |
 | `test/harness.tsx` | Fake server socket, message builders, orders built with the real state machine, `renderApp`, `startWith`, `reply`. |
@@ -95,7 +95,8 @@ Copy: every visible and announced string comes from `tabletCopy` / `tabletText` 
 | T1d-3 | `connection.ts` (`pausedLine` after 2 min by its own count) | Dev "Drop this tablet for 2.5 min" and wait 2 minutes (real time). | `states.test.tsx`, `unit.test.ts` |
 | T1d-4 | `connection.ts` (`backOnline: 'resumed'`) | As T1d-3, then let it reconnect: the server paused ordering after 2 minutes without a tablet. | `actions.test.tsx` |
 | T1d-5 | `connection.ts` (`backOnline: 'plain'`) | Dev "Drop this tablet" (short drop). | `actions.test.tsx` |
-| T1f-1 | `actions.ts`, `Banners.tsx` `MessageBanner` | Conflicts (OC-16, OC-20, OC-31, OC-48). On the card; page level when the order has left the board. | `actions.test.tsx` |
+| T1f-1 | `actions.ts` (`nextInlineMessages`, `shouldClearInlineMessage`), `Banners.tsx` | Inline order messages (OC-16, OC-20, OC-34, OC-48, T3-6): one per order, shared by the card and T2, `role="alert"`, never focused (rule 1). Cleared only when the next action on that order succeeds or the order changes so the message is no longer true; opening T2, acting on another order, taps on blocked controls and timers never clear it; a reload does. OC-31 is the page-level message (focused, no role, rule 3). OC-34: focused if focus was still on that order's card when it appeared, else `role="alert"` with no tabindex, chosen once. Rule 5 on a card leaving the board: `focusAfterCardLeaves()` using the group and position remembered per card; group headings and the T1 `<h1>` have `tabindex="-1"`. | `messages.test.tsx`, `actions.test.tsx`, browser run 7.2 |
+| T3-6 | `actions.ts` `markUnavailable`, `OrderDetail.tsx` | Mark unavailable from T2 refused because the order changed first: dialog closes, inline message in T2 (no separate route), focus on "Got it" or the main action (rule 2). Real server: send a customer cancel while the dialog is open (needs the reply held; see gap New-1). | `screens.test.tsx`, browser run 7.2 |
 | T1f-2 | `actions.ts` (duplicate: nothing shown) | Repeat a request already applied. | `actions.test.tsx` |
 | T1f-3 | `actions.ts` | A server error or no reply within 8 s while connected. | `actions.test.tsx` |
 | T1f-4 | `OrderDetail.tsx`, `actions.ts` (toast with "Make available") | Confirm T3. | `screens.test.tsx` |
@@ -129,14 +130,14 @@ Copy: every visible and announced string comes from `tabletCopy` / `tabletText` 
 | OC-40 to OC-46 | Phone swaps, refunds, or lets the window end (Dev "+5 min"); refund every item for OC-43; cancel while flagged for OC-44. | `states.test.tsx` |
 | OC-47 | Make available: no change to open orders. | `screens.test.tsx` |
 | OC-48 | Mark ready crossed with Mark unavailable (server reply `blocked: 'mark_ready'`). Hard to time by hand; covered with the server's real reply shape. | `actions.test.tsx` |
-| T2-1, T2-2 | Open an order. | `screens.test.tsx` |
+| OC-48 | Mark ready crossed with Mark unavailable (server reply `blocked: 'mark_ready'`). Two lines in one inline message, cleared together. Real server: a second barista marks the item unavailable while the tablet's messages are held, then tap Mark ready. | `actions.test.tsx`, `messages.test.tsx`, browser run 7.2 |
 | T3-1 to T3-6 | Mark unavailable on an item in T2. | `screens.test.tsx` |
 
 ---
 
 ## 4. Sounds, full screen and keeping the screen awake
 
-- **Sounds (§2.5 rules 3, 4, 6; gap #1).** Two placeholder tones made with the Web Audio API (no files, no dependency): arrival and start-by = two rising notes; changes to check and the 60-second reminder = three falling notes. The T0 tap creates and resumes the `AudioContext` and plays a silent buffer (needed by Safari). If the context still isn't running, T1 shows "Order sounds are off." with "Turn on sounds". Arrival and start-by play once per alert from `syncCues`; restored cues after a reload never play.
+- **Sounds (patterns.md §12.1; flow §2.5).** Made with the Web Audio API (no files, no dependency). **A** (arrival and start-by): sine, 660 Hz for 180 ms, 20 ms gap, 990 Hz for 280 ms, gain 0.4. **B** (change to check, and the 60-second reminder): triangle, 880 / 660 / 440 Hz for 160 / 160 / 300 ms, 30 ms gaps, gain 0.3. Every note: 15 ms attack, then an exponential fall. They never overlap; if both are due, B plays, then A starts 250 ms after B ends. The reminder restarts from the last B. Nothing plays when cues are restored on a reload. The T0 tap creates and resumes the `AudioContext` and plays a silent buffer (needed by Safari); if it still isn't running, T1 shows "Order sounds are off." with "Turn on sounds". Tested with a fake audio context (`unit.test.ts`, `messages.test.tsx`) and measured at the oscillator in the browser run (7.2).
 - **Cues through a reload (rule 8, TA9).** `localStorage` key `kirks.tablet.cues.v1` via `webCueStorage`; ignored on another business day (cafe time zone); with no record, nothing already open gets a cue or a sound.
 - **Full screen.** `requestFullscreen({navigationUI: 'hide'})` (or the `webkit` form) from the T0 tap. Refused or unsupported (iPhone Safari, some kiosk browsers): the app carries on in the normal window, nothing shown. On iPad, adding the site to the Home Screen gives a full-screen window.
 - **Screen awake.** `navigator.wakeLock.request('screen')` from the T0 tap and again whenever the page becomes visible (the browser releases it when hidden). Needs a secure context (HTTPS or `localhost`); on `http://<LAN ip>` it is refused silently. Fallback: set the tablet's auto-lock to "Never" while on charge.
@@ -181,8 +182,8 @@ Shown only with `?dev` in the URL (kept across in-app links). With the server's 
 | --- | --- |
 | `pnpm --filter @kirks/tablet typecheck` | pass |
 | `pnpm --filter @kirks/tablet lint` | pass (ESLint 0 problems, Prettier clean) |
-| `pnpm --filter @kirks/tablet test` | **84 passed** in 6 files (`App` 14, `actions` 16, `alerts` 9, `screens` 17, `states` 11, `unit` 17) |
-| `pnpm --filter @kirks/tablet build` | pass (JS 475 kB, 145 kB gzip) |
+| `pnpm --filter @kirks/tablet test` | **103 passed** in 7 files (`App` 14, `actions` 16, `alerts` 9, `messages` 11, `screens` 20, `states` 11, `unit` 22) |
+| `pnpm --filter @kirks/tablet build` | pass |
 | `pnpm tokens:check` (root) | pass: "Tokens are in sync with docs/design-system/tokens.css." |
 
 ### 7.1 Browser runs against the real server
@@ -197,45 +198,43 @@ The production build (`vite build` + `vite preview`) in headless Chromium at 119
 | Layout | 1024×768, 1366×1024 and 1194×834 with the root font size at 200%: no horizontal overflow at any; at 200% the groups wrap to one column and a focused "Start making" button sits below the sticky header (not hidden). A 20-character first name and "10 x" fit. |
 
 Expected console noise: HTTP 503s from the dev "refuse everyone" step while the tablet retries (T1-2).
+### 7.2 Stage B browser run against the real server
+
+Production build in headless Chromium (browser time zone Europe/London, cafe zone America/New_York), against `apps/server` on a fresh SQLite file with `DEV_TOOLS=1`; customers played over the real protocol; the oscillators were logged in the page. Final run: **all checks passed, no console errors, no horizontal overflow at 1194, 1024, 1366 or 200% text.** Checked: 12-hour clock in the snapshot's zone; "Just in" and Sound A per arrival (sine 660 then 990, no overlap); Later today collapsed with "Next start by"; every barista action (Start making, Undo, Mark ready, Undo, ready confirmed, Mark picked up, Add 5 min, Got it, Mark unavailable); OC-48 with both lines inline on the card and in T2 (one message, no tabindex, focus stays on the blocked Mark ready, kept by a tap on the blocked button, kept by Close and by opening T2, cleared together when the customer swapped, which also played Sound B 880/660/440); T3-6 inline in T2 (dialog closed, `role="alert"`, focus on "Got it"); rule 5 (focus to the next Ready card after Mark picked up; to the group heading or T1 `<h1>` when the group or board empties); reconnect with a change and an arrival (B, then A 250 ms after B ends); reload (kept cues silent, a new order alerts once); closing sweep (no sound, a canceled order stays until Got it); T4. Screenshots (session scratchpad, not in the repo): `tablet-shots-b/` for T0, T1-5, OC-48 card and T2, T3-6, T5-4, T4 and the reload cues, each at the four sizes; compared with the previews. The 60-second reminder and the mid-run focus-in-card OC-34 "alert" mode are covered by the unit tests only.
+
+
 
 ---
 
 ## 8. Gaps, mismatches and open questions
 
-### 8.1 Design gaps (placeholders in code)
+### 8.1 Design gaps
 
-| # | Gap | Owner | Placeholder |
+| # | Gap | Owner | Status |
 | --- | --- | --- | --- |
-| 1 | The order sounds themselves are not defined (§2.5: "sound and visuals are for Design"; DS has no audio tokens). | UX with Design Systems | `TODO(design-gap #1)` in `device/sound.ts`: two placeholder Web Audio tones. |
-| DS-1 | DS `TabletPage` has no slot before its `<h1>`, but T2, T4 and T5 put "Close" / "Back to orders" first in the header (designs). | Design Systems | `components/SubPage.tsx` composes the same parts and classes as `TabletPage` with a leading slot (no new values). Replace with `TabletPage` once it has the slot. |
-| DS-2 | `@kirks/design-system`: with Tailwind's default theme off, `top-0`, `inset-x-0` and `inset-0` compile to nothing, so the sticky header doesn't stick, toasts sit bottom left and the dialog scrim doesn't cover the screen. | Design Systems (package fix by Build in the shared package) | `TODO(design-gap #DS-2)` in `src/index.css`: zero offsets on `data-part` hooks only. |
-| 3 | Money in US dollars (flow 2026-12-07a) and en-US 12-hour times "7:30 AM" (2026-12-07b), but the shared `formatMoney` defaults to `en-GB`/`GBP` and the shared `formatTime` uses `hour: '2-digit'` ("07:30 AM"). | Chief of Staff (shared packages `@kirks/orders`) | `TODO(design-gap #3)` in `app/format.ts`: the tablet runs the provider in `en-US` with `USD`. Money and the 12-hour clock are right; the leading zero remains until `formatTime` uses `hour: 'numeric'`. |
-| 4 | Contract revision 5 / tablet flow 2026-12-07b change four existing strings: `status.cancelled` "Canceled", `reason.customer.barista` "Canceled by customer", `ts.cancelled` "Canceled {time}", `a11y.cancelled`. These are existing keys (the status label is shared with the phone), and this step may only **add** tablet strings. | Chief of Staff (shared `@kirks/orders` strings) | None: the tablet shows whatever `statusLabel` / `tabletCopy` return, so it follows the shared change with no tablet code change. Tablet tests that assert "Cancelled" text will need the same one-word update then. |
+| #1 (sounds) | Sounds not defined | Design Systems | **Resolved** (patterns.md §12.1, built in `device/sound.ts`). |
+| DS-1 | `TabletPage` had no leading slot | Design Systems | **Resolved** (`leading`, `clock`): T1, T2, T4, T5 use `TabletPage`. |
+| DS-2 | Zero offset utilities missing | Design Systems | **Resolved**: local utilities removed from `index.css`. |
+| #3, #4 | US money, `formatTime`, "Canceled" | Chief of Staff | **Resolved** by stage A. |
+| DS-T2-cue | Cue tag position in T2 | Design Systems | **Resolved** (0.6.6): first in the main column, filled from the order's current cue, nothing when none; the attention edge and fill follow the cue level. The `TODO` marker is removed. |
+| Q1 (time zone) | Zone from `.env` | Chief of Staff | **Resolved**: read from the snapshot's `timeZone`. |
+| New-1 | `mark_unavailable` with `fromOrder` on an order that is already canceled or picked up gets `refusal: invalid` ("unknown order") from the shared machine (it only searches open orders), while the build notes (`order-ahead.md` §4) expect `conflict`. | Chief of Staff (shared `@kirks/orders` `markUnavailable`) | Tablet reads `invalid` plus an order that is canceled or picked up as a conflict (`actions.ts`, test in `screens.test.tsx`), so T3-6 works now. If the shared machine returns `conflict`, the tablet code is simply not reached. |
+| New-2 | `app/format.ts` and `components/SubPage.tsx` are unused. | Chief of Staff | Left in place; delete when approved. |
 
-### 8.2 Mismatches with the designs (screenshots compared with every frame in `docs/ui/order-ahead-tablet/`)
+### 8.2 Mismatches with the designs
 
-| # | Where | Design | Build | Why / owner |
-| --- | --- | --- | --- | --- |
-| M1 | Header on every screen (T1, T2, T4, T5) | White header bar (`--color-surface`) with a bottom border; the clock right after "Orders"; banners on the bar | Header on the page background; the clock with the links on the right; banners without the grey fill | DS `TabletPage` has no slot beside the heading and no surface bar; `SubPage` copies it for T2/T4/T5. **Design Systems** (pattern vs UI frame). |
-| M2 | T2 order detail | Two columns: items left (price and "Mark unavailable" on the item's row), payment and the main action right; "Close" and the heading in the header | DS `OrderCard` `header="detail"`: one column, the `h1` inside the card, "Mark unavailable" under each item, money and actions at the bottom | DS `OrderCard` detail layout. **Design Systems**. |
-| M3 | T4 Finished today | Large "Order {n}" title and a trailing chevron on each card | DS summary card: smaller title, no chevron | DS `OrderCard` compact/summary. **Design Systems**. |
-| M4 | Later today summary | "Next start by {time}" beside "Later today ({count})" | On its own line under it | DS `CollapsibleGroup`. **Design Systems**. |
-| M5 | Card action area at narrow card widths | The blocked reason beside the disabled button | Wraps above the buttons | DS `BaristaActions` flex wrap. Minor. **Design Systems**. |
-| M6 | Times | "10:32" (frames drawn in 24-hour) / flow 2026-12-07b "7:30 AM" | "01:36 PM" (en-US 12-hour with a leading zero) | Shared `formatTime` `hour: '2-digit'`; gap #3. **Chief of Staff** (shared package). |
-| M7 | Changes summary label | Frame T1-5 says "1 change to check" | "1 order to check" | The copy deck (`changes.one`, flow 2026-12-05a) wins over the older frame. **UI** to refresh the frame. |
-
-Matches: T0-1; T1-2 banner (placement, icon, spinner, text); T1d-1 to T1d-5 banner lines and order; card anatomy and tags (status, flags, cues, item states); T3 and T6 dialogs; T5 rows and info note.
+None known after the stage B comparison with the previews, except M7: frame T1-5 says "1 change to check" and the copy deck says "1 order to check" (the copy deck wins; **UI** to refresh the frame). Earlier M1 to M6 are gone with the shared parts (`TabletPage`, `CollapsibleGroup`, summary `OrderCard`, `BaristaActions layout="detail"`, US formats).
 
 ### 8.3 Open questions
 
 | # | Question | Owner | Default used |
 | --- | --- | --- | --- |
-| Q1 | The snapshot doesn't carry the cafe time zone, so the tablet reads `CAFE_TIME_ZONE` from the shared `.env`. Should the server send it in the snapshot (additive protocol change)? | Chief of Staff | Read from `.env`, falling back to `defaultConfig.timeZone`. |
-| Q2 | Contract revision 5 / flow 2026-12-07b ("Canceled", "7:30 AM") arrived during this step, uncommitted. Should the shared `@kirks/orders` change (labels, `formatTime`, `formatMoney` default) be made once for both apps? | Chief of Staff | Tablet applied only its own parts (`lang`, en-US provider); gaps #3 and #4. |
-| Q3 | `packages/orders/src/strings.test.ts` checks the §4.5 title rows against `docs/ux/order-ahead-tablet/flow.md`, whose §4.5 is not committed yet (UX's working-tree change). The test passes in this working tree but fails on a clean checkout until UX's flow change is committed. | Chief of Staff (commit UX's docs) | Left as is; Build doesn't stage `docs/ux/`. |
-| Q4 | OC-48 (Mark ready crossing Mark unavailable) can't be timed by hand in the browser. | QA | Covered with the server's exact reply shape in `actions.test.tsx`; the server's own test covers the wire. |
+| Q3 | `packages/orders/src/strings.test.ts` checks the §4.5 title rows against the tablet flow, which must be committed. | UX / Chief of Staff | Checked in this tree. |
+| Q5 | Delete `app/format.ts` and `components/SubPage.tsx`? | Chief of Staff | Kept. |
+| Q6 | Fix `markUnavailable` to answer `conflict` for a canceled or picked-up order (New-1)? | Chief of Staff | Tablet workaround. |
 
 ### 8.4 Other notes for QA
+
 
 - Every key control has a stable accessible name ("Start making, Order {n}", "Mark ready, Order {n}", "Mark picked up, Order {n}", "Undo, Order {n}, {s} seconds left", "Add 5 min, Order {n}", "Got it, Order {n}", "Mark unavailable, {menu item}", "Make available, {option}", "{count} orders to check", "Later today ({count})"). The only test id is the design system's `live-polite` region.
 - A shared option such as "Oat milk" appears under every menu item that offers it on T5, so `Make available, Oat milk` matches several buttons (as designed, menu.html notes); use `.first()`.

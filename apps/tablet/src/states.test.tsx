@@ -60,8 +60,8 @@ describe('Mark ready, Undo and ready confirmed (OC-11 to OC-14)', () => {
     // OC-12: Ready, "Ready {time}", Mark picked up and Undo; the ready-by line goes.
     const c = card(42);
     expect(within(groupOf('Ready')).getByRole('article')).toBe(c);
-    expect(within(c).getByText('Ready', { selector: 'span' })).toBeInTheDocument();
-    expect(within(c).getByText(/^Ready 10:11/)).toBeInTheDocument();
+    expect(c.querySelector('[data-part="status-badge"]')).toHaveTextContent(/^Ready$/);
+    expect(c).toHaveTextContent('Ready 10:11 AM');
     expect(within(c).queryByText(/^Ready around/)).toBeNull();
     expect(within(c).queryByText('Running late')).toBeNull();
     expect(within(c).getByRole('button', { name: 'Mark picked up, Order 42' })).toBeVisible();
@@ -81,9 +81,9 @@ describe('Mark ready, Undo and ready confirmed (OC-11 to OC-14)', () => {
     ]);
     const c2 = card(42);
     expect(within(groupOf('Being made')).getByRole('article')).toBe(c2);
-    expect(within(c2).queryByText(/^Ready 10:11/)).toBeNull();
+    expect(c2).not.toHaveTextContent('Ready 10:11 AM');
     expect(within(c2).getByText('Running late')).toBeVisible();
-    expect(within(c2).getByText(/^Ready around 10:10/)).toBeVisible();
+    expect(within(c2).getByText(/^Ready around/)).toHaveTextContent('Ready around 10:10 AM');
     expect(within(c2).getByRole('button', { name: 'Mark ready, Order 42' })).toBeVisible();
     expect(within(c2).getByRole('button', { name: 'Add 5 min, Order 42' })).toBeVisible();
   });
@@ -253,7 +253,7 @@ describe('swap or refund needed and its outcomes (OC-36 to OC-46)', () => {
     act(() => h.server().receive(updatedMsg(view(o), events)));
     const c = card(40);
     expect(within(groupOf('Being made')).getByRole('article')).toBe(c);
-    expect(within(c).getByText('Cancelled', { selector: 'span' })).toBeInTheDocument();
+    expect(c.querySelector('[data-part="status-badge"]')).toHaveTextContent(/^Canceled$/);
     expect(within(c).getByText('All items unavailable')).toBeVisible();
     expect(within(c).getByText('Check this order')).toBeVisible();
     await h.user.click(within(c).getByRole('button', { name: 'Got it, Order 40' }));
@@ -276,7 +276,7 @@ describe('swap or refund needed and its outcomes (OC-36 to OC-46)', () => {
     const cancelled = customer(o, { type: 'cancel' });
     act(() => h.server().receive(updatedMsg(view(cancelled.order), cancelled.events)));
     const c = card(40);
-    expect(within(c).getByText('Cancelled by customer')).toBeVisible();
+    expect(within(c).getByText('Canceled by customer')).toBeVisible();
     expect(within(c).getByText('Unavailable')).toBeVisible();
     expect(within(c).queryByText(/^Swap or refund needed/)).toBeNull();
     expect(within(c).getByRole('button', { name: 'Got it, Order 40' })).toBeVisible();
@@ -300,7 +300,7 @@ describe('closing sweep of a Ready order (OC-30)', () => {
     await h.user.click(screen.getByRole('link', { name: 'Finished today' }));
     const c = screen.getByRole('article', { name: /^Order 42\b/ });
     expect(c).toHaveTextContent('Not picked up');
-    expect(c).toHaveTextContent(/Cancelled 17:00/);
+    expect(c).toHaveTextContent('Canceled 5:00 PM');
   });
 });
 

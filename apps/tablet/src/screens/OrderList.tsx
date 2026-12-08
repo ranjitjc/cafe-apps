@@ -1,8 +1,16 @@
 /**
  * T1 Order list (tablet flow §2.3, §2.4, §2.14; state inventory T1-1 to T1-9, T1b, T1c, T1d).
  * Design: docs/ui/order-ahead-tablet/order-list.html (Later today full width at the top, then
- * Received, Being made and Ready side by side; sticky header with the clock, the changes summary,
- * "Finished today" and "Menu").
+ * Received, Being made and Ready side by side; the DS tablet page header with the clock right
+ * after "Orders", then the changes summary, "Finished today" and "Menu" at the inline end).
+ *
+ * Focus (flow §2.15 rules 1 to 5): on open, the heading, or the order's open link when coming
+ * back from T2 (or, if that card has gone, where rule 5 puts it from the card's old place).
+ * When the control focus was on disappears: rule 2 (the order's main action) if the order has an
+ * inline message or the control was in it; the order's open link if the card only moved group
+ * (patterns.md §14); rule 5 if the card left the board. Nothing moves while the barista's own
+ * request on that order is still running (its result decides), or when the page-level message
+ * takes focus (rule 3).
  */
 import {
   Banner,
@@ -12,6 +20,7 @@ import {
   CollapsibleGroup,
   CueTag,
   EmptyState,
+  fillTime,
   Icon,
   LoadingBlock,
   Spinner,
@@ -21,6 +30,7 @@ import {
 } from '@kirks/design-system';
 import {
   fill,
+  focusAfterCardLeaves,
   groupBoard,
   ms,
   secondsLeft,
@@ -29,9 +39,9 @@ import {
   type BoardGroup,
   type OrderView,
 } from '@kirks/orders';
-import { useLayoutEffect, useRef, useState, type FocusEvent } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
-import { focusElement, focusPageHeading } from '../app/focus.ts';
+import { focusElement, focusMainAction, openLink } from '../app/focus.ts';
 import { paths, useGo, useLinkProps, type NavState } from '../app/navigation.ts';
 import {
   useActionsState,
@@ -59,7 +69,7 @@ export function OrderListScreen() {
   usePageTitle(tabletCopy['title.orders']);
   const state = useTabletState();
   const actionsState = useActionsState();
-  const { alerts } = useServices();
+  const { alerts, focus, positions } = useServices();
   const holds = useHolds();
   const now = useServerNow();
   const f = useFormat();
@@ -88,51 +98,74 @@ export function OrderListScreen() {
     layout[g] = memory.arrange(g, [...byId.keys()], held).map((id) => byId.get(id)!);
   }
 
-  /* ---- focus: on open, and kept on an order that moves between groups (patterns.md §14) --- */
-  const focusedOrder = useRef<{
-    id: string;
-    group: ShownGroup;
-    index: number;
-    el: Element;
-  } | null>(null);
-  const boardRef = useRef<HTMLDivElement>(null);
+  /* ---- what is drawn: needed by the focus rules --------------------------------------- */
+  const later = layout.later_today;
+  const making = layout.received.length + layout.being_made.length + layout.ready.length;
+  // The status groups (and their headings) are drawn only when something is in them (else T1-3
+  // or T1-4 shows); Later today only when it has orders (T1c-3).
+  const groupRendered = (g: ShownGroup) =>
+    state.loaded && (g === 'later_today' ? later.length > 0 : making > 0);
+  const onBoard = new Set(DISPLAY_ORDER.flatMap((g) => layout[g].map((o) => o.id)));
+
+  /* ---- focus ---------------------------------------------------------------------------- */
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const laterToggle = useRef<HTMLButtonElement>(null);
+  /** Rule 5: the card has left T1; focus goes on from the place it had. */
+  const focusAfterLeaving = (orderId: string): boolean => {
+    const was = positions.get(orderId);
+    if (!was) return focusElement(headingRef.current);
+    const g = was.group as ShownGroup;
+    const target = focusAfterCardLeaves({
+      removedIndex: was.index,
+      groupAfter: (layout[g] ?? []).map((o) => o.id),
+      groupRendered: groupRendered(g),
+    });
+    switch (target.kind) {
+      case 'card':
+        return focusElement(openLink(target.orderId));
+      case 'group_heading':
+        return focusElement(
+          g === 'later_today' ? laterToggle.current : document.getElementById(`group-${g}`),
+        );
+      case 'list_heading':
+        return focusElement(headingRef.current);
+    }
+  };
+
   const fromOrder = (location.state as NavState | null)?.fromOrder;
   useLayoutEffect(() => {
-    if (fromOrder && focusOpenLink(fromOrder)) return;
-    focusPageHeading();
+    // Back from T2: the order's open link, or where rule 5 sends focus if the card has gone.
+    if (state.loaded && fromOrder) {
+      if (focusElement(openLink(fromOrder))) return;
+      if (positions.get(fromOrder) && focusAfterLeaving(fromOrder)) return;
+    }
+    focusElement(headingRef.current);
     // Only when the screen opens (or the loaded board first appears).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.loaded]);
+
   useLayoutEffect(() => {
-    const f = focusedOrder.current;
-    // Only when the focused control itself went away (its card re-rendered elsewhere or left).
-    if (!f || f.el.isConnected) return;
-    const active = document.activeElement;
-    if (active && active !== document.body && active.isConnected) {
-      focusedOrder.current = null;
-      return;
+    const lost = focus.lost();
+    if (lost) {
+      const id = lost.orderId;
+      const page = actionsState.page;
+      if (actionsState.pending[id] || actionsState.rechecking[id]) {
+        // The barista's own request on this order is still running: its result decides.
+      } else if (page?.orderId === id && page.mode === 'focus') {
+        focus.settle(); // rule 3: the page-level message takes focus (Banners.tsx)
+      } else if (onBoard.has(id)) {
+        if (lost.inMessage || actionsState.inline[id]) focusMainAction(id, openLink(id));
+        else focusElement(openLink(id));
+      } else {
+        focusAfterLeaving(id);
+      }
     }
-    if (focusOpenLink(f.id)) {
-      focusedOrder.current = null;
-      return;
-    }
-    // The order left the board: the next order in its group, else the group heading.
-    const next = layout[f.group][Math.min(f.index, layout[f.group].length - 1)];
-    focusedOrder.current = null;
-    if (next && focusOpenLink(next.id)) return;
-    focusElement(document.getElementById(`group-${f.group}`));
+    if (state.loaded) positions.remember(layout);
   });
-  const trackFocus = (o: OrderView, group: ShownGroup, index: number) => (e: FocusEvent) => {
-    focusedOrder.current = { id: o.id, group, index, el: e.target };
-  };
-  const untrack = (e: FocusEvent<HTMLElement>) => {
-    const to = e.relatedTarget as Node | null;
-    if (to && !boardRef.current?.contains(to)) focusedOrder.current = null;
-  };
 
   const open = (o: OrderView) => link(paths.order(o.id), undefined, () => alerts.touch(o.id));
 
-  const card = (o: OrderView, group: ShownGroup, index: number) => (
+  const card = (o: OrderView) => (
     <li
       key={o.id}
       data-order-id={o.id}
@@ -140,8 +173,6 @@ export function OrderListScreen() {
       onPointerUp={() => holds.release(o.id)}
       onPointerCancel={() => holds.release(o.id)}
       onPointerLeave={() => holds.release(o.id)}
-      onFocus={trackFocus(o, group, index)}
-      onBlur={untrack}
     >
       <TabletOrderCard
         order={o}
@@ -158,38 +189,33 @@ export function OrderListScreen() {
     (o) => o.changesToCheck.length > 0,
   );
   const unavailable = state.menu ? unavailableCount(state.menu) : 0;
-  const headerItems = (
+  const headerItems = state.loaded ? (
     <>
-      <Clock time={f.time(now)} />
-      {state.loaded ? (
-        <>
-          {withChanges.length > 0 ? (
-            <Button
-              variant="secondary"
-              icon="eye"
-              onClick={() => {
-                const next = withChanges[0]!;
-                alerts.touch(next.id);
-                go(paths.order(next.id));
-              }}
-            >
-              {withChanges.length === 1
-                ? tabletCopy['changes.one']
-                : fill(tabletCopy['changes.many'], { count: withChanges.length })}
-            </Button>
-          ) : null}
-          <ButtonLink variant="secondary" {...link(paths.finished)}>
-            {tabletCopy['screen.finished_today']}
-          </ButtonLink>
-          <ButtonLink variant="secondary" {...link(paths.menu)}>
-            {unavailable > 0
-              ? fill(tabletCopy['menu.link.count'], { count: unavailable })
-              : tabletCopy['menu.link']}
-          </ButtonLink>
-        </>
+      {withChanges.length > 0 ? (
+        <Button
+          variant="secondary"
+          icon="eye"
+          onClick={() => {
+            const next = withChanges[0]!;
+            alerts.touch(next.id);
+            go(paths.order(next.id));
+          }}
+        >
+          {withChanges.length === 1
+            ? tabletCopy['changes.one']
+            : fill(tabletCopy['changes.many'], { count: withChanges.length })}
+        </Button>
       ) : null}
+      <ButtonLink variant="secondary" {...link(paths.finished)}>
+        {tabletCopy['screen.finished_today']}
+      </ButtonLink>
+      <ButtonLink variant="secondary" {...link(paths.menu)}>
+        {unavailable > 0
+          ? fill(tabletCopy['menu.link.count'], { count: unavailable })
+          : tabletCopy['menu.link']}
+      </ButtonLink>
     </>
-  );
+  ) : null;
 
   /* ---- content ------------------------------------------------------------------------- */
   let content;
@@ -213,30 +239,29 @@ export function OrderListScreen() {
         <LoadingBlock label={tabletCopy['list.loading']} />
       );
   } else {
-    const later = layout.later_today;
-    const making = layout.received.length + layout.being_made.length + layout.ready.length;
     const nextStart = later
       .map((o) => o.startBy)
       .filter((t): t is string => !!t)
       .sort((a, b) => ms(a) - ms(b))[0];
     const nextLater = later.find((o) => o.startBy === nextStart) ?? later[0];
     content = (
-      <div ref={boardRef} className="flex flex-col gap-5">
+      <div className="flex flex-col gap-5">
         {later.length > 0 ? (
           <div className="border-b-base border-border-subtle pb-5">
             <CollapsibleGroup
               label={fill(tabletCopy['list.later_today.count'], { count: later.length })}
               expanded={laterExpanded}
               onToggle={() => setLaterExpanded(!laterExpanded)}
+              toggleRef={laterToggle}
               summary={
                 nextStart
-                  ? fill(tabletCopy['list.later_today.next'], { time: f.time(nextStart) })
+                  ? fillTime(tabletCopy['list.later_today.next'], { time: f.time(nextStart) })
                   : null
               }
               cue={later.some((o) => o.changesToCheck.length > 0) ? <CueTag cue="change" /> : null}
             >
               <ul className="grid grid-cols-3 items-start gap-layout-grid-gap pt-4">
-                {later.map((o, i) => card(o, 'later_today', i))}
+                {later.map((o) => card(o))}
               </ul>
             </CollapsibleGroup>
           </div>
@@ -276,7 +301,7 @@ export function OrderListScreen() {
                   {tabletCopy[`status.${group}`]}
                 </h2>
                 <ul className="flex flex-col gap-layout-grid-gap">
-                  {layout[group].map((o, i) => card(o, group, i))}
+                  {layout[group].map((o) => card(o))}
                 </ul>
               </section>
             ))}
@@ -289,6 +314,9 @@ export function OrderListScreen() {
   return (
     <TabletPage
       heading={tabletCopy['start.heading']}
+      headingRef={headingRef}
+      headingFocusable
+      clock={<Clock time={f.time(now)} />}
       headerItems={headerItems}
       banners={
         bannersShown ? (
@@ -303,11 +331,4 @@ export function OrderListScreen() {
       {content}
     </TabletPage>
   );
-}
-
-function focusOpenLink(orderId: string): boolean {
-  const el = document.querySelector<HTMLElement>(
-    `[data-order-id="${CSS.escape(orderId)}"] h3 a[href]`,
-  );
-  return el ? focusElement(el) : false;
 }

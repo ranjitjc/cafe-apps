@@ -1,5 +1,6 @@
 /**
- * T5 Menu screen (tablet flow §2.11; state inventory T5-1 to T5-8) and its T6 dialog.
+ * T5 Menu screen (tablet flow §2.11; state inventory T5-1 to T5-8) and its T6 dialog, on the DS
+ * tablet page with "Back to orders" in the leading slot.
  * Every menu item in menu order, each with its options nested; a shared option (one entry,
  * e.g. "Oat milk") appears under every item that offers it and shows the same state and
  * progress everywhere. "Mark unavailable" opens T6; "Make available" is one tap, no dialog.
@@ -12,6 +13,7 @@ import {
   ButtonLink,
   LoadingBlock,
   MenuEntryRow,
+  TabletPage,
   useStableId,
 } from '@kirks/design-system';
 import {
@@ -33,7 +35,6 @@ import {
 } from '../app/services.ts';
 import { ConnectionBanner, MessageBanner, PageMessage } from '../components/Banners.tsx';
 import { usePageBannersShown } from '../components/useBanners.ts';
-import { SubPage } from '../components/SubPage.tsx';
 import { MarkUnavailableMenuDialog } from './MarkUnavailableMenuDialog.tsx';
 
 export function MenuScreen() {
@@ -78,9 +79,12 @@ export function MenuScreen() {
   if (!menu) {
     content =
       state.phase === 'first_load_offline' ? (
-        // T5-2: the menu couldn't be fetched (it arrives with the snapshot).
+        // T5-2: the menu couldn't be fetched (it arrives with the snapshot). A screen that
+        // can't load is not an action result: role="status", polite (components.md §9).
         <MessageBanner
-          message={{ lines: [tabletCopy['menu.load_failed']], retry: () => conn.retryNow() }}
+          lines={[tabletCopy['menu.load_failed']]}
+          announce="status"
+          retry={{ run: () => conn.retryNow() }}
         />
       ) : (
         <LoadingBlock label={tabletCopy['menu.loading']} />
@@ -92,7 +96,11 @@ export function MenuScreen() {
           <p className="col-span-8 text-body text-text">{tabletCopy['menu.body']}</p>
           {actionsState.menuError ? (
             <div className="col-span-8">
-              <MessageBanner message={actionsState.menuError} />
+              <MessageBanner
+                lines={actionsState.menuError.lines}
+                announce="alert"
+                retry={{ run: actionsState.menuError.retry }}
+              />
             </div>
           ) : null}
           {unavailableCount(menu) > 0 ? (
@@ -143,7 +151,7 @@ export function MenuScreen() {
   }
 
   return (
-    <SubPage
+    <TabletPage
       leading={
         <ButtonLink variant="secondary" {...link(paths.orders)}>
           {tabletCopy['nav.back']}
@@ -151,13 +159,14 @@ export function MenuScreen() {
       }
       heading={tabletCopy['screen.menu']}
       headingRef={heading}
+      headingFocusable
       banners={
         bannersShown ? (
           <>
             <ConnectionBanner />
             <PageMessage />
           </>
-        ) : null
+        ) : undefined
       }
     >
       {content}
@@ -168,6 +177,6 @@ export function MenuScreen() {
           onClose={() => setDialog(null)}
         />
       ) : null}
-    </SubPage>
+    </TabletPage>
   );
 }

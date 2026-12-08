@@ -1,12 +1,21 @@
 /**
- * Page-level banners: the connection banner (T1d-1 to T1d-5, T1-6), sound off (T1-8), and
- * refusals whose card has left the board (OC-31, patterns.md §18). Each banner announces itself
- * through its own role; the app live region doesn't repeat them (components.md §12).
+ * Banners (components.md §9 "How a banner is announced": one mode each, chosen when the banner
+ * appears, never switched): the connection banner (T1d-1 to T1d-5, T1-6; polite status), sound
+ * off (T1-8; status), inline order messages (patterns.md §18; `role="alert"`, never focused),
+ * and the page-level refusal when the order has left the board (OC-31 focused, no role; OC-34
+ * focused or alert, decided when it appears). The app live region doesn't repeat them.
  */
-import { Banner, Button, Spinner, useFormat } from '@kirks/design-system';
-import { fill, tabletCopy } from '@kirks/orders';
-import type { CardMessage } from '../actions/actions.ts';
-import { useEffect, useRef, type Ref } from 'react';
+import {
+  Banner,
+  Button,
+  fillTime,
+  Spinner,
+  useFormat,
+  type BannerAnnounce,
+} from '@kirks/design-system';
+import { fill, inlineMessageLines, tabletCopy, type OrderView } from '@kirks/orders';
+import { useEffect, useRef, type ReactNode, type Ref } from 'react';
+import type { RetryInfo } from '../actions/actions.ts';
 import { useActionsState, useServices, useSoundState, useTabletState } from '../app/services.ts';
 
 function ReconnectingLine() {
@@ -28,9 +37,9 @@ export function ConnectionBanner() {
     return (
       <Banner tone="offline" lines={lines}>
         <p>
-          {fill(tabletCopy['conn.offline'], {
-            time: state.lastUpdatedAt ? f.time(state.lastUpdatedAt) : '',
-          })}
+          {state.lastUpdatedAt
+            ? fillTime(tabletCopy['conn.offline'], { time: f.time(state.lastUpdatedAt) })
+            : fill(tabletCopy['conn.offline'], { time: '' })}
         </p>
       </Banner>
     );
@@ -81,30 +90,32 @@ export function SoundOffBanner() {
 
 /** An error banner with the message's lines and, for failures, "Try again". */
 export function MessageBanner({
-  message,
-  focusable,
+  lines,
+  announce,
+  retry,
   bannerRef,
 }: {
-  message: CardMessage;
-  focusable?: boolean;
+  lines: readonly ReactNode[];
+  announce: BannerAnnounce;
+  retry?: { run: () => void; retrying?: boolean } | undefined;
   bannerRef?: Ref<HTMLDivElement>;
 }) {
-  const [first, ...rest] = message.lines;
+  const [first, ...rest] = lines;
   return (
     <Banner
       ref={bannerRef}
       tone="error"
-      focusable={focusable}
-      lines={rest.map((l) => (
-        <p key={l}>{l}</p>
+      announce={announce}
+      lines={rest.map((l, i) => (
+        <p key={i}>{l}</p>
       ))}
       actions={
-        message.retry ? (
+        retry ? (
           <Button
             variant="secondary"
-            loading={message.retrying}
+            loading={retry.retrying}
             busyText={tabletCopy.busy}
-            onClick={message.retry}
+            onClick={retry.run}
           >
             {tabletCopy['action.try_again']}
           </Button>
@@ -116,13 +127,46 @@ export function MessageBanner({
   );
 }
 
-/** OC-31 and other page-level refusals: under the header on every screen. */
+/**
+ * The order's inline message (patterns.md §18), on its card and in T2 above the actions:
+ * `role="alert"`, never focused (focus rule 1). OC-48's two lines are one banner.
+ */
+export function InlineOrderMessage({ order }: { order: OrderView }) {
+  const { inline, retry } = useActionsState();
+  const message = inline[order.id];
+  if (!message) return null;
+  const r: RetryInfo | undefined = retry[order.id];
+  return (
+    <div data-part="inline-message">
+      <MessageBanner
+        lines={inlineMessageLines(message, order)}
+        announce="alert"
+        retry={message.kind === 'failed' ? r : undefined}
+      />
+    </div>
+  );
+}
+
+/**
+ * The page-level refusal (OC-31; OC-34 once the order has left the board), under the header on
+ * every screen. Focus mode: inserted, then focused (rule 3); alert mode: never focused. A new
+ * message is a new element in its own mode (keyed by id).
+ */
 export function PageMessage() {
   const { page } = useActionsState();
   const ref = useRef<HTMLDivElement>(null);
-  const focusId = page?.focus ? page.id : undefined;
+  const focusId = page?.mode === 'focus' ? page.id : undefined;
   useEffect(() => {
     if (focusId !== undefined) ref.current?.focus();
   }, [focusId]);
-  return page ? <MessageBanner message={page} focusable={page.focus} bannerRef={ref} /> : null;
+  if (!page) return null;
+  return (
+    <MessageBanner
+      key={page.id}
+      lines={page.lines}
+      announce={page.mode}
+      retry={page.retry}
+      bannerRef={ref}
+    />
+  );
 }

@@ -21,6 +21,8 @@ export interface T3Result {
   outcome: MenuOutcome;
   target: UnavailableTarget;
   name: string;
+  /** The item whose "Mark unavailable" opened T3 (T3-6 focus returns to it). */
+  itemId: string;
 }
 
 export function MarkUnavailableOrderDialog({
@@ -69,7 +71,7 @@ export function MarkUnavailableOrderDialog({
       setFailed(true);
       return;
     }
-    onClose({ outcome, target, name });
+    onClose({ outcome, target, name, itemId: item.id });
   };
 
   const options = [
@@ -116,6 +118,7 @@ export function MarkUnavailableOrderDialog({
         failed ? (
           <Banner
             tone="error"
+            announce="alert"
             actions={
               <Button
                 variant="secondary"
