@@ -370,7 +370,11 @@ export class OrderService {
         ok: false,
         refusal: { kind: 'invalid', detail: 'unknown menu item or option' },
       });
-    const open = [...this.orders.values()].filter((o) => ACTIVE.has(o.status));
+    // The order the barista acted from is always passed in, even when it is already Canceled or
+    // Picked up, so the machine answers `conflict {status}` (not "unknown order").
+    const open = [...this.orders.values()].filter(
+      (o) => ACTIVE.has(o.status) || o.id === msg.fromOrder?.orderId,
+    );
     const r = markUnavailable(this.menuState, open, msg.target, this.ctx(), msg.fromOrder);
     const changes: Change[] = r.orders.map((o) => {
       const before = this.orders.get(o.id)!;

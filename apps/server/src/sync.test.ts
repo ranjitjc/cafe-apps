@@ -173,6 +173,27 @@ describe('§4.1 barista actions -> what the customer sees', () => {
     await agree(server, phone, tablet, order.id);
   });
 
+  it('B6 from an order that is already Canceled or Picked up is a conflict, not "unknown order"', async () => {
+    const canceled = await placeOrder(phone);
+    await phone.request(customer(canceled.access, { type: 'cancel' }));
+    const picked = await placeOrder(phone);
+    await tablet.request(barista(picked.order.id, 'start_making', 'received'));
+    await tablet.request(barista(picked.order.id, 'mark_ready', 'being_made'));
+    await tablet.request(barista(picked.order.id, 'mark_picked_up', 'ready'));
+    for (const [o, status] of [
+      [canceled.order, 'cancelled'],
+      [picked.order, 'picked_up'],
+    ] as const) {
+      const r = await markUnavailable(
+        { kind: 'menu_item', menuItemId: 'latte' },
+        { orderId: o.id, itemId: item(o, 'latte').id },
+      );
+      expect(r).toMatchObject({ ok: false, refusal: { kind: 'conflict', status } });
+    }
+    // Nothing changed: the menu is untouched.
+    expect(tablet.menu!.items.find((i) => i.id === 'latte')!.available).toBe(true);
+  });
+
   it('B7 Add 5 min while Running late: time-added line on both; repeat tap refused quietly', async () => {
     const { order } = await placeOrder(phone);
     await advance(tablet, 10 * MIN + SEC);

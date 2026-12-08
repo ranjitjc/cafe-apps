@@ -1,7 +1,7 @@
 # Build notes: order-ahead
 
-**Status:** Phase 5 step 1 (foundation) and step 2 (sync server, §9) done, brought in line with the step 1 and step 2 gap decisions (design system 0.3.2, flows 2026-12-05b; §10), then with the US conventions and the 0.5.0 to 0.6.3 design-system decisions (**stage A, §11**). Stage B (phone and tablet apps) builds on §11. App agents connect to the server using §4 and §9 only.
-**Built from:** design system **0.6.3** (`docs/design-system/`; `tokens.css` unchanged since 0.3.1, its header still reads 0.3.1), order contract **revision 5** with its Phase 4 and Phase 5 clarifications (including §5.6 checkout `invalid`), phone flow rev **2026-12-07e** (copy from 07c; 07d and 07e change announcements and focus only), tablet flow rev **2026-12-07e** (§2.15), glossary, UI designs in `docs/ui/order-ahead-phone/` and `docs/ui/order-ahead-tablet/`.
+**Status:** Phase 5 step 4 (shared fix, version 0.6.6, end-to-end test: **§12**) on top of the phone and tablet apps. Earlier: Phase 5 step 1 (foundation) and step 2 (sync server, §9) done, brought in line with the step 1 and step 2 gap decisions (design system 0.3.2, flows 2026-12-05b; §10), then with the US conventions and the 0.5.0 to 0.6.3 design-system decisions (**stage A, §11**). Stage B (phone and tablet apps) builds on §11. App agents connect to the server using §4 and §9 only.
+**Built from:** design system **0.6.6** (package and `DESIGN_SYSTEM_VERSION` since step 4; 0.6.4 to 0.6.6 were rule changes the apps already apply) (`docs/design-system/`; `tokens.css` unchanged since 0.3.1, its header still reads 0.3.1), order contract **revision 5** with its Phase 4 and Phase 5 clarifications (including §5.6 checkout `invalid`), phone flow rev **2026-12-07e** (copy from 07c; 07d and 07e change announcements and focus only), tablet flow rev **2026-12-07e** (§2.15), glossary, UI designs in `docs/ui/order-ahead-phone/` and `docs/ui/order-ahead-tablet/`.
 **Stack (fixed by the brief and the user's Phase 5 choices):** TypeScript, React 19, Vite 8, Tailwind CSS 4 (default theme off), pnpm 12 workspaces, Node 22, `ws`, `node:sqlite`, `web-push`, Zod 4, Vitest 5 + Testing Library + axe-core, Playwright (installed, used in step 4), ESLint 9 + Prettier.
 
 Contents: 1 Workspace and commands · 2 Token pipeline and Tailwind mapping · 3 `@kirks/orders` API · 4 Sync protocol · 5 `@kirks/design-system` API · 6 App and server shells · 7 What steps 2 and 3 must do · 8 Gaps, assumptions and open questions · 9 Order server (step 2) · 10 Gap decisions applied (DS 0.3.2, flows 2026-12-05b): what step 3 wires in · 11 Stage A: US conventions and design system 0.6.3 (what stage B wires in).
@@ -18,7 +18,7 @@ eslint.config.js        typescript-eslint, react-hooks, jsx-a11y (DS and apps)
 .prettierrc.json        .prettierignore keeps docs/, .claude/, tests/qa/ and generated tokens untouched
 .env.example            one root .env for the server and both apps (placeholders only)
 packages/orders         @kirks/orders
-packages/design-system  @kirks/design-system (version 0.3.2, same as the system it implements)
+packages/design-system  @kirks/design-system (version 0.6.6, same as the system it implements)
 apps/phone              @kirks/phone  (Vite, port 5173)
 apps/tablet             @kirks/tablet (Vite, port 5174; <html data-device="tablet">)
 apps/server             @kirks/server (tsx in dev, tsup bundle for build)
@@ -35,6 +35,7 @@ Packages are consumed as TypeScript source (`exports` point at `src/*.ts`); Vite
 | `pnpm typecheck` | `tsc` in every package. |
 | `pnpm lint` | `eslint . && prettier --check .` |
 | `pnpm build` | `tsc` + `vite build` for the apps; `tsup` for the server; `tsc` for the packages. |
+| `pnpm test:e2e:install` / `pnpm test:e2e` | Download Chromium once / run the end-to-end test (§12). Not part of `pnpm test`. |
 | `pnpm tokens` / `pnpm tokens:check` | Regenerate / verify `packages/design-system/src/tokens/` from `docs/design-system/tokens.css`. |
 | `pnpm --filter @kirks/server vapid` | Print a new VAPID key pair as `.env` lines (never commit them). |
 | `pnpm --filter @kirks/server start` | Run the built server (`node dist/index.js`, after `pnpm build`); `start:src` runs the source with tsx, no watch. |
@@ -52,7 +53,7 @@ Installed for later steps: `react-router` (apps), `ws`, `web-push`, `zod` (serve
 | File | Contents |
 | --- | --- |
 | `tokens.css` | The source **byte for byte**, below a 5-line provenance comment. Imported by the apps, so the phone defaults, the `:root[data-device="tablet"]` size overrides and the `prefers-reduced-motion` overrides (all durations 0 ms) apply unchanged. |
-| `tokens.ts` | `TOKENS_VERSION` (`'0.3.1'`, the version in the `tokens.css` header; `DESIGN_SYSTEM_VERSION` `'0.3.2'` lives in `src/version.ts`), `tokens` (every role token as `var(--name)`, camelCased: `colorTextMuted`), `roleTokenNames`, raw values per block (`rootValues`, `tabletOverrides`, `reducedMotionOverrides`), `breakpointPhoneMax = 599`, `breakpointTabletMin = 1024`, and `timing` (`toastDuration` 6000, `loadingShowDelay` 300, `bannerAutoClearDuration` 6000, `countdownLowThresholdUndo` 3 s, `countdownWarningThresholdChoice` 1 min). |
+| `tokens.ts` | `TOKENS_VERSION` (`'0.3.1'`, the version in the `tokens.css` header; `DESIGN_SYSTEM_VERSION` (now `'0.6.6'`) lives in `src/version.ts`), `tokens` (every role token as `var(--name)`, camelCased: `colorTextMuted`), `roleTokenNames`, raw values per block (`rootValues`, `tabletOverrides`, `reducedMotionOverrides`), `breakpointPhoneMax = 599`, `breakpointTabletMin = 1024`, and `timing` (`toastDuration` 6000, `loadingShowDelay` 300, `bannerAutoClearDuration` 6000, `countdownLowThresholdUndo` 3 s, `countdownWarningThresholdChoice` 1 min). |
 | `theme.css` | The Tailwind v4 theme (below). |
 
 **Drift check:** `pnpm tokens:check` exits 1 if any generated file differs from a fresh generation; the same check runs in `pnpm test` (`packages/design-system/src/tailwind.test.ts`), plus a byte comparison of `tokens.css` with the source and a check that the `tokens.css` header version is 0.3.1 and reduced motion is kept. A second test keeps `DESIGN_SYSTEM_VERSION` equal to `package.json` and requires a changelog row for it in the README; the README may be ahead of the code (a later version not yet built), never behind.
@@ -622,3 +623,102 @@ Run against this stage, without app changes: phone 24 of 135 tests fail (menu, b
 ### 11.6 Test counts (stage A)
 
 `@kirks/orders` 555 (9 files), `@kirks/server` 90 (8 files), `@kirks/design-system` 193 (14 files): 838, all passing. `pnpm tokens:check` in sync. Typecheck and build pass for the three packages; ESLint and Prettier clean on them.
+
+---
+
+## 12. Phase 5 step 4: shared fix, version 0.6.6, end-to-end test (2026-12-07)
+
+### 12.1 Shared bug: Mark unavailable from a Canceled or Picked up order
+
+Symptom: `mark_unavailable` with `fromOrder` on an order that was already Canceled or Picked up got `refusal: invalid` ("unknown order") instead of `conflict {status}` (§4; tablet T3-6).
+
+Cause: not the state machine. `markUnavailable` in `@kirks/orders` already answers `conflict {status}` for any order it is given that is not Received or Being made (a test now pins this for `cancelled` and `picked_up`, `machine.test.ts`). The server (`apps/server/src/service.ts` `markUnavailable`) passed it only the open orders (`ACTIVE`), so a closed order was "unknown" to it. Fix: the server also passes the order named in `fromOrder`, whatever its status. Menu-screen use (no `fromOrder`) is unchanged. New test in `apps/server/src/sync.test.ts` (B6 from a Canceled and from a Picked up order: `conflict` with the real status, menu untouched); it fails without the fix.
+
+Left in place on purpose: the tablet's workaround in `apps/tablet/src/actions/actions.ts` (reads `invalid` plus a canceled or picked-up order as a conflict, test in `screens.test.tsx`). It is now never reached with the real server and can be removed later (tablet notes New-1, Q6). No tablet test broke.
+
+### 12.2 Version 0.6.6
+
+`@kirks/design-system` `package.json` and `DESIGN_SYSTEM_VERSION` are `0.6.6`, matching `docs/design-system/README.md`; the version test in `tailwind.test.ts` says 0.6.6 (it still requires the README to carry a changelog row for it). `tokens.css` is unchanged (header 0.3.1). `.vitest/` is in `.gitignore`.
+
+One more fix found by `pnpm test`, already failing at the tablet commit: the CSS check (`tailwind.test.ts`, "no class used anywhere ... breaks the rule") reported `.container` (`max-width: 1024px`) because the word "container" appears in app code (a variable name in `apps/tablet/src/app/focus.ts` and the test harnesses). Tailwind's scanner took it as the `container` utility. `container` is now in the `@source not inline(...)` list in `packages/design-system/src/styles/utilities.css`, with the other bare utilities that are never generated.
+
+### 12.3 End-to-end test (`e2e/`)
+
+A real phone and a real tablet in two browser contexts, open together, through the real server. After each action it checks that the two apps agree with each other and with the contract wording.
+
+**Run it**
+
+```sh
+nvm use                       # Node 22
+pnpm install
+pnpm test:e2e:install         # once: downloads Chromium (pnpm exec playwright install chromium)
+pnpm test:e2e                 # about 35 s in total, including building both apps
+pnpm test:e2e -g "C4"         # one test by name
+E2E_DUMP=1 pnpm test:e2e      # debug aid: print each app's visible text where a test calls dump()
+pnpm exec tsc -p e2e          # type-check the e2e code
+```
+
+**What the harness does**
+
+| Piece | File | What |
+| --- | --- | --- |
+| Config | `e2e/playwright.config.ts` | One worker (every test restarts the server on the one port the apps were built for), no retries, headless Chromium, browser time zone `Europe/London` on purpose (times must follow the snapshot's `America/New_York`). |
+| Global setup | `e2e/global-setup.ts` | Picks three free ports (server, phone, tablet) by binding port 0. Builds both apps with `vite build` into a temporary folder (the apps' own `dist/` is untouched), with `VITE_SYNC_URL` and `CAFE_TIME_ZONE` set in the process environment (this wins over the user's root `.env`, which is never read or edited). Serves them with `vite preview`. Teardown stops them and deletes the folder. Production builds, as in the app runs of §7 of the app notes. |
+| Server | `e2e/support/server.ts` | Per test: `apps/server/src/index.ts` through tsx, a fresh SQLite file in the temporary folder, `DEV_TOOLS=1`, `TZ` and `CAFE_TIME_ZONE` `America/New_York`, push off, on the port from the setup. Stopped and its file deleted after the test. Nothing else is reused between tests. |
+| Clock | `e2e/support/devtools.ts` | Before the pages open, moves the server clock (dev tool `advance_clock`, over a bare WebSocket) to the next 10:00 in the cafe zone, so every test starts at the same time of day whenever it runs (the cafe is open 7:30 AM to 5:00 PM and a night-time run would otherwise find ordering closed). A tablet-role socket stays open during the jump so the 2-minute "no tablet" pause does not fire. |
+| Pages | `e2e/support/fixtures.ts`, `apps.ts` | Fixture `cafe`: server, a phone page (390x844) and a tablet page (1194x834) in separate contexts, and a check that neither app threw an uncaught error. `PhoneApp` and `TabletApp` find everything by role and accessible name (the app notes' lists); no test ids, no CSS. |
+| Wire control | `e2e/support/hold.ts` | A pass-through for the phone's WebSocket (`page.routeWebSocket`, built into Playwright) that can hold back `order_updated` messages (to reproduce "the customer has not heard yet" for C4) and send each `checkout` twice (the wire-level double send for §5.7). Replies, snapshots, pongs and closes pass straight through. |
+
+No fixed sleeps: every wait is an assertion on visible state. The only real-time waits are Playwright's own polling. Ten-second Undo windows and five-minute windows are passed with the apps' dev panels ("+10 s", "+5 min", "+15 min", "To closing"), as a person would. Offline is the dev panels' "Drop me and refuse reconnects for 30 s" and "Drop tablets for 30 s", then "Restore connections".
+
+**Row coverage** (`pnpm test:e2e`, 19 tests; contract rev 5 §4 and §5)
+
+| Rows | Test (file) | What is checked on both apps |
+| --- | --- | --- |
+| C1, B1, B3, S10, B5 | Happy path (`lifecycle`) | Phone places; tablet "Just in" in Received; Start making: Being made on both, no Cancel order; Mark ready: Ready, ready-by line gone; "+10 s": Undo gone, still Ready; Mark picked up: off the board, phone Picked up, in Finished today. Prices in dollars, 12-hour cafe-zone times (10:00 AM, 10:10 AM) on both. |
+| B2 | Undo Start making (`lifecycle`) | Back to Received on both, Cancel order offered again, ready-by line present. |
+| B2, B3, B4 | Undo windows (`lifecycle`) | Start making Undo gone after 10 s; Mark ready then Undo: Being made, "Ready around 10:10 AM" back on both, the first window does not return. |
+| C3, S7 | Cancel while Received (`cancel`) | Dialog "Cancel order N? We'll refund $3.80."; phone "Canceled", "Canceled by you", "You canceled this order. We've refunded $3.80.", Refunded; tablet "Canceled", "Canceled by customer", "Check this order", "1 order to check"; Got it; Finished today. |
+| C4, 5.8 | Cancel too late (`cancel`) | Phone held on the old state, cancel confirmed: the locked too-late sentence, then Being made on the phone, unchanged and unmarked on the tablet. |
+| B6, C5 | Swap (`unavailable`) | Tablet marks "Oat milk only"; tablet "Swap or refund needed. Waiting for Sam", "Can't mark ready until Sam chooses a swap or refund." with Mark ready disabled; phone choice with the 5 min line; swap to Americano ("We'll refund the difference of $0.90."); both show Swapped from Latte, Partly refunded, refunded $0.90; tablet "Check this order" and Mark ready enabled; Got it; Ready. |
+| B6, C6 | Refund (`unavailable`) | "Refund this item, Latte" then "We've refunded $3.80 for Latte."; tablet Mark ready enabled; order carries on to Ready. |
+| B6, C6, 5.1 | Refund the last item (`unavailable`) | Canceled with "All items unavailable" on both. |
+| S1 | Choice window ends (`unavailable`) | "+5 min": system refund on both, Mark ready enabled. |
+| S2, B7, 5.3 | Running late and Add 5 min (`time`) | "+15 min": "Running late." and "We're working on it." (phone), "Running late" tag (tablet); Add 5 min twice: "Ready around 10:15 AM" then "Now ready around 10:20 AM.", flag and button gone on both. |
+| S3, 5.4 | Pickup overdue (`time`) | "+15 min" after Ready: tablet "Pickup overdue", phone "Your order is waiting at the counter."; cleared on pickup. |
+| S4, 5.4 | Closing sweep (`time`) | "To closing": Not made before closing (refunded $3.00) and Not picked up (no refund, locked sentence) on the phone; both in Finished today on the tablet. |
+| S5, S6, S9 | Pause, resume, closing (`time`) | Tablet dropped, "+4 min": phone "Ordering ahead is paused right now..."; tablet back: "Ordering ahead is back on..." and "Back online. Customers can order again."; "To closing": "We're closed. Ordering ahead opens at 7:30 AM." |
+| 5.5 | Phone offline (`connection`) | "You're offline. Last updated ...", Cancel order disabled with its reason; order goes Ready while away (stale Received shown meanwhile); reconnect snapshot: Ready, offline gone, no ready-by line; next change arrives live. |
+| 5.5, C1, C3 | Tablet offline (`connection`) | "Tablet offline. Last updated ... Orders may be out of date.", Start making disabled with "Can't be used while the tablet is offline."; phone cancels A and places B; reconnect: B with "Just in", A "Canceled by customer" and "Check this order"; next action live. |
+| 5.7 | Double tap (`checkout`) | Two taps on Pay: one order, number 1; the next order is number 2 and the board holds exactly two. |
+| 5.7 | Double send on the wire (`checkout`) | The same checkout message sent twice: one order, the next is number 2. |
+| C2, 5.6 | Payment failure (`checkout`) | "Fail the next payment": the locked "Your payment didn't go through..." sentence; no card on the tablet; Try again: order 1 on both. |
+| Copy | US wording (`copy`) | "from $3.40", "$2.50", "Cart" and "Your cart", "Total $3.80"; Later today slots start at "10:30 AM" (a London render would say 3:30 PM) and none is 24-hour; "Canceled" on both apps; no "Cancelled", "basket", "£". |
+
+**Rows the e2e test deliberately does not cover** (the server's `sync.test.ts` covers every §4 and §5 row against two protocol clients, and each app's own tests cover its screens):
+
+| Rows | Why |
+| --- | --- |
+| B8, B9 | Menu screen (T5, T6) and the phone menu reacting; the e2e would add UI paths only. Covered by `sync.test.ts` (B8, B9) and the tablet `screens.test.tsx`. |
+| C2a (R1 to R4, G1, `invalid`) | Refusals before payment need a menu or hours change during checkout; covered by `sync.test.ts` and phone `pay.test.tsx`. The phone notes (§7) record a real-server run of `invalid`. |
+| C7, 5.9 | Push needs a browser push service; headless Chromium has none. Unit tests only (phone `push.test.tsx`, server `push.test.ts`). |
+| S7 (as its own row), 5.1 refund in progress | The stub confirms refunds instantly, so "Refund in progress" never shows; refund amounts are asserted in the swap and refund tests. |
+| S8 | Start-by reached has no customer-visible change; a tablet cue only, covered by tablet `alerts.test.tsx`. |
+| 5.2 beyond C3, 5.8 beyond C4 | Other crossed requests (OC-15, OC-16, OC-20, OC-34, OC-48) need two baristas or sub-second timing; `sync.test.ts` and tablet `actions.test.tsx` cover them with the server's real reply shapes. |
+| 5.6 outcomes other than declined | "Checking payment" after a drop mid-checkout (`checkout_status`) and the never-arrived outcome: `sync.test.ts` and phone `pay.test.tsx`. |
+| Sounds, vibration, screen wake, time zones | Out of scope for this test (sounds A and B: tablet `unit.test.ts`; time zone: shown through the London browser in every time assertion). |
+
+**Known limits.** No real push (see above). No real devices: headless Chromium only, at one phone size and one tablet size; touch is enabled but there is no iOS Safari or Android Chrome. One server per test on one port means no parallel workers (about 35 s in total). The tablet app is the production build, served by `vite preview`; the sync server runs from source through tsx, not the tsup bundle. The apps' hidden radio and checkbox inputs are set with `check({ force: true })` (phone notes, QA item). Times read from the page are compared with `\s` before AM and PM because the apps use U+202F there (`TIME_SPACE`, §11.1); Playwright's string matching normalizes it, regexes do not.
+
+**Results.** See §12.4.
+
+### 12.4 Test counts (step 4)
+
+| Check | Result |
+| --- | --- |
+| `pnpm typecheck` | pass (all five packages); `pnpm exec tsc -p e2e` pass |
+| `pnpm test` | **1102 passed**: `@kirks/orders` 556 (+1), `@kirks/server` 91 (+1), `@kirks/design-system` 193, phone 159, tablet 103. The phone's `menu.test.tsx` "P0-6 server unreachable" failed once in one full run (timing) and passed in 5 later runs, alone and in full (watch it). |
+| `pnpm build` | pass |
+| `pnpm tokens:check` | in sync |
+| `pnpm lint` | ESLint 0 errors, 19 warnings (all `react-refresh/only-export-components` in `apps/phone/src`, not touched in step 4); Prettier clean |
+| `pnpm test:e2e` | **19 passed in each of 3 runs in a row** (36.3 s, 34.5 s, 36.3 s; wall time about 35 to 37 s with the app builds), no retries, no flaky marks |

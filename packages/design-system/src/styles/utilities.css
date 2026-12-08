@@ -7,9 +7,10 @@
  * Tailwind utilities that carry raw values even with the theme off (e.g. `border` = 1px,
  * `ring`, `outline`), and whose names are common words in comments that Tailwind's scanner
  * would otherwise pick up. Never generated: use the token classes (border-base, border-control,
- * focus-ring) instead.
+ * focus-ring) instead. `container` is the same kind of word (a
+ * raw breakpoint width, and "container" is a variable name in the apps' code).
  */
-@source not inline("{,hover:,focus:,focus-visible:,active:}{border,border-x,border-y,border-s,border-e,border-t,border-r,border-b,border-l,ring,ring-inset,outline,divide-x,divide-y,rounded-full,shadow,rounded}");
+@source not inline("{,hover:,focus:,focus-visible:,active:}{border,border-x,border-y,border-s,border-e,border-t,border-r,border-b,border-l,ring,ring-inset,outline,divide-x,divide-y,rounded-full,shadow,rounded,container}");
 
 /* Focus (README "Focus"): ring of --focus-ring-width in --color-focus, offset --focus-ring-offset. */
 @utility focus-ring {

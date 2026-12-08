@@ -3,6 +3,7 @@ node_modules/
 dist/
 *.tsbuildinfo
 coverage/
+.vitest/
 
 # Server data (SQLite database files)
 apps/server/data/*.db*

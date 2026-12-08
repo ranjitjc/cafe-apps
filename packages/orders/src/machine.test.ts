@@ -397,6 +397,17 @@ describe('item unavailable, swap or refund (§2.5, §5.1, B6, B8, C5, C6, S1)', 
     expect(r2.refusal).toEqual({ kind: 'conflict', status: 'received' });
   });
 
+  it('B6 refused as a conflict when the order is already Canceled or Picked up (not "unknown order")', () => {
+    for (const status of ['cancelled', 'picked_up'] as const) {
+      const r = markUnavailable(testMenu(), [orderIn(status)], oat, ctxAt(T0), {
+        orderId: 'order-1',
+        itemId: 'item-1',
+      });
+      expect(r.refusal).toEqual({ kind: 'conflict', status });
+      expect(r.menu).toEqual(testMenu());
+    }
+  });
+
   it('B6 with a target that does not match the item is invalid', () => {
     const r = markUnavailable(
       testMenu(),
