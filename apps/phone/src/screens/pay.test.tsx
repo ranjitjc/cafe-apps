@@ -45,10 +45,10 @@ async function answer(
 
 const PENDING = 'kirks.phone.pending-checkout.v1';
 
-async function onPay(opts: { name?: string } = {}) {
+async function onPay(opts: { name?: string; random?: () => number } = {}) {
   seedBasket([LATTE_OAT, CROISSANT]);
   if (opts.name !== undefined) localStorage.setItem('kirks.phone.first-name.v1', opts.name);
-  const h = setup({ path: '/pay' });
+  const h = setup({ path: '/pay', ...(opts.random ? { random: opts.random } : {}) });
   await h.connect();
   return h;
 }
@@ -484,7 +484,9 @@ describe('P5 Check and pay', () => {
   });
 
   it('P5-10 offline and P5-11 server unreachable: blocked with their reasons', async () => {
-    const h = await onPay();
+    // Retries are due 10 s apart (full jitter), not at once: after the third failure the next retry
+    // can't fire during the assertions, however busy the machine (the clock follows real time).
+    const h = await onPay({ random: () => 1 });
     h.setOnline(false);
     await h.drop(1006);
     expect(payButton()).toHaveAccessibleDescription(phoneCopy['blocked.pay_offline']);

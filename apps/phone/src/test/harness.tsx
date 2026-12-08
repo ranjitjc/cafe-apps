@@ -116,7 +116,19 @@ export function savedFor(order: Order): SavedOrder {
 }
 
 export function setup(
-  opts: { path?: string; saved?: Order[]; online?: boolean; dev?: boolean } = {},
+  opts: {
+    path?: string;
+    saved?: Order[];
+    online?: boolean;
+    dev?: boolean;
+    /**
+     * Jitter for the reconnect delay. Default 0: every retry is due at once, when the test ticks.
+     * A test that asserts the state right after a failed reconnect must pass `() => 1`: the
+     * harness clock also follows real time (`shouldAdvanceTime`), so a retry due "now" can fire
+     * between the drop and the assertion on a busy machine and move the banner to "Reconnecting…".
+     */
+    random?: () => number;
+  } = {},
 ): Harness {
   vi.useFakeTimers({ shouldAdvanceTime: true, now: T0 });
   for (const o of opts.saved ?? []) saveOrder(savedFor(o));
@@ -132,7 +144,7 @@ export function setup(
       return s;
     },
     isOnline: () => online,
-    random: () => 0,
+    random: opts.random ?? (() => 0),
   });
   const rendered = render(
     <App

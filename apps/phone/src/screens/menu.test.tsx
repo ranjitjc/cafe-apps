@@ -213,7 +213,9 @@ describe('P0 ordering banners', () => {
   });
 
   it('P0-6 server unreachable: three failed reconnects with a network show the server message', async () => {
-    const h = setup();
+    // Retries are due 10 s apart (full jitter), not at once: after the third failure the next retry
+    // can't fire during the assertion, however busy the machine (the clock follows real time).
+    const h = setup({ random: () => 1 });
     await h.connect();
     await h.drop(1006);
     for (let i = 0; i < 3; i++) {
