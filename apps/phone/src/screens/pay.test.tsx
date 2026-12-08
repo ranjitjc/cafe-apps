@@ -12,6 +12,8 @@ import {
   CROISSANT,
   LATTE_OAT,
   at,
+  clock,
+  clockText,
   flushAnnouncements,
   menuWith,
   openOrdering,
@@ -72,7 +74,7 @@ describe('P5 Check and pay', () => {
     expect(h.page.getByText('2 x Latte')).toBeInTheDocument();
     expect(h.page.getByText(phoneCopy['detail.asap'])).toBeInTheDocument();
     expect(h.page.getByText(phoneCopy['pay.test_payment'])).toBeInTheDocument();
-    expect(h.page.getByText(phoneText('detail.total', { amount: '£10.80' }))).toBeInTheDocument();
+    expect(h.page.getByText(phoneText('detail.total', { amount: '$10.80' }))).toBeInTheDocument();
     expect(screen.getByRole('link', { name: phoneCopy['pay.change.items.a11y'] })).toHaveAttribute(
       'href',
       '/basket',
@@ -110,7 +112,7 @@ describe('P5 Check and pay', () => {
     await typeAndPay();
     await h.tick(50);
     expect(
-      h.page.getByText(phoneText('pickup.no_longer_valid', { time: '10:05' })),
+      h.page.getByText(phoneText('pickup.no_longer_valid', { time: clockText('10:05') })),
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: phoneCopy['pay.change_pickup'] })).toHaveAttribute(
       'href',
@@ -160,13 +162,27 @@ describe('P5 Check and pay', () => {
     expect(JSON.parse(localStorage.getItem('kirks.phone.orders.v1')!)).toEqual([
       expect.objectContaining({ orderId: o.id, token: 'tok-1234567890abcdef', orderNumber: 42 }),
     ]);
-    // P6-N9 once, after placing.
-    expect(
-      h.page.getByText(phoneText('order.saved_here', { 'cafe site': window.location.host })),
-    ).toBeInTheDocument();
+    // P6-N9 once, after placing: not announced (DS §9 "First-load banners that aren't
+    // announced"): no role, no tabindex, nothing to a live region; focus stays on the heading.
+    const note = h.page
+      .getByText(phoneText('order.saved_here', { 'cafe site': window.location.host }))
+      .closest('[data-part="banner"]') as HTMLElement;
+    expect(note).not.toHaveAttribute('role');
+    expect(note).not.toHaveAttribute('tabindex');
+    expect(note).not.toHaveAttribute('aria-live');
+    await flushAnnouncements();
+    expect(rec.texts().join(' ')).not.toContain(phoneCopy['order.saved_here'].slice(0, 20));
+    // After "Close": the "Order {n}" heading.
+    await u.click(
+      within(note).getByRole('button', { name: phoneCopy['common.close_message.a11y'] }),
+    );
+    await h.tick(50);
+    expect(document.activeElement).toBe(
+      screen.getByRole('heading', { level: 1, name: 'Order 42' }),
+    );
   });
 
-  it('P5-12 Payment failed: the message takes focus; "Try again" uses a new key; "Back to basket" keeps everything (P3-6)', async () => {
+  it('P5-12 Payment failed: the message takes focus; "Try again" uses a new key; "Back to cart" keeps everything (P3-6)', async () => {
     const h = await onPay();
     await typeAndPay();
     const first = h.last('checkout').checkoutKey;
@@ -196,7 +212,7 @@ describe('P5 Check and pay', () => {
     await h.drop(1006);
     await flushAnnouncements();
     expect(h.page.getByText(phoneCopy['checkout.checking'])).toBeInTheDocument();
-    expect(h.page.getByText(phoneText('conn.offline', { time: '10:00' }))).toBeInTheDocument();
+    expect(h.container).toHaveTextContent(phoneText('conn.offline', { time: clockText('10:00') }));
     expect(rec.texts().join(' ')).toContain(phoneCopy['checkout.checking']);
     expect(document.title).toBe("Check and pay · Kirk's Cafe");
     expect(
@@ -270,9 +286,15 @@ describe('P5 Check and pay', () => {
     await answer(h, { kind: 'refused', refusal: { code: 'R1', opensAt: at('07:30') } });
     await h.tick(50);
     await flushAnnouncements();
-    const text = phoneText('refusal.r1_closed', { time: '07:30' });
-    expect(h.page.getByText(text).closest('[data-part="banner"]')).toBe(document.activeElement);
+    const text = phoneText('refusal.r1_closed', { time: clock('07:30') });
+    const banner = document.activeElement as HTMLElement;
+    expect(banner).toHaveAttribute('data-part', 'banner');
+    expect(banner.textContent).toBe(text);
+    // A focused banner (DS §9): tabindex -1, no role, nothing sent to a live region.
+    expect(banner).toHaveAttribute('tabindex', '-1');
+    expect(banner).not.toHaveAttribute('role');
     expect(rec.texts()).not.toContain(text);
+    expect(rec.texts().join(' ')).not.toContain("You haven't been charged");
   });
 
   it('R2 paused → P3-9: "Choose pickup time" still works', async () => {
@@ -312,11 +334,12 @@ describe('P5 Check and pay', () => {
     const first = h.last('checkout').checkoutKey;
     await answer(h, { kind: 'refused', refusal: { code: 'R4', time: at('11:00') } });
     await h.tick(50);
-    const text = phoneText('refusal.r4_pickup', { time: '11:00' });
+    const text = phoneText('refusal.r4_pickup', { time: clock('11:00') });
     expect(
       screen.getByRole('heading', { level: 1, name: phoneCopy['pickup.heading'] }),
     ).toBeInTheDocument();
-    expect(h.page.getByText(text).closest('[data-part="banner"]')).toBe(document.activeElement);
+    expect(document.activeElement).toHaveAttribute('data-part', 'banner');
+    expect(document.activeElement?.textContent).toBe(text);
     const u = user();
     await u.selectOptions(
       screen.getByRole('combobox', { name: phoneCopy['pickup.time_label'] }),
@@ -326,6 +349,97 @@ describe('P5 Check and pay', () => {
     await u.click(payButton());
     expect(h.last('checkout').checkoutKey).not.toBe(first);
     expect(h.last('checkout').pickup).toEqual({ kind: 'scheduled', time: at('11:15') });
+  });
+
+  it('invalid → P3-11: the lines the menu check fails are marked; a gone menu item offers only "Remove"; pickup blocked; focus on the message; new key next time', async () => {
+    seedBasket([
+      { ...LATTE_OAT, optionIds: ['regular', 'oat', 'vanilla'] },
+      { menuItemId: 'banana_bread', optionIds: [], quantity: 1 },
+      CROISSANT,
+    ]);
+    // What the rows showed when added (the gone item keeps its name and price on the row).
+    const stored = JSON.parse(localStorage.getItem('kirks.phone.basket.v1')!);
+    stored.lines[1].shown = { name: 'Banana bread', options: [], unitPrice: 300 };
+    localStorage.setItem('kirks.phone.basket.v1', JSON.stringify(stored));
+    const h = setup({ path: '/pay' });
+    await h.connect();
+    const rec = recordAnnouncements();
+    await typeAndPay();
+    const first = h.last('checkout').checkoutKey;
+    // The menu changed under the saved cart: Vanilla syrup and Banana bread are gone.
+    await h.menuUpdate(
+      menuWith((m) => {
+        delete m.options.vanilla;
+        m.items = m.items.filter((i) => i.id !== 'banana_bread');
+        for (const i of m.items)
+          for (const g of i.optionGroups)
+            g.choices = g.choices.filter((c) => c.optionId !== 'vanilla');
+      }),
+    );
+    await answer(h, {
+      kind: 'refused',
+      refusal: { code: 'invalid', detail: 'unknown option vanilla', lineIndexes: [0, 1] },
+    });
+    await h.tick(50);
+    await flushAnnouncements();
+    expect(
+      screen.getByRole('heading', { level: 1, name: phoneCopy['basket.heading'] }),
+    ).toBeInTheDocument();
+    const banner = document.activeElement as HTMLElement;
+    expect(banner.textContent).toBe(phoneCopy['refusal.invalid']);
+    expect(banner).toHaveAttribute('tabindex', '-1');
+    expect(banner).not.toHaveAttribute('role');
+    expect(rec.texts()).not.toContain(phoneCopy['refusal.invalid']);
+    const row = (name: string) =>
+      h.page.getByText(name).closest('[data-part="item-row"]') as HTMLElement;
+    const latte = row('2 x Latte');
+    expect(within(latte).getByText(phoneCopy['item.unavailable'])).toBeInTheDocument();
+    // The gone option is not named (the option line is only for one still on the menu).
+    expect(within(latte).queryByText(/isn't available right now/)).toBeNull();
+    expect(within(latte).getByRole('link', { name: 'Change Latte' })).toBeInTheDocument();
+    const bread = row('1 x Banana bread');
+    expect(within(bread).getByText(phoneCopy['item.unavailable'])).toBeInTheDocument();
+    expect(within(bread).getByText('$3.00')).toBeInTheDocument();
+    expect(within(bread).queryByRole('link', { name: /Change/ })).toBeNull();
+    expect(within(bread).getByRole('button', { name: 'Remove Banana bread' })).toBeInTheDocument();
+    const croissant = row('1 x Almond croissant');
+    expect(within(croissant).queryByText(phoneCopy['item.unavailable'])).toBeNull();
+    const go = screen.getByRole('button', { name: phoneCopy['basket.continue'] });
+    expect(go).toHaveAttribute('aria-disabled', 'true');
+    expect(go).toHaveAccessibleDescription(phoneCopy['blocked.basket_unavailable']);
+    // Remove both, then pay again: a new key.
+    const u = user();
+    await u.click(within(bread).getByRole('button', { name: 'Remove Banana bread' }));
+    await u.click(screen.getByRole('button', { name: 'Remove Latte' }));
+    expect(go).not.toHaveAttribute('aria-disabled');
+    await u.click(go);
+    await u.click(screen.getByRole('button', { name: phoneCopy['pickup.continue'] }));
+    await u.click(payButton());
+    expect(h.sent('checkout')).toHaveLength(2);
+    expect(h.last('checkout').checkoutKey).not.toBe(first);
+  });
+
+  it('invalid with nothing the phone can mark → P3-11a: the general message, nothing marked, "Choose pickup time" works; also from Checking payment', async () => {
+    const h = await onPay();
+    await typeAndPay();
+    const key = h.last('checkout').checkoutKey;
+    await h.drop(1006);
+    await h.tick(10);
+    await h.connect();
+    expect(h.last('checkout_status').checkoutKey).toBe(key);
+    await answer(
+      h,
+      { kind: 'refused', refusal: { code: 'invalid', detail: 'empty cart' } },
+      'checkout_status',
+    );
+    await h.tick(50);
+    expect(document.activeElement?.textContent).toBe(phoneCopy['refusal.invalid_unknown']);
+    expect(document.activeElement).toHaveAttribute('tabindex', '-1');
+    expect(h.page.queryByText(phoneCopy['item.unavailable'])).toBeNull();
+    expect(screen.getByRole('button', { name: phoneCopy['basket.continue'] })).not.toHaveAttribute(
+      'aria-disabled',
+    );
+    expect(localStorage.getItem(PENDING)).toBeNull();
   });
 
   it('P5-13a G1: the server-only guard shows the field message with focus', async () => {
@@ -343,7 +457,7 @@ describe('P5 Check and pay', () => {
     [
       'P5-8 closed',
       { ordering: orderingState(new Date(at('16:45')), testConfig, false) },
-      phoneText('blocked.pay_closed', { time: '07:30' }),
+      phoneText('blocked.pay_closed', { time: clock('07:30') }),
     ],
     [
       'P5-9 paused',

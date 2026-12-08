@@ -1,10 +1,11 @@
 /**
  * P7 Your orders (phone flow §4.13): a card at the top of P1 with today's orders saved on this
- * phone, open orders first, then "Earlier today". Live status labels; P7-3 shows the swap flag
+ * phone, open orders first, then "Earlier today". The rows are a list inside the card
+ * (components.md §6 "List inside a card", `List inCard`), flush with the card's content edge. Live status labels; P7-3 shows the swap flag
  * with the soonest time left (P6-11b); P7-6 offline keeps the last known statuses with
  * "Last updated {time}"; P7-5 no panel; P7-7 forgotten orders disappear quietly.
  */
-import { Card, List, NavigationRow, OrderStatus, useFormat } from '@kirks/design-system';
+import { Card, fillTime, List, NavigationRow, OrderStatus, useFormat } from '@kirks/design-system';
 import { phoneCopy, phoneText, type OrderView } from '@kirks/orders';
 import { useServerNow, useSavedOrders, useSyncState } from '../app/PhoneProvider.tsx';
 import { connectionBanner } from '../ui/parts.tsx';
@@ -12,10 +13,8 @@ import { useLink } from '../ui/screen.tsx';
 
 const OPEN = new Set(['received', 'being_made', 'ready']);
 
-// TODO(design-gap #2): at 200% text the design-system NavigationRow keeps the title column, the
-// "View order" text and the chevron on one line, so the status badge is squeezed to a sliver and
-// the row overflows (phone check 2026-12-07, 390 px). Layout change belongs to Design Systems
-// (components.md NavigationRow); the phone uses the component as specified until then.
+// Navigation row (components.md §6, 0.6.0): at large text the trailing "View order" and chevron
+// wrap under the leading content as one piece, so the status never squeezes.
 function Row({ order, now, offline }: { order: OrderView; now: number; offline: boolean }) {
   const link = useLink();
   return (
@@ -72,11 +71,11 @@ export function YourOrders() {
     >
       {offline ? (
         <p className="-mt-3 text-caption text-text-muted">
-          {phoneText('detail.last_updated', { time: f.time(s.lastUpdated ?? now) })}
+          {fillTime(phoneCopy['detail.last_updated'], { time: f.time(s.lastUpdated ?? now) })}
         </p>
       ) : null}
       {open.length ? (
-        <List>
+        <List inCard>
           {open.map((o) => (
             <Row key={o.id} order={o} now={now} offline={offline} />
           ))}
@@ -86,7 +85,7 @@ export function YourOrders() {
         <h3 className="text-label font-semibold text-text">{phoneCopy['orders.earlier']}</h3>
       ) : null}
       {earlier.length ? (
-        <List>
+        <List inCard>
           {earlier.map((o) => (
             <Row key={o.id} order={o} now={now} offline={offline} />
           ))}

@@ -1,33 +1,11 @@
-/* Design system 0.3.2 (package): tokens, the token-only Tailwind theme and base styles. */
+/*
+ * Design system (package @kirks/design-system 0.6.3, docs 0.6.5): tokens, the token-only Tailwind
+ * theme (including the zero-offset utilities, README rule 1) and base styles.
+ */
 @import '@kirks/design-system/styles.css';
 
 /* Scan this app's own files for Tailwind classes. */
 @source './';
-
-/*
- * TODO(design-gap #1): with the token-only theme (`--*: initial` clears `--spacing`), Tailwind
- * emits nothing for the zero insets the design-system package uses: `top-0` and `bottom-0`
- * (PhonePage sticky header and bottom bar), `inset-0` (Dialog scrim), `inset-x-0` (toast region)
- * and `inset-y-0` (SelectField chevron). Without them the sticky parts don't stick, the cancel
- * dialog isn't an overlay and the dropdown chevron sits under the field. The fix belongs in
- * packages/design-system/src/styles/utilities.css (shared, not this app's to change); until then
- * the phone defines the same five utilities here, with the value 0 only.
- */
-@utility top-0 {
-  top: 0;
-}
-@utility bottom-0 {
-  bottom: 0;
-}
-@utility inset-0 {
-  inset: 0;
-}
-@utility inset-x-0 {
-  inset-inline: 0;
-}
-@utility inset-y-0 {
-  inset-block: 0;
-}
 
 /* The page fills the screen so the bottom bar sits at the bottom on short screens (patterns.md §1). */
 html,

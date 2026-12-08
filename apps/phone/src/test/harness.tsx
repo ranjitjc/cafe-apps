@@ -9,6 +9,7 @@ import {
   applyCustomer,
   closingSweep,
   confirmRefund,
+  formatTime,
   markUnavailable,
   orderingState,
   toCustomerView,
@@ -83,6 +84,8 @@ export function openOrdering(now: Date = new Date(Date.now()), paused = false) {
 
 export interface Harness {
   client: SyncClient;
+  /** The app's own element (for `toHaveTextContent` on lines split by TimeText). */
+  container: HTMLElement;
   /** Queries inside the app only (not the live regions, which repeat announced text). */
   page: ReturnType<typeof within>;
   sockets: FakeSocket[];
@@ -136,12 +139,12 @@ export function setup(
       client={client}
       config={{ syncUrl: SYNC_URL, timeZone: 'UTC', dev: !!opts.dev }}
       initialPath={opts.path ?? '/'}
-      hour12={false}
     />,
   );
   const socket = () => sockets[sockets.length - 1]!;
   const h: Harness = {
     client,
+    container: rendered.container,
     page: within(rendered.container),
     sockets,
     socket,
@@ -315,6 +318,18 @@ export function menuWith(change: (m: Menu) => void): Menu {
 }
 
 export const at = (hhmm: string) => new Date(`${DAY}T${hhmm}:00.000Z`).toISOString();
+
+/**
+ * A 24-hour test time as the app shows it: 12-hour en-US with U+202F before AM/PM ("10:05 AM").
+ * Use it where text is compared raw (accessible names and descriptions, option labels).
+ */
+export const clock = (hhmm: string) => formatTime(at(hhmm), { timeZone: 'UTC' });
+
+/**
+ * The same with an ordinary space, for Testing Library text matchers and `toHaveTextContent`,
+ * which normalize whitespace (U+202F included) to one space.
+ */
+export const clockText = (hhmm: string) => clock(hhmm).replace(/\s/gu, ' ');
 
 /* ------------------------------------------------------------------ customer action replies */
 

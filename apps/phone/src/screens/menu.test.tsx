@@ -9,6 +9,8 @@ import { act, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {
   barista,
+  clock,
+  clockText,
   customer,
   flushAnnouncements,
   openOrdering,
@@ -32,11 +34,14 @@ describe('P1 Menu', () => {
     for (const section of ['Coffee', 'Tea and more', 'Food'])
       expect(screen.getByRole('heading', { level: 2, name: section })).toBeInTheDocument();
     const latte = screen.getByRole('link', { name: /Latte/ });
-    expect(latte).toHaveTextContent(phoneText('menu.from_price', { amount: '£3.40' }));
+    expect(latte).toHaveTextContent(phoneText('menu.from_price', { amount: '$3.40' }));
     const tea = screen.getByRole('link', { name: /English breakfast tea/ });
-    expect(tea).toHaveTextContent('£2.50');
+    expect(tea).toHaveTextContent('$2.50');
     expect(tea).not.toHaveTextContent('from');
-    // Empty basket: just "Basket".
+    // Rows use the navigation row's large-text layout (components.md §6, 0.6.0).
+    expect(tea.querySelector('[data-part="row-leading"]')).not.toBeNull();
+    expect(tea.querySelector('[data-part="row-trailing"]')).toHaveTextContent('$2.50');
+    // Empty cart: just "Cart".
     expect(
       screen.getByRole('link', { name: phoneCopy['menu.basket_button.empty'] }),
     ).toHaveAttribute('href', '/basket');
@@ -82,7 +87,7 @@ describe('P1 Menu', () => {
     expect(screen.getByText(phoneCopy['menu.none_available'])).toBeInTheDocument();
   });
 
-  it('P1-3: back from P2 with "Add to basket" announces politely, counts and focuses the row', async () => {
+  it('P1-3: back from P2 with "Add to cart" announces politely, counts and focuses the row', async () => {
     const h = setup();
     await h.connect();
     const u = user();
@@ -106,7 +111,10 @@ describe('P0 ordering banners', () => {
   it('P0-1 closed: the banner with the next opening time; the menu stays browsable (P1-10)', async () => {
     const h = setup();
     await h.connect({ ordering: orderingState(closedAt, testConfig, false) });
-    expect(screen.getByText(phoneText('ordering.closed', { time: '07:30' }))).toBeInTheDocument();
+    const banner = h.container.querySelector('[data-part="banner"][data-tone="closed"]')!;
+    expect(banner).toHaveAttribute('role', 'status');
+    expect(banner).toHaveTextContent(phoneText('ordering.closed', { time: clockText('07:30') }));
+    expect(banner.textContent).toBe(phoneText('ordering.closed', { time: clock('07:30') }));
     expect(screen.getByRole('link', { name: /Latte/ })).toBeInTheDocument();
   });
 
@@ -122,8 +130,11 @@ describe('P0 ordering banners', () => {
       ordering: openOrdering(),
     });
     await flushAnnouncements();
-    expect(h.page.getByText(phoneCopy['ordering.resumed'])).toBeInTheDocument();
-    expect(rec.log).toContainEqual({ priority: 'polite', text: phoneCopy['ordering.resumed'] });
+    // Polite, by its own role="status" banner (DS §9); never also sent to the live region.
+    expect(
+      h.page.getByText(phoneCopy['ordering.resumed']).closest('[data-part="banner"]'),
+    ).toHaveAttribute('role', 'status');
+    expect(rec.texts()).not.toContain(phoneCopy['ordering.resumed']);
     await user().click(
       screen.getByRole('button', { name: phoneCopy['common.close_message.a11y'] }),
     );
@@ -142,14 +153,19 @@ describe('P0 ordering banners', () => {
       ordering: openOrdering(new Date(T0), true),
     });
     await flushAnnouncements();
-    expect(rec.log).toContainEqual({ priority: 'polite', text: phoneCopy['ordering.paused'] });
+    expect(
+      h.page.getByText(phoneCopy['ordering.paused']).closest('[data-part="banner"]'),
+    ).toHaveAttribute('role', 'status');
+    expect(rec.texts()).not.toContain(phoneCopy['ordering.paused']);
     await h.send({
       type: 'ordering_updated',
       seq: 6,
       serverTime: new Date(Date.now()).toISOString(),
       ordering: orderingState(closedAt, testConfig, true),
     });
-    expect(screen.getByText(phoneText('ordering.closed', { time: '07:30' }))).toBeInTheDocument();
+    expect(h.container).toHaveTextContent(
+      phoneText('ordering.closed', { time: clockText('07:30') }),
+    );
     expect(screen.queryByText(phoneCopy['ordering.paused'])).not.toBeInTheDocument();
   });
 
@@ -160,7 +176,11 @@ describe('P0 ordering banners', () => {
     h.setOnline(false);
     await h.drop(1006);
     await flushAnnouncements();
-    expect(h.page.getByText(phoneText('conn.offline', { time: '10:00' }))).toBeInTheDocument();
+    // One role="status" banner whose text changes in place (DS §9): it announces itself.
+    const banner = h.container.querySelector('[data-part="banner"][data-tone="offline"]')!;
+    expect(banner).toHaveAttribute('role', 'status');
+    expect(banner).not.toHaveAttribute('tabindex');
+    expect(banner).toHaveTextContent(phoneText('conn.offline', { time: clockText('10:00') }));
     // The network comes back: the browser's online event starts a reconnect at once.
     h.setOnline(true);
     await act(async () => {
@@ -168,14 +188,13 @@ describe('P0 ordering banners', () => {
     });
     await flushAnnouncements();
     expect(h.page.getByText(phoneCopy['conn.reconnecting'])).toBeInTheDocument();
+    // The same element, updated in place.
+    expect(h.container.querySelector('[data-part="banner"][data-tone="offline"]')).toBe(banner);
     await h.connect();
     await flushAnnouncements();
     expect(h.page.queryByText(phoneCopy['conn.reconnecting'])).not.toBeInTheDocument();
-    expect(rec.texts()).toEqual([
-      phoneText('conn.offline', { time: '10:00' }),
-      phoneCopy['conn.reconnecting'],
-      phoneCopy['a11y.back_online'],
-    ]);
+    // Only "Back online." (no banner of its own) goes to the polite region.
+    expect(rec.texts()).toEqual([phoneCopy['a11y.back_online']]);
     expect(rec.log.every((x) => x.priority === 'polite')).toBe(true);
     // The menu stayed on screen throughout, and the reconnect sent a new hello (fresh snapshot).
     expect(screen.getByRole('link', { name: /Latte/ })).toBeInTheDocument();
@@ -245,11 +264,15 @@ describe('P7 Your orders', () => {
     expect(links.map((l) => l.getAttribute('href'))).toEqual(['/order/order-1', '/order/order-2']);
     expect(links[0]).toHaveTextContent(phoneCopy['flag.swap_or_refund_needed']);
     expect(links[0]).toHaveTextContent(phoneText('countdown.summary', { m: 5 }));
-    expect(links[1]).toHaveTextContent('Cancelled');
+    expect(links[1]).toHaveTextContent('Canceled');
+    // A list inside the card (components.md §6): rows flush with the card's content edge.
+    for (const list of h.container.querySelectorAll('ul[data-in-card]'))
+      expect(list.querySelector('a')).toHaveClass('px-0');
+    expect(h.container.querySelectorAll('ul[data-in-card]')).toHaveLength(2);
     await h.drop(4000);
-    expect(
-      h.page.getByText(phoneText('detail.last_updated', { time: '10:00' })),
-    ).toBeInTheDocument();
+    expect(h.container).toHaveTextContent(
+      phoneText('detail.last_updated', { time: clockText('10:00') }),
+    );
   });
 
   it('P7-7: an order the server no longer knows is quietly removed', async () => {

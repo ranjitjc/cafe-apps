@@ -4,7 +4,14 @@
  * phone flow §5.4.2). Screens read everything through the hooks below.
  */
 import { useAnnounce, useFormat, useNow } from '@kirks/design-system';
-import { businessDay, makeConfig, phoneText, zonedParts, type OrdersConfig } from '@kirks/orders';
+import {
+  announcementDelivery,
+  businessDay,
+  makeConfig,
+  phoneText,
+  zonedParts,
+  type OrdersConfig,
+} from '@kirks/orders';
 import {
   createContext,
   useCallback,
@@ -134,6 +141,8 @@ export const isPreOrderPath = (path: string): boolean => PRE_ORDER.test(path);
 /** Holds the latest callbacks so long-lived controllers never call stale ones. */
 class LiveDeps {
   readonly path: { current: string };
+  /** The cafe's time zone (the snapshot's, else CAFE_TIME_ZONE), read lazily by controllers. */
+  readonly zone: { current: string };
   readonly deps: {
     current: {
       announceRaw: ReturnType<typeof useAnnounce>;
@@ -143,20 +152,24 @@ class LiveDeps {
   };
   constructor(
     path: string,
+    zone: string,
     announceRaw: ReturnType<typeof useAnnounce>,
     format: ReturnType<typeof useFormat>,
     navigate: ReturnType<typeof useNavigate>,
   ) {
     this.path = { current: path };
+    this.zone = { current: zone };
     this.deps = { current: { announceRaw, format, navigate } };
   }
   update(
     path: string,
+    zone: string,
     announceRaw: ReturnType<typeof useAnnounce>,
     format: ReturnType<typeof useFormat>,
     navigate: ReturnType<typeof useNavigate>,
   ) {
     this.path.current = path;
+    this.zone.current = zone;
     this.deps.current = { announceRaw, format, navigate };
   }
 }
@@ -174,15 +187,26 @@ export function PhoneProvider({ client, timeZone, dev = false, children }: Phone
   const navigate = useNavigate();
   const location = useLocation();
   // Latest router and design-system callbacks for the controllers (plain holder, read lazily).
-  const [live] = useState(() => new LiveDeps(location.pathname, announceRaw, format, navigate));
+  // The cafe's time zone can arrive with the first snapshot: controllers read the latest.
+  const [live] = useState(
+    () => new LiveDeps(location.pathname, timeZone, announceRaw, format, navigate),
+  );
   useLayoutEffect(() => {
-    live.update(location.pathname, announceRaw, format, navigate);
+    live.update(location.pathname, timeZone, announceRaw, format, navigate);
   });
   const path = live.path;
   const deps = live.deps;
+  const zone = live.zone;
 
-  const [value] = useState<PhoneContextValue>(() => {
-    const announce = (a: Announcement) => deps.current.announceRaw(a.text, a.priority);
+  const [base] = useState<Omit<PhoneContextValue, 'timeZone'>>(() => {
+    // §5.4 rule 3 / DS §12: a key read by focus never reaches either live region.
+    const announce = (a: Announcement) => {
+      if (announcementDelivery(a.key) === 'focus') {
+        console.error('[phone] a focused message was sent to a live region', a.key);
+        return;
+      }
+      deps.current.announceRaw(a.text, a.priority);
+    };
     const sessions = new OrderSessions({
       client,
       announce,
@@ -200,78 +224,60 @@ export function PhoneProvider({ client, timeZone, dev = false, children }: Phone
     });
     const checkout = new CheckoutController({
       client,
-      timeZone,
+      timeZone: () => zone.current,
       announce,
       navigate: (to, state) => deps.current.navigate(to, { state }),
       path: () => path.current,
     });
     return {
       client,
-      timeZone,
       dev,
       sessions,
       checkout,
       ui: createStore<UiState>({ resumedBanner: false, sawPaused: false }),
     };
   });
+  const value = useMemo<PhoneContextValue>(() => ({ ...base, timeZone }), [base, timeZone]);
 
   // Start the connection once; E2 lands on Checking payment from any pre-order route.
   useEffect(() => {
     client.start();
-    if (value.checkout.hasPending() && isPreOrderPath(path.current) && path.current !== '/pay')
+    if (base.checkout.hasPending() && isPreOrderPath(path.current) && path.current !== '/pay')
       deps.current.navigate('/pay', { replace: true });
-    value.checkout.resume();
+    base.checkout.resume();
     const onVisible = () => {
       if (document.visibilityState === 'visible') client.retryNow();
     };
     document.addEventListener('visibilitychange', onVisible);
     return () => document.removeEventListener('visibilitychange', onVisible);
-  }, [client, value, deps, path]);
+  }, [client, base, deps, path]);
 
   useEffect(() => {
-    const offSessions = value.sessions.attach();
-    const offCheckout = value.checkout.attach();
+    const offSessions = base.sessions.attach();
+    const offCheckout = base.checkout.attach();
     return () => {
       offSessions();
       offCheckout();
     };
-  }, [value]);
+  }, [base]);
 
-  // App-level announcements: connection (P0-4 to P0-6, P6-N1 to N3) and ordering (P0-1 to P0-3).
+  // App-level announcements (DS components.md §9 and §12). The connection banners (P0-4 to P0-6,
+  // P6-N1, P6-N2, P6-S5, P2-11, P6-C7) and the ordering banners (P0-1 to P0-3) are role="status"
+  // banners that announce themselves (polite), so their words are never also sent to the live
+  // region. Only "Back online." (P0, P6-N3), which has no banner, goes to the polite region.
   useEffect(() => {
-    let episode = { offline: false, reconnecting: false, unreachable: false };
     return client.onEvent((e) => {
       const say = (text: string) => deps.current.announceRaw(text, 'polite');
-      const fmt = deps.current.format;
-      if (e.type === 'status') {
-        if (e.to === 'online') {
-          if (e.from !== 'connecting') say(phoneText('a11y.back_online'));
-          episode = { offline: false, reconnecting: false, unreachable: false };
-        } else if (e.to === 'offline' && !episode.offline && e.from !== 'connecting') {
-          episode.offline = true;
-          const last = client.getState().lastUpdated;
-          say(phoneText('conn.offline', { time: fmt.time(last ?? client.now()) }));
-        } else if (e.to === 'reconnecting' && !episode.reconnecting) {
-          episode.reconnecting = true;
-          say(phoneText('conn.reconnecting'));
-        } else if (e.to === 'unreachable' && !episode.unreachable) {
-          episode.unreachable = true;
-          say(phoneText('conn.server_unreachable'));
-        }
-      }
+      if (e.type === 'status' && e.to === 'online' && e.from !== 'connecting')
+        say(phoneText('a11y.back_online'));
       if (e.type === 'ordering_updated' && e.before && isPreOrderPath(path.current)) {
         const { before, ordering } = e;
-        if (before.open && !ordering.open)
-          say(phoneText('ordering.closed', { time: fmt.time(ordering.opensAt) }));
-        else if (!before.paused && ordering.paused && ordering.open)
-          say(phoneText('ordering.paused'));
-        else if (before.paused && !ordering.paused && value.ui.get().sawPaused) {
-          value.ui.set((u) => ({ ...u, resumedBanner: true, sawPaused: false }));
-          say(phoneText('ordering.resumed'));
-        }
+        // P0-3 shows only to customers who saw P0-2 (until closed or they move on).
+        if (before.paused && !ordering.paused && base.ui.get().sawPaused)
+          base.ui.set((u) => ({ ...u, resumedBanner: true, sawPaused: false }));
       }
       if (e.type === 'snapshot') {
-        const day = businessDay(client.now(), timeZone);
+        const day = businessDay(client.now(), client.getState().timeZone ?? zone.current);
         pruneSavedOrders(day);
         // P7-7: an order this phone sent but the server doesn't know any more is quietly removed.
         const gone = client.getState().helloAccessIds.filter((id) => !e.after[id]);
@@ -281,7 +287,7 @@ export function PhoneProvider({ client, timeZone, dev = false, children }: Phone
           void ensurePushSubscription(client, client.getState().pushPublicKey, readSavedOrders());
       }
     });
-  }, [client, timeZone, value, deps, path]);
+  }, [client, base, deps, path, zone]);
 
   // Leaving the order pages clears their outcome messages; any screen change clears P0-3.
   const lastPath = useRef(location.pathname);
@@ -289,9 +295,9 @@ export function PhoneProvider({ client, timeZone, dev = false, children }: Phone
     const was = lastPath.current;
     lastPath.current = location.pathname;
     if (was === location.pathname) return;
-    if (!location.pathname.startsWith('/order/')) value.sessions.leaveOrderPages();
-    value.ui.set((u) => (u.resumedBanner ? { ...u, resumedBanner: false } : u));
-  }, [location.pathname, value]);
+    if (!location.pathname.startsWith('/order/')) base.sessions.leaveOrderPages();
+    base.ui.set((u) => (u.resumedBanner ? { ...u, resumedBanner: false } : u));
+  }, [location.pathname, base]);
 
   // PN-8: an order page that becomes visible closes that order's notification.
   useEffect(() => {

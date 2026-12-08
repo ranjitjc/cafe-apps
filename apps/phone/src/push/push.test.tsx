@@ -60,7 +60,7 @@ describe('sw.js', () => {
       renotify: true,
       icon: '/icon-192.png',
       badge: '/badge-96.png',
-      lang: 'en-GB',
+      lang: 'en-US',
       dir: 'auto',
       data: { orderId: 'order-1' },
     });

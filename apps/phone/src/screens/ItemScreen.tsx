@@ -19,7 +19,6 @@ import {
   PhonePage,
   QuantityStepper,
   RadioGroup,
-  useAnnounce,
   useFormat,
   type ChoiceOption,
 } from '@kirks/design-system';
@@ -51,6 +50,7 @@ import {
   defaultChoices,
   emptySingleGroup,
   flatten,
+  lineShown,
   optionAvailable,
   swapDefaultChoices,
   unitPriceOf,
@@ -106,7 +106,6 @@ export function ItemScreen({ mode }: { mode: Mode }) {
   const s = useSyncState();
   const { sessions } = usePhone();
   const f = useFormat();
-  const announce = useAnnounce();
   const navigate = useNavigate();
   const link = useLink();
   const config = useOrdersConfig();
@@ -170,7 +169,6 @@ export function ItemScreen({ mode }: { mode: Mode }) {
       lastMenu.current = menu;
       return;
     }
-    const prevMenu = lastMenu.current;
     lastMenu.current = menu;
     let changed = false;
     const next: Choices = { ...choices };
@@ -195,19 +193,17 @@ export function ItemScreen({ mode }: { mode: Mode }) {
           'unavailable option': menu.options[bad[0]!]?.name ?? '',
           'new option': menu.options[replacement.optionId]?.name ?? '',
         });
+        // P2-3: the message is a role="status" banner (polite, DS §9); not also sent to the region.
         notes.push({ groupId: g.id, text });
-        announce(text, 'polite');
       }
     }
     if (changed) {
       setChoices(next);
       setMoved((m) => [...m.filter((x) => !notes.some((n) => n.groupId === x.groupId)), ...notes]);
     }
-    // P2-7: the menu item itself became unavailable while open.
-    const before = prevMenu ? findMenuItem(prevMenu, item.id) : undefined;
-    if (before?.available && !item.available)
-      announce(phoneText('item.now_unavailable', { 'menu item': item.name }), 'polite');
-  }, [menu, item, choices, mode, paid, announce, setChoices]);
+    // P2-7 (the menu item itself became unavailable while open) is announced by its own
+    // role="status" banner below.
+  }, [menu, item, choices, mode, paid, setChoices]);
 
   // Swap mode closes when the window ended, the item changed or the order was cancelled
   // (P2-10, P2-12, P6-N4); the order page shows the message.
@@ -290,7 +286,7 @@ export function ItemScreen({ mode }: { mode: Mode }) {
   const movedFor = (groupId: string): ReactNode => {
     const m = moved.find((x) => x.groupId === groupId);
     return m ? (
-      <Banner tone="info" live="off">
+      <Banner tone="info" announce="status">
         {m.text}
       </Banner>
     ) : undefined;
@@ -313,17 +309,23 @@ export function ItemScreen({ mode }: { mode: Mode }) {
 
   const onPrimary = async () => {
     if (mode === 'add') {
+      const optionIds = flatten(choices);
+      const shown = lineShown(menu, { menuItemId: item.id, optionIds });
       setLines(
         addLine(
           lines,
-          { menuItemId: item.id, optionIds: flatten(choices), quantity },
+          { menuItemId: item.id, optionIds, quantity, ...(shown ? { shown } : {}) },
           config.maxQuantity,
         ),
       );
       navigate('/', { state: { added: { quantity, name: item.name }, focusRow: item.id } });
     } else if (mode === 'edit' && line) {
+      const optionIds = flatten(choices);
+      const shown = lineShown(menu, { menuItemId: item.id, optionIds });
       setLines(
-        lines.map((l) => (l.id === line.id ? { ...l, optionIds: flatten(choices), quantity } : l)),
+        lines.map((l) =>
+          l.id === line.id ? { ...l, optionIds, quantity, ...(shown ? { shown } : {}) } : l,
+        ),
       );
       navigate('/basket');
     } else if (mode === 'swap' && order && orderItem && access) {
@@ -394,7 +396,7 @@ export function ItemScreen({ mode }: { mode: Mode }) {
       {itemGone ? (
         <Banner
           tone="warning"
-          live="off"
+          announce="status"
           id={goneId}
           actions={
             mode === 'swap' ? undefined : (

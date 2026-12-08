@@ -3,14 +3,16 @@
  * the server sent (never stored), so a basket shows today's prices and availability.
  */
 import {
+  cartLineProblem,
   findMenuItem,
   firstUnavailable,
   resolveOptions,
+  type CartLineProblem,
   type Menu,
   type MenuItem,
   type OptionGroup,
   type OrderItem,
-  type Pence,
+  type Cents,
 } from '@kirks/orders';
 import type { BasketLine } from './saved.ts';
 
@@ -20,31 +22,62 @@ export interface LineView {
   name: string;
   /** Option names in menu order. */
   options: string[];
-  unitPrice: Pence;
-  total: Pence;
-  /** What makes this line unavailable now (P3-4), if anything. */
+  unitPrice: Cents;
+  total: Cents;
+  /**
+   * What makes this line unavailable now (P3-4), if anything: a menu item or option still on
+   * the menu and marked unavailable. Its name is shown in the option line ("{option} isn't
+   * available right now.") only for an option.
+   */
   unavailable: { kind: 'menu_item' | 'option'; name: string } | null;
+  /**
+   * The shared menu check (`cartLineProblem`, the server's checkout `invalid` check): the line
+   * no longer matches the menu (P3-4 since 2026-12-07c, P3-11). `unknown_menu_item`: the menu
+   * item itself is gone, so only "Remove" is offered.
+   */
+  mismatch: CartLineProblem | null;
 }
 
 export function lineView(menu: Menu, line: BasketLine): LineView {
   const item = findMenuItem(menu, line.menuItemId);
   const resolved = resolveOptions(menu, line.menuItemId, line.optionIds);
-  const options = resolved.ok ? resolved.options.map((o) => o.name) : [];
-  const unitPrice = resolved.ok ? resolved.unitPrice : (item?.basePrice ?? 0);
+  const mismatch = cartLineProblem(menu, line);
+  const options = resolved.ok ? resolved.options.map((o) => o.name) : (line.shown?.options ?? []);
+  const unitPrice = resolved.ok
+    ? resolved.unitPrice
+    : (line.shown?.unitPrice ?? item?.basePrice ?? 0);
+  const unavailable = item ? firstUnavailable(menu, line.menuItemId, line.optionIds) : null;
   return {
     line,
     item,
-    name: item?.name ?? '',
+    name: item?.name ?? line.shown?.name ?? '',
     options,
     unitPrice,
     total: unitPrice * line.quantity,
-    unavailable: item
-      ? firstUnavailable(menu, line.menuItemId, line.optionIds)
-      : { kind: 'menu_item', name: '' },
+    unavailable,
+    mismatch,
   };
 }
 
-export const basketTotal = (views: LineView[]): Pence => views.reduce((s, v) => s + v.total, 0);
+/** P3-4 / P3-11: the line is marked "Unavailable" (unavailable now, or no longer on the menu). */
+export const lineMarked = (v: LineView): boolean => !!v.unavailable || !!v.mismatch;
+
+/** The row's snapshot for `BasketLine.shown`, from the live menu. */
+export function lineShown(
+  menu: Menu,
+  line: Pick<BasketLine, 'menuItemId' | 'optionIds'>,
+): BasketLine['shown'] {
+  const item = findMenuItem(menu, line.menuItemId);
+  const resolved = resolveOptions(menu, line.menuItemId, line.optionIds);
+  if (!item || !resolved.ok) return undefined;
+  return {
+    name: item.name,
+    options: resolved.options.map((o) => o.name),
+    unitPrice: resolved.unitPrice,
+  };
+}
+
+export const basketTotal = (views: LineView[]): Cents => views.reduce((s, v) => s + v.total, 0);
 
 export const optionAvailable = (menu: Menu, optionId: string): boolean =>
   menu.options[optionId]?.available ?? false;
@@ -96,7 +129,7 @@ export function choicesFromLine(
 export const flatten = (choices: Record<string, string[]>): string[] =>
   Object.values(choices).flat();
 
-export function unitPriceOf(item: MenuItem, choices: Record<string, string[]>): Pence {
+export function unitPriceOf(item: MenuItem, choices: Record<string, string[]>): Cents {
   let price = item.basePrice;
   for (const g of item.optionGroups) {
     for (const c of g.choices) if (choices[g.id]?.includes(c.optionId)) price += c.price;
@@ -113,7 +146,7 @@ export function costsMore(
   choices: Record<string, string[]>,
   group: OptionGroup,
   optionId: string,
-  paid: Pence,
+  paid: Cents,
 ): boolean {
   const next = { ...choices };
   next[group.id] = group.kind === 'single' ? [optionId] : [...(choices[group.id] ?? []), optionId];
@@ -122,7 +155,7 @@ export function costsMore(
 }
 
 /** Lowest unit price with available options only (null if a single group has nothing available). */
-export function lowestAvailablePrice(menu: Menu, item: MenuItem): Pence | null {
+export function lowestAvailablePrice(menu: Menu, item: MenuItem): Cents | null {
   let price = item.basePrice;
   for (const g of item.optionGroups) {
     if (g.kind !== 'single') continue;
@@ -146,7 +179,7 @@ export function swapCandidates(menu: Menu, orderItem: OrderItem): MenuItem[] {
 export function swapDefaultChoices(
   menu: Menu,
   item: MenuItem,
-  paid: Pence,
+  paid: Cents,
 ): Record<string, string[]> {
   const out = defaultChoices(menu, item);
   if (unitPriceOf(item, out) <= paid) return out;

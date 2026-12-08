@@ -2,7 +2,7 @@
 
 The customer phone app: every screen and state of the phone flow, on the real sync server (build notes `order-ahead.md` §4 and §9). Read with `docs/build/order-ahead.md` (workspace, protocol, server, dev tools).
 
-**Built from:** phone flow `docs/ux/order-ahead-phone/flow.md` rev **2026-12-05d**; contract rev 4 with the Phase 4 and Phase 5 clarifications; designs `docs/ui/order-ahead-phone/` (P0 to P7, P6-C, P6-S, P6-S5); design system **0.4.0** docs (patterns.md §19 built inside the phone app) on the **`@kirks/design-system` 0.3.2** package. See §8 for the newer US-English revision that appeared during this step.
+**Built from:** phone flow `docs/ux/order-ahead-phone/flow.md` rev **2026-12-07e**; order contract **revision 5**; designs `docs/ui/order-ahead-phone/`; design system **0.6.6** docs on `@kirks/design-system` and `@kirks/orders` as updated by stage A (`docs/build/order-ahead.md` §11, commit `4747288`). US conventions throughout (`lang="en-US"`, dollars, 12-hour `en-US` time through `formatTime`, "cart", "Canceled"); the cafe time zone comes from the snapshot's `timeZone`.
 
 ## 1. Run it
 
@@ -13,7 +13,7 @@ pnpm install
 cp .env.example .env                     # placeholders; never commit .env
 pnpm dev                                 # repo root: phone 5173, tablet 5174, server 8787
 pnpm --filter @kirks/phone dev           # the phone alone (needs the server)
-pnpm --filter @kirks/phone test          # Vitest + RTL + axe (135 tests)
+pnpm --filter @kirks/phone test          # Vitest + RTL + axe (159 tests)
 pnpm --filter @kirks/phone typecheck
 pnpm --filter @kirks/phone lint
 pnpm --filter @kirks/phone build         # dist/
@@ -65,6 +65,8 @@ pnpm --filter @kirks/phone icons:check   # drift check (also a test)
 | P2-1 to P2-7 | `ItemScreen.tsx` (add, edit) | Menu and options from the live menu | Tablet: mark an option or item unavailable while P2 is open | `basket.test.tsx` |
 | P2-8 to P2-12, P6-13 | `ItemScreen.tsx` (swap) | Swap mode for an Unavailable item | Tablet: mark an item unavailable; "Choose a swap"; dev "+5 min" for P2-10 | `swap.test.tsx` |
 | P3-1 to P3-10 | `BasketScreen.tsx` | Basket in localStorage, live availability, checkout outcomes | R1: dev clock to closing during pay; R2: pay while paused; R3: tablet marks unavailable while paying | `basket.test.tsx`, `pay.test.tsx` |
+| P3-11, P3-11a | `BasketScreen.tsx`, `app/checkout.ts` | Checkout refused as `invalid`: `cartLineProblems` marks lines (P3-11) or finds none (P3-11a); `checkoutInvalidKey` picks the copy | Marked lines are Unavailable, "Choose pickup time" blocked; the next payment uses a new key | `pay.test.tsx` |
+| P6-27, P6-28, P6-29, P6-C9, P2-13 | `OrderScreen.tsx`, `orderSessions.ts`, `orderEffects.ts`, `SyncClient.ts` (`fetchOrder`) | Customer action refused `invalid` (P6-27 `action.not_applied`), `failed` or `error` (P6-28: keep progress, `watch_order`, then success, `action.failed` or `action.not_applied`), `not_found` (P6-29, order leaves "Your orders"); routes from cancel dialog (P6-C9) and swap (P2-13) | Not reachable with the real server except by a forged request; mocked replies in tests | `order.test.tsx`, `swap.test.tsx`, `App.test.tsx`, `SyncClient.test.ts` |
 | P4-1 to P4-7 | `PickupScreen.tsx` | Slots from `pickupSlots` on the server clock | Dev: clock near closing for P4-4; R4 from the server | `basket.test.tsx`, `pay.test.tsx` |
 | P5-1 to P5-15 | `PayScreen.tsx`, `app/checkout.ts` | Checkout replies; drops during Paying; reopen with a pending checkout (E2) | Dev: "Fail the next payment" (P5-12); "Drop my connection" while paying (P5-6, P5-7) | `pay.test.tsx` |
 | P6-0 to P6-0c | `OrderScreen.tsx` | First load (offline / server error / unknown order) | Open `/order/<anything>` for P6-0c | `order.test.tsx` |
@@ -119,21 +121,40 @@ No console errors.
 
 Not shown in that browser: the P6-N5 offer. Headless Chromium has no usable push service, so the card showed P6-N8 (correct for that browser). The subscribe path is covered by unit tests.
 
-## 8. Mismatches, gaps and open items
+## 7. Real-server check (2026-12-07, stage B)
+
+The server ran with `DEV_TOOLS=1`, VAPID keys, `CAFE_TIME_ZONE=America/New_York` and a fresh SQLite file, on ports 18931 (server) and 18932 (phone dev server). Playwright drove Chromium at 390x844 (2x), and a Node WebSocket client acted as the counter tablet. Screenshots are in `scratchpad/phone-shots-b/` (43 files, including 320 wide and 200% text); the scripts are `run-phone-b.mjs` and `run-invalid.mjs` beside them.
+
+Passed:
+- Order with options, pickup (ASAP and Later today), pay; payment failure from the dev panel (P5-12 focused, no role), then "Try again". P6 title and focus on "Order {n}".
+- Tablet agreement with the phone at each version: Received, Being made, Swapped (mark unavailable, "Choose a swap", swap mode, swap success P6-14 reached the tablet), offline then Reconnecting then back online, Running late, Add 5 min, Ready, Picked up.
+- Cancel through the dialog (Canceled by you); item refund, the one-minute warning and the closing sweep (All items unavailable).
+- P6-0c, P0 paused/resumed/closed, P4 and P5 closed, P7 on the menu page, the `?dev` panel.
+- 320 wide on P1, P3, P5, P6 and 200% text on P1, P5, P6: no horizontal scroll.
+- **Checkout `invalid`:** the phone's checkout was rewritten in the browser (Playwright `routeWebSocket`) to send an unknown menu item to the real server, which refused with `invalid`. The phone showed P3-11a (`refusal.invalid_unknown`) on the cart, focused, no role; the retry used a new `checkoutKey` and placed the order. I did not use a seed copy: the server loads its seed from a fixed path and the committed seed is untouched. P3-11 (marked lines) is covered by unit tests only.
+
+No console errors. The screenshots look like the previews for the screens I compared (P1 with Your orders, P6 with the swap message).
+
+Not shown in a browser: the P6-N5 offer (headless Chromium shows P6-N8, as before), P6-27, P6-28, P6-29 from a real refusal, and P3-11. They are covered by unit tests with mocked replies.
+
+## 8. Resolved gaps, mismatches and open items
+
+Resolved in stage B:
+
+| # | What | How |
+| --- | --- | --- |
+| design-gap #1 | Zero-offset utilities | The design system now ships them; the local utilities and the `TODO` in `src/index.css` are gone. |
+| design-gap #2 | 200% text on `NavigationRow` | Large text `NavigationRow` and `List inCard` are used in P7 and P1; no overflow at 200%. |
+| M-1, M-2 | P6 header; P7 indent | `OrderCard` phone header ("for {name}" on its own line); `List inCard` in `YourOrders`. |
+| G-3 | Refusals had no copy | P3-11, P3-11a, P6-27, P6-28, P6-29, P6-C9, P2-13 built with the locked copy. |
+| M-3 | Times followed the device locale | `formatTime` (12-hour `en-US`, cafe time zone from the snapshot). |
+| Banners | Announcements | `announce` modes per DS section 9 and flow 5.4 (focus, silent, none, polite); deprecated `live`/`focusable` removed. |
+
+Still open:
 
 | # | What | Owner | In code now |
 | --- | --- | --- | --- |
-| design-gap #1 | The token-only Tailwind theme emits nothing for `top-0`, `bottom-0`, `inset-0`, `inset-x-0`, `inset-y-0` used inside `@kirks/design-system` (sticky bars, dialog scrim). | Design Systems (package `utilities.css`) | Five zero-value utilities defined in `apps/phone/src/index.css`, marked `TODO(design-gap #1)`. |
-| design-gap #2 | At 200% text, `NavigationRow` keeps title, trailing text or price and chevron on one line: P7 status badges squeeze to a sliver and P1 rows overflow (422 px page at 390 px). | Design Systems | Used as specified; `TODO(design-gap #2)` in `YourOrders.tsx`, `MenuScreen.tsx`. |
-| M-1 | P6 header: the design puts "for {first name}" under "Order {n}"; the `OrderCard` phone header puts it beside the heading. | Design Systems (component) / UI | As the component draws it. |
-| M-2 | P7 rows are indented (row padding inside card padding); the design has them flush with the card's content edge. | Design Systems | As the component draws it. |
-| G-3 | Customer-action refusals `invalid`, `failed`, `not_found` and checkout `invalid` have no customer copy. | UX | Logged to the console; the current server state is shown, nothing claimed. |
-| M-3 | Times follow the device locale through the provider (an en-US browser shows "12:20 PM", en-GB "12:20"). | Chief of Staff / UX (see §9) | Device locale. |
-| M-4 | Build warns the JS chunk is 502 kB minified (151 kB gzip). | Build (later) | No code splitting yet. |
-| QA | Design-system radios and checkboxes are visually hidden inputs under a label: Playwright needs `check({ force: true })` or a click on the label text. Everything else is reachable by role and name; no test IDs were added. | QA | — |
-
-## 9. Changes that arrived during this step (not built)
-
-While this step ran, the working tree gained **contract revision 5** and **phone flow rev 2026-12-07a/b**. Both are uncommitted and outside this step's brief. They bring US English ("cart", "Canceled", "anymore"), dollar amounts and en-US 12-hour times. They change the shared `phoneCopy` and `tabletCopy` and the locked contract copy, so `@kirks/orders` `strings.test.ts` now fails 33 checks against the docs on disk. The phone builds from rev 2026-12-05d copy until the Chief of Staff routes the copy change.
-
-Also, the phone strings test committed with this step reads rev 2026-12-05d text from `docs/ux/order-ahead-phone/flow.md`. That revision is not committed yet either.
+| M-4 | JS chunk is 513 kB minified (154 kB gzip) | Build (later) | No code splitting. |
+| QA | Design-system radios and checkboxes are hidden inputs under a label: Playwright needs `check({ force: true })`. | QA | None. |
+| R-1 | P6-N5 and the push subscribe path cannot be shown in headless Chromium. | QA (real device) | Unit tests. |
+| R-2 | P3-11, P6-27, P6-28 and P6-29 were not driven against a real refusal in a browser. | QA | Unit tests with mocked replies. |

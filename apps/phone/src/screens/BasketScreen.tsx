@@ -1,8 +1,11 @@
 /**
- * P3 Your basket (phone flow §4.4): P3-1 items, P3-2 removed (polite; focus to the next row's
- * "Change" or the heading), P3-3 empty, P3-4 / P3-5 availability live (polite once per line),
- * P3-6 back after payment failed, P3-7 to P3-10 messages after a checkout outcome (focus on the
- * message; R3 marks every affected line).
+ * P3 Your cart (phone flow §4.4): P3-1 items, P3-2 removed (polite; focus to the next row's
+ * first action or the heading), P3-3 empty, P3-4 / P3-5 availability live (polite once per line;
+ * since 2026-12-07c also a line the shared menu check fails), P3-6 back after payment failed,
+ * P3-7 to P3-11a messages after a checkout outcome (a focused banner, DS components.md §9; R3
+ * marks every affected line; `invalid` marks what the menu check fails, P3-11, or shows the
+ * general message when it finds nothing, P3-11a). A line whose menu item is gone offers only
+ * "Remove".
  */
 import {
   Banner,
@@ -10,18 +13,25 @@ import {
   Button,
   ButtonLink,
   EmptyState,
+  fillTime,
   ItemRow,
   List,
   PhonePage,
   useAnnounce,
   useFormat,
 } from '@kirks/design-system';
-import { phoneCopy, phoneText } from '@kirks/orders';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  cartLineProblems,
+  checkoutInvalidKey,
+  phoneCopy,
+  phoneText,
+  type PhoneCopyKey,
+} from '@kirks/orders';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import type { CheckoutNotice } from '../app/checkout.ts';
 import { useBasket, useSyncState } from '../app/PhoneProvider.tsx';
-import { basketTotal, lineView, type LineView } from '../state/menuModel.ts';
+import { basketTotal, lineMarked, lineView, type LineView } from '../state/menuModel.ts';
 import { BackLink, ScreenHeading, useOrderingBanner } from '../ui/parts.tsx';
 import { useLink, useScreen } from '../ui/screen.tsx';
 import { LIST_BOX } from './MenuScreen.tsx';
@@ -29,12 +39,20 @@ import { LIST_BOX } from './MenuScreen.tsx';
 const signature = (v: LineView) =>
   `${v.line.menuItemId}|${[...v.line.optionIds].sort().join(',')}|${v.line.quantity}`;
 
-export function noticeText(n: CheckoutNotice, time: (iso: string) => string): string {
+/**
+ * The message for a checkout outcome (P3-7 to P3-11a, P4-6). Times stay on one line
+ * (components.md §8). `invalidKey` is the basket's own choice for `invalid` (checkoutInvalidKey).
+ */
+export function noticeText(
+  n: CheckoutNotice,
+  time: (iso: string) => string,
+  invalidKey: PhoneCopyKey = 'refusal.invalid_unknown',
+): ReactNode {
   switch (n.kind) {
     case 'dropped':
       return phoneCopy['checkout.connection_dropped'];
     case 'r1':
-      return phoneText('refusal.r1_closed', { time: time(n.opensAt) });
+      return fillTime(phoneCopy['refusal.r1_closed'], { time: time(n.opensAt) });
     case 'r2':
       return phoneCopy['refusal.r2_paused'];
     case 'r3':
@@ -42,7 +60,9 @@ export function noticeText(n: CheckoutNotice, time: (iso: string) => string): st
         ? phoneText('refusal.r3_item', { 'menu item': n.first.name })
         : phoneText('refusal.r3_option', { option: n.first.name });
     case 'r4':
-      return phoneText('refusal.r4_pickup', { time: time(n.time) });
+      return fillTime(phoneCopy['refusal.r4_pickup'], { time: time(n.time) });
+    case 'invalid':
+      return phoneCopy[invalidKey];
   }
 }
 
@@ -73,6 +93,11 @@ export function BasketScreen() {
     return m;
   });
 
+  // P3-11 / P3-11a: decided once, when the refusal lands, by the phone's own menu check.
+  const [invalidKey] = useState(() =>
+    checkoutInvalidKey(s.menu ? cartLineProblems(s.menu, lines).length : 0),
+  );
+
   useScreen({
     title: phoneCopy['title.basket'],
     focus: () => (notice ? noticeRef.current : heading.current),
@@ -82,17 +107,17 @@ export function BasketScreen() {
     () => (s.menu ? lines.map((l) => lineView(s.menu!, l)) : []),
     [lines, s.menu],
   );
-  const marked = (v: LineView) => !!v.unavailable || r3.get(v.line.id) === signature(v);
+  const marked = (v: LineView) => lineMarked(v) || r3.get(v.line.id) === signature(v);
   const anyUnavailable = views.some(marked);
 
   // P3-4: announce each line that becomes unavailable while the screen is open (once).
   const seen = useRef<Set<string> | null>(null);
   useEffect(() => {
     if (!s.menu) return;
-    const now = new Set(views.filter((v) => v.unavailable).map((v) => v.line.id));
+    const now = new Set(views.filter(lineMarked).map((v) => v.line.id));
     if (seen.current) {
       for (const v of views)
-        if (v.unavailable && !seen.current.has(v.line.id))
+        if (lineMarked(v) && !seen.current.has(v.line.id))
           announce(phoneText('a11y.basket_unavailable', { 'menu item': v.name }), 'polite');
     }
     seen.current = now;
@@ -104,10 +129,11 @@ export function BasketScreen() {
     const next = lines.filter((l) => l.id !== id);
     setLines(next);
     if (v) announce(phoneText('basket.removed', { 'menu item': v.name }), 'polite');
-    // Focus: the next row's "Change", or the heading when it was the last row (P3-2).
+    // Focus: the next row's first action ("Change", or "Remove" when the menu item is gone), or
+    // the heading when it was the last row (P3-2).
     requestAnimationFrame(() => {
       const rows = listRef.current?.querySelectorAll<HTMLElement>('[data-part="item-row"]');
-      const el = next[i] ? (rows?.[i]?.querySelector<HTMLElement>('a') ?? null) : null;
+      const el = next[i] ? (rows?.[i]?.querySelector<HTMLElement>('a, button') ?? null) : null;
       (el ?? heading.current)?.focus();
     });
   };
@@ -115,8 +141,8 @@ export function BasketScreen() {
   const back = <BackLink to="/" label={phoneCopy['common.back.to_menu']} />;
   const reasonId = 'basket-blocked-reason';
   const noticeBanner = notice ? (
-    <Banner tone="warning" live="off" focusable ref={noticeRef}>
-      {noticeText(notice, f.time)}
+    <Banner tone="warning" announce="focus" ref={noticeRef}>
+      {noticeText(notice, f.time, invalidKey)}
     </Banner>
   ) : null;
 
@@ -174,13 +200,16 @@ export function BasketScreen() {
                   unavailableOption={v.unavailable?.kind === 'option' ? v.unavailable.name : null}
                   actions={
                     <>
-                      <ButtonLink
-                        variant="quiet"
-                        aria-label={phoneText('basket.change.a11y', { 'menu item': v.name })}
-                        {...link(`/basket/${encodeURIComponent(v.line.id)}/edit`)}
-                      >
-                        {phoneCopy['basket.change']}
-                      </ButtonLink>
+                      {/* P3-11: a line whose menu item is gone offers only "Remove" (not blocked). */}
+                      {v.mismatch === 'unknown_menu_item' ? null : (
+                        <ButtonLink
+                          variant="quiet"
+                          aria-label={phoneText('basket.change.a11y', { 'menu item': v.name })}
+                          {...link(`/basket/${encodeURIComponent(v.line.id)}/edit`)}
+                        >
+                          {phoneCopy['basket.change']}
+                        </ButtonLink>
+                      )}
                       <Button
                         variant="quiet"
                         aria-label={phoneText('basket.remove.a11y', { 'menu item': v.name })}

@@ -14,7 +14,7 @@
  *   /order/:orderId/swap/:itemId/:menuItemId   P2 swap mode
  */
 import { DesignSystemProvider } from '@kirks/design-system';
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { BrowserRouter, MemoryRouter, Navigate, Route, Routes } from 'react-router';
 import { PhoneProvider } from './app/PhoneProvider.tsx';
 import { loadConfig, type PhoneConfig } from './config.ts';
@@ -71,27 +71,29 @@ export interface AppProps {
   config?: PhoneConfig;
   /** Tests: render with a MemoryRouter at this path. */
   initialPath?: string;
-  /** Tests: force the 12/24-hour clock. */
-  hour12?: boolean;
 }
 
-export function App({ client: injected, config: injectedConfig, initialPath, hour12 }: AppProps) {
+export function App({ client: injected, config: injectedConfig, initialPath }: AppProps) {
   const [config] = useState(() => injectedConfig ?? loadConfig());
   const [client] = useState(() => injected ?? createClient(config));
+  // The cafe's time zone comes from the server's snapshot (build notes §9.3 step 3); the
+  // CAFE_TIME_ZONE value is only the fallback until the first snapshot arrives.
+  const snapshotZone = useSyncExternalStore(
+    client.subscribe,
+    () => client.getState().timeZone,
+    () => null,
+  );
+  const timeZone = snapshotZone ?? config.timeZone;
   const app = (
     <NavigationTracker>
-      <PhoneProvider client={client} timeZone={config.timeZone} dev={config.dev}>
+      <PhoneProvider client={client} timeZone={timeZone} dev={config.dev}>
         <PhoneRoutes />
         {config.dev ? <DevPanel /> : null}
       </PhoneProvider>
     </NavigationTracker>
   );
   return (
-    <DesignSystemProvider
-      timeZone={config.timeZone}
-      assertive
-      {...(hour12 === undefined ? {} : { hour12 })}
-    >
+    <DesignSystemProvider timeZone={timeZone} assertive>
       {initialPath !== undefined ? (
         <MemoryRouter initialEntries={[initialPath]}>{app}</MemoryRouter>
       ) : (

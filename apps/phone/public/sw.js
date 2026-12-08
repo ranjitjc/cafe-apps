@@ -43,7 +43,7 @@ function notificationOptions(p) {
     renotify: p.renotify === true,
     icon: ICON,
     badge: BADGE,
-    lang: 'en-GB',
+    lang: 'en-US',
     dir: 'auto',
     data: { orderId: p.orderId },
   };

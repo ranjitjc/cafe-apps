@@ -53,6 +53,8 @@ export interface SyncState {
   orders: Record<string, OrderView>;
   pushPublicKey: string | null;
   devTools: boolean;
+  /** The cafe's IANA time zone from the snapshot (build notes §9.3 step 3, §11.1), or null. */
+  timeZone: string | null;
   /** serverTime − Date.now(), from the latest message. */
   offsetMs: number;
   /** Server time (ms) of the last message received: "Last updated {time}". */
@@ -81,6 +83,14 @@ export type SyncEvent =
   | { type: 'ordering_updated'; before: OrderingState | null; ordering: OrderingState }
   | { type: 'status'; from: ConnStatus; to: ConnStatus }
   | { type: 'watch_failed'; orderId: string };
+
+/** What `fetchOrder` found: the order as the server has it now, or no order for this access. */
+export type FetchResult = { kind: 'order'; order: OrderView } | { kind: 'not_found' };
+
+type Timer = ReturnType<typeof setTimeout>;
+
+/** How long `fetchOrder` waits for the server's `order_updated` before using what it holds. */
+export const FETCH_TIMEOUT_MS = 10_000;
 
 export class ConnectionLostError extends Error {
   constructor() {
@@ -135,6 +145,7 @@ export class SyncClient {
     orders: {},
     pushPublicKey: null,
     devTools: false,
+    timeZone: null,
     offsetMs: 0,
     lastUpdated: null,
     helloAccessIds: [],
@@ -143,6 +154,10 @@ export class SyncClient {
   private stateListeners = new Set<() => void>();
   private eventListeners = new Set<(e: SyncEvent) => void>();
   private pending = new Map<string, { resolve: (r: Reply) => void; reject: (e: Error) => void }>();
+  private fetches = new Map<
+    string,
+    { resolve: (r: FetchResult) => void; reject: (e: Error) => void; timer: Timer }[]
+  >();
   private watching = new Set<string>();
   private attempt = 0;
   private failures = 0;
@@ -363,6 +378,22 @@ export class SyncClient {
     const pending = [...this.pending.values()];
     this.pending.clear();
     for (const p of pending) p.reject(new ConnectionLostError());
+    const fetches = [...this.fetches.values()].flat();
+    this.fetches.clear();
+    for (const f of fetches) {
+      clearTimeout(f.timer);
+      f.reject(new ConnectionLostError());
+    }
+  }
+
+  private settleFetch(orderId: string, result: FetchResult) {
+    const waiting = this.fetches.get(orderId);
+    if (!waiting) return;
+    this.fetches.delete(orderId);
+    for (const f of waiting) {
+      clearTimeout(f.timer);
+      f.resolve(result);
+    }
   }
 
   private ping() {
@@ -409,6 +440,36 @@ export class SyncClient {
   }
   private lastWatch: string | null = null;
 
+  /**
+   * Fetch one order again (phone P6-28: after a `failed` customer action, before deciding what
+   * to show). Sends `watch_order` even if this socket already watches it; the server answers with
+   * `order_updated` (`events: []`, applied only if newer) or `error not_allowed` (not found).
+   * Rejects with ConnectionLostError if the socket closes first (P6-N4). If no answer comes in
+   * FETCH_TIMEOUT_MS, resolves with the order this client holds.
+   */
+  fetchOrder(access: OrderAccess): Promise<FetchResult> {
+    if (!this.connected()) return Promise.reject(new NotConnectedError());
+    return new Promise<FetchResult>((resolve, reject) => {
+      const timer = setTimeout(() => {
+        const held = this.state.orders[access.orderId];
+        this.settleFetch(
+          access.orderId,
+          held ? { kind: 'order', order: held } : { kind: 'not_found' },
+        );
+      }, FETCH_TIMEOUT_MS);
+      const list = this.fetches.get(access.orderId) ?? [];
+      list.push({ resolve, reject, timer });
+      this.fetches.set(access.orderId, list);
+      this.watching.add(access.orderId);
+      this.lastWatch = access.orderId;
+      if (!this.rawSend({ type: 'watch_order', access })) {
+        clearTimeout(timer);
+        this.fetches.delete(access.orderId);
+        reject(new ConnectionLostError());
+      }
+    });
+  }
+
   /* ------------------------------------------------------------------ receiving */
 
   private receive(data: unknown) {
@@ -451,6 +512,7 @@ export class SyncClient {
           orders: after,
           pushPublicKey: msg.pushPublicKey,
           devTools: msg.devTools,
+          timeZone: msg.timeZone ?? this.state.timeZone,
           helloAccessIds: this.sentAccessIds,
           snapshotCount: this.state.snapshotCount + 1,
         });
@@ -461,11 +523,13 @@ export class SyncClient {
         const before = this.state.orders[msg.order.id];
         if (before && msg.order.version <= before.version) {
           this.set(timePatch);
+          this.settleFetch(msg.order.id, { kind: 'order', order: before });
           return;
         }
         this.watching.add(msg.order.id);
         this.set({ ...timePatch, orders: { ...this.state.orders, [msg.order.id]: msg.order } });
         this.emit({ type: 'order_updated', order: msg.order, before, events: msg.events });
+        this.settleFetch(msg.order.id, { kind: 'order', order: msg.order });
         return;
       }
       case 'menu_updated': {
@@ -503,7 +567,8 @@ export class SyncClient {
         else if (msg.code === 'not_allowed' && this.lastWatch) {
           const orderId = this.lastWatch;
           this.lastWatch = null;
-          this.emit({ type: 'watch_failed', orderId });
+          if (this.fetches.has(orderId)) this.settleFetch(orderId, { kind: 'not_found' });
+          else this.emit({ type: 'watch_failed', orderId });
         } else console.warn('[phone] server error', msg.code, msg.message);
         return;
     }

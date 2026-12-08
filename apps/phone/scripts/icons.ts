@@ -190,7 +190,7 @@ export async function generateIcons(): Promise<GeneratedFile[]> {
     display: 'standalone',
     theme_color: pageHex,
     background_color: pageHex,
-    lang: 'en-GB',
+    lang: 'en-US',
     dir: 'ltr',
     icons: MANIFEST_ICONS,
   };

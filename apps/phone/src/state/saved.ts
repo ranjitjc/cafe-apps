@@ -7,7 +7,7 @@
  *  - the notifications choice and which "saved on this phone" notes were shown.
  * "Today" is the cafe's business day on the server clock (A3), passed in by the caller.
  */
-import type { CheckoutRequest, Iso, Pickup } from '@kirks/orders';
+import type { Cents, CheckoutRequest, Iso, Pickup } from '@kirks/orders';
 import {
   isObject,
   KEYS,
@@ -74,6 +74,18 @@ export interface BasketLine {
   /** Chosen option ids (any order; prices and names come from the live menu). */
   optionIds: string[];
   quantity: number;
+  /**
+   * What the line showed when it was added or last changed. Used only when the live menu can't
+   * price the line any more (P3-11: its menu item or an option is gone), so the row still shows
+   * its name, options and price. Optional: lines saved before this field have none.
+   */
+  shown?: LineShown;
+}
+
+export interface LineShown {
+  name: string;
+  options: string[];
+  unitPrice: Cents;
 }
 
 export interface Basket {

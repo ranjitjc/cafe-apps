@@ -10,6 +10,8 @@ import { act, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import {
   barista,
+  clock,
+  clockText,
   customer,
   flushAnnouncements,
   order42,
@@ -49,14 +51,20 @@ describe('P6 first load', () => {
       phoneCopy['status.received.desc'],
       phoneText('detail.for_name', { 'first name': 'Sam' }),
       phoneCopy['detail.asap'],
-      phoneText('detail.ready_around', { time: '10:10' }),
-      phoneText('detail.placed', { time: '10:00' }),
       '2 x Latte',
       'Regular, Oat milk',
       phoneCopy['payment.paid'],
-      phoneText('detail.total', { amount: '£10.80' }),
+      phoneText('detail.total', { amount: '$10.80' }),
     ])
       expect(within(card).getByText(text)).toBeInTheDocument();
+    // Lines holding a time are split by TimeText (components.md §8): compare the whole line.
+    expect(card).toHaveTextContent(phoneText('detail.ready_around', { time: clockText('10:10') }));
+    expect(card).toHaveTextContent(phoneText('detail.placed', { time: clockText('10:00') }));
+    expect(card.textContent).toContain(clock('10:10'));
+    // Phone header (components.md §7, M-1): "for {first name}" on its own line under the <h1>.
+    const header = card.querySelector('[data-part="order-card-header"]')!;
+    expect(header.firstElementChild?.tagName).toBe('H1');
+    expect(header.querySelector('[data-part="for-name"]')?.tagName).toBe('P');
     expect(
       screen.getByRole('button', { name: phoneCopy['action.cancel_order'] }),
     ).toBeInTheDocument();
@@ -64,16 +72,22 @@ describe('P6 first load', () => {
     await expectNoAxeViolations(document.body);
   });
 
+  it('times use the cafe time zone from the snapshot (not the device or .env fallback)', async () => {
+    const o = order42();
+    const h = setup({ path: PATH, saved: [o] });
+    await h.connect({ orders: [view(o)], timeZone: 'America/New_York' });
+    // 10:00 UTC is 5:00 AM in New York on 2026-12-05.
+    expect(status(h)).toHaveTextContent(phoneText('detail.placed', { time: '5:00 AM' }));
+  });
+
   it('P6-2 Received (scheduled): the scheduled description and "Pickup at", no ready-around line', async () => {
     const o = order42({ pickup: { kind: 'scheduled', time: '2026-12-05T12:00:00.000Z' } });
     const h = await onOrder(o);
     const card = status(h);
-    expect(
-      within(card).getByText(phoneText('status.received.desc_scheduled', { time: '12:00' })),
-    ).toBeInTheDocument();
-    expect(
-      within(card).getByText(phoneText('detail.pickup_at', { time: '12:00' })),
-    ).toBeInTheDocument();
+    expect(card).toHaveTextContent(
+      phoneText('status.received.desc_scheduled', { time: clockText('12:00') }),
+    );
+    expect(card).toHaveTextContent(phoneText('detail.pickup_at', { time: clockText('12:00') }));
     expect(within(card).queryByText(/Ready around/)).toBeNull();
   });
 
@@ -156,9 +170,7 @@ describe('P6 status changes and announcements (§5.4)', () => {
     await flushAnnouncements();
     const card = status(h);
     expect(within(card).getByText(phoneCopy['status.ready.desc'])).toBeInTheDocument();
-    expect(
-      within(card).getByText(phoneText('detail.ready_at', { time: '10:00' })),
-    ).toBeInTheDocument();
+    expect(card).toHaveTextContent(phoneText('detail.ready_at', { time: clockText('10:00') }));
     expect(within(card).queryByText(/Ready around/)).toBeNull();
     expect(rec.log).toEqual([]);
     expect(vibrate).not.toHaveBeenCalled();
@@ -181,9 +193,9 @@ describe('P6 status changes and announcements (§5.4)', () => {
     await h.update(undo.order, undo.events);
     await flushAnnouncements();
     expect(rec.texts()).toEqual(['Order 42, Being made.']);
-    expect(
-      within(status(h)).getByText(phoneText('detail.ready_around', { time: '10:10' })),
-    ).toBeInTheDocument();
+    expect(status(h)).toHaveTextContent(
+      phoneText('detail.ready_around', { time: clockText('10:10') }),
+    );
   });
 
   it('P6-10 Picked up (polite) with "Back to menu"; P6-8 inside the undo window: no Ready alert', async () => {
@@ -216,13 +228,11 @@ describe('P6 status changes and announcements (§5.4)', () => {
     const added = barista(late.order, 'add_time', min(10) + sec(5));
     await h.update(added.order, added.events);
     await flushAnnouncements();
-    expect(
-      within(card).getByText(phoneText('line.time_added', { time: '10:15' })),
-    ).toBeInTheDocument();
+    expect(card).toHaveTextContent(phoneText('line.time_added', { time: clockText('10:15') }));
     expect(within(card).queryByText(/Ready around/)).toBeNull();
     expect(rec.log).toEqual([
       { priority: 'polite', text: 'Order 42, Received, Running late.' },
-      { priority: 'polite', text: 'Order 42, Received. Now ready around 10:15.' },
+      { priority: 'polite', text: `Order 42, Received. Now ready around ${clock('10:15')}.` },
     ]);
   });
 
@@ -290,7 +300,7 @@ describe('P6 swap or refund needed', () => {
     ]);
   });
 
-  it('P6-15 / P6-16 refund an item: "Refunding…", then the message (polite) with "Close", "Item refunded", Partly refunded', async () => {
+  it('P6-15 / P6-16 refund an item: "Refunding…", then the message focused (07e) with "Close" back to the heading, "Item refunded", Partly refunded', async () => {
     const o = order42();
     const u = unavailable(o, { kind: 'menu_item', menuItemId: 'latte' }, 0);
     const h = await onOrder(u.order);
@@ -308,22 +318,33 @@ describe('P6 swap or refund needed', () => {
     expect(h.page.getByText(phoneCopy['refund.in_progress'])).toBeInTheDocument();
     const r = customer(u.order, { type: 'refund_item', itemId: 'item-1' });
     await replyAction(h, { order: r.order, events: r.events });
+    await h.tick(50);
     await flushAnnouncements();
-    const text = phoneText('refund.item_success', { amount: '£7.60', item: 'Latte' });
-    expect(h.page.getByText(text)).toBeInTheDocument();
-    expect(rec.log).toEqual([{ priority: 'polite', text }]);
+    const text = phoneText('refund.item_success', { amount: '$7.60', item: 'Latte' });
+    const banner = h.page.getByText(text).closest('[data-part="banner"]');
+    // Focused banner (DS §9, flow 07e): tabindex -1, no role, nothing to any live region.
+    expect(banner).toBe(document.activeElement);
+    expect(banner).toHaveAttribute('tabindex', '-1');
+    expect(banner).not.toHaveAttribute('role');
+    expect(rec.log).toEqual([]);
     const card = status(h);
     expect(within(card).getByText(phoneCopy['item.item_refunded'])).toBeInTheDocument();
     expect(within(card).getByText(phoneCopy['payment.partly_refunded'])).toBeInTheDocument();
     expect(
-      within(card).getByText(phoneText('detail.total_refunded', { amount: '£7.60' })),
+      within(card).getByText(phoneText('detail.total_refunded', { amount: '$7.60' })),
     ).toBeInTheDocument();
     expect(h.page.queryByText(phoneCopy['flag.swap_or_refund_needed'])).toBeNull();
     await ux.click(screen.getByRole('button', { name: phoneCopy['common.close_message.a11y'] }));
+    await h.tick(50);
     expect(h.page.queryByText(text)).toBeNull();
+    // After "Close": the "Order {n}" heading (tabindex -1).
+    expect(document.activeElement).toBe(
+      screen.getByRole('heading', { level: 1, name: 'Order 42' }),
+    );
+    expect(document.activeElement).toHaveAttribute('tabindex', '-1');
   });
 
-  it('P6-17 the window ends with no choice (S1): the system refund message, polite', async () => {
+  it('P6-17 the window ends with no choice (S1): the system refund message, silent, announced politely by the region', async () => {
     const o = order42();
     const u = unavailable(o, { kind: 'menu_item', menuItemId: 'latte' }, 0);
     const h = await onOrder(u.order);
@@ -331,12 +352,15 @@ describe('P6 swap or refund needed', () => {
     const ended = tickAt(u.order, min(5) + sec(1));
     await h.update(ended.order, ended.events);
     await flushAnnouncements();
-    const text = phoneText('refund.window_ended', { amount: '£7.60', item: 'Latte' });
-    expect(h.page.getByText(text)).toBeInTheDocument();
+    const text = phoneText('refund.window_ended', { amount: '$7.60', item: 'Latte' });
+    const banner = h.page.getByText(text).closest('[data-part="banner"]');
+    expect(banner).not.toHaveAttribute('role');
+    expect(banner).not.toHaveAttribute('tabindex');
+    expect(document.activeElement).not.toBe(banner);
     expect(rec.log).toEqual([{ priority: 'polite', text }]);
   });
 
-  it('P6-23 the last item refunded: only the Cancelled view, urgent "Cancelled, All items unavailable"', async () => {
+  it('P6-23 the last item refunded: only the Canceled view, urgent "Canceled, All items unavailable"', async () => {
     const o = order42({
       lines: [{ menuItemId: 'latte', optionIds: ['regular', 'oat'], quantity: 2 }],
     });
@@ -349,11 +373,11 @@ describe('P6 swap or refund needed', () => {
     const card = status(h);
     expect(within(card).getByText(phoneCopy['reason.all_items_unavailable'])).toBeInTheDocument();
     expect(
-      within(card).getByText(phoneText('reason.all_items_unavailable.desc', { amount: '£7.60' })),
+      within(card).getByText(phoneText('reason.all_items_unavailable.desc', { amount: '$7.60' })),
     ).toBeInTheDocument();
     expect(h.page.queryByText(/We didn't hear back/)).toBeNull();
     expect(rec.log).toEqual([
-      { priority: 'assertive', text: 'Order 42, Cancelled, All items unavailable.' },
+      { priority: 'assertive', text: 'Order 42, Canceled, All items unavailable.' },
     ]);
     expect(
       screen.getByRole('link', { name: phoneCopy['common.back_to_menu'] }),
@@ -373,11 +397,12 @@ describe('P6 swap or refund needed', () => {
     await h.tick(50);
     const text = phoneText('refund.already', { item: 'Latte' });
     expect(h.page.getByText(text).closest('[data-part="banner"]')).toBe(document.activeElement);
+    expect(document.activeElement).not.toHaveAttribute('role');
   });
 });
 
 describe('P6-C cancel confirmation', () => {
-  it('P6-C1 to C3: focus into the dialog; "Keep order" returns focus; confirm: "Cancelling…", then Cancelled by you (urgent)', async () => {
+  it('P6-C1 to C3: focus into the dialog; "Keep order" returns focus; confirm: "Canceling…", then Canceled by you (urgent)', async () => {
     const o = order42();
     const h = await onOrder(o);
     const u = user();
@@ -385,7 +410,7 @@ describe('P6-C cancel confirmation', () => {
     await u.click(cancel);
     await h.tick(50);
     const dialog = screen.getByRole('dialog', {
-      name: phoneText('cancel.confirm', { n: 42, amount: '£10.80' }),
+      name: phoneText('cancel.confirm', { n: 42, amount: '$10.80' }),
     });
     expect(dialog).toContainElement(document.activeElement as HTMLElement);
     expect(document.title).toBe("Order 42 · Kirk's Cafe");
@@ -410,11 +435,11 @@ describe('P6-C cancel confirmation', () => {
     const card = status(h);
     expect(within(card).getByText(phoneCopy['reason.customer'])).toBeInTheDocument();
     expect(
-      within(card).getByText(phoneText('reason.customer.desc', { amount: '£10.80' })),
+      within(card).getByText(phoneText('reason.customer.desc', { amount: '$10.80' })),
     ).toBeInTheDocument();
     expect(within(card).getByText(phoneCopy['payment.refunded'])).toBeInTheDocument();
     expect(rec.log).toEqual([
-      { priority: 'assertive', text: 'Order 42, Cancelled, Cancelled by you.' },
+      { priority: 'assertive', text: 'Order 42, Canceled, Canceled by you.' },
     ]);
   });
 
@@ -478,7 +503,10 @@ describe('P6-C cancel confirmation', () => {
     expect(
       within(status(h)).getByText(phoneCopy['reason.not_made_before_closing']),
     ).toBeInTheDocument();
-    expect(rec.texts()).toEqual(['Order 42, Cancelled, Not made before closing.']);
+    // §5.4 rule 5: the follow-on is polite and sent after focus has moved; nothing assertive.
+    expect(rec.log).toEqual([
+      { priority: 'polite', text: 'Order 42, Canceled, Not made before closing.' },
+    ]);
   });
 
   it('P6-C7 offline while open: "Cancel order" in the dialog is blocked with its reason; "Keep order" works', async () => {
@@ -491,9 +519,7 @@ describe('P6-C cancel confirmation', () => {
     const confirm = within(dialog).getByRole('button', { name: phoneCopy['action.cancel_order'] });
     expect(confirm).toHaveAttribute('aria-disabled', 'true');
     expect(confirm).toHaveAccessibleDescription(phoneCopy['blocked.cancel_offline']);
-    expect(
-      within(dialog).getByText(phoneText('conn.offline', { time: '10:00' })),
-    ).toBeInTheDocument();
+    expect(dialog).toHaveTextContent(phoneText('conn.offline', { time: clockText('10:00') }));
     await user().click(
       within(dialog).getByRole('button', { name: phoneCopy['action.keep_order'] }),
     );
@@ -511,7 +537,7 @@ describe('P6 connection', () => {
     h.setOnline(false);
     await h.drop(1006);
     await flushAnnouncements();
-    expect(h.page.getByText(phoneText('conn.offline', { time: '10:00' }))).toBeInTheDocument();
+    expect(h.container).toHaveTextContent(phoneText('conn.offline', { time: clockText('10:00') }));
     const reason = phoneCopy['blocked.order_offline.swap_refund'];
     expect(h.page.getByText(reason)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Refund this item, Latte' })).toHaveAttribute(
@@ -531,7 +557,7 @@ describe('P6 connection', () => {
     });
     await h.connect({ orders: [view(ended.order)] });
     await flushAnnouncements();
-    const text = phoneText('refund.window_ended', { amount: '£7.60', item: 'Latte' });
+    const text = phoneText('refund.window_ended', { amount: '$7.60', item: 'Latte' });
     expect(h.page.getByText(text)).toBeInTheDocument();
     expect(rec.texts().join(' ')).toContain(phoneCopy['a11y.back_online']);
     expect(rec.texts().join(' ')).toContain(text);
@@ -587,7 +613,7 @@ describe('P6 connection', () => {
     await h.update(swept.order, swept.events);
     expect(
       within(status(h)).getByText(
-        phoneText('reason.not_made_before_closing.desc', { amount: '£10.80' }),
+        phoneText('reason.not_made_before_closing.desc', { amount: '$10.80' }),
       ),
     ).toBeInTheDocument();
     expect(within(status(h)).getByText(phoneCopy['payment.refunded'])).toBeInTheDocument();
@@ -603,5 +629,212 @@ describe('P6 connection', () => {
     expect(within(card).getByText(phoneCopy['reason.not_picked_up'])).toBeInTheDocument();
     expect(within(card).getByText(phoneCopy['reason.not_picked_up.desc'])).toBeInTheDocument();
     expect(within(card).getByText(phoneCopy['payment.paid'])).toBeInTheDocument();
+  });
+});
+
+/* ------------------------------------------------------------------ §4.9a (2026-12-07c) */
+
+/** The server's answer to the phone's `watch_order` (P6-28 fetch): the order, no events. */
+async function answerWatch(h: Harness, o: Order) {
+  expect(h.last('watch_order').access).toMatchObject({ orderId: o.id });
+  await h.send({
+    type: 'order_updated',
+    seq: 9,
+    serverTime: new Date(Date.now()).toISOString(),
+    order: view(o),
+    events: [],
+  });
+}
+
+async function refuse(h: Harness, refusal: Parameters<typeof replyAction>[1]) {
+  await replyAction(h, refusal);
+  await h.tick(50);
+  await flushAnnouncements();
+}
+
+async function startRefund(h: Harness) {
+  await user().click(screen.getByRole('button', { name: 'Refund this item, Latte' }));
+  expect(h.last('customer_action').action).toEqual({ type: 'refund_item', itemId: 'item-1' });
+}
+
+async function startCancel(h: Harness) {
+  const u = user();
+  await u.click(screen.getByRole('button', { name: phoneCopy['action.cancel_order'] }));
+  await u.click(
+    within(screen.getByRole('dialog')).getByRole('button', {
+      name: phoneCopy['action.cancel_order'],
+    }),
+  );
+  expect(h.last('customer_action').action).toEqual({ type: 'cancel' });
+}
+
+function expectFocusedMessage(text: string) {
+  const el = document.activeElement as HTMLElement;
+  expect(el).toHaveAttribute('data-part', 'banner');
+  expect(el.textContent).toBe(text);
+  expect(el).toHaveAttribute('tabindex', '-1');
+  expect(el).not.toHaveAttribute('role');
+}
+
+describe("P6 a change that didn't go through (§4.9a)", () => {
+  it('P6-27 refund refused as invalid: the order the refusal carries, the message focused (not announced), the notice still usable', async () => {
+    const u = unavailable(order42(), { kind: 'menu_item', menuItemId: 'latte' }, 0);
+    const h = await onOrder(u.order);
+    const rec = recordAnnouncements();
+    await startRefund(h);
+    await refuse(h, { refusal: { kind: 'invalid', detail: 'stale' }, order: u.order });
+    expectFocusedMessage(phoneCopy['action.not_applied']);
+    expect(rec.log).toEqual([]);
+    const refund = screen.getByRole('button', { name: 'Refund this item, Latte' });
+    expect(refund).not.toHaveAttribute('aria-disabled');
+    expect(document.title).toBe("Order 42 · Kirk's Cafe");
+  });
+
+  it('P6-28 (b) refund failed: "Refunding…" stays while the order is fetched; still offered → action.failed; a tap sends a new request', async () => {
+    const u = unavailable(order42(), { kind: 'menu_item', menuItemId: 'latte' }, 0);
+    const h = await onOrder(u.order);
+    const rec = recordAnnouncements();
+    await startRefund(h);
+    const first = h.last('customer_action').requestId;
+    await replyAction(h, { refusal: { kind: 'failed', detail: 'boom' }, order: u.order });
+    await h.tick(50);
+    // Progress stays while the phone fetches the order again.
+    expect(h.page.getByText(phoneCopy['refund.in_progress'])).toBeInTheDocument();
+    expect(h.sent('watch_order')).toHaveLength(1);
+    await answerWatch(h, u.order);
+    await h.tick(50);
+    await flushAnnouncements();
+    expectFocusedMessage(phoneCopy['action.failed']);
+    expect(rec.log).toEqual([]);
+    const refund = screen.getByRole('button', { name: 'Refund this item, Latte' });
+    expect(refund).not.toHaveAttribute('aria-disabled');
+    await user().click(refund);
+    expect(h.sent('customer_action')).toHaveLength(2);
+    expect(h.last('customer_action').requestId).not.toBe(first);
+  });
+
+  it('P6-28 / P6-C9 cancel failed, order moved on → (c) action.not_applied; the dialog closes; focus not back on "Cancel order"', async () => {
+    const o = order42();
+    const h = await onOrder(o);
+    await startCancel(h);
+    await h.send({
+      type: 'result',
+      requestId: h.last('customer_action').requestId,
+      ok: false,
+      refusal: { kind: 'failed', detail: 'boom' },
+    });
+    await h.tick(50);
+    // "Canceling…" stays in the open dialog while fetching.
+    expect(
+      within(screen.getByRole('dialog')).getByRole('button', {
+        name: phoneCopy['cancel.in_progress'],
+      }),
+    ).toBeInTheDocument();
+    const made = barista(o, 'start_making');
+    await answerWatch(h, made.order);
+    await h.tick(50);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expectFocusedMessage(phoneCopy['action.not_applied']);
+    expect(within(status(h)).getByText(phoneCopy['status.being_made.desc'])).toBeInTheDocument();
+  });
+
+  it('P6-28 (a) cancel failed but made after all: P6-22 with its urgent announcement and no failure message', async () => {
+    const o = order42();
+    const h = await onOrder(o);
+    await startCancel(h);
+    const rec = recordAnnouncements();
+    await h.send({
+      type: 'result',
+      requestId: h.last('customer_action').requestId,
+      ok: false,
+      refusal: { kind: 'failed', detail: 'boom' },
+    });
+    const c = customer(o, { type: 'cancel' });
+    await answerWatch(h, c.order);
+    await h.tick(50);
+    await flushAnnouncements();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(within(status(h)).getByText(phoneCopy['reason.customer'])).toBeInTheDocument();
+    expect(h.page.queryByText(phoneCopy['action.failed'])).toBeNull();
+    expect(h.page.queryByText(phoneCopy['action.not_applied'])).toBeNull();
+    expect(rec.log).toEqual([
+      { priority: 'assertive', text: 'Order 42, Canceled, Canceled by you.' },
+    ]);
+  });
+
+  it('an `error` reply to a customer action is handled as failed (P6-28): fetch, then action.failed', async () => {
+    const o = order42();
+    const h = await onOrder(o);
+    await startCancel(h);
+    await h.send({
+      type: 'error',
+      code: 'server_error',
+      message: 'boom',
+      requestId: h.last('customer_action').requestId,
+    });
+    await answerWatch(h, o);
+    await h.tick(50);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expectFocusedMessage(phoneCopy['action.failed']);
+    expect(
+      screen.getByRole('button', { name: phoneCopy['action.cancel_order'] }),
+    ).not.toHaveAttribute('aria-disabled');
+  });
+
+  it('P6-28 then the connection drops before the fetch: P6-N4 (progress until the snapshot; nothing claimed)', async () => {
+    const u = unavailable(order42(), { kind: 'menu_item', menuItemId: 'latte' }, 0);
+    const h = await onOrder(u.order);
+    await startRefund(h);
+    await replyAction(h, { refusal: { kind: 'failed', detail: 'boom' }, order: u.order });
+    await h.drop(1006);
+    expect(h.page.getByText(phoneCopy['refund.in_progress'])).toBeInTheDocument();
+    await h.tick(10);
+    await h.connect({ orders: [view(u.order)] });
+    await h.tick(50);
+    expect(h.page.queryByText(phoneCopy['refund.in_progress'])).toBeNull();
+    expect(h.page.queryByText(phoneCopy['action.failed'])).toBeNull();
+    expect(screen.getByRole('button', { name: 'Refund this item, Latte' })).not.toHaveAttribute(
+      'aria-disabled',
+    );
+  });
+
+  it('P6-29 / P6-C9 cancel refused as not_found: the P6-0c layout with its own message as the focused <h1>; title kept; the order leaves this phone', async () => {
+    const o = order42();
+    const h = await onOrder(o);
+    const rec = recordAnnouncements();
+    await startCancel(h);
+    await h.send({
+      type: 'result',
+      requestId: h.last('customer_action').requestId,
+      ok: false,
+      refusal: { kind: 'not_found' },
+    });
+    await h.tick(50);
+    await flushAnnouncements();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    const heading = screen.getByRole('heading', {
+      level: 1,
+      name: phoneCopy['action.order_not_found'],
+    });
+    expect(document.activeElement).toBe(heading);
+    expect(heading).toHaveAttribute('tabindex', '-1');
+    expect(h.page.queryByRole('article')).toBeNull();
+    expect(screen.getByRole('link', { name: phoneCopy['common.back_to_menu'] })).toHaveAttribute(
+      'href',
+      '/',
+    );
+    expect(document.title).toBe("Order 42 · Kirk's Cafe");
+    expect(rec.log).toEqual([]);
+    expect(JSON.parse(localStorage.getItem('kirks.phone.orders.v1')!)).toEqual([]);
+  });
+
+  it('P6-28 fetch finds no order (watch refused): P6-29', async () => {
+    const u = unavailable(order42(), { kind: 'menu_item', menuItemId: 'latte' }, 0);
+    const h = await onOrder(u.order);
+    await startRefund(h);
+    await replyAction(h, { refusal: { kind: 'failed', detail: 'boom' }, order: u.order });
+    await h.send({ type: 'error', code: 'not_allowed', message: 'no such order' });
+    await h.tick(50);
+    expect(document.activeElement).toHaveAccessibleName(phoneCopy['action.order_not_found']);
   });
 });

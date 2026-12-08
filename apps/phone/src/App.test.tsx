@@ -6,19 +6,36 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
-import { defaultConfig, phoneCopy } from '@kirks/orders';
-import { min, sec } from '@kirks/orders/test-fixtures';
+import { defaultConfig, formatMoney, formatTime, phoneCopy } from '@kirks/orders';
+import { T0, min, sec } from '@kirks/orders/test-fixtures';
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { iconDrift, tokenValue } from '../scripts/icons.ts';
-import { snapshotEffects, updateEffects } from './app/orderEffects.ts';
+import {
+  cancelledAnnouncement,
+  outcomeTakesFocus,
+  snapshotEffects,
+  updateEffects,
+} from './app/orderEffects.ts';
+import { actionStillOffered, actionSuccess, type CustomerAction } from './app/orderSessions.ts';
 import { resolveSyncUrl, resolveTimeZone } from './config.ts';
 import { documentTitle } from './ui/screen.tsx';
-import { barista, order42, setup, tickAt, unavailable, user, view } from './test/harness.tsx';
+import {
+  barista,
+  customer,
+  order42,
+  setup,
+  sweep,
+  tickAt,
+  unavailable,
+  user,
+  view,
+} from './test/harness.tsx';
 
+/** The app's formatters (en-US, 12-hour, USD) in the test zone. */
 const f = {
-  time: (iso: string) => iso.slice(11, 16),
-  money: (p: number) => `£${(p / 100).toFixed(2)}`,
+  time: (iso: string) => formatTime(iso, { timeZone: 'UTC' }),
+  money: (cents: number) => formatMoney(cents),
 };
 
 describe('phone app', () => {
@@ -177,7 +194,7 @@ describe('announcement rules (§5.4)', () => {
     const undo = barista(ready.order, 'undo_mark_ready', min(10) + sec(35));
     const fx = updateEffects(view(ready.order), view(undo.order), undo.events, f);
     expect(fx.announcements).toEqual([
-      { text: 'Order 42, Being made, Running late.', priority: 'polite' },
+      { key: 'a11y.running_late', text: 'Order 42, Being made, Running late.', priority: 'polite' },
     ]);
   });
 
@@ -186,7 +203,7 @@ describe('announcement rules (§5.4)', () => {
     expect(snapshotEffects(view(o), view(o), f).announcements).toEqual([]);
     const made = barista(o, 'start_making');
     expect(snapshotEffects(view(o), view(made.order), f).announcements).toEqual([
-      { text: 'Order 42, Being made.', priority: 'polite' },
+      { key: 'a11y.status', text: 'Order 42, Being made.', priority: 'polite' },
     ]);
   });
 
@@ -199,7 +216,7 @@ describe('announcement rules (§5.4)', () => {
     });
     const c = tickAt(ready.order, sec(13));
     expect(updateEffects(view(ready.order), view(c.order), c.events, f)).toMatchObject({
-      announcements: [{ text: 'Order 42, Ready.', priority: 'assertive' }],
+      announcements: [{ key: 'a11y.status', text: 'Order 42, Ready.', priority: 'assertive' }],
       readyAlert: true,
     });
   });
@@ -209,9 +226,110 @@ describe('announcement rules (§5.4)', () => {
     const u = unavailable(o, { kind: 'menu_item', menuItemId: 'latte' }, 0);
     expect(updateEffects(view(o), view(u.order), u.events, f).announcements).toEqual([
       {
+        key: 'a11y.unavailable',
         text: 'Order 42, Received, Swap or refund needed. Unavailable: Latte.',
         priority: 'assertive',
       },
     ]);
+  });
+
+  it('rule 3 (07e): the swap and item-refund confirmations are focused outcomes, sent to no live region', () => {
+    const o = order42();
+    const u = unavailable(o, { kind: 'menu_item', menuItemId: 'latte' }, 0);
+    const r = customer(u.order, { type: 'refund_item', itemId: 'item-1' });
+    const fx = updateEffects(view(u.order), view(r.order), r.events, f);
+    expect(fx.outcome).toEqual({ kind: 'refund_success', amount: 760, item: 'Latte' });
+    expect(fx.announcements).toEqual([]);
+    expect(outcomeTakesFocus(fx.outcome!)).toBe(true);
+    const sw = customer(u.order, {
+      type: 'choose_swap',
+      itemId: 'item-1',
+      menuItemId: 'flat_white',
+      optionIds: ['regular', 'whole'],
+    });
+    const fx2 = updateEffects(view(u.order), view(sw.order), sw.events, f);
+    expect(fx2.outcome).toEqual({ kind: 'swap_success', newItem: 'Flat white' });
+    expect(fx2.announcements).toEqual([]);
+    expect(outcomeTakesFocus(fx2.outcome!)).toBe(true);
+  });
+
+  it('P6-17 is polite and silent, unless it closes a swap picker or swap mode (then focused)', () => {
+    const u = unavailable(order42(), { kind: 'menu_item', menuItemId: 'latte' }, 0);
+    const ended = tickAt(u.order, min(5) + sec(1));
+    const fx = updateEffects(view(u.order), view(ended.order), ended.events, f);
+    expect(fx.announcements).toEqual([
+      {
+        key: 'refund.window_ended',
+        text: "We didn't hear back, so we've refunded $7.60 for Latte.",
+        priority: 'polite',
+      },
+    ]);
+    expect(outcomeTakesFocus(fx.outcome!)).toBe(false);
+    expect(outcomeTakesFocus(fx.outcome!, true)).toBe(true);
+  });
+
+  it('every refusal and outcome message that takes focus is never sent to the assertive region', () => {
+    for (const o of [
+      { kind: 'already_refunded', item: 'Latte' },
+      { kind: 'too_late' },
+      { kind: 'system_cancelled' },
+      { kind: 'cancelled_while_offline', n: 42, reasonLabel: 'Canceled by you' },
+      { kind: 'not_applied' },
+      { kind: 'action_failed' },
+    ] as const)
+      expect(outcomeTakesFocus(o)).toBe(true);
+  });
+
+  it('a11y.cancelled is urgent on its own and polite as the follow-on after P6-26 (rule 5)', () => {
+    const swept = sweep(order42(), min(7 * 60));
+    expect(cancelledAnnouncement(view(swept.order))?.priority).toBe('assertive');
+    expect(cancelledAnnouncement(view(swept.order), { followOn: true })).toEqual({
+      key: 'a11y.cancelled',
+      text: 'Order 42, Canceled, Not made before closing.',
+      priority: 'polite',
+    });
+  });
+});
+
+describe('P6-28 helpers', () => {
+  it('actionSuccess: canceled by you, refunded by the customer, swapped to the chosen item', () => {
+    const o = order42();
+    const c = customer(o, { type: 'cancel' });
+    expect(actionSuccess({ type: 'cancel' }, view(o), view(c.order))).toEqual({
+      kind: 'cancelled',
+    });
+    expect(actionSuccess({ type: 'cancel' }, view(o), view(o))).toBeNull();
+    const u = unavailable(o, { kind: 'menu_item', menuItemId: 'latte' }, 0);
+    const r = customer(u.order, { type: 'refund_item', itemId: 'item-1' });
+    expect(
+      actionSuccess({ type: 'refund_item', itemId: 'item-1' }, view(u.order), view(r.order)),
+    ).toEqual({
+      kind: 'outcome',
+      outcome: { kind: 'refund_success', amount: 760, item: 'Latte' },
+    });
+    const swap: CustomerAction = {
+      type: 'choose_swap',
+      itemId: 'item-1',
+      menuItemId: 'flat_white',
+      optionIds: ['regular', 'whole'],
+    };
+    const sw = customer(u.order, swap);
+    expect(actionSuccess(swap, view(u.order), view(sw.order))).toEqual({
+      kind: 'outcome',
+      outcome: { kind: 'swap_success', newItem: 'Flat white' },
+    });
+    expect(actionSuccess(swap, view(u.order), view(u.order))).toBeNull();
+  });
+
+  it('actionStillOffered: cancel while Received; swap or refund while the item is Unavailable and its window is open', () => {
+    const o = order42();
+    expect(actionStillOffered({ type: 'cancel' }, view(o), +T0)).toBe(true);
+    const made = barista(o, 'start_making');
+    expect(actionStillOffered({ type: 'cancel' }, view(made.order), +T0)).toBe(false);
+    const u = unavailable(o, { kind: 'menu_item', menuItemId: 'latte' }, 0);
+    const refund: CustomerAction = { type: 'refund_item', itemId: 'item-1' };
+    expect(actionStillOffered(refund, view(u.order), +T0 + min(1))).toBe(true);
+    expect(actionStillOffered(refund, view(u.order), +T0 + min(6))).toBe(false);
+    expect(actionStillOffered(refund, view(o), +T0)).toBe(false);
   });
 });

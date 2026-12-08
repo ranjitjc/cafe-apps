@@ -1,7 +1,8 @@
 /**
  * P6-S Swap picker (phone flow §4.8 P6-S1 to P6-S5, patterns.md §11, §15 "A blocked list").
  *  - S1: available menu items whose lowest unit price is no more than what was paid per unit.
- *  - S2: nothing to swap: "Refund this item" right there (returns to P6 in P6-15).
+ *  - S2: nothing to swap: "Refund this item" right there. It sends the refund and closes the
+ *    picker at once; P6 shows P6-15 with focus on that item's "Refunding…" (flow 07e §6 item 6).
  *  - S3: loading while the menu loads.
  *  - S4: closes to P6 when the window ends or the order is cancelled (message with focus).
  *  - S5: offline: the list stays as last loaded, every row blocked with one reason above it;
@@ -131,12 +132,18 @@ export function SwapPickerScreen() {
                 aria-label={phoneText('action.refund_item.a11y', { item: orderItem.name })}
                 blocked={offline}
                 describedBy={offline ? refundReasonId : undefined}
-                onClick={() =>
+                onClick={() => {
+                  if (offline || !access) return;
+                  void sessions.run(
+                    orderId,
+                    { orderId: access.orderId, token: access.token },
+                    { type: 'refund_item', itemId: orderItem.id },
+                  );
                   navigate(`/order/${encodeURIComponent(orderId)}`, {
                     replace: true,
-                    state: { refundItemId: orderItem.id },
-                  })
-                }
+                    state: { focusRefunding: true },
+                  });
+                }}
               >
                 {phoneCopy['action.refund_item']}
               </Button>

@@ -4,15 +4,23 @@
  * announcements (with their priority) and the outcome message to show, so the rules can be
  * tested on their own.
  *
- * The four §5.4 rules (ANNOUNCEMENT_RULES in @kirks/orders) as applied here:
+ * The five §5.4 rules (ANNOUNCEMENT_RULES in @kirks/orders, flow 2026-12-07e) as applied here:
  *  1. Only changes: callers use these only while the order's screen is open; a first load or a
  *     reconnect with nothing changed announces nothing (snapshotEffects returns nothing).
  *  2. One announcement per change: a status change that starts Running late uses only
  *     a11y.running_late (statusChangeAnnouncementKey); the flag_started event is then skipped.
- *  3. Messages that receive focus are never also sent to a live region (outcome.focus).
- *  4. Priorities come from phoneAnnouncements (announcementPriority).
+ *  3. A message that takes focus is read by focus and never sent to a live region: outcomes
+ *     whose key has delivery `focus` (announcementDelivery) carry no announcement here. Since
+ *     07e that includes swap.success (P6-14) and refund.item_success (P6-16) on every route.
+ *     refund.window_ended (P6-17) is polite here; the session drops it and focuses the message
+ *     instead when it closes a swap picker or swap mode.
+ *  4. Priorities come from phoneAnnouncements (announcementPriority); only the plain "Urgent"
+ *     keys reach the assertive region.
+ *  5. a11y.cancelled after the focused system-cancellation message is polite and sent after
+ *     focus has moved (cancelledAnnouncement(order, { followOn: true }), held by the session).
  */
 import {
+  announcementDelivery,
   announcementPriority,
   paymentStateLabel,
   phoneText,
@@ -26,6 +34,8 @@ import {
 import type { DomainEventLike } from '../sync/SyncClient.ts';
 
 export interface Announcement {
+  /** The copy key announced (phone flow §5.4.1 / §5.4.2). */
+  key: PhoneCopyKey;
   text: string;
   priority: AnnouncementPriority;
 }
@@ -37,7 +47,43 @@ export type Outcome =
   | { kind: 'already_refunded'; item: string }
   | { kind: 'too_late' }
   | { kind: 'system_cancelled' }
-  | { kind: 'cancelled_while_offline'; n: number; reasonLabel: string };
+  | { kind: 'cancelled_while_offline'; n: number; reasonLabel: string }
+  /** P6-27, P6-28 (c): `action.not_applied`. */
+  | { kind: 'not_applied' }
+  /** P6-28 (b): `action.failed`. */
+  | { kind: 'action_failed' };
+
+/** The copy key of an outcome message (its announcement row in §5.4.2). */
+export function outcomeKey(o: Outcome): PhoneCopyKey {
+  switch (o.kind) {
+    case 'swap_success':
+      return 'swap.success';
+    case 'refund_success':
+      return 'refund.item_success';
+    case 'window_ended':
+      return 'refund.window_ended';
+    case 'already_refunded':
+      return 'refund.already';
+    case 'too_late':
+      return 'cancel.too_late';
+    case 'system_cancelled':
+      return 'conflict.system_cancelled';
+    case 'cancelled_while_offline':
+      return 'conn.cancelled_while_offline';
+    case 'not_applied':
+      return 'action.not_applied';
+    case 'action_failed':
+      return 'action.failed';
+  }
+}
+
+/**
+ * Whether an outcome message takes focus (a focused banner) or is silent with the polite region
+ * announcing it. Decided when the message appears, never switched (DS components.md §9).
+ */
+export function outcomeTakesFocus(o: Outcome, closesSwap = false): boolean {
+  return announcementDelivery(outcomeKey(o), { closesSwap }) === 'focus';
+}
 
 export interface OrderEffects {
   announcements: Announcement[];
@@ -48,7 +94,7 @@ export interface OrderEffects {
 
 export interface Formatters {
   time: (iso: string) => string;
-  money: (pence: number) => string;
+  money: (cents: number) => string;
 }
 
 const empty = (): OrderEffects => ({ announcements: [], outcome: null, readyAlert: false });
@@ -56,17 +102,28 @@ const empty = (): OrderEffects => ({ announcements: [], outcome: null, readyAler
 function say(
   key: PhoneCopyKey,
   values: Record<string, string | number>,
-  ctx: { status?: OrderView['status'] } = {},
+  ctx: { status?: OrderView['status']; followOnAfterFocus?: boolean } = {},
 ): Announcement {
-  return { text: phoneText(key, values), priority: announcementPriority(key, ctx) };
+  return { key, text: phoneText(key, values), priority: announcementPriority(key, ctx) };
 }
 
-export function cancelledAnnouncement(order: OrderView): Announcement | null {
+/**
+ * a11y.cancelled: urgent for P6-22 to P6-25; polite as the follow-on after the focused
+ * system-cancellation message (P6-26, P6-C6, P2-12; §5.4 rule 5).
+ */
+export function cancelledAnnouncement(
+  order: OrderView,
+  opts: { followOn?: boolean } = {},
+): Announcement | null {
   if (order.status !== 'cancelled' || !order.cancellationReason) return null;
-  return say('a11y.cancelled', {
-    n: order.orderNumber,
-    'customer reason label': reasonLabel(order.cancellationReason, 'customer'),
-  });
+  return say(
+    'a11y.cancelled',
+    {
+      n: order.orderNumber,
+      'customer reason label': reasonLabel(order.cancellationReason, 'customer'),
+    },
+    { followOnAfterFocus: !!opts.followOn },
+  );
 }
 
 /** Text of an outcome message (shown in a banner; announced only when it isn't focused). */
@@ -89,6 +146,10 @@ export function outcomeText(o: Outcome, f: Formatters): string {
         n: o.n,
         'customer reason label': o.reasonLabel,
       });
+    case 'not_applied':
+      return phoneText('action.not_applied');
+    case 'action_failed':
+      return phoneText('action.failed');
   }
 }
 
@@ -148,33 +209,23 @@ export function updateEffects(
           );
         break;
       case 'item_refunded': {
-        if (cancelled) break; // last item: only the Cancelled view (P6-23)
+        if (cancelled) break; // last item: only the Canceled view (P6-23)
         const item = String(e.itemName);
         const amount = Number(e.amount);
         if (e.by === 'system') {
+          // P6-17: polite unless it closes a picker or swap mode (the session decides).
           out.outcome = { kind: 'window_ended', amount, item, itemId: String(e.itemId) };
-          out.announcements.push({
-            text: phoneText('refund.window_ended', { amount: f.money(amount), item }),
-            priority: announcementPriority('refund.window_ended'),
-          });
+          out.announcements.push(say('refund.window_ended', { amount: f.money(amount), item }));
         } else {
+          // P6-16: a focused message on every route (07e); nothing for a live region.
           out.outcome = { kind: 'refund_success', amount, item };
-          out.announcements.push({
-            text: phoneText('refund.item_success', { amount: f.money(amount), item }),
-            priority: announcementPriority('refund.item_success'),
-          });
         }
         break;
       }
-      case 'item_swapped': {
-        const newItem = String(e.newItemName);
-        out.outcome = { kind: 'swap_success', newItem };
-        out.announcements.push({
-          text: phoneText('swap.success', { 'new item': newItem }),
-          priority: announcementPriority('swap.success'),
-        });
+      case 'item_swapped':
+        // P6-14: a focused message on every route (07e); nothing for a live region.
+        out.outcome = { kind: 'swap_success', newItem: String(e.newItemName) };
         break;
-      }
       default:
         break;
     }
@@ -235,10 +286,9 @@ export function snapshotEffects(
     ) {
       const amount = was.unitPricePaid * was.quantity;
       out.outcome = { kind: 'window_ended', amount, item: item.name, itemId: item.id };
-      out.announcements.push({
-        text: phoneText('refund.window_ended', { amount: f.money(amount), item: item.name }),
-        priority: announcementPriority('refund.window_ended'),
-      });
+      out.announcements.push(
+        say('refund.window_ended', { amount: f.money(amount), item: item.name }),
+      );
     }
   }
   return out;

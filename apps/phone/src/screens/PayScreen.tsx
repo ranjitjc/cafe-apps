@@ -10,6 +10,7 @@ import {
   Button,
   ButtonLink,
   Card,
+  fillTime,
   ItemRow,
   List,
   LoadingBlock,
@@ -31,7 +32,7 @@ import {
   useToday,
 } from '../app/PhoneProvider.tsx';
 import { readFirstName, readPickup, toPickup } from '../state/saved.ts';
-import { basketTotal, lineView } from '../state/menuModel.ts';
+import { basketTotal, lineMarked, lineView } from '../state/menuModel.ts';
 import {
   BackLink,
   ConnectionBannerView,
@@ -76,7 +77,7 @@ export function PayScreen() {
   // Leaving P5 ends Payment failed / G1 (P3-6: back to the basket as it was).
   useEffect(() => () => checkout.reset(), [checkout]);
 
-  // P5-12: focus moves to the message (role="alert", announced by focus, §5.4 rule 3).
+  // P5-12: focus moves to the message (a focused banner: no role; focus reads it, §5.4 rule 3).
   useLayoutEffect(() => {
     if (phase.kind === 'failed') focusSoon(() => failedRef.current);
   }, [phase.kind]);
@@ -100,16 +101,16 @@ export function PayScreen() {
     () => (s.menu ? lines.map((l) => lineView(s.menu!, l)) : []),
     [lines, s.menu],
   );
-  const anyUnavailable = views.some((v) => v.unavailable);
+  const anyUnavailable = views.some(lineMarked);
 
   // P5-11a: a line becoming unavailable while P5 is open is announced once.
   const seen = useRef<Set<string> | null>(null);
   useEffect(() => {
     if (!s.menu) return;
-    const nowSet = new Set(views.filter((v) => v.unavailable).map((v) => v.line.id));
+    const nowSet = new Set(views.filter(lineMarked).map((v) => v.line.id));
     if (seen.current)
       for (const v of views)
-        if (v.unavailable && !seen.current.has(v.line.id))
+        if (lineMarked(v) && !seen.current.has(v.line.id))
           announce(phoneText('a11y.basket_unavailable', { 'menu item': v.name }), 'polite');
     seen.current = nowSet;
   }, [views, s.menu, announce]);
@@ -227,7 +228,7 @@ export function PayScreen() {
   const total = basketTotal(views);
   const pickupText =
     pickup?.kind === 'scheduled'
-      ? phoneText('detail.pickup_at', { time: f.time(pickup.time) })
+      ? fillTime(phoneCopy['detail.pickup_at'], { time: f.time(pickup.time) })
       : phoneCopy['detail.asap'];
 
   return (
@@ -241,7 +242,7 @@ export function PayScreen() {
       bottomBar={bottomBar}
     >
       {failed ? (
-        <Banner tone="error" live="off" focusable ref={failedRef}>
+        <Banner tone="error" announce="focus" ref={failedRef}>
           {phoneCopy['checkout.failed']}
         </Banner>
       ) : null}
@@ -277,7 +278,7 @@ export function PayScreen() {
                 name={v.name}
                 options={v.options}
                 price={f.money(v.total)}
-                state={v.unavailable ? 'unavailable' : 'normal'}
+                state={lineMarked(v) ? 'unavailable' : 'normal'}
                 unavailableOption={v.unavailable?.kind === 'option' ? v.unavailable.name : null}
               >
                 {qty && qty.field === 'quantity' ? (

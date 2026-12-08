@@ -10,7 +10,10 @@
  *    means Checking payment (never assumed success or failure).
  *  - Outcomes: created → the order page (P6-1 / P6-2), basket cleared, order saved on this phone;
  *    payment_failed → P5-12; R1 / R2 / R3 → the basket with the message; R4 → pickup time with the
- *    message; G1 → P5 field errors; unknown → the basket with the "connection dropped" message.
+ *    message; G1 → P5 field errors; `invalid` → the basket, which marks the lines its own menu
+ *    check fails (P3-11) or shows the general message (P3-11a); unknown → the basket with the
+ *    "connection dropped" message. Every refusal ends this attempt: the next "Pay and place order"
+ *    makes a new key (§5.7).
  */
 import {
   businessDay,
@@ -51,11 +54,14 @@ export type CheckoutNotice =
   | { kind: 'r1'; opensAt: Iso }
   | { kind: 'r2' }
   | { kind: 'r3'; first: { kind: 'menu_item' | 'option'; name: string }; lineIndexes: number[] }
-  | { kind: 'r4'; time: Iso };
+  | { kind: 'r4'; time: Iso }
+  /** Refused as `invalid` (P3-11 / P3-11a): the basket runs the shared menu check itself. */
+  | { kind: 'invalid' };
 
 export interface CheckoutDeps {
   client: SyncClient;
-  timeZone: string;
+  /** The cafe's time zone (the snapshot's, else CAFE_TIME_ZONE). */
+  timeZone: () => string;
   announce: (a: Announcement) => void;
   /** Navigate (replace when landing from E2). */
   navigate: (to: string, state?: unknown) => void;
@@ -108,11 +114,11 @@ export class CheckoutController {
     const k = this.phase.get().kind;
     if (k === 'paying' || k === 'checking') return; // F14: never twice
     const checkoutKey = newId();
-    const day = businessDay(this.deps.client.now(), this.deps.timeZone);
+    const day = businessDay(this.deps.client.now(), this.deps.timeZone());
     this.pending = { checkoutKey, request: { ...request, checkoutKey }, businessDay: day };
     writePendingCheckout(this.pending);
     this.phase.set({ kind: 'paying' });
-    this.deps.announce({ text: phoneText('pay.paying'), priority: 'polite' });
+    this.deps.announce({ key: 'pay.paying', text: phoneText('pay.paying'), priority: 'polite' });
     this.payingTimer = setTimeout(() => {
       if (this.phase.get().kind === 'paying') this.toChecking();
     }, PAYING_TIMEOUT_MS);
@@ -144,7 +150,11 @@ export class CheckoutController {
   private toChecking() {
     if (!this.pending) return;
     this.phase.set({ kind: 'checking' });
-    this.deps.announce({ text: phoneText('checkout.checking'), priority: 'polite' });
+    this.deps.announce({
+      key: 'checkout.checking',
+      text: phoneText('checkout.checking'),
+      priority: 'polite',
+    });
     this.askStatus();
   }
 
@@ -195,14 +205,14 @@ export class CheckoutController {
 
   private outcome(o: CheckoutResultMessage['outcome']) {
     const pending = this.pending;
-    const day = pending?.businessDay ?? businessDay(this.deps.client.now(), this.deps.timeZone);
+    const day = pending?.businessDay ?? businessDay(this.deps.client.now(), this.deps.timeZone());
     switch (o.kind) {
       case 'created': {
         saveOrder({
           orderId: o.access.orderId,
           token: o.access.token,
           orderNumber: o.order.orderNumber,
-          businessDay: businessDay(Date.parse(o.order.placedAt), this.deps.timeZone),
+          businessDay: businessDay(Date.parse(o.order.placedAt), this.deps.timeZone()),
           placedAt: o.order.placedAt,
         });
         if (pending) writeFirstName(pending.request.customerFirstName);
@@ -244,8 +254,10 @@ export class CheckoutController {
           writePickup(day, choice);
           this.deps.navigate('/pickup', { notice: { kind: 'r4', time: r.time } });
         } else {
-          // `invalid`: a request the phone never sends; the deck has no customer copy (gap G-3).
-          console.error('[phone] checkout refused as invalid', r);
+          // `invalid` (contract §5.6 Phase 5 clarification): the cart no longer matches the menu.
+          // The detail is for logs only; the basket decides P3-11 or P3-11a with its own check.
+          console.warn('[phone] checkout refused as invalid', r.detail, r.lineIndexes ?? []);
+          this.deps.navigate('/basket', { notice: { kind: 'invalid' } });
         }
         return;
       }

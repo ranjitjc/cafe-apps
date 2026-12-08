@@ -265,4 +265,62 @@ describe('SyncClient', () => {
     expect(sockets).toHaveLength(2);
     c.stop();
   });
+
+  it("keeps the snapshot's cafe time zone (build notes §11.1); absent, it stays null", () => {
+    const c = make();
+    c.start();
+    connect(c, snapshot({ timeZone: 'America/New_York' }));
+    expect(c.getState().timeZone).toBe('America/New_York');
+    c.stop();
+    const d = make();
+    d.start();
+    connect(d);
+    expect(d.getState().timeZone).toBeNull();
+    d.stop();
+  });
+
+  it('fetchOrder (P6-28): sends watch_order even when already watching; resolves with the order, or not_found', async () => {
+    const c = make();
+    c.start();
+    connect(c);
+    const access = { orderId: 'order-1', token: 'token-0123456789abcdef' };
+    const p = c.fetchOrder(access);
+    expect(last().sent.at(-1)).toEqual({ type: 'watch_order', access });
+    const made = barista(order42(), 'start_making');
+    last().receive({
+      type: 'order_updated',
+      seq: 2,
+      serverTime: new Date().toISOString(),
+      order: view(made.order),
+      events: [],
+    });
+    await expect(p).resolves.toEqual({ kind: 'order', order: view(made.order) });
+    // Same version again: resolves with what it holds.
+    const again = c.fetchOrder(access);
+    last().receive({
+      type: 'order_updated',
+      seq: 3,
+      serverTime: new Date().toISOString(),
+      order: view(made.order),
+      events: [],
+    });
+    await expect(again).resolves.toMatchObject({ kind: 'order' });
+    const gone = c.fetchOrder(access);
+    last().receive({ type: 'error', code: 'not_allowed', message: 'No access' });
+    await expect(gone).resolves.toEqual({ kind: 'not_found' });
+    c.stop();
+  });
+
+  it('fetchOrder rejects with ConnectionLostError when the socket drops first, and NotConnectedError when offline', async () => {
+    const c = make();
+    c.start();
+    connect(c);
+    const p = c.fetchOrder({ orderId: 'order-1', token: 'token-0123456789abcdef' });
+    last().serverClose(1006);
+    await expect(p).rejects.toBeInstanceOf(ConnectionLostError);
+    await expect(
+      c.fetchOrder({ orderId: 'order-1', token: 'token-0123456789abcdef' }),
+    ).rejects.toBeInstanceOf(NotConnectedError);
+    c.stop();
+  });
 });

@@ -3,8 +3,8 @@
  * screen heading, and the ordering banners P0-1 to P0-6 (one at a time: offline / reconnecting /
  * server unreachable, then closed, then paused; P0-3 replaces P0-2 for customers who saw it).
  */
-import { Banner, ButtonLink, useFormat } from '@kirks/design-system';
-import { phoneCopy, phoneText } from '@kirks/orders';
+import { Banner, ButtonLink, fillTime, useFormat } from '@kirks/design-system';
+import { phoneCopy } from '@kirks/orders';
 import { forwardRef, useEffect, type ReactNode } from 'react';
 import { usePhone, useSyncState, useUi } from '../app/PhoneProvider.tsx';
 import type { SyncState } from '../sync/SyncClient.ts';
@@ -56,21 +56,17 @@ export function ConnectionBannerView({
   const f = useFormat();
   const { lastUpdated } = useSyncState();
   const { client } = usePhone();
-  if (kind === 'reconnecting')
-    return (
-      <Banner key="reconnecting" tone="offline" onPage loading live="status">
-        {phoneCopy['conn.reconnecting']}
-      </Banner>
-    );
-  if (kind === 'unreachable' && !unreachableAsOffline)
-    return (
-      <Banner key="unreachable" tone="offline" onPage live="status">
-        {phoneCopy['conn.server_unreachable']}
-      </Banner>
-    );
+  // One role="status" element whose text changes in place (offline → "Reconnecting…" → …), so
+  // each change is announced once, politely (DS components.md §9 "States: updated").
+  const text =
+    kind === 'reconnecting'
+      ? phoneCopy['conn.reconnecting']
+      : kind === 'unreachable' && !unreachableAsOffline
+        ? phoneCopy['conn.server_unreachable']
+        : fillTime(phoneCopy['conn.offline'], { time: f.time(lastUpdated ?? client.now()) });
   return (
-    <Banner key="offline" tone="offline" onPage live="status">
-      {phoneText('conn.offline', { time: f.time(lastUpdated ?? client.now()) })}
+    <Banner tone="offline" onPage loading={kind === 'reconnecting'} announce="status">
+      {text}
     </Banner>
   );
 }
@@ -104,13 +100,13 @@ export function useOrderingBanner(): ReactNode {
   if (conn) return <ConnectionBannerView kind={conn} />;
   if (closed)
     return (
-      <Banner tone="closed" live="status" id={CLOSED_BANNER_ID}>
-        {phoneText('ordering.closed', { time: f.time(s.ordering!.opensAt) })}
+      <Banner tone="closed" announce="status" id={CLOSED_BANNER_ID}>
+        {fillTime(phoneCopy['ordering.closed'], { time: f.time(s.ordering!.opensAt) })}
       </Banner>
     );
   if (paused)
     return (
-      <Banner tone="paused" live="status">
+      <Banner tone="paused" announce="status">
         {phoneCopy['ordering.paused']}
       </Banner>
     );
@@ -118,7 +114,7 @@ export function useOrderingBanner(): ReactNode {
     return (
       <Banner
         tone="info"
-        live="status"
+        announce="status"
         onDismiss={() => {
           uiStore.set((u) => ({ ...u, resumedBanner: false }));
           document.querySelector<HTMLElement>('main h1')?.focus();

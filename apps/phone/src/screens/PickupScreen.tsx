@@ -106,7 +106,7 @@ export function PickupScreen() {
         }
       >
         {notice ? (
-          <Banner tone="warning" live="off" focusable ref={noticeRef}>
+          <Banner tone="warning" announce="focus" ref={noticeRef}>
             {noticeText(notice, f.time)}
           </Banner>
         ) : null}

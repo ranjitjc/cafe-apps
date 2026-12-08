@@ -11,6 +11,8 @@ import {
   CROISSANT,
   LATTE_OAT,
   at,
+  clock,
+  clockText,
   flushAnnouncements,
   menuWith,
   recordAnnouncements,
@@ -39,9 +41,9 @@ describe('P2 Item options', () => {
     expect(screen.getByRole('link', { name: phoneCopy['common.back.to_menu'] })).toHaveTextContent(
       phoneCopy['common.back'],
     );
-    expect(screen.getByText('£3.40')).toBeInTheDocument();
+    expect(screen.getByText('$3.40')).toBeInTheDocument();
     await user().click(screen.getByRole('radio', { name: /Oat milk/ }));
-    expect(screen.getByText('£3.80')).toBeInTheDocument();
+    expect(screen.getByText('$3.80')).toBeInTheDocument();
     await expectNoAxeViolations(document.body);
   });
 
@@ -60,7 +62,7 @@ describe('P2 Item options', () => {
     expect(inc).toHaveAccessibleDescription(phoneCopy['blocked.qty_max']);
     expect(rec.texts()).toContain(phoneText('item.quantity_announce', { quantity: 10 }));
     await u.click(inc); // does nothing
-    expect(screen.getByText('£25.00')).toBeInTheDocument();
+    expect(screen.getByText('$25.00')).toBeInTheDocument();
   });
 
   it('P2-2 / P2-3: an option goes unavailable while open; the chosen default moves with a message', async () => {
@@ -75,18 +77,21 @@ describe('P2 Item options', () => {
     await flushAnnouncements();
     const moved = phoneText('item.option_moved', {
       'unavailable option': 'Whole milk',
-      'new option': 'Semi-skimmed milk',
+      'new option': '2% milk',
     });
-    expect(h.page.getByText(moved)).toBeInTheDocument();
-    expect(rec.log).toContainEqual({ priority: 'polite', text: moved });
-    expect(screen.getByRole('radio', { name: /Semi-skimmed milk/ })).toBeChecked();
+    // Polite, by its own role="status" banner (DS §9; previews P2-3), never also the region.
+    const banner = h.page.getByText(moved).closest('[data-part="banner"]');
+    expect(banner).toHaveAttribute('role', 'status');
+    expect(banner).not.toHaveAttribute('tabindex');
+    expect(rec.texts()).not.toContain(moved);
+    expect(screen.getByRole('radio', { name: /2% milk/ })).toBeChecked();
     const whole = screen.getByRole('radio', {
       name: phoneText('item.option_unavailable_name', { option: 'Whole milk' }),
     });
     expect(whole).not.toBeChecked();
   });
 
-  it('P2-4: a group with nothing available blocks "Add to basket" with its reason', async () => {
+  it('P2-4: a group with nothing available blocks "Add to cart" with its reason', async () => {
     const h = setup({ path: '/item/latte' });
     await h.connect({
       menu: menuWith((m) => {
@@ -102,7 +107,7 @@ describe('P2 Item options', () => {
     expect(basketLines()).toEqual([]);
   });
 
-  it('P2-7: the menu item goes unavailable while open: message, "Add to basket" blocked, "Back to menu"', async () => {
+  it('P2-7: the menu item goes unavailable while open: message, "Add to cart" blocked, "Back to menu"', async () => {
     const h = setup({ path: '/item/latte' });
     await h.connect();
     const rec = recordAnnouncements();
@@ -113,8 +118,12 @@ describe('P2 Item options', () => {
     );
     await flushAnnouncements();
     const text = phoneText('item.now_unavailable', { 'menu item': 'Latte' });
-    expect(h.page.getByText(text)).toBeInTheDocument();
-    expect(rec.log).toContainEqual({ priority: 'polite', text });
+    // Polite, by its own role="status" banner (DS §9; previews P2-7), never also the region.
+    expect(h.page.getByText(text).closest('[data-part="banner"]')).toHaveAttribute(
+      'role',
+      'status',
+    );
+    expect(rec.texts()).not.toContain(text);
     expect(screen.getByRole('button', { name: phoneCopy['item.add'] })).toHaveAttribute(
       'aria-disabled',
       'true',
@@ -127,7 +136,7 @@ describe('P2 Item options', () => {
     expect(backToMenu[0]).toHaveAttribute('href', '/');
   });
 
-  it('P2-6 edit: "Update item" with the line\'s choices and the edit-mode minimum reason; back to the basket', async () => {
+  it('P2-6 edit: "Update item" with the line\'s choices and the edit-mode minimum reason; back to the cart', async () => {
     seedBasket([LATTE_OAT]);
     const h = setup({ path: '/basket/line-1/edit' });
     await h.connect();
@@ -145,7 +154,14 @@ describe('P2 Item options', () => {
       screen.getByRole('heading', { level: 1, name: phoneCopy['basket.heading'] }),
     ).toBeInTheDocument();
     expect(basketLines()).toEqual([
-      { id: 'line-1', menuItemId: 'latte', optionIds: ['large', 'oat'], quantity: 1 },
+      {
+        id: 'line-1',
+        menuItemId: 'latte',
+        optionIds: ['large', 'oat'],
+        quantity: 1,
+        // What the row showed, for P3-11 if the menu later can't price it.
+        shown: { name: 'Latte', options: ['Large', 'Oat milk'], unitPrice: 430 },
+      },
     ]);
   });
 
@@ -158,21 +174,21 @@ describe('P2 Item options', () => {
   });
 });
 
-describe('P3 Your basket', () => {
+describe('P3 Your cart', () => {
   it('P3-1: items with options in menu order, prices, named "Change" and "Remove", the total', async () => {
     seedBasket([LATTE_OAT, CROISSANT]);
     const h = setup({ path: '/basket' });
     await h.connect();
-    expect(document.title).toBe("Your basket · Kirk's Cafe");
+    expect(document.title).toBe("Your cart · Kirk's Cafe");
     expect(h.page.getByText('2 x Latte')).toBeInTheDocument();
     expect(h.page.getByText('Regular, Oat milk')).toBeInTheDocument();
-    expect(h.page.getByText('£7.60')).toBeInTheDocument();
+    expect(h.page.getByText('$7.60')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Change Latte' })).toHaveAttribute(
       'href',
       '/basket/line-1/edit',
     );
     expect(screen.getByRole('button', { name: 'Remove Almond croissant' })).toBeInTheDocument();
-    expect(h.page.getByText(phoneText('detail.total', { amount: '£10.80' }))).toBeInTheDocument();
+    expect(h.page.getByText(phoneText('detail.total', { amount: '$10.80' }))).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: phoneCopy['common.back.to_menu'] }),
     ).toBeInTheDocument();
@@ -275,9 +291,11 @@ describe('P4 Pickup time', () => {
       .getAllByRole('option')
       .map((o) => o.textContent)
       .filter(Boolean);
-    expect(labels[0]).toBe('10:15');
-    expect(labels[1]).toBe('10:30');
-    expect(labels[labels.length - 1]).toBe('16:30');
+    // 12-hour en-US, U+202F before AM/PM, no leading zero (contract §3, rev 5).
+    expect(labels[0]).toBe(clock('10:15'));
+    expect(labels[0]).toBe('10:15\u202FAM');
+    expect(labels[1]).toBe(clock('10:30'));
+    expect(labels[labels.length - 1]).toBe('4:30\u202FPM');
     await u.click(screen.getByRole('button', { name: phoneCopy['pickup.continue'] }));
     await h.tick(50);
     expect(select).toHaveAccessibleDescription(phoneCopy['pickup.choose']);
@@ -287,7 +305,9 @@ describe('P4 Pickup time', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: phoneCopy['pay.heading'] }),
     ).toBeInTheDocument();
-    expect(h.page.getByText(phoneText('detail.pickup_at', { time: '11:00' }))).toBeInTheDocument();
+    expect(h.container).toHaveTextContent(
+      phoneText('detail.pickup_at', { time: clockText('11:00') }),
+    );
   });
 
   it('P4-4: no later times left: "Later today" blocked with its reason', async () => {
@@ -307,7 +327,7 @@ describe('P4 Pickup time', () => {
     await h.connect();
     const select = screen.getByRole('combobox', { name: phoneCopy['pickup.time_label'] });
     expect(select).toHaveAccessibleDescription(
-      phoneText('pickup.no_longer_valid', { time: '10:05' }),
+      phoneText('pickup.no_longer_valid', { time: clock('10:05') }),
     );
     expect(select).toHaveValue('');
   });
@@ -316,8 +336,10 @@ describe('P4 Pickup time', () => {
     seedBasket([CROISSANT]);
     const h = setup({ path: '/pickup' });
     await h.connect({ ordering: orderingState(new Date(at('16:45')), testConfig, false) });
-    const closed = phoneText('ordering.closed', { time: '07:30' });
-    expect(h.page.getByText(closed)).toBeInTheDocument();
+    const closed = phoneText('ordering.closed', { time: clock('07:30') });
+    expect(h.container).toHaveTextContent(
+      phoneText('ordering.closed', { time: clockText('07:30') }),
+    );
     const later = screen.getByRole('radio', { name: phoneCopy['detail.later_today'] });
     expect(later).toHaveAccessibleDescription(closed);
     expect(screen.getByRole('radio', { name: phoneCopy['detail.asap'] })).toBeChecked();

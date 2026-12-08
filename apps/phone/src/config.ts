@@ -3,20 +3,15 @@
  *  - Sync URL: VITE_SYNC_URL from the root .env (build notes §9.2). When it points at localhost but
  *    the page was opened on another host (a phone on the local network), the page's host is used
  *    instead, so `pnpm --filter @kirks/phone dev:lan` works without editing .env.
- *  - Cafe time zone: CAFE_TIME_ZONE from the same root .env the server reads (vite.config.ts exposes
- *    only that one non-VITE variable). Times are shown in the cafe's zone (A8).
+ *  - Cafe time zone: the server's snapshot `timeZone` (build notes §11.1) once it arrives; until
+ *    then CAFE_TIME_ZONE from the same root .env the server reads (vite.config.ts exposes only
+ *    that one non-VITE variable). Times are shown in the cafe's zone, 12-hour en-US (A8).
  *  - Dev panel: only when the page was loaded with `?dev` in the URL (never stored).
  */
-import { defaultConfig, SYNC_PATH } from '@kirks/orders';
+import { defaultConfig, isTimeZone, SYNC_PATH } from '@kirks/orders';
 
 export function isValidTimeZone(tz: string | undefined): tz is string {
-  if (!tz) return false;
-  try {
-    new Intl.DateTimeFormat('en-GB', { timeZone: tz });
-    return true;
-  } catch {
-    return false;
-  }
+  return !!tz && isTimeZone(tz);
 }
 
 export function resolveTimeZone(raw: string | undefined): string {
