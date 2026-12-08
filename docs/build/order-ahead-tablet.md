@@ -53,13 +53,13 @@ Open `http://localhost:5174/`, tap **Show orders**. Add `?dev` for the dev panel
 | --- | --- |
 | `App.tsx` | Providers (design system with `toastPlacement="end"`, router), T0, routes. The T0 tap calls `sound.unlock()`, `screen.enter()` and `conn.start()`; a reload on any route starts on T0 and then goes to T1. |
 | `app/services.ts` | Long-lived services (connection, alerts, actions, holds, sound, screen) and hooks; `usePageTitle` (§4.5). |
-| `app/format.ts` | Empty (`export {}`). The US money and clock defaults are now in `@kirks/orders`, so the old workaround is gone. Kept only until deletion is approved. |
+| `app/format.ts` | Deleted (phase 5 follow-up). The US money and clock defaults are in `@kirks/orders`. |
 | `app/navigation.ts`, `app/focus.ts`, `app/session.ts` | Paths and links (keeps `?dev`), focus helpers, the session-only Later today state (TA8). |
 | `sync/connection.ts` | `TabletConnection`: hello, snapshot, version-checked updates, requests with `requestId` and a reply timeout, ping/pong, reconnect backoff, phases `loading` / `first_load_offline` / `online` / `offline` / `refreshing`, the 2-minute paused line by the tablet's own count, back-online wording from the fetched pause state, clock offset. |
 | `actions/actions.ts` | `ActionsController`: every barista, acknowledge and menu request; in-progress state; refusals and failures via `baristaRefusalLines()` (card or page level, cleared on the next action, never on a timer); "Try again" repeats the same `requestId`; re-check before another tap when the result is unknown; OC-34 settling from the reconnect snapshot. |
 | `alerts/alerts.ts` | Cues through the shared cue helper (`syncCues`, `touchOrder`, `loadCueRecord`, `saveCueRecord`), arrival and change sounds, the 60-second reminder, polite announcements. |
 | `board/stable.ts` | "Nothing moves under a finger": touched, pending and Undo-counting orders keep their slot while others re-sort. |
-| `components/` | `TabletOrderCard` (DS `OrderCard` + `BaristaActions`), `Banners` (connection banner, sound-off notice, page-level message, inline order message), `SubPage.tsx` (no longer used; kept until deletion is approved). |
+| `components/` | `TabletOrderCard` (DS `OrderCard` + `BaristaActions`), `Banners` (connection banner, sound-off notice, page-level message, inline order message), `SubPage.tsx` was deleted in the phase 5 follow-up; the tablet uses the shared page header. |
 | `screens/` | `OrderList` (T1), `OrderDetail` (T2), `MarkUnavailableOrderDialog` (T3), `FinishedToday` (T4), `MenuScreen` (T5), `MarkUnavailableMenuDialog` (T6), `affected.ts` (T3/T6 preview, TA6). |
 | `device/sound.ts` | Sounds A and B from patterns.md §12.1 (Web Audio), with the no-overlap queue. |
 | `device/screen.ts` | Full screen and screen wake lock with fallbacks. |
@@ -219,7 +219,7 @@ Production build in headless Chromium (browser time zone Europe/London, cafe zon
 | DS-T2-cue | Cue tag position in T2 | Design Systems | **Resolved** (0.6.6): first in the main column, filled from the order's current cue, nothing when none; the attention edge and fill follow the cue level. The `TODO` marker is removed. |
 | Q1 (time zone) | Zone from `.env` | Chief of Staff | **Resolved**: read from the snapshot's `timeZone`. |
 | New-1 | `mark_unavailable` with `fromOrder` on an order that is already canceled or picked up gets `refusal: invalid` ("unknown order") from the shared machine (it only searches open orders), while the build notes (`order-ahead.md` §4) expect `conflict`. | Chief of Staff (shared `@kirks/orders` `markUnavailable`) | Tablet reads `invalid` plus an order that is canceled or picked up as a conflict (`actions.ts`, test in `screens.test.tsx`), so T3-6 works now. If the shared machine returns `conflict`, the tablet code is simply not reached. |
-| New-2 | `app/format.ts` and `components/SubPage.tsx` are unused. | Chief of Staff | Left in place; delete when approved. |
+| New-2 | `app/format.ts` and `components/SubPage.tsx` are unused. | Chief of Staff | Deleted (approved, phase 5 follow-up). |
 
 ### 8.2 Mismatches with the designs
 
@@ -230,7 +230,7 @@ None known after the stage B comparison with the previews, except M7: frame T1-5
 | # | Question | Owner | Default used |
 | --- | --- | --- | --- |
 | Q3 | `packages/orders/src/strings.test.ts` checks the §4.5 title rows against the tablet flow, which must be committed. | UX / Chief of Staff | Checked in this tree. |
-| Q5 | Delete `app/format.ts` and `components/SubPage.tsx`? | Chief of Staff | Kept. |
+| Q5 | Delete `app/format.ts` and `components/SubPage.tsx`? | Chief of Staff | Approved and deleted. |
 | Q6 | Fix `markUnavailable` to answer `conflict` for a canceled or picked-up order (New-1)? | Chief of Staff | Tablet workaround. |
 
 ### 8.4 Other notes for QA

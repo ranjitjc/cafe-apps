@@ -67,7 +67,6 @@ export type Iso = string;
 export type Cents = number;
 
 /** @deprecated Use `Cents` (the cafe's currency is US dollars, A9). Kept so the apps still compile until stage B renames it. */
-export type Pence = Cents;
 
 export interface ChosenOption {
   optionId: string;

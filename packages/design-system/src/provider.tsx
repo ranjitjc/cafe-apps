@@ -15,10 +15,6 @@ const FormatContext = createContext<FormatContextValue | null>(null);
 export interface DesignSystemProviderProps {
   /** IANA time zone of the cafe, from the server config. */
   timeZone: string;
-  /** @deprecated Leave unset: both apps format in `en-US` (contract A8 and A9, revision 5). */
-  locale?: string;
-  /** @deprecated Leave unset: times are always 12-hour (contract A8 note, revision 5). */
-  hour12?: boolean;
   currency?: string;
   /** The phone has an assertive live region for urgent announcements (components.md §12). */
   assertive?: boolean;
@@ -30,8 +26,6 @@ export interface DesignSystemProviderProps {
 /** Wrap each app once: formatting, the app's live regions and the toast region. */
 export function DesignSystemProvider({
   timeZone,
-  locale,
-  hour12,
   currency,
   assertive = false,
   toastPlacement = 'center',
@@ -39,16 +33,10 @@ export function DesignSystemProvider({
 }: DesignSystemProviderProps) {
   const value = useMemo<FormatContextValue>(
     () => ({
-      time: (iso) =>
-        formatTime(iso, {
-          timeZone,
-          ...(locale ? { locale } : {}),
-          ...(hour12 === undefined ? {} : { hour12 }),
-        }),
-      money: (cents) =>
-        formatMoney(cents, { ...(currency ? { currency } : {}), ...(locale ? { locale } : {}) }),
+      time: (iso) => formatTime(iso, { timeZone }),
+      money: (cents) => formatMoney(cents, currency ? { currency } : {}),
     }),
-    [timeZone, locale, hour12, currency],
+    [timeZone, currency],
   );
   return (
     <FormatContext.Provider value={value}>

@@ -37,15 +37,15 @@ describe('Banner (components.md §9)', () => {
     expect(onDismiss).toHaveBeenCalled();
   });
 
-  it('per-item notices have no role; focusable refusal banners take tabindex -1 and show a ring', () => {
+  it('per-item notices have no role; focused refusal banners take tabindex -1 and show a ring', () => {
     const { container, rerender } = render(
-      <Banner tone="warning" live="off">
+      <Banner tone="warning" announce="off">
         Notice
       </Banner>,
     );
     expect(container.firstElementChild).not.toHaveAttribute('role');
     rerender(
-      <Banner tone="warning" focusable>
+      <Banner tone="warning" announce="focus">
         Refused
       </Banner>,
     );
@@ -106,40 +106,12 @@ describe('Banner (components.md §9)', () => {
       expect(attrs(container.firstElementChild!)).toMatchObject({ role: null, tabindex: null });
     });
 
-    it('deprecated `focusable` with an alert still has no role (focused wins, never both)', () => {
-      const { container, rerender } = render(
-        <Banner tone="error" live="alert" focusable>
-          Refused
-        </Banner>,
-      );
-      const b = container.firstElementChild!;
-      expect(b).not.toHaveAttribute('role');
-      expect(b).not.toHaveAttribute('aria-live');
-      expect(b).toHaveAttribute('tabindex', '-1');
-      // Error tone defaults to alert; focusable still drops it.
-      rerender(
-        <Banner tone="error" focusable>
-          Refused
-        </Banner>,
-      );
-      expect(container.firstElementChild).not.toHaveAttribute('role');
-      // `announce` decides over the deprecated props.
-      rerender(
-        <Banner tone="error" announce="alert" focusable>
-          Refused
-        </Banner>,
-      );
-      expect(container.firstElementChild).toHaveAttribute('role', 'alert');
-      expect(container.firstElementChild).not.toHaveAttribute('tabindex');
-    });
-
-    it('bannerAnnounceMode: defaults by tone, then the deprecated props', () => {
+    it('bannerAnnounceMode: defaults by tone; `announce` decides', () => {
       expect(bannerAnnounceMode('error', {})).toBe('alert');
       expect(bannerAnnounceMode('warning', {})).toBe('alert');
       expect(bannerAnnounceMode('info', {})).toBe('status');
-      expect(bannerAnnounceMode('info', { live: 'off' })).toBe('off');
-      expect(bannerAnnounceMode('info', { live: 'status', focusable: true })).toBe('focus');
-      expect(bannerAnnounceMode('info', { announce: 'off', focusable: true })).toBe('off');
+      expect(bannerAnnounceMode('error', { announce: 'focus' })).toBe('focus');
+      expect(bannerAnnounceMode('info', { announce: 'off' })).toBe('off');
     });
 
     it('a focused banner has no axe violations', async () => {

@@ -76,13 +76,6 @@ export interface BannerProps {
    * Default: `alert` for the error and warning tones, `status` for the rest.
    */
   announce?: BannerAnnounce;
-  /** @deprecated Use `announce`. Ignored when `announce` or `focusable` is set. */
-  live?: 'status' | 'alert' | 'off';
-  /**
-   * @deprecated Use `announce="focus"`. Same as `announce="focus"` (whatever `live` says: a
-   * focused banner never has a live role).
-   */
-  focusable?: boolean;
   /** Inline loading indicator (offline banner while "Reconnecting…"). */
   loading?: boolean;
   /** Offline banner placed on --color-bg-page: decorative subtle edges on the other sides. */
@@ -99,11 +92,9 @@ const defaultAnnounce = (tone: BannerTone): BannerAnnounce =>
 /** The one mode a banner is announced in (focused and live are mutually exclusive). */
 export function bannerAnnounceMode(
   tone: BannerTone,
-  props: Pick<BannerProps, 'announce' | 'live' | 'focusable'>,
+  props: Pick<BannerProps, 'announce'>,
 ): BannerAnnounce {
-  if (props.announce) return props.announce;
-  if (props.focusable) return 'focus';
-  return props.live ?? defaultAnnounce(tone);
+  return props.announce ?? defaultAnnounce(tone);
 }
 
 export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
@@ -115,8 +106,6 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
     actions,
     onDismiss,
     announce,
-    live,
-    focusable,
     loading,
     onPage,
     id,
@@ -125,7 +114,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
   ref,
 ) {
   const t = toneClasses[tone];
-  const mode = bannerAnnounceMode(tone, { announce, live, focusable });
+  const mode = bannerAnnounceMode(tone, { announce });
   const role = mode === 'alert' || mode === 'status' ? mode : undefined;
   const focused = mode === 'focus';
   return (

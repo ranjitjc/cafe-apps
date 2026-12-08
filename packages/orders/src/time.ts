@@ -97,25 +97,11 @@ export const TIME_SPACE = '\u202F';
  * "7:30 AM", "12:15 PM", "2:30 PM". No leading zero, two-digit minutes, U+202F (`TIME_SPACE`)
  * before capital "AM"/"PM". Never 24-hour, whatever the device setting.
  *
- * `locale` and `hour12` exist only for the transition: no app should pass them (both apps use
- * the default). Internal 24-hour parsing (`zonedParts`, `atClockTime`) never reaches the screen.
+ * Internal 24-hour parsing (`zonedParts`, `atClockTime`) never reaches the screen.
  */
-export function formatTime(
-  iso: Iso | Date | number,
-  opts: {
-    timeZone: string;
-    /** @deprecated Leave unset: `en-US` decides (contract A8 note, revision 5). */
-    locale?: string;
-    /** @deprecated Leave unset: times are always 12-hour. */
-    hour12?: boolean;
-  },
-): string {
+export function formatTime(iso: Iso | Date | number, opts: { timeZone: string }): string {
   const d = typeof iso === 'string' ? new Date(iso) : new Date(iso);
-  const parts = timeFormatter(
-    opts.timeZone,
-    opts.locale ?? 'en-US',
-    opts.hour12 ?? true,
-  ).formatToParts(d);
+  const parts = timeFormatter(opts.timeZone).formatToParts(d);
   // Engines differ: some ICU builds give U+202F before "AM"/"PM", others (current Node and
   // Chrome) a plain space. Always use U+202F, so the time is one unit everywhere.
   return parts
@@ -129,12 +115,16 @@ export function formatTime(
 
 const timeFormatters = new Map<string, Intl.DateTimeFormat>();
 
-function timeFormatter(timeZone: string, locale: string, hour12: boolean): Intl.DateTimeFormat {
-  const key = `${timeZone}|${locale}|${hour12}`;
-  let f = timeFormatters.get(key);
+function timeFormatter(timeZone: string): Intl.DateTimeFormat {
+  let f = timeFormatters.get(timeZone);
   if (!f) {
-    f = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit', timeZone, hour12 });
-    timeFormatters.set(key, f);
+    f = new Intl.DateTimeFormat('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      timeZone,
+      hour12: true,
+    });
+    timeFormatters.set(timeZone, f);
   }
   return f;
 }
