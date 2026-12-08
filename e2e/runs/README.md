@@ -1,0 +1,10 @@
+# End-to-end run history
+
+One line per `pnpm test:e2e` run, newest first. Each folder holds `summary.md`, `results.json`, `results.xml` and `report/index.html` (the Playwright HTML report). Written by `e2e/run.ts`; see `docs/build/order-ahead.md` section 12.5.
+
+| Date | Commit | Result | Passed | Failed | Flaky | Skipped | Duration | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-07 23:33 | 9de5ff3 | passed | 19 | 0 | 0 | 0 | 35.3 s | [2026-12-07_2333_9de5ff3-2](2026-12-07_2333_9de5ff3-2/summary.md) |
+| 2026-12-07 23:33 | 9de5ff3 | passed | 19 | 0 | 0 | 0 | 36.3 s | [2026-12-07_2333_9de5ff3](2026-12-07_2333_9de5ff3/summary.md) |
+| 2026-12-07 23:32 | 9de5ff3 | passed | 19 | 0 | 0 | 0 | 36.7 s | [2026-12-07_2332_9de5ff3](2026-12-07_2332_9de5ff3/summary.md) |
+| 2026-12-07 23:30 | 9ee457c (dirty) | passed | 19 | 0 | 0 | 0 | 37.2 s | [2026-12-07_2330_9ee457c](2026-12-07_2330_9ee457c/summary.md) |
