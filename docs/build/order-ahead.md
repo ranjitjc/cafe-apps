@@ -722,3 +722,24 @@ No fixed sleeps: every wait is an assertion on visible state. The only real-time
 | `pnpm tokens:check` | in sync |
 | `pnpm lint` | ESLint 0 errors, 19 warnings (all `react-refresh/only-export-components` in `apps/phone/src`, not touched in step 4); Prettier clean |
 | `pnpm test:e2e` | **19 passed in each of 3 runs in a row** (36.3 s, 34.5 s, 36.3 s; wall time about 35 to 37 s with the app builds), no retries, no flaky marks |
+
+### 12.5 Phase 5 follow-up: cleanup, flaky phone test, versioned e2e runs
+
+**Deletions (approved).** `apps/tablet/src/components/SubPage.tsx`, the empty `apps/tablet/src/app/format.ts`, and the deprecated compatibility names: `Pence`, the `locale` and `hour12` options of `formatTime` and `DesignSystemProvider`, and the `Banner` props `live` and `focusable` (use `announce`). A repo search (apps, packages, e2e, tests, docs) found no remaining use first. `formatMoney`'s own `locale` option stays (it was not on the list). The tablet's invalid-as-conflict workaround in `actions.ts` stays.
+
+**The flaky phone test.** Cause: the phone test harness runs fake timers with `shouldAdvanceTime: true`, so the fake clock also follows real time, and it gave the sync client a reconnect jitter of 0, so every retry was due at once. "P0-6 server unreachable" (and "P5-10 / P5-11" in `pay.test.tsx`) assert the banner right after the third failed reconnect. On a busy machine a few real milliseconds passed between the last `drop()` and the assertion, the zero-delay retry fired, the status went back to "reconnecting" and the banner said "Reconnecting…" instead of the server message. Reproduced with 10 busy-loop processes running (about 1 run in 3 failed). Fix: the harness `setup()` takes `random` (default unchanged, 0); those two tests pass `() => 1`, so after three failures the next retry is 10 s away. The tests still check exactly the same thing: three failed reconnects with a network show the server message.
+
+**Run history.** `pnpm test:e2e` (`e2e/run.ts`) runs the whole suite into a new folder, `pnpm test:e2e -g "C4"` runs part of it (marked "partial" in the index), `pnpm test:e2e:latest` prints the newest run's summary (the first row of the index).
+
+| Topic | Rule |
+| --- | --- |
+| Folder name | `e2e/runs/<YYYY-MM-DD>_<HHMM>_<short-git-sha>/`, in the local time of the machine that ran it. If the name is taken (same minute and commit) a counter is added: `..._<sha>-2`, `-3`. The folder is created without overwrite; a run never touches or deletes another run's folder. |
+| In each folder, committed | `summary.md` (counts, duration, commit and whether the working tree was clean, Node, Playwright and Chromium versions, and every test with its contract rows and result); `results.json` (Playwright JSON); `results.xml` (JUnit); `report/index.html` (the Playwright HTML report). |
+| Size limit | The committed report (everything in `report/` except `data/`) is about 0.6 MB for a passing run. If it is over 2 MB, the script writes a `.gitignore` containing `*` inside `report/`, says so in `summary.md`, and the report stays local. |
+| Not committed (`.gitignore`) | `e2e/runs/*/artifacts/` and `e2e/runs/*/report/data/`: traces, videos and screenshots, which exist only for failed tests (`trace: retain-on-failure`, `screenshot: only-on-failure`). Open a failed run's report locally with `pnpm exec playwright show-report e2e/runs/<folder>/report`. |
+| Index | `e2e/runs/README.md`: one row per run, newest first: date, commit (`(dirty)` if the working tree had uncommitted changes outside `e2e/runs`), result, passed, failed, flaky, skipped, duration, link to the run's `summary.md`. The script adds the new row on top and never rewrites older rows. |
+| Exit code | `pnpm test:e2e` exits non-zero if any test failed (or Playwright could not run), and still records the run: a run with no results says so in `summary.md` and shows `-` in the index. |
+| Adding a run | `pnpm test:e2e`, then `git add e2e/runs/README.md e2e/runs/<new folder>` and commit. Runs on a clean tree after the code was committed are the useful ones: the commit in the name is then the code that ran. |
+| Other output | A plain `pnpm exec playwright test --config e2e/playwright.config.ts` (no run folder) still writes to the old, ignored `e2e/test-results/`. |
+
+First recorded runs: see `e2e/runs/README.md`.
