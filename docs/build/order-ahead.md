@@ -742,4 +742,6 @@ No fixed sleeps: every wait is an assertion on visible state. The only real-time
 | Adding a run | `pnpm test:e2e`, then `git add e2e/runs/README.md e2e/runs/<new folder>` and commit. Runs on a clean tree after the code was committed are the useful ones: the commit in the name is then the code that ran. |
 | Other output | A plain `pnpm exec playwright test --config e2e/playwright.config.ts` (no run folder) still writes to the old, ignored `e2e/test-results/`. |
 
-First recorded runs: see `e2e/runs/README.md`.
+First recorded runs (see `e2e/runs/README.md`): three clean-tree runs on commit `9de5ff3` (19 passed each, 35 to 37 s), plus one earlier trial run on `9ee457c` made while the run script was being written (tree not clean, also 19 passed).
+
+**Test counts after this change.** `pnpm typecheck` pass; `pnpm test` **1101 passed** (`@kirks/orders` 556, `@kirks/server` 91, `@kirks/design-system` 192 (one test of the removed `focusable` alias was removed with it), phone 159, tablet 103); `pnpm build` pass; `pnpm tokens:check` in sync; `pnpm lint` 0 errors, 19 warnings (the known `react-refresh` ones in the phone app), Prettier clean; phone suite run 10 times in a row with 10 busy processes running: 10 of 10 passed (before the fix about 1 in 3 failed under the same load).
