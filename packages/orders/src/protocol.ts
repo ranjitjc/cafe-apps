@@ -41,18 +41,42 @@ const checkoutKey = z.string().min(MIN_CHECKOUT_KEY_LENGTH).max(100);
 
 /**
  * Host-name suffixes of the browsers' push services (Web Push, RFC 8030). A push endpoint host
- * must equal one of these or be a sub-domain of one (`fcm.googleapis.com.evil.example` is not).
- * `PUSH_ALLOWED_HOST_SUFFIXES` (server) adds more.
- *  - Chrome, Edge, Opera, Samsung Internet and other Chromium browsers on Android and desktop:
- *    Firebase Cloud Messaging, `fcm.googleapis.com`.
- *  - Firefox: Mozilla autopush, `updates.push.services.mozilla.com` (and `push.services.mozilla.com`).
- *  - Safari and Home Screen web apps on iOS and macOS: `web.push.apple.com`.
- *  - Edge on Windows (when it uses Windows push): `notify.windows.com`.
+ * must equal one of these or be a sub-domain of one, whole labels only (`fcm.googleapis.com.evil.example`
+ * and `notfcm.googleapis.com` are not). `PUSH_ALLOWED_HOST_SUFFIXES` (server) adds more. Checked
+ * 2026-12-09 (docs/build/order-ahead.md section 9.8). Browsers treat endpoints as opaque, so a
+ * browser can move to another host: if notifications stop for one browser, look at its endpoint.
+ *  - `fcm.googleapis.com`: Chrome, Edge (Chromium builds that use Google's service), Opera, Brave,
+ *    Samsung Internet and other Chromium browsers, on Android and desktop (Firebase Cloud
+ *    Messaging; stable-channel endpoints look like `https://fcm.googleapis.com/fcm/send/...`).
+ *    Sources: Chromium's `push_messaging_constants.cc` (kPushMessagingGcmEndpoint-style constants,
+ *    seen in an old branch on chromium.googlesource.com), and Pushpad's "What are the browser push
+ *    services?" (https://pushpad.xyz/blog/what-are-the-browser-push-services). No MDN page names a host.
+ *  - `jmt17.google.com`: Chromium on every channel except Stable (Beta, Dev, Canary, unbranded
+ *    builds). NOT confirmed against Chromium's current source (not reachable from here); taken from
+ *    third-party reports that quote `push_messaging_constants.cc`
+ *    (https://github.com/WeGotWorkspace/WeGotWorkspace/issues/1891). A Google host, so allowed by name.
+ *  - `push.services.mozilla.com`: Firefox, Mozilla autopush. The production endpoint is
+ *    `https://updates.push.services.mozilla.com/wpush/...` (a sub-domain of this entry).
+ *    Source: Mozilla autopush documentation (https://autopush.readthedocs.io/) and Mozilla's VAPID
+ *    blog post (https://blog.mozilla.org/services/2016/08/23/sending-vapid-identified-webpush-notifications-via-mozillas-push-service/).
+ *    Mozilla's stage and dev hosts (`mozaws.net`) are not production and are not listed.
+ *  - `push.apple.com`: Safari on macOS 13+ and iOS/iPadOS 16.4+ Home Screen web apps. Endpoints
+ *    are on `web.push.apple.com`. Apple's own guidance is to allow every sub-domain of push.apple.com:
+ *    https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers
+ *    and https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/ ("*.push.apple.com").
+ *    The exact `web.push.apple.com` name is from third-party sources, not Apple's pages.
+ *  - `notify.windows.com`: Windows Push Notification Services. Microsoft says a WNS channel must
+ *    be on this domain and the sub-domain changes
+ *    (https://learn.microsoft.com/en-us/windows/apps/develop/notifications/push-notifications/wns-overview).
+ *    That Edge uses WNS for web push is from third-party reports (one reported endpoint host:
+ *    `wns2-par02p.notify.windows.com`), not a Microsoft page; Edge on Chromium may use
+ *    fcm.googleapis.com instead.
  */
 export const KNOWN_PUSH_HOST_SUFFIXES: readonly string[] = [
   'fcm.googleapis.com',
+  'jmt17.google.com',
   'push.services.mozilla.com',
-  'web.push.apple.com',
+  'push.apple.com',
   'notify.windows.com',
 ];
 

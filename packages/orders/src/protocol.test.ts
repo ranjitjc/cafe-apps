@@ -255,8 +255,11 @@ describe('sync protocol schemas', () => {
   it('allows push endpoints only on a known push service host, or a suffix the server adds (review 1 issue 13)', () => {
     for (const ok of [
       'https://fcm.googleapis.com/fcm/send/abc:def',
+      'https://fcm.googleapis.com/wp/abc',
+      'https://jmt17.google.com/fcm/send/abc',
       'https://updates.push.services.mozilla.com/wpush/v2/abc',
       'https://web.push.apple.com/QGxyz',
+      'https://push.apple.com/x',
       'https://wns2-par02p.notify.windows.com/w/?token=abc',
       'https://FCM.googleapis.com./fcm/send/abc',
     ])
@@ -266,6 +269,13 @@ describe('sync protocol schemas', () => {
       'https://evilfcm.googleapis.com.example/x',
       'https://notfcm.googleapis.com/x',
       'https://googleapis.com/x',
+      'https://google.com/fcm/send/abc',
+      'https://www.google.com/fcm/send/abc',
+      'https://jmt17.google.com.evil.example/x',
+      'https://notpush.apple.com.evil.example/x',
+      'https://evilpush.apple.com/x',
+      'https://evilnotify.windows.com/x',
+      'https://updates.evilpush.services.mozilla.com.example/x',
       'https://evil.example/https://fcm.googleapis.com/x',
       'https://fcm.googleapis.com@evil.example/x',
       'https://push.example.com/send/abc',
