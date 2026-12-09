@@ -68,7 +68,7 @@ function GroupFrame({
 }) {
   return (
     <fieldset
-      className={`flex flex-col gap-target-gap ${className}`}
+      className={`flex min-w-0 flex-col gap-target-gap ${className}`}
       aria-describedby={
         [hint ? hintId : '', error ? errorId : ''].filter(Boolean).join(' ') || undefined
       }
@@ -169,7 +169,7 @@ function OptionRow({
       />
       {indicator}
       <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2 py-2">
-        <span id={`${inputId}-label`} className="text-body">
+        <span id={`${inputId}-label`} className="min-w-0 text-body wrap-anywhere">
           {option.label}
         </span>
         {option.unavailable ? <ItemStateTag state="unavailable" /> : null}
@@ -182,7 +182,7 @@ function OptionRow({
       {option.secondary ? (
         <span
           id={secondaryId}
-          className={`text-body font-numeric ${disabled ? 'text-text-disabled' : 'text-text-muted'}`}
+          className={`shrink-0 text-body font-numeric ${disabled ? 'text-text-disabled' : 'text-text-muted'}`}
         >
           {option.secondary}
         </span>

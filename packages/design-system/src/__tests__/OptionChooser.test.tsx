@@ -161,6 +161,17 @@ describe('Option chooser (components.md §3)', () => {
     expect(onChange).toHaveBeenCalledWith('b');
   });
 
+  it('wraps inside the column (text at 200%, 320 px): the group may shrink, the label breaks, the price stays whole', () => {
+    render(<Milk />);
+    const group = screen.getByRole('group', { name: 'Milk' });
+    expect(group.className).toContain('min-w-0');
+    const row = screen.getByText('Oat milk').closest('[data-part="option-row"]')!;
+    expect(row.className).toContain('w-full');
+    expect(screen.getByText('Oat milk').className).toContain('min-w-0');
+    expect(screen.getByText('Oat milk').className).toContain('wrap-anywhere');
+    expect(row.querySelector('[id$="-secondary"]')!.className).toContain('shrink-0');
+  });
+
   it('has no axe violations', async () => {
     const { container } = render(
       <div>

@@ -88,15 +88,22 @@ export function useToday(): string {
   return businessDay(now, timeZone);
 }
 
-export function useSavedOrders(): SavedOrder[] {
+/**
+ * Saved orders for the cafe's day. Before the first snapshot the cafe's day is not known (the
+ * phone's own clock may be a day off), so with `keepBeforeSnapshot` every saved order is kept and
+ * "not found" is never concluded from a day comparison (phone flow P6-0b, contract §5.5).
+ */
+export function useSavedOrders({ keepBeforeSnapshot = false } = {}): SavedOrder[] {
   const day = useToday();
+  const { loaded } = useSyncState();
+  const keepAll = keepBeforeSnapshot && !loaded;
   const raw = useSyncExternalStore(
     (l) => subscribeKey(KEYS.orders, l),
     () => localStorage.getItem(KEYS.orders),
     () => null,
   );
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  return useMemo(() => savedOrdersFor(day), [raw, day]);
+  return useMemo(() => (keepAll ? readSavedOrders() : savedOrdersFor(day)), [raw, day, keepAll]);
 }
 
 export function useBasket(): [BasketLine[], (lines: BasketLine[]) => void] {

@@ -94,7 +94,7 @@ export function OrderScreen() {
   const announce = useAnnounce();
   const link = useLink();
   const location = useLocation();
-  const saved = useSavedOrders();
+  const saved = useSavedOrders({ keepBeforeSnapshot: true });
   const access = saved.find((o) => o.orderId === orderId);
   const order = s.orders[orderId];
   const session = useStore(sessions.store)[orderId];

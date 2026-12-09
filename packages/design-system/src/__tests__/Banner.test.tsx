@@ -141,6 +141,48 @@ describe('Banner (components.md §9)', () => {
     expect(b.querySelector('[data-part="spinner"]')).toBeTruthy();
   });
 
+  it('wraps: the box can wrap, the message group comes first and "Close" is a separate item after it (text at 200%, 320 px)', () => {
+    render(
+      <Banner tone="info" onDismiss={() => {}}>
+        This order is saved on this phone. Open cafe.example again to find it.
+      </Banner>,
+    );
+    const box = screen.getByText(/saved on this phone/).closest('[data-part="banner"]')!;
+    expect(box.className).toContain('flex-wrap');
+    const [group, close] = Array.from(box.children);
+    // The message group claims the full row when "Close" does not fit beside it, so "Close" drops
+    // under the message at the inline start; it keeps its own full-size button.
+    expect(group!.className).toContain('row-leading');
+    expect(group).toHaveTextContent('saved on this phone');
+    expect(close).toBe(screen.getByRole('button', { name: 'Close message' }));
+    expect(close!.className).toContain('min-h-control-height');
+    expect(close!.className).toContain('min-w-target-min');
+    expect(screen.getByRole('button', { name: 'Close message' })).toHaveTextContent('Close');
+  });
+
+  it('long words wrap inside the message (a host name never widens the banner)', () => {
+    render(<Banner tone="info">Open 127.0.0.1:49327 again</Banner>);
+    const column = screen.getByText(/127\.0\.0\.1/).parentElement!;
+    expect(column.className).toContain('wrap-anywhere');
+    expect(column.className).toContain('min-w-0');
+  });
+
+  it('keeps its announcement mode when it wraps (focus: no role; status: role)', () => {
+    const { rerender } = render(
+      <Banner tone="info" announce="focus" onDismiss={() => {}}>
+        Message
+      </Banner>,
+    );
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(document.querySelector('[data-part="banner"]')).toHaveAttribute('tabindex', '-1');
+    rerender(
+      <Banner tone="info" announce="status" onDismiss={() => {}}>
+        Message
+      </Banner>,
+    );
+    expect(screen.getByRole('status')).toBeInTheDocument();
+  });
+
   it('has no axe violations', async () => {
     const { container } = render(
       <div>

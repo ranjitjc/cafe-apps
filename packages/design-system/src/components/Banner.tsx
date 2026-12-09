@@ -127,7 +127,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
       data-tone={tone}
       data-announce={mode}
       className={[
-        'flex items-start gap-3 rounded-md border-s-accent p-4 text-body text-text enter-base',
+        'flex flex-wrap items-start gap-3 rounded-md border-s-accent p-4 text-body text-text enter-base',
         t.box,
         onPage && tone === 'offline'
           ? 'border-y-base border-e-base border-y-border-subtle border-e-border-subtle'
@@ -136,15 +136,19 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
         className,
       ].join(' ')}
     >
-      <Icon name={t.name} className={`size-icon-size icon-body-first-line ${t.icon}`} />
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
-        {title ? <p className="text-label font-bold">{title}</p> : null}
-        <div className="flex flex-col gap-1">{children}</div>
-        {lines.map((line, i) => (
-          <div key={i}>{line}</div>
-        ))}
-        {loading ? <Spinner className="text-neutral-strong" /> : null}
-        {actions ? <div className="flex flex-wrap gap-target-gap">{actions}</div> : null}
+      {/* The message group takes the whole row when "Close" doesn't fit beside it, so the button
+          wraps under the message at the inline start (components.md §9, text at 200%). */}
+      <div className="row-leading flex items-start gap-3">
+        <Icon name={t.name} className={`size-icon-size icon-body-first-line ${t.icon}`} />
+        <div className="flex min-w-0 flex-1 flex-col gap-2 wrap-anywhere">
+          {title ? <p className="text-label font-bold">{title}</p> : null}
+          <div className="flex flex-col gap-1">{children}</div>
+          {lines.map((line, i) => (
+            <div key={i}>{line}</div>
+          ))}
+          {loading ? <Spinner className="text-neutral-strong" /> : null}
+          {actions ? <div className="flex flex-wrap gap-target-gap">{actions}</div> : null}
+        </div>
       </div>
       {onDismiss ? (
         <Button
