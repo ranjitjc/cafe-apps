@@ -67,6 +67,22 @@ describe('order actions', () => {
     await expectNoAxeViolations(document.body);
   });
 
+  it('OC-10: Being made once the Undo countdown is over: the status and "Mark ready" stay, Undo and its countdown go', async () => {
+    const h = renderApp();
+    const started = barista(newOrder({ number: 42 }), 'start_making');
+    await startWith(h, [view(started.order)]);
+    expect(within(card(42)).getByRole('button', { name: /^Undo, Order 42/ })).toBeVisible();
+    const at = new Date(+T0 + sec(11));
+    const confirmed = ticked(started.order, at);
+    act(() => h.server().receive(updatedMsg(view(confirmed.order), confirmed.events, at)));
+    const c = card(42);
+    expect(within(c).getByText('Being made', { selector: 'span' })).toBeInTheDocument();
+    expect(within(c).getByText(/^Started/)).toHaveTextContent('Started 10:00 AM');
+    expect(within(c).getByRole('button', { name: 'Mark ready, Order 42' })).toBeVisible();
+    expect(within(c).queryByRole('button', { name: /^Undo/ })).toBeNull();
+    expect(within(c).queryByText(/s left$/)).toBeNull();
+  });
+
   it('B2 Undo sends the undo the order is in, then shows Received again (OC-9)', async () => {
     const h = renderApp();
     const started = barista(newOrder({ number: 42 }), 'start_making');
@@ -98,6 +114,40 @@ describe('order actions', () => {
     expect(alert).toHaveTextContent('Too late to undo. Order 42 is Being made.');
   });
 
+  it('OC-16: Undo refused because the order moved on first (crossed with the closing sweep): "Order {n} changed before your tap went through. It\'s now {status}."', async () => {
+    const h = renderApp();
+    const started = barista(newOrder({ number: 42 }), 'start_making');
+    await startWith(h, [view(started.order)]);
+    await h.user.click(screen.getByRole('button', { name: /^Undo, Order 42/ }));
+    const swept = {
+      ...started.order,
+      status: 'cancelled' as const,
+      cancellationReason: 'not_made_before_closing' as const,
+      cancelledAt: new Date(+T0 + sec(5)).toISOString(),
+      undo: null,
+      version: started.order.version + 1,
+    };
+    await reply(h, 'barista_action', (r) => [
+      updatedMsg(view(swept), [
+        {
+          type: 'order_cancelled',
+          orderId: swept.id,
+          reason: 'not_made_before_closing',
+          refunded: 0,
+          sweep: true,
+        },
+      ]),
+      refusedMsg(r.requestId, { kind: 'conflict', status: 'cancelled' }, view(swept)),
+    ]);
+    expect(
+      screen
+        .getByText(/^Order 42 changed before your tap went through/)
+        .closest<HTMLElement>('[data-part="banner"]'),
+    ).toHaveTextContent("Order 42 changed before your tap went through. It's now Canceled.");
+    // The current state is shown: the order is no longer on the board.
+    expect(screen.queryByRole('article', { name: /^Order 42/ })).toBeNull();
+  });
+
   it('T1f-1 / OC-20: Start making lost to a cancel: refusal on the card until the next action there', async () => {
     const h = renderApp();
     const o = newOrder({ number: 45, name: 'Kofi' });
@@ -117,12 +167,18 @@ describe('order actions', () => {
     // An action on another card doesn't clear it; neither does time passing.
     await h.user.click(screen.getByRole('button', { name: 'Start making, Order 46' }));
     expect(within(card(45)).getByRole('alert')).toHaveTextContent(message);
-    // The next action on that card: the message stays while it runs...
+    // The next action on that card (OC-22: Got it in progress, "Updating…", not tappable twice): the message stays while it runs...
+
     await h.user.click(screen.getByRole('button', { name: 'Got it, Order 45' }));
     expect(screen.getByRole('button', { name: 'Got it, Order 45' })).toHaveAttribute(
       'aria-busy',
       'true',
     );
+    expect(
+      within(screen.getByRole('button', { name: 'Got it, Order 45' })).getByText('Updating…'),
+    ).toBeInTheDocument();
+    await h.user.click(screen.getByRole('button', { name: 'Got it, Order 45' }));
+    expect(h.server().all('acknowledge')).toHaveLength(1);
     expect(within(card(45)).getByRole('alert')).toHaveTextContent(message);
     expect(h.server().last('acknowledge')).toMatchObject({
       orderId: o.id,
@@ -242,7 +298,7 @@ describe('order actions', () => {
     expect(screen.queryByText(/Back online/)).toBeNull(); // a re-check is not a reconnect
   });
 
-  it('B5 Mark picked up: the card leaves the board with a toast; it is in Finished today (OC-18)', async () => {
+  it('B5 Mark picked up (OC-17 in progress): the card leaves the board with a toast; it is in Finished today (OC-18)', async () => {
     const h = renderApp();
     const ready = ticked(
       barista(barista(newOrder({ number: 42 }), 'start_making').order, 'mark_ready').order,
@@ -250,6 +306,12 @@ describe('order actions', () => {
     ).order;
     await startWith(h, [view(ready)], { now: new Date(+T0 + sec(11)) });
     await h.user.click(screen.getByRole('button', { name: 'Mark picked up, Order 42' }));
+    // OC-17: in progress, "Updating…" for screen readers, can't be tapped again.
+    const busy = screen.getByRole('button', { name: 'Mark picked up, Order 42' });
+    expect(busy).toHaveAttribute('aria-busy', 'true');
+    expect(within(busy).getByText('Updating…')).toBeInTheDocument();
+    await h.user.click(busy);
+    expect(h.server().all('barista_action')).toHaveLength(1);
     const picked = barista(ready, 'mark_picked_up', new Date(+T0 + sec(12)));
     await reply(h, 'barista_action', (r) => [
       updatedMsg(view(picked.order), picked.events),
@@ -308,7 +370,7 @@ describe('order actions', () => {
     expect(screen.queryByText(/^Order 42 changed before your tap/)).toBeNull();
   });
 
-  it('B7 Add 5 min: the time-added line replaces the ready-by line (OC-27)', async () => {
+  it('B7 Add 5 min (OC-26 in progress): the time-added line replaces the ready-by line (OC-27)', async () => {
     const h = renderApp();
     const at = new Date(+T0 + min(11));
     const late = ticked(newOrder({ number: 43 }), at).order;
@@ -318,6 +380,12 @@ describe('order actions', () => {
       action: 'add_time',
       expectedStatus: 'received',
     });
+    // OC-26: in progress, "Updating…" for screen readers, can't be tapped again.
+    const busy = screen.getByRole('button', { name: 'Add 5 min, Order 43' });
+    expect(busy).toHaveAttribute('aria-busy', 'true');
+    expect(within(busy).getByText('Updating…')).toBeInTheDocument();
+    await h.user.click(busy);
+    expect(h.server().all('barista_action')).toHaveLength(1);
     const added = barista(late, 'add_time', at);
     await reply(h, 'barista_action', (r) => [
       updatedMsg(view(added.order), added.events, at),

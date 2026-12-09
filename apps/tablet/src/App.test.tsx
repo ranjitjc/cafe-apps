@@ -11,6 +11,7 @@ import {
   customer,
   FakeSound,
   newOrder,
+  ordering,
   renderApp,
   snapshotMsg,
   startWith,
@@ -187,6 +188,29 @@ describe('T1 order list', () => {
     expect(document.title).toBe("Order 5, Kofi · Kirk's Cafe counter");
   });
 
+  it('T1-7 ordering hours end, then start: nothing extra on the order list (no message, no sound, no announcement)', async () => {
+    const h = renderApp();
+    await startWith(h, [view(newOrder({ number: 1 }))]);
+    const before = document.body.textContent;
+    const polite = screen.getByTestId('live-polite').textContent;
+    const send = (open: boolean, seq: number) =>
+      act(() =>
+        h.server().receive({
+          type: 'ordering_updated',
+          seq,
+          serverTime: T0.toISOString(),
+          ordering: { ...ordering(), open },
+        }),
+      );
+    send(false, 900); // S9: ordering hours end
+    expect(document.body.textContent).toBe(before);
+    send(true, 901); // and start
+    expect(document.body.textContent).toBe(before);
+    expect(screen.getByTestId('live-polite').textContent).toBe(polite);
+    expect(h.sound.played).toEqual([]);
+    expect(screen.getByRole('article', { name: /^Order 1\b/ })).toBeVisible();
+  });
+
   it('T1-8: sound blocked shows "Order sounds are off." until "Turn on sounds" works', async () => {
     const sound = new FakeSound('locked', 'off');
     const h = renderApp({ sound });
@@ -206,11 +230,14 @@ describe('T1 order list', () => {
     expect(screen.getByTestId('live-polite')).toBeInTheDocument();
   });
 
-  it('Running late orders show "Add 5 min" next to the main action, named for the order', async () => {
+  it('OC-25 Running late: the flag, "Ready around {time}" kept as the one ready-by line, no alert; "Add 5 min" next to the main action, named for the order', async () => {
     const h = renderApp();
     const late = ticked(newOrder({ number: 43, name: 'Ben' }), new Date(+T0 + min(11))).order;
     await startWith(h, [view(late)], { now: new Date(+T0 + min(11)) });
     expect(screen.getByText('Running late')).toBeVisible();
+    expect(screen.getByText(/^Ready around/)).toHaveTextContent('Ready around 10:10 AM');
+    expect(screen.queryByText(/^Now ready around/)).toBeNull();
+    expect(h.sound.played).toEqual([]);
     expect(screen.getByRole('button', { name: 'Add 5 min, Order 43' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Start making, Order 43' })).toBeInTheDocument();
   });

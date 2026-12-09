@@ -1,5 +1,5 @@
 /**
- * Counter tablet app (order-ahead-tablet): T0 start screen, then the order list (T1) and its
+ * Counter tablet app (order-ahead-tablet): T0 start screen (T0-1: one "Show orders" button), then the order list (T1) and its
  * screens T2, T4, T5 with the dialogs T3 and T6, connected to the order server.
  * Flow: docs/ux/order-ahead-tablet/flow.md (rev 2026-12-07e). Designs:
  * docs/ui/order-ahead-tablet/. Build notes: docs/build/order-ahead-tablet.md.

@@ -64,7 +64,7 @@ const eventsFor = (c: TestClient, orderId: string) =>
 /* ================================================================== §4.1 barista actions */
 
 describe('§4.1 barista actions -> what the customer sees', () => {
-  it('B1 Start making: Being made on both; cancel is then too late (C4)', async () => {
+  it('B1 Start making: Being made on both; cancel is then too late (C4; OC-21: nothing changes on the tablet, no alert)', async () => {
     const { access, order } = await placeOrder(phone);
     expect(await tablet.request(barista(order.id, 'start_making', 'received'))).toMatchObject({
       ok: true,
@@ -72,11 +72,13 @@ describe('§4.1 barista actions -> what the customer sees', () => {
     const v = await agree(server, phone, tablet, order.id);
     expect(v).toMatchObject({ status: 'being_made', undo: { action: 'start_making' } });
     expect(v.startedAt).not.toBeNull();
+    const tabletBefore = tablet.messages.length;
     const r = await phone.request(customer(access, { type: 'cancel' }));
     expect(r).toMatchObject({
       ok: false,
       refusal: { kind: 'cancel_too_late', status: 'being_made' },
     });
+    expect(tablet.messages.length).toBe(tabletBefore); // OC-21
     await agree(server, phone, tablet, order.id);
   });
 
@@ -306,7 +308,7 @@ describe('§4.2 customer actions -> what the barista sees', () => {
     expect(Date.parse(n.order.readyBy) - Date.parse(n.order.placedAt)).toBe(14 * MIN);
   });
 
-  it('C2 Payment fails: Payment failed on the phone, nothing on the tablet; Try again works', async () => {
+  it('C2 / OC-5 Payment fails: Payment failed on the phone, nothing on the tablet (no order exists); Try again works', async () => {
     await phone.request(dev({ type: 'fail_next_payment' }));
     const r = await phone.request(checkoutMsg());
     expect(r).toMatchObject({ type: 'checkout_result', outcome: { kind: 'payment_failed' } });
@@ -318,7 +320,7 @@ describe('§4.2 customer actions -> what the barista sees', () => {
     expect(server.payment.charges).toHaveLength(1);
   });
 
-  it('C2a Refused before payment (R3, R4, G1): not charged, nothing on the tablet', async () => {
+  it('C2a / OC-6 Refused before payment (R3, R4, G1): not charged, nothing on the tablet (no order exists)', async () => {
     await markUnavailable({ kind: 'menu_item', menuItemId: 'banana_bread' });
     const r3 = await phone.request(
       checkoutMsg({
@@ -497,7 +499,7 @@ describe('§4.2 customer actions -> what the barista sees', () => {
     );
   });
 
-  it('C7 Turn notifications on: stored, the order does not change, the tablet sees nothing', async () => {
+  it('C7 / OC-35 Turn notifications on: stored, the order does not change, the tablet sees nothing', async () => {
     const { access, order } = await placeOrder(phone);
     const before = tablet.messages.length;
     const r = await phone.request({
@@ -652,7 +654,7 @@ describe('§4.3 system events -> both sides', () => {
     expect(eventsFor(phone, order.id)).not.toContain('start_by_reached');
   });
 
-  it('S9 Ordering hours end and start: both apps hear it; R1 in between', async () => {
+  it('S9 / T1-7 Ordering hours end and start: both apps hear it; R1 in between', async () => {
     const closed = phone.next((m) => m.type === 'ordering_updated' && !m.ordering.open);
     await advance(tablet, 6 * 60 * MIN + 30 * MIN); // 16:30
     await closed;

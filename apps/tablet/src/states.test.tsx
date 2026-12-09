@@ -6,12 +6,13 @@
  */
 import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
 import { closingSweep, confirmRefund } from '@kirks/orders';
-import { ctxAt, min, sec, T0 } from '@kirks/orders/test-fixtures';
+import { ctxAt, min, sec, T0, testMenu } from '@kirks/orders/test-fixtures';
 import { act, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   barista,
   customer,
+  menuMsg,
   newOrder,
   okMsg,
   renderApp,
@@ -167,6 +168,23 @@ describe('swap or refund needed and its outcomes (OC-36 to OC-46)', () => {
     await expectNoAxeViolations(document.body);
   });
 
+  it('OC-47: an item made available again (B9) changes nothing on open orders: the item stays Unavailable, the window carries on, no alert', async () => {
+    const h = renderApp();
+    const o = flagged();
+    await startWith(h, [view(o)]);
+    const before = card(40).textContent;
+    act(() => h.server().receive(menuMsg(testMenu())));
+    const c = card(40);
+    expect(c.textContent).toBe(before);
+    expect(within(c).getAllByText('Unavailable')).toHaveLength(1);
+    expect(within(c).getByText(/^Swap or refund needed/)).toBeVisible();
+    expect(within(c).getByRole('button', { name: 'Mark ready, Order 40' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+    expect(h.sound.played).toEqual([]);
+  });
+
   it('OC-40: a swap plays the change sound, marks the item, and Mark ready can be used again', async () => {
     const h = renderApp();
     const o = flagged();
@@ -221,6 +239,35 @@ describe('swap or refund needed and its outcomes (OC-36 to OC-46)', () => {
     expect(h.server().last('acknowledge')).toMatchObject({
       orderId: o.id,
       changeIds: confirmed.order.changesToCheck.map((x) => x.id),
+    });
+  });
+
+  it('OC-45: several changes waiting on one order: every changed item marked, one Got it clears them all', async () => {
+    const h = renderApp();
+    const made = barista(newOrder({ number: 40, name: 'Priya' }), 'start_making').order;
+    const both = unavailable([made], { kind: 'option', optionId: 'oat' }).orders[0]!;
+    const two = unavailable([both], { kind: 'menu_item', menuItemId: 'almond_croissant' })
+      .orders[0]!;
+    const latte = two.items.find((i) => i.name === 'Latte')!;
+    const croissant = two.items.find((i) => i.name === 'Almond croissant')!;
+    const swapped = customer(two, {
+      type: 'choose_swap',
+      itemId: latte.id,
+      menuItemId: 'flat_white',
+      optionIds: ['regular', 'whole'],
+    });
+    const refunded = customer(swapped.order, { type: 'refund_item', itemId: croissant.id });
+    expect(refunded.order.changesToCheck.length).toBeGreaterThan(1);
+    await startWith(h, [view(refunded.order)]);
+    const c = card(40);
+    expect(within(c).getByText('Swapped')).toBeVisible();
+    expect(within(c).getByText('Item refunded')).toBeVisible();
+    expect(within(c).getAllByRole('button', { name: 'Got it, Order 40' })).toHaveLength(1);
+    expect(screen.getByRole('button', { name: '1 order to check' })).toBeVisible();
+    await h.user.click(within(c).getByRole('button', { name: 'Got it, Order 40' }));
+    expect(h.server().last('acknowledge')).toMatchObject({
+      orderId: refunded.order.id,
+      changeIds: refunded.order.changesToCheck.map((x) => x.id),
     });
   });
 
