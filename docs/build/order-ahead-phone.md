@@ -164,7 +164,7 @@ Still open:
 
 ## 9. Cart before the first snapshot (rev 2026-12-09a, QA Checkpoint 6 issue N1)
 
-Design system **0.6.9** (package, `DESIGN_SYSTEM_VERSION`, the `index.ts` header and `tailwind.test.ts`; `tokens.css` is unchanged).
+Design system **0.6.9** when this section was written; the package is now **0.6.10** (button labels wrap between words only: the P3-12b and P1-7 "Try again" no longer breaks mid-word at 320 px / 200% text, measured in `docs/build/order-ahead.md` §12.10).
 
 - **What:** `BasketScreen.tsx` has three states for a cart with saved lines and no menu yet (state map, section 4). The `keepBeforeSnapshot` behaviour of `useBasket` (saved lines read whatever day they carry until the first snapshot) is unchanged; the cart is "empty" (P3-3) only when `lines.length` is 0. Stale lines from another day show P3-12, then clear to P3-3 when the snapshot arrives (accepted in the flow).
 - **Strings:** `basket.loading`, `basket.first_load_offline`, `basket.first_load_server`, `blocked.basket_loading` word for word; the two failure keys are in `phoneAnnouncements` as polite, `live_region`. `common.try_again` already existed.

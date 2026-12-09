@@ -241,3 +241,5 @@ None known after the stage B comparison with the previews, including M7: frame T
 - A shared option such as "Oat milk" appears under every menu item that offers it on T5, so `Make available, Oat milk` matches several buttons (as designed, menu.html notes); use `.first()`.
 - T3's radio inputs are visually hidden behind their labels; click the label text ("Oat milk only").
 - The dev panel sits below the page container, so the sticky header scrolls away when you scroll down to it (dev only).
+
+**Design system 0.6.10 (2026-12-09).** The package is now 0.6.10: a button label wraps between words only. The tablet's "Turn on sounds" banner action, the order card actions row and the inline dialog row use `button-box` (rows wrap, a button drops to its own line before a word breaks). Measurements and one open item (the tablet banner at 320 px / 200% text overflows by 23 px) are in `docs/build/order-ahead.md` §12.10.

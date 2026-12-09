@@ -837,3 +837,32 @@ Design system **0.6.8** (README changelog row of 2026-12-09).
 **State-ID audit** (throwaway script; every state ID in the state tables of the two flows against the notes' state maps and `apps/*/src`; ranges such as "P3-2 to P3-9" count as covered). Phone: 150 IDs (P0 to P7, P6-C, P6-N, P6-S, P6-P, PN); tablet: 95 IDs (T0 to T6, OC-1 to OC-48). None is missing from the notes (71 phone and 84 tablet are named in a row; 77 phone and 11 tablet are covered by a range row). IDs with no literal reference in `apps/<app>/src` (code or test), listed in the hand-off report.
 
 **State-ID audit, follow-up (2026-12-09).** Every ID the audit flagged now has a code reference (a header comment in the screen or card that renders it) and a test reference in `apps/<app>/src`, except OC-5, OC-6, OC-21 and OC-35 on the tablet, which are "nothing reaches the tablet" states by design and are tested on the server (`apps/server/src/sync.test.ts`, titles "C2 / OC-5", "C2a / OC-6", "B1 ... OC-21", "C7 / OC-35"). New tests: phone P0-1a, P1-9, P5-14, P6-21, P6-C8, P6-P4 and P6-P5 (scripted refund state), P6-S3, P7-4; tablet OC-2, OC-3, OC-4 (live), OC-10, OC-16, OC-45, OC-47, T1-7, T5-1, T5-2, plus assertions for OC-17, OC-25, OC-26. The state maps in both build notes name the test for each. The phone's P3-12, P3-12a and P3-12b (the cart loading states UX added after this audit) are not built yet: a separate task.
+
+### 12.10 Phase 6: button labels wrap between words only (design system 0.6.10, QA N1, 2026-12-09)
+
+Design system **0.6.10** (package, `DESIGN_SYSTEM_VERSION`, the `index.ts` header and `tailwind.test.ts`; `tokens.css` is unchanged). Cause of "Try aga / in" at 320 px / 200% text: the banner's message column carries `wrap-anywhere`, which the actions group and the button inherited, and the button had `min-w-target-min` only, so `overflow-wrap: anywhere` shrank the label's `min-content` to one letter.
+
+| What | Change | Where |
+| --- | --- | --- |
+| Button box | New utility `button-box` replaces `min-h-control-height min-w-target-min`: `min-block-size: var(--control-height)` (one line at 100% text keeps the same height), `min-inline-size: max(var(--target-min), min-content)`, `max-inline-size: 100%`, `white-space: normal`, `flex: 0 1 auto`. `gap-2` moved to the content wrapper. | `utilities.css`, `Button.tsx` |
+| Button label | New utility `button-label` (`text-align: center`, `overflow-wrap: break-word` as the last resort). The icon or spinner and the label sit in an inner `inline-flex items-start` wrapper (`data-part="button-content"`), the icon with `icon-first-line`, so it aligns to the first line. `anywhere` and `break-all` are not used on a button label. | `Button.tsx` |
+| Banner actions group | New utility `banner-actions` (`flex: 0 1 auto`, `min-inline-size: min-content`, `max-inline-size: 100%`) on the actions wrapper (`data-part="banner-actions"`), which also keeps `flex-wrap` and `gap-target-gap`. The message column keeps `wrap-anywhere` (long host names); an action inside it no longer inherits it, because the button label sets `overflow-wrap: break-word` itself. | `Banner.tsx`, `utilities.css` |
+| Button rows | Tablet dialog row (`data-part="dialog-actions"`) and the order card actions row were already `flex-wrap` with `gap-target-gap` and no `overflow: hidden`; each button is now `flex: 0 1 auto` through `button-box`, so a button drops to its own line before a label breaks a word. The phone dialog stays stacked full width; buttons grow taller. | `Dialog.tsx` (data-part), `OrderCard.tsx` unchanged |
+| Version | 0.6.10 | `package.json`, `version.ts`, `index.ts`, `tailwind.test.ts` |
+
+**Tests.** `Button.test.tsx` (4 variants: classes, no banned classes, label part, icon alignment; the utilities' CSS rules read from `utilities.css`: min-content floor, `break-word`, no `anywhere` or `break-all`, `banner-actions` has no `min-inline-size: 0` or `flex-shrink: 0`), `Banner.test.tsx` (actions group), `Overlays.test.tsx` (inline dialog row), `OrderCard.test.tsx` (row and buttons). Two old assertions on `min-h-control-height` and `min-w-target-min` now check `button-box`. jsdom has no layout, so the wrapping itself is measured in a browser.
+
+**Measured in a browser** (throwaway Playwright script outside the repo, production builds, real server, root font size 200%; every letter's line was read with a `Range`, a word is "broken" when its letters sit on different lines). No label broke a word and nothing scrolled horizontally in these:
+
+| Case | 320 px | 390 px |
+| --- | --- | --- |
+| P3-12b cart banner "Try again" | 2 lines, button 148 x 100, no horizontal scroll | 2 lines, 193 x 100, no scroll |
+| Menu P1-7 "Try again" | 2 lines, 148 x 100, no scroll | 2 lines, 193 x 100, no scroll |
+| P6-N9 "Close" | 1 line, 188 x 48, no scroll | 1 line, 203 x 48, no scroll |
+| Tablet "Turn on sounds" | **overflows by 23 px (see below)**, label 3 lines, no mid-word break | 3 lines, 187 x 166, no scroll |
+
+At 1024 px wide with 200% text: the order card actions row (Undo, Mark ready) and the tablet dialog row ("Keep item", "Mark unavailable", on T2) each hold every button on one line, 60 px tall, no scroll (card row 832 px wide; dialog buttons 230 and 339 px).
+
+**Open: tablet banner at 320 px, 200% text.** The banner's content box is only 156 px wide there (4 px edge, 16 px padding at 200%, tablet side margins), the icon and gap take 72, and "Turn on sounds" needs 187 px for its longest word plus the button's padding. A word that doesn't fit its row can't both keep `min-inline-size: min-content` and fit, so the button extends 23 px past the banner. Before this change the label broke mid-word instead. 320 px is a phone width; the tablet app targets 1024 px and up. Question for Design Systems in the hand-off (recommended: say the tablet banner check starts at 390 px, or say which of case 4 or the overflow wins).
+
+**Test counts.** `pnpm test` **1176 passed** (`@kirks/orders` 565, `@kirks/server` 102, `@kirks/design-system` 207, phone 184, tablet 118). Typecheck, lint (0 errors, 19 known warnings), build and `tokens:check` pass. `pnpm test:e2e`: 19 passed, run `e2e/runs/2026-12-09_0723_f466a57`.
