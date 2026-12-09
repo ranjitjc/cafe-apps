@@ -12,6 +12,7 @@
 <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
 <symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
 <symbol id="i-door-closed" viewBox="0 0 24 24"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"/><path d="M2 20h20"/><path d="M14 12v.01"/></symbol>
+<symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></symbol>
 <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
 </svg>
 
@@ -21,8 +22,8 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P3 Your cart (the checkout state before paying), including the landing states after a refusal before payment (R1 to R3, and <code>invalid</code>: P3-11, P3-11a) and a dropped connection. Browser page title in every state, including empty: "Your cart · Kirk's Cafe" (flow §5.5).</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07d; P3-11 and P3-11a are the 07c additions) §4.4, F1, copy deck §5.1 and §5.2, §5.4.2, §6 item 6; contract rev 5; spec <code>features/order-ahead-phone.md</code> "P3"; patterns.md §10</dd>
-    <dt>Design system</dt><dd>0.3.1 (2026-12-04); the 2026-12-07c frames were checked against 0.6.0 (2026-12-07) and use only existing parts (Warning banner, item-row <code>unavailable</code> tag, blocked primary).</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-09a; P3-11 and P3-11a are the 07c additions; P3-12, P3-12a and P3-12b are the 09a additions) §4.4, F1, copy deck §5.1 and §5.2, §5.4.2, §6 item 6; contract rev 5; spec <code>features/order-ahead-phone.md</code> "P3"; patterns.md §10</dd>
+    <dt>Design system</dt><dd>0.3.1 (2026-12-04); the 2026-12-07c frames were checked against 0.6.0 (2026-12-07) and use only existing parts (Warning banner, item-row <code>unavailable</code> tag, blocked primary). The 2026-12-09a frames (P3-12, P3-12a, P3-12b) were checked against 0.6.9 and reuse the loading block, the Offline banner with "Try again" and the blocked primary with its reason; no new style.</dd>
     <dt>Banner announcements</dt><dd>Banner announcements follow design system 0.6.2 (components.md §9)</dd>
     <dt>Frames</dt><dd>390 × 844 px phone.</dd>
     <dt>Assumptions</dt><dd>Sample cart: 2 x Latte (Regular, Oat milk) $7.60 and 1 x Almond croissant $3.20, total $10.80. Options are listed under the item in caption size. "Change" only navigates (to P2 edit, every one with a real <code>href</code>), so it uses the quiet button "as link"; "Remove" changes the cart, so it is a <code>&lt;button&gt;</code>. Back action: "Back" (<code>common.back</code>), accessible name "Back to menu". Times are 12-hour <code>en-US</code> with a narrow no-break space (U+202F) before AM/PM so it never wraps alone.</dd>
@@ -397,6 +398,83 @@
         <li><b>When:</b> the server refused the checkout as <code>invalid</code>, but the phone's menu check finds nothing to mark (for example the phone's menu is out of date). Warning banner at the top (<code>refusal.invalid_unknown</code>); the cart as it was; <b>nothing is marked</b> and "Choose pickup time" works as usual, so the customer can try again.</li>
         <li><b>Empty cart variant:</b> if the cart is empty, the same banner sits above the <a href="#f-p3-3">P3-3</a> empty state ("Your cart is empty." and "Back to menu"), with no sticky bar.</li>
         <li><b>Focus</b> to the banner (<code>tabindex="-1"</code>, focus ring, no <code>role</code>); the focus reads it (urgent, flow §5.4.2); not sent to a live region. The next "Pay and place order" uses a new key.</li>
+      </ul>
+    </article>
+
+    <!-- P3-12 (2026-12-09a) -->
+    <article class="pv-frame" aria-labelledby="f-p3-12">
+      <h3 id="f-p3-12"><span class="pv-id">P3-12</span> Waiting for the menu (2026-12-09a)</h3>
+      <div class="phone phone--viewport">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="app-main">
+          <h1 class="t-heading" tabindex="-1">Your cart</h1>
+          <div class="loading-block"><span class="spinner" aria-hidden="true"></span><p>Loading your cart…</p></div>
+        </div>
+        <div class="bottom-bar">
+          <button type="button" class="btn btn--primary btn--full" aria-disabled="true" aria-describedby="p3-12-reason">Choose pickup time</button>
+          <p class="blocked-reason" id="p3-12-reason">You can choose a pickup time once your cart has loaded.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>When:</b> the cart is opened with saved lines and the phone has not had its first snapshot (menu) yet. Same pattern as <a href="p1-menu.html#f-p1-1">P1-1</a> (Loading indicator, block, shown only after <code>--loading-show-delay</code>); heading stays visible. No new component.</li>
+        <li><b>No lines, no prices, no total</b> (the saved lines hold no names or prices; F7). <b>Never "Your cart is empty."</b></li>
+        <li>"Choose pickup time" is visible but blocked (<code>aria-disabled</code>), with <code>blocked.basket_loading</code> next to it as its description (same pattern as <a href="#f-p3-10">P3-10</a>). The reason goes when the menu arrives.</li>
+        <li><b>Focus:</b> starts on the "Your cart" heading (<code>tabindex="-1"</code>) and does not move. <b>Announce:</b> nothing. Back works throughout.</li>
+        <li><b>Next:</b> the first snapshot shows <a href="#f-p3-1">P3-1</a> (or <a href="#f-p3-4">P3-4</a>) under the heading; that arrival is not announced and does not move focus.</li>
+      </ul>
+    </article>
+
+    <!-- P3-12a (2026-12-09a) -->
+    <article class="pv-frame" aria-labelledby="f-p3-12a">
+      <h3 id="f-p3-12a"><span class="pv-id">P3-12a</span> Waiting for the menu, offline (2026-12-09a)</h3>
+      <div class="phone phone--viewport">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="app-main">
+          <h1 class="t-heading" tabindex="-1">Your cart</h1>
+          <div class="banner banner--offline" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+            <div class="banner__body">
+              <p>Can't load your cart. You're offline.</p>
+              <div class="banner__actions"><button type="button" class="btn btn--secondary">Try again</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-bar">
+          <button type="button" class="btn btn--primary btn--full" aria-disabled="true" aria-describedby="p3-12a-reason">Choose pickup time</button>
+          <p class="blocked-reason" id="p3-12a-reason">You can choose a pickup time once your cart has loaded.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>When:</b> as <a href="#f-p3-12">P3-12</a>, and the phone has no connection. The Offline banner replaces "Loading your cart…" (not stacked), as <a href="p1-menu.html#f-p1-7">P1-7</a>; secondary "Try again" (<code>common.try_again</code>). Retries automatically too.</li>
+        <li>No P0-4 banner and no "Last updated" (nothing has loaded). Still no lines, prices or total. "Choose pickup time" stays blocked with the same reason.</li>
+        <li><b>Announce (polite, once):</b> "Can't load your cart. You're offline." when it replaces the loading message (<code>role="status"</code>). A retry that fails again keeps this message and is not announced again. <b>Focus:</b> stays on the "Your cart" heading.</li>
+        <li><b>Next:</b> when the connection returns, "Reconnecting…" (P0-5) may show, then <a href="#f-p3-1">P3-1</a> (or <a href="#f-p3-4">P3-4</a>). While a retry runs, P0-5 may show.</li>
+      </ul>
+    </article>
+
+    <!-- P3-12b (2026-12-09a) -->
+    <article class="pv-frame" aria-labelledby="f-p3-12b">
+      <h3 id="f-p3-12b"><span class="pv-id">P3-12b</span> Waiting for the menu, server not answering (2026-12-09a)</h3>
+      <div class="phone phone--viewport">
+        <header class="app-header"><a class="btn btn--quiet" href="p1-menu.html#f-p1-2" aria-label="Back to menu">Back</a></header>
+        <div class="app-main">
+          <h1 class="t-heading" tabindex="-1">Your cart</h1>
+          <div class="banner banner--offline" role="status">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+            <div class="banner__body">
+              <p>Can't load your cart right now. We'll keep trying.</p>
+              <div class="banner__actions"><button type="button" class="btn btn--secondary">Try again</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-bar">
+          <button type="button" class="btn btn--primary btn--full" aria-disabled="true" aria-describedby="p3-12b-reason">Choose pickup time</button>
+          <p class="blocked-reason" id="p3-12b-reason">You can choose a pickup time once your cart has loaded.</p>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>When:</b> as <a href="#f-p3-12">P3-12</a>, and the phone has a connection but the server errors or times out. Same layout as <a href="#f-p3-12a">P3-12a</a> with this message (Offline banner as <a href="p1-menu.html#f-p1-8">P1-8</a>); secondary "Try again". Retries automatically.</li>
+        <li><b>Announce (polite, once)</b> and <b>focus</b> stay on the heading, as P3-12a. No P0-4 banner, no "Last updated".</li>
       </ul>
     </article>
 
