@@ -22,6 +22,7 @@ import {
   rid,
   SEC,
   startTestServer,
+  tempDbPath,
   TestClient,
 } from './test/harness.ts';
 
@@ -146,6 +147,41 @@ describe('push on', () => {
       });
     expect(await sub('https://push.example.com/sub/1')).toMatchObject({ code: 'bad_message' });
     expect(await sub('https://fcm.googleapis.com/fcm/send/abc')).toMatchObject({ ok: true });
+  });
+
+  it('send-time recheck: a stored subscription whose host is no longer allowed is skipped, the allowed one is still sent to', async () => {
+    const databasePath = tempDbPath();
+    // First run: both hosts are allowed when the subscriptions are stored.
+    server = await startTestServer({ vapid, databasePath });
+    const phone = track(await TestClient.connect(server.url, 'customer'));
+    const placed = await placeOrder(phone);
+    for (const endpoint of [
+      'https://push.example.com/sub/old',
+      'https://push.example.invalid/sub/ok',
+    ])
+      expect(
+        await phone.request({
+          type: 'push_subscribe',
+          requestId: rid(),
+          access: [placed.access],
+          subscription: { endpoint, keys: { p256dh: 'p', auth: 'a' } },
+        }),
+      ).toMatchObject({ ok: true });
+    await server.stop();
+    // Second run, same database: the allow-list changed (PUSH_ALLOWED_HOST_SUFFIXES), so
+    // "example.com" is no longer allowed, but its stored subscription is still in the database.
+    sendNotification.mockClear();
+    server = await startTestServer({
+      vapid,
+      databasePath,
+      pushAllowedHostSuffixes: ['example.invalid'],
+    });
+    const tablet = track(await TestClient.connect(server.url, 'barista'));
+    await markUnavailable(tablet, { kind: 'menu_item', menuItemId: 'latte' });
+    await server.push.idle();
+    expect(sendNotification.mock.calls.map((c) => c[0].endpoint)).toEqual([
+      'https://push.example.invalid/sub/ok',
+    ]);
   });
 
   it('B3/S10: Ready only on ready confirmed; nothing for Start making or Mark ready itself', async () => {
