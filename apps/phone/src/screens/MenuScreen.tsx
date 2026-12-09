@@ -2,7 +2,9 @@
  * P1 Menu (phone flow §4.2) with the P7 "Your orders" panel at the top (§4.13) and the P0 banners.
  * States: P1-1 loading, P1-2 loaded, P1-3 item added (polite, focus back on the row), P1-4 / P1-5
  * availability live, P1-6 nothing available, P1-7 / P1-8 first load offline / server (retrying,
- * "Try again"), P1-9 refresh in place, P1-10 closed (P0-1 above, still browsable).
+ * "Try again"), P1-9 refresh in place (back online or the tab shown again: the current menu stays and
+ * availability updates quietly), P1-10 closed (P0-1 above, still browsable; P0-1a when ordering hours
+ * start the banner just goes, with no message).
  */
 import {
   Banner,

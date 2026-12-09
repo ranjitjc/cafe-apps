@@ -2,7 +2,8 @@
  * P2 Item options (phone flow §4.3) in three modes:
  *  - add  (/item/:menuItemId): P2-1 to P2-5, P2-7;
  *  - edit (/basket/:lineId/edit): P2-6 (and P3-4 "Change": the unavailable option cleared);
- *  - swap (/order/:orderId/swap/:itemId/:menuItemId): P2-8 to P2-12, P6-13.
+ *  - swap (/order/:orderId/swap/:itemId/:menuItemId): P2-8 to P2-12, P6-13 ("Swapping…"); P2-13 a
+ *    refused swap closes swap mode back to P6, which shows P6-27, P6-28 or P6-29 (orderSessions.ts).
  * Availability updates live: an unavailable option can't be chosen (P2-2); a chosen one moves to
  * the first available option with a message (P2-3, U9); a single-choice group with nothing
  * available blocks adding (P2-4); the menu item itself going unavailable says so (P2-7).

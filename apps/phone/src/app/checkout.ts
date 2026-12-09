@@ -14,6 +14,10 @@
  *    check fails (P3-11) or shows the general message (P3-11a); unknown → the basket with the
  *    "connection dropped" message. Every refusal ends this attempt: the next "Pay and place order"
  *    makes a new key (§5.7).
+ *  - State IDs: P5-5 is `created`. P5-13 is every refusal above (R1 to R4, `invalid`). P5-14 (paid just
+ *    before a pause, availability change or end of hours) is `created` too: the payment was taken, so
+ *    the order page shows as usual and an item that has since become Unavailable goes through P6-11.
+ *    P5-15 (the request never arrived) is the `unknown` outcome → P3-7.
  */
 import {
   businessDay,

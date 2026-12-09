@@ -87,6 +87,28 @@ describe('P1 Menu', () => {
     expect(screen.getByText(phoneCopy['menu.none_available'])).toBeInTheDocument();
   });
 
+  it('P1-9 refreshing: back online the current menu stays and availability updates quietly (no loading text, nothing announced but "Back online.")', async () => {
+    const h = setup();
+    await h.connect();
+    h.setOnline(false);
+    await h.drop(1006);
+    h.setOnline(true);
+    await act(async () => {
+      window.dispatchEvent(new Event('online'));
+    });
+    const rec = recordAnnouncements();
+    expect(screen.getByRole('link', { name: /Latte/ })).toBeInTheDocument();
+    expect(screen.queryByText(phoneCopy['menu.loading'])).toBeNull();
+    const menu = testMenu();
+    menu.items = menu.items.map((i) => (i.id === 'latte' ? { ...i, available: false } : i));
+    await h.connect({ menu });
+    await flushAnnouncements();
+    const row = screen.getByText('Latte').closest('li')!;
+    expect(within(row).getByText(phoneCopy['item.unavailable'])).toBeInTheDocument();
+    expect(screen.queryByText(phoneCopy['menu.loading'])).toBeNull();
+    expect(rec.texts()).toEqual([phoneCopy['a11y.back_online']]);
+  });
+
   it('P1-3: back from P2 with "Add to cart" announces politely, counts and focuses the row', async () => {
     const h = setup();
     await h.connect();
@@ -115,6 +137,24 @@ describe('P0 ordering banners', () => {
     expect(banner).toHaveAttribute('role', 'status');
     expect(banner).toHaveTextContent(phoneText('ordering.closed', { time: clockText('07:30') }));
     expect(banner.textContent).toBe(phoneText('ordering.closed', { time: clock('07:30') }));
+    expect(screen.getByRole('link', { name: /Latte/ })).toBeInTheDocument();
+  });
+
+  it('P0-1a ordering hours start: the closed banner goes and ordering is possible, with no extra message', async () => {
+    const h = setup();
+    await h.connect({ ordering: orderingState(closedAt, testConfig, false) });
+    expect(h.container.querySelector('[data-part="banner"][data-tone="closed"]')).not.toBeNull();
+    const rec = recordAnnouncements();
+    await h.send({
+      type: 'ordering_updated',
+      seq: 5,
+      serverTime: new Date(Date.now()).toISOString(),
+      ordering: openOrdering(),
+    });
+    await flushAnnouncements();
+    expect(h.container.querySelector('[data-part="banner"]')).toBeNull();
+    expect(screen.queryByText(phoneCopy['ordering.resumed'])).toBeNull();
+    expect(rec.log).toEqual([]);
     expect(screen.getByRole('link', { name: /Latte/ })).toBeInTheDocument();
   });
 
@@ -249,7 +289,19 @@ describe('P7 Your orders', () => {
     expect(link).toHaveTextContent('Being made');
   });
 
-  it('P7-2 several orders: open first, then "Earlier today"; P7-3 swap flag with "Choose within {m} min"; P7-6 offline', async () => {
+  it('P7-4 an order that is Ready: the status label "Ready" in the panel, with "View order"', async () => {
+    const o = order42();
+    const made = barista(o, 'start_making');
+    const ready = barista(made.order, 'mark_ready', 2000);
+    const h = setup({ saved: [o] });
+    await h.connect({ orders: [view(ready.order)] });
+    const link = screen.getByRole('link', { name: phoneText('orders.view.a11y', { n: 42 }) });
+    expect(link).toHaveTextContent('Ready');
+    expect(link).toHaveAttribute('href', `/order/${o.id}`);
+    expect(screen.getByText(phoneCopy['orders.view'])).toBeInTheDocument();
+  });
+
+  it('P7-2 several orders: open first, then "Earlier today"; P7-3 / P6-11b swap flag with "Choose within {m} min"; P7-6 offline', async () => {
     const a = order42();
     const b = { ...order42(), id: 'order-2', orderNumber: 43 };
     const cancelled = customer(b, { type: 'cancel' }).order;
