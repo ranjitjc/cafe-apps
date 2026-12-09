@@ -195,6 +195,27 @@ describe('P3 Your cart', () => {
     await expectNoAxeViolations(document.body);
   });
 
+  it('F7: a cart saved under another day than the phone clock, no snapshot yet (server unreachable): never "empty"; the day check starts once the server answers', async () => {
+    localStorage.setItem(
+      'kirks.phone.basket.v1',
+      JSON.stringify({
+        businessDay: '2026-12-04',
+        lines: [{ id: 'line-1', ...LATTE_OAT }],
+      }),
+    );
+    const h = setup({ path: '/basket' });
+    await h.drop(1006);
+    expect(h.page.queryByText(phoneCopy['basket.empty_title'])).toBeNull();
+    expect(
+      screen.getByRole('heading', { level: 1, name: phoneCopy['basket.heading'] }),
+    ).toBeInTheDocument();
+    // Once the server answers, the cafe's day is known and the cart is read by it (the cart is
+    // for another day, so it is the empty cart: the day ended, flow F42).
+    await h.tick(1000);
+    await h.connect();
+    expect(h.page.getByText(phoneCopy['basket.empty_title'])).toBeInTheDocument();
+  });
+
   it('P3-2 removed (polite, focus to the next row) and P3-3 empty', async () => {
     seedBasket([LATTE_OAT, CROISSANT]);
     const h = setup({ path: '/basket' });

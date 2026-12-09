@@ -116,6 +116,7 @@
  */
 @utility badge-box {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -130,6 +131,7 @@
 
 @utility tag-box-edged {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -149,6 +151,7 @@
 
 @utility tag-box {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -159,6 +162,27 @@
     calc((var(--tag-min-height) - var(--type-label-size) * var(--line-height-body)) / 2)
   );
   border-radius: var(--radius-sm);
+}
+
+/*
+ * Option rows (components.md §3, "Focus scrolls the whole row into view", 0.6.8): the row's
+ * scroll margin is the focus ring plus its offset, on top of the page's scroll padding (which
+ * holds the measured sticky heights, patterns.md §1).
+ */
+@utility scroll-margin-ring {
+  scroll-margin-block: calc(var(--focus-ring-width) + var(--focus-ring-offset));
+}
+
+/*
+ * The label of a badge or tag wraps at word boundaries only: the flex basis is the longest word,
+ * so when that word doesn't fit beside the icon the label drops under it (and then wraps between
+ * words) instead of the word breaking mid-word. A word longer than the whole box still breaks as a
+ * last resort (`break-word` doesn't shrink the min-content size, unlike `anywhere`).
+ */
+@utility badge-text {
+  flex: 1 1 min-content;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 /* Icon centered on the first line of a label-size line (not on the whole box). */

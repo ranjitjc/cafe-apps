@@ -106,15 +106,21 @@ export function useSavedOrders({ keepBeforeSnapshot = false } = {}): SavedOrder[
   return useMemo(() => (keepAll ? readSavedOrders() : savedOrdersFor(day)), [raw, day, keepAll]);
 }
 
+/**
+ * The saved cart. Before the first snapshot the cafe's day is not known (the phone's own clock may
+ * be a day off), so the saved lines are kept whatever day they carry; the day comparison starts
+ * once the server's clock is known (flow F7: the cart stays; "no screen says something untrue").
+ */
 export function useBasket(): [BasketLine[], (lines: BasketLine[]) => void] {
   const day = useToday();
+  const { loaded } = useSyncState();
   const raw = useSyncExternalStore(
     (l) => subscribeKey(KEYS.basket, l),
     () => localStorage.getItem(KEYS.basket),
     () => null,
   );
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const lines = useMemo(() => readBasket(day), [raw, day]);
+  const lines = useMemo(() => readBasket(loaded ? day : null), [raw, day, loaded]);
   const set = useCallback((next: BasketLine[]) => writeBasket(day, next), [day]);
   return [lines, set];
 }

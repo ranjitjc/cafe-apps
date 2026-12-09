@@ -40,6 +40,22 @@ describe('Status badge, flag, item-state and cue tags (components.md §7, §8)',
     }
   });
 
+  it('the label wraps at word boundaries only: it carries badge-text (flex basis = longest word), and the box wraps its icon and label', () => {
+    const { container } = render(
+      <>
+        <StatusBadge status="received" />
+        <FlagTag flag="running_late" />
+        <ItemStateTag state="unavailable" />
+        <CueTag cue="arrival" />
+      </>,
+    );
+    const boxes = container.querySelectorAll(
+      '[data-part="status-badge"], [data-part="flag-tag"], [data-part="item-state-tag"], [data-part="cue-tag"]',
+    );
+    expect(boxes).toHaveLength(4);
+    for (const el of boxes) expect(el.lastElementChild).toHaveClass('badge-text');
+  });
+
   it.each([
     ['swap_or_refund_needed', 'Swap or refund needed', 'triangle-exclamation-point'],
     ['running_late', 'Running late', 'clock'],

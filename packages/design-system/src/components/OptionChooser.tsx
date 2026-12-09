@@ -43,7 +43,7 @@ interface GroupProps {
 }
 
 const rowBase =
-  'group relative flex min-h-control-height w-full items-center gap-3 rounded-md border-control px-4 focus-ring-within transition-colors-fast';
+  'group relative scroll-margin-ring flex min-h-control-height w-full items-center gap-3 rounded-md border-control px-4 focus-ring-within transition-colors-fast';
 
 function rowClasses(disabled: boolean) {
   return disabled
@@ -158,6 +158,16 @@ function OptionRow({
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
+        // The browser scrolls to the hidden 1x1 px input, at the row's vertical middle; scroll the
+        // whole row instead so its top edge and ring clear the sticky parts (components.md §3,
+        // "Focus scrolls the whole row into view", 0.6.8). The input also sits at the row's top.
+        onFocus={(e) => {
+          // Keyboard and script focus only: a tap already has the row where the finger is.
+          if (e.currentTarget.matches(':focus-visible'))
+            e.currentTarget
+              .closest('[data-part="option-row"]')
+              ?.scrollIntoView({ block: 'nearest' });
+        }}
         aria-label={
           option.unavailable
             ? fill(phoneCopy['item.option_unavailable_name'], { option: option.label })
@@ -165,7 +175,7 @@ function OptionRow({
         }
         aria-labelledby={option.unavailable ? undefined : `${inputId}-label`}
         aria-describedby={describedBy}
-        className="sr-only"
+        className="sr-only top-0 start-0"
       />
       {indicator}
       <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2 py-2">

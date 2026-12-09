@@ -40,7 +40,7 @@ export function StatusBadge({ status }: { status: OrderStatus }) {
       data-status={status}
     >
       <Icon name={statusIcon[status]} className="size-icon-size-status icon-status-first-line" />
-      <span>{statusLabel(status)}</span>
+      <span className="badge-text">{statusLabel(status)}</span>
     </span>
   );
 }
@@ -60,7 +60,7 @@ export function FlagTag({ flag, children }: { flag: Flag; children?: ReactNode }
       data-flag={flag}
     >
       <Icon name={flagIcon[flag]} className="size-icon-size icon-first-line text-flag-icon" />
-      <span>{children ?? flagLabel(flag)}</span>
+      <span className="badge-text">{children ?? flagLabel(flag)}</span>
     </span>
   );
 }
@@ -87,7 +87,7 @@ export function ItemStateTag({ state }: { state: ItemState }) {
       data-item-state={state}
     >
       <Icon name={itemStateIcon[state]} className="size-icon-size icon-first-line" />
-      <span>{itemStateLabel(state)}</span>
+      <span className="badge-text">{itemStateLabel(state)}</span>
     </span>
   );
 }
@@ -122,7 +122,7 @@ export function CueTag({ cue, children }: { cue: CueKind; children?: ReactNode }
         name={cueIcon[cue]}
         className={`size-icon-size icon-first-line ${cueIconClasses[cue]}`}
       />
-      <span>{children ?? tabletCopy[`cue.${cue}`]}</span>
+      <span className="badge-text">{children ?? tabletCopy[`cue.${cue}`]}</span>
     </span>
   );
 }
