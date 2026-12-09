@@ -25,12 +25,17 @@ export function designUrl(feature: string, screen: string): string {
  * Blocks and records every request that leaves the machine. Call before page.goto.
  * Designs must be self-contained, so the returned list should stay empty.
  */
-export async function trackExternalRequests(page: Page): Promise<string[]> {
+export async function trackExternalRequests(
+  page: Page,
+  /** Origins that are allowed too, for example the running apps: [stack.phoneUrl, stack.serverUrl]. */
+  allowedOrigins: string[] = [],
+): Promise<string[]> {
   const external: string[] = [];
   await page.route('**/*', (route) => {
     const url = route.request().url();
     if (/^(file|data|blob|about):/.test(url)) return route.continue();
     if (process.env.QA_BASE_URL && url.startsWith(process.env.QA_BASE_URL)) return route.continue();
+    if (allowedOrigins.some((o) => url.startsWith(o))) return route.continue();
     external.push(url);
     return route.abort();
   });
@@ -159,4 +164,9 @@ export async function expectCopy(page: Page, strings: string[]) {
   for (const text of strings) {
     await expect.soft(page.getByText(text, { exact: true }).first(), `copy "${text}"`).toBeVisible();
   }
+}
+
+/** Keyboard focus is on the element with this role and accessible name (for a running app). */
+export async function expectFocusOn(page: Page, role: Parameters<Page['getByRole']>[0], name: string | RegExp) {
+  await expect(page.getByRole(role, { name }).first(), `focus should be on the ${role} "${String(name)}"`).toBeFocused();
 }
