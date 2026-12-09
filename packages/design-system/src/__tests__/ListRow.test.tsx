@@ -243,6 +243,48 @@ describe('List row (components.md §6)', () => {
     expect(row.querySelector('[data-part="item-actions"]')!.className).toContain('ms-auto');
   });
 
+  it('item row, actions below (0.6.7): the price wraps under the text at the inline end, never shrinks', () => {
+    render(
+      <List>
+        <ItemRow
+          quantity={2}
+          name="Latte"
+          price="$8.20"
+          actions={<button type="button">Change</button>}
+        />
+      </List>,
+    );
+    const row = document.querySelector('[data-part="item-row"]')!;
+    const line = row.querySelector('[data-part="item-text"]')!.parentElement!;
+    expect(line.className).toContain('flex-wrap');
+    expect(line.className).toContain('gap-3');
+    expect(line.className).not.toContain('nowrap');
+    expect(row.querySelector('[data-part="item-text"]')!.className).toContain('row-leading');
+    const price = row.querySelector('[data-part="item-price"]')!;
+    expect(price.className).toContain('flex-none');
+    expect(price.className).toContain('ms-auto');
+    expect(price).toHaveTextContent('$8.20');
+  });
+
+  it('menu entry row (0.6.7): the title grows from a floor; the button never shrinks and wraps under it at the inline end', () => {
+    render(
+      <List>
+        <MenuEntryRow name="Latte" kind="menu_item" available={false} onToggle={() => {}} />
+      </List>,
+    );
+    const row = document.querySelector('[data-part="menu-entry-row"]')!;
+    const title = row.querySelector('[data-part="entry-title"]')!;
+    const line = title.parentElement!;
+    expect(line.className).toContain('flex-wrap');
+    expect(line.className).toContain('gap-3');
+    expect(line.className).not.toContain('nowrap');
+    expect(title.className).toContain('row-leading');
+    const action = row.querySelector('[data-part="entry-action"]')!;
+    expect(action.className).toContain('flex-none');
+    expect(action.className).toContain('ms-auto');
+    expect(action.querySelector('button')).toHaveTextContent('Make available');
+  });
+
   it('has no axe violations', async () => {
     const { container } = render(
       <div>

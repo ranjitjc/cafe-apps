@@ -277,12 +277,17 @@ export function ItemRow({
       data-item-state={state}
       data-changed={changed || undefined}
     >
-      <div className="flex items-start gap-3">
-        <div className="flex min-w-0 flex-1 flex-col" data-part="item-text">
+      {/* Wrapping row (§6 "Other rows with a trailing part", 0.6.7): the text grows from a floor,
+          the price never shrinks and wraps under the text, at the inline end, at large text. */}
+      <div className="flex flex-wrap items-start gap-3">
+        <div className="row-leading flex flex-col" data-part="item-text">
           {text}
         </div>
         {price ? (
-          <span className={`text-body font-numeric ${muted}`} data-part="item-price">
+          <span
+            className={`ms-auto flex-none text-body font-numeric ${muted}`}
+            data-part="item-price"
+          >
             {price}
           </span>
         ) : null}
@@ -356,23 +361,27 @@ export function MenuEntryRow({
       data-kind={kind}
       data-available={available}
     >
-      <div className="flex min-h-control-height items-center gap-3 py-2">
-        <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+      {/* Wrapping row (§6, 0.6.7): the title grows from a floor; the button never shrinks and wraps
+          under the title, at the inline end, at large text. */}
+      <div className="flex min-h-control-height flex-wrap items-center gap-3 py-2">
+        <span className="row-leading flex flex-wrap items-center gap-2" data-part="entry-title">
           <span className="text-body font-semibold text-text">{name}</span>
           {available ? null : <ItemStateTag state="unavailable" />}
         </span>
-        <Button
-          ref={buttonRef}
-          variant="secondary"
-          aria-label={a11y}
-          loading={loading}
-          busyText={tabletCopy.busy}
-          blocked={blocked}
-          describedBy={blocked ? blockedReasonId : undefined}
-          onClick={onToggle}
-        >
-          {label}
-        </Button>
+        <span className="ms-auto flex flex-none" data-part="entry-action">
+          <Button
+            ref={buttonRef}
+            variant="secondary"
+            aria-label={a11y}
+            loading={loading}
+            busyText={tabletCopy.busy}
+            blocked={blocked}
+            describedBy={blocked ? blockedReasonId : undefined}
+            onClick={onToggle}
+          >
+            {label}
+          </Button>
+        </span>
       </div>
       {children ? <ul className="flex flex-col ps-5">{children}</ul> : null}
     </li>
