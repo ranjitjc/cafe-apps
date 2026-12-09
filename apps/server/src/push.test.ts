@@ -100,6 +100,22 @@ describe('push on', () => {
     });
   });
 
+  it('refuses endpoints the server must not call, and keeps at most 5 subscriptions per order', async () => {
+    const { tablet, order, subscribe } = await setup(true);
+    for (const bad of ['http://127.0.0.1/x', 'https://192.168.0.9/x', 'https://localhost/x']) {
+      const r = await subscribe(bad);
+      expect(r).toMatchObject({ type: 'error', code: 'bad_message' });
+    }
+    for (let i = 1; i <= 7; i++) await subscribe(`https://push.example.com/sub/${i}`);
+    await tablet.request(barista(order.id, 'start_making', 'received'));
+    await tablet.request(barista(order.id, 'mark_ready', 'being_made'));
+    await advance(tablet, 10 * SEC);
+    await sent();
+    expect(sendNotification.mock.calls.map((c) => c[0].endpoint).sort()).toEqual(
+      [3, 4, 5, 6, 7].map((i) => `https://push.example.com/sub/${i}`),
+    );
+  });
+
   it('B3/S10: Ready only on ready confirmed; nothing for Start making or Mark ready itself', async () => {
     const { tablet, order, subscribe } = await setup(true);
     await subscribe();

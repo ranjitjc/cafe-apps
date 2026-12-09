@@ -3,6 +3,7 @@
  * protocol client that validates every message it receives with the Zod schemas and keeps the
  * same local state an app would (snapshot, then order_updated by version).
  */
+import { randomUUID } from 'node:crypto';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -45,6 +46,7 @@ export function tempDbPath(): string {
 
 export interface TestServerOptions {
   devTools?: boolean;
+  allowedOrigins?: string[];
   vapid?: ServerConfig['vapid'];
   orders?: Partial<OrdersConfig>;
   databasePath?: string;
@@ -60,6 +62,7 @@ export async function startTestServer(opts: TestServerOptions = {}): Promise<Run
       databasePath: opts.databasePath ?? tempDbPath(),
       vapid: opts.vapid ?? null,
       devTools: opts.devTools ?? true,
+      allowedOrigins: opts.allowedOrigins ?? [],
       orders: { ...testOrdersConfig, ...opts.orders },
     },
     { logger: silentLogger, wallClock: opts.wallClock ?? clockFrom(T0), ...opts.deps },
@@ -114,8 +117,9 @@ export class TestClient {
     url: string,
     role: 'customer' | 'barista',
     clientId = rid(role),
+    origin?: string,
   ): Promise<TestClient> {
-    const ws = new WebSocket(url);
+    const ws = new WebSocket(url, origin ? { origin } : undefined);
     await new Promise<void>((resolve, reject) => {
       ws.once('open', () => resolve());
       ws.once('error', reject);
@@ -127,9 +131,9 @@ export class TestClient {
   static async connect(
     url: string,
     role: 'customer' | 'barista',
-    opts: { clientId?: string; orders?: Access[] } = {},
+    opts: { clientId?: string; orders?: Access[]; origin?: string } = {},
   ): Promise<TestClient> {
-    const c = await TestClient.open(url, role, opts.clientId);
+    const c = await TestClient.open(url, role, opts.clientId, opts.origin);
     await c.hello(opts.orders);
     return c;
   }
@@ -236,7 +240,7 @@ export function checkoutMsg(
   return {
     type: 'checkout',
     requestId: rid('co'),
-    checkoutKey: rid('key'),
+    checkoutKey: randomUUID(),
     customerFirstName: 'Sam',
     pickup: { kind: 'asap' },
     lines: DEFAULT_LINES,

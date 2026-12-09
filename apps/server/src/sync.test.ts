@@ -790,7 +790,11 @@ describe('§5 shared exceptions', () => {
     ).toMatchObject({ outcome: { kind: 'refused', refusal: { code: 'G1' } } });
 
     expect(
-      await phone.request({ type: 'checkout_status', requestId: rid(), checkoutKey: 'never-sent' }),
+      await phone.request({
+        type: 'checkout_status',
+        requestId: rid(),
+        checkoutKey: 'never-sent-0000000000',
+      }),
     ).toMatchObject({ outcome: { kind: 'unknown' } });
 
     // A phone that lost the reply can watch the order it gets back (Checking payment -> Received).

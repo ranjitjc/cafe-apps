@@ -84,6 +84,9 @@ export interface StoredOrder {
   businessDay: string;
 }
 
+/** Most push subscriptions kept per order; a new one replaces the oldest. */
+export const MAX_PUSH_SUBSCRIPTIONS_PER_ORDER = 5;
+
 export class Store {
   readonly db: DatabaseSync;
 
@@ -230,14 +233,23 @@ export class Store {
 
   /* -------------------------------- push ---------------------------------- */
 
+  /** Saves a subscription; an order keeps at most MAX_PUSH_SUBSCRIPTIONS_PER_ORDER (oldest replaced). */
   savePushSubscription(orderId: string, sub: PushSubscriptionJson, at: string): void {
     this.db
       .prepare(
         `INSERT INTO push_subscriptions (endpoint, order_id, subscription, created_at)
          VALUES (?, ?, ?, ?)
-         ON CONFLICT (endpoint, order_id) DO UPDATE SET subscription = excluded.subscription`,
+         ON CONFLICT (endpoint, order_id) DO UPDATE
+           SET subscription = excluded.subscription, created_at = excluded.created_at`,
       )
       .run(sub.endpoint, orderId, JSON.stringify(sub), at);
+    this.db
+      .prepare(
+        `DELETE FROM push_subscriptions WHERE order_id = ? AND rowid NOT IN (
+           SELECT rowid FROM push_subscriptions WHERE order_id = ?
+           ORDER BY created_at DESC, rowid DESC LIMIT ?)`,
+      )
+      .run(orderId, orderId, MAX_PUSH_SUBSCRIPTIONS_PER_ORDER);
   }
 
   pushSubscriptionsFor(orderId: string): PushSubscriptionJson[] {

@@ -220,3 +220,56 @@ describe('duplicate requests', () => {
     expect(b).toMatchObject({ ok: false, refusal: { kind: 'duplicate' } });
   });
 });
+
+describe('WebSocket origin check (review issue 1)', () => {
+  let originServer: RunningServer;
+  beforeEach(async () => {
+    originServer = await startTestServer({ allowedOrigins: ['http://192.168.1.20:5173'] });
+  });
+  afterEach(async () => {
+    await originServer.stop();
+  });
+
+  const tryOrigin = async (origin: string | undefined) => {
+    try {
+      const c = await TestClient.connect(originServer.url, 'customer', { origin });
+      await c.close();
+      return 'accepted';
+    } catch (e) {
+      return (e as Error).message;
+    }
+  };
+
+  it('accepts localhost and 127.0.0.1 on any port, http or https', async () => {
+    for (const o of [
+      'http://localhost:5173',
+      'http://localhost:5174',
+      'http://127.0.0.1:5173',
+      'https://localhost:8443',
+      'https://127.0.0.1:3000',
+    ])
+      expect(await tryOrigin(o), o).toBe('accepted');
+  });
+
+  it('accepts an origin on the ALLOWED_ORIGINS list', async () => {
+    expect(await tryOrigin('http://192.168.1.20:5173')).toBe('accepted');
+  });
+
+  it('refuses any other browser origin with 403', async () => {
+    for (const o of [
+      'https://evil.example',
+      'http://192.168.1.21:5173',
+      'http://192.168.1.20:5174',
+      'https://192.168.1.20:5173',
+      'http://localhost.evil.example',
+      'http://evil.example:5173',
+      'null',
+    ])
+      expect(await tryOrigin(o), o).toMatch(/403/);
+    expect(originServer.connections()).toBe(0);
+  });
+
+  it('accepts a client that sends no Origin (not a browser: tests, e2e, QA)', async () => {
+    expect(await tryOrigin(undefined)).toBe('accepted');
+  });
+});

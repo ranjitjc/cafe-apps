@@ -29,6 +29,42 @@ describe('server shell', () => {
     expect(() => loadConfig({ PORT: 'abc' })).toThrow();
   });
 
+  it('fails at start-up with a clear message for bad settings', () => {
+    expect(() => loadConfig({ CAFE_TIME_ZONE: 'Mars/Olympus' })).toThrow(
+      /CAFE_TIME_ZONE.*Mars\/Olympus/,
+    );
+    expect(() => loadConfig({ CAFE_OPENS: '7:30' })).toThrow(/CAFE_OPENS must be HH:MM/);
+    expect(() => loadConfig({ CAFE_OPENS: '24:00' })).toThrow(/CAFE_OPENS/);
+    expect(() => loadConfig({ CAFE_CLOSES: '5pm' })).toThrow(/CAFE_CLOSES must be HH:MM/);
+    expect(() => loadConfig({ CAFE_CLOSES: '07:30' })).toThrow(/must be after CAFE_OPENS/);
+    expect(() => loadConfig({ CAFE_OPENS: '18:00' })).toThrow(/must be after CAFE_OPENS/);
+    expect(() => loadConfig({ PORT: '0' })).toThrow(/PORT/);
+    expect(() => loadConfig({ PORT: '70000' })).toThrow(/PORT/);
+    expect(() => loadConfig({ PORT: '80.5' })).toThrow(/PORT/);
+    expect(
+      loadConfig({ CAFE_TIME_ZONE: 'Europe/London', CAFE_OPENS: '06:00' }).orders.timeZone,
+    ).toBe('Europe/London');
+  });
+
+  it('ALLOWED_ORIGINS: empty by default, full origins only, no wildcards', () => {
+    expect(loadConfig({}).allowedOrigins).toEqual([]);
+    expect(
+      loadConfig({ ALLOWED_ORIGINS: 'http://192.168.1.20:5173, https://cafe.example' })
+        .allowedOrigins,
+    ).toEqual(['http://192.168.1.20:5173', 'https://cafe.example']);
+    for (const bad of [
+      '*',
+      'http://*.example.com',
+      '192.168.1.20:5173',
+      'http://192.168.1.20:5173/',
+      'http://192.168.1.20:5173/app',
+      'ftp://host',
+      'not a url',
+      'http://a.example,,http://b.example',
+    ])
+      expect(() => loadConfig({ ALLOWED_ORIGINS: bad }), bad).toThrow(/ALLOWED_ORIGINS/);
+  });
+
   it('the chosen SQLite driver (node:sqlite) works on this Node version', () => {
     const db = new DatabaseSync(':memory:');
     db.exec('CREATE TABLE t (id TEXT PRIMARY KEY, body TEXT NOT NULL)');

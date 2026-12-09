@@ -35,6 +35,33 @@ export function isTimeZone(value: string): boolean {
   }
 }
 const id = z.string().min(1).max(100);
+/** A checkout key must be hard to guess: a repeat returns the order's access token (§5.7). A UUID is 36. */
+export const MIN_CHECKOUT_KEY_LENGTH = 16;
+const checkoutKey = z.string().min(MIN_CHECKOUT_KEY_LENGTH).max(100);
+
+/**
+ * True for a web push endpoint the server may call: `https:`, no credentials, and a host that is a
+ * name on the public internet (not an IP address, `localhost`, or a `.local`, `.internal` or
+ * `.localhost` name). The server sends a request to this URL, so it must not reach internal hosts.
+ */
+export function isAllowedPushEndpoint(value: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== 'https:' || url.username || url.password) return false;
+  const host = url.hostname.toLowerCase().replace(/\.$/, '');
+  if (!host || host.includes(':') || host.startsWith('[')) return false; // IPv6
+  if (/^[0-9.]+$/.test(host) || /^0x[0-9a-f]+$/.test(host)) return false; // IPv4 in any form
+  if (!host.includes('.')) return false; // single-label names such as "localhost" or "intranet"
+  return !['localhost', 'local', 'internal'].some((s) => host === s || host.endsWith(`.${s}`));
+}
+const pushEndpoint = z
+  .url()
+  .max(2000)
+  .refine(isAllowedPushEndpoint, 'Push endpoint must be an https URL on a public host name');
 const requestId = z.string().min(1).max(100);
 
 /* ---------------------------------------------------------------------------------------- */
@@ -260,7 +287,7 @@ export const checkoutSchema = z.object({
   type: z.literal('checkout'),
   requestId,
   /** One key per checkout attempt (§5.7): repeats reuse it, Try again and post-refusal get a new one. */
-  checkoutKey: id,
+  checkoutKey,
   customerFirstName: z.string().max(200),
   pickup: pickupSchema,
   lines: z.array(basketLineSchema).max(50),
@@ -270,7 +297,7 @@ export const checkoutSchema = z.object({
 export const checkoutStatusSchema = z.object({
   type: z.literal('checkout_status'),
   requestId,
-  checkoutKey: id,
+  checkoutKey,
 });
 
 export const customerActionSchema = z.object({
@@ -295,7 +322,7 @@ export const pushSubscribeSchema = z.object({
   access: z.array(orderAccessSchema).min(1).max(50),
   /** PushSubscription.toJSON() from the phone's service worker registration. */
   subscription: z.object({
-    endpoint: z.url(),
+    endpoint: pushEndpoint,
     expirationTime: z.number().nullable().optional(),
     keys: z.object({ p256dh: z.string(), auth: z.string() }),
   }),
@@ -304,7 +331,7 @@ export const pushSubscribeSchema = z.object({
 export const pushUnsubscribeSchema = z.object({
   type: z.literal('push_unsubscribe'),
   requestId,
-  endpoint: z.url(),
+  endpoint: z.url().max(2000),
 });
 
 export const baristaActionSchema = z.object({
