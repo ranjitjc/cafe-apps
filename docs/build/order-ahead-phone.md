@@ -13,7 +13,7 @@ pnpm install
 cp .env.example .env                     # placeholders; never commit .env
 pnpm dev                                 # repo root: phone 5173, tablet 5174, server 8787
 pnpm --filter @kirks/phone dev           # the phone alone (needs the server)
-pnpm --filter @kirks/phone test          # Vitest + RTL + axe (159 tests)
+pnpm --filter @kirks/phone test          # Vitest + RTL + axe (166 tests)
 pnpm --filter @kirks/phone typecheck
 pnpm --filter @kirks/phone lint
 pnpm --filter @kirks/phone build         # dist/

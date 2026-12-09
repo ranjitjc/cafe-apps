@@ -183,7 +183,7 @@ Shown only with `?dev` in the URL (kept across in-app links) **and** the server'
 | --- | --- |
 | `pnpm --filter @kirks/tablet typecheck` | pass |
 | `pnpm --filter @kirks/tablet lint` | pass (ESLint 0 problems, Prettier clean) |
-| `pnpm --filter @kirks/tablet test` | **103 passed** in 7 files (`App` 14, `actions` 16, `alerts` 9, `messages` 11, `screens` 20, `states` 11, `unit` 22) |
+| `pnpm --filter @kirks/tablet test` | **108 passed** in 7 files (`App` 17, `actions` 16, `alerts` 9, `messages` 11, `screens` 20, `states` 13, `unit` 22) |
 | `pnpm --filter @kirks/tablet build` | pass |
 | `pnpm tokens:check` (root) | pass: "Tokens are in sync with docs/design-system/tokens.css." |
 

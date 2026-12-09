@@ -444,19 +444,19 @@ With `DEV_TOOLS` off every `dev` message gets `error not_allowed` (with `request
 | `clock.ts`, `logger.ts`, `menu-seed.ts`, `scripts/vapid.ts` | Server clock with dev offset; log lines; seed loader; key generator. |
 | `test/harness.ts` | Test server on a random port with a temp SQLite file, and `TestClient` (validates every server message with Zod, holds state like an app, `agree()` for two-client checks). |
 
-### 9.10 Tests (`pnpm --filter @kirks/server test`: 98 tests, about 2.5 s)
+### 9.10 Tests (`pnpm --filter @kirks/server test`: 102 tests, about 2.5 s; counts per file refreshed 2026-12-09)
 
 Every test runs a real server on a random port with a temporary SQLite file; every message a client receives is validated against the server-message schema, and `agree()` checks the phone's copy equals the tablet's (customer projection) and the server's record at the same version.
 
 | File | Tests | Covers |
 | --- | --- | --- |
-| `sync.test.ts` | 37 | Contract §4 and §5 rows with a phone and a tablet (table below). |
-| `protocol.test.ts` | 12 | Bad JSON, schema errors, protocol mismatch, hello first, roles, HTTP endpoints and other paths, snapshot contents, tablet sees all and phone sees its own, tokens, customer views without tablet data, `watch_order`, `serverTime` and `seq`, repeated `requestId` per client. |
+| `sync.test.ts` | 39 | Contract §4 and §5 rows with a phone and a tablet (table below). |
+| `protocol.test.ts` | 17 | Bad JSON, schema errors, protocol mismatch, hello first, roles, HTTP endpoints and other paths, snapshot contents, tablet sees all and phone sees its own, tokens, customer views without tablet data, `watch_order`, `serverTime` and `seq`, repeated `requestId` per client. |
 | `scheduler.test.ts` | 9 | Each timed rule firing on its own with short durations (S10, S1, S2, S3, S4 + S9, S5), and restart catch-up (sweep after closing, ready confirmed and late Undo after restart, dev clock offset kept). |
-| `persistence.test.ts` | 7 | Restart keeps orders, menu, "Got it" state, access and numbering; the closing sweep's cleared "Got it" survives a restart while a Cancelled order stays marked; repeated `requestId` and checkout key after restart; memory equals SQLite; other days stored but not in the tablet snapshot; migrations and rollback. |
+| `persistence.test.ts` | 8 | Restart keeps orders, menu, "Got it" state, access and numbering; the closing sweep's cleared "Got it" survives a restart while a Cancelled order stays marked; repeated `requestId` and checkout key after restart; memory equals SQLite; other days stored but not in the tablet snapshot; migrations and rollback. |
 | `dev-tools.test.ts` | 6 | Off: every dev action refused, stored offset ignored. On: fail next payment once, clock move and reset (applied once per `requestId`), drop and refuse by role, `self`, `all` refused at upgrade. |
-| `push.test.ts` | 11 | web-push mocked: off without keys; keys used and published; every push-worthy event with its exact text; title `Order {n}`, tag `order-{orderId}` and `renotify` on every kind; no push for Mark ready itself, B5, customer actions; Pickup overdue once; sweep reasons; per-order subscriptions; 410 removes; failures don't break updates. |
-| `menu-seed.test.ts`, `config.test.ts` | 2 + 2 | Seed matches the designs and the fixtures; config defaults and the driver. |
+| `push.test.ts` | 15 | web-push mocked: off without keys; keys used and published; every push-worthy event with its exact text; title `Order {n}`, tag `order-{orderId}` and `renotify` on every kind; no push for Mark ready itself, B5, customer actions; Pickup overdue once; sweep reasons; per-order subscriptions; 410 removes; failures don't break updates; the endpoint allow-list at subscribe time (look-alikes, known hosts, a production server with no extra suffixes) and again at send time (a stored subscription whose host is no longer allowed is skipped, the allowed one is still sent to). |
+| `menu-seed.test.ts`, `config.test.ts` | 3 + 5 | Seed matches the designs and the fixtures; config defaults and the driver. |
 
 **Contract §4 and §5 sync checklist, row by row** (test names in `sync.test.ts` start with the row):
 
@@ -816,3 +816,22 @@ Fixes for QA's code review rerun (issues 10 to 15) and the sync check (issue 1),
 **Measured overflow** (throwaway Playwright script outside the repo, production builds, real server, root font size 200%): phone menu, P2 option rows, cart (two items, with Change and Remove) and order page with the P6-N9 banner, each at 390 and 320 wide: **0 px**. Tablet T2 and T5 at 1024 wide: **0 px**. At 1024 px and 200% text the T5 "Mark unavailable" button is as wide as the row, so it sits under the title and fills the row.
 
 **Test counts.** `pnpm test` **1133 passed** (`@kirks/orders` 561, `@kirks/server` 101, `@kirks/design-system` 198, phone 165, tablet 108). Typecheck, lint (0 errors, 19 known warnings), build and `tokens:check` pass. `pnpm test:e2e` was not run (QA is re-running).
+
+### 12.9 Phase 6: QA final re-check fixes (2026-12-09)
+
+Design system **0.6.8** (README changelog row of 2026-12-09).
+
+| What | Change | Where |
+| --- | --- | --- |
+| N1 (minor): cart page said "Your cart is empty." on first load | Before the first snapshot the cafe's day isn't known (the phone's clock may be a day off), so `useBasket` now reads the saved cart whatever day it carries (`readBasket(null)`) and compares days only after the first snapshot, as `useSavedOrders({ keepBeforeSnapshot })` does for orders. The flow has no loading state for the cart page, so with no menu yet it shows the heading and the saved lines' cart bar, never the empty cart. Question for UX (recommended default: keep this) in the hand-off. | `PhoneProvider.tsx`, `state/saved.ts`; test `basket.test.tsx` "F7: a cart saved under another day ..." (fails without the fix) |
+| N2 (minor): focus partly hidden on P2 at 320 px / 200% text | `OptionChooser` rows: the hidden input is anchored at the row's top (`top-0 start-0`), the row has `scroll-margin-ring` (`--focus-ring-width` + `--focus-ring-offset`, a new utility), and a keyboard focus calls `scrollIntoView({ block: 'nearest' })` on the whole row, which uses the page's measured scroll padding (components.md §3 "Focus scrolls the whole row into view", 0.6.8). The 44 px target and the hidden-input rule are unchanged. Test setups got a no-op `scrollIntoView` (jsdom has none). | `OptionChooser.tsx`, `utilities.css`, the three `test-setup` files; test `OptionChooser.test.tsx` |
+| "Received" badge split mid-word at 320 px / 200% text | `badge-box`, `tag-box-edged` and `tag-box` now wrap (`flex-wrap`), and the label has the new `badge-text` utility (flex basis `min-content`, `overflow-wrap: break-word`): the label wraps at word boundaries, and when its longest word doesn't fit beside the icon it drops under the icon. A word longer than the whole box still breaks as a last resort. A multi-word tag with room still sits on one line beside its icon. Raised to Design Systems as a question (a one-line rule for components.md §8). | `utilities.css`, `Tags.tsx`; test `Tags.test.tsx` |
+| Version | Package, `DESIGN_SYSTEM_VERSION` and the `index.ts` header: 0.6.8. | `package.json`, `version.ts`, `index.ts`, `tailwind.test.ts` |
+| Push send-time recheck | New test: the database holds two subscriptions; the server restarts with a narrower `PUSH_ALLOWED_HOST_SUFFIXES`; only the still-allowed one is sent to. It fails if the recheck in `PushService.send` is removed. | `push.test.ts` |
+| Stale notes | Test counts in §9.10 (server 102; `push.test.ts` 15), phone notes (166) and tablet notes (108) refreshed. | notes |
+
+**Measured in a browser** (throwaway Playwright script outside the repo, production builds, real server, root font size 200%). N2: Tab through P2 (Latte) at 390 and 320 wide: every option row's top edge is at or below the header's bottom edge plus the ring (the 320 px Extra shot and Vanilla syrup rows are 468 and 564 px tall, taller than the 381 px clear area, so their top edge aligns to the header; before the fix their tops were at 36 px and -12 px, under an 80 px header); at 390 both rows end above the bottom bar. N1: `/basket` with the server refusing connections and the phone clock a day ahead and a day behind: no "empty" text, and the saved Latte shows once the server answers. Badge: "Received" at 320 wide: 192 px wide, 116 px tall, "Recei / ved" before, no mid-word break after, on the order page and the Your orders card; 233 px, one line, at 390; "Swap or refund needed" is one line (221 px) with room.
+
+**Test counts.** `pnpm test` **1137 passed** (`@kirks/orders` 561, `@kirks/server` 102, `@kirks/design-system` 200, phone 166, tablet 108). Typecheck, lint (0 errors, 19 known warnings), build and `tokens:check` pass. `pnpm test:e2e`: 19 passed, run `e2e/runs/2026-12-09_0648_c8e8df8`.
+
+**State-ID audit** (throwaway script; every state ID in the state tables of the two flows against the notes' state maps and `apps/*/src`; ranges such as "P3-2 to P3-9" count as covered). Phone: 150 IDs (P0 to P7, P6-C, P6-N, P6-S, P6-P, PN); tablet: 95 IDs (T0 to T6, OC-1 to OC-48). None is missing from the notes (71 phone and 84 tablet are named in a row; 77 phone and 11 tablet are covered by a range row). IDs with no literal reference in `apps/<app>/src` (code or test), listed in the hand-off report.
