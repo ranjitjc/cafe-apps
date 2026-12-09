@@ -130,6 +130,8 @@ Copy: every visible and announced string comes from `tabletCopy` / `tabletText` 
 | OC-40 to OC-46 | Phone swaps, refunds, or lets the window end (Dev "+5 min"); refund every item for OC-43; cancel while flagged for OC-44. | `states.test.tsx` |
 | OC-47 | Make available: no change to open orders. | `screens.test.tsx` |
 | OC-48 | Mark ready crossed with Mark unavailable (server reply `blocked: 'mark_ready'`). Two lines in one inline message, cleared together. Real server: a second barista marks the item unavailable while the tablet's messages are held, then tap Mark ready. | `actions.test.tsx`, `messages.test.tsx`, browser run 7.2 |
+| T2-1 | `screens/OrderDetail.tsx` | The order is Received or Being made and an item is Normal or Swapped: a "Mark unavailable" button on that item (to T3) | Open an order from the board (Received or Being made) | `screens.test.tsx` ("opens from the open link ... Mark unavailable per item (T2-1)") |
+| T2-2 | `screens/OrderDetail.tsx` (`markable`, no button and nothing to explain) | The item is Unavailable or Refunded, or the order is Ready, Picked up or Canceled | Open such an order; or Mark ready on an open order and watch the buttons go | `screens.test.tsx` ("T2-2: no Mark unavailable on Unavailable items, or on a Ready or Canceled order") |
 | T3-1 to T3-6 | Mark unavailable on an item in T2. | `screens.test.tsx` |
 
 ---
@@ -215,7 +217,7 @@ Production build in headless Chromium (browser time zone Europe/London, cafe zon
 | DS-1 | `TabletPage` had no leading slot | Design Systems | **Resolved** (`leading`, `clock`): T1, T2, T4, T5 use `TabletPage`. |
 | DS-2 | Zero offset utilities missing | Design Systems | **Resolved**: local utilities removed from `index.css`. |
 | #3, #4 | US money, `formatTime`, "Canceled" | Chief of Staff | **Resolved** by stage A. |
-| DS-T2-cue | Cue tag position in T2 | Design Systems | **Resolved** (0.6.6): first in the main column, filled from the order's current cue, nothing when none; the attention edge and fill follow the cue level. The `TODO` marker is removed. |
+| DS-T2-cue | Cue tag position in T2 | Design Systems | **Resolved** (0.6.6) and built: the cue tag is first in the main column on T2, on its own line above the order status, filled from the order's current cue (nothing when none); the attention edge and fill follow the cue level. The `TODO(design-gap DS-T2-cue)` marker was still in `OrderCard.tsx` and was removed in the Checkpoint 6 fixes (QA review 1 issue 12). |
 | Q1 (time zone) | Zone from `.env` | Chief of Staff | **Resolved**: read from the snapshot's `timeZone`. |
 | New-1 | `mark_unavailable` with `fromOrder` on an order that is already canceled or picked up gets `refusal: invalid` ("unknown order") from the shared machine (it only searches open orders), while the build notes (`order-ahead.md` §4) expect `conflict`. | Chief of Staff (shared `@kirks/orders` `markUnavailable`) | Tablet reads `invalid` plus an order that is canceled or picked up as a conflict (`actions.ts`, test in `screens.test.tsx`), so T3-6 works now. If the shared machine returns `conflict`, the tablet code is simply not reached. |
 | New-2 | `app/format.ts` and `components/SubPage.tsx` are unused. | Chief of Staff | Deleted (approved, phase 5 follow-up). |
