@@ -122,6 +122,8 @@ export class PushService {
     private store: Store,
     private log: Logger,
     private lib: WebPushLike = webpush as unknown as WebPushLike,
+    /** Called again before every send, so a stored endpoint that is no longer allowed is skipped. */
+    private endpointAllowed: (endpoint: string) => boolean = () => true,
   ) {
     this.enabled = false;
     this.publicKey = null;
@@ -148,6 +150,10 @@ export class PushService {
   }
 
   private async send(sub: PushSubscriptionJson, payload: PushPayload): Promise<void> {
+    if (!this.endpointAllowed(sub.endpoint)) {
+      this.log.warn(`push: skipped, ${hostOf(sub.endpoint)} is not an allowed push service host`);
+      return;
+    }
     try {
       await this.lib.sendNotification(sub, JSON.stringify(payload), {
         TTL: 3600,

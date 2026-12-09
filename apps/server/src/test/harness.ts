@@ -47,6 +47,8 @@ export function tempDbPath(): string {
 export interface TestServerOptions {
   devTools?: boolean;
   allowedOrigins?: string[];
+  /** Test push hosts only; production gets none unless PUSH_ALLOWED_HOST_SUFFIXES says so. */
+  pushAllowedHostSuffixes?: string[];
   vapid?: ServerConfig['vapid'];
   orders?: Partial<OrdersConfig>;
   databasePath?: string;
@@ -63,6 +65,7 @@ export async function startTestServer(opts: TestServerOptions = {}): Promise<Run
       vapid: opts.vapid ?? null,
       devTools: opts.devTools ?? true,
       allowedOrigins: opts.allowedOrigins ?? [],
+      pushAllowedHostSuffixes: opts.pushAllowedHostSuffixes ?? ['example.com', 'example.invalid'],
       orders: { ...testOrdersConfig, ...opts.orders },
     },
     { logger: silentLogger, wallClock: opts.wallClock ?? clockFrom(T0), ...opts.deps },

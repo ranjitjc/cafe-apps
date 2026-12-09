@@ -116,6 +116,38 @@ describe('push on', () => {
     );
   });
 
+  it('refuses a look-alike of a known push host, and accepts the known hosts (review 1 issue 13)', async () => {
+    const { subscribe } = await setup(true);
+    for (const bad of [
+      'https://fcm.googleapis.com.evil.example/fcm/send/abc',
+      'https://push.evil.example/send',
+      'https://example.com.evil.net/send',
+    ])
+      expect(await subscribe(bad), bad).toMatchObject({ type: 'error', code: 'bad_message' });
+    for (const good of [
+      'https://fcm.googleapis.com/fcm/send/abc',
+      'https://updates.push.services.mozilla.com/wpush/v2/abc',
+      'https://web.push.apple.com/QGxyz',
+    ])
+      expect(await subscribe(good), good).toMatchObject({ ok: true });
+  });
+
+  it('a production server (no extra suffixes) refuses the test hosts', async () => {
+    await server.stop();
+    server = await startTestServer({ vapid, pushAllowedHostSuffixes: [] });
+    const phone = track(await TestClient.connect(server.url, 'customer'));
+    const placed = await placeOrder(phone);
+    const sub = (endpoint: string) =>
+      phone.request({
+        type: 'push_subscribe',
+        requestId: rid(),
+        access: [placed.access],
+        subscription: { endpoint, keys: { p256dh: 'p', auth: 'a' } },
+      });
+    expect(await sub('https://push.example.com/sub/1')).toMatchObject({ code: 'bad_message' });
+    expect(await sub('https://fcm.googleapis.com/fcm/send/abc')).toMatchObject({ ok: true });
+  });
+
   it('B3/S10: Ready only on ready confirmed; nothing for Start making or Mark ready itself', async () => {
     const { tablet, order, subscribe } = await setup(true);
     await subscribe();

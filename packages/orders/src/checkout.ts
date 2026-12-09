@@ -161,11 +161,13 @@ export function checkCheckout(
   ctx: { now: Date; config: OrdersConfig; menu: Menu; paused: boolean },
 ): CheckoutCheck {
   const { now, config, menu } = ctx;
-  if (req.lines.length === 0)
-    return { ok: false, refusal: { code: 'invalid', detail: 'empty cart', lineIndexes: [] } };
   const state = orderingState(now, config, ctx.paused);
   if (!state.open) return { ok: false, refusal: { code: 'R1', opensAt: state.opensAt } };
   if (state.paused) return { ok: false, refusal: { code: 'R2' } };
+
+  // `invalid` comes after R1 and R2 (§5.6): an empty cart while closed or paused says so first.
+  if (req.lines.length === 0)
+    return { ok: false, refusal: { code: 'invalid', detail: 'empty cart', lineIndexes: [] } };
 
   // A cart that no longer matches the menu can't be priced: refused before payment (§5.6).
   const mismatched = cartLineProblems(menu, req.lines);

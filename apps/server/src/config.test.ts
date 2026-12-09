@@ -46,6 +46,18 @@ describe('server shell', () => {
     ).toBe('Europe/London');
   });
 
+  it('PUSH_ALLOWED_HOST_SUFFIXES: empty by default, host-name suffixes only, checked at start-up', () => {
+    expect(loadConfig({}).pushAllowedHostSuffixes).toEqual([]);
+    expect(
+      loadConfig({ PUSH_ALLOWED_HOST_SUFFIXES: 'push.example.com, other.example.org' })
+        .pushAllowedHostSuffixes,
+    ).toEqual(['push.example.com', 'other.example.org']);
+    for (const bad of ['*.example.com', 'https://push.example.com', '10.0.0.1', 'localhost'])
+      expect(() => loadConfig({ PUSH_ALLOWED_HOST_SUFFIXES: bad }), bad).toThrow(
+        /PUSH_ALLOWED_HOST_SUFFIXES/,
+      );
+  });
+
   it('ALLOWED_ORIGINS: empty by default, full origins only, no wildcards', () => {
     expect(loadConfig({}).allowedOrigins).toEqual([]);
     expect(

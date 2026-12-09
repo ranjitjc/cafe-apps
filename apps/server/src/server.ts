@@ -14,6 +14,7 @@ import type { AddressInfo } from 'node:net';
 import type { Duplex } from 'node:stream';
 import { WebSocket, WebSocketServer, type RawData } from 'ws';
 import {
+  isAllowedPushEndpoint,
   parseClientMessage,
   PROTOCOL_VERSION,
   SYNC_PATH,
@@ -118,7 +119,9 @@ export async function startServer(
     log,
     seedMenu: loadMenuSeed(),
   });
-  const push = new PushService(config.vapid, store, log, deps.webPush);
+  const push = new PushService(config.vapid, store, log, deps.webPush, (endpoint) =>
+    isAllowedPushEndpoint(endpoint, config.pushAllowedHostSuffixes),
+  );
 
   const conns = new Set<Conn>();
   let nextConnId = 1;
@@ -376,6 +379,16 @@ export async function startServer(
       );
     const parsed = parseClientMessage(raw);
     if (!parsed.ok) return error(conn, 'bad_message', parsed.error, requestId);
+    if (
+      parsed.message.type === 'push_subscribe' &&
+      !isAllowedPushEndpoint(parsed.message.subscription.endpoint, config.pushAllowedHostSuffixes)
+    )
+      return error(
+        conn,
+        'bad_message',
+        'Push endpoint must be on a known push service host',
+        requestId,
+      );
     try {
       dispatch(conn, parsed.message);
     } catch (e) {

@@ -8,7 +8,9 @@ import {
   isCustomerChangeNotApplied,
   isTimeZone,
   PROTOCOL_VERSION,
+  isAllowedPushEndpoint,
   parseClientMessage,
+  parsePushHostSuffixes,
   parseServerMessage,
   reconnectDelay,
   type orderViewSchema,
@@ -248,6 +250,56 @@ describe('sync protocol schemas', () => {
       'not a url',
     ])
       expect(subscribe(bad), bad).toBe(false);
+  });
+
+  it('allows push endpoints only on a known push service host, or a suffix the server adds (review 1 issue 13)', () => {
+    for (const ok of [
+      'https://fcm.googleapis.com/fcm/send/abc:def',
+      'https://updates.push.services.mozilla.com/wpush/v2/abc',
+      'https://web.push.apple.com/QGxyz',
+      'https://wns2-par02p.notify.windows.com/w/?token=abc',
+      'https://FCM.googleapis.com./fcm/send/abc',
+    ])
+      expect(isAllowedPushEndpoint(ok), ok).toBe(true);
+    for (const bad of [
+      'https://fcm.googleapis.com.evil.example/fcm/send/abc',
+      'https://evilfcm.googleapis.com.example/x',
+      'https://notfcm.googleapis.com/x',
+      'https://googleapis.com/x',
+      'https://evil.example/https://fcm.googleapis.com/x',
+      'https://fcm.googleapis.com@evil.example/x',
+      'https://push.example.com/send/abc',
+      'http://fcm.googleapis.com/fcm/send/abc',
+      'https://127.0.0.1/send',
+    ])
+      expect(isAllowedPushEndpoint(bad), bad).toBe(false);
+    expect(isAllowedPushEndpoint('https://push.example.com/send/abc', ['example.com'])).toBe(true);
+    expect(isAllowedPushEndpoint('https://push.example.com.evil.example/x', ['example.com'])).toBe(
+      false,
+    );
+    // An added suffix never makes an unsafe shape pass.
+    expect(isAllowedPushEndpoint('https://localhost/x', ['localhost'])).toBe(false);
+  });
+
+  it('PUSH_ALLOWED_HOST_SUFFIXES: empty by default; host-name suffixes only', () => {
+    expect(parsePushHostSuffixes(undefined)).toEqual([]);
+    expect(parsePushHostSuffixes(' ')).toEqual([]);
+    expect(parsePushHostSuffixes('push.example.com, other.example.org')).toEqual([
+      'push.example.com',
+      'other.example.org',
+    ]);
+    for (const bad of [
+      '*.example.com',
+      'https://push.example.com',
+      'push.example.com/path',
+      'push.example.com:443',
+      'PUSH.example.com',
+      'com',
+      '10.0.0.1',
+      'push..example.com',
+      'push.example.com,',
+    ])
+      expect(() => parsePushHostSuffixes(bad), bad).toThrow(/PUSH_ALLOWED_HOST_SUFFIXES/);
   });
 
   it('rejects malformed requests and wrong protocol versions', () => {

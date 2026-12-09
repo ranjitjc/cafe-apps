@@ -40,11 +40,28 @@ export const MIN_CHECKOUT_KEY_LENGTH = 16;
 const checkoutKey = z.string().min(MIN_CHECKOUT_KEY_LENGTH).max(100);
 
 /**
- * True for a web push endpoint the server may call: `https:`, no credentials, and a host that is a
+ * Host-name suffixes of the browsers' push services (Web Push, RFC 8030). A push endpoint host
+ * must equal one of these or be a sub-domain of one (`fcm.googleapis.com.evil.example` is not).
+ * `PUSH_ALLOWED_HOST_SUFFIXES` (server) adds more.
+ *  - Chrome, Edge, Opera, Samsung Internet and other Chromium browsers on Android and desktop:
+ *    Firebase Cloud Messaging, `fcm.googleapis.com`.
+ *  - Firefox: Mozilla autopush, `updates.push.services.mozilla.com` (and `push.services.mozilla.com`).
+ *  - Safari and Home Screen web apps on iOS and macOS: `web.push.apple.com`.
+ *  - Edge on Windows (when it uses Windows push): `notify.windows.com`.
+ */
+export const KNOWN_PUSH_HOST_SUFFIXES: readonly string[] = [
+  'fcm.googleapis.com',
+  'push.services.mozilla.com',
+  'web.push.apple.com',
+  'notify.windows.com',
+];
+
+/**
+ * True for a web push endpoint that is shaped safely: `https:`, no credentials, and a host that is a
  * name on the public internet (not an IP address, `localhost`, or a `.local`, `.internal` or
  * `.localhost` name). The server sends a request to this URL, so it must not reach internal hosts.
  */
-export function isAllowedPushEndpoint(value: string): boolean {
+export function isPublicPushEndpoint(value: string): boolean {
   let url: URL;
   try {
     url = new URL(value);
@@ -58,10 +75,61 @@ export function isAllowedPushEndpoint(value: string): boolean {
   if (!host.includes('.')) return false; // single-label names such as "localhost" or "intranet"
   return !['localhost', 'local', 'internal'].some((s) => host === s || host.endsWith(`.${s}`));
 }
+/** The host of an https URL, lower-case without a trailing dot, or null when it isn't a URL. */
+function hostOfUrl(value: string): string | null {
+  try {
+    return new URL(value).hostname.toLowerCase().replace(/\.$/, '');
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * True when the endpoint is safely shaped (`isPublicPushEndpoint`) and its host is, or is a
+ * sub-domain of, a known push service (`KNOWN_PUSH_HOST_SUFFIXES`) or one of `extraSuffixes`
+ * (the server's `PUSH_ALLOWED_HOST_SUFFIXES`). A name is checked, not what it resolves to, so
+ * only hosts that are trusted by name can be called.
+ */
+export function isAllowedPushEndpoint(
+  value: string,
+  extraSuffixes: readonly string[] = [],
+): boolean {
+  if (!isPublicPushEndpoint(value)) return false;
+  const host = hostOfUrl(value);
+  if (!host) return false;
+  return [...KNOWN_PUSH_HOST_SUFFIXES, ...extraSuffixes].some(
+    (suffix) => host === suffix || host.endsWith(`.${suffix}`),
+  );
+}
+
+/**
+ * Checks `PUSH_ALLOWED_HOST_SUFFIXES`: comma-separated host-name suffixes such as
+ * `push.example.com`, lower-case letters, digits and hyphens, at least two labels, no scheme, port,
+ * path or wildcard, and not an IP address. Throws an error naming the variable.
+ */
+export function parsePushHostSuffixes(value: string | undefined): string[] {
+  if (!value?.trim()) return [];
+  return value.split(',').map((raw) => {
+    const entry = raw.trim();
+    const bad = (why: string) =>
+      new Error(
+        `PUSH_ALLOWED_HOST_SUFFIXES entries must be host-name suffixes such as push.example.com (${why}), got "${entry}"`,
+      );
+    if (entry.includes('*')) throw bad('no wildcards');
+    if (entry !== entry.toLowerCase()) throw bad('lower case only');
+    if (/^[0-9.]+$/.test(entry)) throw bad('not an IP address');
+    const label = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/;
+    const labels = entry.split('.');
+    if (labels.length < 2 || !labels.every((l) => label.test(l)))
+      throw bad('at least two labels of letters, digits and hyphens; no scheme, port or path');
+    return entry;
+  });
+}
+
 const pushEndpoint = z
   .url()
   .max(2000)
-  .refine(isAllowedPushEndpoint, 'Push endpoint must be an https URL on a public host name');
+  .refine(isPublicPushEndpoint, 'Push endpoint must be an https URL on a public host name');
 const requestId = z.string().min(1).max(100);
 
 /* ---------------------------------------------------------------------------------------- */

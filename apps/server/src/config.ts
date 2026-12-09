@@ -5,7 +5,7 @@
  */
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { defaultConfig, makeConfig, type OrdersConfig } from '@kirks/orders';
+import { defaultConfig, makeConfig, parsePushHostSuffixes, type OrdersConfig } from '@kirks/orders';
 
 export interface ServerConfig {
   /** HTTP and WebSocket port (ws://HOST:PORT/ws). */
@@ -23,6 +23,11 @@ export interface ServerConfig {
    * of http(s)://localhost and http(s)://127.0.0.1 on any port. Only browsers send an Origin.
    */
   allowedOrigins: string[];
+  /**
+   * Extra host-name suffixes a push endpoint may use (PUSH_ALLOWED_HOST_SUFFIXES), on top of the
+   * known push services in `KNOWN_PUSH_HOST_SUFFIXES`. Normally empty; tests list their own hosts.
+   */
+  pushAllowedHostSuffixes: string[];
   orders: OrdersConfig;
 }
 
@@ -89,6 +94,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     vapid,
     devTools: env.DEV_TOOLS === '1',
     allowedOrigins: parseAllowedOrigins(env.ALLOWED_ORIGINS),
+    pushAllowedHostSuffixes: parsePushHostSuffixes(env.PUSH_ALLOWED_HOST_SUFFIXES),
     orders: makeConfig({
       timeZone: env.CAFE_TIME_ZONE ?? defaultConfig.timeZone,
       openingHours: {
