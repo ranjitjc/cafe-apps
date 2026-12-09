@@ -24,7 +24,7 @@ The QA agent's guard (`.claude/hooks/qa-guard.mjs`) lets it write only in `tests
 | `tests/qa/order-ahead-tablet/` | The tablet app: its HTML designs and the running app. |
 | `tests/qa/order-ahead/` | Cross-device checks: phone and tablet together on one server. |
 
-These three run with one worker, because every test gets its own server on one port. Other feature folders run in parallel.
+These three run with one worker, because every test gets its own server on one port (two runs of them at once are safe, see "Two runs at once"). Other feature folders run in parallel.
 
 ## Running the real stack (`lib/stack.ts`)
 
@@ -52,6 +52,18 @@ test('phone and tablet agree', async ({ stack, pair }) => {
 What `stack` gives: `phoneUrl`, `tabletUrl`, `serverUrl` (`/health` is there), `wsUrl`, `startedAt`, `log` (server output; attached to the run when a test fails), and `dev(action)` for any dev message in `docs/build/order-ahead.md` section 9.7. `pair` gives `phone` and `tablet` pages, their contexts, and `errors` (uncaught page errors). The browser's time zone is Europe/London on purpose: times must follow the server.
 
 The shared checks in `lib/checks.ts` work on the running apps too. Pass the app addresses to `trackExternalRequests(page, [stack.phoneUrl, stack.serverUrl])`, and use `expectFocusOn(page, 'button', 'Name')` to check where focus is. The `designUrl(...)` checks of the HTML designs and `QA_BASE_URL` work as before.
+
+### Two runs at once, and failed starts
+
+Two QA runs (or one run and a developer's own Vite) can share a machine.
+
+- **One folder and one `TMPDIR` per run.** Each run builds into its own `mkdtemp` folder under the system temp folder (the apps, each test's database) and gives every process it starts its own `TMPDIR` inside it, so two runs never write to the same place.
+- **Ports.** Ports come from 20000 to 29999, below the range the system hands out for "any free port", and each is checked free when picked. The server's port is built into the apps and reused by every test of the worker, so it must not be picked up by other programs between tests; the range keeps it out of their reach.
+- **Vite's project lock.** Vite refuses a second build or preview of the same app ("Found another Vite build process for this project"), which made the previews of a second run exit with status 1. Builds and previews pass `--bypass-lock`, because each run has its own output folder and ports.
+- **Retries.** A failed start is tried up to 3 times in all (`START_ATTEMPTS`): the apps' build and previews with fresh ports and a fresh folder; the server on its port after a short wait. When every try fails, the error carries what each one printed.
+- **Output is kept.** The builds' and previews' output (stdout and stderr) is stored, with the start attempts, in `stackBuild.log`; with the server's own output it is attached to a failing test as `server.log`, so a failed start shows why. A start that needed a retry lists the failed attempts at the top of that log.
+
+The summary's `Target` line says what the run tested: "running apps (real stack ...)" when the `stack` fixture was used (the fixture marks each test with an annotation), the HTML designs when not, or both counts for a mixed run.
 
 ### Which Node the stack uses
 

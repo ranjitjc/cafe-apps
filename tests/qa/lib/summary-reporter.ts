@@ -6,7 +6,7 @@ import { join, relative } from 'node:path';
 //   docs/qa/<feature>/runs/<run-id>/summary.md   what passed and failed, with the errors
 //   docs/qa/<feature>/runs/index.md              one line per run, newest last
 type Options = { runDir: string; feature: string; runId: string };
-type Row = { title: string; status: string; error: string; attachments: string[] };
+type Row = { title: string; status: string; error: string; attachments: string[]; realStack: boolean };
 
 const clean = (s: string) =>
   s.replace(/\u001b\[[0-9;]*m/g, '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim();
@@ -32,7 +32,9 @@ export default class SummaryReporter implements Reporter {
     const attachments = result.attachments
       .filter((a) => a.path)
       .map((a) => relative(this.options.runDir, a.path!));
-    this.rows.push({ title: `${test.location.file.split(/[\\/]/).pop()} › ${title}`, status: result.status, error, attachments });
+    // The `stack` fixture (lib/stack.ts) adds this annotation to every test that used the real stack.
+    const realStack = test.annotations.some((a) => a.type === 'target' && a.description === 'real stack');
+    this.rows.push({ title: `${test.location.file.split(/[\\/]/).pop()} › ${title}`, status: result.status, error, attachments, realStack });
   }
 
   onEnd(result: FullResult) {
@@ -45,7 +47,7 @@ export default class SummaryReporter implements Reporter {
       '',
       `- **Overall:** ${result.status}`,
       `- **Passed:** ${count('passed')}, **failed:** ${failed.length}, **skipped:** ${count('skipped')}`,
-      `- **Target:** ${process.env.QA_BASE_URL ?? 'HTML designs in docs/ui/ (opened from disk)'}`,
+      `- **Target:** ${this.target()}`,
       `- **Full results:** [results.json](results.json)`,
       '',
       '## Checks',
@@ -65,6 +67,17 @@ export default class SummaryReporter implements Reporter {
       writeFileSync(index, `# QA runs: ${feature}\n\n| Run | Overall | Passed | Failed | Summary |\n| --- | --- | --- | --- | --- |\n`);
     }
     appendFileSync(index, `| ${runId} | ${result.status} | ${count('passed')} | ${failed.length} | [summary](${runId}/summary.md) |\n`);
+  }
+
+  // What the checks were run against: the real stack (apps and server started by lib/stack.ts), a
+  // running app at QA_BASE_URL, the HTML designs opened from disk, or a mix of these.
+  private target(): string {
+    const stack = this.rows.filter((r) => r.realStack).length;
+    const others = this.rows.length - stack;
+    const designs = process.env.QA_BASE_URL ?? 'HTML designs in docs/ui/ (opened from disk)';
+    if (stack === 0) return designs;
+    const real = 'running apps (real stack: phone app, tablet app and order server, started by the run)';
+    return others === 0 ? real : `${real} for ${stack} checks; ${designs} for ${others} checks`;
   }
 
   printsToStdio() {

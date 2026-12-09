@@ -1,5 +1,5 @@
 import { test as base, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
-import { type ChildProcess, execFileSync, spawn } from 'node:child_process';
+import { type ChildProcess, execFileSync, spawn, spawnSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -29,6 +29,15 @@ import { delimiter, dirname, join } from 'node:path';
 //  - Everything is stopped and every temporary file is removed afterwards. Other servers on the
 //    machine (for example a Vite on port 5183) are never touched: all ports are free ports picked
 //    at start, and only processes started here are stopped.
+//  - Two QA runs can share one machine. Every run has its own temporary folder (mkdtemp) and its own
+//    TMPDIR for the processes it starts. Ports come from a range outside the operating system's
+//    own range for "any free port" (20000 to 29999), are checked free when picked, and a failed
+//    start (a port taken in between, or any other early exit) is retried up to 3 times with fresh
+//    ports. The apps' and the server's output is kept in the run's server log (`server.log`,
+//    attached to a failing test), so a failed start shows why.
+//  - Vite takes a lock per app ("Found another Vite build/preview process for this project"), so a
+//    second QA run on the machine made builds and previews exit with status 1. The runs use
+//    separate output folders and ports, so the builds and previews pass `--bypass-lock`.
 //  - The repo's .env is never read or changed: the server is started with tsx directly, and the
 //    values it would take from .env are set here.
 //
@@ -39,6 +48,9 @@ import { delimiter, dirname, join } from 'node:path';
 
 const root = join(__dirname, '..', '..', '..');
 const TIME_ZONE = 'America/New_York';
+
+/** How many times a failed start of the apps or the server is tried, each with fresh ports. */
+export const START_ATTEMPTS = 3;
 
 export const PHONE_VIEWPORT = { width: 390, height: 844 } as const;
 export const TABLET_VIEWPORT = { width: 1194, height: 834 } as const;
@@ -110,24 +122,48 @@ function envWithNode22(): NodeJS.ProcessEnv {
   return { ...process.env, [pathKey]: `${dirname(bin)}${delimiter}${process.env[pathKey] ?? ''}` };
 }
 
-function freePort(): Promise<number> {
-  return new Promise((ok, fail) => {
+/** Tries to listen on `port` (127.0.0.1) and closes again; false when something already has it. */
+function portIsFree(port: number): Promise<boolean> {
+  return new Promise((ok) => {
     const s = createServer();
-    s.once('error', fail);
-    s.listen(0, '127.0.0.1', () => {
-      const { port } = s.address() as { port: number };
-      s.close(() => ok(port));
-    });
+    s.once('error', () => ok(false)); // EADDRINUSE or EACCES
+    s.listen(port, '127.0.0.1', () => s.close(() => ok(true)));
   });
 }
+
+// Ports for the servers started here come from this range, which is below the operating system's
+// own range for "give me any free port" (49152 and up on macOS, 32768 and up on Linux, see
+// ip_local_port_range). Another QA run, or any program asking for port 0, can't be handed the port
+// between two tests, when the server is stopped and the port is free for a moment.
+const PORT_RANGE = { from: 20_000, to: 29_999 } as const;
+const reservedPorts = new Set<number>();
+
+async function freePort(): Promise<number> {
+  for (let i = 0; i < 200; i++) {
+    const port = PORT_RANGE.from + Math.floor(Math.random() * (PORT_RANGE.to - PORT_RANGE.from + 1));
+    if (reservedPorts.has(port) || !(await portIsFree(port))) continue;
+    reservedPorts.add(port);
+    return port;
+  }
+  throw new Error(`No free port found in ${PORT_RANGE.from} to ${PORT_RANGE.to} after 200 tries`);
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function waitFor(url: string, child: ChildProcess, what: string, log: string[] = []) {
   const until = Date.now() + 30_000;
   while (Date.now() < until) {
     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\n${log.join('')}`);
     try {
-      if ((await fetch(url)).ok) return;
-    } catch {
+      if ((await fetch(url)).ok) {
+        // Another process on that port could answer for a child that is about to exit (EADDRINUSE):
+        // give the child a moment to fail, then check it is still ours and running.
+        await new Promise((r) => setTimeout(r, 150));
+        if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\n${log.join('')}`);
+        return;
+      }
+    } catch (e) {
+      if (e instanceof Error && e.message.includes('exited early')) throw e;
       /* not up yet */
     }
     await new Promise((r) => setTimeout(r, 100));
@@ -253,6 +289,10 @@ async function openSocket(url: string, role: 'customer' | 'barista') {
 /** The apps built for one worker. */
 export interface StackBuild {
   dir: string;
+  /** Output of the app previews (and of earlier failed start attempts), for a failure report. */
+  log: string[];
+  /** A temporary folder of this run only, used as TMPDIR by every process started here. */
+  tmpDir: string;
   serverPort: number;
   phoneUrl: string;
   tabletUrl: string;
@@ -289,11 +329,30 @@ export class Stack {
   }
 
   private async startServer(): Promise<void> {
+    let last: unknown;
+    for (let attempt = 1; attempt <= START_ATTEMPTS; attempt++) {
+      try {
+        await this.spawnServer(attempt);
+        return;
+      } catch (e) {
+        last = e;
+        if (this.child) await stopChild(this.child);
+        // The port this worker's apps were built for can be taken for a moment by another process
+        // (EADDRINUSE) while the server is stopped between tests: wait, then try the same port again.
+        await sleep(300 * attempt);
+      }
+    }
+    throw new Error(`The server did not start after ${START_ATTEMPTS} tries: ${String(last)}`);
+  }
+
+  private async spawnServer(attempt: number): Promise<void> {
+    this.log.push(`--- server start, attempt ${attempt} (port ${this.build.serverPort}) ---\n`);
     mkdirSync(this.dbDir, { recursive: true });
     const child = spawn(join(root, 'node_modules/.bin/tsx'), ['src/index.ts'], {
       cwd: join(root, 'apps/server'),
       env: {
         ...envWithNode22(),
+        TMPDIR: this.build.tmpDir,
         PORT: String(this.build.serverPort),
         HOST: '127.0.0.1',
         DATABASE_PATH: join(this.dbDir, 'orders.db'),
@@ -404,13 +463,42 @@ export class Stack {
   }
 }
 
-/** Builds the apps and serves them, once per worker. Returns what the tests need and a cleanup. */
+/**
+ * Builds the apps and serves them, once per worker. Returns what the tests need and a cleanup.
+ * A failed start is tried again, up to START_ATTEMPTS times in all, with fresh ports and a fresh
+ * temporary folder (the server's port is built into the apps, so they are built again). When every
+ * attempt fails, the error carries what each one printed.
+ */
 async function buildApps(): Promise<{ build: StackBuild; cleanup: () => Promise<void> }> {
+  const failures: string[] = [];
+  for (let attempt = 1; attempt <= START_ATTEMPTS; attempt++) {
+    const log: string[] = [];
+    try {
+      const started = await buildAppsOnce(attempt, log);
+      log.unshift(...failures.map((f) => `${f}\n`)); // what the failed attempts printed
+      return started;
+    } catch (e) {
+      failures.push(`--- apps start, attempt ${attempt} failed ---\n${e instanceof Error ? e.message : String(e)}`);
+      await sleep(500 * attempt);
+    }
+  }
+  throw new Error(`The apps did not start after ${START_ATTEMPTS} tries:\n${failures.join('\n')}`);
+}
+
+async function buildAppsOnce(
+  attempt: number,
+  log: string[],
+): Promise<{ build: StackBuild; cleanup: () => Promise<void> }> {
+  // A folder of this run only (mkdtemp picks a name no other run has), with its own TMPDIR inside.
   const dir = mkdtempSync(join(tmpdir(), 'kirks-qa-'));
+  const tmpDir = join(dir, 'tmp');
+  mkdirSync(tmpDir);
   const [serverPort, phonePort, tabletPort] = [await freePort(), await freePort(), await freePort()];
+  log.push(`--- apps start, attempt ${attempt}: server ${serverPort}, phone ${phonePort}, tablet ${tabletPort}, folder ${dir} ---\n`);
   // Process variables win over the user's root .env, which is never read or changed here.
   const env = {
     ...envWithNode22(),
+    TMPDIR: tmpDir,
     VITE_SYNC_URL: `ws://127.0.0.1:${serverPort}/ws`,
     CAFE_TIME_ZONE: TIME_ZONE,
   };
@@ -419,30 +507,45 @@ async function buildApps(): Promise<{ build: StackBuild; cleanup: () => Promise<
   const cleanup = async () => {
     await Promise.all(children.map(stopChild));
     rmSync(dir, { recursive: true, force: true });
+    for (const p of [serverPort, phonePort, tabletPort]) reservedPorts.delete(p);
   };
   try {
     for (const app of ['phone', 'tablet']) {
-      execFileSync(vite(app), ['build', '--outDir', join(dir, app), '--emptyOutDir', '--logLevel', 'warn'], {
+      // Output is kept (not shown), so a failed build says why in the error and the server log.
+      const built = spawnSync(vite(app), ['build', '--outDir', join(dir, app), '--emptyOutDir', '--logLevel', 'warn', '--bypass-lock'], {
         cwd: join(root, 'apps', app),
         env,
-        stdio: 'inherit',
+        encoding: 'utf8',
+        maxBuffer: 20 * 1024 * 1024,
       });
+      log.push(`[${app} build] exit ${String(built.status ?? built.signal)}\n${built.stdout}${built.stderr}`);
+      if (built.status !== 0) throw new Error(`${app} build failed (${String(built.status ?? built.signal)}):\n${built.stdout}${built.stderr}`);
     }
     for (const [app, port] of [['phone', phonePort], ['tablet', tabletPort]] as const) {
       const child = spawn(
         vite(app),
-        ['preview', '--outDir', join(dir, app), '--host', '127.0.0.1', '--port', String(port), '--strictPort'],
-        { cwd: join(root, 'apps', app), env, stdio: 'ignore' },
+        ['preview', '--outDir', join(dir, app), '--host', '127.0.0.1', '--port', String(port), '--strictPort', '--bypass-lock'],
+        { cwd: join(root, 'apps', app), env, stdio: ['ignore', 'pipe', 'pipe'] },
       );
       children.push(child);
-      await waitFor(`http://127.0.0.1:${port}/`, child, `${app} preview`);
+      for (const stream of [child.stdout, child.stderr]) {
+        stream?.on('data', (d: Buffer) => log.push(`[${app} preview] ${String(d)}`));
+      }
+      await waitFor(`http://127.0.0.1:${port}/`, child, `${app} preview`, log);
     }
   } catch (e) {
     await cleanup();
     throw e;
   }
   return {
-    build: { dir, serverPort, phoneUrl: `http://127.0.0.1:${phonePort}`, tabletUrl: `http://127.0.0.1:${tabletPort}` },
+    build: {
+      dir,
+      log,
+      tmpDir,
+      serverPort,
+      phoneUrl: `http://127.0.0.1:${phonePort}`,
+      tabletUrl: `http://127.0.0.1:${tabletPort}`,
+    },
     cleanup,
   };
 }
@@ -460,13 +563,19 @@ export const test = base.extend<{ stack: Stack; pair: Pair }, { stackBuild: Stac
     { scope: 'worker', timeout: 180_000 },
   ],
   stack: async ({ stackBuild }, use, testInfo) => {
+    // The run summary reads this to say what was tested (lib/summary-reporter.ts).
+    testInfo.annotations.push({ type: 'target', description: 'real stack' });
     const stack = new Stack(stackBuild, `t${testInfo.workerIndex}-${testInfo.testId}`);
     try {
       await stack.start();
       await use(stack);
     } finally {
       if (testInfo.status !== testInfo.expectedStatus && stack.log.length) {
-        await testInfo.attach('server.log', { body: stack.log.join(''), contentType: 'text/plain' });
+        // The previews' output comes first, then this test's server output.
+        await testInfo.attach('server.log', {
+          body: [...stackBuild.log, ...stack.log].join(''),
+          contentType: 'text/plain',
+        });
       }
       await stack.stop();
     }
