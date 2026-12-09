@@ -21,7 +21,7 @@ pnpm --filter @kirks/phone icons         # regenerate icons, manifest, head tags
 pnpm --filter @kirks/phone icons:check   # drift check (also a test)
 ```
 
-- **Developer panel:** open the app with `?dev` (for example `http://localhost:5173/?dev`). It is not rendered without `?dev`. Its server actions need the server started with `DEV_TOOLS=1`; without it the panel says "Server dev tools are OFF" and the server refuses each action.
+- **Developer panel:** open the app with `?dev` (for example `http://localhost:5173/?dev`). It is rendered only with `?dev` **and** a server started with `DEV_TOOLS=1` (the snapshot says `devTools: true`), or in a Vite dev build (`pnpm dev`). In a built app with the server's dev tools off, `?dev` shows nothing. In a dev build with them off, the panel says "Server dev tools are OFF" and the server refuses each action. `.env.example` ships `DEV_TOOLS=0`: set `DEV_TOOLS=1` in `.env` to use the panel.
 - **On a real phone over the LAN:** start the server with `HOST=0.0.0.0` (it prints its LAN addresses), run `pnpm --filter @kirks/phone dev:lan`, and open `http://<computer's IP>:5173` on the phone (same Wi-Fi). `VITE_SYNC_URL` can stay `ws://localhost:8787/ws`: when the page host is not localhost, the app swaps in the page's host (`src/config.ts`). Push needs HTTPS on a phone (§5).
 - **Environment:** `VITE_SYNC_URL` (default `ws://<page host>:8787/ws`) and `CAFE_TIME_ZONE` (the same variable the server reads; an invalid name falls back to `defaultConfig.timeZone` with a console warning). Both are read from the root `.env`. No secrets live in the app.
 
@@ -109,7 +109,7 @@ Tried and passed:
 - Clock moved forward: Running late, then Add 5 min, then Ready and ready confirmed, then Picked up.
 - P7 panel.
 - Cancel through the dialog.
-- Item refund, then the 1-minute warning, then the window ended on the last item and the order was cancelled as "All items unavailable".
+- Item refund, then the 1-minute warning, then the window ended on the last item and the order was canceled as "All items unavailable".
 - P6-0c.
 - Tablets dropped and the clock moved: paused, then resumed.
 - Clock moved to closing: closed on P1, P4 and P5 (pay blocked).

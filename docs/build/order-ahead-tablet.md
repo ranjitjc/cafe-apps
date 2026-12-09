@@ -129,7 +129,6 @@ Copy: every visible and announced string comes from `tabletCopy` / `tabletText` 
 | OC-38 | Mark unavailable, Dev "+1 min" four times (about 1 min left), then Dev "Drop this tablet for 2.5 min" and wait for the window to end. | `actions.test.tsx`, browser run 2 |
 | OC-40 to OC-46 | Phone swaps, refunds, or lets the window end (Dev "+5 min"); refund every item for OC-43; cancel while flagged for OC-44. | `states.test.tsx` |
 | OC-47 | Make available: no change to open orders. | `screens.test.tsx` |
-| OC-48 | Mark ready crossed with Mark unavailable (server reply `blocked: 'mark_ready'`). Hard to time by hand; covered with the server's real reply shape. | `actions.test.tsx` |
 | OC-48 | Mark ready crossed with Mark unavailable (server reply `blocked: 'mark_ready'`). Two lines in one inline message, cleared together. Real server: a second barista marks the item unavailable while the tablet's messages are held, then tap Mark ready. | `actions.test.tsx`, `messages.test.tsx`, browser run 7.2 |
 | T3-1 to T3-6 | Mark unavailable on an item in T2. | `screens.test.tsx` |
 
@@ -161,7 +160,7 @@ Copy: every visible and announced string comes from `tabletCopy` / `tabletText` 
 
 ## 6. Dev panel (`?dev`)
 
-Shown only with `?dev` in the URL (kept across in-app links). With the server's `DEV_TOOLS` off it says "Dev tools are off on the server. Start it with DEV_TOOLS=1." and every button reports the same. Server-wide actions go over a short-lived side socket, so "Restore connections" works while the tablet itself is offline.
+Shown only with `?dev` in the URL (kept across in-app links) **and** the server's snapshot saying `devTools: true` (`DEV_TOOLS=1` in `.env`; `.env.example` ships `DEV_TOOLS=0`), or in a Vite dev build; otherwise nothing is rendered (`DevPanelGate`). In a dev build with the server's `DEV_TOOLS` off it says "Dev tools are off on the server. Start it with DEV_TOOLS=1." and every button reports the same. Server-wide actions go over a short-lived side socket, so "Restore connections" works while the tablet itself is offline.
 
 | Button | Server action | Reaches |
 | --- | --- | --- |
@@ -223,7 +222,7 @@ Production build in headless Chromium (browser time zone Europe/London, cafe zon
 
 ### 8.2 Mismatches with the designs
 
-None known after the stage B comparison with the previews, except M7: frame T1-5 says "1 change to check" and the copy deck says "1 order to check" (the copy deck wins; **UI** to refresh the frame). Earlier M1 to M6 are gone with the shared parts (`TabletPage`, `CollapsibleGroup`, summary `OrderCard`, `BaristaActions layout="detail"`, US formats).
+None known after the stage B comparison with the previews, including M7: frame T1-5 used to say "1 change to check" where the copy deck says "1 order to check"; the preview has since been fixed and now reads "1 order to check" (no "change to check" remains in `docs/ui/order-ahead-tablet/`). Nothing open. Earlier M1 to M6 are gone with the shared parts (`TabletPage`, `CollapsibleGroup`, summary `OrderCard`, `BaristaActions layout="detail"`, US formats).
 
 ### 8.3 Open questions
 
