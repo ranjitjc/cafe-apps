@@ -2,7 +2,7 @@
 
 The customer phone app: every screen and state of the phone flow, on the real sync server (build notes `order-ahead.md` §4 and §9). Read with `docs/build/order-ahead.md` (workspace, protocol, server, dev tools).
 
-**Built from:** phone flow `docs/ux/order-ahead-phone/flow.md` rev **2026-12-07e**; order contract **revision 5**; designs `docs/ui/order-ahead-phone/`; design system **0.6.6** docs on `@kirks/design-system` and `@kirks/orders` as updated by stage A (`docs/build/order-ahead.md` §11, commit `4747288`). US conventions throughout (`lang="en-US"`, dollars, 12-hour `en-US` time through `formatTime`, "cart", "Canceled"); the cafe time zone comes from the snapshot's `timeZone`.
+**Built from:** phone flow `docs/ux/order-ahead-phone/flow.md` rev **2026-12-09a** (the cart before the first snapshot, P3-12 to P3-12b; before that 2026-12-07e); order contract **revision 5**; designs `docs/ui/order-ahead-phone/`; design system **0.6.6** docs on `@kirks/design-system` and `@kirks/orders` as updated by stage A (`docs/build/order-ahead.md` §11, commit `4747288`). US conventions throughout (`lang="en-US"`, dollars, 12-hour `en-US` time through `formatTime`, "cart", "Canceled"); the cafe time zone comes from the snapshot's `timeZone`.
 
 ## 1. Run it
 
@@ -13,7 +13,7 @@ pnpm install
 cp .env.example .env                     # placeholders; never commit .env
 pnpm dev                                 # repo root: phone 5173, tablet 5174, server 8787
 pnpm --filter @kirks/phone dev           # the phone alone (needs the server)
-pnpm --filter @kirks/phone test          # Vitest + RTL + axe (174 tests)
+pnpm --filter @kirks/phone test          # Vitest + RTL + axe (184 tests)
 pnpm --filter @kirks/phone typecheck
 pnpm --filter @kirks/phone lint
 pnpm --filter @kirks/phone build         # dist/
@@ -65,6 +65,7 @@ pnpm --filter @kirks/phone icons:check   # drift check (also a test)
 | P2-1 to P2-7 | `ItemScreen.tsx` (add, edit) | Menu and options from the live menu | Tablet: mark an option or item unavailable while P2 is open | `basket.test.tsx` |
 | P2-8 to P2-12, P6-13 | `ItemScreen.tsx` (swap) | Swap mode for an Unavailable item | Tablet: mark an item unavailable; "Choose a swap"; dev "+5 min" for P2-10 | `swap.test.tsx` |
 | P3-1 to P3-10 | `BasketScreen.tsx` | Basket in localStorage, live availability, checkout outcomes | R1: dev clock to closing during pay; R2: pay while paused; R3: tablet marks unavailable while paying | `basket.test.tsx`, `pay.test.tsx` |
+| P3-12, P3-12a, P3-12b | `BasketScreen.tsx` (early return when `!s.menu` with saved lines); strings `basket.loading`, `basket.first_load_offline`, `basket.first_load_server`, `blocked.basket_loading` and the two failure keys in `phoneAnnouncements` (`packages/orders/src/strings.ts`) | Saved lines (read whatever day they carry before the first snapshot, `useBasket`) and no snapshot yet: P3-12 loading (`LoadingBlock`); `firstLoadError` `offline` is P3-12a, `server` is P3-12b (the same value P1-7 and P1-8 use), each in an on-page `Banner` (`role="status"`, one element, so polite and once; a retry that fails again keeps it) with "Try again" (`client.retryNow()`); "Choose pickup time" blocked with `blocked.basket_loading` as its description in all three. No lines, prices, total, P0-4 banner or "Last updated". The cart is P3-3 only with no saved lines. The first snapshot gives P3-1 or P3-4 | Open `/basket` with a saved cart. P3-12: stop the server's answer (a socket that never replies). P3-12b: dev "Drop me and refuse reconnects for 30 s", or stop the server. P3-12a: turn the phone's network off. Saved cart from another day: set the phone clock a day off | `basket.test.tsx` ("P3-12 / P3-12a / P3-12b Your cart before the first snapshot": ten tests, state IDs in the titles); `strings.test.ts` (copy deck keys and the announcement list) |
 | P3-11, P3-11a | `BasketScreen.tsx`, `app/checkout.ts` | Checkout refused as `invalid`: `cartLineProblems` marks lines (P3-11) or finds none (P3-11a); `checkoutInvalidKey` picks the copy | Marked lines are Unavailable, "Choose pickup time" blocked; the next payment uses a new key | `pay.test.tsx` |
 | P6-27, P6-28, P6-29, P6-C9, P2-13 | `OrderScreen.tsx`, `orderSessions.ts`, `orderEffects.ts`, `SyncClient.ts` (`fetchOrder`) | Customer action refused `invalid` (P6-27 `action.not_applied`), `failed` or `error` (P6-28: keep progress, `watch_order`, then success, `action.failed` or `action.not_applied`), `not_found` (P6-29, order leaves "Your orders"); routes from cancel dialog (P6-C9) and swap (P2-13) | Not reachable with the real server except by a forged request; mocked replies in tests | `order.test.tsx`, `swap.test.tsx`, `App.test.tsx`, `SyncClient.test.ts` |
 | P4-1 to P4-7 | `PickupScreen.tsx` | Slots from `pickupSlots` on the server clock | Dev: clock near closing for P4-4; R4 from the server | `basket.test.tsx`, `pay.test.tsx` |
@@ -160,3 +161,14 @@ Still open:
 | QA | Design-system radios and checkboxes are hidden inputs under a label: Playwright needs `check({ force: true })`. | QA | None. |
 | R-1 | P6-N5 and the push subscribe path cannot be shown in headless Chromium. | QA (real device) | Unit tests. |
 | R-2 | P3-11, P6-27, P6-28 and P6-29 were not driven against a real refusal in a browser. | QA | Unit tests with mocked replies. |
+
+## 9. Cart before the first snapshot (rev 2026-12-09a, QA Checkpoint 6 issue N1)
+
+Design system **0.6.9** (package, `DESIGN_SYSTEM_VERSION`, the `index.ts` header and `tailwind.test.ts`; `tokens.css` is unchanged).
+
+- **What:** `BasketScreen.tsx` has three states for a cart with saved lines and no menu yet (state map, section 4). The `keepBeforeSnapshot` behaviour of `useBasket` (saved lines read whatever day they carry until the first snapshot) is unchanged; the cart is "empty" (P3-3) only when `lines.length` is 0. Stale lines from another day show P3-12, then clear to P3-3 when the snapshot arrives (accepted in the flow).
+- **Strings:** `basket.loading`, `basket.first_load_offline`, `basket.first_load_server`, `blocked.basket_loading` word for word; the two failure keys are in `phoneAnnouncements` as polite, `live_region`. `common.try_again` already existed.
+- **How "announced once, politely" is built:** one `Banner` (`role="status"`) in the same place; its own role announces it when it replaces the loading message. A retry that fails again leaves the element alone, so nothing is announced again. Nothing goes through `useAnnounce`. The loading message and the menu arriving are silent.
+- **Focus:** on a first load of `/basket` focus is not moved (as on every phone screen); on arrival from another screen `useScreen` focuses the "Your cart" heading. Nothing in these states moves it.
+- **Browser check (throwaway Playwright script on the real stack; phone clock a day ahead, a day behind and equal; server refusing connections for 12 s):** P3-12b showed straight away, never "empty", no "Last updated", "Choose pickup time" blocked with its description, then the saved Latte appeared once the server answered and the button was usable. P3-12 (a socket that never answers) and P3-12a (navigator offline, socket closed) at 320 and 390 px with 200% text: `scrollWidth` equals `clientWidth`, no horizontal scroll. This covers what `tests/qa/order-ahead-phone/first-load-cart.spec.ts` asserts (not "empty" while unreachable, the Latte shows after).
+- **Open, not fixed here (Design Systems):** at 320 px with 200% text the `Banner` action button "Try again" wraps mid-word ("Try aga / in"). The menu's P1-7 does the same, so it is the `Banner` actions layout, not the cart. Nothing was changed in the component.

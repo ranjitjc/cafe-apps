@@ -5,7 +5,9 @@
  * P3-7 to P3-11a messages after a checkout outcome (a focused banner, DS components.md §9; R3
  * marks every affected line; `invalid` marks what the menu check fails, P3-11, or shows the
  * general message when it finds nothing, P3-11a). A line whose menu item is gone offers only
- * "Remove".
+ * "Remove". P3-12 / P3-12a / P3-12b (2026-12-09a, QA N1): saved lines but no menu yet: a loading
+ * message, or the first-load offline / server message with "Try again" (as P1-7 / P1-8), and
+ * "Choose pickup time" blocked with its reason. No lines, prices or total without the menu.
  */
 import {
   Banner,
@@ -16,6 +18,7 @@ import {
   fillTime,
   ItemRow,
   List,
+  LoadingBlock,
   PhonePage,
   useAnnounce,
   useFormat,
@@ -30,7 +33,7 @@ import {
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import type { CheckoutNotice } from '../app/checkout.ts';
-import { useBasket, useSyncState } from '../app/PhoneProvider.tsx';
+import { useBasket, usePhone, useSyncState } from '../app/PhoneProvider.tsx';
 import { basketTotal, lineMarked, lineView, type LineView } from '../state/menuModel.ts';
 import { BackLink, ScreenHeading, useOrderingBanner } from '../ui/parts.tsx';
 import { useLink, useScreen } from '../ui/screen.tsx';
@@ -68,6 +71,7 @@ export function noticeText(
 
 export function BasketScreen() {
   const s = useSyncState();
+  const { client } = usePhone();
   const f = useFormat();
   const announce = useAnnounce();
   const navigate = useNavigate();
@@ -160,6 +164,44 @@ export function BasketScreen() {
             </ButtonLink>
           }
         />
+      </PhonePage>
+    );
+  }
+
+  // P3-12 to P3-12b: saved lines, no snapshot (menu) yet. The cart is "empty" only with no lines.
+  if (!s.menu) {
+    const failed = !s.loaded ? s.firstLoadError : null;
+    return (
+      <PhonePage
+        header={back}
+        banners={banner}
+        bottomBar={
+          <>
+            <Button variant="primary" fullWidth blocked describedBy={reasonId}>
+              {phoneCopy['basket.continue']}
+            </Button>
+            <BlockedReason id={reasonId}>{phoneCopy['blocked.basket_loading']}</BlockedReason>
+          </>
+        }
+      >
+        {noticeBanner}
+        <ScreenHeading ref={heading}>{phoneCopy['basket.heading']}</ScreenHeading>
+        {failed ? (
+          <Banner
+            tone="offline"
+            onPage
+            announce="status"
+            actions={
+              <Button onClick={() => client.retryNow()}>{phoneCopy['common.try_again']}</Button>
+            }
+          >
+            {failed === 'offline'
+              ? phoneCopy['basket.first_load_offline']
+              : phoneCopy['basket.first_load_server']}
+          </Banner>
+        ) : (
+          <LoadingBlock label={phoneCopy['basket.loading']} />
+        )}
       </PhonePage>
     );
   }
