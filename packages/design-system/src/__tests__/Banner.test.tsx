@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { Banner, bannerAnnounceMode, type BannerTone } from '../components/Banner.tsx';
+import { Button } from '../components/Button.tsx';
 import { expectNoAxeViolations } from '../test-utils/index.ts';
 
 const tones: [BannerTone, string, 'status' | 'alert'][] = [
@@ -155,8 +156,7 @@ describe('Banner (components.md §9)', () => {
     expect(group!.className).toContain('row-leading');
     expect(group).toHaveTextContent('saved on this phone');
     expect(close).toBe(screen.getByRole('button', { name: 'Close message' }));
-    expect(close!.className).toContain('min-h-control-height');
-    expect(close!.className).toContain('min-w-target-min');
+    expect(close!.className).toContain('button-box');
     expect(screen.getByRole('button', { name: 'Close message' })).toHaveTextContent('Close');
   });
 
@@ -181,6 +181,22 @@ describe('Banner (components.md §9)', () => {
       </Banner>,
     );
     expect(screen.getByRole('status')).toBeInTheDocument();
+  });
+
+  it('actions group: natural width, never below its longest word, wraps under the message (0.6.10)', () => {
+    render(
+      <Banner tone="error" actions={<Button>Try again</Button>} onDismiss={() => {}}>
+        Message
+      </Banner>,
+    );
+    const group = document.querySelector('[data-part="banner-actions"]')!;
+    expect(group.className).toContain('banner-actions');
+    expect(group.className).toContain('flex-wrap');
+    expect(group.className).not.toMatch(/min-w-0|shrink-0|wrap-anywhere|overflow-hidden/);
+    expect(group).toContainElement(screen.getByRole('button', { name: 'Try again' }));
+    // The message column may keep wrap-anywhere (long host names); the buttons never do.
+    for (const b of screen.getAllByRole('button'))
+      expect(b.className).not.toContain('wrap-anywhere');
   });
 
   it('has no axe violations', async () => {

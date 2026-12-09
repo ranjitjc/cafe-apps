@@ -1,8 +1,56 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { BlockedReason, Button, ButtonLink } from '../components/Button.tsx';
 import { expectNoAxeViolations } from '../test-utils/index.ts';
+
+describe('Button label wrapping: between words only (components.md §1, 0.6.10)', () => {
+  const banned =
+    /(?:^|\s)(?:wrap-anywhere|break-all|break-words|overflow-hidden|min-w-0|truncate)(?:\s|$)/;
+  it.each(['primary', 'secondary', 'quiet', 'destructive'] as const)(
+    '%s: box may grow, label wraps between words, never breaks a word first',
+    (variant) => {
+      render(
+        <Button variant={variant} icon="x">
+          Try again
+        </Button>,
+      );
+      const b = screen.getByRole('button', { name: 'Try again' });
+      expect(b.className).toContain('button-box');
+      expect(b.className).not.toMatch(banned);
+      expect(b.className).not.toMatch(/\b(?:h-|whitespace-nowrap)/);
+      const label = b.querySelector('[data-part="button-label"]')!;
+      expect(label.className).toContain('button-label');
+      expect(label.className).not.toMatch(banned);
+      // The icon aligns to the first line of the label.
+      expect(b.querySelector('svg')!.getAttribute('class')).toContain('icon-first-line');
+    },
+  );
+
+  it('the utilities carry the rule: min-content floor, break-word last resort, never anywhere', () => {
+    const css = readFileSync(resolve(__dirname, '../styles/utilities.css'), 'utf8');
+    const block = (name: string) => new RegExp(`@utility ${name} \\{([^}]*)\\}`).exec(css)![1]!;
+    const box = block('button-box');
+    expect(box).toContain('min-block-size: var(--control-height)');
+    expect(box).toContain('min-inline-size: max(var(--target-min), min-content)');
+    expect(box).toContain('max-inline-size: 100%');
+    expect(box).toContain('white-space: normal');
+    expect(box).toContain('flex: 0 1 auto');
+    const label = block('button-label');
+    expect(label).toContain('overflow-wrap: break-word');
+    expect(label).toContain('text-align: center');
+    for (const name of ['button-box', 'button-label', 'banner-actions']) {
+      expect(block(name)).not.toMatch(/overflow-wrap:\s*anywhere|word-break:\s*break-all/);
+    }
+    const actions = block('banner-actions');
+    expect(actions).toContain('flex: 0 1 auto');
+    expect(actions).toContain('min-inline-size: min-content');
+    expect(actions).toContain('max-inline-size: 100%');
+    expect(actions).not.toMatch(/min-inline-size:\s*0|flex-shrink:\s*0/);
+  });
+});
 
 describe('Button (components.md §1)', () => {
   it.each(['primary', 'secondary', 'quiet', 'destructive'] as const)(
@@ -19,8 +67,7 @@ describe('Button (components.md §1)', () => {
         destructive: 'bg-action-destructive',
       }[variant];
       expect(b.className).toContain(look);
-      expect(b.className).toContain('min-h-control-height');
-      expect(b.className).toContain('min-w-target-min');
+      expect(b.className).toContain('button-box');
       expect(b.className).toContain('focus-ring');
     },
   );

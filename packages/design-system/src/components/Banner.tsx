@@ -147,7 +147,14 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
             <div key={i}>{line}</div>
           ))}
           {loading ? <Spinner className="text-neutral-strong" /> : null}
-          {actions ? <div className="flex flex-wrap gap-target-gap">{actions}</div> : null}
+          {actions ? (
+            <div
+              className="banner-actions flex flex-wrap gap-target-gap"
+              data-part="banner-actions"
+            >
+              {actions}
+            </div>
+          ) : null}
         </div>
       </div>
       {onDismiss ? (

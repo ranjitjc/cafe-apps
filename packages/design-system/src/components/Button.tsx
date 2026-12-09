@@ -18,7 +18,7 @@ import { Spinner } from './LoadingIndicator.tsx';
 export type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'destructive';
 
 const base =
-  'inline-flex items-center justify-center gap-2 min-h-control-height min-w-target-min px-4 rounded-md text-label font-semibold text-center focus-ring transition-colors-fast';
+  'inline-flex items-center justify-center button-box px-4 rounded-md text-label font-semibold text-center focus-ring transition-colors-fast';
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
@@ -90,8 +90,19 @@ function Content({
 }: Pick<ButtonCommonProps, 'icon' | 'loading' | 'loadingLabel' | 'busyText' | 'children'>) {
   return (
     <>
-      {loading ? <Spinner /> : icon ? <Icon name={icon} /> : null}
-      <span>{loading && loadingLabel ? loadingLabel : children}</span>
+      <span
+        className="inline-flex min-w-0 max-w-full items-start justify-center gap-2"
+        data-part="button-content"
+      >
+        {loading ? (
+          <Spinner className="icon-first-line" />
+        ) : icon ? (
+          <Icon name={icon} className="size-icon-size icon-first-line" />
+        ) : null}
+        <span className="button-label" data-part="button-label">
+          {loading && loadingLabel ? loadingLabel : children}
+        </span>
+      </span>
       {loading && !loadingLabel && busyText ? <span className="sr-only">{busyText}</span> : null}
     </>
   );

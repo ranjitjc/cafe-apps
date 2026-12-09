@@ -47,6 +47,26 @@ describe('Dialog, confirm (components.md §10)', () => {
     await expectNoAxeViolations(dialog);
   });
 
+  it('the tablet (inline) actions row wraps: a button drops to its own line before a word breaks (0.6.10)', () => {
+    renderWithProviders(
+      <Dialog
+        open
+        layout="inline"
+        title="Cancel order 42? We'll refund $10.80."
+        variant="destructive"
+        confirmLabel="Cancel order"
+        dismissLabel="Keep order"
+        onConfirm={() => {}}
+        onDismiss={() => {}}
+      />,
+    );
+    const row = document.querySelector('[data-part="dialog-actions"]')!;
+    expect(row.className).toContain('flex-wrap');
+    expect(row.className).toContain('gap-target-gap');
+    expect(row.className).not.toMatch(/overflow-hidden|flex-nowrap/);
+    for (const b of row.querySelectorAll('button')) expect(b.className).toContain('button-box');
+  });
+
   it('Escape dismisses and focus returns to the trigger; a scrim tap does not close', async () => {
     renderWithProviders(<CancelFlow />);
     const trigger = screen.getByRole('button', { name: 'Cancel order' });
