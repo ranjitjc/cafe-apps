@@ -1,0 +1,906 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead-tablet/"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-09_062312/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-09_062312/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-09_062312/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-09_062312",
+          "feature": "order-ahead-tablet",
+          "runId": "2026-12-09_062312"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "order-ahead-tablet/screens.spec.ts",
+      "file": "order-ahead-tablet/screens.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Tablet screens (app), 1194x834",
+          "file": "order-ahead-tablet/screens.spec.ts",
+          "line": 45,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on T0 to T6",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7578,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:23:13.648Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "77880481154e0b63bec5-9e792b7dc35358d3658f",
+              "file": "order-ahead-tablet/screens.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Tablet screens (app), 1024x768",
+          "file": "order-ahead-tablet/screens.spec.ts",
+          "line": 45,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on T0 to T6",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6999,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:23:23.410Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "77880481154e0b63bec5-b7adb23c3178e64a2699",
+              "file": "order-ahead-tablet/screens.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Tablet screens (app), 1366x1024",
+          "file": "order-ahead-tablet/screens.spec.ts",
+          "line": 45,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on T0 to T6",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7010,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:23:30.416Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "77880481154e0b63bec5-68c19c95e9a7bd614b49",
+              "file": "order-ahead-tablet/screens.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Tablet screens (app), 1194x834 with text at 200%",
+          "file": "order-ahead-tablet/screens.spec.ts",
+          "line": 45,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on T0 to T6",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7011,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:23:37.432Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "77880481154e0b63bec5-084197169280c41647a3",
+              "file": "order-ahead-tablet/screens.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Tablet screens (app), 1024x768 with text at 200%",
+          "file": "order-ahead-tablet/screens.spec.ts",
+          "line": 45,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on T0 to T6",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6968,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:23:44.448Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "77880481154e0b63bec5-411c00b475dc5642c54f",
+              "file": "order-ahead-tablet/screens.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead-tablet/states.spec.ts",
+      "file": "order-ahead-tablet/states.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Tablet states (app)",
+          "file": "order-ahead-tablet/states.spec.ts",
+          "line": 42,
+          "column": 6,
+          "specs": [
+            {
+              "title": "T1-3 empty board is accessible and says what to expect",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1658,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:23:51.428Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b8060500374ccd0e7bc-7a2bde1530808c1cbec3",
+              "file": "order-ahead-tablet/states.spec.ts",
+              "line": 43,
+              "column": 3
+            },
+            {
+              "title": "OC-1, OC-7, OC-11, OC-17: Just in, Start making with Undo, Mark ready, Mark picked up; names follow \"{label}, {target}\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3165,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:23:53.091Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b8060500374ccd0e7bc-7cc1c083e6b74c935985",
+              "file": "order-ahead-tablet/states.spec.ts",
+              "line": 53,
+              "column": 3
+            },
+            {
+              "title": "OC-19 customer cancels: Check this order, 1 order to check, Got it moves it on; Canceled by customer",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2676,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:23:56.261Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b8060500374ccd0e7bc-3394e3e31146b70847c9",
+              "file": "order-ahead-tablet/states.spec.ts",
+              "line": 84,
+              "column": 3
+            },
+            {
+              "title": "T1d-1 and T1d-2 offline: banner is a status, actions are aria-disabled with the visible reason, then back online",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4506,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:23:58.943Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b8060500374ccd0e7bc-f0a1afa210b2670f2979",
+              "file": "order-ahead-tablet/states.spec.ts",
+              "line": 106,
+              "column": 3
+            },
+            {
+              "title": "OC-25 Running late and OC-28 Pickup overdue: tags, Add 5 min, accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3389,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:24:03.455Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b8060500374ccd0e7bc-9b01f63606f1d3d9fef5",
+              "file": "order-ahead-tablet/states.spec.ts",
+              "line": 138,
+              "column": 3
+            },
+            {
+              "title": "OC-29 closing sweep: orders leave the board and Finished today shows the reasons",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2376,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:24:06.850Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b8060500374ccd0e7bc-976984ffddaeee2e9dc9",
+              "file": "order-ahead-tablet/states.spec.ts",
+              "line": 162,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T11:23:13.226Z",
+    "duration": 56060.043,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

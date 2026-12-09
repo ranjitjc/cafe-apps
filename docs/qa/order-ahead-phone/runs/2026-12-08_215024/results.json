@@ -1,0 +1,1170 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead-phone/"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215024/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215024/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215024/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215024",
+          "feature": "order-ahead-phone",
+          "runId": "2026-12-08_215024"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "order-ahead-phone/screens.spec.ts",
+      "file": "order-ahead-phone/screens.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phone screens (app), 390x844",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 37,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3393,
+                      "error": {
+                        "message": "Error: axe-core WCAG 2.2 AA violations\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"target-size (serious): All touch targets must be 24px large, or leave sufficient space [wcag22aa, wcag258] at a[href$=\\\"toastie\\\"]\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: axe-core WCAG 2.2 AA violations\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"target-size (serious): All touch targets must be 24px large, or leave sufficient space [wcag22aa, wcag258] at a[href$=\\\"toastie\\\"]\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at expectNoAxeViolations (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:73:59)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:56:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:69:7",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                          "column": 59,
+                          "line": 73
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/checks.ts:73\n\n \u001b[90m 71 |\u001b[39m \u001b[32m        .join('; ')}`\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 72 |\u001b[39m   )\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 73 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(summary\u001b[33m,\u001b[39m \u001b[32m'axe-core WCAG 2.2 AA violations'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 74 |\u001b[39m }\n \u001b[90m 75 |\u001b[39m\n \u001b[90m 76 |\u001b[39m \u001b[90m/** WCAG 1.4.10: no sideways scrolling. Set the 320 px viewport first. */\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                            "column": 59,
+                            "line": 73
+                          },
+                          "message": "Error: axe-core WCAG 2.2 AA violations\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"target-size (serious): All touch targets must be 24px large, or leave sufficient space [wcag22aa, wcag258] at a[href$=\\\"toastie\\\"]\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at lib/checks.ts:73\n\n  71 |         .join('; ')}`,\n  72 |   );\n> 73 |   expect.soft(summary, 'axe-core WCAG 2.2 AA violations').toEqual([]);\n     |                                                           ^\n  74 | }\n  75 |\n  76 | /** WCAG 1.4.10: no sideways scrolling. Set the 320 px viewport first. */\n    at expectNoAxeViolations (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:73:59)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:56:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:69:7"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 84,
+                            "line": 93
+                          },
+                          "message": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at order-ahead-phone/helpers.ts:93\n\n  91 |     if (r.covered) covered.push(`\"${r.label}\" is covered by another element when focused`);\n  92 |   }\n> 93 |   expect.soft(covered, 'focus hidden behind a sticky or fixed part (WCAG 2.4.11)').toEqual([]);\n     |                                                                                    ^\n  94 | }\n  95 |\n  96 | /** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\n    at expectFocusNotObscured (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:93:84)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:60:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:74:7"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 84,
+                            "line": 93
+                          },
+                          "message": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at order-ahead-phone/helpers.ts:93\n\n  91 |     if (r.covered) covered.push(`\"${r.label}\" is covered by another element when focused`);\n  92 |   }\n> 93 |   expect.soft(covered, 'focus hidden behind a sticky or fixed part (WCAG 2.4.11)').toEqual([]);\n     |                                                                                    ^\n  94 | }\n  95 |\n  96 | /** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\n    at expectFocusNotObscured (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:93:84)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:60:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:87:7"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                            "column": 59,
+                            "line": 73
+                          },
+                          "message": "Error: axe-core WCAG 2.2 AA violations\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"color-contrast (serious): Elements must meet minimum color contrast ratio thresholds [wcag2aa, wcag143] at .bg-transparent > span\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at lib/checks.ts:73\n\n  71 |         .join('; ')}`,\n  72 |   );\n> 73 |   expect.soft(summary, 'axe-core WCAG 2.2 AA violations').toEqual([]);\n     |                                                           ^\n  74 | }\n  75 |\n  76 | /** WCAG 1.4.10: no sideways scrolling. Set the 320 px viewport first. */\n    at expectNoAxeViolations (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:73:59)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:56:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:103:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:50:25.308Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "WwogIHsKICAgICJpZCI6ICJ0YXJnZXQtc2l6ZSIsCiAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgInRhZ3MiOiBbCiAgICAgICJjYXQuc2Vuc29yeS1hbmQtdmlzdWFsLWN1ZXMiLAogICAgICAid2NhZzIyYWEiLAogICAgICAid2NhZzI1OCIsCiAgICAgICJFTi0zMDEtNTQ5djQiLAogICAgICAiRU4tOS4yLjUuOCIKICAgIF0sCiAgICAiZGVzY3JpcHRpb24iOiAiRW5zdXJlIHRvdWNoIHRhcmdldHMgaGF2ZSBzdWZmaWNpZW50IHNpemUgYW5kIHNwYWNlIiwKICAgICJoZWxwIjogIkFsbCB0b3VjaCB0YXJnZXRzIG11c3QgYmUgMjRweCBsYXJnZSwgb3IgbGVhdmUgc3VmZmljaWVudCBzcGFjZSIsCiAgICAiaGVscFVybCI6ICJodHRwczovL2RlcXVldW5pdmVyc2l0eS5jb20vcnVsZXMvYXhlLzQuMTQvdGFyZ2V0LXNpemU/YXBwbGljYXRpb249cGxheXdyaWdodCIsCiAgICAibm9kZXMiOiBbCiAgICAgIHsKICAgICAgICAiYW55IjogWwogICAgICAgICAgewogICAgICAgICAgICAiaWQiOiAidGFyZ2V0LXNpemUiLAogICAgICAgICAgICAiZGF0YSI6IHsKICAgICAgICAgICAgICAibWVzc2FnZUtleSI6ICJwYXJ0aWFsbHlPYnNjdXJlZCIsCiAgICAgICAgICAgICAgIm1pblNpemUiOiAyNCwKICAgICAgICAgICAgICAid2lkdGgiOiAzNTYsCiAgICAgICAgICAgICAgImhlaWdodCI6IDE4CiAgICAgICAgICAgIH0sCiAgICAgICAgICAgICJyZWxhdGVkTm9kZXMiOiBbCiAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgImh0bWwiOiAiPGEgaHJlZj1cIi9iYXNrZXRcIiBkYXRhLXZhcmlhbnQ9XCJzZWNvbmRhcnlcIiBjbGFzcz1cImlubGluZS1mbGV4IGl0ZW1zLWNlLi4uXCI+IiwKICAgICAgICAgICAgICAgICJ0YXJnZXQiOiBbCiAgICAgICAgICAgICAgICAgICIuaW5saW5lLWZsZXgiCiAgICAgICAgICAgICAgICBdCiAgICAgICAgICAgICAgfQogICAgICAgICAgICBdLAogICAgICAgICAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgICAgICAgICAibWVzc2FnZSI6ICJUYXJnZXQgaGFzIGluc3VmZmljaWVudCBzaXplIGJlY2F1c2UgaXQgaXMgcGFydGlhbGx5IG9ic2N1cmVkIChzbWFsbGVzdCBzcGFjZSBpcyAzNTZweCBieSAxOHB4LCBzaG91bGQgYmUgYXQgbGVhc3QgMjRweCBieSAyNHB4KSIKICAgICAgICAgIH0sCiAgICAgICAgICB7CiAgICAgICAgICAgICJpZCI6ICJ0YXJnZXQtb2Zmc2V0IiwKICAgICAgICAgICAgImRhdGEiOiB7CiAgICAgICAgICAgICAgImNsb3Nlc3RPZmZzZXQiOiA0LAogICAgICAgICAgICAgICJtaW5PZmZzZXQiOiAyNAogICAgICAgICAgICB9LAogICAgICAgICAgICAicmVsYXRlZE5vZGVzIjogWwogICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICJodG1sIjogIjxhIGhyZWY9XCIvaXRlbS9iYW5hbmFfYnJlYWRcIiBjbGFzcz1cImZsZXggbWluLWgtY29udHJvbC1oZWlnaHQgdy1mdWxsIGZsZXgtd3JhcCBpdGVtcy1jZW50ZXIgZ2FwLTMgcHktMyBweC00IGJnLXN1cmZhY2UgaG92ZXI6Ymctc3VyZmFjZS1zdW5rZW4gZm9jdXMtcmluZyB0cmFuc2l0aW9uLWNvbG9ycy1mYXN0XCI+IiwKICAgICAgICAgICAgICAgICJ0YXJnZXQiOiBbCiAgICAgICAgICAgICAgICAgICJhW2hyZWYkPVwiYmFuYW5hX2JyZWFkXCJdIgogICAgICAgICAgICAgICAgXQogICAgICAgICAgICAgIH0KICAgICAgICAgICAgXSwKICAgICAgICAgICAgImltcGFjdCI6ICJzZXJpb3VzIiwKICAgICAgICAgICAgIm1lc3NhZ2UiOiAiVGFyZ2V0IGhhcyBpbnN1ZmZpY2llbnQgc3BhY2UgdG8gaXRzIGNsb3Nlc3QgbmVpZ2hib3JzLiBTYWZlIGNsaWNrYWJsZSBzcGFjZSBoYXMgYSBkaWFtZXRlciBvZiA0cHggaW5zdGVhZCBvZiBhdCBsZWFzdCAyNHB4LiIKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJhbGwiOiBbXSwKICAgICAgICAibm9uZSI6IFtdLAogICAgICAgICJpbXBhY3QiOiAic2VyaW91cyIsCiAgICAgICAgImh0bWwiOiAiPGEgaHJlZj1cIi9pdGVtL3RvYXN0aWVcIiBjbGFzcz1cImZsZXggbWluLWgtY29udHJvbC1oZWlnaHQgdy1mdWxsIGZsZXgtd3JhcCBpdGVtcy1jZW50ZXIgZ2FwLTMgcHktMyBweC00IGJnLXN1cmZhY2UgaG92ZXI6Ymctc3VyZmFjZS1zdW5rZW4gZm9jdXMtcmluZyB0cmFuc2l0aW9uLWNvbG9ycy1mYXN0XCI+IiwKICAgICAgICAidGFyZ2V0IjogWwogICAgICAgICAgImFbaHJlZiQ9XCJ0b2FzdGllXCJdIgogICAgICAgIF0sCiAgICAgICAgImZhaWx1cmVTdW1tYXJ5IjogIkZpeCBhbnkgb2YgdGhlIGZvbGxvd2luZzpcbiAgVGFyZ2V0IGhhcyBpbnN1ZmZpY2llbnQgc2l6ZSBiZWNhdXNlIGl0IGlzIHBhcnRpYWxseSBvYnNjdXJlZCAoc21hbGxlc3Qgc3BhY2UgaXMgMzU2cHggYnkgMThweCwgc2hvdWxkIGJlIGF0IGxlYXN0IDI0cHggYnkgMjRweClcbiAgVGFyZ2V0IGhhcyBpbnN1ZmZpY2llbnQgc3BhY2UgdG8gaXRzIGNsb3Nlc3QgbmVpZ2hib3JzLiBTYWZlIGNsaWNrYWJsZSBzcGFjZSBoYXMgYSBkaWFtZXRlciBvZiA0cHggaW5zdGVhZCBvZiBhdCBsZWFzdCAyNHB4LiIKICAgICAgfQogICAgXQogIH0KXQ=="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "WwogIHsKICAgICJpZCI6ICJjb2xvci1jb250cmFzdCIsCiAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgInRhZ3MiOiBbCiAgICAgICJjYXQuY29sb3IiLAogICAgICAid2NhZzJhYSIsCiAgICAgICJ3Y2FnMTQzIiwKICAgICAgIlRUdjUiLAogICAgICAiVFQxMy5jIiwKICAgICAgIkVOLTMwMS01NDkiLAogICAgICAiRU4tOS4xLjQuMyIsCiAgICAgICJBQ1QiLAogICAgICAiUkdBQXY0IiwKICAgICAgIlJHQUEtMy4yLjEiCiAgICBdLAogICAgImRlc2NyaXB0aW9uIjogIkVuc3VyZSB0aGUgY29udHJhc3QgYmV0d2VlbiBmb3JlZ3JvdW5kIGFuZCBiYWNrZ3JvdW5kIGNvbG9ycyBtZWV0cyBXQ0FHIDIgQUEgbWluaW11bSBjb250cmFzdCByYXRpbyB0aHJlc2hvbGRzIiwKICAgICJoZWxwIjogIkVsZW1lbnRzIG11c3QgbWVldCBtaW5pbXVtIGNvbG9yIGNvbnRyYXN0IHJhdGlvIHRocmVzaG9sZHMiLAogICAgImhlbHBVcmwiOiAiaHR0cHM6Ly9kZXF1ZXVuaXZlcnNpdHkuY29tL3J1bGVzL2F4ZS80LjE0L2NvbG9yLWNvbnRyYXN0P2FwcGxpY2F0aW9uPXBsYXl3cmlnaHQiLAogICAgIm5vZGVzIjogWwogICAgICB7CiAgICAgICAgImFueSI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImlkIjogImNvbG9yLWNvbnRyYXN0IiwKICAgICAgICAgICAgImRhdGEiOiB7CiAgICAgICAgICAgICAgImZnQ29sb3IiOiAiIzcxOGZlMyIsCiAgICAgICAgICAgICAgImJnQ29sb3IiOiAiI2YxZjVmYiIsCiAgICAgICAgICAgICAgImNvbnRyYXN0UmF0aW8iOiAyLjg0LAogICAgICAgICAgICAgICJmb250U2l6ZSI6ICIxMi4wcHQgKDE2cHgpIiwKICAgICAgICAgICAgICAiZm9udFdlaWdodCI6ICJub3JtYWwiLAogICAgICAgICAgICAgICJtZXNzYWdlS2V5IjogbnVsbCwKICAgICAgICAgICAgICAiZXhwZWN0ZWRDb250cmFzdFJhdGlvIjogIjQuNToxIgogICAgICAgICAgICB9LAogICAgICAgICAgICAicmVsYXRlZE5vZGVzIjogWwogICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICJodG1sIjogIjxkaXYgZGF0YS1wYXJ0PVwiYmFubmVyXCIgZGF0YS10b25lPVwiaW5mb1wiIGRhdGEtYW5ub3VuY2U9XCJvZmZcIiBjbGFzcz1cImZsZXggaXRlbXMtc3RhcnQgZ2FwLTMgcm91bmRlZC1tZCBib3JkZXItcy1hY2NlbnQgcC00IHRleHQtYm9keSB0ZXh0LXRleHQgZW50ZXItYmFzZSBiZy1pbmZvLXN1YnRsZSBib3JkZXItcy1pbmZvLXN0cm9uZyAgIFwiPiIsCiAgICAgICAgICAgICAgICAidGFyZ2V0IjogWwogICAgICAgICAgICAgICAgICAiLmJvcmRlci1zLWFjY2VudCIKICAgICAgICAgICAgICAgIF0KICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICJodG1sIjogIjxkaXYgY2xhc3M9XCJmbGV4IG1pbi1oLWZ1bGwgZmxleC1jb2wgYmctYmctcGFnZVwiPiIsCiAgICAgICAgICAgICAgICAidGFyZ2V0IjogWwogICAgICAgICAgICAgICAgICAiLm1pbi1oLWZ1bGwiCiAgICAgICAgICAgICAgICBdCiAgICAgICAgICAgICAgfQogICAgICAgICAgICBdLAogICAgICAgICAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgICAgICAgICAibWVzc2FnZSI6ICJFbGVtZW50IGhhcyBpbnN1ZmZpY2llbnQgY29sb3IgY29udHJhc3Qgb2YgMi44NCAoZm9yZWdyb3VuZCBjb2xvcjogIzcxOGZlMywgYmFja2dyb3VuZCBjb2xvcjogI2YxZjVmYiwgZm9udCBzaXplOiAxMi4wcHQgKDE2cHgpLCBmb250IHdlaWdodDogbm9ybWFsKS4gRXhwZWN0ZWQgY29udHJhc3QgcmF0aW8gb2YgNC41OjEiCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiYWxsIjogW10sCiAgICAgICAgIm5vbmUiOiBbXSwKICAgICAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgICAgICJodG1sIjogIjxzcGFuPkNsb3NlPC9zcGFuPiIsCiAgICAgICAgInRhcmdldCI6IFsKICAgICAgICAgICIuYmctdHJhbnNwYXJlbnQgPiBzcGFuIgogICAgICAgIF0sCiAgICAgICAgImZhaWx1cmVTdW1tYXJ5IjogIkZpeCBhbnkgb2YgdGhlIGZvbGxvd2luZzpcbiAgRWxlbWVudCBoYXMgaW5zdWZmaWNpZW50IGNvbG9yIGNvbnRyYXN0IG9mIDIuODQgKGZvcmVncm91bmQgY29sb3I6ICM3MThmZTMsIGJhY2tncm91bmQgY29sb3I6ICNmMWY1ZmIsIGZvbnQgc2l6ZTogMTIuMHB0ICgxNnB4KSwgZm9udCB3ZWlnaHQ6IG5vcm1hbCkuIEV4cGVjdGVkIGNvbnRyYXN0IHJhdGlvIG9mIDQuNToxIgogICAgICB9CiAgICBdCiAgfQpd"
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "KG5vZGU6NDQ0MjUpIEV4cGVyaW1lbnRhbFdhcm5pbmc6IFNRTGl0ZSBpcyBhbiBleHBlcmltZW50YWwgZmVhdHVyZSBhbmQgbWlnaHQgY2hhbmdlIGF0IGFueSB0aW1lCihVc2UgYG5vZGUgLS10cmFjZS13YXJuaW5ncyAuLi5gIHRvIHNob3cgd2hlcmUgdGhlIHdhcm5pbmcgd2FzIGNyZWF0ZWQpCltzZXJ2ZXJdIEtpcmsncyBDYWZlIG9yZGVyIHNlcnZlciwgcHJvdG9jb2wgdjEKW3NlcnZlcl0gZGF0YWJhc2UgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLTlqTDZ3dS9kYi10MC01NGFlMDkzYzhjNzU3ODUzMDRhOS1iMjI1ZTU4ZjkwZTg1NGMxOTM3YS9vcmRlcnMuZGIgKHNjaGVtYSB2MSwgMCBvcmRlcihzKSwgbWVudSAxMCBpdGVtcykKW3NlcnZlcl0gcHVzaDogb2ZmIChzZXQgVkFQSURfUFVCTElDX0tFWSwgVkFQSURfUFJJVkFURV9LRVkgYW5kIFZBUElEX1NVQkpFQ1QgdG8gdHVybiBpdCBvbikKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0wOVQwMjo1MDoyNy40NjVaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6NTEzMjkvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjUxMzI5L2hlYWx0aCkKW3NlcnZlcl0gdGFibGV0IGNvbm5lY3RlZCAoY2xpZW50IHFhLWRldi1mLCAwIHdhdGNoZWQpCltzZXJ2ZXJdIGRldjogc2VydmVyIGNsb2NrIG5vdyAyMDI2LTEyLTA5VDE1OjAwOjAwLjY2OVogKG9mZnNldCA0Mzc3MzAwMCBtcykKW3NlcnZlcl0gdGFibGV0IGRpc2Nvbm5lY3RlZApbc2VydmVyXSBwaG9uZSBjb25uZWN0ZWQgKGNsaWVudCA3ZjMyYTRhZiwgMCB3YXRjaGVkKQpbc2VydmVyXSBvcmRlciAxIGNyZWF0ZWQgKEFTQVApCg=="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215024/artifacts/order-ahead-phone-screens--97571-ry-screen-of-the-order-flow-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215024/artifacts/order-ahead-phone-screens--97571-ry-screen-of-the-order-flow-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                        "column": 59,
+                        "line": 73
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-b225e58f90e854c1937a",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 38,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone screens (app), 320 wide",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 37,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3230,
+                      "error": {
+                        "message": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at expectFocusNotObscured (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:93:84)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:60:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:74:7",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                          "column": 84,
+                          "line": 93
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39morder-ahead-phone/helpers.ts:93\n\n \u001b[90m 91 |\u001b[39m     \u001b[36mif\u001b[39m (r\u001b[33m.\u001b[39mcovered) covered\u001b[33m.\u001b[39mpush(\u001b[32m`\"${r.label}\" is covered by another element when focused`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 92 |\u001b[39m   }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 93 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(covered\u001b[33m,\u001b[39m \u001b[32m'focus hidden behind a sticky or fixed part (WCAG 2.4.11)'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 94 |\u001b[39m }\n \u001b[90m 95 |\u001b[39m\n \u001b[90m 96 |\u001b[39m \u001b[90m/** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 84,
+                            "line": 93
+                          },
+                          "message": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at order-ahead-phone/helpers.ts:93\n\n  91 |     if (r.covered) covered.push(`\"${r.label}\" is covered by another element when focused`);\n  92 |   }\n> 93 |   expect.soft(covered, 'focus hidden behind a sticky or fixed part (WCAG 2.4.11)').toEqual([]);\n     |                                                                                    ^\n  94 | }\n  95 |\n  96 | /** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\n    at expectFocusNotObscured (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:93:84)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:60:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:74:7"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 84,
+                            "line": 93
+                          },
+                          "message": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at order-ahead-phone/helpers.ts:93\n\n  91 |     if (r.covered) covered.push(`\"${r.label}\" is covered by another element when focused`);\n  92 |   }\n> 93 |   expect.soft(covered, 'focus hidden behind a sticky or fixed part (WCAG 2.4.11)').toEqual([]);\n     |                                                                                    ^\n  94 | }\n  95 |\n  96 | /** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\n    at expectFocusNotObscured (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:93:84)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:60:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:87:7"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                            "column": 59,
+                            "line": 73
+                          },
+                          "message": "Error: axe-core WCAG 2.2 AA violations\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"color-contrast (serious): Elements must meet minimum color contrast ratio thresholds [wcag2aa, wcag143] at .bg-transparent > span\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at lib/checks.ts:73\n\n  71 |         .join('; ')}`,\n  72 |   );\n> 73 |   expect.soft(summary, 'axe-core WCAG 2.2 AA violations').toEqual([]);\n     |                                                           ^\n  74 | }\n  75 |\n  76 | /** WCAG 1.4.10: no sideways scrolling. Set the 320 px viewport first. */\n    at expectNoAxeViolations (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:73:59)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:56:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:103:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:50:31.068Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "WwogIHsKICAgICJpZCI6ICJjb2xvci1jb250cmFzdCIsCiAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgInRhZ3MiOiBbCiAgICAgICJjYXQuY29sb3IiLAogICAgICAid2NhZzJhYSIsCiAgICAgICJ3Y2FnMTQzIiwKICAgICAgIlRUdjUiLAogICAgICAiVFQxMy5jIiwKICAgICAgIkVOLTMwMS01NDkiLAogICAgICAiRU4tOS4xLjQuMyIsCiAgICAgICJBQ1QiLAogICAgICAiUkdBQXY0IiwKICAgICAgIlJHQUEtMy4yLjEiCiAgICBdLAogICAgImRlc2NyaXB0aW9uIjogIkVuc3VyZSB0aGUgY29udHJhc3QgYmV0d2VlbiBmb3JlZ3JvdW5kIGFuZCBiYWNrZ3JvdW5kIGNvbG9ycyBtZWV0cyBXQ0FHIDIgQUEgbWluaW11bSBjb250cmFzdCByYXRpbyB0aHJlc2hvbGRzIiwKICAgICJoZWxwIjogIkVsZW1lbnRzIG11c3QgbWVldCBtaW5pbXVtIGNvbG9yIGNvbnRyYXN0IHJhdGlvIHRocmVzaG9sZHMiLAogICAgImhlbHBVcmwiOiAiaHR0cHM6Ly9kZXF1ZXVuaXZlcnNpdHkuY29tL3J1bGVzL2F4ZS80LjE0L2NvbG9yLWNvbnRyYXN0P2FwcGxpY2F0aW9uPXBsYXl3cmlnaHQiLAogICAgIm5vZGVzIjogWwogICAgICB7CiAgICAgICAgImFueSI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImlkIjogImNvbG9yLWNvbnRyYXN0IiwKICAgICAgICAgICAgImRhdGEiOiB7CiAgICAgICAgICAgICAgImZnQ29sb3IiOiAiIzcxOGZlMyIsCiAgICAgICAgICAgICAgImJnQ29sb3IiOiAiI2YxZjVmYiIsCiAgICAgICAgICAgICAgImNvbnRyYXN0UmF0aW8iOiAyLjg0LAogICAgICAgICAgICAgICJmb250U2l6ZSI6ICIxMi4wcHQgKDE2cHgpIiwKICAgICAgICAgICAgICAiZm9udFdlaWdodCI6ICJub3JtYWwiLAogICAgICAgICAgICAgICJtZXNzYWdlS2V5IjogbnVsbCwKICAgICAgICAgICAgICAiZXhwZWN0ZWRDb250cmFzdFJhdGlvIjogIjQuNToxIgogICAgICAgICAgICB9LAogICAgICAgICAgICAicmVsYXRlZE5vZGVzIjogWwogICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICJodG1sIjogIjxkaXYgZGF0YS1wYXJ0PVwiYmFubmVyXCIgZGF0YS10b25lPVwiaW5mb1wiIGRhdGEtYW5ub3VuY2U9XCJvZmZcIiBjbGFzcz1cImZsZXggaXRlbXMtc3RhcnQgZ2FwLTMgcm91bmRlZC1tZCBib3JkZXItcy1hY2NlbnQgcC00IHRleHQtYm9keSB0ZXh0LXRleHQgZW50ZXItYmFzZSBiZy1pbmZvLXN1YnRsZSBib3JkZXItcy1pbmZvLXN0cm9uZyAgIFwiPiIsCiAgICAgICAgICAgICAgICAidGFyZ2V0IjogWwogICAgICAgICAgICAgICAgICAiLmJvcmRlci1zLWFjY2VudCIKICAgICAgICAgICAgICAgIF0KICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICJodG1sIjogIjxkaXYgY2xhc3M9XCJmbGV4IG1pbi1oLWZ1bGwgZmxleC1jb2wgYmctYmctcGFnZVwiPiIsCiAgICAgICAgICAgICAgICAidGFyZ2V0IjogWwogICAgICAgICAgICAgICAgICAiLm1pbi1oLWZ1bGwiCiAgICAgICAgICAgICAgICBdCiAgICAgICAgICAgICAgfQogICAgICAgICAgICBdLAogICAgICAgICAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgICAgICAgICAibWVzc2FnZSI6ICJFbGVtZW50IGhhcyBpbnN1ZmZpY2llbnQgY29sb3IgY29udHJhc3Qgb2YgMi44NCAoZm9yZWdyb3VuZCBjb2xvcjogIzcxOGZlMywgYmFja2dyb3VuZCBjb2xvcjogI2YxZjVmYiwgZm9udCBzaXplOiAxMi4wcHQgKDE2cHgpLCBmb250IHdlaWdodDogbm9ybWFsKS4gRXhwZWN0ZWQgY29udHJhc3QgcmF0aW8gb2YgNC41OjEiCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiYWxsIjogW10sCiAgICAgICAgIm5vbmUiOiBbXSwKICAgICAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgICAgICJodG1sIjogIjxzcGFuPkNsb3NlPC9zcGFuPiIsCiAgICAgICAgInRhcmdldCI6IFsKICAgICAgICAgICIuYmctdHJhbnNwYXJlbnQgPiBzcGFuIgogICAgICAgIF0sCiAgICAgICAgImZhaWx1cmVTdW1tYXJ5IjogIkZpeCBhbnkgb2YgdGhlIGZvbGxvd2luZzpcbiAgRWxlbWVudCBoYXMgaW5zdWZmaWNpZW50IGNvbG9yIGNvbnRyYXN0IG9mIDIuODQgKGZvcmVncm91bmQgY29sb3I6ICM3MThmZTMsIGJhY2tncm91bmQgY29sb3I6ICNmMWY1ZmIsIGZvbnQgc2l6ZTogMTIuMHB0ICgxNnB4KSwgZm9udCB3ZWlnaHQ6IG5vcm1hbCkuIEV4cGVjdGVkIGNvbnRyYXN0IHJhdGlvIG9mIDQuNToxIgogICAgICB9CiAgICBdCiAgfQpd"
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "KG5vZGU6NDQ3NDMpIEV4cGVyaW1lbnRhbFdhcm5pbmc6IFNRTGl0ZSBpcyBhbiBleHBlcmltZW50YWwgZmVhdHVyZSBhbmQgbWlnaHQgY2hhbmdlIGF0IGFueSB0aW1lCihVc2UgYG5vZGUgLS10cmFjZS13YXJuaW5ncyAuLi5gIHRvIHNob3cgd2hlcmUgdGhlIHdhcm5pbmcgd2FzIGNyZWF0ZWQpCltzZXJ2ZXJdIEtpcmsncyBDYWZlIG9yZGVyIHNlcnZlciwgcHJvdG9jb2wgdjEKW3NlcnZlcl0gZGF0YWJhc2UgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLVlSY3o1TS9kYi10MS01NGFlMDkzYzhjNzU3ODUzMDRhOS0zYTM2NTNhZTQxOWEzNDdmY2Q0Yy9vcmRlcnMuZGIgKHNjaGVtYSB2MSwgMCBvcmRlcihzKSwgbWVudSAxMCBpdGVtcykKW3NlcnZlcl0gcHVzaDogb2ZmIChzZXQgVkFQSURfUFVCTElDX0tFWSwgVkFQSURfUFJJVkFURV9LRVkgYW5kIFZBUElEX1NVQkpFQ1QgdG8gdHVybiBpdCBvbikKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0wOVQwMjo1MDozMi43NjVaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6NTEzNTEvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjUxMzUxL2hlYWx0aCkKW3NlcnZlcl0gdGFibGV0IGNvbm5lY3RlZCAoY2xpZW50IHFhLWRldi1iLCAwIHdhdGNoZWQpCltzZXJ2ZXJdIGRldjogc2VydmVyIGNsb2NrIG5vdyAyMDI2LTEyLTA5VDE1OjAwOjAxLjAwOVogKG9mZnNldCA0Mzc2ODAwMCBtcykKW3NlcnZlcl0gdGFibGV0IGRpc2Nvbm5lY3RlZApbc2VydmVyXSBwaG9uZSBjb25uZWN0ZWQgKGNsaWVudCAwOWZlNDdiOCwgMCB3YXRjaGVkKQpbc2VydmVyXSBvcmRlciAxIGNyZWF0ZWQgKEFTQVApCg=="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215024/artifacts/order-ahead-phone-screens--1cc79-ry-screen-of-the-order-flow-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215024/artifacts/order-ahead-phone-screens--1cc79-ry-screen-of-the-order-flow-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                        "column": 84,
+                        "line": 93
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-3a3653ae419a347fcd4c",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 38,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone screens (app), 390x844 with text at 200%",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 37,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3172,
+                      "error": {
+                        "message": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at expectFocusNotObscured (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:93:84)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:60:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:74:7",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                          "column": 84,
+                          "line": 93
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39morder-ahead-phone/helpers.ts:93\n\n \u001b[90m 91 |\u001b[39m     \u001b[36mif\u001b[39m (r\u001b[33m.\u001b[39mcovered) covered\u001b[33m.\u001b[39mpush(\u001b[32m`\"${r.label}\" is covered by another element when focused`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 92 |\u001b[39m   }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 93 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(covered\u001b[33m,\u001b[39m \u001b[32m'focus hidden behind a sticky or fixed part (WCAG 2.4.11)'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 94 |\u001b[39m }\n \u001b[90m 95 |\u001b[39m\n \u001b[90m 96 |\u001b[39m \u001b[90m/** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 84,
+                            "line": 93
+                          },
+                          "message": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at order-ahead-phone/helpers.ts:93\n\n  91 |     if (r.covered) covered.push(`\"${r.label}\" is covered by another element when focused`);\n  92 |   }\n> 93 |   expect.soft(covered, 'focus hidden behind a sticky or fixed part (WCAG 2.4.11)').toEqual([]);\n     |                                                                                    ^\n  94 | }\n  95 |\n  96 | /** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\n    at expectFocusNotObscured (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:93:84)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:60:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:74:7"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 84,
+                            "line": 93
+                          },
+                          "message": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at order-ahead-phone/helpers.ts:93\n\n  91 |     if (r.covered) covered.push(`\"${r.label}\" is covered by another element when focused`);\n  92 |   }\n> 93 |   expect.soft(covered, 'focus hidden behind a sticky or fixed part (WCAG 2.4.11)').toEqual([]);\n     |                                                                                    ^\n  94 | }\n  95 |\n  96 | /** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\n    at expectFocusNotObscured (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:93:84)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:60:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:87:7"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                            "column": 74,
+                            "line": 81
+                          },
+                          "message": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m87\u001b[39m\n\n   at lib/checks.ts:81\n\n  79 |     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,\n  80 |   );\n> 81 |   expect.soft(overflow, 'page is wider than the viewport (WCAG 1.4.10)').toBeLessThanOrEqual(0);\n     |                                                                          ^\n  82 | }\n  83 |\n  84 | const INTERACTIVE =\n    at expectNoHorizontalScroll (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:81:74)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:55:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:103:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:50:36.090Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "KG5vZGU6NDUwMTQpIEV4cGVyaW1lbnRhbFdhcm5pbmc6IFNRTGl0ZSBpcyBhbiBleHBlcmltZW50YWwgZmVhdHVyZSBhbmQgbWlnaHQgY2hhbmdlIGF0IGFueSB0aW1lCihVc2UgYG5vZGUgLS10cmFjZS13YXJuaW5ncyAuLi5gIHRvIHNob3cgd2hlcmUgdGhlIHdhcm5pbmcgd2FzIGNyZWF0ZWQpCltzZXJ2ZXJdIEtpcmsncyBDYWZlIG9yZGVyIHNlcnZlciwgcHJvdG9jb2wgdjEKW3NlcnZlcl0gZGF0YWJhc2UgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLVQyVHdiVy9kYi10Mi01NGFlMDkzYzhjNzU3ODUzMDRhOS1hZTJiNmE0M2NiNjk4YjI5Y2M5Yi9vcmRlcnMuZGIgKHNjaGVtYSB2MSwgMCBvcmRlcihzKSwgbWVudSAxMCBpdGVtcykKW3NlcnZlcl0gcHVzaDogb2ZmIChzZXQgVkFQSURfUFVCTElDX0tFWSwgVkFQSURfUFJJVkFURV9LRVkgYW5kIFZBUElEX1NVQkpFQ1QgdG8gdHVybiBpdCBvbikKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0wOVQwMjo1MDozNy43NzNaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6NTEzNzUvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjUxMzc1L2hlYWx0aCkKW3NlcnZlcl0gdGFibGV0IGNvbm5lY3RlZCAoY2xpZW50IHFhLWRldi03LCAwIHdhdGNoZWQpCltzZXJ2ZXJdIGRldjogc2VydmVyIGNsb2NrIG5vdyAyMDI2LTEyLTA5VDE1OjAwOjAwLjAxOVogKG9mZnNldCA0Mzc2MjAwMCBtcykKW3NlcnZlcl0gdGFibGV0IGRpc2Nvbm5lY3RlZApbc2VydmVyXSBwaG9uZSBjb25uZWN0ZWQgKGNsaWVudCAxODIyNzQzNSwgMCB3YXRjaGVkKQpbc2VydmVyXSBvcmRlciAxIGNyZWF0ZWQgKEFTQVApCg=="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215024/artifacts/order-ahead-phone-screens--86867-ry-screen-of-the-order-flow-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215024/artifacts/order-ahead-phone-screens--86867-ry-screen-of-the-order-flow-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                        "column": 84,
+                        "line": 93
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-ae2b6a43cb698b29cc9b",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 38,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone screens (app), 320 wide with text at 200%",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 37,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3324,
+                      "error": {
+                        "message": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m63\u001b[39m",
+                        "stack": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m63\u001b[39m\n    at expectNoHorizontalScroll (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:81:74)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:55:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:74:7",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                          "column": 74,
+                          "line": 81
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/checks.ts:81\n\n \u001b[90m 79 |\u001b[39m     () \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m-\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mclientWidth\u001b[33m,\u001b[39m\n \u001b[90m 80 |\u001b[39m   )\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 81 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(overflow\u001b[33m,\u001b[39m \u001b[32m'page is wider than the viewport (WCAG 1.4.10)'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 82 |\u001b[39m }\n \u001b[90m 83 |\u001b[39m\n \u001b[90m 84 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mINTERACTIVE\u001b[39m \u001b[33m=\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                            "column": 74,
+                            "line": 81
+                          },
+                          "message": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m63\u001b[39m\n\n   at lib/checks.ts:81\n\n  79 |     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,\n  80 |   );\n> 81 |   expect.soft(overflow, 'page is wider than the viewport (WCAG 1.4.10)').toBeLessThanOrEqual(0);\n     |                                                                          ^\n  82 | }\n  83 |\n  84 | const INTERACTIVE =\n    at expectNoHorizontalScroll (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:81:74)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:55:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:74:7"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 84,
+                            "line": 93
+                          },
+                          "message": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at order-ahead-phone/helpers.ts:93\n\n  91 |     if (r.covered) covered.push(`\"${r.label}\" is covered by another element when focused`);\n  92 |   }\n> 93 |   expect.soft(covered, 'focus hidden behind a sticky or fixed part (WCAG 2.4.11)').toEqual([]);\n     |                                                                                    ^\n  94 | }\n  95 |\n  96 | /** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\n    at expectFocusNotObscured (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:93:84)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:60:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:74:7"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 84,
+                            "line": 93
+                          },
+                          "message": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\\\"\\\" is covered by another element when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at order-ahead-phone/helpers.ts:93\n\n  91 |     if (r.covered) covered.push(`\"${r.label}\" is covered by another element when focused`);\n  92 |   }\n> 93 |   expect.soft(covered, 'focus hidden behind a sticky or fixed part (WCAG 2.4.11)').toEqual([]);\n     |                                                                                    ^\n  94 | }\n  95 |\n  96 | /** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\n    at expectFocusNotObscured (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:93:84)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:60:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:87:7"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                            "column": 74,
+                            "line": 81
+                          },
+                          "message": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m160\u001b[39m\n\n   at lib/checks.ts:81\n\n  79 |     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,\n  80 |   );\n> 81 |   expect.soft(overflow, 'page is wider than the viewport (WCAG 1.4.10)').toBeLessThanOrEqual(0);\n     |                                                                          ^\n  82 | }\n  83 |\n  84 | const INTERACTIVE =\n    at expectNoHorizontalScroll (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:81:74)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:55:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:103:7"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                            "column": 59,
+                            "line": 73
+                          },
+                          "message": "Error: axe-core WCAG 2.2 AA violations\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"color-contrast (serious): Elements must meet minimum color contrast ratio thresholds [wcag2aa, wcag143] at .bg-transparent > span\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at lib/checks.ts:73\n\n  71 |         .join('; ')}`,\n  72 |   );\n> 73 |   expect.soft(summary, 'axe-core WCAG 2.2 AA violations').toEqual([]);\n     |                                                           ^\n  74 | }\n  75 |\n  76 | /** WCAG 1.4.10: no sideways scrolling. Set the 320 px viewport first. */\n    at expectNoAxeViolations (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:73:59)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:56:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:103:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:50:41.033Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "WwogIHsKICAgICJpZCI6ICJjb2xvci1jb250cmFzdCIsCiAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgInRhZ3MiOiBbCiAgICAgICJjYXQuY29sb3IiLAogICAgICAid2NhZzJhYSIsCiAgICAgICJ3Y2FnMTQzIiwKICAgICAgIlRUdjUiLAogICAgICAiVFQxMy5jIiwKICAgICAgIkVOLTMwMS01NDkiLAogICAgICAiRU4tOS4xLjQuMyIsCiAgICAgICJBQ1QiLAogICAgICAiUkdBQXY0IiwKICAgICAgIlJHQUEtMy4yLjEiCiAgICBdLAogICAgImRlc2NyaXB0aW9uIjogIkVuc3VyZSB0aGUgY29udHJhc3QgYmV0d2VlbiBmb3JlZ3JvdW5kIGFuZCBiYWNrZ3JvdW5kIGNvbG9ycyBtZWV0cyBXQ0FHIDIgQUEgbWluaW11bSBjb250cmFzdCByYXRpbyB0aHJlc2hvbGRzIiwKICAgICJoZWxwIjogIkVsZW1lbnRzIG11c3QgbWVldCBtaW5pbXVtIGNvbG9yIGNvbnRyYXN0IHJhdGlvIHRocmVzaG9sZHMiLAogICAgImhlbHBVcmwiOiAiaHR0cHM6Ly9kZXF1ZXVuaXZlcnNpdHkuY29tL3J1bGVzL2F4ZS80LjE0L2NvbG9yLWNvbnRyYXN0P2FwcGxpY2F0aW9uPXBsYXl3cmlnaHQiLAogICAgIm5vZGVzIjogWwogICAgICB7CiAgICAgICAgImFueSI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImlkIjogImNvbG9yLWNvbnRyYXN0IiwKICAgICAgICAgICAgImRhdGEiOiB7CiAgICAgICAgICAgICAgImZnQ29sb3IiOiAiIzcxOGZlMyIsCiAgICAgICAgICAgICAgImJnQ29sb3IiOiAiI2Y0ZjRmNSIsCiAgICAgICAgICAgICAgImNvbnRyYXN0UmF0aW8iOiAyLjgzLAogICAgICAgICAgICAgICJmb250U2l6ZSI6ICIyNC4wcHQgKDMycHgpIiwKICAgICAgICAgICAgICAiZm9udFdlaWdodCI6ICJub3JtYWwiLAogICAgICAgICAgICAgICJtZXNzYWdlS2V5IjogbnVsbCwKICAgICAgICAgICAgICAiZXhwZWN0ZWRDb250cmFzdFJhdGlvIjogIjM6MSIKICAgICAgICAgICAgfSwKICAgICAgICAgICAgInJlbGF0ZWROb2RlcyI6IFsKICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAiaHRtbCI6ICI8aHRtbCBsYW5nPVwiZW4tVVNcIiBzdHlsZT1cIi0tc3RpY2t5LXRvcC1vZmZzZXQ6IDBweDsgLS1zdGlja3ktYm90dG9tLW9mZnNldDogMHB4O1wiPiIsCiAgICAgICAgICAgICAgICAidGFyZ2V0IjogWwogICAgICAgICAgICAgICAgICAiaHRtbCIKICAgICAgICAgICAgICAgIF0KICAgICAgICAgICAgICB9CiAgICAgICAgICAgIF0sCiAgICAgICAgICAgICJpbXBhY3QiOiAic2VyaW91cyIsCiAgICAgICAgICAgICJtZXNzYWdlIjogIkVsZW1lbnQgaGFzIGluc3VmZmljaWVudCBjb2xvciBjb250cmFzdCBvZiAyLjgzIChmb3JlZ3JvdW5kIGNvbG9yOiAjNzE4ZmUzLCBiYWNrZ3JvdW5kIGNvbG9yOiAjZjRmNGY1LCBmb250IHNpemU6IDI0LjBwdCAoMzJweCksIGZvbnQgd2VpZ2h0OiBub3JtYWwpLiBFeHBlY3RlZCBjb250cmFzdCByYXRpbyBvZiAzOjEiCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiYWxsIjogW10sCiAgICAgICAgIm5vbmUiOiBbXSwKICAgICAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgICAgICJodG1sIjogIjxzcGFuPkNsb3NlPC9zcGFuPiIsCiAgICAgICAgInRhcmdldCI6IFsKICAgICAgICAgICIuYmctdHJhbnNwYXJlbnQgPiBzcGFuIgogICAgICAgIF0sCiAgICAgICAgImZhaWx1cmVTdW1tYXJ5IjogIkZpeCBhbnkgb2YgdGhlIGZvbGxvd2luZzpcbiAgRWxlbWVudCBoYXMgaW5zdWZmaWNpZW50IGNvbG9yIGNvbnRyYXN0IG9mIDIuODMgKGZvcmVncm91bmQgY29sb3I6ICM3MThmZTMsIGJhY2tncm91bmQgY29sb3I6ICNmNGY0ZjUsIGZvbnQgc2l6ZTogMjQuMHB0ICgzMnB4KSwgZm9udCB3ZWlnaHQ6IG5vcm1hbCkuIEV4cGVjdGVkIGNvbnRyYXN0IHJhdGlvIG9mIDM6MSIKICAgICAgfQogICAgXQogIH0KXQ=="
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "KG5vZGU6NDUzMTQpIEV4cGVyaW1lbnRhbFdhcm5pbmc6IFNRTGl0ZSBpcyBhbiBleHBlcmltZW50YWwgZmVhdHVyZSBhbmQgbWlnaHQgY2hhbmdlIGF0IGFueSB0aW1lCihVc2UgYG5vZGUgLS10cmFjZS13YXJuaW5ncyAuLi5gIHRvIHNob3cgd2hlcmUgdGhlIHdhcm5pbmcgd2FzIGNyZWF0ZWQpCltzZXJ2ZXJdIEtpcmsncyBDYWZlIG9yZGVyIHNlcnZlciwgcHJvdG9jb2wgdjEKW3NlcnZlcl0gZGF0YWJhc2UgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLVVnVURZSS9kYi10My01NGFlMDkzYzhjNzU3ODUzMDRhOS05ZGIyZGIzMGUyNmY0Y2M1MWFmNC9vcmRlcnMuZGIgKHNjaGVtYSB2MSwgMCBvcmRlcihzKSwgbWVudSAxMCBpdGVtcykKW3NlcnZlcl0gcHVzaDogb2ZmIChzZXQgVkFQSURfUFVCTElDX0tFWSwgVkFQSURfUFJJVkFURV9LRVkgYW5kIFZBUElEX1NVQkpFQ1QgdG8gdHVybiBpdCBvbikKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0wOVQwMjo1MDo0Mi42ODhaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6NTE0MDMvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjUxNDAzL2hlYWx0aCkKW3NlcnZlcl0gdGFibGV0IGNvbm5lY3RlZCAoY2xpZW50IHFhLWRldi00LCAwIHdhdGNoZWQpCltzZXJ2ZXJdIGRldjogc2VydmVyIGNsb2NrIG5vdyAyMDI2LTEyLTA5VDE1OjAwOjAwLjkzN1ogKG9mZnNldCA0Mzc1ODAwMCBtcykKW3NlcnZlcl0gdGFibGV0IGRpc2Nvbm5lY3RlZApbc2VydmVyXSBwaG9uZSBjb25uZWN0ZWQgKGNsaWVudCA4YjNkODU5MSwgMCB3YXRjaGVkKQpbc2VydmVyXSBvcmRlciAxIGNyZWF0ZWQgKEFTQVApCg=="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215024/artifacts/order-ahead-phone-screens--f5c83-ry-screen-of-the-order-flow-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215024/artifacts/order-ahead-phone-screens--f5c83-ry-screen-of-the-order-flow-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                        "column": 74,
+                        "line": 81
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-9db2db30e26f4cc51af4",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 38,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone app (app), page basics",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 112,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the dev panel is only there with ?dev, and money, times and wording follow the US rules",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 901,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:50:46.127Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-19af0357342e277e534c",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 113,
+              "column": 3
+            },
+            {
+              "title": "a placed order shows dollars, the 12-hour cafe-zone time and the order-number heading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1222,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:50:48.449Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-a6bbb33510ffe674414e",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 125,
+              "column": 3
+            },
+            {
+              "title": "the cart link name carries the count (\"Cart, 1 item\") and the menu announces the add",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 989,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:50:49.678Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-dead0774dfacf8885661",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 137,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead-phone/states.spec.ts",
+      "file": "order-ahead-phone/states.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phone states (app)",
+          "file": "order-ahead-phone/states.spec.ts",
+          "line": 37,
+          "column": 6,
+          "specs": [
+            {
+              "title": "P0-1 closed: the message, no live role on first load, accessible at 390 and with text at 200%",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1329,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:50:50.678Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-19ae4e02463e995542c3",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 38,
+              "column": 3
+            },
+            {
+              "title": "P0-2 and P0-3 paused, then resumed when a tablet reconnects: paused text, resumed is polite",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1628,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:50:52.012Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-da6c2ecd4a74944b2924",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 53,
+              "column": 3
+            },
+            {
+              "title": "P0-4 offline: \"You're offline. Last updated\", polite not alert, then back online",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2361,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:50:53.645Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-a9a9a431cac91efea9bb",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 73,
+              "column": 3
+            },
+            {
+              "title": "P5-12 payment failed: the locked sentence, the banner is focused with no live role, Try again works",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1694,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:50:56.013Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-c5de895bb7b55d2a6afa",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 91,
+              "column": 3
+            },
+            {
+              "title": "P6 Received, Being made, Running late, Ready, Pickup overdue: wording, polite status and accessibility",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2881,
+                      "error": {
+                        "message": "Error: axe-core WCAG 2.2 AA violations\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"color-contrast (serious): Elements must meet minimum color contrast ratio thresholds [wcag2aa, wcag143] at .gap-1.flex-col > span\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: axe-core WCAG 2.2 AA violations\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"color-contrast (serious): Elements must meet minimum color contrast ratio thresholds [wcag2aa, wcag143] at .gap-1.flex-col > span\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at expectNoAxeViolations (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:73:59)\n    at axeAndSize (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/states.spec.ts:31:3)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/states.spec.ts:144:5",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                          "column": 59,
+                          "line": 73
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/checks.ts:73\n\n \u001b[90m 71 |\u001b[39m \u001b[32m        .join('; ')}`\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 72 |\u001b[39m   )\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 73 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(summary\u001b[33m,\u001b[39m \u001b[32m'axe-core WCAG 2.2 AA violations'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 74 |\u001b[39m }\n \u001b[90m 75 |\u001b[39m\n \u001b[90m 76 |\u001b[39m \u001b[90m/** WCAG 1.4.10: no sideways scrolling. Set the 320 px viewport first. */\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                            "column": 59,
+                            "line": 73
+                          },
+                          "message": "Error: axe-core WCAG 2.2 AA violations\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"color-contrast (serious): Elements must meet minimum color contrast ratio thresholds [wcag2aa, wcag143] at .gap-1.flex-col > span\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at lib/checks.ts:73\n\n  71 |         .join('; ')}`,\n  72 |   );\n> 73 |   expect.soft(summary, 'axe-core WCAG 2.2 AA violations').toEqual([]);\n     |                                                           ^\n  74 | }\n  75 |\n  76 | /** WCAG 1.4.10: no sideways scrolling. Set the 320 px viewport first. */\n    at expectNoAxeViolations (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:73:59)\n    at axeAndSize (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/states.spec.ts:31:3)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/states.spec.ts:144:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:50:57.712Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "WwogIHsKICAgICJpZCI6ICJjb2xvci1jb250cmFzdCIsCiAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgInRhZ3MiOiBbCiAgICAgICJjYXQuY29sb3IiLAogICAgICAid2NhZzJhYSIsCiAgICAgICJ3Y2FnMTQzIiwKICAgICAgIlRUdjUiLAogICAgICAiVFQxMy5jIiwKICAgICAgIkVOLTMwMS01NDkiLAogICAgICAiRU4tOS4xLjQuMyIsCiAgICAgICJBQ1QiLAogICAgICAiUkdBQXY0IiwKICAgICAgIlJHQUEtMy4yLjEiCiAgICBdLAogICAgImRlc2NyaXB0aW9uIjogIkVuc3VyZSB0aGUgY29udHJhc3QgYmV0d2VlbiBmb3JlZ3JvdW5kIGFuZCBiYWNrZ3JvdW5kIGNvbG9ycyBtZWV0cyBXQ0FHIDIgQUEgbWluaW11bSBjb250cmFzdCByYXRpbyB0aHJlc2hvbGRzIiwKICAgICJoZWxwIjogIkVsZW1lbnRzIG11c3QgbWVldCBtaW5pbXVtIGNvbG9yIGNvbnRyYXN0IHJhdGlvIHRocmVzaG9sZHMiLAogICAgImhlbHBVcmwiOiAiaHR0cHM6Ly9kZXF1ZXVuaXZlcnNpdHkuY29tL3J1bGVzL2F4ZS80LjE0L2NvbG9yLWNvbnRyYXN0P2FwcGxpY2F0aW9uPXBsYXl3cmlnaHQiLAogICAgIm5vZGVzIjogWwogICAgICB7CiAgICAgICAgImFueSI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImlkIjogImNvbG9yLWNvbnRyYXN0IiwKICAgICAgICAgICAgImRhdGEiOiB7CiAgICAgICAgICAgICAgImZnQ29sb3IiOiAiIzk5YTA5YyIsCiAgICAgICAgICAgICAgImJnQ29sb3IiOiAiI2YwZmFmOSIsCiAgICAgICAgICAgICAgImNvbnRyYXN0UmF0aW8iOiAyLjUxLAogICAgICAgICAgICAgICJmb250U2l6ZSI6ICIxMi4wcHQgKDE2cHgpIiwKICAgICAgICAgICAgICAiZm9udFdlaWdodCI6ICJub3JtYWwiLAogICAgICAgICAgICAgICJtZXNzYWdlS2V5IjogbnVsbCwKICAgICAgICAgICAgICAiZXhwZWN0ZWRDb250cmFzdFJhdGlvIjogIjQuNToxIgogICAgICAgICAgICB9LAogICAgICAgICAgICAicmVsYXRlZE5vZGVzIjogWwogICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICJodG1sIjogIjxkaXYgZGF0YS1wYXJ0PVwiYmFubmVyXCIgZGF0YS10b25lPVwiaW5mb1wiIGRhdGEtYW5ub3VuY2U9XCJvZmZcIiBjbGFzcz1cImZsZXggaXRlbXMtc3RhcnQgZ2FwLTMgcm91bmRlZC1tZCBib3JkZXItcy1hY2NlbnQgcC00IHRleHQtYm9keSB0ZXh0LXRleHQgZW50ZXItYmFzZSBiZy1pbmZvLXN1YnRsZSBib3JkZXItcy1pbmZvLXN0cm9uZyAgIFwiPiIsCiAgICAgICAgICAgICAgICAidGFyZ2V0IjogWwogICAgICAgICAgICAgICAgICAiZGl2W2RhdGEtc2xvdD1cIm5vdGljZXNcIl0gPiAucC00LmVudGVyLWJhc2UuYmctaW5mby1zdWJ0bGUiCiAgICAgICAgICAgICAgICBdCiAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAiaHRtbCI6ICI8ZGl2IGRhdGEtcGFydD1cIm9yZGVyLXN0YXR1c1wiIGRhdGEtc3RhdHVzPVwicmVhZHlcIiBkYXRhLWF1ZGllbmNlPVwiY3VzdG9tZXJcIiBkYXRhLXZhcmlhbnQ9XCJmdWxsXCIgY2xhc3M9XCJmbGV4IGZsZXgtY29sIGdhcC0yIHRyYW5zaXRpb24taGlnaGxpZ2h0LXNsb3cgcm91bmRlZC1tZCBib3JkZXItcy1hY2NlbnQgYm9yZGVyLXMtc3VjY2Vzcy1zdHJvbmcgYmctc3VjY2Vzcy1zdWJ0bGUgcC1jYXJkLXBhZGRpbmdcIiBkYXRhLXJlYWR5LWFsZXJ0PVwidHJ1ZVwiPiIsCiAgICAgICAgICAgICAgICAidGFyZ2V0IjogWwogICAgICAgICAgICAgICAgICAiLmJvcmRlci1zLXN1Y2Nlc3Mtc3Ryb25nIgogICAgICAgICAgICAgICAgXQogICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgImh0bWwiOiAiPGFydGljbGUgYXJpYS1sYWJlbGxlZGJ5PVwib3JkZXItaGVhZGluZ1wiIGNsYXNzPVwiZmxleCBmbGV4LWNvbCBnYXAtNCByb3VuZGVkLWxnIGJnLXN1cmZhY2UgcC1jYXJkLXBhZGRpbmcgc2hhZG93LXJhaXNlZCB0cmFuc2l0aW9uLWhpZ2hsaWdodC1zbG93ICBcIiBkYXRhLXBhcnQ9XCJvcmRlci1jYXJkXCIgZGF0YS12YXJpYW50PVwiZnVsbFwiIGRhdGEtc3RhdHVzPVwicmVhZHlcIj4iLAogICAgICAgICAgICAgICAgInRhcmdldCI6IFsKICAgICAgICAgICAgICAgICAgImFydGljbGUiCiAgICAgICAgICAgICAgICBdCiAgICAgICAgICAgICAgfQogICAgICAgICAgICBdLAogICAgICAgICAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgICAgICAgICAibWVzc2FnZSI6ICJFbGVtZW50IGhhcyBpbnN1ZmZpY2llbnQgY29sb3IgY29udHJhc3Qgb2YgMi41MSAoZm9yZWdyb3VuZCBjb2xvcjogIzk5YTA5YywgYmFja2dyb3VuZCBjb2xvcjogI2YwZmFmOSwgZm9udCBzaXplOiAxMi4wcHQgKDE2cHgpLCBmb250IHdlaWdodDogbm9ybWFsKS4gRXhwZWN0ZWQgY29udHJhc3QgcmF0aW8gb2YgNC41OjEiCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAiYWxsIjogW10sCiAgICAgICAgIm5vbmUiOiBbXSwKICAgICAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgICAgICJodG1sIjogIjxzcGFuPllvdXIgb3JkZXIgaXMgd2FpdGluZyBhdCB0aGUgY291bnRlci48L3NwYW4+IiwKICAgICAgICAidGFyZ2V0IjogWwogICAgICAgICAgIi5nYXAtMS5mbGV4LWNvbCA+IHNwYW4iCiAgICAgICAgXSwKICAgICAgICAiZmFpbHVyZVN1bW1hcnkiOiAiRml4IGFueSBvZiB0aGUgZm9sbG93aW5nOlxuICBFbGVtZW50IGhhcyBpbnN1ZmZpY2llbnQgY29sb3IgY29udHJhc3Qgb2YgMi41MSAoZm9yZWdyb3VuZCBjb2xvcjogIzk5YTA5YywgYmFja2dyb3VuZCBjb2xvcjogI2YwZmFmOSwgZm9udCBzaXplOiAxMi4wcHQgKDE2cHgpLCBmb250IHdlaWdodDogbm9ybWFsKS4gRXhwZWN0ZWQgY29udHJhc3QgcmF0aW8gb2YgNC41OjEiCiAgICAgIH0KICAgIF0KICB9Cl0="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215024/artifacts/order-ahead-phone-states-P-ba355-te-status-and-accessibility-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215024/artifacts/order-ahead-phone-states-P-ba355-te-status-and-accessibility-chromium/test-failed-2.png"
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "KG5vZGU6NDU4OTApIEV4cGVyaW1lbnRhbFdhcm5pbmc6IFNRTGl0ZSBpcyBhbiBleHBlcmltZW50YWwgZmVhdHVyZSBhbmQgbWlnaHQgY2hhbmdlIGF0IGFueSB0aW1lCihVc2UgYG5vZGUgLS10cmFjZS13YXJuaW5ncyAuLi5gIHRvIHNob3cgd2hlcmUgdGhlIHdhcm5pbmcgd2FzIGNyZWF0ZWQpCltzZXJ2ZXJdIEtpcmsncyBDYWZlIG9yZGVyIHNlcnZlciwgcHJvdG9jb2wgdjEKW3NlcnZlcl0gZGF0YWJhc2UgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLU1IRVVLUC9kYi10NC0yMWRjZjAwMjljZGFmMTc4ODk1ZC0wZGEyOTZjNDRjMTUwZTQ5NDA4ZC9vcmRlcnMuZGIgKHNjaGVtYSB2MSwgMCBvcmRlcihzKSwgbWVudSAxMCBpdGVtcykKW3NlcnZlcl0gcHVzaDogb2ZmIChzZXQgVkFQSURfUFVCTElDX0tFWSwgVkFQSURfUFJJVkFURV9LRVkgYW5kIFZBUElEX1NVQkpFQ1QgdG8gdHVybiBpdCBvbikKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0wOVQwMjo1MDo1OC4wOTJaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6NTE0MzMvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjUxNDMzL2hlYWx0aCkKW3NlcnZlcl0gdGFibGV0IGNvbm5lY3RlZCAoY2xpZW50IHFhLWRldi1kLCAwIHdhdGNoZWQpCltzZXJ2ZXJdIGRldjogc2VydmVyIGNsb2NrIG5vdyAyMDI2LTEyLTA5VDE1OjAwOjAwLjMyN1ogKG9mZnNldCA0Mzc0MjAwMCBtcykKW3NlcnZlcl0gdGFibGV0IGRpc2Nvbm5lY3RlZApbc2VydmVyXSB0YWJsZXQgY29ubmVjdGVkIChjbGllbnQgdGFibGV0LTMsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgOTIzOTZiOTEsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gb3JkZXIgMSBjcmVhdGVkIChBU0FQKQpbc2VydmVyXSBvcmRlciAxOiBzdGF0dXNfY2hhbmdlZApbc2VydmVyXSB0YWJsZXQgY29ubmVjdGVkIChjbGllbnQgcWEtZGV2LTQsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gZGV2OiBzZXJ2ZXIgY2xvY2sgbm93IDIwMjYtMTItMDlUMTU6MDA6MTEuNDg4WiAob2Zmc2V0IDQzNzUyMDAwIG1zKQpbc2VydmVyXSBvcmRlciAxOiB1bmRvX2Nsb3NlZApbc2VydmVyXSB0YWJsZXQgZGlzY29ubmVjdGVkCltzZXJ2ZXJdIHRhYmxldCBjb25uZWN0ZWQgKGNsaWVudCBxYS1kZXYtOCwgMCB3YXRjaGVkKQpbc2VydmVyXSBkZXY6IHNlcnZlciBjbG9jayBub3cgMjAyNi0xMi0wOVQxNToxNToxMS42MjFaIChvZmZzZXQgNDQ2NTIwMDAgbXMpCltzZXJ2ZXJdIG9yZGVyIDE6IGZsYWdfc3RhcnRlZApbc2VydmVyXSB0YWJsZXQgZGlzY29ubmVjdGVkCltzZXJ2ZXJdIG9yZGVyIDE6IHN0YXR1c19jaGFuZ2VkLCBmbGFnX3N0b3BwZWQKW3NlcnZlcl0gdGFibGV0IGNvbm5lY3RlZCAoY2xpZW50IHFhLWRldi1hLCAwIHdhdGNoZWQpCltzZXJ2ZXJdIGRldjogc2VydmVyIGNsb2NrIG5vdyAyMDI2LTEyLTA5VDE1OjE1OjIyLjA0MVogKG9mZnNldCA0NDY2MjAwMCBtcykKW3NlcnZlcl0gb3JkZXIgMTogcmVhZHlfY29uZmlybWVkLCB1bmRvX2Nsb3NlZApbc2VydmVyXSB0YWJsZXQgZGlzY29ubmVjdGVkCltzZXJ2ZXJdIHRhYmxldCBjb25uZWN0ZWQgKGNsaWVudCBxYS1kZXYtOSwgMCB3YXRjaGVkKQpbc2VydmVyXSBkZXY6IHNlcnZlciBjbG9jayBub3cgMjAyNi0xMi0wOVQxNTozMDoyMy4xNzVaIChvZmZzZXQgNDU1NjMwMDAgbXMpCltzZXJ2ZXJdIG9yZGVyIDE6IGZsYWdfc3RhcnRlZCwgcGlja3VwX292ZXJkdWVfc3RhcnRlZApbc2VydmVyXSB0YWJsZXQgZGlzY29ubmVjdGVkCltzZXJ2ZXJdIHRhYmxldCBkaXNjb25uZWN0ZWQK"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215024/artifacts/order-ahead-phone-states-P-ba355-te-status-and-accessibility-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                        "column": 59,
+                        "line": 73
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-0da296c44c150e49408d",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 118,
+              "column": 3
+            },
+            {
+              "title": "P6-11 to P6-17 unavailable item: notice, one minute left, window ends with a system refund and cancel",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3109,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:51:00.999Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-279dcfa2cd9b5981ada1",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 148,
+              "column": 3
+            },
+            {
+              "title": "P6-C1 cancel dialog: a real dialog with the locked question, focus inside, Escape closes, then Canceled by you",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1732,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:51:05.520Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-450358be2be60b1abc71",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 182,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T02:50:24.880Z",
+    "duration": 42417.401,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

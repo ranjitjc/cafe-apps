@@ -1,0 +1,966 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead-phone/"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215754/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215754/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215754/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215754",
+          "feature": "order-ahead-phone",
+          "runId": "2026-12-08_215754"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "order-ahead-phone/screens.spec.ts",
+      "file": "order-ahead-phone/screens.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phone screens (app), 390x844",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 40,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target-size covered only at the first scroll position",
+                      "description": "P1 menu: a[href$=\"toastie\"]: first scan {\"messageKey\":\"partiallyObscured\",\"minSize\":24,\"width\":356,\"height\":18} related [.inline-flex]; after scrolling it to the middle: fine"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6856,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:57:55.344Z",
+                      "annotations": [
+                        {
+                          "type": "target-size covered only at the first scroll position",
+                          "description": "P1 menu: a[href$=\"toastie\"]: first scan {\"messageKey\":\"partiallyObscured\",\"minSize\":24,\"width\":356,\"height\":18} related [.inline-flex]; after scrolling it to the middle: fine"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-b225e58f90e854c1937a",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 41,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone screens (app), 320 wide",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 40,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6343,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:58:03.713Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-3a3653ae419a347fcd4c",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 41,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone screens (app), 390x844 with text at 200%",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 40,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6175,
+                      "error": {
+                        "message": "Error: P6 order: page is wider than the viewport (WCAG 1.4.10): button.inline-flex.items-center.justify-center right=446 \"Close\" | span right=483 \"Close\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m93\u001b[39m",
+                        "stack": "Error: P6 order: page is wider than the viewport (WCAG 1.4.10): button.inline-flex.items-center.justify-center right=446 \"Close\" | span right=483 \"Close\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m93\u001b[39m\n    at expectNoOverflowNamed (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:210:6)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:59:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:111:7",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                          "column": 6,
+                          "line": 210
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39morder-ahead-phone/helpers.ts:210\n\n \u001b[90m 208 |\u001b[39m   expect\n \u001b[90m 209 |\u001b[39m     \u001b[33m.\u001b[39msoft(r\u001b[33m.\u001b[39moverflow\u001b[33m,\u001b[39m \u001b[32m`${where}: page is wider than the viewport (WCAG 1.4.10): ${r.culprits.join(' | ')}`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 210 |\u001b[39m     \u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 211 |\u001b[39m }\n \u001b[90m 212 |\u001b[39m\n \u001b[90m 213 |\u001b[39m \u001b[90m/** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 6,
+                            "line": 210
+                          },
+                          "message": "Error: P6 order: page is wider than the viewport (WCAG 1.4.10): button.inline-flex.items-center.justify-center right=446 \"Close\" | span right=483 \"Close\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m93\u001b[39m\n\n   at order-ahead-phone/helpers.ts:210\n\n  208 |   expect\n  209 |     .soft(r.overflow, `${where}: page is wider than the viewport (WCAG 1.4.10): ${r.culprits.join(' | ')}`)\n> 210 |     .toBeLessThanOrEqual(0);\n      |      ^\n  211 | }\n  212 |\n  213 | /** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\n    at expectNoOverflowNamed (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:210:6)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:59:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:111:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:58:10.062Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "KG5vZGU6NjE5MzQpIEV4cGVyaW1lbnRhbFdhcm5pbmc6IFNRTGl0ZSBpcyBhbiBleHBlcmltZW50YWwgZmVhdHVyZSBhbmQgbWlnaHQgY2hhbmdlIGF0IGFueSB0aW1lCihVc2UgYG5vZGUgLS10cmFjZS13YXJuaW5ncyAuLi5gIHRvIHNob3cgd2hlcmUgdGhlIHdhcm5pbmcgd2FzIGNyZWF0ZWQpCltzZXJ2ZXJdIEtpcmsncyBDYWZlIG9yZGVyIHNlcnZlciwgcHJvdG9jb2wgdjEKW3NlcnZlcl0gZGF0YWJhc2UgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLWpSNmdlbS9kYi10MC01NGFlMDkzYzhjNzU3ODUzMDRhOS1hZTJiNmE0M2NiNjk4YjI5Y2M5Yi9vcmRlcnMuZGIgKHNjaGVtYSB2MSwgMCBvcmRlcihzKSwgbWVudSAxMCBpdGVtcykKW3NlcnZlcl0gcHVzaDogb2ZmIChzZXQgVkFQSURfUFVCTElDX0tFWSwgVkFQSURfUFJJVkFURV9LRVkgYW5kIFZBUElEX1NVQkpFQ1QgdG8gdHVybiBpdCBvbikKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0wOVQwMjo1ODoxMC40NDRaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6NTI4MDcvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjUyODA3L2hlYWx0aCkKW3NlcnZlcl0gdGFibGV0IGNvbm5lY3RlZCAoY2xpZW50IHFhLWRldi00LCAwIHdhdGNoZWQpCltzZXJ2ZXJdIGRldjogc2VydmVyIGNsb2NrIG5vdyAyMDI2LTEyLTA5VDE1OjAwOjAwLjU4MVogKG9mZnNldCA0MzMxMDAwMCBtcykKW3NlcnZlcl0gdGFibGV0IGRpc2Nvbm5lY3RlZApbc2VydmVyXSBwaG9uZSBjb25uZWN0ZWQgKGNsaWVudCAzN2I3NWFlZSwgMCB3YXRjaGVkKQpbc2VydmVyXSBvcmRlciAxIGNyZWF0ZWQgKEFTQVApCg=="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215754/artifacts/order-ahead-phone-screens--86867-ry-screen-of-the-order-flow-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215754/artifacts/order-ahead-phone-screens--86867-ry-screen-of-the-order-flow-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                        "column": 6,
+                        "line": 210
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-ae2b6a43cb698b29cc9b",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 41,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone screens (app), 320 wide with text at 200%",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 40,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6368,
+                      "error": {
+                        "message": "Error: P2 item: page is wider than the viewport (WCAG 1.4.10): fieldset.flex.flex-col.gap-target-gap right=372 \"SizeRegularLarge+$0.50\" | label.group.relative.flex right=372 \"Regular\" | span.flex.min-w-0.flex-1 right=338 \"Regular\" | label.group.relative.flex right=372 \"Large+$0.50\" | span#size-_r_0_-large-secondary.text-body.font-numeric.text-text-muted right=338 \"+$0.50\" | fieldset.flex.flex-col.gap-target-gap right=350 \"MilkWhole milk2% milkOat milk+\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m63\u001b[39m",
+                        "stack": "Error: P2 item: page is wider than the viewport (WCAG 1.4.10): fieldset.flex.flex-col.gap-target-gap right=372 \"SizeRegularLarge+$0.50\" | label.group.relative.flex right=372 \"Regular\" | span.flex.min-w-0.flex-1 right=338 \"Regular\" | label.group.relative.flex right=372 \"Large+$0.50\" | span#size-_r_0_-large-secondary.text-body.font-numeric.text-text-muted right=338 \"+$0.50\" | fieldset.flex.flex-col.gap-target-gap right=350 \"MilkWhole milk2% milkOat milk+\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m63\u001b[39m\n    at expectNoOverflowNamed (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:210:6)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:59:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:82:7",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                          "column": 6,
+                          "line": 210
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39morder-ahead-phone/helpers.ts:210\n\n \u001b[90m 208 |\u001b[39m   expect\n \u001b[90m 209 |\u001b[39m     \u001b[33m.\u001b[39msoft(r\u001b[33m.\u001b[39moverflow\u001b[33m,\u001b[39m \u001b[32m`${where}: page is wider than the viewport (WCAG 1.4.10): ${r.culprits.join(' | ')}`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 210 |\u001b[39m     \u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 211 |\u001b[39m }\n \u001b[90m 212 |\u001b[39m\n \u001b[90m 213 |\u001b[39m \u001b[90m/** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 6,
+                            "line": 210
+                          },
+                          "message": "Error: P2 item: page is wider than the viewport (WCAG 1.4.10): fieldset.flex.flex-col.gap-target-gap right=372 \"SizeRegularLarge+$0.50\" | label.group.relative.flex right=372 \"Regular\" | span.flex.min-w-0.flex-1 right=338 \"Regular\" | label.group.relative.flex right=372 \"Large+$0.50\" | span#size-_r_0_-large-secondary.text-body.font-numeric.text-text-muted right=338 \"+$0.50\" | fieldset.flex.flex-col.gap-target-gap right=350 \"MilkWhole milk2% milkOat milk+\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m63\u001b[39m\n\n   at order-ahead-phone/helpers.ts:210\n\n  208 |   expect\n  209 |     .soft(r.overflow, `${where}: page is wider than the viewport (WCAG 1.4.10): ${r.culprits.join(' | ')}`)\n> 210 |     .toBeLessThanOrEqual(0);\n      |      ^\n  211 | }\n  212 |\n  213 | /** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\n    at expectNoOverflowNamed (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:210:6)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:59:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:82:7"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 6,
+                            "line": 210
+                          },
+                          "message": "Error: P6 order: page is wider than the viewport (WCAG 1.4.10): div.flex.min-w-0.flex-1 right=355 \"This order is saved on this ph\" | div.flex.flex-col.gap-1 right=355 \"This order is saved on this ph\" | button.inline-flex.items-center.justify-center right=443 \"Close\" | svg.lucide.lucide-x.icon-stroke right=382 \"\" | path right=372 \"\" | path right=372 \"\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m161\u001b[39m\n\n   at order-ahead-phone/helpers.ts:210\n\n  208 |   expect\n  209 |     .soft(r.overflow, `${where}: page is wider than the viewport (WCAG 1.4.10): ${r.culprits.join(' | ')}`)\n> 210 |     .toBeLessThanOrEqual(0);\n      |      ^\n  211 | }\n  212 |\n  213 | /** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\n    at expectNoOverflowNamed (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:210:6)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:59:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:111:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:58:16.638Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "KG5vZGU6NjIxNjYpIEV4cGVyaW1lbnRhbFdhcm5pbmc6IFNRTGl0ZSBpcyBhbiBleHBlcmltZW50YWwgZmVhdHVyZSBhbmQgbWlnaHQgY2hhbmdlIGF0IGFueSB0aW1lCihVc2UgYG5vZGUgLS10cmFjZS13YXJuaW5ncyAuLi5gIHRvIHNob3cgd2hlcmUgdGhlIHdhcm5pbmcgd2FzIGNyZWF0ZWQpCltzZXJ2ZXJdIEtpcmsncyBDYWZlIG9yZGVyIHNlcnZlciwgcHJvdG9jb2wgdjEKW3NlcnZlcl0gZGF0YWJhc2UgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLXVCM3BhUC9kYi10MS01NGFlMDkzYzhjNzU3ODUzMDRhOS05ZGIyZGIzMGUyNmY0Y2M1MWFmNC9vcmRlcnMuZGIgKHNjaGVtYSB2MSwgMCBvcmRlcihzKSwgbWVudSAxMCBpdGVtcykKW3NlcnZlcl0gcHVzaDogb2ZmIChzZXQgVkFQSURfUFVCTElDX0tFWSwgVkFQSURfUFJJVkFURV9LRVkgYW5kIFZBUElEX1NVQkpFQ1QgdG8gdHVybiBpdCBvbikKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0wOVQwMjo1ODoxOC4yODlaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6NTI4NTYvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjUyODU2L2hlYWx0aCkKW3NlcnZlcl0gdGFibGV0IGNvbm5lY3RlZCAoY2xpZW50IHFhLWRldi05LCAwIHdhdGNoZWQpCltzZXJ2ZXJdIGRldjogc2VydmVyIGNsb2NrIG5vdyAyMDI2LTEyLTA5VDE1OjAwOjAwLjUzN1ogKG9mZnNldCA0MzMwMjAwMCBtcykKW3NlcnZlcl0gdGFibGV0IGRpc2Nvbm5lY3RlZApbc2VydmVyXSBwaG9uZSBjb25uZWN0ZWQgKGNsaWVudCBkYTdjODBkOSwgMCB3YXRjaGVkKQpbc2VydmVyXSBvcmRlciAxIGNyZWF0ZWQgKEFTQVApCg=="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215754/artifacts/order-ahead-phone-screens--f5c83-ry-screen-of-the-order-flow-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215754/artifacts/order-ahead-phone-screens--f5c83-ry-screen-of-the-order-flow-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                        "column": 6,
+                        "line": 210
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-9db2db30e26f4cc51af4",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 41,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone app (app), page basics",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 120,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the dev panel is only there with ?dev, and money, times and wording follow the US rules",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 784,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:58:24.757Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-19af0357342e277e534c",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 121,
+              "column": 3
+            },
+            {
+              "title": "a placed order shows dollars, the 12-hour cafe-zone time and the order-number heading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1214,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:58:26.891Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-a6bbb33510ffe674414e",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 133,
+              "column": 3
+            },
+            {
+              "title": "the cart link name carries the count (\"Cart, 1 item\") and the menu announces the add",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 876,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:58:28.111Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-dead0774dfacf8885661",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 145,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead-phone/states.spec.ts",
+      "file": "order-ahead-phone/states.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phone states (app)",
+          "file": "order-ahead-phone/states.spec.ts",
+          "line": 47,
+          "column": 6,
+          "specs": [
+            {
+              "title": "P0-1 closed: the message, no live role on first load, accessible at 390 and with text at 200%",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1870,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:58:28.996Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-19ae4e02463e995542c3",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "P0-2 and P0-3 paused, then resumed when a tablet reconnects: paused text, resumed is polite",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2185,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:58:30.871Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-da6c2ecd4a74944b2924",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 63,
+              "column": 3
+            },
+            {
+              "title": "P0-4 offline: \"You're offline. Last updated\", polite not alert, then back online",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3905,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:58:33.063Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-a9a9a431cac91efea9bb",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 83,
+              "column": 3
+            },
+            {
+              "title": "P5-12 payment failed: the locked sentence, the banner is focused with no live role, Try again works",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2201,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:58:36.974Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-c5de895bb7b55d2a6afa",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 101,
+              "column": 3
+            },
+            {
+              "title": "P6 Received, Being made, Running late, Ready, Pickup overdue: wording, polite status and accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4188,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:58:39.180Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-0da296c44c150e49408d",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 128,
+              "column": 3
+            },
+            {
+              "title": "P6-11 to P6-17 unavailable item: notice, one minute left, window ends with a system refund and cancel",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3992,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:58:43.373Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-279dcfa2cd9b5981ada1",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 158,
+              "column": 3
+            },
+            {
+              "title": "P6-C1 cancel dialog: a real dialog with the locked question, focus inside, Escape closes, then Canceled by you",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2153,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:58:47.371Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-450358be2be60b1abc71",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 192,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T02:57:54.795Z",
+    "duration": 54767.962,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

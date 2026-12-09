@@ -1,0 +1,1750 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead-phone/"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_062604/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_062604/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_062604/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_062604",
+          "feature": "order-ahead-phone",
+          "runId": "2026-12-09_062604"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "order-ahead-phone/large-text.spec.ts",
+      "file": "order-ahead-phone/large-text.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phone rows at 200% text (app), 390 wide",
+          "file": "order-ahead-phone/large-text.spec.ts",
+          "line": 51,
+          "column": 8,
+          "specs": [
+            {
+              "title": "P2 option rows wrap inside the column (issue 11), the radio dot still shows, and every control and price stays on screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1285,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:06.163Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-8d4171cb0db1deffc964",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 52,
+              "column": 5
+            },
+            {
+              "title": "P2: tabbing to each option row keeps at least part of the row, and the focused input, below the sticky header (WCAG 2.4.11 AA: not entirely hidden)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "focus under the sticky header",
+                      "description": "INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 180px, 0px under the sticky header, 180px visible | INPUT \"Vanilla syrup+$0.50\": row 228px, 0px under the sticky header, 228px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | A \"Back to menu\": row 48px, 48px under the sticky header, 0px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 180px, 0px under the sticky header, 180px visible | INPUT \"Vanilla syrup+$0.50\": row 228px, 0px under the sticky header, 228px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | A \"Back to menu\": row 48px, 48px under the sticky header, 0px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 180px, 0px under the sticky header, 180px visible | INPUT \"Vanilla syrup+$0.50\": row 228px, 0px under the sticky header, 228px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1168,
+                      "error": {
+                        "message": "Error: a focused row is never entirely behind the sticky header (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"A \\\"Back to menu\\\"\",\u001b[39m\n\u001b[31m+   \"A \\\"Back to menu\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: a focused row is never entirely behind the sticky header (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"A \\\"Back to menu\\\"\",\u001b[39m\n\u001b[31m+   \"A \\\"Back to menu\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/large-text.spec.ts:102:109",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/large-text.spec.ts",
+                          "column": 109,
+                          "line": 102
+                        },
+                        "snippet": " \u001b[90m 100 |\u001b[39m       }\n \u001b[90m 101 |\u001b[39m       testInfo\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'focus under the sticky header'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m report\u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 102 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(entirelyHidden\u001b[33m,\u001b[39m \u001b[32m'a focused row is never entirely behind the sticky header (WCAG 2.4.11)'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 103 |\u001b[39m       \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m\n \u001b[90m 104 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 105 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/large-text.spec.ts",
+                            "column": 109,
+                            "line": 102
+                          },
+                          "message": "Error: a focused row is never entirely behind the sticky header (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"A \\\"Back to menu\\\"\",\u001b[39m\n\u001b[31m+   \"A \\\"Back to menu\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  100 |       }\n  101 |       testInfo.annotations.push({ type: 'focus under the sticky header', description: report.join(' | ') });\n> 102 |       expect.soft(entirelyHidden, 'a focused row is never entirely behind the sticky header (WCAG 2.4.11)').toEqual([]);\n      |                                                                                                             ^\n  103 |       await context.close();\n  104 |     });\n  105 |\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/large-text.spec.ts:102:109"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:09.280Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "focus under the sticky header",
+                          "description": "INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 180px, 0px under the sticky header, 180px visible | INPUT \"Vanilla syrup+$0.50\": row 228px, 0px under the sticky header, 228px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | A \"Back to menu\": row 48px, 48px under the sticky header, 0px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 180px, 0px under the sticky header, 180px visible | INPUT \"Vanilla syrup+$0.50\": row 228px, 0px under the sticky header, 228px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | A \"Back to menu\": row 48px, 48px under the sticky header, 0px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 180px, 0px under the sticky header, 180px visible | INPUT \"Vanilla syrup+$0.50\": row 228px, 0px under the sticky header, 228px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIGFwcHMgc3RhcnQsIGF0dGVtcHQgMTogc2VydmVyIDI4MTEyLCBwaG9uZSAyMTAzOCwgdGFibGV0IDIwOTY4LCBmb2xkZXIgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLWRqRDhyMiAtLS0KW3Bob25lIGJ1aWxkXSBleGl0IDAKG1szM21bcGx1Z2luIGJ1aWx0aW46dml0ZS1yZXBvcnRlcl0gG1szMzsxbQooISkgU29tZSBjaHVua3MgYXJlIGxhcmdlciB0aGFuIDUwMCBrQiBhZnRlciBtaW5pZmljYXRpb24uIENvbnNpZGVyOgotIFVzaW5nIGR5bmFtaWMgaW1wb3J0KCkgdG8gY29kZS1zcGxpdCB0aGUgYXBwbGljYXRpb24KLSBVc2UgYnVpbGQucm9sbGRvd25PcHRpb25zLm91dHB1dC5jb2RlU3BsaXR0aW5nIHRvIGltcHJvdmUgY2h1bmtpbmc6IGh0dHBzOi8vcm9sbGRvd24ucnMvcmVmZXJlbmNlL091dHB1dE9wdGlvbnMuY29kZVNwbGl0dGluZwotIEFkanVzdCBjaHVuayBzaXplIGxpbWl0IGZvciB0aGlzIHdhcm5pbmcgdmlhIGJ1aWxkLmNodW5rU2l6ZVdhcm5pbmdMaW1pdC4bWzBtG1szOW0KW3RhYmxldCBidWlsZF0gZXhpdCAwCltwaG9uZSBwcmV2aWV3XSAgIBtbMzJt4p6cG1szOW0gIBtbMW1Mb2NhbBtbMjJtOiAgIBtbMzZtaHR0cDovLzEyNy4wLjAuMTobWzFtMjEwMzgbWzIybS8bWzM5bQpbdGFibGV0IHByZXZpZXddICAgG1szMm3inpwbWzM5bSAgG1sxbUxvY2FsG1syMm06ICAgG1szNm1odHRwOi8vMTI3LjAuMC4xOhtbMW0yMDk2OBtbMjJtLxtbMzltCi0tLSBzZXJ2ZXIgc3RhcnQsIGF0dGVtcHQgMSAocG9ydCAyODExMikgLS0tCihub2RlOjQ4MjE1KSBFeHBlcmltZW50YWxXYXJuaW5nOiBTUUxpdGUgaXMgYW4gZXhwZXJpbWVudGFsIGZlYXR1cmUgYW5kIG1pZ2h0IGNoYW5nZSBhdCBhbnkgdGltZQooVXNlIGBub2RlIC0tdHJhY2Utd2FybmluZ3MgLi4uYCB0byBzaG93IHdoZXJlIHRoZSB3YXJuaW5nIHdhcyBjcmVhdGVkKQpbc2VydmVyXSBLaXJrJ3MgQ2FmZSBvcmRlciBzZXJ2ZXIsIHByb3RvY29sIHYxCltzZXJ2ZXJdIGRhdGFiYXNlIC92YXIvZm9sZGVycy9iOC94bjZ2ZmQ0OTJ0ZzNxZHE0Mnp5ZnZtcGgwMDAwZ24vVC9raXJrcy1xYS1kakQ4cjIvZGItdDAtMmRmYmI0ODUyMjlmZThlNGZhMDUtM2FiZGM2N2I3M2ExZGZhYWU4OTAvb3JkZXJzLmRiIChzY2hlbWEgdjEsIDAgb3JkZXIocyksIG1lbnUgMTAgaXRlbXMpCltzZXJ2ZXJdIHB1c2g6IG9mZiAoc2V0IFZBUElEX1BVQkxJQ19LRVksIFZBUElEX1BSSVZBVEVfS0VZIGFuZCBWQVBJRF9TVUJKRUNUIHRvIHR1cm4gaXQgb24pCltzZXJ2ZXJdIGRldiB0b29sczogb24gKERFVl9UT09MUz0xKSwgc2VydmVyIGNsb2NrIDIwMjYtMTItMDlUMTE6MjY6MDkuNjY1Wiwgb2Zmc2V0IDAgbXMKW3NlcnZlcl0gYnJvd3NlciBvcmlnaW5zOiBsb2NhbGhvc3QgYW5kIDEyNy4wLjAuMSBvbmx5IChBTExPV0VEX09SSUdJTlMgYWRkcyBtb3JlKQpbc2VydmVyXSBjYWZlIGhvdXJzIDA3OjMwLTE3OjAwIEFtZXJpY2EvTmV3X1lvcms7IG9yZGVyaW5nIGNsb3NlZCBub3cKW3NlcnZlcl0gbGlzdGVuaW5nIG9uIHdzOi8vMTI3LjAuMC4xOjI4MTEyL3dzIChoZWFsdGggaHR0cDovLzEyNy4wLjAuMToyODExMi9oZWFsdGgpCltzZXJ2ZXJdIHRhYmxldCBjb25uZWN0ZWQgKGNsaWVudCBxYS1kZXYtOCwgMCB3YXRjaGVkKQpbc2VydmVyXSBkZXY6IHNlcnZlciBjbG9jayBub3cgMjAyNi0xMi0wOVQxNTowMDowMC4wNTdaIChvZmZzZXQgMTI4MzAwMDAgbXMpCltzZXJ2ZXJdIHRhYmxldCBkaXNjb25uZWN0ZWQKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgMDY3ZTI4NTcsIDAgd2F0Y2hlZCkK"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_062604/artifacts/order-ahead-phone-large-te-9b427--11-AA-not-entirely-hidden--chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_062604/artifacts/order-ahead-phone-large-te-9b427--11-AA-not-entirely-hidden--chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/large-text.spec.ts",
+                        "column": 109,
+                        "line": 102
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-3abdc67b73a1dfaae890",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 75,
+              "column": 5
+            },
+            {
+              "title": "P3 cart: with three lines, rows wrap inside the column and the price, edit and remove controls stay on screen (issue 11 follow-up, components.md section 6)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1665,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:10.867Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-b7c29d1e7a8bda2b2393",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 106,
+              "column": 5
+            },
+            {
+              "title": "P6-N9 banner: the Close button stays on screen and does not push the page sideways (issue 10)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1663,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:14.255Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-10bf438bd10006f500fe",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 127,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone rows at 200% text (app), 320 wide",
+          "file": "order-ahead-phone/large-text.spec.ts",
+          "line": 51,
+          "column": 8,
+          "specs": [
+            {
+              "title": "P2 option rows wrap inside the column (issue 11), the radio dot still shows, and every control and price stays on screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1110,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:15.923Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-b44d846995b1fcc9431c",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 52,
+              "column": 5
+            },
+            {
+              "title": "P2: tabbing to each option row keeps at least part of the row, and the focused input, below the sticky header (WCAG 2.4.11 AA: not entirely hidden)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "focus under the sticky header",
+                      "description": "INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 468px, 44px under the sticky header, 424px visible | INPUT \"Vanilla syrup+$0.50\": row 564px, 80px under the sticky header, 472px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | A \"Back to menu\": row 48px, 48px under the sticky header, 0px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 468px, 44px under the sticky header, 424px visible | INPUT \"Vanilla syrup+$0.50\": row 564px, 80px under the sticky header, 472px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | A \"Back to menu\": row 48px, 48px under the sticky header, 0px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 468px, 44px under the sticky header, 424px visible | INPUT \"Vanilla syrup+$0.50\": row 564px, 80px under the sticky header, 472px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1157,
+                      "error": {
+                        "message": "Error: a focused row is never entirely behind the sticky header (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"A \\\"Back to menu\\\"\",\u001b[39m\n\u001b[31m+   \"A \\\"Back to menu\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: a focused row is never entirely behind the sticky header (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"A \\\"Back to menu\\\"\",\u001b[39m\n\u001b[31m+   \"A \\\"Back to menu\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/large-text.spec.ts:102:109",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/large-text.spec.ts",
+                          "column": 109,
+                          "line": 102
+                        },
+                        "snippet": " \u001b[90m 100 |\u001b[39m       }\n \u001b[90m 101 |\u001b[39m       testInfo\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'focus under the sticky header'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m report\u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 102 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(entirelyHidden\u001b[33m,\u001b[39m \u001b[32m'a focused row is never entirely behind the sticky header (WCAG 2.4.11)'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 103 |\u001b[39m       \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m\n \u001b[90m 104 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 105 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/large-text.spec.ts",
+                            "column": 109,
+                            "line": 102
+                          },
+                          "message": "Error: a focused row is never entirely behind the sticky header (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"A \\\"Back to menu\\\"\",\u001b[39m\n\u001b[31m+   \"A \\\"Back to menu\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  100 |       }\n  101 |       testInfo.annotations.push({ type: 'focus under the sticky header', description: report.join(' | ') });\n> 102 |       expect.soft(entirelyHidden, 'a focused row is never entirely behind the sticky header (WCAG 2.4.11)').toEqual([]);\n      |                                                                                                             ^\n  103 |       await context.close();\n  104 |     });\n  105 |\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/large-text.spec.ts:102:109"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:17.039Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "focus under the sticky header",
+                          "description": "INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 468px, 44px under the sticky header, 424px visible | INPUT \"Vanilla syrup+$0.50\": row 564px, 80px under the sticky header, 472px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | A \"Back to menu\": row 48px, 48px under the sticky header, 0px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 468px, 44px under the sticky header, 424px visible | INPUT \"Vanilla syrup+$0.50\": row 564px, 80px under the sticky header, 472px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | A \"Back to menu\": row 48px, 48px under the sticky header, 0px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 468px, 44px under the sticky header, 424px visible | INPUT \"Vanilla syrup+$0.50\": row 564px, 80px under the sticky header, 472px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIGFwcHMgc3RhcnQsIGF0dGVtcHQgMTogc2VydmVyIDI4Njc3LCBwaG9uZSAyODkwOSwgdGFibGV0IDIwMTk5LCBmb2xkZXIgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLXRxRGhUciAtLS0KW3Bob25lIGJ1aWxkXSBleGl0IDAKG1szM21bcGx1Z2luIGJ1aWx0aW46dml0ZS1yZXBvcnRlcl0gG1szMzsxbQooISkgU29tZSBjaHVua3MgYXJlIGxhcmdlciB0aGFuIDUwMCBrQiBhZnRlciBtaW5pZmljYXRpb24uIENvbnNpZGVyOgotIFVzaW5nIGR5bmFtaWMgaW1wb3J0KCkgdG8gY29kZS1zcGxpdCB0aGUgYXBwbGljYXRpb24KLSBVc2UgYnVpbGQucm9sbGRvd25PcHRpb25zLm91dHB1dC5jb2RlU3BsaXR0aW5nIHRvIGltcHJvdmUgY2h1bmtpbmc6IGh0dHBzOi8vcm9sbGRvd24ucnMvcmVmZXJlbmNlL091dHB1dE9wdGlvbnMuY29kZVNwbGl0dGluZwotIEFkanVzdCBjaHVuayBzaXplIGxpbWl0IGZvciB0aGlzIHdhcm5pbmcgdmlhIGJ1aWxkLmNodW5rU2l6ZVdhcm5pbmdMaW1pdC4bWzBtG1szOW0KW3RhYmxldCBidWlsZF0gZXhpdCAwCltwaG9uZSBwcmV2aWV3XSAgIBtbMzJt4p6cG1szOW0gIBtbMW1Mb2NhbBtbMjJtOiAgIBtbMzZtaHR0cDovLzEyNy4wLjAuMTobWzFtMjg5MDkbWzIybS8bWzM5bQpbdGFibGV0IHByZXZpZXddICAgG1szMm3inpwbWzM5bSAgG1sxbUxvY2FsG1syMm06ICAgG1szNm1odHRwOi8vMTI3LjAuMC4xOhtbMW0yMDE5ORtbMjJtLxtbMzltCi0tLSBzZXJ2ZXIgc3RhcnQsIGF0dGVtcHQgMSAocG9ydCAyODY3NykgLS0tCihub2RlOjQ4Mjg1KSBFeHBlcmltZW50YWxXYXJuaW5nOiBTUUxpdGUgaXMgYW4gZXhwZXJpbWVudGFsIGZlYXR1cmUgYW5kIG1pZ2h0IGNoYW5nZSBhdCBhbnkgdGltZQooVXNlIGBub2RlIC0tdHJhY2Utd2FybmluZ3MgLi4uYCB0byBzaG93IHdoZXJlIHRoZSB3YXJuaW5nIHdhcyBjcmVhdGVkKQpbc2VydmVyXSBLaXJrJ3MgQ2FmZSBvcmRlciBzZXJ2ZXIsIHByb3RvY29sIHYxCltzZXJ2ZXJdIGRhdGFiYXNlIC92YXIvZm9sZGVycy9iOC94bjZ2ZmQ0OTJ0ZzNxZHE0Mnp5ZnZtcGgwMDAwZ24vVC9raXJrcy1xYS10cURoVHIvZGItdDEtMmRmYmI0ODUyMjlmZThlNGZhMDUtMmI4YmRmYzVjY2MxNTA1ZjcwMTMvb3JkZXJzLmRiIChzY2hlbWEgdjEsIDAgb3JkZXIocyksIG1lbnUgMTAgaXRlbXMpCltzZXJ2ZXJdIHB1c2g6IG9mZiAoc2V0IFZBUElEX1BVQkxJQ19LRVksIFZBUElEX1BSSVZBVEVfS0VZIGFuZCBWQVBJRF9TVUJKRUNUIHRvIHR1cm4gaXQgb24pCltzZXJ2ZXJdIGRldiB0b29sczogb24gKERFVl9UT09MUz0xKSwgc2VydmVyIGNsb2NrIDIwMjYtMTItMDlUMTE6MjY6MTcuNDIwWiwgb2Zmc2V0IDAgbXMKW3NlcnZlcl0gYnJvd3NlciBvcmlnaW5zOiBsb2NhbGhvc3QgYW5kIDEyNy4wLjAuMSBvbmx5IChBTExPV0VEX09SSUdJTlMgYWRkcyBtb3JlKQpbc2VydmVyXSBjYWZlIGhvdXJzIDA3OjMwLTE3OjAwIEFtZXJpY2EvTmV3X1lvcms7IG9yZGVyaW5nIGNsb3NlZCBub3cKW3NlcnZlcl0gbGlzdGVuaW5nIG9uIHdzOi8vMTI3LjAuMC4xOjI4Njc3L3dzIChoZWFsdGggaHR0cDovLzEyNy4wLjAuMToyODY3Ny9oZWFsdGgpCltzZXJ2ZXJdIHRhYmxldCBjb25uZWN0ZWQgKGNsaWVudCBxYS1kZXYtNiwgMCB3YXRjaGVkKQpbc2VydmVyXSBkZXY6IHNlcnZlciBjbG9jayBub3cgMjAyNi0xMi0wOVQxNTowMDowMC44MTNaIChvZmZzZXQgMTI4MjMwMDAgbXMpCltzZXJ2ZXJdIHRhYmxldCBkaXNjb25uZWN0ZWQKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgNmVjODQ5NzYsIDAgd2F0Y2hlZCkK"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_062604/artifacts/order-ahead-phone-large-te-cb91c--11-AA-not-entirely-hidden--chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_062604/artifacts/order-ahead-phone-large-te-cb91c--11-AA-not-entirely-hidden--chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/large-text.spec.ts",
+                        "column": 109,
+                        "line": 102
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-2b8bdfc5ccc1505f7013",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 75,
+              "column": 5
+            },
+            {
+              "title": "P3 cart: with three lines, rows wrap inside the column and the price, edit and remove controls stay on screen (issue 11 follow-up, components.md section 6)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1544,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:18.608Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-bf870265078fe95cd95c",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 106,
+              "column": 5
+            },
+            {
+              "title": "P6-N9 banner: the Close button stays on screen and does not push the page sideways (issue 10)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1557,
+                      "error": {
+                        "message": "Error: the message is not squeezed into a sliver\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m128\u001b[39m\nReceived:   \u001b[31m124\u001b[39m",
+                        "stack": "Error: the message is not squeezed into a sliver\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m128\u001b[39m\nReceived:   \u001b[31m124\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/large-text.spec.ts:157:79",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/large-text.spec.ts",
+                          "column": 79,
+                          "line": 157
+                        },
+                        "snippet": " \u001b[90m 155 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(geo\u001b[33m.\u001b[39mbtnRight\u001b[33m,\u001b[39m \u001b[32m`Close ends on screen (viewport ${geo.vw})`\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(geo\u001b[33m.\u001b[39mvw \u001b[33m+\u001b[39m \u001b[35m0.5\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 156 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(geo\u001b[33m.\u001b[39mbannerRight\u001b[33m,\u001b[39m \u001b[32m'the banner ends inside the viewport'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(geo\u001b[33m.\u001b[39mvw \u001b[33m+\u001b[39m \u001b[35m0.5\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 157 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(geo\u001b[33m.\u001b[39mtextWidth\u001b[33m,\u001b[39m \u001b[32m'the message is not squeezed into a sliver'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThan(size\u001b[33m.\u001b[39mwidth \u001b[33m*\u001b[39m \u001b[35m0.4\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 158 |\u001b[39m       \u001b[36mawait\u001b[39m expectNoOverflowNamed(page\u001b[33m,\u001b[39m \u001b[32m`P6 order with the saved-order banner at ${size.name}, 200% text`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 159 |\u001b[39m       \u001b[36mawait\u001b[39m close\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 160 |\u001b[39m       \u001b[36mawait\u001b[39m expect(banner)\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/large-text.spec.ts",
+                            "column": 79,
+                            "line": 157
+                          },
+                          "message": "Error: the message is not squeezed into a sliver\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m128\u001b[39m\nReceived:   \u001b[31m124\u001b[39m\n\n  155 |       expect.soft(geo.btnRight, `Close ends on screen (viewport ${geo.vw})`).toBeLessThanOrEqual(geo.vw + 0.5);\n  156 |       expect.soft(geo.bannerRight, 'the banner ends inside the viewport').toBeLessThanOrEqual(geo.vw + 0.5);\n> 157 |       expect.soft(geo.textWidth, 'the message is not squeezed into a sliver').toBeGreaterThan(size.width * 0.4);\n      |                                                                               ^\n  158 |       await expectNoOverflowNamed(page, `P6 order with the saved-order banner at ${size.name}, 200% text`);\n  159 |       await close.click();\n  160 |       await expect(banner).toHaveCount(0);\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/large-text.spec.ts:157:79"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:21.880Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIGFwcHMgc3RhcnQsIGF0dGVtcHQgMTogc2VydmVyIDI0MTE0LCBwaG9uZSAyNTQwMCwgdGFibGV0IDIwODkwLCBmb2xkZXIgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLWtIbk9MbiAtLS0KW3Bob25lIGJ1aWxkXSBleGl0IDAKG1szM21bcGx1Z2luIGJ1aWx0aW46dml0ZS1yZXBvcnRlcl0gG1szMzsxbQooISkgU29tZSBjaHVua3MgYXJlIGxhcmdlciB0aGFuIDUwMCBrQiBhZnRlciBtaW5pZmljYXRpb24uIENvbnNpZGVyOgotIFVzaW5nIGR5bmFtaWMgaW1wb3J0KCkgdG8gY29kZS1zcGxpdCB0aGUgYXBwbGljYXRpb24KLSBVc2UgYnVpbGQucm9sbGRvd25PcHRpb25zLm91dHB1dC5jb2RlU3BsaXR0aW5nIHRvIGltcHJvdmUgY2h1bmtpbmc6IGh0dHBzOi8vcm9sbGRvd24ucnMvcmVmZXJlbmNlL091dHB1dE9wdGlvbnMuY29kZVNwbGl0dGluZwotIEFkanVzdCBjaHVuayBzaXplIGxpbWl0IGZvciB0aGlzIHdhcm5pbmcgdmlhIGJ1aWxkLmNodW5rU2l6ZVdhcm5pbmdMaW1pdC4bWzBtG1szOW0KW3RhYmxldCBidWlsZF0gZXhpdCAwCltwaG9uZSBwcmV2aWV3XSAgIBtbMzJt4p6cG1szOW0gIBtbMW1Mb2NhbBtbMjJtOiAgIBtbMzZtaHR0cDovLzEyNy4wLjAuMTobWzFtMjU0MDAbWzIybS8bWzM5bQpbdGFibGV0IHByZXZpZXddICAgG1szMm3inpwbWzM5bSAgG1sxbUxvY2FsG1syMm06ICAgG1szNm1odHRwOi8vMTI3LjAuMC4xOhtbMW0yMDg5MBtbMjJtLxtbMzltCi0tLSBzZXJ2ZXIgc3RhcnQsIGF0dGVtcHQgMSAocG9ydCAyNDExNCkgLS0tCihub2RlOjQ4MzM5KSBFeHBlcmltZW50YWxXYXJuaW5nOiBTUUxpdGUgaXMgYW4gZXhwZXJpbWVudGFsIGZlYXR1cmUgYW5kIG1pZ2h0IGNoYW5nZSBhdCBhbnkgdGltZQooVXNlIGBub2RlIC0tdHJhY2Utd2FybmluZ3MgLi4uYCB0byBzaG93IHdoZXJlIHRoZSB3YXJuaW5nIHdhcyBjcmVhdGVkKQpbc2VydmVyXSBLaXJrJ3MgQ2FmZSBvcmRlciBzZXJ2ZXIsIHByb3RvY29sIHYxCltzZXJ2ZXJdIGRhdGFiYXNlIC92YXIvZm9sZGVycy9iOC94bjZ2ZmQ0OTJ0ZzNxZHE0Mnp5ZnZtcGgwMDAwZ24vVC9raXJrcy1xYS1rSG5PTG4vZGItdDItMmRmYmI0ODUyMjlmZThlNGZhMDUtOWJmOTIzZWUwMzc2YzczNDViMTAvb3JkZXJzLmRiIChzY2hlbWEgdjEsIDAgb3JkZXIocyksIG1lbnUgMTAgaXRlbXMpCltzZXJ2ZXJdIHB1c2g6IG9mZiAoc2V0IFZBUElEX1BVQkxJQ19LRVksIFZBUElEX1BSSVZBVEVfS0VZIGFuZCBWQVBJRF9TVUJKRUNUIHRvIHR1cm4gaXQgb24pCltzZXJ2ZXJdIGRldiB0b29sczogb24gKERFVl9UT09MUz0xKSwgc2VydmVyIGNsb2NrIDIwMjYtMTItMDlUMTE6MjY6MjIuMjU3Wiwgb2Zmc2V0IDAgbXMKW3NlcnZlcl0gYnJvd3NlciBvcmlnaW5zOiBsb2NhbGhvc3QgYW5kIDEyNy4wLjAuMSBvbmx5IChBTExPV0VEX09SSUdJTlMgYWRkcyBtb3JlKQpbc2VydmVyXSBjYWZlIGhvdXJzIDA3OjMwLTE3OjAwIEFtZXJpY2EvTmV3X1lvcms7IG9yZGVyaW5nIGNsb3NlZCBub3cKW3NlcnZlcl0gbGlzdGVuaW5nIG9uIHdzOi8vMTI3LjAuMC4xOjI0MTE0L3dzIChoZWFsdGggaHR0cDovLzEyNy4wLjAuMToyNDExNC9oZWFsdGgpCltzZXJ2ZXJdIHRhYmxldCBjb25uZWN0ZWQgKGNsaWVudCBxYS1kZXYtMCwgMCB3YXRjaGVkKQpbc2VydmVyXSBkZXY6IHNlcnZlciBjbG9jayBub3cgMjAyNi0xMi0wOVQxNTowMDowMC41NDhaIChvZmZzZXQgMTI4MTgwMDAgbXMpCltzZXJ2ZXJdIHRhYmxldCBkaXNjb25uZWN0ZWQKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgN2UwZjA0Y2MsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gb3JkZXIgMSBjcmVhdGVkIChBU0FQKQo="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_062604/artifacts/order-ahead-phone-large-te-48949-the-page-sideways-issue-10--chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_062604/artifacts/order-ahead-phone-large-te-48949-the-page-sideways-issue-10--chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/large-text.spec.ts",
+                        "column": 79,
+                        "line": 157
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-9bf923ee0376c7345b10",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 127,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone first load (app)",
+          "file": "order-ahead-phone/large-text.spec.ts",
+          "line": 177,
+          "column": 8,
+          "specs": [
+            {
+              "title": "order page, server unreachable, phone clock a day ahead of the server: \"Can't load your order right now. We'll keep trying.\", never \"not found\"; it recovers on its own",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21436,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:23.843Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-3f11e3b8c3f173e738ab",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 178,
+              "column": 5
+            },
+            {
+              "title": "order page, server unreachable, phone clock a day behind the server: \"Can't load your order right now. We'll keep trying.\", never \"not found\"; it recovers on its own",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21731,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:26:47.004Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-bfd4697d17a2fb205d91",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 178,
+              "column": 5
+            },
+            {
+              "title": "order page, server unreachable, phone clock two days ahead of the server: \"Can't load your order right now. We'll keep trying.\", never \"not found\"; it recovers on its own",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 19700,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:27:08.742Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-9f644d0962a924b3465d",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 178,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone first load (app), order not on this phone",
+          "file": "order-ahead-phone/large-text.spec.ts",
+          "line": 196,
+          "column": 6,
+          "specs": [
+            {
+              "title": "P6-0c: an order id this phone never saved says \"We can't find this order\" once the server has answered",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 976,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:27:28.448Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-3aea52e8a96239bf8c39",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 197,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead-phone/screens.spec.ts",
+      "file": "order-ahead-phone/screens.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phone screens (app), 390x844",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 40,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "target-size covered only at the first scroll position",
+                      "description": "P1 menu: a[href$=\"toastie\"]: first scan {\"messageKey\":\"partiallyObscured\",\"minSize\":24,\"width\":356,\"height\":18} related [.inline-flex]; after scrolling it to the middle: fine"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6713,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:27:29.434Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "target-size covered only at the first scroll position",
+                          "description": "P1 menu: a[href$=\"toastie\"]: first scan {\"messageKey\":\"partiallyObscured\",\"minSize\":24,\"width\":356,\"height\":18} related [.inline-flex]; after scrolling it to the middle: fine"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-b225e58f90e854c1937a",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 41,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone screens (app), 320 wide",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 40,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6483,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:27:36.152Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-3a3653ae419a347fcd4c",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 41,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone screens (app), 390x844 with text at 200%",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 40,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6498,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:27:42.640Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-ae2b6a43cb698b29cc9b",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 41,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone screens (app), 320 wide with text at 200%",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 40,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6461,
+                      "error": {
+                        "message": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"input#extras-_r_2_-extra_shot.sr-only \\\"Extra shot+$0.60\\\" is covered by header.mx-auto.flex.w-full when focused\",\u001b[39m\n\u001b[31m+   \"input#extras-_r_2_-vanilla.sr-only \\\"Vanilla syrup+$0.50\\\" is covered by header.mx-auto.flex.w-full when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"input#extras-_r_2_-extra_shot.sr-only \\\"Extra shot+$0.60\\\" is covered by header.mx-auto.flex.w-full when focused\",\u001b[39m\n\u001b[31m+   \"input#extras-_r_2_-vanilla.sr-only \\\"Vanilla syrup+$0.50\\\" is covered by header.mx-auto.flex.w-full when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at expectFocusNotObscured (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:116:84)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:68:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:82:7",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                          "column": 84,
+                          "line": 116
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39morder-ahead-phone/helpers.ts:116\n\n \u001b[90m 114 |\u001b[39m     \u001b[36mif\u001b[39m (r\u001b[33m.\u001b[39mcovered) covered\u001b[33m.\u001b[39mpush(\u001b[32m`${r.label} is covered by ${r.by} when focused`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 115 |\u001b[39m   }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 116 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(covered\u001b[33m,\u001b[39m \u001b[32m'focus hidden behind a sticky or fixed part (WCAG 2.4.11)'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 117 |\u001b[39m }\n \u001b[90m 118 |\u001b[39m\n \u001b[90m 119 |\u001b[39m \u001b[90m/**\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 84,
+                            "line": 116
+                          },
+                          "message": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"input#extras-_r_2_-extra_shot.sr-only \\\"Extra shot+$0.60\\\" is covered by header.mx-auto.flex.w-full when focused\",\u001b[39m\n\u001b[31m+   \"input#extras-_r_2_-vanilla.sr-only \\\"Vanilla syrup+$0.50\\\" is covered by header.mx-auto.flex.w-full when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at order-ahead-phone/helpers.ts:116\n\n  114 |     if (r.covered) covered.push(`${r.label} is covered by ${r.by} when focused`);\n  115 |   }\n> 116 |   expect.soft(covered, 'focus hidden behind a sticky or fixed part (WCAG 2.4.11)').toEqual([]);\n      |                                                                                    ^\n  117 | }\n  118 |\n  119 | /**\n    at expectFocusNotObscured (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:116:84)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:68:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:82:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:27:49.144Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIGFwcHMgc3RhcnQsIGF0dGVtcHQgMTogc2VydmVyIDI1OTA1LCBwaG9uZSAyNTIwMiwgdGFibGV0IDI0OTU1LCBmb2xkZXIgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLTBRcDVpdiAtLS0KW3Bob25lIGJ1aWxkXSBleGl0IDAKG1szM21bcGx1Z2luIGJ1aWx0aW46dml0ZS1yZXBvcnRlcl0gG1szMzsxbQooISkgU29tZSBjaHVua3MgYXJlIGxhcmdlciB0aGFuIDUwMCBrQiBhZnRlciBtaW5pZmljYXRpb24uIENvbnNpZGVyOgotIFVzaW5nIGR5bmFtaWMgaW1wb3J0KCkgdG8gY29kZS1zcGxpdCB0aGUgYXBwbGljYXRpb24KLSBVc2UgYnVpbGQucm9sbGRvd25PcHRpb25zLm91dHB1dC5jb2RlU3BsaXR0aW5nIHRvIGltcHJvdmUgY2h1bmtpbmc6IGh0dHBzOi8vcm9sbGRvd24ucnMvcmVmZXJlbmNlL091dHB1dE9wdGlvbnMuY29kZVNwbGl0dGluZwotIEFkanVzdCBjaHVuayBzaXplIGxpbWl0IGZvciB0aGlzIHdhcm5pbmcgdmlhIGJ1aWxkLmNodW5rU2l6ZVdhcm5pbmdMaW1pdC4bWzBtG1szOW0KW3RhYmxldCBidWlsZF0gZXhpdCAwCltwaG9uZSBwcmV2aWV3XSAgIBtbMzJt4p6cG1szOW0gIBtbMW1Mb2NhbBtbMjJtOiAgIBtbMzZtaHR0cDovLzEyNy4wLjAuMTobWzFtMjUyMDIbWzIybS8bWzM5bQpbdGFibGV0IHByZXZpZXddICAgG1szMm3inpwbWzM5bSAgG1sxbUxvY2FsG1syMm06ICAgG1szNm1odHRwOi8vMTI3LjAuMC4xOhtbMW0yNDk1NRtbMjJtLxtbMzltCi0tLSBzZXJ2ZXIgc3RhcnQsIGF0dGVtcHQgMSAocG9ydCAyNTkwNSkgLS0tCihub2RlOjQ4NzgxKSBFeHBlcmltZW50YWxXYXJuaW5nOiBTUUxpdGUgaXMgYW4gZXhwZXJpbWVudGFsIGZlYXR1cmUgYW5kIG1pZ2h0IGNoYW5nZSBhdCBhbnkgdGltZQooVXNlIGBub2RlIC0tdHJhY2Utd2FybmluZ3MgLi4uYCB0byBzaG93IHdoZXJlIHRoZSB3YXJuaW5nIHdhcyBjcmVhdGVkKQpbc2VydmVyXSBLaXJrJ3MgQ2FmZSBvcmRlciBzZXJ2ZXIsIHByb3RvY29sIHYxCltzZXJ2ZXJdIGRhdGFiYXNlIC92YXIvZm9sZGVycy9iOC94bjZ2ZmQ0OTJ0ZzNxZHE0Mnp5ZnZtcGgwMDAwZ24vVC9raXJrcy1xYS0wUXA1aXYvZGItdDMtNTRhZTA5M2M4Yzc1Nzg1MzA0YTktOWRiMmRiMzBlMjZmNGNjNTFhZjQvb3JkZXJzLmRiIChzY2hlbWEgdjEsIDAgb3JkZXIocyksIG1lbnUgMTAgaXRlbXMpCltzZXJ2ZXJdIHB1c2g6IG9mZiAoc2V0IFZBUElEX1BVQkxJQ19LRVksIFZBUElEX1BSSVZBVEVfS0VZIGFuZCBWQVBJRF9TVUJKRUNUIHRvIHR1cm4gaXQgb24pCltzZXJ2ZXJdIGRldiB0b29sczogb24gKERFVl9UT09MUz0xKSwgc2VydmVyIGNsb2NrIDIwMjYtMTItMDlUMTE6Mjc6NDkuNTI1Wiwgb2Zmc2V0IDAgbXMKW3NlcnZlcl0gYnJvd3NlciBvcmlnaW5zOiBsb2NhbGhvc3QgYW5kIDEyNy4wLjAuMSBvbmx5IChBTExPV0VEX09SSUdJTlMgYWRkcyBtb3JlKQpbc2VydmVyXSBjYWZlIGhvdXJzIDA3OjMwLTE3OjAwIEFtZXJpY2EvTmV3X1lvcms7IG9yZGVyaW5nIGNsb3NlZCBub3cKW3NlcnZlcl0gbGlzdGVuaW5nIG9uIHdzOi8vMTI3LjAuMC4xOjI1OTA1L3dzIChoZWFsdGggaHR0cDovLzEyNy4wLjAuMToyNTkwNS9oZWFsdGgpCltzZXJ2ZXJdIHRhYmxldCBjb25uZWN0ZWQgKGNsaWVudCBxYS1kZXYtYSwgMCB3YXRjaGVkKQpbc2VydmVyXSBkZXY6IHNlcnZlciBjbG9jayBub3cgMjAyNi0xMi0wOVQxNTowMDowMC45MTlaIChvZmZzZXQgMTI3MzEwMDAgbXMpCltzZXJ2ZXJdIHRhYmxldCBkaXNjb25uZWN0ZWQKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgOGExYTAwYTUsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gb3JkZXIgMSBjcmVhdGVkIChBU0FQKQo="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_062604/artifacts/order-ahead-phone-screens--f5c83-ry-screen-of-the-order-flow-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_062604/artifacts/order-ahead-phone-screens--f5c83-ry-screen-of-the-order-flow-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                        "column": 84,
+                        "line": 116
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-9db2db30e26f4cc51af4",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 41,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone app (app), page basics",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 120,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the dev panel is only there with ?dev, and money, times and wording follow the US rules",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1230,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:27:56.037Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-19af0357342e277e534c",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 121,
+              "column": 3
+            },
+            {
+              "title": "a placed order shows dollars, the 12-hour cafe-zone time and the order-number heading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1410,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:27:59.146Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-a6bbb33510ffe674414e",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 133,
+              "column": 3
+            },
+            {
+              "title": "the cart link name carries the count (\"Cart, 1 item\") and the menu announces the add",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1121,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:28:00.561Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-dead0774dfacf8885661",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 145,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead-phone/states.spec.ts",
+      "file": "order-ahead-phone/states.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phone states (app)",
+          "file": "order-ahead-phone/states.spec.ts",
+          "line": 47,
+          "column": 6,
+          "specs": [
+            {
+              "title": "P0-1 closed: the message, no live role on first load, accessible at 390 and with text at 200%",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2015,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:28:01.693Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-19ae4e02463e995542c3",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "P0-2 and P0-3 paused, then resumed when a tablet reconnects: paused text, resumed is polite",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2335,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:28:03.713Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-da6c2ecd4a74944b2924",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 63,
+              "column": 3
+            },
+            {
+              "title": "P0-4 offline: \"You're offline. Last updated\", polite not alert, then back online",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2273,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:28:06.054Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-a9a9a431cac91efea9bb",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 83,
+              "column": 3
+            },
+            {
+              "title": "P5-12 payment failed: the locked sentence, the banner is focused with no live role, Try again works",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2389,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:28:08.333Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-c5de895bb7b55d2a6afa",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 101,
+              "column": 3
+            },
+            {
+              "title": "P6 Received, Being made, Running late, Ready, Pickup overdue: wording, polite status and accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4326,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:28:10.727Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-0da296c44c150e49408d",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 128,
+              "column": 3
+            },
+            {
+              "title": "P6-11 to P6-17 unavailable item: notice, one minute left, window ends with a system refund and cancel",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4095,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:28:15.058Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-279dcfa2cd9b5981ada1",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 158,
+              "column": 3
+            },
+            {
+              "title": "P6-C1 cancel dialog: a real dialog with the locked question, focus inside, Escape closes, then Canceled by you",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2313,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:28:19.159Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-450358be2be60b1abc71",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 192,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T11:26:05.605Z",
+    "duration": 135920.90600000002,
+    "expected": 22,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

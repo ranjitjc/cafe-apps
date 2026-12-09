@@ -1,0 +1,472 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead/"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215958/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215958/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215958/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215958",
+          "feature": "order-ahead",
+          "runId": "2026-12-08_215958"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "order-ahead/ordering-and-tracking.spec.ts",
+      "file": "order-ahead/ordering-and-tracking.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Ordering and tracking (app)",
+          "file": "order-ahead/ordering-and-tracking.spec.ts",
+          "line": 28,
+          "column": 6,
+          "specs": [
+            {
+              "title": "C1 + section 3: a placed ASAP order is the same order on both devices (all 8 slots, wording, prices)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1788,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:59:59.662Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-1157c09b9f1b6e799e9f",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "B1, B2 (Start making and Undo): both devices follow, nothing stale",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1616,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:00:02.949Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-1340dbfe4dcac092bafb",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 62,
+              "column": 3
+            },
+            {
+              "title": "B3, B4, S10 (Mark ready, Undo, ready confirmed): the in-page Ready alert waits for confirmation; Undo brings ready-by back",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1882,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:00:04.571Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-e0c0f63a033ecca279a6",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 86,
+              "column": 3
+            },
+            {
+              "title": "B4 + section 5.3: Undo of Mark ready for an order past its ready-by time brings Running late back on both",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1624,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:00:06.457Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-49908ce582bb1b052252",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 122,
+              "column": 3
+            },
+            {
+              "title": "B5 (Mark picked up) inside the Mark ready undo window: Picked up on both, no ready confirmed, no late Ready alert",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1777,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 6\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   \"Placed\",\u001b[39m\n\u001b[32m-   \"Started\",\u001b[39m\n\u001b[32m-   \"Ready\",\u001b[39m\n\u001b[32m-   \"Picked up\",\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 6\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   \"Placed\",\u001b[39m\n\u001b[32m-   \"Started\",\u001b[39m\n\u001b[32m-   \"Ready\",\u001b[39m\n\u001b[32m-   \"Picked up\",\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead/ordering-and-tracking.spec.ts:166:62",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead/ordering-and-tracking.spec.ts",
+                          "column": 62,
+                          "line": 166
+                        },
+                        "snippet": " \u001b[90m 164 |\u001b[39m     expect(tv\u001b[33m.\u001b[39mslots[\u001b[32m'badge'\u001b[39m])\u001b[33m.\u001b[39mtoBe(\u001b[32m'Picked up'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 165 |\u001b[39m     expect(tv\u001b[33m.\u001b[39mslots[\u001b[32m'ready-by'\u001b[39m])\u001b[33m.\u001b[39mtoBeUndefined()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 166 |\u001b[39m     expect(tv\u001b[33m.\u001b[39mtimestamps\u001b[33m.\u001b[39mmap((s) \u001b[33m=>\u001b[39m s\u001b[33m.\u001b[39mreplace(\u001b[35m/ \\d.*/\u001b[39m\u001b[33m,\u001b[39m \u001b[32m''\u001b[39m)))\u001b[33m.\u001b[39mtoEqual([\u001b[32m'Placed'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Started'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Ready'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Picked up'\u001b[39m])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 167 |\u001b[39m     \u001b[90m// the same three timestamps on the phone\u001b[39m\n \u001b[90m 168 |\u001b[39m     expect(tv\u001b[33m.\u001b[39mtimestamps\u001b[33m.\u001b[39mfilter((s) \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39ms\u001b[33m.\u001b[39mstartsWith(\u001b[32m'Started'\u001b[39m)))\u001b[33m.\u001b[39mtoEqual(v\u001b[33m.\u001b[39mtimestamps)\u001b[33m;\u001b[39m\n \u001b[90m 169 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead/ordering-and-tracking.spec.ts",
+                            "column": 62,
+                            "line": 166
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 6\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[32m- Array [\u001b[39m\n\u001b[32m-   \"Placed\",\u001b[39m\n\u001b[32m-   \"Started\",\u001b[39m\n\u001b[32m-   \"Ready\",\u001b[39m\n\u001b[32m-   \"Picked up\",\u001b[39m\n\u001b[32m- ]\u001b[39m\n\u001b[31m+ Array []\u001b[39m\n\n  164 |     expect(tv.slots['badge']).toBe('Picked up');\n  165 |     expect(tv.slots['ready-by']).toBeUndefined();\n> 166 |     expect(tv.timestamps.map((s) => s.replace(/ \\d.*/, ''))).toEqual(['Placed', 'Started', 'Ready', 'Picked up']);\n      |                                                              ^\n  167 |     // the same three timestamps on the phone\n  168 |     expect(tv.timestamps.filter((s) => !s.startsWith('Started'))).toEqual(v.timestamps);\n  169 |   });\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead/ordering-and-tracking.spec.ts:166:62"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:00:08.087Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215958/artifacts/order-ahead-ordering-and-t-bfc52-nfirmed-no-late-Ready-alert-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215958/artifacts/order-ahead-ordering-and-t-bfc52-nfirmed-no-late-Ready-alert-chromium/test-failed-2.png"
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "KG5vZGU6NjcyNDkpIEV4cGVyaW1lbnRhbFdhcm5pbmc6IFNRTGl0ZSBpcyBhbiBleHBlcmltZW50YWwgZmVhdHVyZSBhbmQgbWlnaHQgY2hhbmdlIGF0IGFueSB0aW1lCihVc2UgYG5vZGUgLS10cmFjZS13YXJuaW5ncyAuLi5gIHRvIHNob3cgd2hlcmUgdGhlIHdhcm5pbmcgd2FzIGNyZWF0ZWQpCltzZXJ2ZXJdIEtpcmsncyBDYWZlIG9yZGVyIHNlcnZlciwgcHJvdG9jb2wgdjEKW3NlcnZlcl0gZGF0YWJhc2UgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLTZydkdDUS9kYi10MC05NzM1OWMyZjRhZjQzOGNmNGFhYS00ZjI0ZTgzNjAzYmU0MGE1ZjFiNC9vcmRlcnMuZGIgKHNjaGVtYSB2MSwgMCBvcmRlcihzKSwgbWVudSAxMCBpdGVtcykKW3NlcnZlcl0gcHVzaDogb2ZmIChzZXQgVkFQSURfUFVCTElDX0tFWSwgVkFQSURfUFJJVkFURV9LRVkgYW5kIFZBUElEX1NVQkpFQ1QgdG8gdHVybiBpdCBvbikKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0wOVQwMzowMDowOC40NjdaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6NTMzNTMvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjUzMzUzL2hlYWx0aCkKW3NlcnZlcl0gdGFibGV0IGNvbm5lY3RlZCAoY2xpZW50IHFhLWRldi02LCAwIHdhdGNoZWQpCltzZXJ2ZXJdIGRldjogc2VydmVyIGNsb2NrIG5vdyAyMDI2LTEyLTA5VDE1OjAwOjAwLjcwNVogKG9mZnNldCA0MzE5MjAwMCBtcykKW3NlcnZlcl0gdGFibGV0IGRpc2Nvbm5lY3RlZApbc2VydmVyXSB0YWJsZXQgY29ubmVjdGVkIChjbGllbnQgdGFibGV0LTQsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgNTY0N2FiYmMsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gb3JkZXIgMSBjcmVhdGVkIChBU0FQKQpbc2VydmVyXSBvcmRlciAxOiBzdGF0dXNfY2hhbmdlZApbc2VydmVyXSBvcmRlciAxOiBzdGF0dXNfY2hhbmdlZApbc2VydmVyXSBvcmRlciAxOiBzdGF0dXNfY2hhbmdlZApbc2VydmVyXSB0YWJsZXQgY29ubmVjdGVkIChjbGllbnQgcWEtZGV2LWUsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gZGV2OiBzZXJ2ZXIgY2xvY2sgbm93IDIwMjYtMTItMDlUMTU6MDA6MTYuNjc5WiAob2Zmc2V0IDQzMjA3MDAwIG1zKQpbc2VydmVyXSB0YWJsZXQgZGlzY29ubmVjdGVkCltzZXJ2ZXJdIHRhYmxldCBkaXNjb25uZWN0ZWQK"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215958/artifacts/order-ahead-ordering-and-t-bfc52-nfirmed-no-late-Ready-alert-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead/ordering-and-tracking.spec.ts",
+                        "column": 62,
+                        "line": 166
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-4f24e83603be40a5f1b4",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 142,
+              "column": 3
+            },
+            {
+              "title": "C1 scheduled + S8: a scheduled order waits in Later today and moves into Received at its start-by time; the customer sees no change",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1716,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:00:10.230Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-cff8977c2035f839ef5c",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 171,
+              "column": 3
+            },
+            {
+              "title": "Time: both devices show the cafe clock (New York) although the browsers are on London time",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1587,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:00:13.319Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-655bdbf31b8ac9eeb1bc",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 195,
+              "column": 3
+            },
+            {
+              "title": "Many orders: three customers and the tablet board agree order by order, and no phone sees another customer's order",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2880,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:00:14.912Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-b61a9c4f78062aec4a91",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 216,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T02:59:59.315Z",
+    "duration": 18516.810999999998,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

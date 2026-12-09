@@ -1,0 +1,2562 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead/"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_224003/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_224003/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_224003/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_224003",
+          "feature": "order-ahead",
+          "runId": "2026-12-08_224003"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "order-ahead/cancel.spec.ts",
+      "file": "order-ahead/cancel.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Cancel and crossed requests (app)",
+          "file": "order-ahead/cancel.spec.ts",
+          "line": 29,
+          "column": 6,
+          "specs": [
+            {
+              "title": "C3 + 5.2: cancel while Received; both devices say Canceled with their own reason wording, the card stays marked until Got it, and Got it survives a tablet reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1907,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:04.718Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f82add5d34869579f3c6-1095ce182aa50326e576",
+              "file": "order-ahead/cancel.spec.ts",
+              "line": 30,
+              "column": 3
+            },
+            {
+              "title": "C3 during swap or refund (P6-22, OC-44): canceling a Received order that has an Unavailable item drops the flag and the notices on both devices; the item keeps its Unavailable state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1846,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:07.951Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f82add5d34869579f3c6-d19071e332c561271f75",
+              "file": "order-ahead/cancel.spec.ts",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "C4 / 5.2 / 5.8 crossed: the customer taps Cancel while the barista tapped Start making first; the phone gets the too-late message and both agree on Being made",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1572,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:09.802Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f82add5d34869579f3c6-30b19a6e39a72120b438",
+              "file": "order-ahead/cancel.spec.ts",
+              "line": 105,
+              "column": 3
+            },
+            {
+              "title": "5.8 crossed the other way: the customer cancel reaches the server first, the barista Start making is refused, and the tablet shows Canceled with the refusal message",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1503,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:11.379Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f82add5d34869579f3c6-0d942e1de3773513067d",
+              "file": "order-ahead/cancel.spec.ts",
+              "line": 133,
+              "column": 3
+            },
+            {
+              "title": "5.8 undo interplay: a cancel refused as too late is accepted after the barista undoes Start making, and the customer is offered Cancel order again",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1727,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:12.888Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f82add5d34869579f3c6-8a77d62e5217c60a2851",
+              "file": "order-ahead/cancel.spec.ts",
+              "line": 161,
+              "column": 3
+            },
+            {
+              "title": "5.8 late Undo and general refusal wording: Undo after its window is \"Too late to undo.\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1635,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:14.622Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f82add5d34869579f3c6-9b512bc1d8af26ac0973",
+              "file": "order-ahead/cancel.spec.ts",
+              "line": 186,
+              "column": 3
+            },
+            {
+              "title": "5.8 / S4 system cancel first: the customer taps Cancel on a stale screen after the closing sweep; the phone says the order was canceled before the change went through and shows the sweep reason",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1636,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:16.262Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f82add5d34869579f3c6-ce068a619ff8f08a2cb4",
+              "file": "order-ahead/cancel.spec.ts",
+              "line": 206,
+              "column": 3
+            },
+            {
+              "title": "5.8 customer first, then the sweep: an order the customer canceled stays \"Canceled by you\" / \"Canceled by customer\" and still needs Got it; the sweep skips it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1645,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:17.903Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f82add5d34869579f3c6-dd02315a5ede98762dca",
+              "file": "order-ahead/cancel.spec.ts",
+              "line": 234,
+              "column": 3
+            },
+            {
+              "title": "5.7 duplicate customer cancel on the wire: applied once, the repeat shows the existing result, both devices agree",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1471,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:19.553Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f82add5d34869579f3c6-193f86626d49ee633d26",
+              "file": "order-ahead/cancel.spec.ts",
+              "line": 249,
+              "column": 3
+            },
+            {
+              "title": "5.7 duplicate barista tap on the wire: one transition, no refusal shown, both devices agree",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1409,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:21.030Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f82add5d34869579f3c6-6983f7d470acc805357f",
+              "file": "order-ahead/cancel.spec.ts",
+              "line": 267,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead/checkout.spec.ts",
+      "file": "order-ahead/checkout.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Checkout outcomes, duplicates and failures (app)",
+          "file": "order-ahead/checkout.spec.ts",
+          "line": 26,
+          "column": 6,
+          "specs": [
+            {
+              "title": "C2 + 5.6: a declined payment shows the locked message on the phone and nothing on the tablet; Try again creates exactly one order that both devices agree on",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1533,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:22.448Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f76f0ba1aea0713c771-d878cce05be08002a9b6",
+              "file": "order-ahead/checkout.spec.ts",
+              "line": 27,
+              "column": 3
+            },
+            {
+              "title": "5.7 double tap and the same checkout sent twice on the wire: one order, one number, the next order is number 2 on both devices",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1836,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:23.988Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f76f0ba1aea0713c771-f0a0c3ccd60e6d95631b",
+              "file": "order-ahead/checkout.spec.ts",
+              "line": 53,
+              "column": 3
+            },
+            {
+              "title": "5.6 Checking payment, payment had succeeded: the reply was lost; after reconnecting the phone ends on the one order (Received) and the tablet has exactly one",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2484,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:25.829Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f76f0ba1aea0713c771-b71e5178046044e4fdb0",
+              "file": "order-ahead/checkout.spec.ts",
+              "line": 81,
+              "column": 3
+            },
+            {
+              "title": "5.6 Checking payment, the request never arrived: the phone says so, goes back to the cart (kept) and the tablet has no order; paying again makes exactly one",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2018,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:28.318Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f76f0ba1aea0713c771-b82862dea74830277b1a",
+              "file": "order-ahead/checkout.spec.ts",
+              "line": 103,
+              "column": 3
+            },
+            {
+              "title": "C2a invalid (5.6 Phase 5 clarification): a checkout the server cannot price against the menu is refused before payment; the phone is back in the cart with the locked message, not charged, and the tablet sees nothing; the next try is a new attempt and works",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1530,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:30.341Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f76f0ba1aea0713c771-3f5be339f07f6b73e25a",
+              "file": "order-ahead/checkout.spec.ts",
+              "line": 132,
+              "column": 3
+            },
+            {
+              "title": "C2a G1 (server-only guard): a checkout with no first name, or a quantity of 11, is refused by the server before payment; the phone shows the field message, nothing is charged, the tablet sees nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1502,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:31.876Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f76f0ba1aea0713c771-ef8b4e7240b72f1f3d39",
+              "file": "order-ahead/checkout.spec.ts",
+              "line": 159,
+              "column": 3
+            },
+            {
+              "title": "5.6 Checking payment, payment was tried and declined: the phone ends on Payment failed with the locked message and the tablet has no order",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2112,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:33.383Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f76f0ba1aea0713c771-93c175a02580c61879ea",
+              "file": "order-ahead/checkout.spec.ts",
+              "line": 188,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead/offline-and-restart.spec.ts",
+      "file": "order-ahead/offline-and-restart.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Offline and reconnect (app)",
+          "file": "order-ahead/offline-and-restart.spec.ts",
+          "line": 33,
+          "column": 6,
+          "specs": [
+            {
+              "title": "5.5 phone offline: it says so and blocks actions; the order moves on meanwhile; on reconnect the phone gets a full snapshot and matches the tablet exactly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3432,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:35.508Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "27a62a31d9e2b2aad34a-af838deb4cb4d626869b",
+              "file": "order-ahead/offline-and-restart.spec.ts",
+              "line": 34,
+              "column": 3
+            },
+            {
+              "title": "5.5 tablet offline: it says so, blocks every action including Got it with the reason, and keeps a changed order marked; on reconnect it shows what the phones did meanwhile and matches each phone",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2547,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:38.945Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "27a62a31d9e2b2aad34a-200355cc5b1c7ddf85cb",
+              "file": "order-ahead/offline-and-restart.spec.ts",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "5.5 \"Time's up\" while the phone is offline, then reconnect: the phone shows the server's result and matches the tablet",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3056,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:41.497Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "27a62a31d9e2b2aad34a-3651e2aea7b8efb1fcee",
+              "file": "order-ahead/offline-and-restart.spec.ts",
+              "line": 101,
+              "column": 3
+            },
+            {
+              "title": "5.5 \"Time's up\" while the tablet is offline, then reconnect: the tablet shows the server's result and matches the phone",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2220,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:44.559Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "27a62a31d9e2b2aad34a-805fb57959fc180568dc",
+              "file": "order-ahead/offline-and-restart.spec.ts",
+              "line": 131,
+              "column": 3
+            },
+            {
+              "title": "5.5 action sent just before dropping (phone): the cancel was applied but the reply was lost; on reconnect the phone says \"Order {n} was canceled: Canceled by you.\" and shows the Canceled view",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2005,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:46.783Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "27a62a31d9e2b2aad34a-9092345b8a59f597d7c3",
+              "file": "order-ahead/offline-and-restart.spec.ts",
+              "line": 159,
+              "column": 3
+            },
+            {
+              "title": "5.5 action sent just before dropping (tablet): Start making was applied but the reply was lost; on reconnect the tablet shows the server state, once, with no refusal",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1696,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:48.793Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "27a62a31d9e2b2aad34a-5015bf034f36be7c6209",
+              "file": "order-ahead/offline-and-restart.spec.ts",
+              "line": 180,
+              "column": 3
+            },
+            {
+              "title": "5.5 offline on first load: both apps say so in the contract wording with no \"Last updated\", retry by themselves, and then show the same order",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 11548,
+                      "error": {
+                        "message": "Error: phone shows a load failure, not \"not found\" (it shows: We can't find this order. If you need help, talk to us at the counter. Back to menu)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/Can't load your order(\\. You're offline\\.| right now\\. We'll keep trying\\.)/).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - phone shows a load failure, not \"not found\" (it shows: We can't find this order. If you need help, talk to us at the counter. Back to menu) getByText(/Can't load your order(\\. You're offline\\.| right now\\. We'll keep trying\\.)/).first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/Can't load your order(\\. You're offline\\.| right now\\. We'll keep trying\\.)/).first()\u001b[22m\n",
+                        "stack": "Error: phone shows a load failure, not \"not found\" (it shows: We can't find this order. If you need help, talk to us at the counter. Back to menu)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/Can't load your order(\\. You're offline\\.| right now\\. We'll keep trying\\.)/).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - phone shows a load failure, not \"not found\" (it shows: We can't find this order. If you need help, talk to us at the counter. Back to menu) getByText(/Can't load your order(\\. You're offline\\.| right now\\. We'll keep trying\\.)/).first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/Can't load your order(\\. You're offline\\.| right now\\. We'll keep trying\\.)/).first()\u001b[22m\n\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead/offline-and-restart.spec.ts:217:130",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead/offline-and-restart.spec.ts",
+                          "column": 130,
+                          "line": 217
+                        },
+                        "snippet": " \u001b[90m 215 |\u001b[39m     \u001b[90m// \"We can't find this order...\" (P6-0c) says the order does not exist, which is not true here.\u001b[39m\n \u001b[90m 216 |\u001b[39m     \u001b[36mconst\u001b[39m loadFailed \u001b[33m=\u001b[39m phone\u001b[33m.\u001b[39mgetByText(\u001b[35m/Can't load your order(\\. You're offline\\.| right now\\. We'll keep trying\\.)/\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 217 |\u001b[39m     \u001b[36mawait\u001b[39m expect(loadFailed\u001b[33m,\u001b[39m \u001b[32m`phone shows a load failure, not \"not found\" (it shows: ${(await pageText(phone)).slice(0, 120)})`\u001b[39m)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 218 |\u001b[39m     expect(\u001b[36mawait\u001b[39m pageText(phone))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m\"We can't find this order\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 219 |\u001b[39m     expect(\u001b[36mawait\u001b[39m pageText(phone))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'Last updated'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 220 |\u001b[39m     expect(\u001b[36mawait\u001b[39m pageText(tablet))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m'Last updated'\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead/offline-and-restart.spec.ts",
+                            "column": 130,
+                            "line": 217
+                          },
+                          "message": "Error: phone shows a load failure, not \"not found\" (it shows: We can't find this order. If you need help, talk to us at the counter. Back to menu)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/Can't load your order(\\. You're offline\\.| right now\\. We'll keep trying\\.)/).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - phone shows a load failure, not \"not found\" (it shows: We can't find this order. If you need help, talk to us at the counter. Back to menu) getByText(/Can't load your order(\\. You're offline\\.| right now\\. We'll keep trying\\.)/).first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/Can't load your order(\\. You're offline\\.| right now\\. We'll keep trying\\.)/).first()\u001b[22m\n\n\n  215 |     // \"We can't find this order...\" (P6-0c) says the order does not exist, which is not true here.\n  216 |     const loadFailed = phone.getByText(/Can't load your order(\\. You're offline\\.| right now\\. We'll keep trying\\.)/).first();\n> 217 |     await expect(loadFailed, `phone shows a load failure, not \"not found\" (it shows: ${(await pageText(phone)).slice(0, 120)})`).toBeVisible();\n      |                                                                                                                                  ^\n  218 |     expect(await pageText(phone)).not.toContain(\"We can't find this order\");\n  219 |     expect(await pageText(phone)).not.toContain('Last updated');\n  220 |     expect(await pageText(tablet)).not.toContain('Last updated');\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead/offline-and-restart.spec.ts:217:130"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:40:50.494Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_224003/artifacts/order-ahead-offline-and-re-4ecee-nd-then-show-the-same-order-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_224003/artifacts/order-ahead-offline-and-re-4ecee-nd-then-show-the-same-order-chromium/test-failed-2.png"
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "KG5vZGU6OTU5ODApIEV4cGVyaW1lbnRhbFdhcm5pbmc6IFNRTGl0ZSBpcyBhbiBleHBlcmltZW50YWwgZmVhdHVyZSBhbmQgbWlnaHQgY2hhbmdlIGF0IGFueSB0aW1lCihVc2UgYG5vZGUgLS10cmFjZS13YXJuaW5ncyAuLi5gIHRvIHNob3cgd2hlcmUgdGhlIHdhcm5pbmcgd2FzIGNyZWF0ZWQpCltzZXJ2ZXJdIEtpcmsncyBDYWZlIG9yZGVyIHNlcnZlciwgcHJvdG9jb2wgdjEKW3NlcnZlcl0gZGF0YWJhc2UgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLTExR0k2My9kYi10MC0yN2E2MmEzMWQ5ZTJiMmFhZDM0YS0wMmJkOGVjZTNjMDlmOTJlN2YyNC9vcmRlcnMuZGIgKHNjaGVtYSB2MSwgMCBvcmRlcihzKSwgbWVudSAxMCBpdGVtcykKW3NlcnZlcl0gcHVzaDogb2ZmIChzZXQgVkFQSURfUFVCTElDX0tFWSwgVkFQSURfUFJJVkFURV9LRVkgYW5kIFZBUElEX1NVQkpFQ1QgdG8gdHVybiBpdCBvbikKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0wOVQwMzo0MDo1MC44NTdaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6NjE0MzAvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjYxNDMwL2hlYWx0aCkKW3NlcnZlcl0gdGFibGV0IGNvbm5lY3RlZCAoY2xpZW50IHFhLWRldi1jLCAwIHdhdGNoZWQpCltzZXJ2ZXJdIGRldjogc2VydmVyIGNsb2NrIG5vdyAyMDI2LTEyLTA5VDE1OjAwOjAwLjk5N1ogKG9mZnNldCA0MDc1MDAwMCBtcykKW3NlcnZlcl0gdGFibGV0IGRpc2Nvbm5lY3RlZApbc2VydmVyXSB0YWJsZXQgY29ubmVjdGVkIChjbGllbnQgdGFibGV0LTgsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgMGY0NWY5YWIsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gb3JkZXIgMSBjcmVhdGVkIChBU0FQKQpbc2VydmVyXSBvcmRlciAxOiBzdGF0dXNfY2hhbmdlZApbc2VydmVyXSBwaG9uZSBjb25uZWN0ZWQgKGNsaWVudCBxYS1kZXYtYywgMCB3YXRjaGVkKQpbc2VydmVyXSBkZXY6IGRyb3BwZWQgMyBjb25uZWN0aW9uKHMpIChhbGwpLCByZWZ1c2luZyByZWNvbm5lY3RzIGZvciAxNTAwMCBtcwpbc2VydmVyXSB0YWJsZXQgZGlzY29ubmVjdGVkCltzZXJ2ZXJdIG9yZGVyIDE6IHVuZG9fY2xvc2VkCg=="
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_224003/artifacts/order-ahead-offline-and-re-4ecee-nd-then-show-the-same-order-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead/offline-and-restart.spec.ts",
+                        "column": 130,
+                        "line": 217
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "27a62a31d9e2b2aad34a-02bd8ece3c09f92e7f24",
+              "file": "order-ahead/offline-and-restart.spec.ts",
+              "line": 201,
+              "column": 3
+            },
+            {
+              "title": "5.5 offline on first load, phone clock on the same cafe day as the server: the phone shows the load failure (P6-0a or P6-0b), not \"not found\" (isolates issue 1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20823,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:41:02.418Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "27a62a31d9e2b2aad34a-20cc1ca0e66a3630d7ce",
+              "file": "order-ahead/offline-and-restart.spec.ts",
+              "line": 223,
+              "column": 3
+            },
+            {
+              "title": "5.5 first load while the server refuses connections: when it answers again both apps retry by themselves and show the same order",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 22380,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:41:24.743Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "27a62a31d9e2b2aad34a-031ddab8dd6abcb92008",
+              "file": "order-ahead/offline-and-restart.spec.ts",
+              "line": 240,
+              "column": 3
+            },
+            {
+              "title": "Reconnect catch-up for both devices at once: both drop, the order changes, both come back and agree",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14522,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:41:47.128Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "27a62a31d9e2b2aad34a-4ab30680f8fbe6ebdd74",
+              "file": "order-ahead/offline-and-restart.spec.ts",
+              "line": 258,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Server restart (app)",
+          "file": "order-ahead/offline-and-restart.spec.ts",
+          "line": 283,
+          "column": 6,
+          "specs": [
+            {
+              "title": "restart: orders, items, flags, the choice window, Got it and the dev clock survive; both devices reconnect to the same state and keep syncing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3781,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:01.656Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "27a62a31d9e2b2aad34a-5732da8dc306b5cbcdf4",
+              "file": "order-ahead/offline-and-restart.spec.ts",
+              "line": 284,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead/ordering-and-tracking.spec.ts",
+      "file": "order-ahead/ordering-and-tracking.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Ordering and tracking (app)",
+          "file": "order-ahead/ordering-and-tracking.spec.ts",
+          "line": 32,
+          "column": 6,
+          "specs": [
+            {
+              "title": "C1 + section 3: a placed ASAP order is the same order on both devices (all 8 slots, wording, prices)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1432,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:05.453Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-1157c09b9f1b6e799e9f",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "B1, B2 (Start making and Undo): both devices follow, nothing stale",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1475,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:06.892Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-1340dbfe4dcac092bafb",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "B3, B4, S10 (Mark ready, Undo, ready confirmed): the in-page Ready alert waits for confirmation; Undo brings ready-by back",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1724,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:08.372Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-e0c0f63a033ecca279a6",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 90,
+              "column": 3
+            },
+            {
+              "title": "B4 + section 5.3: Undo of Mark ready for an order past its ready-by time brings Running late back on both",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1614,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:10.101Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-49908ce582bb1b052252",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 126,
+              "column": 3
+            },
+            {
+              "title": "B5 (Mark picked up) inside the Mark ready undo window: Picked up on both, no ready confirmed, no late Ready alert",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1666,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:11.720Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-4f24e83603be40a5f1b4",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 146,
+              "column": 3
+            },
+            {
+              "title": "C1 scheduled + S8: a scheduled order waits in Later today and moves into Received at its start-by time; the customer sees no change",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1512,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:13.392Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-cff8977c2035f839ef5c",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 176,
+              "column": 3
+            },
+            {
+              "title": "Time: both devices show the cafe clock (New York) although the browsers are on London time",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1465,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:14.909Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-655bdbf31b8ac9eeb1bc",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 200,
+              "column": 3
+            },
+            {
+              "title": "Reordering: updates that reach a device late and out of order never leave it on a stale status (the version rule), on either device",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2256,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:16.380Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-7535e335a98e75aa889a",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 221,
+              "column": 3
+            },
+            {
+              "title": "P7 \"Your orders\" panel on the phone agrees with the tablet: live status and, when an item is unavailable, the soonest time left",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1931,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:18.641Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-f620bc50d176cb543f90",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 256,
+              "column": 3
+            },
+            {
+              "title": "Many orders: three customers and the tablet board agree order by order, and no phone sees another customer's order",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2822,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:20.580Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-b61a9c4f78062aec4a91",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 277,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead/races-and-edges.spec.ts",
+      "file": "order-ahead/races-and-edges.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "More crossed requests and edges (app)",
+          "file": "order-ahead/races-and-edges.spec.ts",
+          "line": 28,
+          "column": 6,
+          "specs": [
+            {
+              "title": "5.8 sweep first: Mark picked up on the wire loses to the closing sweep; the tablet is told the order is now Canceled and the order is in Finished today as Not picked up, the same as on the phone",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1776,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:23.412Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b66498d61172769e1d0f-3884f26f43fa542beb52",
+              "file": "order-ahead/races-and-edges.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "5.8 / P6-27: a swap sent while the swap target is marked unavailable first is refused as \"no longer fits\"; the phone shows the current order, the tablet is unchanged, and both agree",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2189,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:25.193Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b66498d61172769e1d0f-5db13602785a7adb9b40",
+              "file": "order-ahead/races-and-edges.spec.ts",
+              "line": 57,
+              "column": 3
+            },
+            {
+              "title": "2.2 / 5.2: a scheduled order in Later today can be canceled; the tablet marks it even while the group is collapsed, then Got it clears it; the sweep also cancels an uncanceled scheduled order as Not made before closing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2273,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:27.387Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b66498d61172769e1d0f-3c668b0f7fa73218fb71",
+              "file": "order-ahead/races-and-edges.spec.ts",
+              "line": 91,
+              "column": 3
+            },
+            {
+              "title": "5.6 the customer reopens the app while Paying: the phone checks the same checkout attempt and ends on the one order; the tablet has exactly one order",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1368,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:29.665Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b66498d61172769e1d0f-b60989fa5c00a8104999",
+              "file": "order-ahead/races-and-edges.spec.ts",
+              "line": 126,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead/time-and-pause.spec.ts",
+      "file": "order-ahead/time-and-pause.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Late states and timers (app)",
+          "file": "order-ahead/time-and-pause.spec.ts",
+          "line": 33,
+          "column": 6,
+          "specs": [
+            {
+              "title": "S2 + B7 + 5.3 (ASAP): Running late on both; Add 5 min moves the ready-by time on both; the time-added line replaces \"Ready around\"; the flag returns when the new time passes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1931,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:31.045Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9cb4e71a78da306abae2-9551dd5e554ce867c132",
+              "file": "order-ahead/time-and-pause.spec.ts",
+              "line": 34,
+              "column": 3
+            },
+            {
+              "title": "B7 + 5.3 (scheduled): \"Pickup at {time}\" stays and the time-added line goes under it, the same on both devices",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1933,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:32.980Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9cb4e71a78da306abae2-38fc9951392c97ec4b99",
+              "file": "order-ahead/time-and-pause.spec.ts",
+              "line": 73,
+              "column": 3
+            },
+            {
+              "title": "S3 + 5.4 (ASAP): Pickup overdue starts 15 minutes after Ready on both devices, the phone shows the reminder without a label, and Mark picked up clears it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1857,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:34.921Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9cb4e71a78da306abae2-c756e559776f48ae6c04",
+              "file": "order-ahead/time-and-pause.spec.ts",
+              "line": 95,
+              "column": 3
+            },
+            {
+              "title": "S3 scheduled: Pickup overdue counts from the later of Ready + 15 min or the pickup time + 15 min, the same on both devices",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1976,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:36.782Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9cb4e71a78da306abae2-32b23473d0afb75292f9",
+              "file": "order-ahead/time-and-pause.spec.ts",
+              "line": 122,
+              "column": 3
+            },
+            {
+              "title": "S4 + 5.4: the closing sweep cancels every open order with the right reason on both devices; swept orders go to Finished today with no alert and no Got it; a pending change is cleared and does not come back after a reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3140,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:38.763Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9cb4e71a78da306abae2-6ec2d14a63781383e58a",
+              "file": "order-ahead/time-and-pause.spec.ts",
+              "line": 141,
+              "column": 3
+            },
+            {
+              "title": "S9 + R1: ordering hours end 30 minutes before closing and start at opening; the phone shows the closed message and Pay is blocked; the open order is unaffected on both devices; a checkout already on the wire is refused with R1 and creates no order",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2299,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:41.908Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9cb4e71a78da306abae2-09e317e1310988bfb8d6",
+              "file": "order-ahead/time-and-pause.spec.ts",
+              "line": 214,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Ordering paused and resumed (app)",
+          "file": "order-ahead/time-and-pause.spec.ts",
+          "line": 259,
+          "column": 6,
+          "specs": [
+            {
+              "title": "S5 + S6: the tablet is away for 2 minutes of server time; customers see the paused message and cannot pay; when the tablet is back both say so, the cart is kept and ordering works again",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1921,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:44.212Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9cb4e71a78da306abae2-c9e5bbf18d0441c16daa",
+              "file": "order-ahead/time-and-pause.spec.ts",
+              "line": 260,
+              "column": 3
+            },
+            {
+              "title": "R2: a checkout that reaches the server during a pause is refused with the R2 message, not charged, and the tablet never sees an order",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2483,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:46.137Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9cb4e71a78da306abae2-a6d9205f2c55856590e1",
+              "file": "order-ahead/time-and-pause.spec.ts",
+              "line": 289,
+              "column": 3
+            },
+            {
+              "title": "S5 (tablet side): after 2 real minutes offline the tablet adds \"Customers can't order ahead until the tablet is back online.\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 126515,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:42:48.625Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9cb4e71a78da306abae2-38d030c7e73e58ba19b7",
+              "file": "order-ahead/time-and-pause.spec.ts",
+              "line": 308,
+              "column": 3
+            },
+            {
+              "title": "R3 + R4: a checkout crossed with an unavailable item or a pickup time that has gone is refused with the exact message, no order, and the cart marked",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2364,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:44:55.147Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9cb4e71a78da306abae2-6c8747ec8ef3dca7b62c",
+              "file": "order-ahead/time-and-pause.spec.ts",
+              "line": 319,
+              "column": 3
+            },
+            {
+              "title": "C4/5.8 customer cancel on a stale screen after the order is Ready is refused and both devices agree",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1568,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:44:57.517Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9cb4e71a78da306abae2-b21ab45e64e7967c5e5d",
+              "file": "order-ahead/time-and-pause.spec.ts",
+              "line": 357,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead/unavailable.spec.ts",
+      "file": "order-ahead/unavailable.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Unavailable items, swap and refund (app)",
+          "file": "order-ahead/unavailable.spec.ts",
+          "line": 48,
+          "column": 6,
+          "specs": [
+            {
+              "title": "B6: marking an item unavailable shows the same flag, item state and countdown on both devices, and blocks Mark ready on the tablet only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1751,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:44:59.100Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5fd7cc2469b7e94c5c1-89e150dba0f96f7b0698",
+              "file": "order-ahead/unavailable.spec.ts",
+              "line": 49,
+              "column": 3
+            },
+            {
+              "title": "B6 + C5: the customer swaps; both devices show the swap with \"Swapped from\", Partly refunded and the refund; the flag and the Mark ready block go; the tablet marks the change",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1918,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:45:00.856Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5fd7cc2469b7e94c5c1-299bb0862310417c4a1e",
+              "file": "order-ahead/unavailable.spec.ts",
+              "line": 74,
+              "column": 3
+            },
+            {
+              "title": "C5 with quantity 2: the swap keeps the quantity and the refund is the per-unit difference times 2, the same amount on both devices; then a refund of a quantity-2 item",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2183,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:45:02.779Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5fd7cc2469b7e94c5c1-45757acab96f354ac9b5",
+              "file": "order-ahead/unavailable.spec.ts",
+              "line": 103,
+              "column": 3
+            },
+            {
+              "title": "B6 + C6: refunding one of two items: both show Item refunded and Partly refunded; the other item carries on to Ready",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1883,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:45:04.967Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5fd7cc2469b7e94c5c1-2104e6d3bb4da37b421f",
+              "file": "order-ahead/unavailable.spec.ts",
+              "line": 134,
+              "column": 3
+            },
+            {
+              "title": "C6 last item: refunding the only item cancels the order as \"All items unavailable\" on both; the customer sees only the Canceled view",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1745,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:45:06.854Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5fd7cc2469b7e94c5c1-d59417bb0244775f586e",
+              "file": "order-ahead/unavailable.spec.ts",
+              "line": 155,
+              "column": 3
+            },
+            {
+              "title": "S1 + 5.1 time left: {m} is whole minutes rounded up and follows the server clock on both devices; when the window ends the system refunds on both",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2154,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:45:08.604Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5fd7cc2469b7e94c5c1-f5b0ce734d9f72dd778a",
+              "file": "order-ahead/unavailable.spec.ts",
+              "line": 179,
+              "column": 3
+            },
+            {
+              "title": "5.1 two unavailable items: the flag shows once, each item has its own notice and window on the phone, the tablet counts the window that ends soonest",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2133,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:45:10.763Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5fd7cc2469b7e94c5c1-26267c305012e611f1ab",
+              "file": "order-ahead/unavailable.spec.ts",
+              "line": 204,
+              "column": 3
+            },
+            {
+              "title": "2.4 / OQ 11: a swapped item marked unavailable again repeats the flow on both devices and keeps \"Swapped from Latte\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2125,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:45:12.901Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5fd7cc2469b7e94c5c1-9e7661c2e4db9ed81875",
+              "file": "order-ahead/unavailable.spec.ts",
+              "line": 228,
+              "column": 3
+            },
+            {
+              "title": "5.8 crossed: the customer taps Refund while the choice window ends first; the phone says \"We've already refunded Latte.\" and the money is refunded once on both",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1933,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:45:15.031Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5fd7cc2469b7e94c5c1-75a5a529d975ba8320b0",
+              "file": "order-ahead/unavailable.spec.ts",
+              "line": 255,
+              "column": 3
+            },
+            {
+              "title": "5.8 crossed with a system cancel: the customer chooses on the last item after the window ended and the order was canceled; the phone says so and shows the Canceled view",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1903,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:45:16.969Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5fd7cc2469b7e94c5c1-d3f5b10658c8219fe540",
+              "file": "order-ahead/unavailable.spec.ts",
+              "line": 279,
+              "column": 3
+            },
+            {
+              "title": "5.8 crossed: Mark ready on the wire while another change marks an item unavailable first; the barista is told why and no device shows the order as Ready",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1884,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:45:18.876Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5fd7cc2469b7e94c5c1-ef19f93ae954135fe71a",
+              "file": "order-ahead/unavailable.spec.ts",
+              "line": 304,
+              "column": 3
+            },
+            {
+              "title": "B6 under OQ 3 (menu effect): marking an option unavailable from one order also marks the same option on every other open order and on the phone menu, the same on both devices",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2407,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:45:20.765Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5fd7cc2469b7e94c5c1-fb66dc23065268ccfd4c",
+              "file": "order-ahead/unavailable.spec.ts",
+              "line": 335,
+              "column": 3
+            },
+            {
+              "title": "B8 + B9: the Menu screen changes the phone menu and cart at once, marks matching items in open orders on both devices, and Make available leaves open orders unchanged",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2201,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T03:45:23.181Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5fd7cc2469b7e94c5c1-de1952cdff110b7feae2",
+              "file": "order-ahead/unavailable.spec.ts",
+              "line": 376,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T03:40:04.359Z",
+    "duration": 321071.18299999996,
+    "expected": 65,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

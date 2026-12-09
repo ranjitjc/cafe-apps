@@ -1,0 +1,217 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead/",
+      "--grep",
+      "same order on both devices"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215940/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215940/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215940/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215940",
+          "feature": "order-ahead",
+          "runId": "2026-12-08_215940"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "order-ahead/ordering-and-tracking.spec.ts",
+      "file": "order-ahead/ordering-and-tracking.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Ordering and tracking (app)",
+          "file": "order-ahead/ordering-and-tracking.spec.ts",
+          "line": 28,
+          "column": 6,
+          "specs": [
+            {
+              "title": "C1 + section 3: a placed ASAP order is the same order on both devices (all 8 slots, wording, prices)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1,
+                      "error": {
+                        "message": "Error: phone preview exited early (1):\n",
+                        "stack": "Error: phone preview exited early (1):\n\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                          "column": 40,
+                          "line": 127
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/stack.ts:127\n\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m until \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m30_000\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mwhile\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m until) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     \u001b[36mif\u001b[39m (child\u001b[33m.\u001b[39mexitCode \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${what} exited early (${child.exitCode}):\\n${log.join('')}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     \u001b[36mtry\u001b[39m {\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m fetch(url))\u001b[33m.\u001b[39mok) \u001b[36mreturn\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m     } \u001b[36mcatch\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                            "column": 40,
+                            "line": 127
+                          },
+                          "message": "Error: phone preview exited early (1):\n\n\n   at lib/stack.ts:127\n\n  125 |   const until = Date.now() + 30_000;\n  126 |   while (Date.now() < until) {\n> 127 |     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\\n${log.join('')}`);\n      |                                        ^\n  128 |     try {\n  129 |       if ((await fetch(url)).ok) return;\n  130 |     } catch {\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:59:41.613Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215940/artifacts/order-ahead-ordering-and-t-9d983-all-8-slots-wording-prices--chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                        "column": 40,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "97359c2f4af438cf4aaa-1157c09b9f1b6e799e9f",
+              "file": "order-ahead/ordering-and-tracking.spec.ts",
+              "line": 29,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T02:59:41.251Z",
+    "duration": 1581.354,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

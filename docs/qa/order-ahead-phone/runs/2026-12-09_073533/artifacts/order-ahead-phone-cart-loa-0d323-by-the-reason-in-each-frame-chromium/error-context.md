@@ -1,0 +1,2891 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: order-ahead-phone/cart-loading-design.spec.ts >> Cart P3-12 frames (design) >> the pickup button is marked as blocked and described by the reason in each frame
+- Location: order-ahead-phone/cart-loading-design.spec.ts:33:3
+
+# Error details
+
+```
+Error: f-p3-12: aria-disabled
+
+expect(locator).toHaveAttribute(expected) failed
+
+Locator: locator('#f-p3-12').getByRole('button', { name: 'Choose pickup time' })
+Expected: "true"
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - f-p3-12: aria-disabled locator('#f-p3-12').getByRole('button', { name: 'Choose pickup time' }) with timeout 10000ms
+  - waiting for locator('#f-p3-12').getByRole('button', { name: 'Choose pickup time' })
+
+```
+
+```yaml
+- banner:
+  - paragraph:
+    - link "All order-ahead phone screens":
+      - /url: index.html
+  - heading "P3 Your cart" [level=1]
+  - term: Feature
+  - definition: order-ahead-phone
+  - term: Screen
+  - definition:
+    - text: P3 Your cart (the checkout state before paying), including the landing states after a refusal before payment (R1 to R3, and
+    - code: invalid
+    - text: ": P3-11, P3-11a) and a dropped connection. Browser page title in every state, including empty: \"Your cart · Kirk's Cafe\" (flow §5.5)."
+  - term: Built from
+  - definition:
+    - code: docs/ux/order-ahead-phone/flow.md
+    - text: (revision 2026-12-09a; P3-11 and P3-11a are the 07c additions; P3-12, P3-12a and P3-12b are the 09a additions) §4.4, F1, copy deck §5.1 and §5.2, §5.4.2, §6 item 6; contract rev 5; spec
+    - code: features/order-ahead-phone.md
+    - text: "\"P3\"; patterns.md §10"
+  - term: Design system
+  - definition:
+    - text: 0.3.1 (2026-12-04); the 2026-12-07c frames were checked against 0.6.0 (2026-12-07) and use only existing parts (Warning banner, item-row
+    - code: unavailable
+    - text: tag, blocked primary). The 2026-12-09a frames (P3-12, P3-12a, P3-12b) were checked against 0.6.9 and reuse the loading block, the Offline banner with "Try again" and the blocked primary with its reason; no new style.
+  - term: Banner announcements
+  - definition: Banner announcements follow design system 0.6.2 (components.md §9)
+  - term: Frames
+  - definition: 390 × 844 px phone.
+  - term: Assumptions
+  - definition:
+    - text: "Sample cart: 2 x Latte (Regular, Oat milk) $7.60 and 1 x Almond croissant $3.20, total $10.80. Options are listed under the item in caption size. \"Change\" only navigates (to P2 edit, every one with a real"
+    - code: href
+    - text: ), so it uses the quiet button "as link"; "Remove" changes the cart, so it is a
+    - code: <button>
+    - text: ". Back action: \"Back\" ("
+    - code: common.back
+    - text: ), accessible name "Back to menu". Times are 12-hour
+    - code: en-US
+    - text: with a narrow no-break space (U+202F) before AM/PM so it never wraps alone.
+  - term: Proposed additions
+  - definition: None.
+- main:
+  - region "States":
+    - heading "States" [level=2]
+    - article "P3-1 P3-6 Has items · Back after payment failed":
+      - heading "P3-1 P3-6 Has items · Back after payment failed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "Components: item rows with actions area (quiet \"Change\", \"Remove\","
+          - code: "--space-target-gap"
+          - text: apart); total; primary "Choose pickup time" in the sticky bar. No stepper in the cart.
+        - listitem:
+          - text: "\"Choose pickup time\" is a primary"
+          - code: <button>
+          - text: that moves to P4 (step-forward primaries stay buttons, Design Systems decision 2, 0.3.0).
+        - listitem: "P3-6: after \"Back to cart\" on P5-12 the cart looks exactly like this, and the chosen pickup time is kept for P4."
+    - article "P3-2 Item removed":
+      - heading "P3-2 Item removed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - paragraph: Almond croissant removed from your cart.
+      - button "Choose pickup time"
+      - list:
+        - listitem: The row goes and the total updates. No banner.
+        - listitem: "Announce (polite): \"Almond croissant removed from your cart.\""
+        - listitem: "Focus: the next row's \"Change\", or the heading when it was the last row in the list."
+    - article "P3-3 Empty (first use or cleared)":
+      - heading "P3-3 Empty (first use or cleared)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - paragraph: Your cart is empty.
+      - paragraph: Add something from the menu to get started.
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+      - list:
+        - listitem:
+          - text: "Pattern: empty state,"
+          - code: "--space-7"
+          - text: from the top; secondary as link "Back to menu". No "Choose pickup time" and no sticky bar.
+    - article "P3-4 Item unavailable":
+      - heading "P3-4 Item unavailable" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Unavailable Regular, Oat milk Oat milk isn't available right now. $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem:
+          - text: Item row
+          - code: unavailable
+          - text: ": tag after the name; the option at fault named on its own line ("
+          - code: "--type-body-size"
+          - text: ","
+          - code: "--color-text"
+          - text: ).
+        - listitem: "\"Change\" opens P2 with the unavailable option cleared. Primary blocked with its reason until every affected item is removed or changed."
+        - listitem: "Announce (polite): \"Latte in your cart is unavailable.\" Updates live."
+    - article "P3-5 Item available again":
+      - heading "P3-5 Item available again" [level=3]
+      - paragraph:
+        - text: Looks exactly like
+        - link "P3-1":
+          - /url: "#f-p3-1"
+        - text: . When Oat milk is made available again (B9), the "Unavailable" tag, the option line and the blocked reason go, and "Choose pickup time" becomes usable in place.
+      - paragraph: No announcement (patterns.md §15).
+    - article "P3-7 Back, connection dropped, not charged":
+      - heading "P3-7 Back, connection dropped, not charged" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: We couldn't send your order because the connection dropped. You haven't been charged. Your cart is saved. Please try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "Component: Warning banner at the top (not error: nothing was charged). Focus moves to it ("
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region (components.md §9, focused, 0.6.2).
+        - listitem: "\"Choose pickup time\" keeps their time; P5 then pays with a new key."
+    - article "P3-8 Back, R1 closed":
+      - heading "P3-8 Back, R1 closed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - status:
+        - paragraph: We're closed. Ordering ahead opens at 7:30 AM.
+      - paragraph: We're closed. Ordering ahead opens at 7:30 AM. You haven't been charged. Your cart is saved.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: Page-level Closed banner (P0-1) plus the R1 Warning banner at the top of the content. Focus to the warning banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: "): refused before payment; focus reads it; not sent to a live region."
+        - listitem: The cart stays usable; paying stays blocked on P5 (P5-8) until opening.
+    - article "P3-9 Back, R2 paused":
+      - heading "P3-9 Back, R2 paused" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - status:
+        - paragraph: Ordering ahead is paused right now. Your cart is saved. Please try again in a few minutes.
+      - paragraph: Ordering ahead is paused right now. You haven't been charged. Your cart is saved. Please try again in a few minutes.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: Paused banner (P0-2) plus the R2 Warning banner. Focus to the warning banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region.
+        - listitem: "\"Choose pickup time\" still works here; paying stays blocked on P5 (P5-9) until P0-3."
+        - listitem: The two messages repeat some words; both are locked copy (contract R2 and S5) and the flow asks for both, so both show.
+    - article "P3-10 Back, R3 unavailable (two affected items)":
+      - heading "P3-10 Back, R3 unavailable (two affected items)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, Oat milk isn't available anymore. You haven't been charged. Remove it or change it, then try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Unavailable Regular, Oat milk Oat milk isn't available right now. $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant Unavailable $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem: The banner names the first affected item (here an option, so the option wording); every affected item is tagged (CI-16).
+        - listitem: "For a whole menu item the banner reads \"Sorry, {menu item} isn't available anymore. You haven't been charged. Remove it or change it, then try again.\""
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region. Primary blocked with its reason.
+    - article "P3-11 Back, cart doesn't match the menu (2026-12-07c)":
+      - heading "P3-11 Back, cart doesn't match the menu (2026-12-07c)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, something in your cart doesn't match our menu anymore. You haven't been charged. Remove it or change it, then try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 1 x Latte Unavailable Large, Oat milk, Vanilla syrup $4.80
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Banana bread Unavailable $3.00
+          - button "Remove Banana bread": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $11.00
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem:
+          - text: "When: the server refused the checkout as"
+          - code: invalid
+          - text: (from Paying or Checking payment) and the phone's menu check (the same check as P3-4) marks at least one cart item. Same parts as
+          - link "P3-10":
+            - /url: "#f-p3-10"
+          - text: ": Warning banner at the top ("
+          - code: refusal.invalid
+          - text: ), affected rows tagged "Unavailable", primary blocked with
+          - code: blocked.basket_unavailable
+          - text: . No new component.
+        - listitem: "Sample, two kinds of mismatch: \"Vanilla syrup\" is no longer on the menu, so the Latte row gets the tag only (no \"{option} isn't available right now.\" line: that line is only for an option still on the menu and marked unavailable, P3-4). Banana bread is no longer on the menu at all, so its row offers only \"Remove\". The croissant matches and is unmarked."
+        - listitem: "\"Change\" opens P2 edit mode with the item's choices where they still exist and defaults elsewhere."
+        - listitem: The banner never names an item (the copy deck says a gone item may have no name the phone can trust); the tags show which items.
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); the focus reads it (urgent, flow §5.4.2); not sent to a live region. The next "Pay and place order" uses a new key.
+    - article "P3-11a Back, refused as not valid, cause not found (2026-12-07c)":
+      - heading "P3-11a Back, refused as not valid, cause not found (2026-12-07c)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, we couldn't place your order. You haven't been charged. Your cart is saved. Please try again. If it happens again, talk to us at the counter.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "When: the server refused the checkout as"
+          - code: invalid
+          - text: ", but the phone's menu check finds nothing to mark (for example the phone's menu is out of date). Warning banner at the top ("
+          - code: refusal.invalid_unknown
+          - text: ); the cart as it was; nothing is marked and "Choose pickup time" works as usual, so the customer can try again.
+        - listitem:
+          - text: "Empty cart variant: if the cart is empty, the same banner sits above the"
+          - link "P3-3":
+            - /url: "#f-p3-3"
+          - text: empty state ("Your cart is empty." and "Back to menu"), with no sticky bar.
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); the focus reads it (urgent, flow §5.4.2); not sent to a live region. The next "Pay and place order" uses a new key.
+    - article "P3-12 Waiting for the menu (2026-12-09a)":
+      - heading "P3-12 Waiting for the menu (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - paragraph: Loading your cart…
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: the cart is opened with saved lines and the phone has not had its first snapshot (menu) yet. Same pattern as"
+          - link "P1-1":
+            - /url: p1-menu.html#f-p1-1
+          - text: (Loading indicator, block, shown only after
+          - code: "--loading-show-delay"
+          - text: ); heading stays visible. No new component.
+        - listitem: No lines, no prices, no total (the saved lines hold no names or prices; F7). Never "Your cart is empty."
+        - listitem:
+          - text: "\"Choose pickup time\" is visible but blocked ("
+          - code: aria-disabled
+          - text: ), with
+          - code: blocked.basket_loading
+          - text: next to it as its description (same pattern as
+          - link "P3-10":
+            - /url: "#f-p3-10"
+          - text: ). The reason goes when the menu arrives.
+        - listitem:
+          - text: "Focus: starts on the \"Your cart\" heading ("
+          - code: tabindex="-1"
+          - text: ") and does not move. Announce: nothing. Back works throughout."
+        - listitem:
+          - text: "Next: the first snapshot shows"
+          - link "P3-1":
+            - /url: "#f-p3-1"
+          - text: (or
+          - link "P3-4":
+            - /url: "#f-p3-4"
+          - text: ) under the heading; that arrival is not announced and does not move focus.
+    - article "P3-12a Waiting for the menu, offline (2026-12-09a)":
+      - heading "P3-12a Waiting for the menu, offline (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - status:
+        - paragraph: Can't load your cart. You're offline.
+        - button "Try again"
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: as"
+          - link "P3-12":
+            - /url: "#f-p3-12"
+          - text: ", and the phone has no connection. The Offline banner replaces \"Loading your cart…\" (not stacked), as"
+          - link "P1-7":
+            - /url: p1-menu.html#f-p1-7
+          - text: ; secondary "Try again" (
+          - code: common.try_again
+          - text: ). Retries automatically too.
+        - listitem: No P0-4 banner and no "Last updated" (nothing has loaded). Still no lines, prices or total. "Choose pickup time" stays blocked with the same reason.
+        - listitem:
+          - text: "Announce (polite, once): \"Can't load your cart. You're offline.\" when it replaces the loading message ("
+          - code: role="status"
+          - text: "). A retry that fails again keeps this message and is not announced again. Focus: stays on the \"Your cart\" heading."
+        - listitem:
+          - text: "Next: when the connection returns, \"Reconnecting…\" (P0-5) may show, then"
+          - link "P3-1":
+            - /url: "#f-p3-1"
+          - text: (or
+          - link "P3-4":
+            - /url: "#f-p3-4"
+          - text: ). While a retry runs, P0-5 may show.
+    - article "P3-12b Waiting for the menu, server not answering (2026-12-09a)":
+      - heading "P3-12b Waiting for the menu, server not answering (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - status:
+        - paragraph: Can't load your cart right now. We'll keep trying.
+        - button "Try again"
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: as"
+          - link "P3-12":
+            - /url: "#f-p3-12"
+          - text: ", and the phone has a connection but the server errors or times out. Same layout as"
+          - link "P3-12a":
+            - /url: "#f-p3-12a"
+          - text: with this message (Offline banner as
+          - link "P1-8":
+            - /url: p1-menu.html#f-p1-8
+          - text: ); secondary "Try again". Retries automatically.
+        - listitem: Announce (polite, once) and focus stay on the heading, as P3-12a. No P0-4 banner, no "Last updated".
+```
+
+```
+Error: f-p3-12: described by the reason
+
+expect(locator).toHaveAccessibleDescription(expected) failed
+
+Locator: locator('#f-p3-12').getByRole('button', { name: 'Choose pickup time' })
+Expected: "You can choose a pickup time once your cart has loaded."
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - f-p3-12: described by the reason locator('#f-p3-12').getByRole('button', { name: 'Choose pickup time' }) with timeout 10000ms
+  - waiting for locator('#f-p3-12').getByRole('button', { name: 'Choose pickup time' })
+
+```
+
+```yaml
+- banner:
+  - paragraph:
+    - link "All order-ahead phone screens":
+      - /url: index.html
+  - heading "P3 Your cart" [level=1]
+  - term: Feature
+  - definition: order-ahead-phone
+  - term: Screen
+  - definition:
+    - text: P3 Your cart (the checkout state before paying), including the landing states after a refusal before payment (R1 to R3, and
+    - code: invalid
+    - text: ": P3-11, P3-11a) and a dropped connection. Browser page title in every state, including empty: \"Your cart · Kirk's Cafe\" (flow §5.5)."
+  - term: Built from
+  - definition:
+    - code: docs/ux/order-ahead-phone/flow.md
+    - text: (revision 2026-12-09a; P3-11 and P3-11a are the 07c additions; P3-12, P3-12a and P3-12b are the 09a additions) §4.4, F1, copy deck §5.1 and §5.2, §5.4.2, §6 item 6; contract rev 5; spec
+    - code: features/order-ahead-phone.md
+    - text: "\"P3\"; patterns.md §10"
+  - term: Design system
+  - definition:
+    - text: 0.3.1 (2026-12-04); the 2026-12-07c frames were checked against 0.6.0 (2026-12-07) and use only existing parts (Warning banner, item-row
+    - code: unavailable
+    - text: tag, blocked primary). The 2026-12-09a frames (P3-12, P3-12a, P3-12b) were checked against 0.6.9 and reuse the loading block, the Offline banner with "Try again" and the blocked primary with its reason; no new style.
+  - term: Banner announcements
+  - definition: Banner announcements follow design system 0.6.2 (components.md §9)
+  - term: Frames
+  - definition: 390 × 844 px phone.
+  - term: Assumptions
+  - definition:
+    - text: "Sample cart: 2 x Latte (Regular, Oat milk) $7.60 and 1 x Almond croissant $3.20, total $10.80. Options are listed under the item in caption size. \"Change\" only navigates (to P2 edit, every one with a real"
+    - code: href
+    - text: ), so it uses the quiet button "as link"; "Remove" changes the cart, so it is a
+    - code: <button>
+    - text: ". Back action: \"Back\" ("
+    - code: common.back
+    - text: ), accessible name "Back to menu". Times are 12-hour
+    - code: en-US
+    - text: with a narrow no-break space (U+202F) before AM/PM so it never wraps alone.
+  - term: Proposed additions
+  - definition: None.
+- main:
+  - region "States":
+    - heading "States" [level=2]
+    - article "P3-1 P3-6 Has items · Back after payment failed":
+      - heading "P3-1 P3-6 Has items · Back after payment failed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "Components: item rows with actions area (quiet \"Change\", \"Remove\","
+          - code: "--space-target-gap"
+          - text: apart); total; primary "Choose pickup time" in the sticky bar. No stepper in the cart.
+        - listitem:
+          - text: "\"Choose pickup time\" is a primary"
+          - code: <button>
+          - text: that moves to P4 (step-forward primaries stay buttons, Design Systems decision 2, 0.3.0).
+        - listitem: "P3-6: after \"Back to cart\" on P5-12 the cart looks exactly like this, and the chosen pickup time is kept for P4."
+    - article "P3-2 Item removed":
+      - heading "P3-2 Item removed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - paragraph: Almond croissant removed from your cart.
+      - button "Choose pickup time"
+      - list:
+        - listitem: The row goes and the total updates. No banner.
+        - listitem: "Announce (polite): \"Almond croissant removed from your cart.\""
+        - listitem: "Focus: the next row's \"Change\", or the heading when it was the last row in the list."
+    - article "P3-3 Empty (first use or cleared)":
+      - heading "P3-3 Empty (first use or cleared)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - paragraph: Your cart is empty.
+      - paragraph: Add something from the menu to get started.
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+      - list:
+        - listitem:
+          - text: "Pattern: empty state,"
+          - code: "--space-7"
+          - text: from the top; secondary as link "Back to menu". No "Choose pickup time" and no sticky bar.
+    - article "P3-4 Item unavailable":
+      - heading "P3-4 Item unavailable" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Unavailable Regular, Oat milk Oat milk isn't available right now. $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem:
+          - text: Item row
+          - code: unavailable
+          - text: ": tag after the name; the option at fault named on its own line ("
+          - code: "--type-body-size"
+          - text: ","
+          - code: "--color-text"
+          - text: ).
+        - listitem: "\"Change\" opens P2 with the unavailable option cleared. Primary blocked with its reason until every affected item is removed or changed."
+        - listitem: "Announce (polite): \"Latte in your cart is unavailable.\" Updates live."
+    - article "P3-5 Item available again":
+      - heading "P3-5 Item available again" [level=3]
+      - paragraph:
+        - text: Looks exactly like
+        - link "P3-1":
+          - /url: "#f-p3-1"
+        - text: . When Oat milk is made available again (B9), the "Unavailable" tag, the option line and the blocked reason go, and "Choose pickup time" becomes usable in place.
+      - paragraph: No announcement (patterns.md §15).
+    - article "P3-7 Back, connection dropped, not charged":
+      - heading "P3-7 Back, connection dropped, not charged" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: We couldn't send your order because the connection dropped. You haven't been charged. Your cart is saved. Please try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "Component: Warning banner at the top (not error: nothing was charged). Focus moves to it ("
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region (components.md §9, focused, 0.6.2).
+        - listitem: "\"Choose pickup time\" keeps their time; P5 then pays with a new key."
+    - article "P3-8 Back, R1 closed":
+      - heading "P3-8 Back, R1 closed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - status:
+        - paragraph: We're closed. Ordering ahead opens at 7:30 AM.
+      - paragraph: We're closed. Ordering ahead opens at 7:30 AM. You haven't been charged. Your cart is saved.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: Page-level Closed banner (P0-1) plus the R1 Warning banner at the top of the content. Focus to the warning banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: "): refused before payment; focus reads it; not sent to a live region."
+        - listitem: The cart stays usable; paying stays blocked on P5 (P5-8) until opening.
+    - article "P3-9 Back, R2 paused":
+      - heading "P3-9 Back, R2 paused" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - status:
+        - paragraph: Ordering ahead is paused right now. Your cart is saved. Please try again in a few minutes.
+      - paragraph: Ordering ahead is paused right now. You haven't been charged. Your cart is saved. Please try again in a few minutes.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: Paused banner (P0-2) plus the R2 Warning banner. Focus to the warning banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region.
+        - listitem: "\"Choose pickup time\" still works here; paying stays blocked on P5 (P5-9) until P0-3."
+        - listitem: The two messages repeat some words; both are locked copy (contract R2 and S5) and the flow asks for both, so both show.
+    - article "P3-10 Back, R3 unavailable (two affected items)":
+      - heading "P3-10 Back, R3 unavailable (two affected items)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, Oat milk isn't available anymore. You haven't been charged. Remove it or change it, then try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Unavailable Regular, Oat milk Oat milk isn't available right now. $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant Unavailable $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem: The banner names the first affected item (here an option, so the option wording); every affected item is tagged (CI-16).
+        - listitem: "For a whole menu item the banner reads \"Sorry, {menu item} isn't available anymore. You haven't been charged. Remove it or change it, then try again.\""
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region. Primary blocked with its reason.
+    - article "P3-11 Back, cart doesn't match the menu (2026-12-07c)":
+      - heading "P3-11 Back, cart doesn't match the menu (2026-12-07c)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, something in your cart doesn't match our menu anymore. You haven't been charged. Remove it or change it, then try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 1 x Latte Unavailable Large, Oat milk, Vanilla syrup $4.80
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Banana bread Unavailable $3.00
+          - button "Remove Banana bread": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $11.00
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem:
+          - text: "When: the server refused the checkout as"
+          - code: invalid
+          - text: (from Paying or Checking payment) and the phone's menu check (the same check as P3-4) marks at least one cart item. Same parts as
+          - link "P3-10":
+            - /url: "#f-p3-10"
+          - text: ": Warning banner at the top ("
+          - code: refusal.invalid
+          - text: ), affected rows tagged "Unavailable", primary blocked with
+          - code: blocked.basket_unavailable
+          - text: . No new component.
+        - listitem: "Sample, two kinds of mismatch: \"Vanilla syrup\" is no longer on the menu, so the Latte row gets the tag only (no \"{option} isn't available right now.\" line: that line is only for an option still on the menu and marked unavailable, P3-4). Banana bread is no longer on the menu at all, so its row offers only \"Remove\". The croissant matches and is unmarked."
+        - listitem: "\"Change\" opens P2 edit mode with the item's choices where they still exist and defaults elsewhere."
+        - listitem: The banner never names an item (the copy deck says a gone item may have no name the phone can trust); the tags show which items.
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); the focus reads it (urgent, flow §5.4.2); not sent to a live region. The next "Pay and place order" uses a new key.
+    - article "P3-11a Back, refused as not valid, cause not found (2026-12-07c)":
+      - heading "P3-11a Back, refused as not valid, cause not found (2026-12-07c)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, we couldn't place your order. You haven't been charged. Your cart is saved. Please try again. If it happens again, talk to us at the counter.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "When: the server refused the checkout as"
+          - code: invalid
+          - text: ", but the phone's menu check finds nothing to mark (for example the phone's menu is out of date). Warning banner at the top ("
+          - code: refusal.invalid_unknown
+          - text: ); the cart as it was; nothing is marked and "Choose pickup time" works as usual, so the customer can try again.
+        - listitem:
+          - text: "Empty cart variant: if the cart is empty, the same banner sits above the"
+          - link "P3-3":
+            - /url: "#f-p3-3"
+          - text: empty state ("Your cart is empty." and "Back to menu"), with no sticky bar.
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); the focus reads it (urgent, flow §5.4.2); not sent to a live region. The next "Pay and place order" uses a new key.
+    - article "P3-12 Waiting for the menu (2026-12-09a)":
+      - heading "P3-12 Waiting for the menu (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - paragraph: Loading your cart…
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: the cart is opened with saved lines and the phone has not had its first snapshot (menu) yet. Same pattern as"
+          - link "P1-1":
+            - /url: p1-menu.html#f-p1-1
+          - text: (Loading indicator, block, shown only after
+          - code: "--loading-show-delay"
+          - text: ); heading stays visible. No new component.
+        - listitem: No lines, no prices, no total (the saved lines hold no names or prices; F7). Never "Your cart is empty."
+        - listitem:
+          - text: "\"Choose pickup time\" is visible but blocked ("
+          - code: aria-disabled
+          - text: ), with
+          - code: blocked.basket_loading
+          - text: next to it as its description (same pattern as
+          - link "P3-10":
+            - /url: "#f-p3-10"
+          - text: ). The reason goes when the menu arrives.
+        - listitem:
+          - text: "Focus: starts on the \"Your cart\" heading ("
+          - code: tabindex="-1"
+          - text: ") and does not move. Announce: nothing. Back works throughout."
+        - listitem:
+          - text: "Next: the first snapshot shows"
+          - link "P3-1":
+            - /url: "#f-p3-1"
+          - text: (or
+          - link "P3-4":
+            - /url: "#f-p3-4"
+          - text: ) under the heading; that arrival is not announced and does not move focus.
+    - article "P3-12a Waiting for the menu, offline (2026-12-09a)":
+      - heading "P3-12a Waiting for the menu, offline (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - status:
+        - paragraph: Can't load your cart. You're offline.
+        - button "Try again"
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: as"
+          - link "P3-12":
+            - /url: "#f-p3-12"
+          - text: ", and the phone has no connection. The Offline banner replaces \"Loading your cart…\" (not stacked), as"
+          - link "P1-7":
+            - /url: p1-menu.html#f-p1-7
+          - text: ; secondary "Try again" (
+          - code: common.try_again
+          - text: ). Retries automatically too.
+        - listitem: No P0-4 banner and no "Last updated" (nothing has loaded). Still no lines, prices or total. "Choose pickup time" stays blocked with the same reason.
+        - listitem:
+          - text: "Announce (polite, once): \"Can't load your cart. You're offline.\" when it replaces the loading message ("
+          - code: role="status"
+          - text: "). A retry that fails again keeps this message and is not announced again. Focus: stays on the \"Your cart\" heading."
+        - listitem:
+          - text: "Next: when the connection returns, \"Reconnecting…\" (P0-5) may show, then"
+          - link "P3-1":
+            - /url: "#f-p3-1"
+          - text: (or
+          - link "P3-4":
+            - /url: "#f-p3-4"
+          - text: ). While a retry runs, P0-5 may show.
+    - article "P3-12b Waiting for the menu, server not answering (2026-12-09a)":
+      - heading "P3-12b Waiting for the menu, server not answering (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - status:
+        - paragraph: Can't load your cart right now. We'll keep trying.
+        - button "Try again"
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: as"
+          - link "P3-12":
+            - /url: "#f-p3-12"
+          - text: ", and the phone has a connection but the server errors or times out. Same layout as"
+          - link "P3-12a":
+            - /url: "#f-p3-12a"
+          - text: with this message (Offline banner as
+          - link "P1-8":
+            - /url: p1-menu.html#f-p1-8
+          - text: ); secondary "Try again". Retries automatically.
+        - listitem: Announce (polite, once) and focus stay on the heading, as P3-12a. No P0-4 banner, no "Last updated".
+```
+
+```
+Error: f-p3-12a: aria-disabled
+
+expect(locator).toHaveAttribute(expected) failed
+
+Locator: locator('#f-p3-12a').getByRole('button', { name: 'Choose pickup time' })
+Expected: "true"
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - f-p3-12a: aria-disabled locator('#f-p3-12a').getByRole('button', { name: 'Choose pickup time' }) with timeout 10000ms
+  - waiting for locator('#f-p3-12a').getByRole('button', { name: 'Choose pickup time' })
+
+```
+
+```yaml
+- banner:
+  - paragraph:
+    - link "All order-ahead phone screens":
+      - /url: index.html
+  - heading "P3 Your cart" [level=1]
+  - term: Feature
+  - definition: order-ahead-phone
+  - term: Screen
+  - definition:
+    - text: P3 Your cart (the checkout state before paying), including the landing states after a refusal before payment (R1 to R3, and
+    - code: invalid
+    - text: ": P3-11, P3-11a) and a dropped connection. Browser page title in every state, including empty: \"Your cart · Kirk's Cafe\" (flow §5.5)."
+  - term: Built from
+  - definition:
+    - code: docs/ux/order-ahead-phone/flow.md
+    - text: (revision 2026-12-09a; P3-11 and P3-11a are the 07c additions; P3-12, P3-12a and P3-12b are the 09a additions) §4.4, F1, copy deck §5.1 and §5.2, §5.4.2, §6 item 6; contract rev 5; spec
+    - code: features/order-ahead-phone.md
+    - text: "\"P3\"; patterns.md §10"
+  - term: Design system
+  - definition:
+    - text: 0.3.1 (2026-12-04); the 2026-12-07c frames were checked against 0.6.0 (2026-12-07) and use only existing parts (Warning banner, item-row
+    - code: unavailable
+    - text: tag, blocked primary). The 2026-12-09a frames (P3-12, P3-12a, P3-12b) were checked against 0.6.9 and reuse the loading block, the Offline banner with "Try again" and the blocked primary with its reason; no new style.
+  - term: Banner announcements
+  - definition: Banner announcements follow design system 0.6.2 (components.md §9)
+  - term: Frames
+  - definition: 390 × 844 px phone.
+  - term: Assumptions
+  - definition:
+    - text: "Sample cart: 2 x Latte (Regular, Oat milk) $7.60 and 1 x Almond croissant $3.20, total $10.80. Options are listed under the item in caption size. \"Change\" only navigates (to P2 edit, every one with a real"
+    - code: href
+    - text: ), so it uses the quiet button "as link"; "Remove" changes the cart, so it is a
+    - code: <button>
+    - text: ". Back action: \"Back\" ("
+    - code: common.back
+    - text: ), accessible name "Back to menu". Times are 12-hour
+    - code: en-US
+    - text: with a narrow no-break space (U+202F) before AM/PM so it never wraps alone.
+  - term: Proposed additions
+  - definition: None.
+- main:
+  - region "States":
+    - heading "States" [level=2]
+    - article "P3-1 P3-6 Has items · Back after payment failed":
+      - heading "P3-1 P3-6 Has items · Back after payment failed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "Components: item rows with actions area (quiet \"Change\", \"Remove\","
+          - code: "--space-target-gap"
+          - text: apart); total; primary "Choose pickup time" in the sticky bar. No stepper in the cart.
+        - listitem:
+          - text: "\"Choose pickup time\" is a primary"
+          - code: <button>
+          - text: that moves to P4 (step-forward primaries stay buttons, Design Systems decision 2, 0.3.0).
+        - listitem: "P3-6: after \"Back to cart\" on P5-12 the cart looks exactly like this, and the chosen pickup time is kept for P4."
+    - article "P3-2 Item removed":
+      - heading "P3-2 Item removed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - paragraph: Almond croissant removed from your cart.
+      - button "Choose pickup time"
+      - list:
+        - listitem: The row goes and the total updates. No banner.
+        - listitem: "Announce (polite): \"Almond croissant removed from your cart.\""
+        - listitem: "Focus: the next row's \"Change\", or the heading when it was the last row in the list."
+    - article "P3-3 Empty (first use or cleared)":
+      - heading "P3-3 Empty (first use or cleared)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - paragraph: Your cart is empty.
+      - paragraph: Add something from the menu to get started.
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+      - list:
+        - listitem:
+          - text: "Pattern: empty state,"
+          - code: "--space-7"
+          - text: from the top; secondary as link "Back to menu". No "Choose pickup time" and no sticky bar.
+    - article "P3-4 Item unavailable":
+      - heading "P3-4 Item unavailable" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Unavailable Regular, Oat milk Oat milk isn't available right now. $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem:
+          - text: Item row
+          - code: unavailable
+          - text: ": tag after the name; the option at fault named on its own line ("
+          - code: "--type-body-size"
+          - text: ","
+          - code: "--color-text"
+          - text: ).
+        - listitem: "\"Change\" opens P2 with the unavailable option cleared. Primary blocked with its reason until every affected item is removed or changed."
+        - listitem: "Announce (polite): \"Latte in your cart is unavailable.\" Updates live."
+    - article "P3-5 Item available again":
+      - heading "P3-5 Item available again" [level=3]
+      - paragraph:
+        - text: Looks exactly like
+        - link "P3-1":
+          - /url: "#f-p3-1"
+        - text: . When Oat milk is made available again (B9), the "Unavailable" tag, the option line and the blocked reason go, and "Choose pickup time" becomes usable in place.
+      - paragraph: No announcement (patterns.md §15).
+    - article "P3-7 Back, connection dropped, not charged":
+      - heading "P3-7 Back, connection dropped, not charged" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: We couldn't send your order because the connection dropped. You haven't been charged. Your cart is saved. Please try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "Component: Warning banner at the top (not error: nothing was charged). Focus moves to it ("
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region (components.md §9, focused, 0.6.2).
+        - listitem: "\"Choose pickup time\" keeps their time; P5 then pays with a new key."
+    - article "P3-8 Back, R1 closed":
+      - heading "P3-8 Back, R1 closed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - status:
+        - paragraph: We're closed. Ordering ahead opens at 7:30 AM.
+      - paragraph: We're closed. Ordering ahead opens at 7:30 AM. You haven't been charged. Your cart is saved.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: Page-level Closed banner (P0-1) plus the R1 Warning banner at the top of the content. Focus to the warning banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: "): refused before payment; focus reads it; not sent to a live region."
+        - listitem: The cart stays usable; paying stays blocked on P5 (P5-8) until opening.
+    - article "P3-9 Back, R2 paused":
+      - heading "P3-9 Back, R2 paused" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - status:
+        - paragraph: Ordering ahead is paused right now. Your cart is saved. Please try again in a few minutes.
+      - paragraph: Ordering ahead is paused right now. You haven't been charged. Your cart is saved. Please try again in a few minutes.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: Paused banner (P0-2) plus the R2 Warning banner. Focus to the warning banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region.
+        - listitem: "\"Choose pickup time\" still works here; paying stays blocked on P5 (P5-9) until P0-3."
+        - listitem: The two messages repeat some words; both are locked copy (contract R2 and S5) and the flow asks for both, so both show.
+    - article "P3-10 Back, R3 unavailable (two affected items)":
+      - heading "P3-10 Back, R3 unavailable (two affected items)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, Oat milk isn't available anymore. You haven't been charged. Remove it or change it, then try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Unavailable Regular, Oat milk Oat milk isn't available right now. $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant Unavailable $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem: The banner names the first affected item (here an option, so the option wording); every affected item is tagged (CI-16).
+        - listitem: "For a whole menu item the banner reads \"Sorry, {menu item} isn't available anymore. You haven't been charged. Remove it or change it, then try again.\""
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region. Primary blocked with its reason.
+    - article "P3-11 Back, cart doesn't match the menu (2026-12-07c)":
+      - heading "P3-11 Back, cart doesn't match the menu (2026-12-07c)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, something in your cart doesn't match our menu anymore. You haven't been charged. Remove it or change it, then try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 1 x Latte Unavailable Large, Oat milk, Vanilla syrup $4.80
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Banana bread Unavailable $3.00
+          - button "Remove Banana bread": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $11.00
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem:
+          - text: "When: the server refused the checkout as"
+          - code: invalid
+          - text: (from Paying or Checking payment) and the phone's menu check (the same check as P3-4) marks at least one cart item. Same parts as
+          - link "P3-10":
+            - /url: "#f-p3-10"
+          - text: ": Warning banner at the top ("
+          - code: refusal.invalid
+          - text: ), affected rows tagged "Unavailable", primary blocked with
+          - code: blocked.basket_unavailable
+          - text: . No new component.
+        - listitem: "Sample, two kinds of mismatch: \"Vanilla syrup\" is no longer on the menu, so the Latte row gets the tag only (no \"{option} isn't available right now.\" line: that line is only for an option still on the menu and marked unavailable, P3-4). Banana bread is no longer on the menu at all, so its row offers only \"Remove\". The croissant matches and is unmarked."
+        - listitem: "\"Change\" opens P2 edit mode with the item's choices where they still exist and defaults elsewhere."
+        - listitem: The banner never names an item (the copy deck says a gone item may have no name the phone can trust); the tags show which items.
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); the focus reads it (urgent, flow §5.4.2); not sent to a live region. The next "Pay and place order" uses a new key.
+    - article "P3-11a Back, refused as not valid, cause not found (2026-12-07c)":
+      - heading "P3-11a Back, refused as not valid, cause not found (2026-12-07c)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, we couldn't place your order. You haven't been charged. Your cart is saved. Please try again. If it happens again, talk to us at the counter.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "When: the server refused the checkout as"
+          - code: invalid
+          - text: ", but the phone's menu check finds nothing to mark (for example the phone's menu is out of date). Warning banner at the top ("
+          - code: refusal.invalid_unknown
+          - text: ); the cart as it was; nothing is marked and "Choose pickup time" works as usual, so the customer can try again.
+        - listitem:
+          - text: "Empty cart variant: if the cart is empty, the same banner sits above the"
+          - link "P3-3":
+            - /url: "#f-p3-3"
+          - text: empty state ("Your cart is empty." and "Back to menu"), with no sticky bar.
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); the focus reads it (urgent, flow §5.4.2); not sent to a live region. The next "Pay and place order" uses a new key.
+    - article "P3-12 Waiting for the menu (2026-12-09a)":
+      - heading "P3-12 Waiting for the menu (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - paragraph: Loading your cart…
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: the cart is opened with saved lines and the phone has not had its first snapshot (menu) yet. Same pattern as"
+          - link "P1-1":
+            - /url: p1-menu.html#f-p1-1
+          - text: (Loading indicator, block, shown only after
+          - code: "--loading-show-delay"
+          - text: ); heading stays visible. No new component.
+        - listitem: No lines, no prices, no total (the saved lines hold no names or prices; F7). Never "Your cart is empty."
+        - listitem:
+          - text: "\"Choose pickup time\" is visible but blocked ("
+          - code: aria-disabled
+          - text: ), with
+          - code: blocked.basket_loading
+          - text: next to it as its description (same pattern as
+          - link "P3-10":
+            - /url: "#f-p3-10"
+          - text: ). The reason goes when the menu arrives.
+        - listitem:
+          - text: "Focus: starts on the \"Your cart\" heading ("
+          - code: tabindex="-1"
+          - text: ") and does not move. Announce: nothing. Back works throughout."
+        - listitem:
+          - text: "Next: the first snapshot shows"
+          - link "P3-1":
+            - /url: "#f-p3-1"
+          - text: (or
+          - link "P3-4":
+            - /url: "#f-p3-4"
+          - text: ) under the heading; that arrival is not announced and does not move focus.
+    - article "P3-12a Waiting for the menu, offline (2026-12-09a)":
+      - heading "P3-12a Waiting for the menu, offline (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - status:
+        - paragraph: Can't load your cart. You're offline.
+        - button "Try again"
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: as"
+          - link "P3-12":
+            - /url: "#f-p3-12"
+          - text: ", and the phone has no connection. The Offline banner replaces \"Loading your cart…\" (not stacked), as"
+          - link "P1-7":
+            - /url: p1-menu.html#f-p1-7
+          - text: ; secondary "Try again" (
+          - code: common.try_again
+          - text: ). Retries automatically too.
+        - listitem: No P0-4 banner and no "Last updated" (nothing has loaded). Still no lines, prices or total. "Choose pickup time" stays blocked with the same reason.
+        - listitem:
+          - text: "Announce (polite, once): \"Can't load your cart. You're offline.\" when it replaces the loading message ("
+          - code: role="status"
+          - text: "). A retry that fails again keeps this message and is not announced again. Focus: stays on the \"Your cart\" heading."
+        - listitem:
+          - text: "Next: when the connection returns, \"Reconnecting…\" (P0-5) may show, then"
+          - link "P3-1":
+            - /url: "#f-p3-1"
+          - text: (or
+          - link "P3-4":
+            - /url: "#f-p3-4"
+          - text: ). While a retry runs, P0-5 may show.
+    - article "P3-12b Waiting for the menu, server not answering (2026-12-09a)":
+      - heading "P3-12b Waiting for the menu, server not answering (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - status:
+        - paragraph: Can't load your cart right now. We'll keep trying.
+        - button "Try again"
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: as"
+          - link "P3-12":
+            - /url: "#f-p3-12"
+          - text: ", and the phone has a connection but the server errors or times out. Same layout as"
+          - link "P3-12a":
+            - /url: "#f-p3-12a"
+          - text: with this message (Offline banner as
+          - link "P1-8":
+            - /url: p1-menu.html#f-p1-8
+          - text: ); secondary "Try again". Retries automatically.
+        - listitem: Announce (polite, once) and focus stay on the heading, as P3-12a. No P0-4 banner, no "Last updated".
+```
+
+```
+Error: f-p3-12a: described by the reason
+
+expect(locator).toHaveAccessibleDescription(expected) failed
+
+Locator: locator('#f-p3-12a').getByRole('button', { name: 'Choose pickup time' })
+Expected: "You can choose a pickup time once your cart has loaded."
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - f-p3-12a: described by the reason locator('#f-p3-12a').getByRole('button', { name: 'Choose pickup time' }) with timeout 10000ms
+  - waiting for locator('#f-p3-12a').getByRole('button', { name: 'Choose pickup time' })
+
+```
+
+```yaml
+- banner:
+  - paragraph:
+    - link "All order-ahead phone screens":
+      - /url: index.html
+  - heading "P3 Your cart" [level=1]
+  - term: Feature
+  - definition: order-ahead-phone
+  - term: Screen
+  - definition:
+    - text: P3 Your cart (the checkout state before paying), including the landing states after a refusal before payment (R1 to R3, and
+    - code: invalid
+    - text: ": P3-11, P3-11a) and a dropped connection. Browser page title in every state, including empty: \"Your cart · Kirk's Cafe\" (flow §5.5)."
+  - term: Built from
+  - definition:
+    - code: docs/ux/order-ahead-phone/flow.md
+    - text: (revision 2026-12-09a; P3-11 and P3-11a are the 07c additions; P3-12, P3-12a and P3-12b are the 09a additions) §4.4, F1, copy deck §5.1 and §5.2, §5.4.2, §6 item 6; contract rev 5; spec
+    - code: features/order-ahead-phone.md
+    - text: "\"P3\"; patterns.md §10"
+  - term: Design system
+  - definition:
+    - text: 0.3.1 (2026-12-04); the 2026-12-07c frames were checked against 0.6.0 (2026-12-07) and use only existing parts (Warning banner, item-row
+    - code: unavailable
+    - text: tag, blocked primary). The 2026-12-09a frames (P3-12, P3-12a, P3-12b) were checked against 0.6.9 and reuse the loading block, the Offline banner with "Try again" and the blocked primary with its reason; no new style.
+  - term: Banner announcements
+  - definition: Banner announcements follow design system 0.6.2 (components.md §9)
+  - term: Frames
+  - definition: 390 × 844 px phone.
+  - term: Assumptions
+  - definition:
+    - text: "Sample cart: 2 x Latte (Regular, Oat milk) $7.60 and 1 x Almond croissant $3.20, total $10.80. Options are listed under the item in caption size. \"Change\" only navigates (to P2 edit, every one with a real"
+    - code: href
+    - text: ), so it uses the quiet button "as link"; "Remove" changes the cart, so it is a
+    - code: <button>
+    - text: ". Back action: \"Back\" ("
+    - code: common.back
+    - text: ), accessible name "Back to menu". Times are 12-hour
+    - code: en-US
+    - text: with a narrow no-break space (U+202F) before AM/PM so it never wraps alone.
+  - term: Proposed additions
+  - definition: None.
+- main:
+  - region "States":
+    - heading "States" [level=2]
+    - article "P3-1 P3-6 Has items · Back after payment failed":
+      - heading "P3-1 P3-6 Has items · Back after payment failed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "Components: item rows with actions area (quiet \"Change\", \"Remove\","
+          - code: "--space-target-gap"
+          - text: apart); total; primary "Choose pickup time" in the sticky bar. No stepper in the cart.
+        - listitem:
+          - text: "\"Choose pickup time\" is a primary"
+          - code: <button>
+          - text: that moves to P4 (step-forward primaries stay buttons, Design Systems decision 2, 0.3.0).
+        - listitem: "P3-6: after \"Back to cart\" on P5-12 the cart looks exactly like this, and the chosen pickup time is kept for P4."
+    - article "P3-2 Item removed":
+      - heading "P3-2 Item removed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - paragraph: Almond croissant removed from your cart.
+      - button "Choose pickup time"
+      - list:
+        - listitem: The row goes and the total updates. No banner.
+        - listitem: "Announce (polite): \"Almond croissant removed from your cart.\""
+        - listitem: "Focus: the next row's \"Change\", or the heading when it was the last row in the list."
+    - article "P3-3 Empty (first use or cleared)":
+      - heading "P3-3 Empty (first use or cleared)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - paragraph: Your cart is empty.
+      - paragraph: Add something from the menu to get started.
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+      - list:
+        - listitem:
+          - text: "Pattern: empty state,"
+          - code: "--space-7"
+          - text: from the top; secondary as link "Back to menu". No "Choose pickup time" and no sticky bar.
+    - article "P3-4 Item unavailable":
+      - heading "P3-4 Item unavailable" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Unavailable Regular, Oat milk Oat milk isn't available right now. $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem:
+          - text: Item row
+          - code: unavailable
+          - text: ": tag after the name; the option at fault named on its own line ("
+          - code: "--type-body-size"
+          - text: ","
+          - code: "--color-text"
+          - text: ).
+        - listitem: "\"Change\" opens P2 with the unavailable option cleared. Primary blocked with its reason until every affected item is removed or changed."
+        - listitem: "Announce (polite): \"Latte in your cart is unavailable.\" Updates live."
+    - article "P3-5 Item available again":
+      - heading "P3-5 Item available again" [level=3]
+      - paragraph:
+        - text: Looks exactly like
+        - link "P3-1":
+          - /url: "#f-p3-1"
+        - text: . When Oat milk is made available again (B9), the "Unavailable" tag, the option line and the blocked reason go, and "Choose pickup time" becomes usable in place.
+      - paragraph: No announcement (patterns.md §15).
+    - article "P3-7 Back, connection dropped, not charged":
+      - heading "P3-7 Back, connection dropped, not charged" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: We couldn't send your order because the connection dropped. You haven't been charged. Your cart is saved. Please try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "Component: Warning banner at the top (not error: nothing was charged). Focus moves to it ("
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region (components.md §9, focused, 0.6.2).
+        - listitem: "\"Choose pickup time\" keeps their time; P5 then pays with a new key."
+    - article "P3-8 Back, R1 closed":
+      - heading "P3-8 Back, R1 closed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - status:
+        - paragraph: We're closed. Ordering ahead opens at 7:30 AM.
+      - paragraph: We're closed. Ordering ahead opens at 7:30 AM. You haven't been charged. Your cart is saved.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: Page-level Closed banner (P0-1) plus the R1 Warning banner at the top of the content. Focus to the warning banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: "): refused before payment; focus reads it; not sent to a live region."
+        - listitem: The cart stays usable; paying stays blocked on P5 (P5-8) until opening.
+    - article "P3-9 Back, R2 paused":
+      - heading "P3-9 Back, R2 paused" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - status:
+        - paragraph: Ordering ahead is paused right now. Your cart is saved. Please try again in a few minutes.
+      - paragraph: Ordering ahead is paused right now. You haven't been charged. Your cart is saved. Please try again in a few minutes.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: Paused banner (P0-2) plus the R2 Warning banner. Focus to the warning banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region.
+        - listitem: "\"Choose pickup time\" still works here; paying stays blocked on P5 (P5-9) until P0-3."
+        - listitem: The two messages repeat some words; both are locked copy (contract R2 and S5) and the flow asks for both, so both show.
+    - article "P3-10 Back, R3 unavailable (two affected items)":
+      - heading "P3-10 Back, R3 unavailable (two affected items)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, Oat milk isn't available anymore. You haven't been charged. Remove it or change it, then try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Unavailable Regular, Oat milk Oat milk isn't available right now. $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant Unavailable $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem: The banner names the first affected item (here an option, so the option wording); every affected item is tagged (CI-16).
+        - listitem: "For a whole menu item the banner reads \"Sorry, {menu item} isn't available anymore. You haven't been charged. Remove it or change it, then try again.\""
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region. Primary blocked with its reason.
+    - article "P3-11 Back, cart doesn't match the menu (2026-12-07c)":
+      - heading "P3-11 Back, cart doesn't match the menu (2026-12-07c)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, something in your cart doesn't match our menu anymore. You haven't been charged. Remove it or change it, then try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 1 x Latte Unavailable Large, Oat milk, Vanilla syrup $4.80
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Banana bread Unavailable $3.00
+          - button "Remove Banana bread": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $11.00
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem:
+          - text: "When: the server refused the checkout as"
+          - code: invalid
+          - text: (from Paying or Checking payment) and the phone's menu check (the same check as P3-4) marks at least one cart item. Same parts as
+          - link "P3-10":
+            - /url: "#f-p3-10"
+          - text: ": Warning banner at the top ("
+          - code: refusal.invalid
+          - text: ), affected rows tagged "Unavailable", primary blocked with
+          - code: blocked.basket_unavailable
+          - text: . No new component.
+        - listitem: "Sample, two kinds of mismatch: \"Vanilla syrup\" is no longer on the menu, so the Latte row gets the tag only (no \"{option} isn't available right now.\" line: that line is only for an option still on the menu and marked unavailable, P3-4). Banana bread is no longer on the menu at all, so its row offers only \"Remove\". The croissant matches and is unmarked."
+        - listitem: "\"Change\" opens P2 edit mode with the item's choices where they still exist and defaults elsewhere."
+        - listitem: The banner never names an item (the copy deck says a gone item may have no name the phone can trust); the tags show which items.
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); the focus reads it (urgent, flow §5.4.2); not sent to a live region. The next "Pay and place order" uses a new key.
+    - article "P3-11a Back, refused as not valid, cause not found (2026-12-07c)":
+      - heading "P3-11a Back, refused as not valid, cause not found (2026-12-07c)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, we couldn't place your order. You haven't been charged. Your cart is saved. Please try again. If it happens again, talk to us at the counter.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "When: the server refused the checkout as"
+          - code: invalid
+          - text: ", but the phone's menu check finds nothing to mark (for example the phone's menu is out of date). Warning banner at the top ("
+          - code: refusal.invalid_unknown
+          - text: ); the cart as it was; nothing is marked and "Choose pickup time" works as usual, so the customer can try again.
+        - listitem:
+          - text: "Empty cart variant: if the cart is empty, the same banner sits above the"
+          - link "P3-3":
+            - /url: "#f-p3-3"
+          - text: empty state ("Your cart is empty." and "Back to menu"), with no sticky bar.
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); the focus reads it (urgent, flow §5.4.2); not sent to a live region. The next "Pay and place order" uses a new key.
+    - article "P3-12 Waiting for the menu (2026-12-09a)":
+      - heading "P3-12 Waiting for the menu (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - paragraph: Loading your cart…
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: the cart is opened with saved lines and the phone has not had its first snapshot (menu) yet. Same pattern as"
+          - link "P1-1":
+            - /url: p1-menu.html#f-p1-1
+          - text: (Loading indicator, block, shown only after
+          - code: "--loading-show-delay"
+          - text: ); heading stays visible. No new component.
+        - listitem: No lines, no prices, no total (the saved lines hold no names or prices; F7). Never "Your cart is empty."
+        - listitem:
+          - text: "\"Choose pickup time\" is visible but blocked ("
+          - code: aria-disabled
+          - text: ), with
+          - code: blocked.basket_loading
+          - text: next to it as its description (same pattern as
+          - link "P3-10":
+            - /url: "#f-p3-10"
+          - text: ). The reason goes when the menu arrives.
+        - listitem:
+          - text: "Focus: starts on the \"Your cart\" heading ("
+          - code: tabindex="-1"
+          - text: ") and does not move. Announce: nothing. Back works throughout."
+        - listitem:
+          - text: "Next: the first snapshot shows"
+          - link "P3-1":
+            - /url: "#f-p3-1"
+          - text: (or
+          - link "P3-4":
+            - /url: "#f-p3-4"
+          - text: ) under the heading; that arrival is not announced and does not move focus.
+    - article "P3-12a Waiting for the menu, offline (2026-12-09a)":
+      - heading "P3-12a Waiting for the menu, offline (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - status:
+        - paragraph: Can't load your cart. You're offline.
+        - button "Try again"
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: as"
+          - link "P3-12":
+            - /url: "#f-p3-12"
+          - text: ", and the phone has no connection. The Offline banner replaces \"Loading your cart…\" (not stacked), as"
+          - link "P1-7":
+            - /url: p1-menu.html#f-p1-7
+          - text: ; secondary "Try again" (
+          - code: common.try_again
+          - text: ). Retries automatically too.
+        - listitem: No P0-4 banner and no "Last updated" (nothing has loaded). Still no lines, prices or total. "Choose pickup time" stays blocked with the same reason.
+        - listitem:
+          - text: "Announce (polite, once): \"Can't load your cart. You're offline.\" when it replaces the loading message ("
+          - code: role="status"
+          - text: "). A retry that fails again keeps this message and is not announced again. Focus: stays on the \"Your cart\" heading."
+        - listitem:
+          - text: "Next: when the connection returns, \"Reconnecting…\" (P0-5) may show, then"
+          - link "P3-1":
+            - /url: "#f-p3-1"
+          - text: (or
+          - link "P3-4":
+            - /url: "#f-p3-4"
+          - text: ). While a retry runs, P0-5 may show.
+    - article "P3-12b Waiting for the menu, server not answering (2026-12-09a)":
+      - heading "P3-12b Waiting for the menu, server not answering (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - status:
+        - paragraph: Can't load your cart right now. We'll keep trying.
+        - button "Try again"
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: as"
+          - link "P3-12":
+            - /url: "#f-p3-12"
+          - text: ", and the phone has a connection but the server errors or times out. Same layout as"
+          - link "P3-12a":
+            - /url: "#f-p3-12a"
+          - text: with this message (Offline banner as
+          - link "P1-8":
+            - /url: p1-menu.html#f-p1-8
+          - text: ); secondary "Try again". Retries automatically.
+        - listitem: Announce (polite, once) and focus stay on the heading, as P3-12a. No P0-4 banner, no "Last updated".
+```
+
+```
+Error: f-p3-12b: aria-disabled
+
+expect(locator).toHaveAttribute(expected) failed
+
+Locator: locator('#f-p3-12b').getByRole('button', { name: 'Choose pickup time' })
+Expected: "true"
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - f-p3-12b: aria-disabled locator('#f-p3-12b').getByRole('button', { name: 'Choose pickup time' }) with timeout 10000ms
+  - waiting for locator('#f-p3-12b').getByRole('button', { name: 'Choose pickup time' })
+
+```
+
+```yaml
+- banner:
+  - paragraph:
+    - link "All order-ahead phone screens":
+      - /url: index.html
+  - heading "P3 Your cart" [level=1]
+  - term: Feature
+  - definition: order-ahead-phone
+  - term: Screen
+  - definition:
+    - text: P3 Your cart (the checkout state before paying), including the landing states after a refusal before payment (R1 to R3, and
+    - code: invalid
+    - text: ": P3-11, P3-11a) and a dropped connection. Browser page title in every state, including empty: \"Your cart · Kirk's Cafe\" (flow §5.5)."
+  - term: Built from
+  - definition:
+    - code: docs/ux/order-ahead-phone/flow.md
+    - text: (revision 2026-12-09a; P3-11 and P3-11a are the 07c additions; P3-12, P3-12a and P3-12b are the 09a additions) §4.4, F1, copy deck §5.1 and §5.2, §5.4.2, §6 item 6; contract rev 5; spec
+    - code: features/order-ahead-phone.md
+    - text: "\"P3\"; patterns.md §10"
+  - term: Design system
+  - definition:
+    - text: 0.3.1 (2026-12-04); the 2026-12-07c frames were checked against 0.6.0 (2026-12-07) and use only existing parts (Warning banner, item-row
+    - code: unavailable
+    - text: tag, blocked primary). The 2026-12-09a frames (P3-12, P3-12a, P3-12b) were checked against 0.6.9 and reuse the loading block, the Offline banner with "Try again" and the blocked primary with its reason; no new style.
+  - term: Banner announcements
+  - definition: Banner announcements follow design system 0.6.2 (components.md §9)
+  - term: Frames
+  - definition: 390 × 844 px phone.
+  - term: Assumptions
+  - definition:
+    - text: "Sample cart: 2 x Latte (Regular, Oat milk) $7.60 and 1 x Almond croissant $3.20, total $10.80. Options are listed under the item in caption size. \"Change\" only navigates (to P2 edit, every one with a real"
+    - code: href
+    - text: ), so it uses the quiet button "as link"; "Remove" changes the cart, so it is a
+    - code: <button>
+    - text: ". Back action: \"Back\" ("
+    - code: common.back
+    - text: ), accessible name "Back to menu". Times are 12-hour
+    - code: en-US
+    - text: with a narrow no-break space (U+202F) before AM/PM so it never wraps alone.
+  - term: Proposed additions
+  - definition: None.
+- main:
+  - region "States":
+    - heading "States" [level=2]
+    - article "P3-1 P3-6 Has items · Back after payment failed":
+      - heading "P3-1 P3-6 Has items · Back after payment failed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "Components: item rows with actions area (quiet \"Change\", \"Remove\","
+          - code: "--space-target-gap"
+          - text: apart); total; primary "Choose pickup time" in the sticky bar. No stepper in the cart.
+        - listitem:
+          - text: "\"Choose pickup time\" is a primary"
+          - code: <button>
+          - text: that moves to P4 (step-forward primaries stay buttons, Design Systems decision 2, 0.3.0).
+        - listitem: "P3-6: after \"Back to cart\" on P5-12 the cart looks exactly like this, and the chosen pickup time is kept for P4."
+    - article "P3-2 Item removed":
+      - heading "P3-2 Item removed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - paragraph: Almond croissant removed from your cart.
+      - button "Choose pickup time"
+      - list:
+        - listitem: The row goes and the total updates. No banner.
+        - listitem: "Announce (polite): \"Almond croissant removed from your cart.\""
+        - listitem: "Focus: the next row's \"Change\", or the heading when it was the last row in the list."
+    - article "P3-3 Empty (first use or cleared)":
+      - heading "P3-3 Empty (first use or cleared)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - paragraph: Your cart is empty.
+      - paragraph: Add something from the menu to get started.
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+      - list:
+        - listitem:
+          - text: "Pattern: empty state,"
+          - code: "--space-7"
+          - text: from the top; secondary as link "Back to menu". No "Choose pickup time" and no sticky bar.
+    - article "P3-4 Item unavailable":
+      - heading "P3-4 Item unavailable" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Unavailable Regular, Oat milk Oat milk isn't available right now. $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem:
+          - text: Item row
+          - code: unavailable
+          - text: ": tag after the name; the option at fault named on its own line ("
+          - code: "--type-body-size"
+          - text: ","
+          - code: "--color-text"
+          - text: ).
+        - listitem: "\"Change\" opens P2 with the unavailable option cleared. Primary blocked with its reason until every affected item is removed or changed."
+        - listitem: "Announce (polite): \"Latte in your cart is unavailable.\" Updates live."
+    - article "P3-5 Item available again":
+      - heading "P3-5 Item available again" [level=3]
+      - paragraph:
+        - text: Looks exactly like
+        - link "P3-1":
+          - /url: "#f-p3-1"
+        - text: . When Oat milk is made available again (B9), the "Unavailable" tag, the option line and the blocked reason go, and "Choose pickup time" becomes usable in place.
+      - paragraph: No announcement (patterns.md §15).
+    - article "P3-7 Back, connection dropped, not charged":
+      - heading "P3-7 Back, connection dropped, not charged" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: We couldn't send your order because the connection dropped. You haven't been charged. Your cart is saved. Please try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "Component: Warning banner at the top (not error: nothing was charged). Focus moves to it ("
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region (components.md §9, focused, 0.6.2).
+        - listitem: "\"Choose pickup time\" keeps their time; P5 then pays with a new key."
+    - article "P3-8 Back, R1 closed":
+      - heading "P3-8 Back, R1 closed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - status:
+        - paragraph: We're closed. Ordering ahead opens at 7:30 AM.
+      - paragraph: We're closed. Ordering ahead opens at 7:30 AM. You haven't been charged. Your cart is saved.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: Page-level Closed banner (P0-1) plus the R1 Warning banner at the top of the content. Focus to the warning banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: "): refused before payment; focus reads it; not sent to a live region."
+        - listitem: The cart stays usable; paying stays blocked on P5 (P5-8) until opening.
+    - article "P3-9 Back, R2 paused":
+      - heading "P3-9 Back, R2 paused" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - status:
+        - paragraph: Ordering ahead is paused right now. Your cart is saved. Please try again in a few minutes.
+      - paragraph: Ordering ahead is paused right now. You haven't been charged. Your cart is saved. Please try again in a few minutes.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: Paused banner (P0-2) plus the R2 Warning banner. Focus to the warning banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region.
+        - listitem: "\"Choose pickup time\" still works here; paying stays blocked on P5 (P5-9) until P0-3."
+        - listitem: The two messages repeat some words; both are locked copy (contract R2 and S5) and the flow asks for both, so both show.
+    - article "P3-10 Back, R3 unavailable (two affected items)":
+      - heading "P3-10 Back, R3 unavailable (two affected items)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, Oat milk isn't available anymore. You haven't been charged. Remove it or change it, then try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Unavailable Regular, Oat milk Oat milk isn't available right now. $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant Unavailable $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem: The banner names the first affected item (here an option, so the option wording); every affected item is tagged (CI-16).
+        - listitem: "For a whole menu item the banner reads \"Sorry, {menu item} isn't available anymore. You haven't been charged. Remove it or change it, then try again.\""
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region. Primary blocked with its reason.
+    - article "P3-11 Back, cart doesn't match the menu (2026-12-07c)":
+      - heading "P3-11 Back, cart doesn't match the menu (2026-12-07c)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, something in your cart doesn't match our menu anymore. You haven't been charged. Remove it or change it, then try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 1 x Latte Unavailable Large, Oat milk, Vanilla syrup $4.80
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Banana bread Unavailable $3.00
+          - button "Remove Banana bread": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $11.00
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem:
+          - text: "When: the server refused the checkout as"
+          - code: invalid
+          - text: (from Paying or Checking payment) and the phone's menu check (the same check as P3-4) marks at least one cart item. Same parts as
+          - link "P3-10":
+            - /url: "#f-p3-10"
+          - text: ": Warning banner at the top ("
+          - code: refusal.invalid
+          - text: ), affected rows tagged "Unavailable", primary blocked with
+          - code: blocked.basket_unavailable
+          - text: . No new component.
+        - listitem: "Sample, two kinds of mismatch: \"Vanilla syrup\" is no longer on the menu, so the Latte row gets the tag only (no \"{option} isn't available right now.\" line: that line is only for an option still on the menu and marked unavailable, P3-4). Banana bread is no longer on the menu at all, so its row offers only \"Remove\". The croissant matches and is unmarked."
+        - listitem: "\"Change\" opens P2 edit mode with the item's choices where they still exist and defaults elsewhere."
+        - listitem: The banner never names an item (the copy deck says a gone item may have no name the phone can trust); the tags show which items.
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); the focus reads it (urgent, flow §5.4.2); not sent to a live region. The next "Pay and place order" uses a new key.
+    - article "P3-11a Back, refused as not valid, cause not found (2026-12-07c)":
+      - heading "P3-11a Back, refused as not valid, cause not found (2026-12-07c)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, we couldn't place your order. You haven't been charged. Your cart is saved. Please try again. If it happens again, talk to us at the counter.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "When: the server refused the checkout as"
+          - code: invalid
+          - text: ", but the phone's menu check finds nothing to mark (for example the phone's menu is out of date). Warning banner at the top ("
+          - code: refusal.invalid_unknown
+          - text: ); the cart as it was; nothing is marked and "Choose pickup time" works as usual, so the customer can try again.
+        - listitem:
+          - text: "Empty cart variant: if the cart is empty, the same banner sits above the"
+          - link "P3-3":
+            - /url: "#f-p3-3"
+          - text: empty state ("Your cart is empty." and "Back to menu"), with no sticky bar.
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); the focus reads it (urgent, flow §5.4.2); not sent to a live region. The next "Pay and place order" uses a new key.
+    - article "P3-12 Waiting for the menu (2026-12-09a)":
+      - heading "P3-12 Waiting for the menu (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - paragraph: Loading your cart…
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: the cart is opened with saved lines and the phone has not had its first snapshot (menu) yet. Same pattern as"
+          - link "P1-1":
+            - /url: p1-menu.html#f-p1-1
+          - text: (Loading indicator, block, shown only after
+          - code: "--loading-show-delay"
+          - text: ); heading stays visible. No new component.
+        - listitem: No lines, no prices, no total (the saved lines hold no names or prices; F7). Never "Your cart is empty."
+        - listitem:
+          - text: "\"Choose pickup time\" is visible but blocked ("
+          - code: aria-disabled
+          - text: ), with
+          - code: blocked.basket_loading
+          - text: next to it as its description (same pattern as
+          - link "P3-10":
+            - /url: "#f-p3-10"
+          - text: ). The reason goes when the menu arrives.
+        - listitem:
+          - text: "Focus: starts on the \"Your cart\" heading ("
+          - code: tabindex="-1"
+          - text: ") and does not move. Announce: nothing. Back works throughout."
+        - listitem:
+          - text: "Next: the first snapshot shows"
+          - link "P3-1":
+            - /url: "#f-p3-1"
+          - text: (or
+          - link "P3-4":
+            - /url: "#f-p3-4"
+          - text: ) under the heading; that arrival is not announced and does not move focus.
+    - article "P3-12a Waiting for the menu, offline (2026-12-09a)":
+      - heading "P3-12a Waiting for the menu, offline (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - status:
+        - paragraph: Can't load your cart. You're offline.
+        - button "Try again"
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: as"
+          - link "P3-12":
+            - /url: "#f-p3-12"
+          - text: ", and the phone has no connection. The Offline banner replaces \"Loading your cart…\" (not stacked), as"
+          - link "P1-7":
+            - /url: p1-menu.html#f-p1-7
+          - text: ; secondary "Try again" (
+          - code: common.try_again
+          - text: ). Retries automatically too.
+        - listitem: No P0-4 banner and no "Last updated" (nothing has loaded). Still no lines, prices or total. "Choose pickup time" stays blocked with the same reason.
+        - listitem:
+          - text: "Announce (polite, once): \"Can't load your cart. You're offline.\" when it replaces the loading message ("
+          - code: role="status"
+          - text: "). A retry that fails again keeps this message and is not announced again. Focus: stays on the \"Your cart\" heading."
+        - listitem:
+          - text: "Next: when the connection returns, \"Reconnecting…\" (P0-5) may show, then"
+          - link "P3-1":
+            - /url: "#f-p3-1"
+          - text: (or
+          - link "P3-4":
+            - /url: "#f-p3-4"
+          - text: ). While a retry runs, P0-5 may show.
+    - article "P3-12b Waiting for the menu, server not answering (2026-12-09a)":
+      - heading "P3-12b Waiting for the menu, server not answering (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - status:
+        - paragraph: Can't load your cart right now. We'll keep trying.
+        - button "Try again"
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: as"
+          - link "P3-12":
+            - /url: "#f-p3-12"
+          - text: ", and the phone has a connection but the server errors or times out. Same layout as"
+          - link "P3-12a":
+            - /url: "#f-p3-12a"
+          - text: with this message (Offline banner as
+          - link "P1-8":
+            - /url: p1-menu.html#f-p1-8
+          - text: ); secondary "Try again". Retries automatically.
+        - listitem: Announce (polite, once) and focus stay on the heading, as P3-12a. No P0-4 banner, no "Last updated".
+```
+
+```
+Test timeout of 60000ms exceeded.
+```
+
+```
+Error: f-p3-12b: described by the reason
+
+expect(locator).toHaveAccessibleDescription(expected) failed
+
+Locator: locator('#f-p3-12b').getByRole('button', { name: 'Choose pickup time' })
+Expected: "You can choose a pickup time once your cart has loaded."
+Error: element(s) not found
+
+Call log:
+  - f-p3-12b: described by the reason locator('#f-p3-12b').getByRole('button', { name: 'Choose pickup time' }) with timeout 10000ms
+  - waiting for locator('#f-p3-12b').getByRole('button', { name: 'Choose pickup time' })
+  - Test ended.
+
+```
+
+```yaml
+- banner:
+  - paragraph:
+    - link "All order-ahead phone screens":
+      - /url: index.html
+  - heading "P3 Your cart" [level=1]
+  - term: Feature
+  - definition: order-ahead-phone
+  - term: Screen
+  - definition:
+    - text: P3 Your cart (the checkout state before paying), including the landing states after a refusal before payment (R1 to R3, and
+    - code: invalid
+    - text: ": P3-11, P3-11a) and a dropped connection. Browser page title in every state, including empty: \"Your cart · Kirk's Cafe\" (flow §5.5)."
+  - term: Built from
+  - definition:
+    - code: docs/ux/order-ahead-phone/flow.md
+    - text: (revision 2026-12-09a; P3-11 and P3-11a are the 07c additions; P3-12, P3-12a and P3-12b are the 09a additions) §4.4, F1, copy deck §5.1 and §5.2, §5.4.2, §6 item 6; contract rev 5; spec
+    - code: features/order-ahead-phone.md
+    - text: "\"P3\"; patterns.md §10"
+  - term: Design system
+  - definition:
+    - text: 0.3.1 (2026-12-04); the 2026-12-07c frames were checked against 0.6.0 (2026-12-07) and use only existing parts (Warning banner, item-row
+    - code: unavailable
+    - text: tag, blocked primary). The 2026-12-09a frames (P3-12, P3-12a, P3-12b) were checked against 0.6.9 and reuse the loading block, the Offline banner with "Try again" and the blocked primary with its reason; no new style.
+  - term: Banner announcements
+  - definition: Banner announcements follow design system 0.6.2 (components.md §9)
+  - term: Frames
+  - definition: 390 × 844 px phone.
+  - term: Assumptions
+  - definition:
+    - text: "Sample cart: 2 x Latte (Regular, Oat milk) $7.60 and 1 x Almond croissant $3.20, total $10.80. Options are listed under the item in caption size. \"Change\" only navigates (to P2 edit, every one with a real"
+    - code: href
+    - text: ), so it uses the quiet button "as link"; "Remove" changes the cart, so it is a
+    - code: <button>
+    - text: ". Back action: \"Back\" ("
+    - code: common.back
+    - text: ), accessible name "Back to menu". Times are 12-hour
+    - code: en-US
+    - text: with a narrow no-break space (U+202F) before AM/PM so it never wraps alone.
+  - term: Proposed additions
+  - definition: None.
+- main:
+  - region "States":
+    - heading "States" [level=2]
+    - article "P3-1 P3-6 Has items · Back after payment failed":
+      - heading "P3-1 P3-6 Has items · Back after payment failed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "Components: item rows with actions area (quiet \"Change\", \"Remove\","
+          - code: "--space-target-gap"
+          - text: apart); total; primary "Choose pickup time" in the sticky bar. No stepper in the cart.
+        - listitem:
+          - text: "\"Choose pickup time\" is a primary"
+          - code: <button>
+          - text: that moves to P4 (step-forward primaries stay buttons, Design Systems decision 2, 0.3.0).
+        - listitem: "P3-6: after \"Back to cart\" on P5-12 the cart looks exactly like this, and the chosen pickup time is kept for P4."
+    - article "P3-2 Item removed":
+      - heading "P3-2 Item removed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - paragraph: Almond croissant removed from your cart.
+      - button "Choose pickup time"
+      - list:
+        - listitem: The row goes and the total updates. No banner.
+        - listitem: "Announce (polite): \"Almond croissant removed from your cart.\""
+        - listitem: "Focus: the next row's \"Change\", or the heading when it was the last row in the list."
+    - article "P3-3 Empty (first use or cleared)":
+      - heading "P3-3 Empty (first use or cleared)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - paragraph: Your cart is empty.
+      - paragraph: Add something from the menu to get started.
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+      - list:
+        - listitem:
+          - text: "Pattern: empty state,"
+          - code: "--space-7"
+          - text: from the top; secondary as link "Back to menu". No "Choose pickup time" and no sticky bar.
+    - article "P3-4 Item unavailable":
+      - heading "P3-4 Item unavailable" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Unavailable Regular, Oat milk Oat milk isn't available right now. $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem:
+          - text: Item row
+          - code: unavailable
+          - text: ": tag after the name; the option at fault named on its own line ("
+          - code: "--type-body-size"
+          - text: ","
+          - code: "--color-text"
+          - text: ).
+        - listitem: "\"Change\" opens P2 with the unavailable option cleared. Primary blocked with its reason until every affected item is removed or changed."
+        - listitem: "Announce (polite): \"Latte in your cart is unavailable.\" Updates live."
+    - article "P3-5 Item available again":
+      - heading "P3-5 Item available again" [level=3]
+      - paragraph:
+        - text: Looks exactly like
+        - link "P3-1":
+          - /url: "#f-p3-1"
+        - text: . When Oat milk is made available again (B9), the "Unavailable" tag, the option line and the blocked reason go, and "Choose pickup time" becomes usable in place.
+      - paragraph: No announcement (patterns.md §15).
+    - article "P3-7 Back, connection dropped, not charged":
+      - heading "P3-7 Back, connection dropped, not charged" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: We couldn't send your order because the connection dropped. You haven't been charged. Your cart is saved. Please try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "Component: Warning banner at the top (not error: nothing was charged). Focus moves to it ("
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region (components.md §9, focused, 0.6.2).
+        - listitem: "\"Choose pickup time\" keeps their time; P5 then pays with a new key."
+    - article "P3-8 Back, R1 closed":
+      - heading "P3-8 Back, R1 closed" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - status:
+        - paragraph: We're closed. Ordering ahead opens at 7:30 AM.
+      - paragraph: We're closed. Ordering ahead opens at 7:30 AM. You haven't been charged. Your cart is saved.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: Page-level Closed banner (P0-1) plus the R1 Warning banner at the top of the content. Focus to the warning banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: "): refused before payment; focus reads it; not sent to a live region."
+        - listitem: The cart stays usable; paying stays blocked on P5 (P5-8) until opening.
+    - article "P3-9 Back, R2 paused":
+      - heading "P3-9 Back, R2 paused" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - status:
+        - paragraph: Ordering ahead is paused right now. Your cart is saved. Please try again in a few minutes.
+      - paragraph: Ordering ahead is paused right now. You haven't been charged. Your cart is saved. Please try again in a few minutes.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+      - paragraph: Total $7.60
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: Paused banner (P0-2) plus the R2 Warning banner. Focus to the warning banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region.
+        - listitem: "\"Choose pickup time\" still works here; paying stays blocked on P5 (P5-9) until P0-3."
+        - listitem: The two messages repeat some words; both are locked copy (contract R2 and S5) and the flow asks for both, so both show.
+    - article "P3-10 Back, R3 unavailable (two affected items)":
+      - heading "P3-10 Back, R3 unavailable (two affected items)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, Oat milk isn't available anymore. You haven't been charged. Remove it or change it, then try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Unavailable Regular, Oat milk Oat milk isn't available right now. $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant Unavailable $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem: The banner names the first affected item (here an option, so the option wording); every affected item is tagged (CI-16).
+        - listitem: "For a whole menu item the banner reads \"Sorry, {menu item} isn't available anymore. You haven't been charged. Remove it or change it, then try again.\""
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", no"
+          - code: role
+          - text: ); focus reads it; not sent to a live region. Primary blocked with its reason.
+    - article "P3-11 Back, cart doesn't match the menu (2026-12-07c)":
+      - heading "P3-11 Back, cart doesn't match the menu (2026-12-07c)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, something in your cart doesn't match our menu anymore. You haven't been charged. Remove it or change it, then try again.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 1 x Latte Unavailable Large, Oat milk, Vanilla syrup $4.80
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Banana bread Unavailable $3.00
+          - button "Remove Banana bread": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $11.00
+      - button "Choose pickup time" [disabled]
+      - paragraph: Remove or change the items marked Unavailable to continue.
+      - list:
+        - listitem:
+          - text: "When: the server refused the checkout as"
+          - code: invalid
+          - text: (from Paying or Checking payment) and the phone's menu check (the same check as P3-4) marks at least one cart item. Same parts as
+          - link "P3-10":
+            - /url: "#f-p3-10"
+          - text: ": Warning banner at the top ("
+          - code: refusal.invalid
+          - text: ), affected rows tagged "Unavailable", primary blocked with
+          - code: blocked.basket_unavailable
+          - text: . No new component.
+        - listitem: "Sample, two kinds of mismatch: \"Vanilla syrup\" is no longer on the menu, so the Latte row gets the tag only (no \"{option} isn't available right now.\" line: that line is only for an option still on the menu and marked unavailable, P3-4). Banana bread is no longer on the menu at all, so its row offers only \"Remove\". The croissant matches and is unmarked."
+        - listitem: "\"Change\" opens P2 edit mode with the item's choices where they still exist and defaults elsewhere."
+        - listitem: The banner never names an item (the copy deck says a gone item may have no name the phone can trust); the tags show which items.
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); the focus reads it (urgent, flow §5.4.2); not sent to a live region. The next "Pay and place order" uses a new key.
+    - article "P3-11a Back, refused as not valid, cause not found (2026-12-07c)":
+      - heading "P3-11a Back, refused as not valid, cause not found (2026-12-07c)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - paragraph: Sorry, we couldn't place your order. You haven't been charged. Your cart is saved. Please try again. If it happens again, talk to us at the counter.
+      - heading "Your cart" [level=1]
+      - list:
+        - listitem:
+          - text: 2 x Latte Regular, Oat milk $7.60
+          - link "Change Latte":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Latte": Remove
+        - listitem:
+          - text: 1 x Almond croissant $3.20
+          - link "Change Almond croissant":
+            - /url: p2-item-options.html#f-p2-6
+            - text: Change
+          - button "Remove Almond croissant": Remove
+      - paragraph: Total $10.80
+      - button "Choose pickup time"
+      - list:
+        - listitem:
+          - text: "When: the server refused the checkout as"
+          - code: invalid
+          - text: ", but the phone's menu check finds nothing to mark (for example the phone's menu is out of date). Warning banner at the top ("
+          - code: refusal.invalid_unknown
+          - text: ); the cart as it was; nothing is marked and "Choose pickup time" works as usual, so the customer can try again.
+        - listitem:
+          - text: "Empty cart variant: if the cart is empty, the same banner sits above the"
+          - link "P3-3":
+            - /url: "#f-p3-3"
+          - text: empty state ("Your cart is empty." and "Back to menu"), with no sticky bar.
+        - listitem:
+          - text: Focus to the banner (
+          - code: tabindex="-1"
+          - text: ", focus ring, no"
+          - code: role
+          - text: ); the focus reads it (urgent, flow §5.4.2); not sent to a live region. The next "Pay and place order" uses a new key.
+    - article "P3-12 Waiting for the menu (2026-12-09a)":
+      - heading "P3-12 Waiting for the menu (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - paragraph: Loading your cart…
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: the cart is opened with saved lines and the phone has not had its first snapshot (menu) yet. Same pattern as"
+          - link "P1-1":
+            - /url: p1-menu.html#f-p1-1
+          - text: (Loading indicator, block, shown only after
+          - code: "--loading-show-delay"
+          - text: ); heading stays visible. No new component.
+        - listitem: No lines, no prices, no total (the saved lines hold no names or prices; F7). Never "Your cart is empty."
+        - listitem:
+          - text: "\"Choose pickup time\" is visible but blocked ("
+          - code: aria-disabled
+          - text: ), with
+          - code: blocked.basket_loading
+          - text: next to it as its description (same pattern as
+          - link "P3-10":
+            - /url: "#f-p3-10"
+          - text: ). The reason goes when the menu arrives.
+        - listitem:
+          - text: "Focus: starts on the \"Your cart\" heading ("
+          - code: tabindex="-1"
+          - text: ") and does not move. Announce: nothing. Back works throughout."
+        - listitem:
+          - text: "Next: the first snapshot shows"
+          - link "P3-1":
+            - /url: "#f-p3-1"
+          - text: (or
+          - link "P3-4":
+            - /url: "#f-p3-4"
+          - text: ) under the heading; that arrival is not announced and does not move focus.
+    - article "P3-12a Waiting for the menu, offline (2026-12-09a)":
+      - heading "P3-12a Waiting for the menu, offline (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - status:
+        - paragraph: Can't load your cart. You're offline.
+        - button "Try again"
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: as"
+          - link "P3-12":
+            - /url: "#f-p3-12"
+          - text: ", and the phone has no connection. The Offline banner replaces \"Loading your cart…\" (not stacked), as"
+          - link "P1-7":
+            - /url: p1-menu.html#f-p1-7
+          - text: ; secondary "Try again" (
+          - code: common.try_again
+          - text: ). Retries automatically too.
+        - listitem: No P0-4 banner and no "Last updated" (nothing has loaded). Still no lines, prices or total. "Choose pickup time" stays blocked with the same reason.
+        - listitem:
+          - text: "Announce (polite, once): \"Can't load your cart. You're offline.\" when it replaces the loading message ("
+          - code: role="status"
+          - text: "). A retry that fails again keeps this message and is not announced again. Focus: stays on the \"Your cart\" heading."
+        - listitem:
+          - text: "Next: when the connection returns, \"Reconnecting…\" (P0-5) may show, then"
+          - link "P3-1":
+            - /url: "#f-p3-1"
+          - text: (or
+          - link "P3-4":
+            - /url: "#f-p3-4"
+          - text: ). While a retry runs, P0-5 may show.
+    - article "P3-12b Waiting for the menu, server not answering (2026-12-09a)":
+      - heading "P3-12b Waiting for the menu, server not answering (2026-12-09a)" [level=3]
+      - link "Back to menu":
+        - /url: p1-menu.html#f-p1-2
+        - text: Back
+      - heading "Your cart" [level=1]
+      - status:
+        - paragraph: Can't load your cart right now. We'll keep trying.
+        - button "Try again"
+      - button "Choose pickup time" [disabled]
+      - paragraph: You can choose a pickup time once your cart has loaded.
+      - list:
+        - listitem:
+          - text: "When: as"
+          - link "P3-12":
+            - /url: "#f-p3-12"
+          - text: ", and the phone has a connection but the server errors or times out. Same layout as"
+          - link "P3-12a":
+            - /url: "#f-p3-12a"
+          - text: with this message (Offline banner as
+          - link "P1-8":
+            - /url: p1-menu.html#f-p1-8
+          - text: ); secondary "Try again". Retries automatically.
+        - listitem: Announce (polite, once) and focus stay on the heading, as P3-12a. No P0-4 banner, no "Last updated".
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | import { designUrl, trackExternalRequests, expectNoAxeViolations } from '../lib/checks';
+  3  | 
+  4  | // Closeout re-check (Checkpoint 6): the HTML design frames for P3-12, P3-12a and P3-12b.
+  5  | // Sources:
+  6  | //  - docs/ux/order-ahead-phone/flow.md section 4.4 rows P3-12, P3-12a, P3-12b (copy, what the customer sees)
+  7  | //  - docs/ui/order-ahead-phone/index.html (links the three frames), docs/ui/order-ahead-phone/p3-basket.html
+  8  | //  - docs/design-system/components.md section 1 (blocked control), section 9 (banner), section 14
+  9  | 
+  10 | const FRAMES = [
+  11 |   { id: 'f-p3-12', copy: ['Loading your cart…', 'You can choose a pickup time once your cart has loaded.', 'Choose pickup time'] },
+  12 |   { id: 'f-p3-12a', copy: ["Can't load your cart. You're offline.", 'Try again', 'You can choose a pickup time once your cart has loaded.', 'Choose pickup time'] },
+  13 |   { id: 'f-p3-12b', copy: ["Can't load your cart right now. We'll keep trying.", 'Try again', 'You can choose a pickup time once your cart has loaded.', 'Choose pickup time'] },
+  14 | ];
+  15 | 
+  16 | test.describe('Cart P3-12 frames (design)', () => {
+  17 |   test('each frame exists, carries the copy deck text word for word, shows no list, price, total or "empty", and loads nothing from the network', async ({ page }) => {
+  18 |     const external = await trackExternalRequests(page);
+  19 |     await page.goto(designUrl('order-ahead-phone', 'p3-basket'));
+  20 |     for (const frame of FRAMES) {
+  21 |       // QA fix (run 2026-12-09_0745): the id sits on the frame's <h3>; the frame is the <article>
+  22 |       // that the heading labels (aria-labelledby), which holds the phone screen.
+  23 |       const article = page.locator(`article:has(> h3#${frame.id})`);
+  24 |       await expect(article, `${frame.id} exists`).toHaveCount(1);
+  25 |       // the phone screen only, not the frame's notes (which may talk about "total" and "price")
+  26 |       const el = article.locator('.phone').first();
+  27 |       const text = (await el.innerText()).replace(/[\s ]+/g, ' ');
+  28 |       for (const piece of frame.copy) expect.soft(text, `${frame.id} says "${piece}"`).toContain(piece);
+  29 |       expect.soft(text, `${frame.id}: never "Your cart is empty."`).not.toContain('Your cart is empty.');
+  30 |       expect.soft(text, `${frame.id}: no total`).not.toMatch(/\bTotal\b/);
+  31 |       expect.soft(text, `${frame.id}: no price`).not.toMatch(/\$\d/);
+  32 |       expect.soft(text, `${frame.id}: no "Last updated"`).not.toContain('Last updated');
+  33 |     }
+  34 |     expect(external, 'design loads nothing from the network').toEqual([]);
+  35 |   });
+  36 | 
+  37 |   test('the pickup button is marked as blocked and described by the reason in each frame', async ({ page }) => {
+  38 |     await page.goto(designUrl('order-ahead-phone', 'p3-basket'));
+  39 |     for (const frame of FRAMES) {
+> 40 |       const button = page
+     |          ^ Error: f-p3-12b: described by the reason
+  41 |         .locator(`article:has(> h3#${frame.id})`)
+  42 |         .getByRole('button', { name: 'Choose pickup time' });
+  43 |       await expect.soft(button, `${frame.id}: aria-disabled`).toHaveAttribute('aria-disabled', 'true');
+  44 |       await expect
+  45 |         .soft(button, `${frame.id}: described by the reason`)
+  46 |         .toHaveAccessibleDescription('You can choose a pickup time once your cart has loaded.');
+  47 |     }
+  48 |   });
+  49 | 
+  50 |   test('accessibility of the page (axe, WCAG 2.2 AA)', async ({ page }, testInfo) => {
+  51 |     await page.goto(designUrl('order-ahead-phone', 'p3-basket'));
+  52 |     await expectNoAxeViolations(page, testInfo);
+  53 |   });
+  54 | });
+  55 | 
+```
