@@ -1,6 +1,6 @@
 /**
- * Developer panel: only rendered when the page was loaded with `?dev` (App checks), never for
- * customers. It sends the server's dev messages (build notes §9.7), which work only when the
+ * Developer panel: only rendered when the page was loaded with `?dev` and the server has dev tools on
+ * (or this is a dev build; see DevPanelGate), never for customers. It sends the server's dev messages (build notes §9.7), which work only when the
  * server runs with DEV_TOOLS=1, and can also take this phone offline on its own side.
  * Its wording is developer-only text, not product copy.
  */
@@ -21,6 +21,17 @@ type DevAction =
   | { type: 'restore_connections' };
 
 const MIN = 60_000;
+
+/**
+ * The panel renders only with `?dev` in the URL (`requested`) AND either the server saying
+ * `devTools: true` in its snapshot or a Vite dev build. Otherwise nothing is rendered, so a
+ * production build with `?dev` looks like any other page (QA code review issue 4).
+ */
+export function DevPanelGate({ requested }: { requested: boolean }) {
+  const s = useSyncState();
+  if (!requested || !(s.devTools || import.meta.env.DEV)) return null;
+  return <DevPanel />;
+}
 
 export function DevPanel() {
   const { client } = usePhone();

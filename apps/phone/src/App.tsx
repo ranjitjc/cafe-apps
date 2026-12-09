@@ -22,7 +22,7 @@ import { clientId } from './lib/storage.ts';
 import { readSavedOrders } from './state/saved.ts';
 import { SyncClient } from './sync/SyncClient.ts';
 import { BasketScreen } from './screens/BasketScreen.tsx';
-import { DevPanel } from './screens/DevPanel.tsx';
+import { DevPanelGate } from './screens/DevPanel.tsx';
 import { ItemScreen } from './screens/ItemScreen.tsx';
 import { MenuScreen } from './screens/MenuScreen.tsx';
 import { OrderScreen } from './screens/OrderScreen.tsx';
@@ -88,7 +88,7 @@ export function App({ client: injected, config: injectedConfig, initialPath }: A
     <NavigationTracker>
       <PhoneProvider client={client} timeZone={timeZone} dev={config.dev}>
         <PhoneRoutes />
-        {config.dev ? <DevPanel /> : null}
+        <DevPanelGate requested={config.dev} />
       </PhoneProvider>
     </NavigationTracker>
   );

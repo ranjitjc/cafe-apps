@@ -22,7 +22,7 @@ import {
 } from './app/services.ts';
 import { SessionContext } from './app/session.ts';
 import { stableClientId, SYNC_URL } from './config.ts';
-import { DevPanel } from './dev/DevPanel.tsx';
+import { DevPanelGate } from './dev/DevPanel.tsx';
 import { BrowserScreenControl, type ScreenControl } from './device/screen.ts';
 import { WebAudioSoundPlayer, type SoundPlayer } from './device/sound.ts';
 import { FinishedTodayScreen } from './screens/FinishedToday.tsx';
@@ -122,7 +122,7 @@ function TabletRoot({
             }}
           />
         )}
-        {services.devMode ? <DevPanel /> : null}
+        <DevPanelGate />
       </SessionContext.Provider>
     </ServicesProvider>
   );

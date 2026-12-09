@@ -5,7 +5,7 @@
 import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
 import { min, T0 } from '@kirks/orders/test-fixtures';
 import { act, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   barista,
   customer,
@@ -223,7 +223,41 @@ describe('dev panel', () => {
     expect(screen.queryByRole('complementary', { name: 'Dev tools' })).toBeNull();
   });
 
-  it('shows with ?dev, and says when the server has dev tools off', async () => {
+  it('with ?dev but the server reporting devTools: false, in a production build: not rendered at all', async () => {
+    vi.stubEnv('DEV', false);
+    try {
+      const h = renderApp({ url: '/?dev' });
+      await startWith(h, [], { devTools: false });
+      expect(screen.queryByRole('complementary', { name: 'Dev tools' })).toBeNull();
+      expect(screen.queryByText('Dev tools')).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('with ?dev and the server reporting devTools: true, in a production build: shown', async () => {
+    vi.stubEnv('DEV', false);
+    try {
+      const h = renderApp({ url: '/?dev' });
+      await startWith(h, [], { devTools: true });
+      expect(screen.getByRole('complementary', { name: 'Dev tools' })).toBeInTheDocument();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('without ?dev it is absent even when the server has dev tools on', async () => {
+    vi.stubEnv('DEV', false);
+    try {
+      const h = renderApp();
+      await startWith(h, [], { devTools: true });
+      expect(screen.queryByRole('complementary', { name: 'Dev tools' })).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('in a Vite dev build with ?dev: shows, and says when the server has dev tools off', async () => {
     const h = renderApp({ url: '/?dev' });
     await startWith(h, [], { devTools: false });
     const panel = screen.getByRole('complementary', { name: 'Dev tools' });

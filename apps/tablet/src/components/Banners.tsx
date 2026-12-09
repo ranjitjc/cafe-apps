@@ -36,6 +36,9 @@ export function ConnectionBanner() {
     if (state.pausedLine) lines.push(<p key="p">{tabletCopy['conn.paused']}</p>);
     return (
       <Banner tone="offline" lines={lines}>
+        {/* Phase 'offline' is only set after a snapshot (state.loaded), which also sets
+            lastUpdatedAt, so the time is always there. The second branch is defensive only; a test
+            in states.test.tsx pins the rule. A first load that fails is 'first_load_offline'. */}
         <p>
           {state.lastUpdatedAt
             ? fillTime(tabletCopy['conn.offline'], { time: f.time(state.lastUpdatedAt) })

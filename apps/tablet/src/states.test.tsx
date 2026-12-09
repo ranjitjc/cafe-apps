@@ -304,6 +304,26 @@ describe('closing sweep of a Ready order (OC-30)', () => {
   });
 });
 
+describe('offline banner always has a time (QA review issue 9)', () => {
+  it('the \'offline\' phase needs a loaded snapshot, which sets the time: never "Last updated ."', async () => {
+    const h = renderApp();
+    await startWith(h, [view(newOrder({ number: 42 }))]);
+    act(() => h.server().drop());
+    const banner = screen.getByText(/^Tablet offline\./);
+    expect(banner).toHaveTextContent(/^Tablet offline\. Last updated \d{1,2}:\d{2} [AP]M\. Orders/);
+    expect(banner.textContent).not.toMatch(/Last updated \./);
+  });
+
+  it('before any snapshot the tablet is in first-load offline, which never says "Last updated"', async () => {
+    const h = renderApp();
+    await h.user.click(screen.getByRole('button', { name: 'Show orders' }));
+    act(() => h.server().drop());
+    expect(await screen.findByText("Can't load orders. The tablet is offline.")).toBeVisible();
+    expect(screen.queryByText(/Tablet offline/)).toBeNull();
+    expect(screen.queryByText(/Last updated/)).toBeNull();
+  });
+});
+
 describe('offline, ordering paused (T1d-3)', () => {
   it("adds the paused line after 2 minutes offline by the tablet's own count", async () => {
     const h = renderApp();
