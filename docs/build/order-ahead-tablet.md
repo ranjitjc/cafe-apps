@@ -1,7 +1,7 @@
 # Build notes: counter tablet (`apps/tablet`, `@kirks/tablet`)
 
 **Status:** Phase 5 stage B, tablet app brought in line with the US conventions and the latest design decisions: every state in the tablet inventory is built and wired to its real trigger against the order server, or listed below as a gap with its owner.
-**Built from:** tablet flow rev **2026-12-07e** (US dollars and 12-hour `en-US` clock, "Canceled", §2.5 cues and sounds, §2.15 inline order messages and focus rules 1 to 5, §4.5 page titles); order contract **revision 5**; design system **0.6.6** (`@kirks/design-system`; patterns.md §1, §12.1, §16, §18, components.md §7 and §9, `features/order-ahead-tablet.md`); UI designs in `docs/ui/order-ahead-tablet/`; shared packages as of stage A (`docs/build/order-ahead.md` §11).
+**Built from:** tablet flow rev **2026-12-07e** (US dollars and 12-hour `en-US` clock, "Canceled", §2.5 cues and sounds, §2.15 inline order messages and focus rules 1 to 5, §4.5 page titles); order contract **revision 5**; design system **0.6.10** in code (docs at 0.6.11 or later; the tablet's rules date from 0.6.6, and 0.6.7 to 0.6.10 did not change tablet screens) (`@kirks/design-system`; patterns.md §1, §12.1, §16, §18, components.md §7 and §9, `features/order-ahead-tablet.md`); UI designs in `docs/ui/order-ahead-tablet/`; shared packages as of stage A (`docs/build/order-ahead.md` §11).
 **Shared notes:** `docs/build/order-ahead.md` (workspace, protocol §4, server §9, gap decisions §10).
 
 ---

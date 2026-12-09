@@ -37,7 +37,7 @@ const check = (
     },
   );
 
-describe('checkCheckout (contract §5.6: R1, R2, R3, R4 then G1, before any payment)', () => {
+describe('checkCheckout (contract §5.6: R1, R2, `invalid`, R3, R4, G1, before any payment)', () => {
   it('passes and prices a valid basket', () => {
     const r = check();
     expect(r).toMatchObject({ ok: true, total: 380 * 2 + 320 });
