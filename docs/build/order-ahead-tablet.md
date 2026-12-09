@@ -86,11 +86,11 @@ Copy: every visible and announced string comes from `tabletCopy` / `tabletText` 
 | T1-4 | `OrderList.tsx` | Only scheduled orders before their start-by. | `App.test.tsx` |
 | T1-5 | `OrderList.tsx` (`groupBoard`, `BoardMemory`) | Any open orders. | `App.test.tsx` |
 | T1-6 | `connection.ts` phase `refreshing`, `Banners.tsx` | Reconnect: connected, snapshot not yet in. Actions show `blocked.refreshing`. | `actions.test.tsx`, `unit.test.ts` |
-| T1-7 | (nothing extra, by design) | Dev "To ordering end". | n/a |
+| T1-7 | (nothing extra, by design: `ordering_updated` changes no tablet element) | Dev "To ordering end". | `App.test.tsx` ("T1-7 ordering hours end, then start: nothing extra ...": the page text, the polite region and the sound are unchanged); server side `sync.test.ts` ("S9 / T1-7") |
 | T1-8 | `Banners.tsx` `SoundOffBanner`, `device/sound.ts` | Browser refuses audio after the T0 tap (for example a strict autoplay setting). "Turn on sounds" retries from that tap. | `App.test.tsx` |
 | T1-9 | `OrderList.tsx` | One or two of Received, Being made, Ready empty. | `App.test.tsx` |
-| T1b-1, T1b-2 | `OrderList.tsx` header | Phone cancels, swaps or refunds; tap the summary to open the next marked order. | `App.test.tsx`, `states.test.tsx` |
-| T1c-1 to T1c-3 | `OrderList.tsx` (DS `CollapsibleGroup`), `app/session.ts` | Scheduled order before its start-by. Collapsed on load, kept for the session. | `App.test.tsx` |
+| T1b-1, T1b-2 | `OrderList.tsx` header | Phone cancels, swaps or refunds; tap the summary to open the next marked order. | `App.test.tsx` ("T1b-2: counts orders, not changes"), `states.test.tsx` ("OC-45": the summary counts the order once) |
+| T1c-1 to T1c-3 | `OrderList.tsx` (DS `CollapsibleGroup`), `app/session.ts` | Scheduled order before its start-by. Collapsed on load, kept for the session. | `App.test.tsx` ("T1c-1/T1c-2", "a change waiting in collapsed Later today"), `alerts.test.tsx` ("OC-2") |
 | T1d-1, T1d-2 | `connection.ts`, `Banners.tsx` `ConnectionBanner` | Dev "Drop this tablet" (reconnects at once) or "Drop this tablet for 2.5 min". | `actions.test.tsx`, `unit.test.ts` |
 | T1d-3 | `connection.ts` (`pausedLine` after 2 min by its own count) | Dev "Drop this tablet for 2.5 min" and wait 2 minutes (real time). | `states.test.tsx`, `unit.test.ts` |
 | T1d-4 | `connection.ts` (`backOnline: 'resumed'`) | As T1d-3, then let it reconnect: the server paused ordering after 2 minutes without a tablet. | `actions.test.tsx` |
@@ -101,7 +101,7 @@ Copy: every visible and announced string comes from `tabletCopy` / `tabletText` 
 | T1f-3 | `actions.ts` | A server error or no reply within 8 s while connected. | `actions.test.tsx` |
 | T1f-4 | `OrderDetail.tsx`, `actions.ts` (toast with "Make available") | Confirm T3. | `screens.test.tsx` |
 | T4-1, T4-2 | `FinishedToday.tsx` | Nothing finished / Picked up, acknowledged cancellations, swept orders. | `screens.test.tsx`, `states.test.tsx` |
-| T5-1, T5-2 | `MenuScreen.tsx` | The menu arrives with the snapshot: loading until then; T5-2 when the first load is offline. | `screens.test.tsx` |
+| T5-1, T5-2 | `MenuScreen.tsx` | The menu arrives with the snapshot: loading until then; T5-2 when the first load is offline. | `screens.test.tsx` ("T5-1 Loading": opened before the snapshot; "T5-2 Load error": the first load drops, the message is a polite status with "Try again") |
 | T5-3 to T5-8 | `MenuScreen.tsx` (DS `MenuEntryRow`) | Menu link; Mark unavailable; Make available; server error; offline. | `screens.test.tsx` |
 | T6-1 to T6-5 | `MarkUnavailableMenuDialog.tsx`, `affected.ts` | Mark unavailable on a Menu entry, with or without matching open orders. | `screens.test.tsx` |
 
@@ -109,26 +109,26 @@ Copy: every visible and announced string comes from `tabletCopy` / `tabletText` 
 
 | ID | Trigger | Test |
 | --- | --- | --- |
-| OC-1, OC-2 | Phone pays ASAP or scheduled. "Just in" and the arrival sound. | `alerts.test.tsx`, browser run 1 |
-| OC-3 | An order paid before an availability change: the server makes it Unavailable on arrival; renders as OC-36 plus "Just in". | `alerts.test.tsx` (cue) and `states.test.tsx` (flag) |
-| OC-4 | Dev clock to a scheduled order's start-by (S8). | `alerts.test.tsx`, browser run 2 |
-| OC-5, OC-6, OC-21, OC-35 | No tablet change by design (no order, refused cancel, notification setting). | n/a |
-| OC-7 to OC-10 | Start making, Undo, wait 10 s (or Dev "+10 s"). | `actions.test.tsx` |
+| OC-1, OC-2 | Phone pays ASAP or scheduled. "Just in" and the arrival sound. | `alerts.test.tsx` ("OC-1 ...", the first test of the reload group; "OC-2 a scheduled order arrives": the sound, "Just in" once Later today is expanded, and the Received group when already past start-by), browser run 1 |
+| OC-3 | An order paid before an availability change: the server makes it Unavailable on arrival; renders as OC-36 plus "Just in". | `alerts.test.tsx` ("OC-3": "Just in" with the flag, one Unavailable item) and `states.test.tsx` (flag) |
+| OC-4 | Dev clock to a scheduled order's start-by (S8). | `alerts.test.tsx` ("OC-4" live; and the reload case "a Later today order that reached start-by during the reload"), browser run 2 |
+| OC-5, OC-6, OC-21, OC-35 | No tablet change by design (no order, refused cancel, notification setting): the server sends the tablet nothing. There is no tablet code to test; the proof is on the server. | `apps/server/src/sync.test.ts`: "C2 / OC-5" and "C2a / OC-6" (no `order_updated` reaches the tablet), "B1 ... OC-21" (the refused cancel adds no tablet message), "C7 / OC-35" (the tablet sees nothing) |
+| OC-7 to OC-10 | Start making, Undo, wait 10 s (or Dev "+10 s"). | `actions.test.tsx` ("B1 Start making" OC-7 and OC-8, "B2 Undo" OC-9, "OC-10": Being made once the countdown is over, no Undo) |
 | OC-11 to OC-14 | Mark ready, Undo, ready confirmed after 10 s (Dev "+10 s"). | `states.test.tsx`, browser run 1 |
 | OC-15 | Undo reaches the server after the window (Dev "+10 s" then Undo before the update lands). | `actions.test.tsx` |
-| OC-16 | Undo crossed with S1 or a phone action. | `actions.test.tsx` (same path as OC-20) |
-| OC-17, OC-18 | Mark picked up. | `actions.test.tsx`, browser run 1 |
-| OC-19, OC-20 | Phone cancels a Received order; tap Start making at the same moment for OC-20. | `actions.test.tsx`, browser run 1 |
-| OC-22 to OC-24 | Got it; server error for OC-24. | `actions.test.tsx` |
-| OC-25 to OC-27 | Dev "+15 min" (Running late), Add 5 min. | `actions.test.tsx`, `states.test.tsx`, browser run 1 |
+| OC-16 | Undo crossed with S1 or a phone action. | `actions.test.tsx` ("OC-16": the Undo refused with `conflict` while the sweep cancelled the order: the page-level "Order {n} changed before your tap went through. It's now Canceled."); the same path as OC-20 |
+| OC-17, OC-18 | Mark picked up. | `actions.test.tsx` ("B5 Mark picked up (OC-17 in progress): ... (OC-18)": "Updating…", not tappable twice, then the card leaves with the toast), browser run 1 |
+| OC-19, OC-20 | Phone cancels a Received order; tap Start making at the same moment for OC-20. | `alerts.test.tsx` ("OC-19: a customer cancel (C3) plays the change sound ..."), `actions.test.tsx` ("T1f-1 / OC-20"), browser run 1 |
+| OC-22 to OC-24 | Got it; server error for OC-24. | `actions.test.tsx` ("T1f-1 / OC-20" ends with Got it in progress, OC-22, and its success, OC-23; "T1f-3 / OC-24") |
+| OC-25 to OC-27 | Dev "+15 min" (Running late), Add 5 min. | `App.test.tsx` ("OC-25 Running late"), `actions.test.tsx` ("B7 Add 5 min (OC-26 in progress) ... (OC-27)"), `states.test.tsx`, browser run 1 |
 | OC-28 | Mark ready, then Dev "+15 min" twice (15 min after Ready). | `states.test.tsx` |
 | OC-29, OC-30, OC-31 | Dev "To closing". | `alerts.test.tsx`, `states.test.tsx`, `actions.test.tsx`, browser run 2 |
 | OC-32 | Phone refunds an item: T2 shows the payment state and totals. | `states.test.tsx` |
 | OC-33, OC-34 | Dev "Drop this tablet"; tap an action just before a drop for OC-34. | `actions.test.tsx` |
 | OC-36, OC-37, OC-39 | Mark unavailable from T3 or T6. | `states.test.tsx`, `screens.test.tsx` |
 | OC-38 | Mark unavailable, Dev "+1 min" four times (about 1 min left), then Dev "Drop this tablet for 2.5 min" and wait for the window to end. | `actions.test.tsx`, browser run 2 |
-| OC-40 to OC-46 | Phone swaps, refunds, or lets the window end (Dev "+5 min"); refund every item for OC-43; cancel while flagged for OC-44. | `states.test.tsx` |
-| OC-47 | Make available: no change to open orders. | `screens.test.tsx` |
+| OC-40 to OC-46 | Phone swaps, refunds, or lets the window end (Dev "+5 min"); refund every item for OC-43; cancel while flagged for OC-44. | `states.test.tsx` (one test per ID; "OC-45" is a swap plus a refund on one order, one Got it sending both change IDs) |
+| OC-47 | Make available: no change to open orders. The card reads only the order, never the menu. | `states.test.tsx` ("OC-47": a `menu_updated` with the item available again leaves the flagged card's text, Unavailable item, window and blocked Mark ready unchanged, with no sound) |
 | OC-48 | Mark ready crossed with Mark unavailable (server reply `blocked: 'mark_ready'`). Two lines in one inline message, cleared together. Real server: a second barista marks the item unavailable while the tablet's messages are held, then tap Mark ready. | `actions.test.tsx`, `messages.test.tsx`, browser run 7.2 |
 | T2-1 | `screens/OrderDetail.tsx` | The order is Received or Being made and an item is Normal or Swapped: a "Mark unavailable" button on that item (to T3) | Open an order from the board (Received or Being made) | `screens.test.tsx` ("opens from the open link ... Mark unavailable per item (T2-1)") |
 | T2-2 | `screens/OrderDetail.tsx` (`markable`, no button and nothing to explain) | The item is Unavailable or Refunded, or the order is Ready, Picked up or Canceled | Open such an order; or Mark ready on an open order and watch the buttons go | `screens.test.tsx` ("T2-2: no Mark unavailable on Unavailable items, or on a Ready or Canceled order") |
@@ -183,7 +183,7 @@ Shown only with `?dev` in the URL (kept across in-app links) **and** the server'
 | --- | --- |
 | `pnpm --filter @kirks/tablet typecheck` | pass |
 | `pnpm --filter @kirks/tablet lint` | pass (ESLint 0 problems, Prettier clean) |
-| `pnpm --filter @kirks/tablet test` | **108 passed** in 7 files (`App` 17, `actions` 16, `alerts` 9, `messages` 11, `screens` 20, `states` 13, `unit` 22) |
+| `pnpm --filter @kirks/tablet test` | **118 passed** in 7 files (state-ID audit additions: OC-1 to OC-4 arrivals, OC-10, OC-16, OC-45, OC-47, T1-7, T5-1, T5-2; OC-17, OC-22, OC-25, OC-26 gained assertions) |
 | `pnpm --filter @kirks/tablet build` | pass |
 | `pnpm tokens:check` (root) | pass: "Tokens are in sync with docs/design-system/tokens.css." |
 
