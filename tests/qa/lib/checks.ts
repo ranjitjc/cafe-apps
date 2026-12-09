@@ -100,7 +100,20 @@ export async function findSmallTargets(page: Page, min: number): Promise<string[
           if (style.display === 'inline' && el.tagName === 'A') return false;
           const r = el.getBoundingClientRect();
           if (r.width === 0 || r.height === 0 || style.visibility === 'hidden') return false;
-          return r.width < min || r.height < min;
+          if (r.width >= min && r.height >= min) return false;
+          // A visually hidden (sr-only, 1x1 px) radio or checkbox is operated through its visible
+          // label: skip it when that label meets the same size threshold. Ordinary controls are not skipped.
+          if (el instanceof HTMLInputElement && (el.type === 'radio' || el.type === 'checkbox') && r.width <= 2 && r.height <= 2) {
+            const labels = [...(el.labels ?? [])];
+            const wrapping = el.closest('label');
+            if (wrapping && !labels.includes(wrapping)) labels.push(wrapping);
+            const big = labels.some((l) => {
+              const lr = l.getBoundingClientRect();
+              return getComputedStyle(l).visibility !== 'hidden' && lr.width >= min && lr.height >= min;
+            });
+            if (big) return false;
+          }
+          return true;
         })
         .map((el) => {
           const r = el.getBoundingClientRect();

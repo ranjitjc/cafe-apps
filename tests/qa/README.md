@@ -53,6 +53,20 @@ What `stack` gives: `phoneUrl`, `tabletUrl`, `serverUrl` (`/health` is there), `
 
 The shared checks in `lib/checks.ts` work on the running apps too. Pass the app addresses to `trackExternalRequests(page, [stack.phoneUrl, stack.serverUrl])`, and use `expectFocusOn(page, 'button', 'Name')` to check where focus is. The `designUrl(...)` checks of the HTML designs and `QA_BASE_URL` work as before.
 
+### Which Node the stack uses
+
+The Playwright runner can stay on Node 20, but the server and the app builds need Node 22 or later (`node:sqlite`). `lib/stack.ts` finds a suitable binary, checks its version by running it, and puts its folder first on `PATH` for the server, the builds and the previews. It looks, in order, at:
+
+1. `QA_NODE`, the path to a node binary (for example `QA_NODE=~/.nvm/versions/node/v22.23.5/bin/node`);
+2. the Node running the checks, if it is 22 or later;
+3. the highest `v22` or later under `$NVM_DIR/versions/node/` (default `~/.nvm/versions/node/`).
+
+If none works, the run stops with an error that names these three fixes. On Node 20 there is no global `WebSocket`, so dev messages go through a small helper process on the Node 22 binary; specs do not notice.
+
+### Target-size rule (`findSmallTargets`, `expectTargetSizes`)
+
+Every visible interactive element must be at least 24 px (WCAG 2.5.8) and 44 px (design system) in both directions. One exception: a radio or checkbox that is visually hidden (at most 2 x 2 px, the design system's `sr-only` input) is skipped when its visible label (a wrapping `<label>` or `label[for]`) meets the same size. Ordinary controls, and small inputs without a big enough label, are still reported.
+
 ## Commands
 
 Run from the repo root. You need Node.js 20 or later.

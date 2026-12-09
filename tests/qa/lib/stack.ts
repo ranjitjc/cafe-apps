@@ -1,10 +1,10 @@
 import { test as base, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { type ChildProcess, execFileSync, spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { homedir, tmpdir } from 'node:os';
+import { delimiter, dirname, join } from 'node:path';
 
 // The real stack for QA checks on running apps: the phone app and the tablet app (production
 // builds in a temporary folder, never the apps' own dist/ folders) and the real order server
@@ -33,7 +33,9 @@ import { join } from 'node:path';
 //    values it would take from .env are set here.
 //
 // The technique is the same as e2e/ (docs/build/order-ahead.md section 12), copied, not imported.
-// Needs Node 22 or later (the server uses node:sqlite) and `pnpm install` at the repo root.
+// Needs Node 22 or later for the server and the app builds (the server uses node:sqlite) and
+// `pnpm install` at the repo root. The Playwright runner itself may run on an older Node: the stack
+// finds a Node 22+ binary (see findNode22) and puts it first on PATH for every process it starts.
 
 const root = join(__dirname, '..', '..', '..');
 const TIME_ZONE = 'America/New_York';
@@ -42,6 +44,71 @@ export const PHONE_VIEWPORT = { width: 390, height: 844 } as const;
 export const TABLET_VIEWPORT = { width: 1194, height: 834 } as const;
 
 type Json = Record<string, unknown>;
+
+const MIN_NODE_MAJOR = 22;
+
+function nodeVersion(bin: string): string | undefined {
+  try {
+    return execFileSync(bin, ['-p', 'process.versions.node'], { encoding: 'utf8', timeout: 10_000 }).trim();
+  } catch {
+    return undefined;
+  }
+}
+
+const major = (v: string) => Number(v.split('.')[0]);
+
+function compareVersions(a: string, b: string): number {
+  const [x, y] = [a, b].map((v) => v.split('.').map(Number));
+  for (let i = 0; i < 3; i++) if ((x![i] ?? 0) !== (y![i] ?? 0)) return (x![i] ?? 0) - (y![i] ?? 0);
+  return 0;
+}
+
+/**
+ * A Node binary of version 22 or later, for the server and the app builds. In order:
+ * 1. the QA_NODE environment variable (a path to a node binary);
+ * 2. the node running this process, if it is 22 or later;
+ * 3. the highest v22+ under $NVM_DIR/versions/node/ (default ~/.nvm/versions/node/).
+ * Each candidate's version is checked by running it. Otherwise this throws an error naming the fixes.
+ */
+export function findNode22(): { bin: string; version: string } {
+  const tried: string[] = [];
+  const check = (bin: string, from: string) => {
+    const version = nodeVersion(bin);
+    if (version && major(version) >= MIN_NODE_MAJOR) return { bin, version };
+    tried.push(`${from}: ${bin} (${version ? `v${version}` : 'could not run'})`);
+    return undefined;
+  };
+  const fromEnv = process.env.QA_NODE;
+  if (fromEnv) {
+    const found = check(fromEnv, 'QA_NODE');
+    if (found) return found;
+  }
+  const own = check(process.execPath, 'current node');
+  if (own) return own;
+  const nvmRoot = join(process.env.NVM_DIR || join(homedir(), '.nvm'), 'versions', 'node');
+  if (existsSync(nvmRoot)) {
+    const versions = readdirSync(nvmRoot)
+      .filter((d) => /^v\d+\.\d+\.\d+$/.test(d) && major(d.slice(1)) >= MIN_NODE_MAJOR)
+      .sort((a, b) => compareVersions(b.slice(1), a.slice(1)));
+    for (const v of versions) {
+      const found = check(join(nvmRoot, v, 'bin', 'node'), 'nvm');
+      if (found) return found;
+    }
+  }
+  throw new Error(
+    `The QA stack needs Node ${MIN_NODE_MAJOR} or later (the server uses node:sqlite). None was found` +
+      `${tried.length ? ` (tried ${tried.join('; ')})` : ''}. Fix it one of three ways: ` +
+      `set QA_NODE to the path of a Node ${MIN_NODE_MAJOR}+ binary; run the checks with Node ${MIN_NODE_MAJOR}+; ` +
+      `or install Node ${MIN_NODE_MAJOR} with nvm (nvm install ${MIN_NODE_MAJOR}), which is looked up in $NVM_DIR/versions/node/.`,
+  );
+}
+
+/** process.env with the Node 22+ binary's folder first on PATH, so tsx, vite and their children use it. */
+function envWithNode22(): NodeJS.ProcessEnv {
+  const { bin } = findNode22();
+  const pathKey = Object.keys(process.env).find((k) => k.toLowerCase() === 'path') ?? 'PATH';
+  return { ...process.env, [pathKey]: `${dirname(bin)}${delimiter}${process.env[pathKey] ?? ''}` };
+}
 
 function freePort(): Promise<number> {
   return new Promise((ok, fail) => {
@@ -90,9 +157,63 @@ function cafeSecondsOfDay(ms: number): number {
   return get('hour') * 3600 + get('minute') * 60 + get('second');
 }
 
+
+// Node 20 has no global WebSocket (Node 22 has). When the runner is on an older Node, the socket
+// runs in a small helper process on the Node 22+ binary and talks to this process in JSON lines.
+const WS_BRIDGE = `
+const ws = new WebSocket(process.argv[1]);
+const out = (o) => process.stdout.write(JSON.stringify(o) + '\\n');
+ws.onopen = () => out({ ev: 'open' });
+ws.onerror = () => out({ ev: 'error' });
+ws.onclose = (e) => { out({ ev: 'close', code: e.code }); setTimeout(() => process.exit(0), 20); };
+ws.onmessage = (e) => out({ ev: 'message', data: String(e.data) });
+let buf = '';
+process.stdin.on('data', (d) => {
+  buf += d;
+  let i;
+  while ((i = buf.indexOf('\\n')) >= 0) {
+    const m = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1);
+    if (m.send !== undefined) ws.send(m.send); else ws.close(m.close);
+  }
+});
+process.stdin.on('end', () => ws.close(1000));
+`;
+
+class BridgedWebSocket {
+  onopen: () => void = () => {};
+  onerror: () => void = () => {};
+  onclose: (ev: { code: number }) => void = () => {};
+  onmessage: (ev: { data: string }) => void = () => {};
+  private readonly child: ChildProcess;
+  constructor(url: string) {
+    this.child = spawn(findNode22().bin, ['-e', WS_BRIDGE, url], { stdio: ['pipe', 'pipe', 'ignore'] });
+    let buf = '';
+    this.child.stdout!.on('data', (d: Buffer) => {
+      buf += String(d);
+      let i: number;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const m = JSON.parse(buf.slice(0, i)) as { ev: string; code?: number; data?: string };
+        buf = buf.slice(i + 1);
+        if (m.ev === 'open') this.onopen();
+        else if (m.ev === 'error') this.onerror();
+        else if (m.ev === 'close') this.onclose({ code: m.code ?? 1006 });
+        else if (m.ev === 'message') this.onmessage({ data: m.data ?? '' });
+      }
+    });
+    this.child.on('exit', () => this.onclose({ code: 1006 }));
+    this.child.stdin!.on('error', () => {});
+  }
+  send(data: string) {
+    this.child.stdin!.write(JSON.stringify({ send: data }) + '\n');
+  }
+  close(code = 1000) {
+    this.child.stdin!.write(JSON.stringify({ close: code }) + '\n');
+  }
+}
+
 /** One bare WebSocket to the server, for dev messages (build notes section 9.7). */
 async function openSocket(url: string, role: 'customer' | 'barista') {
-  const ws = new WebSocket(url);
+  const ws = typeof WebSocket === 'function' ? new WebSocket(url) : new BridgedWebSocket(url);
   const waiting = new Map<string, (m: Json) => void>();
   let onSnapshot: (m: Json) => void = () => {};
   let onRefused: (e: Error) => void = () => {};
@@ -172,7 +293,7 @@ export class Stack {
     const child = spawn(join(root, 'node_modules/.bin/tsx'), ['src/index.ts'], {
       cwd: join(root, 'apps/server'),
       env: {
-        ...process.env,
+        ...envWithNode22(),
         PORT: String(this.build.serverPort),
         HOST: '127.0.0.1',
         DATABASE_PATH: join(this.dbDir, 'orders.db'),
@@ -289,7 +410,7 @@ async function buildApps(): Promise<{ build: StackBuild; cleanup: () => Promise<
   const [serverPort, phonePort, tabletPort] = [await freePort(), await freePort(), await freePort()];
   // Process variables win over the user's root .env, which is never read or changed here.
   const env = {
-    ...process.env,
+    ...envWithNode22(),
     VITE_SYNC_URL: `ws://127.0.0.1:${serverPort}/ws`,
     CAFE_TIME_ZONE: TIME_ZONE,
   };
