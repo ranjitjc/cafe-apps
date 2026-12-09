@@ -185,6 +185,11 @@ export const phoneCopy = {
   'basket.empty_body': 'Add something from the menu to get started.',
   'basket.option_unavailable': "{option} isn't available right now.",
   'blocked.basket_unavailable': 'Remove or change the items marked Unavailable to continue.',
+  // 2026-12-09a (QA N1): the cart before the first snapshot (P3-12, P3-12a, P3-12b).
+  'basket.loading': 'Loading your cart…',
+  'basket.first_load_offline': "Can't load your cart. You're offline.",
+  'basket.first_load_server': "Can't load your cart right now. We'll keep trying.",
+  'blocked.basket_loading': 'You can choose a pickup time once your cart has loaded.',
   'basket.continue': 'Choose pickup time',
   'pickup.heading': 'When will you pick up?',
   'pickup.time_label': 'Pickup time',
@@ -716,6 +721,20 @@ export const phoneAnnouncements: readonly PhoneAnnouncement[] = [
   { key: 'ordering.resumed', priority: 'polite', delivery: 'live_region', when: 'P0-3' },
   { key: 'menu.item_added', priority: 'polite', delivery: 'live_region', when: 'P1-3' },
   { key: 'basket.removed', priority: 'polite', delivery: 'live_region', when: 'P3-2' },
+  // 2026-12-09a: once, when the message replaces "Loading your cart…"; a retry that fails again is
+  // not announced again. `basket.loading` (P3-12) is not announced (§5.4 rule 1).
+  {
+    key: 'basket.first_load_offline',
+    priority: 'polite',
+    delivery: 'live_region',
+    when: 'P3-12a, once when it replaces the loading message',
+  },
+  {
+    key: 'basket.first_load_server',
+    priority: 'polite',
+    delivery: 'live_region',
+    when: 'P3-12b, once when it replaces the loading message',
+  },
   { key: 'item.option_moved', priority: 'polite', delivery: 'live_region', when: 'P2-3' },
   { key: 'item.now_unavailable', priority: 'polite', delivery: 'live_region', when: 'P2-7' },
   {
