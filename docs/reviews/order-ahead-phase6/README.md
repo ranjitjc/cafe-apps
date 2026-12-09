@@ -103,6 +103,7 @@ All 30 listed transcripts existed and were saved. Reports are saved verbatim. Ru
 - Every e2e run is versioned and kept.
 - The tablet's 320 px banner scope is accepted (the tablet targets 1024 px and wider).
 - The trial e2e run is kept.
+- The user approved deleting the empty `tests/qa/order-ahead/zz-probe.spec.ts`. It was removed in commit e26447c.
 
 ### Chief of Staff decisions, within scope
 
@@ -119,7 +120,7 @@ All 30 listed transcripts existed and were saved. Reports are saved verbatim. Ru
 1. A passcode for the barista role. Any program that can reach the port can act as the tablet; the origin check constrains only browsers.
 2. The placeholder opening hours (07:30 to 17:00), sample menu and time zone.
 3. Whether to keep `jmt17.google.com` in the push allow-list.
-4. The empty `tests/qa/order-ahead/zz-probe.spec.ts` that QA left behind. QA can't delete it and the user hasn't approved deleting it, so it stays.
+4. Resolved: the empty `tests/qa/order-ahead/zz-probe.spec.ts` that QA left behind. The user approved deleting it and it was removed in commit e26447c. QA's saved runs and reviews still mention it as history.
 
 ### Not checked, needs a person
 
@@ -177,7 +178,7 @@ The e2e history is in [`e2e/runs/README.md`](../../../e2e/runs/README.md). The Q
 10. States covered only by unit tests: P3-11, P6-27, P6-28, P6-29, OC-34's two modes and the 60-second reminder.
 11. The phone bundle size warning.
 12. The look of the banner's "Close" button (below the icon, not indented to the message).
-13. Decide whether to delete `tests/qa/order-ahead/zz-probe.spec.ts`.
+13. Done: `tests/qa/order-ahead/zz-probe.spec.ts` was deleted (user approved; commit e26447c).
 
 ## Next
 
