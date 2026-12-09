@@ -1,0 +1,274 @@
+/*
+ * GENERATED FILE. Do not edit by hand: run `pnpm tokens` (packages/design-system/scripts/generate-tokens.ts).
+ * Source: docs/design-system/tokens.css (its header reads version 0.3.1).
+ * Drift check: `pnpm tokens:check` and the design-system test suite.
+ */
+
+/*
+ * Tailwind v4 theme. `--*: initial` turns OFF every default (palette, spacing scale, font
+ * sizes, radii, shadows, breakpoints ...). Each line maps one role token; `inline` makes the
+ * utility use var(--role-token) directly and `reference` stops Tailwind emitting its own
+ * variables, so the role tokens in tokens.css stay the only definitions and the tablet and
+ * reduced-motion overrides apply. Palette tokens are never mapped.
+ */
+@theme inline reference {
+  --*: initial;
+  --color-bg-page: var(--color-bg-page); /* bg-bg-page / text-bg-page / border-bg-page */
+  --color-surface: var(--color-surface); /* bg-surface / text-surface / border-surface */
+  --color-surface-sunken: var(--color-surface-sunken); /* bg-surface-sunken / text-surface-sunken / border-surface-sunken */
+  --color-surface-disabled: var(--color-surface-disabled); /* bg-surface-disabled / text-surface-disabled / border-surface-disabled */
+  --color-surface-inverse: var(--color-surface-inverse); /* bg-surface-inverse / text-surface-inverse / border-surface-inverse */
+  --color-scrim: var(--color-scrim); /* bg-scrim / text-scrim / border-scrim */
+  --color-text: var(--color-text); /* bg-text / text-text / border-text */
+  --color-text-muted: var(--color-text-muted); /* bg-text-muted / text-text-muted / border-text-muted */
+  --color-text-disabled: var(--color-text-disabled); /* bg-text-disabled / text-text-disabled / border-text-disabled */
+  --color-text-on-fill: var(--color-text-on-fill); /* bg-text-on-fill / text-text-on-fill / border-text-on-fill */
+  --color-text-inverse: var(--color-text-inverse); /* bg-text-inverse / text-text-inverse / border-text-inverse */
+  --color-text-link: var(--color-text-link); /* bg-text-link / text-text-link / border-text-link */
+  --color-border-subtle: var(--color-border-subtle); /* bg-border-subtle / text-border-subtle / border-border-subtle */
+  --color-border-control: var(--color-border-control); /* bg-border-control / text-border-control / border-border-control */
+  --color-focus: var(--color-focus); /* bg-focus / text-focus / border-focus */
+  --color-focus-inverse: var(--color-focus-inverse); /* bg-focus-inverse / text-focus-inverse / border-focus-inverse */
+  --color-action-primary: var(--color-action-primary); /* bg-action-primary / text-action-primary / border-action-primary */
+  --color-action-primary-hover: var(--color-action-primary-hover); /* bg-action-primary-hover / text-action-primary-hover / border-action-primary-hover */
+  --color-action-primary-active: var(--color-action-primary-active); /* bg-action-primary-active / text-action-primary-active / border-action-primary-active */
+  --color-action-primary-subtle: var(--color-action-primary-subtle); /* bg-action-primary-subtle / text-action-primary-subtle / border-action-primary-subtle */
+  --color-action-destructive: var(--color-action-destructive); /* bg-action-destructive / text-action-destructive / border-action-destructive */
+  --color-action-destructive-hover: var(--color-action-destructive-hover); /* bg-action-destructive-hover / text-action-destructive-hover / border-action-destructive-hover */
+  --color-action-destructive-active: var(--color-action-destructive-active); /* bg-action-destructive-active / text-action-destructive-active / border-action-destructive-active */
+  --color-selected-border: var(--color-selected-border); /* bg-selected-border / text-selected-border / border-selected-border */
+  --color-selected-bg: var(--color-selected-bg); /* bg-selected-bg / text-selected-bg / border-selected-bg */
+  --color-info-strong: var(--color-info-strong); /* bg-info-strong / text-info-strong / border-info-strong */
+  --color-info-subtle: var(--color-info-subtle); /* bg-info-subtle / text-info-subtle / border-info-subtle */
+  --color-info-text: var(--color-info-text); /* bg-info-text / text-info-text / border-info-text */
+  --color-success-strong: var(--color-success-strong); /* bg-success-strong / text-success-strong / border-success-strong */
+  --color-success-subtle: var(--color-success-subtle); /* bg-success-subtle / text-success-subtle / border-success-subtle */
+  --color-success-text: var(--color-success-text); /* bg-success-text / text-success-text / border-success-text */
+  --color-warning-strong: var(--color-warning-strong); /* bg-warning-strong / text-warning-strong / border-warning-strong */
+  --color-warning-subtle: var(--color-warning-subtle); /* bg-warning-subtle / text-warning-subtle / border-warning-subtle */
+  --color-warning-text: var(--color-warning-text); /* bg-warning-text / text-warning-text / border-warning-text */
+  --color-error-strong: var(--color-error-strong); /* bg-error-strong / text-error-strong / border-error-strong */
+  --color-error-subtle: var(--color-error-subtle); /* bg-error-subtle / text-error-subtle / border-error-subtle */
+  --color-error-text: var(--color-error-text); /* bg-error-text / text-error-text / border-error-text */
+  --color-neutral-strong: var(--color-neutral-strong); /* bg-neutral-strong / text-neutral-strong / border-neutral-strong */
+  --color-neutral-subtle: var(--color-neutral-subtle); /* bg-neutral-subtle / text-neutral-subtle / border-neutral-subtle */
+  --color-neutral-text: var(--color-neutral-text); /* bg-neutral-text / text-neutral-text / border-neutral-text */
+  --color-attention-border: var(--color-attention-border); /* bg-attention-border / text-attention-border / border-attention-border */
+  --color-attention-bg: var(--color-attention-bg); /* bg-attention-bg / text-attention-bg / border-attention-bg */
+  --color-status-received: var(--color-status-received); /* bg-status-received / text-status-received / border-status-received */
+  --color-status-being-made: var(--color-status-being-made); /* bg-status-being-made / text-status-being-made / border-status-being-made */
+  --color-status-ready: var(--color-status-ready); /* bg-status-ready / text-status-ready / border-status-ready */
+  --color-status-picked-up: var(--color-status-picked-up); /* bg-status-picked-up / text-status-picked-up / border-status-picked-up */
+  --color-status-cancelled: var(--color-status-cancelled); /* bg-status-cancelled / text-status-cancelled / border-status-cancelled */
+  --color-flag-bg: var(--color-flag-bg); /* bg-flag-bg / text-flag-bg / border-flag-bg */
+  --color-flag-border: var(--color-flag-border); /* bg-flag-border / text-flag-border / border-flag-border */
+  --color-flag-icon: var(--color-flag-icon); /* bg-flag-icon / text-flag-icon / border-flag-icon */
+  --color-item-unavailable-bg: var(--color-item-unavailable-bg); /* bg-item-unavailable-bg / text-item-unavailable-bg / border-item-unavailable-bg */
+  --color-item-unavailable-text: var(--color-item-unavailable-text); /* bg-item-unavailable-text / text-item-unavailable-text / border-item-unavailable-text */
+  --color-item-swapped-bg: var(--color-item-swapped-bg); /* bg-item-swapped-bg / text-item-swapped-bg / border-item-swapped-bg */
+  --color-item-swapped-text: var(--color-item-swapped-text); /* bg-item-swapped-text / text-item-swapped-text / border-item-swapped-text */
+  --color-item-refunded-bg: var(--color-item-refunded-bg); /* bg-item-refunded-bg / text-item-refunded-bg / border-item-refunded-bg */
+  --color-item-refunded-text: var(--color-item-refunded-text); /* bg-item-refunded-text / text-item-refunded-text / border-item-refunded-text */
+  --color-countdown-track: var(--color-countdown-track); /* bg-countdown-track / text-countdown-track / border-countdown-track */
+  --color-countdown-fill: var(--color-countdown-fill); /* bg-countdown-fill / text-countdown-fill / border-countdown-fill */
+  --color-countdown-fill-low: var(--color-countdown-fill-low); /* bg-countdown-fill-low / text-countdown-fill-low / border-countdown-fill-low */
+  --font-base: var(--font-family-base); /* font-base */
+  --font-weight-regular: var(--font-weight-regular); /* font-regular */
+  --font-weight-semibold: var(--font-weight-semibold); /* font-semibold */
+  --font-weight-bold: var(--font-weight-bold); /* font-bold */
+  --text-caption: var(--type-caption-size); /* text-caption */
+  --text-caption--line-height: var(--line-height-body);
+  --text-body: var(--type-body-size); /* text-body */
+  --text-body--line-height: var(--line-height-body);
+  --text-label: var(--type-label-size); /* text-label */
+  --text-label--line-height: var(--line-height-body);
+  --text-title: var(--type-title-size); /* text-title */
+  --text-title--line-height: var(--line-height-heading);
+  --text-heading: var(--type-heading-size); /* text-heading */
+  --text-heading--line-height: var(--line-height-heading);
+  --text-display: var(--type-display-size); /* text-display */
+  --text-display--line-height: var(--line-height-tight);
+  --leading-tight: var(--line-height-tight); /* leading-tight */
+  --leading-heading: var(--line-height-heading); /* leading-heading */
+  --leading-body: var(--line-height-body); /* leading-body */
+  --spacing-1: var(--space-1); /* p-1 / gap-1 / m-1 */
+  --spacing-2: var(--space-2); /* p-2 / gap-2 / m-2 */
+  --spacing-3: var(--space-3); /* p-3 / gap-3 / m-3 */
+  --spacing-4: var(--space-4); /* p-4 / gap-4 / m-4 */
+  --spacing-5: var(--space-5); /* p-5 / gap-5 / m-5 */
+  --spacing-6: var(--space-6); /* p-6 / gap-6 / m-6 */
+  --spacing-7: var(--space-7); /* p-7 / gap-7 / m-7 */
+  --spacing-page-margin: var(--space-page-margin); /* p-page-margin / gap-page-margin / m-page-margin */
+  --spacing-card-padding: var(--space-card-padding); /* p-card-padding / gap-card-padding / m-card-padding */
+  --spacing-target-gap: var(--space-target-gap); /* p-target-gap / gap-target-gap / m-target-gap */
+  --spacing-target-min: var(--target-min); /* h-target-min / min-w-target-min / size-target-min */
+  --spacing-control-height: var(--control-height); /* h-control-height / min-w-control-height / size-control-height */
+  --spacing-icon-size: var(--icon-size); /* h-icon-size / min-w-icon-size / size-icon-size */
+  --spacing-icon-size-status: var(--icon-size-status); /* h-icon-size-status / min-w-icon-size-status / size-icon-size-status */
+  --spacing-status-badge-min-height: var(--status-badge-min-height); /* h-status-badge-min-height / min-w-status-badge-min-height / size-status-badge-min-height */
+  --spacing-tag-min-height: var(--tag-min-height); /* h-tag-min-height / min-w-tag-min-height / size-tag-min-height */
+  --spacing-countdown-bar-height: var(--countdown-bar-height); /* h-countdown-bar-height / min-w-countdown-bar-height / size-countdown-bar-height */
+  --spacing-spinner-size: var(--spinner-size); /* h-spinner-size / min-w-spinner-size / size-spinner-size */
+  --container-dialog-max-width: var(--dialog-max-width); /* max-w-dialog-max-width */
+  --container-toast-max-width: var(--toast-max-width); /* max-w-toast-max-width */
+  --container-layout-content-max-width: var(--layout-content-max-width); /* max-w-layout-content-max-width */
+  --spacing-layout-grid-gap: var(--layout-grid-gap); /* h-layout-grid-gap / min-w-layout-grid-gap / size-layout-grid-gap */
+  --spacing-layout-order-card-min-width: var(--layout-order-card-min-width); /* h-layout-order-card-min-width / min-w-layout-order-card-min-width / size-layout-order-card-min-width */
+  --radius-sm: var(--radius-sm); /* rounded-sm */
+  --radius-md: var(--radius-md); /* rounded-md */
+  --radius-lg: var(--radius-lg); /* rounded-lg */
+  --radius-pill: var(--radius-pill); /* rounded-pill */
+  --border-width-base: var(--border-width); /* border-base / border-s-base */
+  --border-width-control: var(--border-width-control); /* border-control / border-s-control */
+  --border-width-accent: var(--border-width-accent); /* border-accent / border-s-accent */
+  --border-width-attention: var(--border-width-attention); /* border-attention / border-s-attention */
+  --shadow-raised: var(--shadow-raised); /* shadow-raised */
+  --shadow-overlay: var(--shadow-overlay); /* shadow-overlay */
+  --z-index-banner: var(--z-banner); /* z-banner */
+  --z-index-toast: var(--z-toast); /* z-toast */
+  --z-index-dialog: var(--z-dialog); /* z-dialog */
+  --ease-standard: var(--easing-standard); /* ease-standard */
+  --ease-exit: var(--easing-exit); /* ease-exit */
+  /* Media queries cannot read custom properties: the value is copied from the token. */
+  --breakpoint-tablet-min: 1024px; /* tablet-min: variant (--breakpoint-tablet-min) */
+}
+
+@utility duration-fast {
+  transition-duration: var(--duration-fast);
+}
+
+@utility duration-base {
+  transition-duration: var(--duration-base);
+}
+
+@utility duration-slow {
+  transition-duration: var(--duration-slow);
+}
+
+@utility grid-cols-layout-tablet-columns {
+  grid-template-columns: repeat(var(--layout-tablet-columns), minmax(0, 1fr));
+}
+
+@utility top-0 {
+  top: 0;
+}
+
+@utility right-0 {
+  right: 0;
+}
+
+@utility bottom-0 {
+  bottom: 0;
+}
+
+@utility left-0 {
+  left: 0;
+}
+
+@utility start-0 {
+  inset-inline-start: 0;
+}
+
+@utility end-0 {
+  inset-inline-end: 0;
+}
+
+@utility inset-0 {
+  inset: 0;
+}
+
+@utility inset-x-0 {
+  inset-inline: 0;
+}
+
+@utility inset-y-0 {
+  inset-block: 0;
+}
+
+@utility m-0 {
+  margin: 0;
+}
+
+@utility mx-0 {
+  margin-inline: 0;
+}
+
+@utility my-0 {
+  margin-block: 0;
+}
+
+@utility ms-0 {
+  margin-inline-start: 0;
+}
+
+@utility me-0 {
+  margin-inline-end: 0;
+}
+
+@utility mt-0 {
+  margin-top: 0;
+}
+
+@utility mr-0 {
+  margin-right: 0;
+}
+
+@utility mb-0 {
+  margin-bottom: 0;
+}
+
+@utility ml-0 {
+  margin-left: 0;
+}
+
+@utility p-0 {
+  padding: 0;
+}
+
+@utility px-0 {
+  padding-inline: 0;
+}
+
+@utility py-0 {
+  padding-block: 0;
+}
+
+@utility ps-0 {
+  padding-inline-start: 0;
+}
+
+@utility pe-0 {
+  padding-inline-end: 0;
+}
+
+@utility pt-0 {
+  padding-top: 0;
+}
+
+@utility pr-0 {
+  padding-right: 0;
+}
+
+@utility pb-0 {
+  padding-bottom: 0;
+}
+
+@utility pl-0 {
+  padding-left: 0;
+}
+
+@utility gap-0 {
+  gap: 0;
+}
+
+@utility gap-x-0 {
+  column-gap: 0;
+}
+
+@utility gap-y-0 {
+  row-gap: 0;
+}
+
+@utility font-numeric {
+  font-variant-numeric: var(--font-numeric);
+}

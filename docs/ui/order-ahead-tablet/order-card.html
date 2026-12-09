@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB" data-device="tablet">
+<html lang="en-US" data-device="tablet">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,15 +32,15 @@
   <p class="doc-title">T1a Order card: order states (OC-1 to OC-35)</p>
   <dl class="doc-meta">
     <dt>Feature</dt><dd>order-ahead-tablet. <a href="index.html">All screens</a>. Item unavailable, swap or refund states (OC-36 to OC-47): <a href="order-card-unavailable.html">order-card-unavailable.html</a>.</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/flow.md</code> (Phase 4, revision 2026-12-04d): §2.3 to §2.15, §3.2 rows OC-1 to OC-35; copy §4.1 to §4.3.</dd>
-    <dt>Design system</dt><dd>0.3.1. Order card <code>full</code> (components.md §7) with order status <code>full</code>, <code>audience="barista"</code> (§8), cue tags, item rows (§6), Undo (patterns §7) with seconds countdown (§13), banner Error inline (§9), toast (§11). Money is hidden on the board card and shown in T2 (OC-32 shows the T2 money block).</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/flow.md</code> (Phase 4, revision 2026-12-04d; copy, money, times and spelling updated to Phase 5 revision 2026-12-07b and order contract revision 5): §2.3 to §2.15, §3.2 rows OC-1 to OC-35; copy §4.1 to §4.3. Focus and Clears notes on OC-15, OC-16, OC-18, OC-20, OC-24, OC-31 and OC-34 follow tablet flow revision 2026-12-07e, §2.15 "Inline order messages: what clears them" and "Focus when an inline order message appears" (focus rules 1 to 5), and rows OC-18, OC-24 and OC-34.</dd>
+    <dt>Design system</dt><dd>0.6.4 (2026-12-07; the OC-34 notes checked against patterns §18 "OC-34 page-level message" (0.6.4); banner markup and the OC-18, OC-24 and OC-31 notes checked against 0.6.2, no change since; the other frames unchanged since 0.3.1). Banners follow components.md §9 "How a banner is announced": inline order messages <code>role="alert"</code> with no <code>tabindex</code>; the OC-31 page-level message <code>tabindex="-1"</code> with no <code>role</code>; the OC-34 page-level message focused (as OC-31) when focus rule 3 moves focus to it, else urgent live (<code>role="alert"</code>, no <code>tabindex</code>), chosen when it appears and never switched. Order card <code>full</code> (components.md §7) with order status <code>full</code>, <code>audience="barista"</code> (§8), cue tags, item rows (§6), Undo (patterns §7) with seconds countdown (§13), banner Error inline (§9), toast (§11). Money is hidden on the board card and shown in T2 (OC-32 shows the T2 money block).</dd>
     <dt>How to read</dt><dd>Each card is shown at the board column width at 1194 px (366 px), on the page background. The same card component is used in T2 (order detail), with money and per-item "Mark unavailable" added. Each row of flow §3.2 applies to both.</dd>
-    <dt>Order-status slots (components.md §8, same as the phone)</dt><dd>1 Status badge · 2 Reason label (Cancelled) · 3 Description (empty for <code>barista</code>) · 4 Pickup line · 5 Ready-by line (or the time-added line), <b>only while Received or Being made</b>; empty on Ready, Picked up and Cancelled (including Cancelled cards waiting for "Got it"), back after Undo of Mark ready · 6 Flags · 7 Notices (empty for <code>barista</code>) · 8 Timestamps: one line, last in the order status, every timestamp the order has in time order ("Placed {time}", "Started {time}", "Ready {time}", "Picked up {time}", "Cancelled {time}"). Outside the component, in card order: start-by line (scheduled, while Received), items, actions. Nothing else on the card shows a timestamp.</dd>
+    <dt>Order-status slots (components.md §8, same as the phone)</dt><dd>1 Status badge · 2 Reason label (Canceled) · 3 Description (empty for <code>barista</code>) · 4 Pickup line · 5 Ready-by line (or the time-added line), <b>only while Received or Being made</b>; empty on Ready, Picked up and Canceled (including Canceled cards waiting for "Got it"), back after Undo of Mark ready · 6 Flags · 7 Notices (empty for <code>barista</code>) · 8 Timestamps: one line, last in the order status, every timestamp the order has in time order ("Placed {time}", "Started {time}", "Ready {time}", "Picked up {time}", "Canceled {time}"). Outside the component, in card order: start-by line (scheduled, while Received), items, actions. Nothing else on the card shows a timestamp.</dd>
     <dt>Proposed additions</dt><dd>None. The underlined "Order {n}" that opens T2 (was PA-1) is accepted: components.md §7, "Open link (tablet board)".</dd>
     <dt>Assumptions</dt><dd><ul>
       <li>Accessible names "Start making, Order {n}", "Mark ready, Order {n}", "Mark picked up, Order {n}" come from copy deck 4.1 (flow 2026-12-04c).</li>
-      <li>While one action on a card is pending, the card's other actions are <code>aria-disabled</code> at once with no written reason (the loading button is the reason); they ignore taps straight away but turn grey only after <code>--loading-show-delay</code> (components.md §7 "Action pending", 0.3.0).</li>
-      <li>Closing time 17:00 in sweep examples (sample).</li>
+      <li>While one action on a card is pending, the card's other actions are <code>aria-disabled</code> at once with no written reason (the loading button is the reason); they ignore taps straight away but turn gray only after <code>--loading-show-delay</code> (components.md §7 "Action pending", 0.3.0).</li>
+      <li>Closing time 5:00&#8239;PM in sweep examples (sample).</li>
     </ul></dd>
   </dl>
   <nav class="doc-toc" aria-label="States in this file">
@@ -57,7 +57,7 @@
   <div class="cardstage">
     <article class="ocard ocard--new" aria-labelledby="c1-o"><div class="ocard__head"><h3 class="ocard__num" id="c1-o"><a class="ocard__open" href="order-detail.html">Order 46</a></h3><p class="ocard__name">Tom</p></div>
       <p class="ocard__cue"><span class="tag tag--new"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg>Just in</span></p>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42</p><p class="os-ts"><span>Placed 10:32</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42&#8239;AM</p><p class="os-ts"><span>Placed 10:32&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Large</p></li></ul>
       <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 46">Start making</button></div></article>
   </div>
@@ -65,12 +65,12 @@
 
 <figure class="frame" id="OC-2">
   <figcaption><p class="frame-label"><span class="frame-id">OC-2</span> Arrived, scheduled</p>
-    <div class="frame-notes"><p><b>Trigger:</b> C1 for a scheduled order. Arrival sound; card in Later today (or in Received if already past its start-by time, one alert only). Pickup line "Pickup at {time}"; ready-by slot empty for scheduled orders; start-by line directly after the order status. "Start making" (early) allowed.</p><p><b>Announces:</b> "Order 48 for Hannah, Received. Pickup at 12:30."</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> C1 for a scheduled order. Arrival sound; card in Later today (or in Received if already past its start-by time, one alert only). Pickup line "Pickup at {time}"; ready-by slot empty for scheduled orders; start-by line directly after the order status. "Start making" (early) allowed.</p><p><b>Announces:</b> "Order 48 for Hannah, Received. Pickup at 12:30&#8239;PM."</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard ocard--new" aria-labelledby="c2-o"><div class="ocard__head"><h3 class="ocard__num" id="c2-o"><a class="ocard__open" href="order-detail.html">Order 48</a></h3><p class="ocard__name">Hannah</p></div>
       <p class="ocard__cue"><span class="tag tag--new"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg>Just in</span></p>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">Pickup at 12:30</p><p class="os-ts"><span>Placed 10:32</span></p></div>
-      <p class="startby">Start by 12:20</p>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">Pickup at 12:30&#8239;PM</p><p class="os-ts"><span>Placed 10:32&#8239;AM</span></p></div>
+      <p class="startby">Start by 12:20&#8239;PM</p>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">2 x Flat white</span></p><p class="item__opts">Extra shot</p></li></ul>
       <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 48">Start making</button></div></article>
   </div>
@@ -82,8 +82,8 @@
   <div class="cardstage">
     <article class="ocard ocard--new" aria-labelledby="c3-o"><div class="ocard__head"><h3 class="ocard__num" id="c3-o"><a class="ocard__open" href="order-detail.html">Order 49</a></h3><p class="ocard__name">Leo</p></div>
       <p class="ocard__cue"><span class="tag tag--new"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg>Just in</span></p>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:44</p>
-        <div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed.</span><span>Waiting for Leo <span role="timer">(5 min left)</span>.</span></p></div><p class="os-ts"><span>Placed 10:34</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:44&#8239;AM</p>
+        <div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>Swap or refund needed.</span><span>Waiting for Leo <span role="timer">(5 min left)</span>.</span></p></div><p class="os-ts"><span>Placed 10:34&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Flat white</span><span class="tag itag itag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></p><p class="item__opts">Oat milk</p></li><li class="item"><p class="item__title"><span class="item__name">1 x Banana bread</span></p></li></ul>
       <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 49">Start making</button></div></article>
   </div>
@@ -91,12 +91,12 @@
 
 <figure class="frame" id="OC-4">
   <figcaption><p class="frame-label"><span class="frame-id">OC-4</span> Start-by reached</p>
-    <div class="frame-notes"><p><b>Trigger:</b> S8. Start-by sound (same as arrival); card moves from Later today into Received; status unchanged; cue "Time to start" (<code>alarm-clock</code>) until first touch. The customer sees nothing.</p><p><b>Announces:</b> "Order 39 for Ellie, Received. Start by 10:30."</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> S8. Start-by sound (same as arrival); card moves from Later today into Received; status unchanged; cue "Time to start" (<code>alarm-clock</code>) until first touch. The customer sees nothing.</p><p><b>Announces:</b> "Order 39 for Ellie, Received. Start by 10:30&#8239;AM."</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard ocard--new" aria-labelledby="c4-o"><div class="ocard__head"><h3 class="ocard__num" id="c4-o"><a class="ocard__open" href="order-detail.html">Order 39</a></h3><p class="ocard__name">Ellie</p></div>
       <p class="ocard__cue"><span class="tag tag--new"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alarm-clock"/></svg>Time to start</span></p>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">Pickup at 10:40</p><p class="os-ts"><span>Placed 09:15</span></p></div>
-      <p class="startby">Start by 10:30</p>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">Pickup at 10:40&#8239;AM</p><p class="os-ts"><span>Placed 9:15&#8239;AM</span></p></div>
+      <p class="startby">Start by 10:30&#8239;AM</p>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">2 x Cappuccino</span></p><p class="item__opts">Large</p></li><li class="item"><p class="item__title"><span class="item__name">1 x Banana bread</span></p></li></ul>
       <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 39">Start making</button></div></article>
   </div>
@@ -124,7 +124,7 @@
     <div class="frame-notes"><p><b>Trigger:</b> "Start making" tapped. The tap is the first touch, so "Just in" has gone. Primary in its loading state (spinner before the label, label kept, width unchanged, <code>aria-disabled="true"</code>, repeat taps ignored). Spinner only if the wait is longer than <code>--loading-show-delay</code>.</p><p><b>Announces once:</b> "Updating…".</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard" aria-labelledby="c7-o"><div class="ocard__head"><h3 class="ocard__num" id="c7-o"><a class="ocard__open" href="order-detail.html">Order 46</a></h3><p class="ocard__name">Tom</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42</p><p class="os-ts"><span>Placed 10:32</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:42&#8239;AM</p><p class="os-ts"><span>Placed 10:32&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Large</p></li></ul>
       <div class="actions"><button type="button" class="btn btn--primary is-loading" aria-disabled="true" aria-label="Start making, Order 46"><span class="spinner" aria-hidden="true"></span>Start making</button></div></article>
   </div>
@@ -135,7 +135,7 @@
     <div class="frame-notes"><p><b>Trigger:</b> server accepts B1. "Undo" (quiet) with "{s} s left" (text, <code>role="timer"</code>) and the decorative bar, on the left, opposite "Mark ready" on the right, at least <code>--space-target-gap</code> apart. Counts 10 to 0. Accessible name "Undo, Order 42, 10 seconds left". The card keeps its place until the countdown ends.</p><p><b>Announces once:</b> "Order 42, Being made. Undo for 10 seconds."</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard" aria-labelledby="c8-o"><div class="ocard__head"><h3 class="ocard__num" id="c8-o"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38&#8239;AM</p><p class="os-ts"><span>Placed 10:28&#8239;AM</span> <span>Started 10:32&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
       <div class="actions"><div class="undo"><button type="button" class="btn btn--quiet" aria-label="Undo, Order 42, 10 seconds left">Undo</button><span class="countdown"><span role="timer">10 s left</span><span class="countdown__bar" aria-hidden="true"><span class="countdown__fill" style="width:100%"></span></span></span></div><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 42">Mark ready</button></div></article>
   </div>
@@ -146,7 +146,7 @@
     <div class="frame-notes"><p><b>Trigger:</b> "Undo" within 10 s of B1 (B2). Status Received; "Started {time}" cleared; "Start making" again. The customer can cancel again.</p><p><b>Announces:</b> "Order 42, Received."</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard" aria-labelledby="c9-o"><div class="ocard__head"><h3 class="ocard__num" id="c9-o"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38</p><p class="os-ts"><span>Placed 10:28</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38&#8239;AM</p><p class="os-ts"><span>Placed 10:28&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
       <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 42">Start making</button></div></article>
   </div>
@@ -157,7 +157,7 @@
     <div class="frame-notes"><p><b>Trigger:</b> Undo countdown over. Undo and bar removed; "Mark ready". "Mark unavailable" for items is in T2 (open the order).</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard" aria-labelledby="c10-o"><div class="ocard__head"><h3 class="ocard__num" id="c10-o"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38&#8239;AM</p><p class="os-ts"><span>Placed 10:28&#8239;AM</span> <span>Started 10:32&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
       <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 42">Mark ready</button></div></article>
   </div>
@@ -168,7 +168,7 @@
     <div class="frame-notes"><p><b>Trigger:</b> "Mark ready" tapped. Primary loading, can't be tapped again. <b>Announces once:</b> "Updating…".</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard" aria-labelledby="c11-o"><div class="ocard__head"><h3 class="ocard__num" id="c11-o"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38&#8239;AM</p><p class="os-ts"><span>Placed 10:28&#8239;AM</span> <span>Started 10:32&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
       <div class="actions"><button type="button" class="btn btn--primary is-loading" aria-disabled="true" aria-label="Mark ready, Order 42"><span class="spinner" aria-hidden="true"></span>Mark ready</button></div></article>
   </div>
@@ -179,7 +179,7 @@
     <div class="frame-notes"><p><b>Trigger:</b> server accepts B3. Status Ready, "Ready {time}" added to the slot 8 timestamp line, "Mark picked up", "Undo" with countdown. The ready-by line goes ("Ready {time}" replaces it); "ASAP" stays. Shown at 3 s left: from <code>--countdown-low-threshold-undo</code> the bar uses <code>--color-countdown-fill-low</code> (decorative; the text carries the time). No Ready push to the customer until ready confirmed (S10).</p><p><b>Announces once:</b> "Order 42, Ready. Undo for 10 seconds."</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard" aria-labelledby="c12-o"><div class="ocard__head"><h3 class="ocard__num" id="c12-o"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span> <span>Ready 10:36</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:28&#8239;AM</span> <span>Started 10:32&#8239;AM</span> <span>Ready 10:36&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
       <div class="actions"><div class="undo"><button type="button" class="btn btn--quiet" aria-label="Undo, Order 42, 3 seconds left">Undo</button><span class="countdown countdown--low"><span role="timer">3 s left</span><span class="countdown__bar" aria-hidden="true"><span class="countdown__fill" style="width:30%"></span></span></span></div><button type="button" class="btn btn--primary" aria-label="Mark picked up, Order 42">Mark picked up</button></div></article>
   </div>
@@ -187,10 +187,10 @@
 
 <figure class="frame" id="OC-13">
   <figcaption><p class="frame-label"><span class="frame-id">OC-13</span> Back to Being made</p>
-    <div class="frame-notes"><p><b>Trigger:</b> "Undo" within 10 s of B3 (B4). "Ready {time}" cleared; no ready confirmed, so no Ready push. The ready-by line comes back ("Ready around 10:38"). Here the ready-by time (10:38) has passed, so "Running late" comes back with "Add 5 min" beside the primary.</p><p><b>Announces:</b> "Order 42, Being made, Running late."</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> "Undo" within 10 s of B3 (B4). "Ready {time}" cleared; no ready confirmed, so no Ready push. The ready-by line comes back ("Ready around 10:38&#8239;AM"). Here the ready-by time (10:38&#8239;AM) has passed, so "Running late" comes back with "Add 5 min" beside the primary.</p><p><b>Announces:</b> "Order 42, Being made, Running late."</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard" aria-labelledby="c13-o"><div class="ocard__head"><h3 class="ocard__num" id="c13-o"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38</p><div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Running late</span></p></div><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:38&#8239;AM</p><div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Running late</span></p></div><p class="os-ts"><span>Placed 10:28&#8239;AM</span> <span>Started 10:32&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
       <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Add 5 min, Order 42">Add 5 min</button><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 42">Mark ready</button></div></article>
   </div>
@@ -201,7 +201,7 @@
     <div class="frame-notes"><p><b>Trigger:</b> S10, 10 s after B3 with the order still Ready. Undo and countdown go; nothing else changes on the tablet (the customer now gets the Ready push and in-page alert). Not announced separately.</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard" aria-labelledby="c14-o"><div class="ocard__head"><h3 class="ocard__num" id="c14-o"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span> <span>Ready 10:36</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:28&#8239;AM</span> <span>Started 10:32&#8239;AM</span> <span>Ready 10:36&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
       <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark picked up, Order 42">Mark picked up</button></div></article>
   </div>
@@ -209,10 +209,12 @@
 
 <figure class="frame" id="OC-15">
   <figcaption><p class="frame-label"><span class="frame-id">OC-15</span> Undo too late</p>
-    <div class="frame-notes"><p><b>Trigger:</b> Undo reaches the server after the 10 s window. Card shows the current state (Ready, Undo gone) with an inline Error banner above the actions, <code>role="alert"</code>. Clears on the next action on this card, never on a timer.</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> Undo reaches the server after the 10 s window. Card shows the current state (Ready, Undo gone) with an inline Error banner above the actions, <code>role="alert"</code>.</p>
+      <p><b>Focus:</b> the tapped "Undo" is gone, so focus moves to the order's main action, "Mark picked up" (flow §2.15, focus rule 2). Never moved to the message.</p>
+      <p><b>Clears:</b> when the barista's next action on this order (on the card or in T2) succeeds; or when the status is no longer Ready. A refused or failed action replaces it with the new message. Not by opening T2, tapping a blocked control or acting on another order. Not kept through a reload. Never on a timer (flow §2.15, 2026-12-07c).</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard" aria-labelledby="c15-o"><div class="ocard__head"><h3 class="ocard__num" id="c15-o"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span> <span>Ready 10:36</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:28&#8239;AM</span> <span>Started 10:32&#8239;AM</span> <span>Ready 10:36&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
       <div class="banner banner--error" role="alert"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p>Too late to undo. Order 42 is Ready.</p></div></div>
       <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark picked up, Order 42">Mark picked up</button></div></article>
@@ -221,13 +223,15 @@
 
 <figure class="frame" id="OC-16">
   <figcaption><p class="frame-label"><span class="frame-id">OC-16</span> Undo refused, order moved on</p>
-    <div class="frame-notes"><p><b>Trigger:</b> Undo refused because the order changed another way first. Example: the barista tapped "Undo" after "Start making" just as the choice window ended and S1 refunded Ade's only item, so the order is Cancelled with "All items unavailable". Card shows that state with the change attention and an inline Error banner (barista refusal message).</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> Undo refused because the order changed another way first. Example: the barista tapped "Undo" after "Start making" just as the choice window ended and S1 refunded Ade's only item, so the order is Canceled with "All items unavailable". Card shows that state with the change attention and an inline Error banner (barista refusal message).</p>
+      <p><b>Focus:</b> the tapped "Undo" is gone, so focus moves to the order's main action, "Got it" (flow §2.15, focus rule 2). Never moved to the message.</p>
+      <p><b>Clears:</b> when the barista's next action on this order (on the card or in T2, here "Got it") succeeds; or when the status changes from the one it names. A refused or failed action replaces it with the new message. Not by opening T2, tapping a blocked control or acting on another order. Not kept through a reload. Never on a timer (flow §2.15, 2026-12-07c).</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard ocard--change" aria-labelledby="c16-o"><div class="ocard__head"><h3 class="ocard__num" id="c16-o"><a class="ocard__open" href="order-detail.html">Order 50</a></h3><p class="ocard__name">Ade</p></div>
       <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">All items unavailable</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:35</span> <span>Started 10:41</span> <span>Cancelled 10:41</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Canceled</span><span class="os-reason">All items unavailable</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:35&#8239;AM</span> <span>Started 10:41&#8239;AM</span> <span>Canceled 10:41&#8239;AM</span></p></div>
       <ul class="items"><li class="item item--changed item--refunded"><p class="item__title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span class="item__name">1 x Latte</span><span class="tag itag itag--item_refunded"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo-2"/></svg>Item refunded</span></p><p class="item__opts">Oat milk</p></li></ul>
-      <div class="banner banner--error" role="alert"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p>Order 50 changed before your tap went through. It's now Cancelled.</p></div></div>
+      <div class="banner banner--error" role="alert"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p>Order 50 changed before your tap went through. It's now Canceled.</p></div></div>
       <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Got it, Order 50">Got it</button></div></article>
   </div>
 </figure>
@@ -242,7 +246,7 @@
     <div class="frame-notes"><p><b>Trigger:</b> "Mark picked up" tapped (no confirmation). Primary loading. <b>Announces once:</b> "Updating…".</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard" aria-labelledby="c17-o"><div class="ocard__head"><h3 class="ocard__num" id="c17-o"><a class="ocard__open" href="order-detail.html">Order 37</a></h3><p class="ocard__name">Jo</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18</span> <span>Started 10:21</span> <span>Ready 10:29</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:18&#8239;AM</span> <span>Started 10:21&#8239;AM</span> <span>Ready 10:29&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Extra shot</p></li></ul>
       <div class="actions"><button type="button" class="btn btn--primary is-loading" aria-disabled="true" aria-label="Mark picked up, Order 37"><span class="spinner" aria-hidden="true"></span>Mark picked up</button></div></article>
   </div>
@@ -250,11 +254,11 @@
 
 <figure class="frame" id="OC-18">
   <figcaption><p class="frame-label"><span class="frame-id">OC-18</span> Picked up</p>
-    <div class="frame-notes"><p><b>Trigger:</b> server accepts B5 (also inside the Ready countdown, when no ready confirmed is sent). The card leaves the list at once; a toast (message only, bottom right, <code>role="status"</code>, at least <code>--toast-duration</code>) confirms it; the order is in Finished today with "Picked up {time}" (see <a href="finished-today.html#T4-2">T4-2</a>). No Undo. If the card had focus, focus moves to the next card in the group.</p><p><b>Announces:</b> "Order 37, Picked up." (the toast's own text is also read).</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> server accepts B5 (also inside the Ready countdown, when no ready confirmed is sent). The card leaves the list at once; a toast (message only, bottom right, <code>role="status"</code>, at least <code>--toast-duration</code>) confirms it; the order is in Finished today with "Picked up {time}" (see <a href="finished-today.html#T4-2">T4-2</a>). No Undo.</p><p><b>Focus (flow §2.15, focus rule 5, 2026-12-07e):</b> if focus was on the card or a control in it, it moves to the first of these still on T1: the next card in the same group (the one that now follows the removed card's place in the group's sort order), else the previous card in that group, else that group's heading (it stays when the group is empty; for Later today, its show and hide button), else the list heading "Orders". On a card, focus lands on its "Order {n}" link. A heading that takes focus this way gets <code>tabindex="-1"</code>. Here Order 42 is the only card left in Ready, so focus goes to its "Order 42" link. If focus wasn't in the card, it stays where it is.</p><p><b>Announces:</b> "Order 37, Picked up." (the toast's own text is also read).</p></div></figcaption>
   <div class="cardstage cardstage--toast">
     <section aria-labelledby="c18-g"><h2 class="group__title" id="c18-g"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</h2>
       <ul class="group__list"><li><article class="ocard" aria-labelledby="c18-o"><div class="ocard__head"><h3 class="ocard__num" id="c18-o"><a class="ocard__open" href="order-detail.html">Order 42</a></h3><p class="ocard__name">Sam</p></div>
-        <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:28</span> <span>Started 10:32</span> <span>Ready 10:36</span></p></div>
+        <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:28&#8239;AM</span> <span>Started 10:32&#8239;AM</span> <span>Ready 10:36&#8239;AM</span></p></div>
         <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Hot chocolate</span></p></li></ul>
         <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark picked up, Order 42">Mark picked up</button></div></article></li></ul></section>
     <div style="min-height: calc(var(--control-height) * 2);"></div>
@@ -268,12 +272,12 @@
 <div class="frames frames--cards">
 
 <figure class="frame" id="OC-19">
-  <figcaption><p class="frame-label"><span class="frame-id">OC-19</span> Cancelled by customer</p>
-    <div class="frame-notes"><p><b>Trigger:</b> C3. Change sound; reminder every 60 s until "Got it". Attention <b>change</b>: amber left edge, amber card fill, cue "Check this order" (<code>eye</code>). Stays where it was. "Start making" replaced by secondary "Got it"; no primary on this card. Counted in the changes summary.</p><p><b>Announces:</b> "Order 45 for Kofi, Cancelled, Cancelled by customer."</p></div></figcaption>
+  <figcaption><p class="frame-label"><span class="frame-id">OC-19</span> Canceled by customer</p>
+    <div class="frame-notes"><p><b>Trigger:</b> C3. Change sound; reminder every 60 s until "Got it". Attention <b>change</b>: amber left edge, amber card fill, cue "Check this order" (<code>eye</code>). Stays where it was. "Start making" replaced by secondary "Got it"; no primary on this card. Counted in the changes summary.</p><p><b>Announces:</b> "Order 45 for Kofi, Canceled, Canceled by customer."</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard ocard--change" aria-labelledby="c19-o"><div class="ocard__head"><h3 class="ocard__num" id="c19-o"><a class="ocard__open" href="order-detail.html">Order 45</a></h3><p class="ocard__name">Kofi</p></div>
       <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">Cancelled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:30</span> <span>Cancelled 10:31</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Canceled</span><span class="os-reason">Canceled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:30&#8239;AM</span> <span>Canceled 10:31&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Latte</span></p><p class="item__opts">Large</p></li></ul>
       <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Got it, Order 45">Got it</button></div></article>
   </div>
@@ -281,13 +285,15 @@
 
 <figure class="frame" id="OC-20">
   <figcaption><p class="frame-label"><span class="frame-id">OC-20</span> Start making lost to a cancel</p>
-    <div class="frame-notes"><p><b>Trigger:</b> the barista's B1 refused because C3 arrived first. As OC-19 plus the inline Error banner, <code>role="alert"</code>. Clears on "Got it".</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> the barista's B1 refused because C3 arrived first. As OC-19 plus the inline Error banner, <code>role="alert"</code>.</p>
+      <p><b>Focus:</b> the tapped "Start making" is gone (replaced by "Got it"), so focus moves to the order's main action, "Got it" (flow §2.15, focus rule 2). Never moved to the message.</p>
+      <p><b>Clears:</b> when the barista's next action on this order (on the card or in T2, here "Got it") succeeds; or when the status changes from the one it names. A refused or failed action replaces it with the new message. Not by opening T2, tapping a blocked control or acting on another order. Not kept through a reload. Never on a timer (flow §2.15, 2026-12-07c).</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard ocard--change" aria-labelledby="c20-o"><div class="ocard__head"><h3 class="ocard__num" id="c20-o"><a class="ocard__open" href="order-detail.html">Order 45</a></h3><p class="ocard__name">Kofi</p></div>
       <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">Cancelled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:30</span> <span>Cancelled 10:31</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Canceled</span><span class="os-reason">Canceled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:30&#8239;AM</span> <span>Canceled 10:31&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Latte</span></p><p class="item__opts">Large</p></li></ul>
-      <div class="banner banner--error" role="alert"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p>Order 45 changed before your tap went through. It's now Cancelled.</p></div></div>
+      <div class="banner banner--error" role="alert"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p>Order 45 changed before your tap went through. It's now Canceled.</p></div></div>
       <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Got it, Order 45">Got it</button></div></article>
   </div>
 </figure>
@@ -304,7 +310,7 @@
   <div class="cardstage">
     <article class="ocard ocard--change" aria-labelledby="c22-o"><div class="ocard__head"><h3 class="ocard__num" id="c22-o"><a class="ocard__open" href="order-detail.html">Order 45</a></h3><p class="ocard__name">Kofi</p></div>
       <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">Cancelled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:30</span> <span>Cancelled 10:31</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Canceled</span><span class="os-reason">Canceled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:30&#8239;AM</span> <span>Canceled 10:31&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Latte</span></p><p class="item__opts">Large</p></li></ul>
       <div class="actions"><button type="button" class="btn btn--secondary is-loading" aria-disabled="true" aria-label="Got it, Order 45"><span class="spinner" aria-hidden="true"></span>Got it</button></div></article>
   </div>
@@ -312,10 +318,10 @@
 
 <figure class="frame" id="OC-23">
   <figcaption><p class="frame-label"><span class="frame-id">OC-23</span> Acknowledged</p>
-    <div class="frame-notes"><p><b>Trigger:</b> the server stores the acknowledgement. The cue, the amber edge and fill, and every changed-item mark go; the reminder sound stops if nothing else is waiting; the changes summary counts down (hidden at 0). <b>Cancelled</b> orders move to Finished today straight away (no toast). <b>Other orders</b> stay, as here: Order 40 after Got it on a swap, with "Swapped" and "Swapped from Latte" kept and "Mark ready" usable.</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> the server stores the acknowledgement. The cue, the amber edge and fill, and every changed-item mark go; the reminder sound stops if nothing else is waiting; the changes summary counts down (hidden at 0). <b>Canceled</b> orders move to Finished today straight away (no toast). <b>Other orders</b> stay, as here: Order 40 after Got it on a swap, with "Swapped" and "Swapped from Latte" kept and "Mark ready" usable.</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard" aria-labelledby="c23-o"><div class="ocard__head"><h3 class="ocard__num" id="c23-o"><a class="ocard__open" href="order-detail.html">Order 40</a></h3><p class="ocard__name">Priya</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36</p><p class="os-ts"><span>Placed 10:26</span> <span>Started 10:27</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:36&#8239;AM</p><p class="os-ts"><span>Placed 10:26&#8239;AM</span> <span>Started 10:27&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">2 x Flat white</span><span class="tag itag itag--swapped"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left-right"/></svg>Swapped</span></p><p class="item__from">Swapped from Latte</p><p class="item__opts">Extra shot</p></li><li class="item"><p class="item__title"><span class="item__name">1 x Croissant</span></p></li></ul>
       <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 40">Mark ready</button></div></article>
   </div>
@@ -323,11 +329,14 @@
 
 <figure class="frame" id="OC-24">
   <figcaption><p class="frame-label"><span class="frame-id">OC-24</span> Got it failed</p>
-    <div class="frame-notes"><p><b>Trigger:</b> server error. Attention stays; "Got it" back to normal; inline Error banner with secondary "Try again" (described by the banner message), <code>role="alert"</code>. Both "Try again" and "Got it" retry: whichever is tapped shows loading and the other is blocked (no written reason). Clears when "Try again" or "Got it" succeeds.</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> server error. Attention stays; "Got it" back to normal; inline Error banner with secondary "Try again" (described by the banner message), <code>role="alert"</code>. Both "Try again" and "Got it" retry: whichever is tapped shows loading and the other is blocked (no written reason).</p>
+      <p><b>Focus:</b> while the message shows, focus stays on the tapped "Got it" (or "Try again", after a repeat failure), which is still on screen (flow §2.15, focus rule 1). Never moved to the message.</p>
+      <p><b>When the retry succeeds:</b> the order moves to Finished today and the card leaves the board, taking its message with it, so focus rule 5 applies (as OC-18): if focus was in the card, it moves to the next card in the same group (its "Order {n}" link), else the previous card in that group, else the group heading, else the list heading. If focus wasn't in the card, it stays where it is. <b>In T2:</b> T2 stays open, read-only, and focus goes to the T2 heading (focus rule 2, preference 5); on "Close", focus on T1 goes where rule 5 would have sent it.</p>
+      <p><b>Clears:</b> when "Try again" or "Got it" (the barista's next action on this order, on the card or in T2) succeeds, which takes the card off the board; or when the order's status changes. A further failure replaces it with the new message. Not by opening T2, tapping a blocked control or acting on another order. Not kept through a reload. Never on a timer (flow §2.15, 2026-12-07e).</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard ocard--change" aria-labelledby="c24-o"><div class="ocard__head"><h3 class="ocard__num" id="c24-o"><a class="ocard__open" href="order-detail.html">Order 45</a></h3><p class="ocard__name">Kofi</p></div>
       <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">Cancelled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:30</span> <span>Cancelled 10:31</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Canceled</span><span class="os-reason">Canceled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:30&#8239;AM</span> <span>Canceled 10:31&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Latte</span></p><p class="item__opts">Large</p></li></ul>
       <div class="banner banner--error" role="alert"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p id="c24-m">Couldn't update Order 45. Try again.</p></div><div class="banner__actions"><button type="button" class="btn btn--secondary" aria-describedby="c24-m">Try again</button></div></div>
       <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Got it, Order 45">Got it</button></div></article>
@@ -341,16 +350,16 @@
 
 <figure class="frame" id="OC-25">
   <figcaption><p class="frame-label"><span class="frame-id">OC-25</span> Running late</p>
-    <div class="frame-notes"><p><b>Trigger:</b> S2, the ready-by time (original or moved) passes while Received or Being made. Flag "Running late" (<code>clock</code>); secondary "Add 5 min" beside the primary; no alert, no cue. Any time-added line goes. Exactly one ready-by line.</p><p><b>(a) ASAP, after an earlier Add 5 min:</b> the ready-by line shows "Ready around {time}" with the moved time (10:35, was 10:30). <b>(b) Scheduled:</b> "Pickup at {time}" only.</p><p><b>Announces:</b> "Order 43, Received, Running late."</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> S2, the ready-by time (original or moved) passes while Received or Being made. Flag "Running late" (<code>clock</code>); secondary "Add 5 min" beside the primary; no alert, no cue. Any time-added line goes. Exactly one ready-by line.</p><p><b>(a) ASAP, after an earlier Add 5 min:</b> the ready-by line shows "Ready around {time}" with the moved time (10:35&#8239;AM, was 10:30&#8239;AM). <b>(b) Scheduled:</b> "Pickup at {time}" only.</p><p><b>Announces:</b> "Order 43, Received, Running late."</p></div></figcaption>
   <div class="cardstage">
     <p class="frame-sub">(a) ASAP, moved time passed</p>
     <article class="ocard" aria-labelledby="c25a-o"><div class="ocard__head"><h3 class="ocard__num" id="c25a-o"><a class="ocard__open" href="order-detail.html">Order 43</a></h3><p class="ocard__name">Ben</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:35</p><div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Running late</span></p></div><p class="os-ts"><span>Placed 10:20</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:35&#8239;AM</p><div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Running late</span></p></div><p class="os-ts"><span>Placed 10:20&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Flat white</span></p><p class="item__opts">Extra shot</p></li></ul>
       <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Add 5 min, Order 43">Add 5 min</button><button type="button" class="btn btn--primary" aria-label="Start making, Order 43">Start making</button></div></article>
     <p class="frame-sub">(b) Scheduled</p>
     <article class="ocard" aria-labelledby="c25b-o"><div class="ocard__head"><h3 class="ocard__num" id="c25b-o"><a class="ocard__open" href="order-detail.html">Order 39</a></h3><p class="ocard__name">Ellie</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">Pickup at 10:40</p><div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Running late</span></p></div><p class="os-ts"><span>Placed 09:15</span> <span>Started 10:31</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">Pickup at 10:40&#8239;AM</p><div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Running late</span></p></div><p class="os-ts"><span>Placed 9:15&#8239;AM</span> <span>Started 10:31&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">2 x Cappuccino</span></p><p class="item__opts">Large</p></li><li class="item"><p class="item__title"><span class="item__name">1 x Banana bread</span></p></li></ul>
       <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Add 5 min, Order 39">Add 5 min</button><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 39">Mark ready</button></div></article>
   </div>
@@ -358,10 +367,10 @@
 
 <figure class="frame" id="OC-26">
   <figcaption><p class="frame-label"><span class="frame-id">OC-26</span> Add 5 min in progress</p>
-    <div class="frame-notes"><p><b>Trigger:</b> "Add 5 min" tapped. That button loading; the primary <code>aria-disabled</code> while it's pending, with no written reason: the primary ignores taps at once; it turns grey only after <code>--loading-show-delay</code> (shown here after the delay). No Undo for Add 5 min. <b>Announces once:</b> "Updating…".</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> "Add 5 min" tapped. That button loading; the primary <code>aria-disabled</code> while it's pending, with no written reason: the primary ignores taps at once; it turns gray only after <code>--loading-show-delay</code> (shown here after the delay). No Undo for Add 5 min. <b>Announces once:</b> "Updating…".</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard" aria-labelledby="c26-o"><div class="ocard__head"><h3 class="ocard__num" id="c26-o"><a class="ocard__open" href="order-detail.html">Order 43</a></h3><p class="ocard__name">Ben</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:30</p><div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Running late</span></p></div><p class="os-ts"><span>Placed 10:20</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Ready around 10:30&#8239;AM</p><div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Running late</span></p></div><p class="os-ts"><span>Placed 10:20&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Flat white</span></p><p class="item__opts">Extra shot</p></li></ul>
       <div class="actions"><button type="button" class="btn btn--secondary is-loading" aria-disabled="true" aria-label="Add 5 min, Order 43"><span class="spinner" aria-hidden="true"></span>Add 5 min</button><button type="button" class="btn btn--primary" aria-disabled="true" aria-label="Start making, Order 43">Start making</button></div></article>
   </div>
@@ -369,16 +378,16 @@
 
 <figure class="frame" id="OC-27">
   <figcaption><p class="frame-label"><span class="frame-id">OC-27</span> Time added</p>
-    <div class="frame-notes"><p><b>Trigger:</b> server accepts B7. Flag and "Add 5 min" gone. <b>(a) ASAP:</b> the time-added line replaces "Ready around {time}" (one ready-by line). <b>(b) Scheduled:</b> "Pickup at {time}" stays with the time-added line under it. Plain text, no icon, never a flag. The card may re-sort only after the tap completes.</p><p><b>Announces:</b> "Order 43, Received. Now ready around 10:35."</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> server accepts B7. Flag and "Add 5 min" gone. <b>(a) ASAP:</b> the time-added line replaces "Ready around {time}" (one ready-by line). <b>(b) Scheduled:</b> "Pickup at {time}" stays with the time-added line under it. Plain text, no icon, never a flag. The card may re-sort only after the tap completes.</p><p><b>Announces:</b> "Order 43, Received. Now ready around 10:35&#8239;AM."</p></div></figcaption>
   <div class="cardstage">
     <p class="frame-sub">(a) ASAP</p>
     <article class="ocard" aria-labelledby="c27a-o"><div class="ocard__head"><h3 class="ocard__num" id="c27a-o"><a class="ocard__open" href="order-detail.html">Order 43</a></h3><p class="ocard__name">Ben</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Now ready around 10:35.</p><p class="os-ts"><span>Placed 10:20</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></p><p class="os-line">ASAP</p><p class="os-line">Now ready around 10:35&#8239;AM.</p><p class="os-ts"><span>Placed 10:20&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Flat white</span></p><p class="item__opts">Extra shot</p></li></ul>
       <div class="actions"><button type="button" class="btn btn--primary" aria-label="Start making, Order 43">Start making</button></div></article>
     <p class="frame-sub">(b) Scheduled</p>
     <article class="ocard" aria-labelledby="c27b-o"><div class="ocard__head"><h3 class="ocard__num" id="c27b-o"><a class="ocard__open" href="order-detail.html">Order 39</a></h3><p class="ocard__name">Ellie</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">Pickup at 10:40</p><p class="os-line">Now ready around 10:45.</p><p class="os-ts"><span>Placed 09:15</span> <span>Started 10:31</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></p><p class="os-line">Pickup at 10:40&#8239;AM</p><p class="os-line">Now ready around 10:45&#8239;AM.</p><p class="os-ts"><span>Placed 9:15&#8239;AM</span> <span>Started 10:31&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">2 x Cappuccino</span></p><p class="item__opts">Large</p></li><li class="item"><p class="item__title"><span class="item__name">1 x Banana bread</span></p></li></ul>
       <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark ready, Order 39">Mark ready</button></div></article>
   </div>
@@ -386,10 +395,10 @@
 
 <figure class="frame" id="OC-28">
   <figcaption><p class="frame-label"><span class="frame-id">OC-28</span> Pickup overdue</p>
-    <div class="frame-notes"><p><b>Trigger:</b> S3. Flag "Pickup overdue" (<code>hourglass</code>); stays until Picked up or Cancelled; no alert; the sort already puts it at the top of Ready. "Mark picked up" is the only action (the barista can't cancel). Shown with a 20-character first name and "10 x".</p><p><b>Announces:</b> "Order 35, Ready, Pickup overdue."</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> S3. Flag "Pickup overdue" (<code>hourglass</code>); stays until Picked up or Canceled; no alert; the sort already puts it at the top of Ready. "Mark picked up" is the only action (the barista can't cancel). Shown with a 20-character first name and "10 x".</p><p><b>Announces:</b> "Order 35, Ready, Pickup overdue."</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard" aria-labelledby="c28-o"><div class="ocard__head"><h3 class="ocard__num" id="c28-o"><a class="ocard__open" href="order-detail.html">Order 35</a></h3><p class="ocard__name">Maximiliana-Florence</p></div>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hourglass"/></svg>Pickup overdue</span></p></div><p class="os-ts"><span>Placed 10:02</span> <span>Started 10:05</span> <span>Ready 10:12</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--ready"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell-ring"/></svg>Ready</span></p><p class="os-line">ASAP</p><div class="os-flags"><p class="os-flag"><span class="tag tag--flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hourglass"/></svg>Pickup overdue</span></p></div><p class="os-ts"><span>Placed 10:02&#8239;AM</span> <span>Started 10:05&#8239;AM</span> <span>Ready 10:12&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">10 x Cappuccino</span></p></li></ul>
       <div class="actions"><button type="button" class="btn btn--primary" aria-label="Mark picked up, Order 35">Mark picked up</button></div></article>
   </div>
@@ -402,27 +411,29 @@
 
 <figure class="frame" id="OC-29">
   <figcaption><p class="frame-label"><span class="frame-id">OC-29</span> Swept, not made</p>
-    <div class="frame-notes"><p><b>Trigger:</b> S4 on a Received or Being made order. Goes straight to Finished today as a summary card (order status <code>compact</code>: badge and reason; timestamp); no alert, no cue, no "Got it".</p><p><b>Announces:</b> "Order 52 for Ellie, Cancelled, Not made before closing." (S4 has no alert but is announced.)</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> S4 on a Received or Being made order. Goes straight to Finished today as a summary card (order status <code>compact</code>: badge and reason; timestamp); no alert, no cue, no "Got it".</p><p><b>Announces:</b> "Order 52 for Ellie, Canceled, Not made before closing." (S4 has no alert but is announced.)</p></div></figcaption>
   <div class="cardstage">
-    <a class="ocard ocard--summary" href="order-detail.html"><span class="ocard__head"><span class="ocard__num">Order 52</span><span class="ocard__name">Ellie</span></span><span class="ostatus"><span class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">Not made before closing</span></span></span><span class="os-ts">Cancelled 17:00</span></a>
+    <a class="ocard ocard--summary" href="order-detail.html"><span class="ocard__head"><span class="ocard__num">Order 52</span><span class="ocard__name">Ellie</span></span><span class="ostatus"><span class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Canceled</span><span class="os-reason">Not made before closing</span></span></span><span class="os-ts">Canceled 5:00&#8239;PM</span></a>
   </div>
 </figure>
 
 <figure class="frame" id="OC-30">
   <figcaption><p class="frame-label"><span class="frame-id">OC-30</span> Swept, not picked up</p>
-    <div class="frame-notes"><p><b>Trigger:</b> S4 on a Ready order. Straight to Finished today; no alert, no "Got it".</p><p><b>Announces:</b> "Order 35 for Maximiliana-Florence, Cancelled, Not picked up."</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> S4 on a Ready order. Straight to Finished today; no alert, no "Got it".</p><p><b>Announces:</b> "Order 35 for Maximiliana-Florence, Canceled, Not picked up."</p></div></figcaption>
   <div class="cardstage">
-    <a class="ocard ocard--summary" href="order-detail.html"><span class="ocard__head"><span class="ocard__num">Order 35</span><span class="ocard__name">Maximiliana-Florence</span></span><span class="ostatus"><span class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">Not picked up</span></span></span><span class="os-ts">Cancelled 17:00</span></a>
+    <a class="ocard ocard--summary" href="order-detail.html"><span class="ocard__head"><span class="ocard__num">Order 35</span><span class="ocard__name">Maximiliana-Florence</span></span><span class="ostatus"><span class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Canceled</span><span class="os-reason">Not picked up</span></span></span><span class="os-ts">Canceled 5:00&#8239;PM</span></a>
   </div>
 </figure>
 
 <figure class="frame" id="OC-31">
   <figcaption><p class="frame-label"><span class="frame-id">OC-31</span> Sweep wins over a tap</p>
-    <div class="frame-notes"><p><b>Trigger:</b> a barista action refused because S4 arrived first (here "Mark picked up" on Order 51). The card has already left the board, so the Error banner is <b>page-level</b>, under the header, <code>role="alert"</code>. The order is in Finished today. Clears on the barista's next action anywhere, never on a timer. After the sweep the board shows its empty state.</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> a barista action refused because S4 arrived first (here "Mark picked up" on Order 51). The card has already left the board, so the Error banner is <b>page-level</b>, under the header, <code>tabindex="-1"</code> and no <code>role</code>: focus reads it, no live role (components.md §9 "How a banner is announced", focused, 0.6.2). The order is in Finished today. After the sweep the board shows its empty state.</p>
+      <p><b>Focus:</b> the card has left the board, so focus moves to the page-level message, which has <code>tabindex="-1"</code>, so focus is never lost (flow §2.15, focus rule 3). Insert the banner, then focus it in the next frame; it is read once, by focus. This, and <a href="#OC-34">OC-34</a> in its focused mode (focus rule 3), are the only cases where focus goes to a message.</p>
+      <p><b>Clears:</b> on the barista's next action anywhere (shown for the whole screen, not for one order), never on a timer (flow §2.15).</p></div></figcaption>
   <div class="screen screen--short"><div class="screen__scroll">
-    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="17:00">17:00</time></p><span class="spacer"></span>
+    <div class="app-top"><header class="app-header"><h1>Orders</h1><p class="clock"><time datetime="17:00">5:00&#8239;PM</time></p><span class="spacer"></span>
       <a class="btn btn--secondary" href="finished-today.html">Finished today</a><a class="btn btn--secondary" href="menu.html">Menu</a></header>
-      <div class="page-banners"><div class="banner banner--error" role="alert"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p>Order 51 changed before your tap went through. It's now Cancelled.</p></div></div></div>
+      <div class="page-banners"><div class="banner banner--error" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p>Order 51 changed before your tap went through. It's now Canceled.</p></div></div></div>
     </div>
     <main class="app-main"><div class="empty"><h2 class="empty__title">No orders right now.</h2><p class="empty__body">Orders appear here as soon as customers pay.</p></div></main>
   </div></div>
@@ -438,13 +449,13 @@
     <div class="frame-notes"><p><b>Trigger:</b> item refund, swap price difference, cancellation, or S7. <b>Where:</b> T2 only (money never shows on the board card). Payment state is plain text (never a badge), then "Total {amount}", then "Total refunded {amount}" only when above zero. While a refund is in progress (S7) both apps show "Total refunded {amount}" with the amount as it will be (same structure and wording as phone P6-P4). Text updates in place; not announced on its own.</p></div></figcaption>
   <div class="cardstage">
     <p class="frame-sub">Paid</p>
-    <div class="panel"><div class="money"><p class="money__state">Paid</p><p>Total £14.10</p></div></div>
+    <div class="panel"><div class="money"><p class="money__state">Paid</p><p>Total $14.10</p></div></div>
     <p class="frame-sub">Partly refunded</p>
-    <div class="panel"><div class="money"><p class="money__state">Partly refunded</p><p>Total £14.10</p><p>Total refunded £2.60</p></div></div>
+    <div class="panel"><div class="money"><p class="money__state">Partly refunded</p><p>Total $14.10</p><p>Total refunded $2.60</p></div></div>
     <p class="frame-sub">Refunded</p>
-    <div class="panel"><div class="money"><p class="money__state">Refunded</p><p>Total £14.10</p><p>Total refunded £14.10</p></div></div>
+    <div class="panel"><div class="money"><p class="money__state">Refunded</p><p>Total $14.10</p><p>Total refunded $14.10</p></div></div>
     <p class="frame-sub">Refund in progress (S7), here after a cancellation, before the refund is confirmed</p>
-    <div class="panel"><div class="money"><p class="money__state">Refund in progress</p><p>Total £14.10</p><p>Total refunded £14.10</p></div></div>
+    <div class="panel"><div class="money"><p class="money__state">Refund in progress</p><p>Total $14.10</p><p>Total refunded $14.10</p></div></div>
   </div>
 </figure>
 
@@ -454,7 +465,7 @@
   <div class="cardstage">
     <article class="ocard ocard--change" aria-labelledby="c33-o"><div class="ocard__head"><h3 class="ocard__num" id="c33-o"><a class="ocard__open" href="order-detail.html">Order 45</a></h3><p class="ocard__name">Kofi</p></div>
       <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">Cancelled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:30</span> <span>Cancelled 10:31</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Canceled</span><span class="os-reason">Canceled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:30&#8239;AM</span> <span>Canceled 10:31&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Latte</span></p><p class="item__opts">Large</p></li></ul>
       <div class="actions"><p class="blocked" id="c33-b">Can't be used while the tablet is offline.</p><button type="button" class="btn btn--secondary" aria-disabled="true" aria-describedby="c33-b" aria-label="Got it, Order 45">Got it</button></div></article>
   </div>
@@ -462,13 +473,18 @@
 
 <figure class="frame" id="OC-34">
   <figcaption><p class="frame-label"><span class="frame-id">OC-34</span> Action sent before dropping</p>
-    <div class="frame-notes"><p><b>Trigger:</b> the tablet went offline before a result arrived. After reconnect the card shows the server's state. Here "Start making" on Order 46 didn't apply because Tom cancelled first, so the card is Cancelled with the change attention (offline-time cancellation) and the inline refusal banner. It never shows a success it didn't receive. If the action did apply, the card simply shows the new state.</p></div></figcaption>
+    <div class="frame-notes"><p><b>Trigger:</b> the tablet went offline before a result arrived. After reconnect the card shows the server's state. Here "Start making" on Order 46 didn't apply because Tom canceled first, so the card is Canceled with the change attention (offline-time cancellation) and the inline refusal banner. It never shows a success it didn't receive. If the action did apply, the card simply shows the new state. Message and focus follow flow §2.15 (2026-12-07e), by where the order is when the result arrives:</p>
+      <p><b>Card still on the board (as drawn):</b> the message is inline (on the card, and in T2 if open), <code>role="alert"</code>, no <code>tabindex</code>. Focus stays on the tapped control if it's still there (focus rule 1), else moves to the order's main action (focus rule 2). Here the tapped "Start making" is gone, so focus goes to "Got it" (preference 2).</p>
+      <p><b>Order already left the board</b> (for example swept): the message is page-level under the header, looks like <a href="#OC-31">OC-31</a> and clears the same way (the barista's next action anywhere). Its mode is chosen when it appears and never switched (patterns §18 "OC-34 page-level message", 0.6.4). <b>Focused</b> when focus rule 3 moves focus to it, that is, focus was still on that order's card when the result arrived: <code>tabindex="-1"</code>, no <code>role</code>, the same markup as OC-31; it is inserted, then focused in the next frame, and focus reads it (nothing is sent to the live region). If the barista has moved on, see "Late result" below.</p>
+      <p><b>Action went through and removed the card</b> (for example "Mark picked up", or "Got it" on a Canceled order): no message; focus moves as in focus rule 5 (next card's "Order {n}" link, else the previous card, else the group heading, else the list heading; see <a href="#OC-18">OC-18</a>).</p>
+      <p><b>Late result:</b> because the result can come long after the tap, focus rules 2, 3 and 5 move focus only if focus is still on that order's card. If the barista has moved focus elsewhere since, it stays there; an inline message still announces itself through its <code>role="alert"</code>. A page-level message (order already left the board) is then <b>urgent live</b>: <code>role="alert"</code>, no <code>tabindex</code>, never focused; the <code>role="alert"</code> container is in the page before its text is set, and the alert announces it once. It looks and clears the same as the focused mode and OC-31. A later message replacing it is a new element in its own mode (patterns §18, 0.6.4).</p>
+      <p><b>Clears:</b> inline: when the barista's next action on this order (on the card or in T2, here "Got it") succeeds; or when the status changes from the one it names; a refused or failed action replaces it; not by opening T2, tapping a blocked control or acting on another order; not kept through a reload. Page-level: on the barista's next action anywhere. Never on a timer (flow §2.15, 2026-12-07e).</p></div></figcaption>
   <div class="cardstage">
     <article class="ocard ocard--change" aria-labelledby="c34-o"><div class="ocard__head"><h3 class="ocard__num" id="c34-o"><a class="ocard__open" href="order-detail.html">Order 46</a></h3><p class="ocard__name">Tom</p></div>
       <p class="ocard__cue"><span class="tag tag--change"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Check this order</span></p>
-      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Cancelled</span><span class="os-reason">Cancelled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:32</span> <span>Cancelled 10:33</span></p></div>
+      <div class="ostatus"><p class="os-row"><span class="badge badge--cancelled"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>Canceled</span><span class="os-reason">Canceled by customer</span></p><p class="os-line">ASAP</p><p class="os-ts"><span>Placed 10:32&#8239;AM</span> <span>Canceled 10:33&#8239;AM</span></p></div>
       <ul class="items"><li class="item"><p class="item__title"><span class="item__name">1 x Americano</span></p><p class="item__opts">Large</p></li></ul>
-      <div class="banner banner--error" role="alert"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p>Order 46 changed before your tap went through. It's now Cancelled.</p></div></div>
+      <div class="banner banner--error" role="alert"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><div class="banner__body"><p>Order 46 changed before your tap went through. It's now Canceled.</p></div></div>
       <div class="actions"><button type="button" class="btn btn--secondary" aria-label="Got it, Order 46">Got it</button></div></article>
   </div>
 </figure>

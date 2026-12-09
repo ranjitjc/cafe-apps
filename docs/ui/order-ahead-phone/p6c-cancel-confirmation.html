@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,10 +23,11 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P6-C: destructive confirm dialog opened by "Cancel order" on a Received order (<a href="p6-order-page.html#f-p6-1">P6-1</a>).</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (Phase 4, revision 2026-12-04e) §4.10; contract rev 4 §5.2; spec <code>features/order-ahead-phone.md</code> "P6-C"; components.md §10; patterns.md §8</dd>
-    <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07d; P6-C9 is the 07c addition) §4.10, §4.9a, §6 item 6; contract rev 5 §5.2; spec <code>features/order-ahead-phone.md</code> "P6-C"; components.md §10; patterns.md §8</dd>
+    <dt>Design system</dt><dd>0.3.1 (2026-12-04); P6-C9 was checked against 0.6.0 (2026-12-07) and uses only existing parts (Error banner, order card).</dd>
+    <dt>Banner announcements</dt><dd>Banner announcements follow design system 0.6.2 (components.md §9)</dd>
     <dt>Frames</dt><dd>390 px phone, cropped. The dialog is drawn as <code>role="dialog" aria-modal="true"</code> inside the frame; Build uses native <code>&lt;dialog&gt;</code> with <code>showModal()</code>, focus trapped, Escape = "Keep order", background inert, scrim tap does <b>not</b> close.</dd>
-    <dt>Assumptions</dt><dd>The single copy string "Cancel order {n}? We'll refund {amount}." is the dialog title (the dialog has no separate body copy). Sample order 42, £10.80.</dd>
+    <dt>Assumptions</dt><dd>The single copy string "Cancel order {n}? We'll refund {amount}." is the dialog title (the dialog has no separate body copy). Sample order 42, $10.80. Times are 12-hour <code>en-US</code> with a narrow no-break space (U+202F) before AM/PM.</dd>
     <dt>Proposed additions</dt><dd>None.</dd>
   </dl>
 </header>
@@ -47,7 +48,7 @@
         </div>
         <div class="scrim">
           <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="p6-c1-t">
-            <h2 class="dialog__title" id="p6-c1-t">Cancel order 42? We'll refund <span class="num">£10.80</span>.</h2>
+            <h2 class="dialog__title" id="p6-c1-t">Cancel order 42? We'll refund <span class="num">$10.80</span>.</h2>
             <div class="dialog__actions">
               <button type="button" class="btn btn--destructive btn--full">Cancel order</button>
               <button type="button" class="btn btn--secondary btn--full">Keep order</button>
@@ -63,7 +64,7 @@
 
     <!-- C2 -->
     <article class="pv-frame" aria-labelledby="f-p6-c2">
-      <h3 id="f-p6-c2"><span class="pv-id">P6-C2</span> Cancelling</h3>
+      <h3 id="f-p6-c2"><span class="pv-id">P6-C2</span> Canceling</h3>
       <div class="phone">
         <div class="app-main inert-bg" inert>
           <h1 class="t-display">Order 42</h1>
@@ -73,23 +74,23 @@
         </div>
         <div class="scrim">
           <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="p6-c2-t">
-            <h2 class="dialog__title" id="p6-c2-t">Cancel order 42? We'll refund <span class="num">£10.80</span>.</h2>
+            <h2 class="dialog__title" id="p6-c2-t">Cancel order 42? We'll refund <span class="num">$10.80</span>.</h2>
             <div class="dialog__actions">
-              <button type="button" class="btn btn--destructive btn--full is-loading" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>Cancelling…</button>
+              <button type="button" class="btn btn--destructive btn--full is-loading" aria-disabled="true"><span class="spinner" aria-hidden="true"></span>Canceling…</button>
               <button type="button" class="btn btn--secondary btn--full" aria-disabled="true">Keep order</button>
             </div>
           </div>
         </div>
       </div>
-      <ul class="pv-notes"><li>Destructive button loading with "Cancelling…", repeat taps ignored; "Keep order" blocked. Dialog stays open until the server answers. <b>Announce (polite):</b> "Cancelling…".</li></ul>
+      <ul class="pv-notes"><li>Destructive button loading with "Canceling…", repeat taps ignored; "Keep order" blocked. Dialog stays open until the server answers. <b>Announce (polite):</b> "Canceling…".</li></ul>
     </article>
 
     <!-- C3 -->
     <article class="pv-frame" aria-labelledby="f-p6-c3">
       <h3 id="f-p6-c3"><span class="pv-id">P6-C3</span> Success</h3>
       <div class="pv-transition">
-        <p><b>The dialog closes and the order page shows <a href="p6-order-page.html#f-p6-22">P6-22</a></b> (Cancelled, Cancelled by you, Refund in progress then Refunded).</p>
-        <p><b>Focus:</b> the "Order 42" heading (the "Cancel order" trigger no longer exists). <b>Announce (assertive):</b> "Order 42, Cancelled, Cancelled by you."</p>
+        <p><b>The dialog closes and the order page shows <a href="p6-order-page.html#f-p6-22">P6-22</a></b> (Canceled, Canceled by you, Refund in progress then Refunded).</p>
+        <p><b>Focus:</b> the "Order 42" heading (the "Cancel order" trigger no longer exists). <b>Announce (assertive):</b> "Order 42, Canceled, Canceled by you."</p>
       </div>
     </article>
 
@@ -98,9 +99,9 @@
       <h3 id="f-p6-c4"><span class="pv-id">P6-C4</span> Too late (barista started while it was open)</h3>
       <div class="phone">
         <div class="page-banners">
-          <div class="banner banner--error" role="alert" tabindex="-1">
+          <div class="banner banner--error" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
-            <div class="banner__body"><p>We've already started making your order, so it can't be cancelled now. If you need help, talk to us at the counter.</p></div>
+            <div class="banner__body"><p>We've already started making your order, so it can't be canceled now. If you need help, talk to us at the counter.</p></div>
           </div>
         </div>
         <div class="app-main">
@@ -109,15 +110,15 @@
             <div class="os">
               <div class="os__head" data-slot="1"><span class="badge badge--being_made"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg>Being made</span></div>
               <p class="os__desc" data-slot="3">Your order is being made now.</p>
-              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22</p></div>
-              <p class="os__timestamps" data-slot="8"><span>Placed 10:12</span></p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22&#8239;AM</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12&#8239;AM</span></p>
             </div>
             <p class="caption">Items and payment as P6-1. No "Cancel order".</p>
           </article>
         </div>
       </div>
       <ul class="pv-notes">
-        <li>The dialog closes by itself; Error banner on P6; status Being made. <b>Focus</b> to the banner; <b>announce (assertive)</b>. No retry.</li>
+        <li>The dialog closes by itself; Error banner on P6; status Being made. <b>Focus</b> to the banner (<code>tabindex="-1"</code>, no <code>role</code>); focus reads it; not sent to a live region. No retry.</li>
       </ul>
     </article>
 
@@ -133,7 +134,7 @@
     <article class="pv-frame" aria-labelledby="f-p6-c6">
       <h3 id="f-p6-c6"><span class="pv-id">P6-C6</span> System cancellation got there first</h3>
       <div class="pv-transition">
-        <p><b>The dialog closes and P6 shows <a href="p6-order-page.html#f-p6-26">P6-26</a></b>: Error banner "This order was cancelled before your change went through." (focus, assertive), then the Cancelled view.</p>
+        <p><b>The dialog closes and P6 shows <a href="p6-order-page.html#f-p6-26">P6-26</a></b>: Error banner "This order was canceled before your change went through." (focus), then the Canceled view. Once focus has moved to the banner, <code>a11y.cancelled</code> follows politely in the app live region, so it is read after the banner.</p>
       </div>
     </article>
 
@@ -149,10 +150,10 @@
         </div>
         <div class="scrim">
           <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="p6-c7-t">
-            <h2 class="dialog__title" id="p6-c7-t">Cancel order 42? We'll refund <span class="num">£10.80</span>.</h2>
+            <h2 class="dialog__title" id="p6-c7-t">Cancel order 42? We'll refund <span class="num">$10.80</span>.</h2>
             <div class="banner banner--offline" role="status">
               <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
-              <div class="banner__body"><p>You're offline. Last updated <span class="num">10:16</span>.</p></div>
+              <div class="banner__body"><p>You're offline. Last updated <span class="num">10:16&#8239;AM</span>.</p></div>
             </div>
             <div class="dialog__actions">
               <button type="button" class="btn btn--destructive btn--full" aria-disabled="true" aria-describedby="p6-c7-reason">Cancel order</button>
@@ -191,7 +192,7 @@
         </div>
         <div class="scrim">
           <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="p6-c8-t">
-            <h2 class="dialog__title" id="p6-c8-t">Cancel order 42? We'll refund <span class="num">£10.80</span>.</h2>
+            <h2 class="dialog__title" id="p6-c8-t">Cancel order 42? We'll refund <span class="num">$10.80</span>.</h2>
             <div class="dialog__actions">
               <button type="button" class="btn btn--destructive btn--full">Cancel order</button>
               <button type="button" class="btn btn--secondary btn--full">Keep order</button>
@@ -200,7 +201,39 @@
         </div>
       </div>
       <ul class="pv-notes">
-        <li>The dialog stays (cancelling is still allowed while Received). P6-11 appears behind it (inert) and is <b>announced (assertive)</b>: "Order 42, Received, Swap or refund needed." Focus stays in the dialog.</li>
+        <li>The dialog stays (canceling is still allowed while Received). P6-11 appears behind it (inert) and is <b>announced (assertive)</b>: "Order 42, Received, Swap or refund needed. Unavailable: Latte." Focus stays in the dialog.</li>
+      </ul>
+    </article>
+
+    <!-- C9 (2026-12-07c) -->
+    <article class="pv-frame" aria-labelledby="f-p6-c9">
+      <h3 id="f-p6-c9"><span class="pv-id">P6-C9</span> Refused as not valid, server error or order not found (shown: server error, cancel still offered)</h3>
+      <div class="phone">
+        <div class="page-banners">
+          <div class="banner banner--error" tabindex="-1">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
+            <div class="banner__body"><p>Sorry, something went wrong on our side and your change didn't go through. Please try again.</p></div>
+          </div>
+        </div>
+        <div class="app-main">
+          <article class="order-card" aria-labelledby="p6-c9-h">
+            <div class="order-card__head"><h1 class="t-display" id="p6-c9-h">Order 42</h1><p class="order-card__for">for Sam</p></div>
+            <div class="os">
+              <div class="os__head" data-slot="1"><span class="badge badge--received"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg>Received</span></div>
+              <p class="os__desc" data-slot="3">We've got your order. We'll start making it soon.</p>
+              <div class="os__lines"><p class="os__pickup" data-slot="4">ASAP</p><p class="os__readyby num" data-slot="5">Ready around 10:22&#8239;AM</p></div>
+              <p class="os__timestamps" data-slot="8"><span>Placed 10:12&#8239;AM</span></p>
+            </div>
+            <p class="caption">Items and payment as P6-1 ("Paid").</p>
+            <div class="order-card__actions"><button type="button" class="btn btn--secondary btn--full">Cancel order</button></div>
+          </article>
+        </div>
+      </div>
+      <ul class="pv-notes">
+        <li><b>On <code>failed</code>:</b> "Canceling…" stays in the dialog, exactly as <a href="#f-p6-c2">P6-C2</a>, while the order is fetched again. Then the dialog closes and P6 shows the outcome. Shown here: <b><a href="p6-order-page.html#f-p6-28">P6-28</a> (b)</b>, the order is still Received, so "Cancel order" works again and a tap reopens the dialog (<a href="#f-p6-c1">P6-C1</a>) and sends a new request.</li>
+        <li><b>Other outcomes:</b> canceled after all → <a href="p6-order-page.html#f-p6-22">P6-22</a> (no failure message); order moved on → <a href="p6-order-page.html#f-p6-28c">P6-28 (c)</a>, the <a href="p6-order-page.html#f-p6-27">P6-27</a> look and message; connection drops before the fetch → <a href="p6-order-page.html#f-p6-n4">P6-N4</a>.</li>
+        <li><b>On <code>invalid</code>:</b> the dialog closes and P6 shows <a href="p6-order-page.html#f-p6-27">P6-27</a> ("Sorry, your change didn't go through. Here's your order as it is now.") with the order the refusal carries. <b>On <code>not_found</code>:</b> the dialog closes and P6 shows <a href="p6-order-page.html#f-p6-29">P6-29</a>.</li>
+        <li><b>Focus</b> moves to the message (the banner, or the P6-29 heading), <b>not</b> back to "Cancel order"; the focus reads it (urgent, focus; the banner has <code>tabindex="-1"</code> and no <code>role</code>, and is not sent to a live region). The title stays "Order 42 · Kirk's Cafe".</li>
       </ul>
     </article>
 

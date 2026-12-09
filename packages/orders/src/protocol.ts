@@ -1,0 +1,561 @@
+/**
+ * Sync protocol between the apps and the order server: JSON messages over one WebSocket per
+ * app tab (docs/build/order-ahead.md, "Sync protocol"). The server is the only source of truth
+ * (ground rule 1): clients send requests, the server answers each with a `result`, and pushes
+ * the server's state to everyone it concerns. Clients never queue order actions while offline
+ * (§5.5); on every (re)connect they get a full snapshot, not a replay.
+ *
+ * Every schema here is used by the server to validate what it receives and by the apps to
+ * validate what they receive. Bump PROTOCOL_VERSION on any breaking change.
+ */
+import { z } from 'zod';
+import {
+  CANCELLATION_REASONS,
+  CHANGE_KINDS,
+  FLAGS,
+  ITEM_STATES,
+  ORDER_STATUSES,
+  PAYMENT_STATES,
+} from './types.ts';
+
+export const PROTOCOL_VERSION = 1;
+
+/** Default WebSocket path; the server listens on ws://<host>:<port>/ws. */
+export const SYNC_PATH = '/ws';
+
+const iso = z.iso.datetime({ offset: true });
+
+/** True for a time zone `Intl` knows (IANA names such as "America/New_York", or "UTC"). */
+export function isTimeZone(value: string): boolean {
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: value });
+    return true;
+  } catch {
+    return false;
+  }
+}
+const id = z.string().min(1).max(100);
+const requestId = z.string().min(1).max(100);
+
+/* ---------------------------------------------------------------------------------------- */
+/* Shared shapes                                                                             */
+/* ---------------------------------------------------------------------------------------- */
+
+export const orderStatusSchema = z.enum(ORDER_STATUSES);
+export const pickupSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('asap') }),
+  z.object({ kind: z.literal('scheduled'), time: iso }),
+]);
+
+export const chosenOptionSchema = z.object({
+  optionId: id,
+  groupId: id,
+  name: z.string(),
+  price: z.number().int(),
+});
+
+export const orderItemSchema = z.object({
+  id,
+  menuItemId: id,
+  name: z.string(),
+  options: z.array(chosenOptionSchema),
+  quantity: z.number().int(),
+  unitPricePaid: z.number().int(),
+  state: z.enum(ITEM_STATES),
+  swappedFrom: z.object({ menuItemId: id, name: z.string() }).nullable(),
+  choiceWindowEndsAt: iso.nullable(),
+  refundedBy: z.enum(['customer', 'system']).nullable(),
+});
+
+export const orderViewSchema = z.object({
+  id,
+  orderNumber: z.number().int().positive(),
+  version: z.number().int().positive(),
+  customerFirstName: z.string(),
+  items: z.array(orderItemSchema),
+  pickup: pickupSchema,
+  readyBy: iso,
+  readyByMoved: z.boolean(),
+  startBy: iso.nullable(),
+  status: orderStatusSchema,
+  cancellationReason: z.enum(CANCELLATION_REASONS).nullable(),
+  cancelledFromStatus: orderStatusSchema.nullable(),
+  totalPaid: z.number().int(),
+  totalRefunded: z.number().int(),
+  refundInProgress: z.boolean(),
+  placedAt: iso,
+  startedAt: iso.nullable(),
+  readyAt: iso.nullable(),
+  pickedUpAt: iso.nullable(),
+  cancelledAt: iso.nullable(),
+  undo: z.object({ action: z.enum(['start_making', 'mark_ready']), expiresAt: iso }).nullable(),
+  readyConfirmed: z.boolean(),
+  pickupOverdueNotified: z.boolean(),
+  startByReached: z.boolean(),
+  flags: z.array(z.enum(FLAGS)),
+  timeAdded: z.boolean(),
+  changesToCheck: z.array(
+    z.object({ id, kind: z.enum(CHANGE_KINDS), itemId: id.nullable(), at: iso }),
+  ),
+  paymentState: z.enum(PAYMENT_STATES),
+});
+
+export const menuSchema = z.object({
+  items: z.array(
+    z.object({
+      id,
+      name: z.string(),
+      section: z.string(),
+      basePrice: z.number().int(),
+      available: z.boolean(),
+      optionGroups: z.array(
+        z.object({
+          id,
+          name: z.string(),
+          kind: z.enum(['single', 'multiple']),
+          choices: z.array(z.object({ optionId: id, price: z.number().int() })),
+          defaultOptionId: id.nullable(),
+        }),
+      ),
+    }),
+  ),
+  options: z.record(z.string(), z.object({ id, name: z.string(), available: z.boolean() })),
+});
+
+export const orderingStateSchema = z.object({
+  open: z.boolean(),
+  paused: z.boolean(),
+  opensAt: iso,
+  orderingEndsAt: iso,
+  closesAt: iso,
+});
+
+export const unavailableTargetSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('menu_item'), menuItemId: id }),
+  z.object({ kind: z.literal('option'), optionId: id }),
+]);
+
+/** Access to one guest order: the order ID plus its private token (phone U4, contract A12). */
+export const orderAccessSchema = z.object({ orderId: id, token: z.string().min(16).max(200) });
+
+export const basketLineSchema = z.object({
+  menuItemId: id,
+  optionIds: z.array(id).max(20),
+  quantity: z.number().int(),
+});
+
+export const refusalSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('duplicate') }),
+  z.object({
+    kind: z.literal('conflict'),
+    status: orderStatusSchema,
+    /** Mark ready refused because an item became Unavailable first (OC-48): add `blocked.mark_ready`. */
+    blocked: z.literal('mark_ready').optional(),
+  }),
+  z.object({ kind: z.literal('undo_too_late'), status: orderStatusSchema }),
+  z.object({ kind: z.literal('cancel_too_late'), status: orderStatusSchema }),
+  z.object({ kind: z.literal('order_cancelled'), reason: z.enum(CANCELLATION_REASONS) }),
+  z.object({ kind: z.literal('already_refunded'), itemId: id, itemName: z.string() }),
+  /**
+   * The request no longer fits the order or the menu (for example a swap to something marked
+   * unavailable a moment before). Comes with the current `order`. Phone: P6-27
+   * `action.not_applied`. Tablet: nothing shown. `detail` is for logs, never for copy.
+   */
+  z.object({ kind: z.literal('invalid'), detail: z.string() }),
+  /**
+   * The server hit an error (build notes §9.3 "Server errors"). Comes with NO order: fetch it
+   * again before saying anything (the change may have been saved; phone U14). Phone: P6-28
+   * (`action.failed` or `action.not_applied`, see `customerActionRefusalKey`). Tablet:
+   * `action.failed` / `menu.failed` with "Try again".
+   */
+  z.object({ kind: z.literal('failed'), detail: z.string() }),
+  /**
+   * No such order, or (phone) a wrong token: existence is never revealed. Comes with no order.
+   * Phone: P6-29 `action.order_not_found`, drop the order from this phone (P7-7).
+   */
+  z.object({ kind: z.literal('not_found') }),
+]);
+
+/**
+ * Every refusal a `customer_action` (cancel, choose_swap, refund_item) can get (build notes
+ * §9.3). The first four have their own phone rows (`duplicate` quietly shows the current state,
+ * `cancel_too_late` P6-C5, `order_cancelled` P6-26, `already_refunded` P6-18); the last three are
+ * P6-27 to P6-29 (phone flow 2026-12-07c).
+ */
+export const CUSTOMER_ACTION_REFUSAL_KINDS = [
+  'duplicate',
+  'cancel_too_late',
+  'order_cancelled',
+  'already_refunded',
+  'invalid',
+  'failed',
+  'not_found',
+] as const;
+export type CustomerActionRefusalKind = (typeof CUSTOMER_ACTION_REFUSAL_KINDS)[number];
+
+/** The refusal kinds phone flow 4.9a covers: "a customer change that didn't go through". */
+export const CUSTOMER_CHANGE_NOT_APPLIED_KINDS = ['invalid', 'failed', 'not_found'] as const;
+
+export const checkoutRefusalSchema = z.discriminatedUnion('code', [
+  z.object({ code: z.literal('R1'), opensAt: iso }),
+  z.object({ code: z.literal('R2') }),
+  z.object({
+    code: z.literal('R3'),
+    first: z.object({ kind: z.enum(['menu_item', 'option']), name: z.string() }),
+    lineIndexes: z.array(z.number().int().nonnegative()),
+  }),
+  z.object({ code: z.literal('R4'), time: iso }),
+  z.object({
+    code: z.literal('G1'),
+    problems: z.array(
+      z.union([
+        z.object({
+          field: z.literal('customer_first_name'),
+          problem: z.enum(['missing', 'too_long']),
+        }),
+        z.object({
+          field: z.literal('quantity'),
+          lineIndex: z.number().int(),
+          problem: z.enum(['too_low', 'too_high']),
+        }),
+      ]),
+    ),
+  }),
+  /**
+   * The cart doesn't match the current menu, or is empty (contract §5.6 Phase 5 clarification).
+   * Never charged. `lineIndexes` (every failing line) was added in Phase 5 (2026-12-07) and is
+   * optional, so protocol 1 stays compatible; the phone runs `cartLineProblems` itself either way.
+   */
+  z.object({
+    code: z.literal('invalid'),
+    detail: z.string(),
+    lineIndexes: z.array(z.number().int().nonnegative()).optional(),
+  }),
+]);
+
+/** Events forwarded with updates so apps announce and alert once (see events.ts). */
+export const domainEventSchema = z.object({ type: z.string() }).loose();
+
+/* ---------------------------------------------------------------------------------------- */
+/* Client -> server                                                                          */
+/* ---------------------------------------------------------------------------------------- */
+
+export const helloSchema = z.object({
+  type: z.literal('hello'),
+  protocol: z.literal(PROTOCOL_VERSION),
+  /** customer = phone, barista = tablet. */
+  role: z.enum(['customer', 'barista']),
+  /** Stable per browser (localStorage), for logs and ordering-pause tracking. */
+  clientId: id,
+  /** Phone: the guest orders saved on this phone (today only). */
+  orders: z.array(orderAccessSchema).max(50).optional(),
+});
+
+export const watchOrderSchema = z.object({
+  type: z.literal('watch_order'),
+  access: orderAccessSchema,
+});
+
+export const checkoutSchema = z.object({
+  type: z.literal('checkout'),
+  requestId,
+  /** One key per checkout attempt (§5.7): repeats reuse it, Try again and post-refusal get a new one. */
+  checkoutKey: id,
+  customerFirstName: z.string().max(200),
+  pickup: pickupSchema,
+  lines: z.array(basketLineSchema).max(50),
+});
+
+/** Checking payment (§5.6): ask what happened to an attempt whose result never arrived. */
+export const checkoutStatusSchema = z.object({
+  type: z.literal('checkout_status'),
+  requestId,
+  checkoutKey: id,
+});
+
+export const customerActionSchema = z.object({
+  type: z.literal('customer_action'),
+  requestId,
+  access: orderAccessSchema,
+  action: z.discriminatedUnion('type', [
+    z.object({ type: z.literal('cancel') }),
+    z.object({
+      type: z.literal('choose_swap'),
+      itemId: id,
+      menuItemId: id,
+      optionIds: z.array(id).max(20),
+    }),
+    z.object({ type: z.literal('refund_item'), itemId: id }),
+  ]),
+});
+
+export const pushSubscribeSchema = z.object({
+  type: z.literal('push_subscribe'),
+  requestId,
+  access: z.array(orderAccessSchema).min(1).max(50),
+  /** PushSubscription.toJSON() from the phone's service worker registration. */
+  subscription: z.object({
+    endpoint: z.url(),
+    expirationTime: z.number().nullable().optional(),
+    keys: z.object({ p256dh: z.string(), auth: z.string() }),
+  }),
+});
+
+export const pushUnsubscribeSchema = z.object({
+  type: z.literal('push_unsubscribe'),
+  requestId,
+  endpoint: z.url(),
+});
+
+export const baristaActionSchema = z.object({
+  type: z.literal('barista_action'),
+  requestId,
+  orderId: id,
+  action: z.enum([
+    'start_making',
+    'undo_start_making',
+    'mark_ready',
+    'undo_mark_ready',
+    'mark_picked_up',
+    'add_time',
+  ]),
+  /** The status the tablet showed when the barista tapped (§5.7). */
+  expectedStatus: orderStatusSchema,
+});
+
+export const acknowledgeSchema = z.object({
+  type: z.literal('acknowledge'),
+  requestId,
+  orderId: id,
+  /** The changes marked on the card at the moment of the tap (one "Got it" clears them). */
+  changeIds: z.array(id).min(1).max(100),
+});
+
+export const markUnavailableSchema = z.object({
+  type: z.literal('mark_unavailable'),
+  requestId,
+  target: unavailableTargetSchema,
+  /** Set when marked from an order (B6, T3); absent from the Menu screen (B8, T6). */
+  fromOrder: z.object({ orderId: id, itemId: id }).optional(),
+});
+
+export const makeAvailableSchema = z.object({
+  type: z.literal('make_available'),
+  requestId,
+  target: unavailableTargetSchema,
+});
+
+/** Dev panel (?dev): accepted only when the server runs with DEV_TOOLS=1. Never in production. */
+export const devSchema = z.object({
+  type: z.literal('dev'),
+  requestId,
+  action: z.discriminatedUnion('type', [
+    z.object({ type: z.literal('fail_next_payment') }),
+    z.object({
+      type: z.literal('advance_clock'),
+      ms: z
+        .number()
+        .int()
+        .positive()
+        .max(24 * 3600_000),
+    }),
+    z.object({ type: z.literal('reset_clock') }),
+    /**
+     * Close sockets from the server side ('self' = the sender's connection, by clientId), and
+     * optionally refuse their reconnects for a while (the hello is answered by a close with
+     * code 4001). Lets the ?dev panel reach the offline and "Reconnecting…" states.
+     */
+    z.object({
+      type: z.literal('drop_connections'),
+      target: z.enum(['self', 'customers', 'baristas', 'all']),
+      refuseReconnectMs: z.number().int().nonnegative().max(3600_000).optional(),
+    }),
+    /** End any reconnect refusal early. */
+    z.object({ type: z.literal('restore_connections') }),
+  ]),
+});
+
+export const pingSchema = z.object({ type: z.literal('ping'), at: z.number() });
+
+export const clientMessageSchema = z.discriminatedUnion('type', [
+  helloSchema,
+  watchOrderSchema,
+  checkoutSchema,
+  checkoutStatusSchema,
+  customerActionSchema,
+  pushSubscribeSchema,
+  pushUnsubscribeSchema,
+  baristaActionSchema,
+  acknowledgeSchema,
+  markUnavailableSchema,
+  makeAvailableSchema,
+  devSchema,
+  pingSchema,
+]);
+
+export type ClientMessage = z.infer<typeof clientMessageSchema>;
+
+/* ---------------------------------------------------------------------------------------- */
+/* Server -> client                                                                          */
+/* ---------------------------------------------------------------------------------------- */
+
+const seq = z.number().int().nonnegative();
+
+/**
+ * Full state, sent after every `hello` (and so after every reconnect). Barista: every order of
+ * the business day (open and Finished today). Customer: the orders it has access to.
+ */
+export const snapshotSchema = z.object({
+  type: z.literal('snapshot'),
+  protocol: z.literal(PROTOCOL_VERSION),
+  seq,
+  /** Server clock (includes any dev clock offset). Clients keep `serverTime - Date.now()` as offset. */
+  serverTime: iso,
+  orders: z.array(orderViewSchema),
+  menu: menuSchema,
+  ordering: orderingStateSchema,
+  /** VAPID public key for web push, or null when push isn't configured. */
+  pushPublicKey: z.string().nullable(),
+  /** True when the server accepts `dev` messages. */
+  devTools: z.boolean(),
+  /**
+   * The cafe's IANA time zone (A8), e.g. "America/New_York": every `{time}` on both apps is shown
+   * in it. Added in Phase 5 (2026-12-07) as an optional field, so protocol 1 stays compatible;
+   * the server always sends it. Apps use it instead of a build-time setting (`.env`).
+   */
+  timeZone: z
+    .string()
+    .min(1)
+    .max(100)
+    .refine(isTimeZone, { message: 'not an IANA time zone' })
+    .optional(),
+});
+
+export const orderUpdatedSchema = z.object({
+  type: z.literal('order_updated'),
+  seq,
+  serverTime: iso,
+  order: orderViewSchema,
+  events: z.array(domainEventSchema),
+});
+
+export const menuUpdatedSchema = z.object({
+  type: z.literal('menu_updated'),
+  seq,
+  serverTime: iso,
+  menu: menuSchema,
+  events: z.array(domainEventSchema),
+});
+
+export const orderingUpdatedSchema = z.object({
+  type: z.literal('ordering_updated'),
+  seq,
+  serverTime: iso,
+  ordering: orderingStateSchema,
+});
+
+/** Answer to every request that carries a requestId (except checkout, see below). */
+export const resultSchema = z.discriminatedUnion('ok', [
+  z.object({
+    type: z.literal('result'),
+    requestId,
+    ok: z.literal(true),
+    order: orderViewSchema.optional(),
+  }),
+  z.object({
+    type: z.literal('result'),
+    requestId,
+    ok: z.literal(false),
+    refusal: refusalSchema,
+    order: orderViewSchema.optional(),
+  }),
+]);
+
+export const checkoutResultSchema = z.object({
+  type: z.literal('checkout_result'),
+  requestId,
+  checkoutKey: id,
+  outcome: z.discriminatedUnion('kind', [
+    /** Paid; the order exists (Received). Save `access` on the phone (U4). */
+    z.object({ kind: z.literal('created'), access: orderAccessSchema, order: orderViewSchema }),
+    /** Payment tried and declined: Payment failed (§5.6). */
+    z.object({ kind: z.literal('payment_failed') }),
+    /** Refused before payment, not charged: R1 to R4 or G1. */
+    z.object({ kind: z.literal('refused'), refusal: checkoutRefusalSchema }),
+    /** checkout_status only: the server never received this attempt (request never arrived). */
+    z.object({ kind: z.literal('unknown') }),
+  ]),
+});
+
+export const errorSchema = z.object({
+  type: z.literal('error'),
+  code: z.enum(['bad_message', 'protocol_mismatch', 'not_allowed', 'server_error']),
+  message: z.string(),
+  /** Set when the refused message carried a requestId, so the client can settle that request. */
+  requestId: requestId.optional(),
+});
+
+export const pongSchema = z.object({ type: z.literal('pong'), at: z.number(), serverTime: iso });
+
+export const serverMessageSchema = z.discriminatedUnion('type', [
+  snapshotSchema,
+  orderUpdatedSchema,
+  menuUpdatedSchema,
+  orderingUpdatedSchema,
+  resultSchema,
+  checkoutResultSchema,
+  errorSchema,
+  pongSchema,
+]);
+
+export type ServerMessage = z.infer<typeof serverMessageSchema>;
+export type SnapshotMessage = z.infer<typeof snapshotSchema>;
+export type OrderUpdatedMessage = z.infer<typeof orderUpdatedSchema>;
+export type ResultMessage = z.infer<typeof resultSchema>;
+export type CheckoutResultMessage = z.infer<typeof checkoutResultSchema>;
+export type WireRefusal = z.infer<typeof refusalSchema>;
+export type CheckoutWireRefusal = z.infer<typeof checkoutRefusalSchema>;
+/** A refusal a phone can receive for a `customer_action`. */
+export type CustomerActionRefusal = Extract<WireRefusal, { kind: CustomerActionRefusalKind }>;
+/** `invalid`, `failed` or `not_found` on a customer action (phone P6-27 to P6-29). */
+export type CustomerChangeNotApplied = Extract<
+  WireRefusal,
+  { kind: (typeof CUSTOMER_CHANGE_NOT_APPLIED_KINDS)[number] }
+>;
+
+export function isCustomerActionRefusal(r: WireRefusal): r is CustomerActionRefusal {
+  return (CUSTOMER_ACTION_REFUSAL_KINDS as readonly string[]).includes(r.kind);
+}
+
+export function isCustomerChangeNotApplied(r: WireRefusal): r is CustomerChangeNotApplied {
+  return (CUSTOMER_CHANGE_NOT_APPLIED_KINDS as readonly string[]).includes(r.kind);
+}
+
+/** Parse helpers that never throw. */
+export function parseClientMessage(
+  raw: unknown,
+): { ok: true; message: ClientMessage } | { ok: false; error: string } {
+  const r = clientMessageSchema.safeParse(raw);
+  return r.success ? { ok: true, message: r.data } : { ok: false, error: z.prettifyError(r.error) };
+}
+
+export function parseServerMessage(
+  raw: unknown,
+): { ok: true; message: ServerMessage } | { ok: false; error: string } {
+  const r = serverMessageSchema.safeParse(raw);
+  return r.success ? { ok: true, message: r.data } : { ok: false, error: z.prettifyError(r.error) };
+}
+
+/**
+ * Reconnection timing for clients: exponential backoff with full jitter, capped. Attempt 0 is
+ * the first retry after a drop.
+ */
+export function reconnectDelay(attempt: number, random: () => number = Math.random): number {
+  const base = 500;
+  const cap = 10_000;
+  return Math.round(random() * Math.min(cap, base * 2 ** attempt));
+}
+
+/** Clients send a ping this often; no pong within PONG_TIMEOUT_MS means the connection is dead. */
+export const PING_INTERVAL_MS = 10_000;
+export const PONG_TIMEOUT_MS = 5_000;

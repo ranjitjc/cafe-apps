@@ -129,7 +129,7 @@ time, .num { font-variant-numeric: var(--font-numeric); }
    QA Checkpoint 4 N4 (WCAG 1.4.4, patterns.md §1 "Large text"): no white-space: nowrap, as on the phone.
    The label wraps inside the button (centred) when text is enlarged, and the button never gets wider
    than its container (max-width: 100%; a single over-long word breaks rather than overflows).
-   flex-shrink: 0 keeps the old 100% behaviour in rows that don't wrap (toast, menu rows): a button is
+   flex-shrink: 0 keeps the old 100% behavior in rows that don't wrap (toast, menu rows): a button is
    never squeezed into two lines while it still fits. Block padding --space-2 only shows once the label
    wraps; at 100% the button is still exactly --control-height (min-height wins), so nothing changes. */
 .btn {
@@ -260,7 +260,7 @@ time, .num { font-variant-numeric: var(--font-numeric); }
    board card's content, so it wraps to "Order" / "40" inside the card instead of overflowing it.
    At 100% it fits on one line, so nothing changes. */
 /* Open link (tablet board), components.md §7 (0.3.0, accepted from PA-1): "Order {n}" on a full board card
-   is a link to order detail (T2). Always underlined so it reads as a link without colour. */
+   is a link to order detail (T2). Always underlined so it reads as a link without color. */
 .ocard__open {
   display: inline-flex; align-items: center; min-height: var(--target-min); min-width: var(--target-min);
   color: var(--color-text); text-decoration: underline; text-decoration-thickness: var(--border-width-control);

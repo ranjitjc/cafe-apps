@@ -59,6 +59,35 @@ For a new feature the work usually runs: UX (flows, states, copy), then Design S
 
 You can still call a specialist on its own from a normal `claude` session in this repo, for example "use the ux agent to map the onboarding flow", then "use the design-systems agent to spec the onboarding components", then "use the ui agent to design the onboarding screens", then "use the build agent to implement the onboarding screens", then "use the qa agent to review the onboarding work".
 
+## Running the apps
+
+Kirk's Cafe order-ahead: a customer phone app, a counter tablet app and a small sync server, all TypeScript, in one pnpm workspace. Build notes, package APIs and the sync protocol: [`docs/build/order-ahead.md`](docs/build/order-ahead.md).
+
+Needs Node.js 22 (`.nvmrc`; `nvm use`) and pnpm 12 (`corepack enable`).
+
+```sh
+pnpm install          # once
+cp .env.example .env  # once; placeholders only, never commit .env
+pnpm dev              # phone http://localhost:5173, tablet http://localhost:5174, server ws://localhost:8787/ws
+pnpm test             # unit tests (Vitest, Testing Library, axe), token drift and Tailwind token checks
+pnpm typecheck
+pnpm lint             # ESLint + Prettier
+pnpm build
+pnpm tokens           # regenerate packages/design-system/src/tokens/ from docs/design-system/tokens.css
+```
+
+To try the apps from a real phone or tablet on the same network, run `pnpm --filter @kirks/phone dev:lan` (or `@kirks/tablet`) and set `HOST=0.0.0.0` for the server.
+
+The server keeps orders in SQLite at `apps/server/data/orders.db` (gitignored; delete the file to start empty). Web push is off until you run `pnpm --filter @kirks/server vapid` and paste the printed lines into `.env`. `DEV_TOOLS=1` lets the apps' `?dev` panel fail the next payment, move the server clock and drop connections. Server details, env vars and the protocol: [`docs/build/order-ahead.md`](docs/build/order-ahead.md) §4 and §9.
+
+| Folder | What it is |
+| --- | --- |
+| `packages/orders` | The one orders package: types, the order state machine, all wording, the sync protocol |
+| `packages/design-system` | Design system 0.3.2 in code: generated tokens, the token-only Tailwind theme, React components and patterns |
+| `apps/phone` | Customer phone app (mobile website), Vite + React |
+| `apps/tablet` | Counter tablet app (full screen in the browser), Vite + React |
+| `apps/server` | Local order server: WebSockets (`ws`), SQLite (`node:sqlite`), scheduler, stubbed payment, web push |
+
 ## Adding a new agent
 
 1. Create a Markdown file in `.claude/agents/`, named after the role (for example `backend.md`).

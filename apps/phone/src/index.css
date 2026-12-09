@@ -1,0 +1,15 @@
+/*
+ * Design system (package @kirks/design-system 0.6.3, docs 0.6.5): tokens, the token-only Tailwind
+ * theme (including the zero-offset utilities, README rule 1) and base styles.
+ */
+@import '@kirks/design-system/styles.css';
+
+/* Scan this app's own files for Tailwind classes. */
+@source './';
+
+/* The page fills the screen so the bottom bar sits at the bottom on short screens (patterns.md §1). */
+html,
+body,
+#root {
+  height: 100%;
+}

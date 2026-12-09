@@ -1,0 +1,6 @@
+/* Design system 0.6.x (package @kirks/design-system): tokens, the token-only Tailwind theme with
+   its generated zero utilities (top-0, inset-0, …), and base styles. */
+@import '@kirks/design-system/styles.css';
+
+/* Scan this app's own files for Tailwind classes. */
+@source './';

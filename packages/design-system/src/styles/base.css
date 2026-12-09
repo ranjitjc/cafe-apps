@@ -1,0 +1,22 @@
+/* Page defaults from role tokens. Sticky offsets are runtime values set by useStickyOffsets(). */
+@layer base {
+  html {
+    font-family: var(--font-family-base);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-body);
+    color: var(--color-text);
+    background-color: var(--color-bg-page);
+    /* WCAG 2.4.11: reserve sticky parts plus the focus ring (patterns.md §1). */
+    scroll-padding-top: calc(
+      var(--sticky-top-offset, 0rem) + var(--focus-ring-width) + var(--focus-ring-offset)
+    );
+    scroll-padding-bottom: calc(
+      var(--sticky-bottom-offset, 0rem) + var(--toast-offset, 0rem) + var(--focus-ring-width) +
+        var(--focus-ring-offset)
+    );
+  }
+
+  dialog::backdrop {
+    background-color: var(--color-scrim);
+  }
+}

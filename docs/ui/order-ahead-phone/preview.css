@@ -1,8 +1,9 @@
 /*
  * order-ahead-phone UI previews: component styles.
- * Design system 0.3.1 (2026-12-04; built from flow revision 2026-12-04e). Every value below is a
+ * Design system 0.3.1 (2026-12-04; built from flow revision 2026-12-04e, copy updated to flow
+ * revision 2026-12-07b and contract rev 5 on 2026-12-07; no style changed). Every value below is a
  * ROLE token from tokens.css (copied in this folder from the 0.3.1 source; values unchanged since
- * 0.2.0). No palette tokens, no raw colours. The only raw numbers are layout
+ * 0.2.0). No palette tokens, no raw colors. The only raw numbers are layout
  * geometry for the preview itself (the 390 px frame width set by the user, and 0 / 50% / 1turn
  * style constants). Deviations from the design system: none.
  *
@@ -187,7 +188,7 @@ a.row[aria-disabled="true"] .row__name, a.row[aria-disabled="true"] .row__sub, a
  * QA #7 (WCAG 1.4.4): badge, tag and flag text may wrap inside its box at large text sizes
  * (no white-space: nowrap). The icon stays at the inline start and aligns to the FIRST line;
  * the text wraps beside it. Vertical padding = (min-height - one line) / 2, so a single line
- * looks exactly as before (same height, text centred); max(0px, ...) keeps it valid when one
+ * looks exactly as before (same height, text centered); max(0px, ...) keeps it valid when one
  * line is taller than the min-height (200% text).
  */
 .badge { display: inline-flex; align-items: flex-start; gap: var(--space-1); max-width: 100%; min-height: var(--status-badge-min-height); padding: max(0px, calc((var(--status-badge-min-height) - 1lh) / 2)) var(--space-3); border-radius: var(--radius-pill); color: var(--color-text-on-fill); font-size: var(--type-label-size); font-weight: var(--font-weight-bold); overflow-wrap: anywhere; }

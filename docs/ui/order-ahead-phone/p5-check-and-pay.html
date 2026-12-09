@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,12 +22,13 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P5 Check and pay, with checkout states Paying, Checking payment and Payment failed, and the outcomes of a refusal before payment. Checkout states are never shown in the order-status component (patterns.md §10).</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (Phase 4, revision 2026-12-04e) §4.6, F1, copy deck §5.1 and §5.2; spec <code>features/order-ahead-phone.md</code> "P5"; patterns.md §2, §10, §15</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07d; P5-13 routing updated in 2026-12-07c) §4.6, F1, copy deck §5.1 and §5.2; contract rev 5; spec <code>features/order-ahead-phone.md</code> "P5"; patterns.md §2, §10, §15</dd>
     <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
+    <dt>Banner announcements</dt><dd>Banner announcements follow design system 0.6.2 (components.md §9)</dd>
     <dt>Frames</dt><dd>390 × 844 px phone.</dd>
     <dt>Assumptions</dt>
     <dd><ul>
-      <li>Sample: first name "Sam" pre-filled (CoS Q4); 2 x Latte (Regular, Oat milk) £7.60, 1 x Almond croissant £3.20, total £10.80. Long-name case: "Maximilian-Alexander" (20 characters).</li>
+      <li>Sample: first name "Sam" pre-filled (CoS Q4); 2 x Latte (Regular, Oat milk) $7.60, 1 x Almond croissant $3.20, total $10.80. Long-name case: "Maximilian-Alexander" (20 characters).</li>
       <li>The three flat cards (items, pickup, payment) have no titles: the copy deck gives none. The two "Change" links have the accessible names "Change items" and "Change pickup time" (<code>pay.change</code>, via <code>aria-label</code>, starting with the visible "Change").</li>
       <li>"Total {amount}" sits in the payment card, right above the pay button.</li>
       <li>Back action: "Back" (<code>common.back</code>), accessible name "Back to pickup time". There is no back action while Paying or Checking payment (P5-4, P5-6, P5-7: nothing can be changed).</li>
@@ -55,8 +56,8 @@
           </div>
           <section class="card card--flat">
             <ul class="rows rows--plain" id="p5-1-items">
-              <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
-              <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">$7.60</span></div></li>
+              <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">$3.20</span></div></li>
             </ul>
             <div><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Change items">Change</a></div>
           </section>
@@ -66,7 +67,7 @@
           </section>
           <section class="card card--flat">
             <p>Test payment. No real money is taken.</p>
-            <p class="t-title">Total <span class="num">£10.80</span></p>
+            <p class="t-title">Total <span class="num">$10.80</span></p>
           </section>
         </div>
         <div class="bottom-bar">
@@ -75,7 +76,7 @@
       </div>
       <ul class="pv-notes">
         <li><b>Components:</b> text input (label, hint, <code>maxlength="20"</code>, <code>autocomplete="given-name"</code>); flat cards for items, pickup and payment, each with a quiet as-link "Change"; primary "Pay and place order" in the sticky bar.</li>
-        <li>Scheduled orders show "Pickup at 12:30" instead of "ASAP".</li>
+        <li>Scheduled orders show "Pickup at 12:30&#8239;PM" instead of "ASAP".</li>
         <li>"Pay and place order" stays usable when the name is empty (patterns.md §2): the check happens on tap (P5-2).</li>
       </ul>
     </article>
@@ -137,13 +138,13 @@
           <h1 class="t-heading">Check and pay</h1>
           <p class="caption">First name and items as P5-1.</p>
           <section class="card card--flat">
-            <p id="p5-3-pickup">Pickup at <span class="num">10:30</span></p>
-            <p class="field-error" id="p5-3-err" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span><span class="num">10:30</span> isn't available any more. Choose another pickup time.</span></p>
+            <p id="p5-3-pickup">Pickup at <span class="num">10:30&#8239;AM</span></p>
+            <p class="field-error" id="p5-3-err" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span><span class="num">10:30&#8239;AM</span> isn't available anymore. Choose another pickup time.</span></p>
             <div><a class="btn btn--quiet" href="p4-pickup-time.html#f-p4-5">Change pickup time</a></div>
           </section>
           <section class="card card--flat">
             <p>Test payment. No real money is taken.</p>
-            <p class="t-title">Total <span class="num">£10.80</span></p>
+            <p class="t-title">Total <span class="num">$10.80</span></p>
           </section>
         </div>
         <div class="bottom-bar">
@@ -157,7 +158,7 @@
 
     <!-- P5-11a -->
     <article class="pv-frame" aria-labelledby="f-p5-11a">
-      <h3 id="f-p5-11a"><span class="pv-id">P5-11a</span> Basket has an unavailable item</h3>
+      <h3 id="f-p5-11a"><span class="pv-id">P5-11a</span> Cart has an unavailable item</h3>
       <div class="phone">
         <header class="app-header"><a class="btn btn--quiet" href="p4-pickup-time.html#f-p4-1" aria-label="Back to pickup time">Back</a></header>
         <div class="app-main">
@@ -165,23 +166,24 @@
           <p class="caption">First name as P5-1.</p>
           <section class="card card--flat">
             <ul class="rows rows--plain" id="p5-11a-items">
-              <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
-              <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span><span class="tag tag--unavailable"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Unavailable</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">$7.60</span></div></li>
+              <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">$3.20</span></div></li>
             </ul>
             <div><a class="btn btn--quiet" href="p3-basket.html#f-p3-4" aria-label="Change items">Change</a></div>
           </section>
           <section class="card card--flat">
             <p>Test payment. No real money is taken.</p>
-            <p class="t-title">Total <span class="num">£10.80</span></p>
+            <p class="t-title">Total <span class="num">$10.80</span></p>
           </section>
         </div>
         <div class="bottom-bar">
           <button type="button" class="btn btn--primary btn--full" aria-disabled="true" aria-describedby="p5-11a-reason">Pay and place order</button>
-          <p class="blocked-reason" id="p5-11a-reason">Remove or change the items marked Unavailable to carry on.</p>
+          <p class="blocked-reason" id="p5-11a-reason">Remove or change the items marked Unavailable to continue.</p>
         </div>
       </div>
       <ul class="pv-notes">
         <li>Tag <code>unavailable</code> in the summary; primary blocked with its reason; quiet "Change" goes to P3 (P3-4). Updates live.</li>
+        <li><b>Announce (polite):</b> "Latte in your cart is unavailable." once, when it becomes unavailable while the screen is open (flow §5.4.1).</li>
       </ul>
     </article>
 
@@ -199,14 +201,14 @@
                 <span class="row__main"><span class="row__title"><span class="row__name">11 x Latte</span></span><span class="row__sub">Regular, Oat milk</span>
                   <span class="field-error" id="p5-13a-err"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>You can order up to 10 of each item.</span>
                 </span>
-                <span class="row__price">£41.80</span>
+                <span class="row__price">$41.80</span>
               </div></li>
             </ul>
             <div><a class="btn btn--quiet" href="p3-basket.html#f-p3-1" aria-label="Change items">Change</a></div>
           </section>
           <section class="card card--flat">
             <p>Test payment. No real money is taken.</p>
-            <p class="t-title">Total <span class="num">£41.80</span></p>
+            <p class="t-title">Total <span class="num">$41.80</span></p>
           </section>
         </div>
         <div class="bottom-bar">
@@ -214,7 +216,7 @@
         </div>
       </div>
       <ul class="pv-notes">
-        <li>No banner (patterns.md §10, G1): the field or item at fault shows its message and gets <b>focus</b>. Not charged; basket, time and name kept. Next "Pay and place order" uses a new key.</li>
+        <li>No banner (patterns.md §10, G1): the field or item at fault shows its message and gets <b>focus</b>. Not charged; cart, time and name kept. Next "Pay and place order" uses a new key.</li>
         <li>Other G1 messages use the same places: name missing / too long as in P5-2 (on the first-name field); quantity below 1: "The lowest quantity is 1." under the item, with "Change" to P3.</li>
         <li>The phone normally stops all of these first (P2-5, P5-2); this is a guard.</li>
       </ul>
@@ -241,8 +243,8 @@
           </div>
           <section class="card card--flat">
             <ul class="rows rows--plain">
-              <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">£7.60</span></div></li>
-              <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">£3.20</span></div></li>
+              <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">2 x Latte</span></span><span class="row__sub">Regular, Oat milk</span></span><span class="row__price">$7.60</span></div></li>
+              <li><div class="row row--item"><span class="row__main"><span class="row__title"><span class="row__name">1 x Almond croissant</span></span></span><span class="row__price">$3.20</span></div></li>
             </ul>
             <div><a class="btn btn--quiet" role="link" aria-disabled="true" tabindex="0" aria-label="Change items">Change</a></div>
           </section>
@@ -252,7 +254,7 @@
           </section>
           <section class="card card--flat">
             <p>Test payment. No real money is taken.</p>
-            <p class="t-title">Total <span class="num">£10.80</span></p>
+            <p class="t-title">Total <span class="num">$10.80</span></p>
           </section>
         </div>
         <div class="bottom-bar">
@@ -269,7 +271,7 @@
     <article class="pv-frame" aria-labelledby="f-p5-5">
       <h3 id="f-p5-5"><span class="pv-id">P5-5</span> Payment succeeded</h3>
       <div class="pv-transition">
-        <p><b>Goes to the order page:</b> <a href="p6-order-page.html#f-p6-1">P6-1</a> (ASAP) or <a href="p6-order-page.html#f-p6-2">P6-2</a> (scheduled). The basket is cleared and the order is remembered on this phone.</p>
+        <p><b>Goes to the order page:</b> <a href="p6-order-page.html#f-p6-1">P6-1</a> (ASAP) or <a href="p6-order-page.html#f-p6-2">P6-2</a> (scheduled). The cart is cleared and the order is remembered on this phone.</p>
         <p><b>Focus:</b> the "Order {n}" heading on P6.</p>
       </div>
     </article>
@@ -299,7 +301,7 @@
         <div class="page-banners page-banners--sticky">
           <div class="banner banner--offline" role="status">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
-            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:09</span>.</p></div>
+            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:09&#8239;AM</span>.</p></div>
           </div>
         </div>
         <div class="app-main">
@@ -318,7 +320,7 @@
       <div class="phone phone--viewport">
         <header class="app-header"><a class="btn btn--quiet" href="p4-pickup-time.html#f-p4-1" aria-label="Back to pickup time">Back</a></header>
         <div class="app-main">
-          <div class="banner banner--error" role="alert" tabindex="-1">
+          <div class="banner banner--error" tabindex="-1">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
             <div class="banner__body"><p>Your payment didn't go through. You haven't been charged. Check your details and try again.</p></div>
           </div>
@@ -328,27 +330,27 @@
             <p class="hint" id="p5-12-hint">We'll call this name at the counter.</p>
             <input class="input" id="p5-12-name" type="text" value="Sam" autocomplete="given-name" maxlength="20" aria-describedby="p5-12-hint">
           </div>
-          <p class="caption">Cards as P5-1 (basket and pickup time kept).</p>
+          <p class="caption">Cards as P5-1 (cart and pickup time kept).</p>
         </div>
         <div class="bottom-bar">
           <button type="button" class="btn btn--primary btn--full">Try again</button>
-          <a class="btn btn--secondary btn--full" href="p3-basket.html#f-p3-1">Back to basket</a>
+          <a class="btn btn--secondary btn--full" href="p3-basket.html#f-p3-1">Back to cart</a>
         </div>
       </div>
       <ul class="pv-notes">
-        <li><b>Component:</b> Error banner (the one checkout error), <code>role="alert"</code>; <b>focus</b> moves to it; <b>announce (assertive)</b>.</li>
-        <li>The progress button is replaced by primary "Try again" (new checkout attempt key → P5-4) and secondary as link "Back to basket" (→ P3-6).</li>
+        <li><b>Component:</b> Error banner (the one checkout error), <code>tabindex="-1"</code>, no <code>role</code>; <b>focus</b> moves to it; focus reads it; not sent to a live region (components.md §9, focused, 0.6.2).</li>
+        <li>The progress button is replaced by primary "Try again" (new checkout attempt key → P5-4) and secondary as link "Back to cart" (→ P3-6).</li>
         <li>The banner sits at the top of the content so it is read first; the two actions stay in thumb reach.</li>
       </ul>
     </article>
 
     <!-- P5-13 -->
     <article class="pv-frame" aria-labelledby="f-p5-13">
-      <h3 id="f-p5-13"><span class="pv-id">P5-13</span> Refused before payment (R1 to R4)</h3>
+      <h3 id="f-p5-13"><span class="pv-id">P5-13</span> Refused before payment (R1 to R4, or <code>invalid</code>)</h3>
       <div class="pv-transition">
         <p><b>Routes away from P5</b>, not charged:</p>
-        <p>R1 closed → <a href="p3-basket.html#f-p3-8">P3-8</a> · R2 paused → <a href="p3-basket.html#f-p3-9">P3-9</a> · R3 unavailable → <a href="p3-basket.html#f-p3-10">P3-10</a> · R4 pickup time → <a href="p4-pickup-time.html#f-p4-6">P4-6</a>.</p>
-        <p>Each lands with a Warning banner, focus on it, announced assertively. The next "Pay and place order" uses a new key.</p>
+        <p>R1 closed → <a href="p3-basket.html#f-p3-8">P3-8</a> · R2 paused → <a href="p3-basket.html#f-p3-9">P3-9</a> · R3 unavailable → <a href="p3-basket.html#f-p3-10">P3-10</a> · R4 pickup time → <a href="p4-pickup-time.html#f-p4-6">P4-6</a> · <code>invalid</code> (2026-12-07c) → <a href="p3-basket.html#f-p3-11">P3-11</a>, or <a href="p3-basket.html#f-p3-11a">P3-11a</a> if the phone finds nothing to mark.</p>
+        <p>Each lands with a Warning banner and focus on it; focus reads it, and it is not sent to a live region. The next "Pay and place order" uses a new key.</p>
       </div>
     </article>
 
@@ -383,7 +385,7 @@
         <div class="page-banners page-banners--sticky">
           <div class="banner banner--closed" role="status">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-door-closed"/></svg>
-            <div class="banner__body"><p>We're closed. Ordering ahead opens at <span class="num">07:30</span>.</p></div>
+            <div class="banner__body"><p>We're closed. Ordering ahead opens at <span class="num">7:30&#8239;AM</span>.</p></div>
           </div>
         </div>
         <div class="app-main">
@@ -392,7 +394,7 @@
         </div>
         <div class="bottom-bar">
           <button type="button" class="btn btn--primary btn--full" aria-disabled="true" aria-describedby="p5-8-reason">Pay and place order</button>
-          <p class="blocked-reason" id="p5-8-reason">You can pay when ordering ahead opens at <span class="num">07:30</span>.</p>
+          <p class="blocked-reason" id="p5-8-reason">You can pay when ordering ahead opens at <span class="num">7:30&#8239;AM</span>.</p>
         </div>
       </div>
     </article>
@@ -405,7 +407,7 @@
         <div class="page-banners page-banners--sticky">
           <div class="banner banner--paused" role="status">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg>
-            <div class="banner__body"><p>Ordering ahead is paused right now. Your basket is saved. Please try again in a few minutes.</p></div>
+            <div class="banner__body"><p>Ordering ahead is paused right now. Your cart is saved. Please try again in a few minutes.</p></div>
           </div>
         </div>
         <div class="app-main">
@@ -428,7 +430,7 @@
         <div class="page-banners page-banners--sticky">
           <div class="banner banner--offline" role="status">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
-            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:09</span>.</p></div>
+            <div class="banner__body"><p>You're offline. Last updated <span class="num">10:09&#8239;AM</span>.</p></div>
           </div>
         </div>
         <div class="app-main">

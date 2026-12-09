@@ -1,0 +1,747 @@
+# Build notes: order-ahead
+
+**Status:** Phase 5 step 4 (shared fix, version 0.6.6, end-to-end test: **§12**) on top of the phone and tablet apps. Earlier: Phase 5 step 1 (foundation) and step 2 (sync server, §9) done, brought in line with the step 1 and step 2 gap decisions (design system 0.3.2, flows 2026-12-05b; §10), then with the US conventions and the 0.5.0 to 0.6.3 design-system decisions (**stage A, §11**). Stage B (phone and tablet apps) builds on §11. App agents connect to the server using §4 and §9 only.
+**Built from:** design system **0.6.6** (package and `DESIGN_SYSTEM_VERSION` since step 4; 0.6.4 to 0.6.6 were rule changes the apps already apply) (`docs/design-system/`; `tokens.css` unchanged since 0.3.1, its header still reads 0.3.1), order contract **revision 5** with its Phase 4 and Phase 5 clarifications (including §5.6 checkout `invalid`), phone flow rev **2026-12-07e** (copy from 07c; 07d and 07e change announcements and focus only), tablet flow rev **2026-12-07e** (§2.15), glossary, UI designs in `docs/ui/order-ahead-phone/` and `docs/ui/order-ahead-tablet/`.
+**Stack (fixed by the brief and the user's Phase 5 choices):** TypeScript, React 19, Vite 8, Tailwind CSS 4 (default theme off), pnpm 12 workspaces, Node 22, `ws`, `node:sqlite`, `web-push`, Zod 4, Vitest 5 + Testing Library + axe-core, Playwright (installed, used in step 4), ESLint 9 + Prettier.
+
+Contents: 1 Workspace and commands · 2 Token pipeline and Tailwind mapping · 3 `@kirks/orders` API · 4 Sync protocol · 5 `@kirks/design-system` API · 6 App and server shells · 7 What steps 2 and 3 must do · 8 Gaps, assumptions and open questions · 9 Order server (step 2) · 10 Gap decisions applied (DS 0.3.2, flows 2026-12-05b): what step 3 wires in · 11 Stage A: US conventions and design system 0.6.3 (what stage B wires in).
+
+---
+
+## 1. Workspace and commands
+
+```
+package.json            root scripts; packageManager pnpm@12.26.0; engines node 22
+pnpm-workspace.yaml     packages/*, apps/*; allowBuilds: esbuild
+tsconfig.base.json      strict, Bundler resolution, .ts imports allowed, noEmit
+eslint.config.js        typescript-eslint, react-hooks, jsx-a11y (DS and apps)
+.prettierrc.json        .prettierignore keeps docs/, .claude/, tests/qa/ and generated tokens untouched
+.env.example            one root .env for the server and both apps (placeholders only)
+packages/orders         @kirks/orders
+packages/design-system  @kirks/design-system (version 0.6.6, same as the system it implements)
+apps/phone              @kirks/phone  (Vite, port 5173)
+apps/tablet             @kirks/tablet (Vite, port 5174; <html data-device="tablet">)
+apps/server             @kirks/server (tsx in dev, tsup bundle for build)
+```
+
+Packages are consumed as TypeScript source (`exports` point at `src/*.ts`); Vite, Vitest and tsx compile them, and tsup bundles `@kirks/orders` into the server build. No package needs a build step before another can use it.
+
+| Command (repo root) | What it does |
+| --- | --- |
+| `pnpm install` | Installs everything. Step 3 agents must not need to add dependencies. |
+| `pnpm dev` | `dev` in every app in parallel (phone 5173, tablet 5174, server). |
+| `pnpm --filter @kirks/phone dev:lan` | Serve an app on the local network (`vite --host`). Server: `HOST=0.0.0.0`. |
+| `pnpm test` | All unit tests, one package at a time. Includes the token drift check and the Tailwind token checks. |
+| `pnpm typecheck` | `tsc` in every package. |
+| `pnpm lint` | `eslint . && prettier --check .` |
+| `pnpm build` | `tsc` + `vite build` for the apps; `tsup` for the server; `tsc` for the packages. |
+| `pnpm test:e2e:install` / `pnpm test:e2e` | Download Chromium once / run the end-to-end test (§12). Not part of `pnpm test`. |
+| `pnpm tokens` / `pnpm tokens:check` | Regenerate / verify `packages/design-system/src/tokens/` from `docs/design-system/tokens.css`. |
+| `pnpm --filter @kirks/server vapid` | Print a new VAPID key pair as `.env` lines (never commit them). |
+| `pnpm --filter @kirks/server start` | Run the built server (`node dist/index.js`, after `pnpm build`); `start:src` runs the source with tsx, no watch. |
+
+Installed for later steps: `react-router` (apps), `ws`, `web-push`, `zod` (server), `@playwright/test` (root; browsers are not downloaded yet: step 4 runs `pnpm exec playwright install chromium`), `tsx`, `tsup`. No service-worker tooling: web push needs only the browser's Push API and a plain `apps/phone/public/sw.js` (step 3).
+
+**SQLite driver: `node:sqlite`** (Node's built-in `DatabaseSync`, unflagged since Node 22.13). Why: no native module to compile or download and no install script to allow-list (pnpm 12 blocks build scripts by default), nothing tied to the Node ABI, and a synchronous API like `better-sqlite3`'s, which suits a single small server. Trade-off: it is still marked experimental in Node 22 and prints one `ExperimentalWarning` at start; the API surface we need (`prepare`, `run`, `get`, `all`, `exec`, manual `BEGIN`/`COMMIT`) is stable in practice. Keep storage behind a small repository module so swapping to `better-sqlite3` later is a one-file change. A test in `apps/server` proves the driver works on the pinned Node.
+
+---
+
+## 2. Token pipeline and Tailwind mapping
+
+**Source of truth:** `docs/design-system/tokens.css` (Design Systems owns it). `packages/design-system/scripts/generate-tokens.ts` (`pnpm tokens`) writes three files to `packages/design-system/src/tokens/`, never edited by hand:
+
+| File | Contents |
+| --- | --- |
+| `tokens.css` | The source **byte for byte**, below a 5-line provenance comment. Imported by the apps, so the phone defaults, the `:root[data-device="tablet"]` size overrides and the `prefers-reduced-motion` overrides (all durations 0 ms) apply unchanged. |
+| `tokens.ts` | `TOKENS_VERSION` (`'0.3.1'`, the version in the `tokens.css` header; `DESIGN_SYSTEM_VERSION` (now `'0.6.6'`) lives in `src/version.ts`), `tokens` (every role token as `var(--name)`, camelCased: `colorTextMuted`), `roleTokenNames`, raw values per block (`rootValues`, `tabletOverrides`, `reducedMotionOverrides`), `breakpointPhoneMax = 599`, `breakpointTabletMin = 1024`, and `timing` (`toastDuration` 6000, `loadingShowDelay` 300, `bannerAutoClearDuration` 6000, `countdownLowThresholdUndo` 3 s, `countdownWarningThresholdChoice` 1 min). |
+| `theme.css` | The Tailwind v4 theme (below). |
+
+**Drift check:** `pnpm tokens:check` exits 1 if any generated file differs from a fresh generation; the same check runs in `pnpm test` (`packages/design-system/src/tailwind.test.ts`), plus a byte comparison of `tokens.css` with the source and a check that the `tokens.css` header version is 0.3.1 and reduced motion is kept. A second test keeps `DESIGN_SYSTEM_VERSION` equal to `package.json` and requires a changelog row for it in the README; the README may be ahead of the code (a later version not yet built), never behind.
+
+**Tailwind default theme is off.** `src/styles/index.css` imports only `tailwindcss/preflight.css` and `tailwindcss/utilities.css` (never `theme.css`), and `theme.css` is `@theme inline reference { --*: initial; ... }`: every default (palette, spacing scale, font sizes, radii, shadows, breakpoints) is cleared, and each line maps one **role** token. `inline` makes a utility compile to `var(--role-token)` directly; `reference` stops Tailwind emitting its own variables, so the role tokens in `tokens.css` stay the only definitions and the tablet and reduced-motion overrides work. Palette tokens are never mapped. `bg-red-500`, `p-13`, `text-xl` compile to nothing (tested).
+
+| Role tokens | Tailwind classes (examples) |
+| --- | --- |
+| `--color-{role}` | `bg-{role}`, `text-{role}`, `border-{role}`: `bg-surface`, `text-text-muted`, `border-border-control`, `bg-status-being-made`, `bg-item-unavailable-bg` |
+| `--space-1` … `--space-7`, `--space-page-margin`, `--space-card-padding`, `--space-target-gap` | `p-4`, `gap-2`, `px-page-margin`, `p-card-padding`, `gap-target-gap` |
+| `--target-min`, `--control-height`, `--icon-size`, `--icon-size-status`, `--status-badge-min-height`, `--tag-min-height`, `--countdown-bar-height`, `--spinner-size`, `--layout-grid-gap`, `--layout-order-card-min-width` | `min-w-target-min`, `min-h-control-height`, `size-icon-size`, `h-countdown-bar-height`, `gap-layout-grid-gap`, `min-w-layout-order-card-min-width` |
+| `--layout-content-max-width`, `--dialog-max-width`, `--toast-max-width` | `max-w-layout-content-max-width`, `max-w-dialog-max-width`, `max-w-toast-max-width` |
+| `--type-{caption,body,label,title,heading,display}-size` (+ line heights) | `text-caption` … `text-display` (line height from the matching `--line-height-*`) |
+| `--line-height-*`, `--font-weight-*`, `--font-family-base` | `leading-body`, `font-semibold`, `font-base` |
+| `--radius-*` | `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-pill` |
+| `--border-width`, `--border-width-{control,accent,attention}` | `border-base`, `border-control`, `border-s-accent`, `border-s-attention` |
+| `--shadow-*`, `--z-*`, `--easing-*` | `shadow-raised`, `z-dialog`, `ease-standard` |
+| `--duration-*`, `--font-numeric`, `--layout-tablet-columns` | generated utilities `duration-fast/base/slow`, `font-numeric`, `grid-cols-layout-tablet-columns` |
+| `--breakpoint-tablet-min` | `tablet-min:` variant (raw value copied by the generator; media queries can't read custom properties) |
+
+**Hand-written utilities** (`src/styles/utilities.css`, token values only): `focus-ring`, `focus-ring-inverse`, `focus-ring-within`, `focus-ring-programmatic`, `icon-stroke`, `transition-colors-fast`, `transition-highlight-slow`, `enter-base`, `animate-spinner` (static ring under reduced motion), `underline-token`, `badge-box`, `tag-box`, `tag-box-edged` (the 0.3.1 wrap rule: min-height, computed block padding, never nowrap), `icon-first-line`, `icon-status-first-line`, `icon-body-first-line`, `bottom-sticky-offset`, `pb-safe-area`, `size-radio-dot` (0.3.2: `calc(var(--icon-size) / 2)`), `min-h-viewport` (`100dvh`, the start screen's full-height page; the CSS check allows `100dvh` like `100%`, other viewport units stay refused). `@source not inline(...)` blocks the bare utilities that carry raw values even with the theme off (`border`, `ring`, `outline`, `shadow`, `rounded`, `rounded-full`, `divide-*`).
+
+**No arbitrary or raw values: the CSS check.** `scripts/css-check.ts`, run by `pnpm test`, scans every `.ts`/`.tsx` in `packages/design-system/src`, `apps/phone/src` and `apps/tablet/src` (not tests), compiles the classes found with the token theme, and fails on: any arbitrary value or variant (`p-[13px]`, `bg-[var(--x)]`, `[&>*]:`), any raw length, time, percentage or colour (`border-2`, `duration-200`, `opacity-50`, `#fff`), and bare numbers for `z-index`, `opacity`, `line-height`, `font-weight` (`z-10`, `leading-none`). Allowed: `0`, `100%` (`w-full`), Tailwind's own `sr-only`. A second check fails on utility-looking classes that compile to nothing (typos, or classes from Tailwind's default theme). **Step 3 agents get this check for free: just run `pnpm test`.** Inline `style` is only for data (for example the Undo bar's width) and runtime measurements.
+
+**Runtime values, not tokens:** `--sticky-top-offset`, `--sticky-bottom-offset` (set by `useStickyOffsets`) and `--toast-offset` (set by the toast region) feed `scroll-padding-top/bottom` in `base.css`, plus the focus ring width and offset (patterns.md §1, WCAG 2.4.11).
+
+---
+
+## 3. Package API: `@kirks/orders`
+
+`import { ... } from '@kirks/orders'`. Pure TypeScript, no I/O; the server is the only caller that changes orders (ground rule 1). Test fixtures (menu from the designs, an order factory, fixed clock): `@kirks/orders/test-fixtures`.
+
+### 3.1 Keys and types (`types.ts`)
+
+Contract keys, snake case: `ORDER_STATUSES` (`received`, `being_made`, `ready`, `picked_up`, `cancelled`), `ACTIVE_STATUSES`, `MAKING_STATUSES` (`received`, `being_made`), `CHECKOUT_STATES` (`basket`, `paying`, `checking_payment`, `payment_failed`; phone and server only, never an order), `CANCELLATION_REASONS` (`customer`, `all_items_unavailable`, `not_made_before_closing`, `not_picked_up`), `ITEM_STATES` (`normal`, `unavailable`, `swapped`, `item_refunded`), `PAYMENT_STATES` (`paid`, `partly_refunded`, `refunded`, `refund_in_progress`), `FLAGS` in display order (`swap_or_refund_needed`, `running_late`, `pickup_overdue`), `CHANGE_KINDS` (`cancelled_by_customer`, `item_swapped`, `item_refunded`, `all_items_unavailable`).
+
+`Order` (server record) fields, mapped to contract §3: `id` (order ID), `orderNumber`, `version` (+1 on every change), `customerFirstName`, `items: OrderItem[]`, `pickup` (`{kind:'asap'}` or `{kind:'scheduled', time}`), `readyBy`, `readyByMoved`, `startBy`, `status`, `cancellationReason`, `cancelledFromStatus`, `totalPaid`, `totalRefunded` (includes refunds in progress), `refundInProgress`, `placedAt`, `startedAt`, `readyAt`, `pickedUpAt`, `cancelledAt`, `undo` (`{action, expiresAt}` while the 10 s window is open), `readyConfirmed`, `pickupOverdueNotified`, `startByReached`, `flags` and `timeAdded` (worked out by the server, ground rule 8), `changesToCheck` (tablet "Got it" data, ground rule 4). `OrderItem`: `id`, `menuItemId`, `name`, `options` (`{optionId, groupId, name, price}` in menu order), `quantity`, `unitPricePaid` (net of swap differences already refunded), `state`, `swappedFrom` (`{menuItemId, name}` of the item originally ordered, never chains), `choiceWindowEndsAt`, `refundedBy`. Money is in pence. Times are ISO UTC strings shown in the cafe's time zone.
+
+`OrderView` = `Order` + `paymentState`. Send with `toCustomerView(order)` (no `changesToCheck`, no `startBy`) or `toBaristaView(order)`. Never put the guest access token or payment details in an order.
+
+### 3.2 State machine (`machine.ts`)
+
+Every function first applies what is already due at `now` (Undo window ending and ready confirmed, choice windows ending with the system refund, start-by reached), then the request, then recomputes flags and bumps `version` once. **A refusal still returns the ticked `order` and its `events`: save them.**
+
+| Function | Contract rows | Returns |
+| --- | --- | --- |
+| `applyBarista(order, action, ctx)` with `action` = `start_making`, `undo_start_making`, `mark_ready`, `undo_mark_ready`, `mark_picked_up`, `add_time` | B1 to B5, B7, OQ 1, OQ 12, §5.7, §5.8 | `CommandResult` |
+| `acknowledge(order, changeIds, ctx)` | "Got it", ground rule 4 | `CommandResult` |
+| `applyCustomer(order, cmd, {...ctx, menu})` with `cmd` = `{type:'cancel'}`, `{type:'choose_swap', itemId, menuItemId, optionIds}`, `{type:'refund_item', itemId}` | C3 to C6, §5.1, §5.2, OQ 2 | `CommandResult` |
+| `markUnavailable(menu, orders, target, ctx, fromOrder?)` | B8; B6 when `fromOrder` is given (applied exactly as B8, tablet flow §2.7, OQ 3) | `MenuChangeResult` (`menu`, changed `orders`, `events`, `refusal?`) |
+| `makeAvailable(menu, target)` | B9 (menu only) | `MenuChangeResult` |
+| `affectedByUnavailable(orders, target)` | T3/T6 preview (TA6) | `[{orderId, orderNumber, customerFirstName, itemIds}]` |
+| `tick(order, ctx)` | S1, S2, S3, S8, S10, Undo end | `{order, events}` |
+| `nextTimerAt(order, config)` | when to call `tick` next | epoch ms or `null` |
+| `confirmRefund(order, ctx)` | S7 (call straight after any refund: the stub confirms instantly) | `{order, events}` |
+| `closingSweep(order, ctx)` | S4, OQ 4, §5.4 | `{order, events}` |
+
+`ctx: MachineContext = { now: Date, config: OrdersConfig, newId: () => string }`. `EXPECTED_STATUS[action]` lists the status each barista action expects.
+
+Rules enforced (each has tests): Start making only from Received (either board group); Undo only within 10 s and only one step back, clearing `startedAt` / `readyAt`; ready confirmed only when the Mark ready window ends with the order still Ready (never after B4, never after B5 inside the window); Mark ready refused while any item is Unavailable, as `{kind:'conflict', status, blocked:'mark_ready'}` (OC-48, §10.3); Add 5 min only while Running late, +5 min, sets the time-added condition until the new time passes; customer cancel only while Received (including Later today and with Swap or refund needed), full refund, open windows close and items keep their states; B6/B8 mark every Normal or Swapped matching item in Received or Being made orders, each with a new 5-minute window (OQ 5, OQ 11); swap keeps quantity, unit price must be the same or lower, difference × quantity refunded, `swappedFrom` never chains; item refund = amount actually paid; the last item refunded (C6 or S1) cancels with All items unavailable; Pickup overdue at the later of Ready + 15 min or pickup + 15 min, one push; start-by = pickup − 10 min; closing sweep: Received/Being made → Not made before closing (full refund), Ready → Not picked up (no refund), with no "Got it".
+
+`Refusal` kinds and the words to show (strings in §3.4):
+
+| `kind` | When | Shown |
+| --- | --- | --- |
+| `duplicate` | Repeat of something already done (§5.7) | Nothing; show the current state |
+| `conflict` (`status`) | The order changed first (§5.8) | Tablet `refusal.barista` "Order {n} changed before your tap went through. It's now {status}." |
+| `undo_too_late` (`status`) | Undo after its 10 s window | Tablet `undo.too_late` |
+| `cancel_too_late` (`status`) | Cancel once Being made or later (C4) | Phone `cancel.too_late` |
+| `order_cancelled` (`reason`) | Swap/refund/cancel after a cancellation | Phone `conflict.system_cancelled` when `reason` ≠ `customer`, then the Cancelled view |
+| `already_refunded` (`itemName`) | Choice crossed with the window end | Phone `refund.already` |
+| `invalid` (`detail`) | Requests the apps never send (dearer swap, wrong ids) | No customer copy |
+
+The protocol adds `failed` (server error: tablet `action.failed` / `menu.failed` with "Try again") and `not_found`.
+
+`DomainEvent` (`events.ts`), sent with every update: `order_created`, `status_changed` (`from`, `to`, `undo`), `ready_confirmed`, `undo_closed`, `time_added`, `acknowledged`, `item_unavailable`, `item_swapped`, `item_refunded` (`by`), `order_cancelled` (`reason`, `sweep`), `refund_confirmed`, `flag_started` / `flag_stopped`, `pickup_overdue_started`, `start_by_reached`, `menu_changed`. **Push per event** (contract §6, OQ 6): `ready_confirmed` (`push.ready`), `item_unavailable` (`push.item_unavailable`, one per item), `item_refunded` by system on an order not cancelled (`push.window_ended`), `order_cancelled` with reason `all_items_unavailable` after S1 (`push.window_ended_last`) or `sweep` (`push.closing_sweep`), `pickup_overdue_started` (`push.pickup_overdue`). Nothing else pushes.
+
+### 3.3 Checkout, ordering hours, board (`checkout.ts`, `board.ts`, `derive.ts`, `menu.ts`)
+
+- `checkCheckout(request, {now, config, menu, paused})`: R1 (closed, with `opensAt`), R2 (paused), R3 (`first` affected item or option, `lineIndexes` of every affected line), R4 (pickup time), then G1 (`problems` for first name and quantities); `invalid` for malformed requests. On success: priced `lines` and `total`. Runs **before** payment.
+- `createOrder({id, orderNumber, request, priced, now, activeOrders, config, itemId})`: the Received order (A2 ready-by rule; start-by for scheduled orders; `startByReached` already true if placed after start-by).
+- `orderingState(now, config, paused)` → `{open, paused, opensAt, orderingEndsAt, closesAt}`; `pickupSlots(now, config)` (15-minute steps, earliest +15 min, latest 30 min before closing); `isValidPickupTime`; `readyByFor`.
+- `boardGroup(order, now)` → `later_today | received | being_made | ready | finished_today`; `groupBoard(orders, now)` sorted per tablet flow §2.3; `compareInGroup`; `ordersWithChanges(orders)`. Cancelled orders waiting for "Got it" stay in the group they were in.
+- `computeFlags`, `computeTimeAdded`, `refreshDerived`, `isRunningLate`, `pickupOverdueAt`, `soonestWindowEnd`, `hasItemToMake`, `isMaking`.
+- Menu (`Menu`, `MenuItem`, `OptionGroup`, `MenuOption`; one option record per shared option): `resolveOptions` (validate choices, unit price), `firstUnavailable`, `itemMatchesTarget`, `isTargetAvailable`, `setTargetAvailability`, `unavailableCount` ("Menu ({count} unavailable)"), `fromPrice` / `hasPriceOptions` ("from {amount}"), `findMenuItem`, `targetName`. `UnavailableTarget` = `{kind:'menu_item', menuItemId}` or `{kind:'option', optionId}`.
+- `OrdersConfig` / `defaultConfig` / `makeConfig()`: time zone, opening hours, and every contract duration (undo 10 s, choice window 5 min, Add 5 min, grace 15 min, pause after 2 min offline, prep 10 min + 2 min per order, pickup step 15 min, quantity 1 to 10, first name 20).
+- Time and money: `minutesLeft` (rounded up, never 0 while time remains), `secondsLeft`, `formatTime(iso, {timeZone})`, `formatMoney(cents)` (GBP placeholder, A9), `paymentState(order)`, `businessDay`, `zonedParts`, `zonedTime`, `atClockTime`, `toIso`, `addMs`.
+
+### 3.4 Wording (`strings.ts`)
+
+`phoneCopy` (phone copy deck §5.1 + §5.2) and `tabletCopy` (tablet copy deck §4.1 to §4.3), keyed **exactly** as the decks key them (`'status.being_made'`, `'blocked.offline'`, `'a11y.arrived'`). Keys ending `.a11y` (and `common.back.*`) are the accessible names the decks give in their notes ("Choose a swap for {item}", "Refund this item, {item}", "Start making, Order {n}", "Undo, Order {n}, {s} seconds left"). `fill(template, values)` fills the decks' own placeholder names (`{ 'first name': 'Sam', n: 42 }`) and throws on a missing value. Helpers: `phoneText(key, values)`, `tabletText(key, values)`, `statusLabel`, `reasonLabel(reason, audience)` ("Cancelled by you" / "Cancelled by customer"), `customerDescription`, `flagLabel`, `itemStateLabel`, `paymentStateLabel`, `baristaNextAction`, `baristaRefusalLines` (tablet message strip, §10.3). Phone screen-reader announcements (§5.4, rev 2026-12-05a): the nine `a11y.*` keys word for word, `phoneAnnouncements` (every key the phone may announce, with `priority` polite/assertive and `delivery` live_region/focus), `announcementPriority(key, {status})` (`a11y.status` is assertive only for Ready), `statusChangeAnnouncementKey(before, after)` (rule 2) and `ANNOUNCEMENT_RULES` (the four usage rules, word for word). `push.title` "Order {n}" (§10.4). A test checks that every string appears word for word in its flow document.
+
+---
+
+## 4. Sync protocol (`protocol.ts`)
+
+One WebSocket per app tab to `ws://<server>:8787/ws` (`SYNC_PATH`; `VITE_SYNC_URL` in `.env`). JSON messages, validated with Zod on both sides (`parseClientMessage`, `parseServerMessage`; schemas exported). `PROTOCOL_VERSION = 1`.
+
+**Principles (contract §1, §5.5, §5.7):** the server is the only source of truth; clients send requests and render what the server sends back. Clients never change an order locally and never queue order actions while offline (controls are blocked instead). Every reconnect gets a full snapshot, not a replay. Every request carries a `requestId`; the server answers each with exactly one `result` (or `checkout_result`) and should cache answers by `requestId` so a repeated request gets the same answer. First request wins: the server applies requests to one order one at a time, in arrival order.
+
+**Client → server**
+
+| `type` | Who | Fields | Server does |
+| --- | --- | --- | --- |
+| `hello` | both | `protocol`, `role` (`customer` / `barista`), `clientId`, `orders?` (phone: `[{orderId, token}]` saved today) | Replies `snapshot`. A barista connection counts as "tablet online" for the ordering pause (S5/S6). |
+| `watch_order` | phone | `access` | Adds the order to this connection; sends `order_updated`. |
+| `checkout` | phone | `requestId`, `checkoutKey`, `customerFirstName`, `pickup`, `lines` | `checkCheckout`, then the payment stub, then `createOrder`. Idempotent per `checkoutKey`. Replies `checkout_result`. |
+| `checkout_status` | phone | `requestId`, `checkoutKey` | Checking payment (§5.6): replies the stored outcome for that key, or `unknown` if the server never received it. |
+| `customer_action` | phone | `requestId`, `access`, `action` (`cancel` / `choose_swap` / `refund_item`) | `applyCustomer`; replies `result`. |
+| `push_subscribe` / `push_unsubscribe` | phone | `requestId`, `access[]`, `subscription` / `endpoint` | Stores the PushSubscription per order (C7). |
+| `barista_action` | tablet | `requestId`, `orderId`, `action`, `expectedStatus` | `applyBarista`; replies `result`. |
+| `acknowledge` | tablet | `requestId`, `orderId`, `changeIds` | `acknowledge`; replies `result`. |
+| `mark_unavailable` | tablet | `requestId`, `target`, `fromOrder?` | `markUnavailable`; replies `result`; broadcasts `menu_updated` and each changed order. |
+| `make_available` | tablet | `requestId`, `target` | `makeAvailable`; same. |
+| `dev` | either, `?dev` panel | `requestId`, `action`: `fail_next_payment`; `advance_clock {ms}` (1 ms to 24 h); `reset_clock`; `drop_connections {target: self/customers/baristas/all, refuseReconnectMs?}`; `restore_connections` | Only when `DEV_TOOLS=1`; else `error not_allowed` (with `requestId`). Replies `result ok`. Details in §9.7. The apps can still simulate offline on their own by closing the socket. |
+| `ping` | both | `at` | `pong`. |
+
+**Server → client**
+
+| `type` | Fields | Notes |
+| --- | --- | --- |
+| `snapshot` | `protocol`, `seq`, `serverTime`, `orders` (`OrderView[]`: barista = the whole business day, customer = its orders), `menu`, `ordering` (`OrderingState`), `pushPublicKey`, `devTools` | After every `hello`. Replace all local state with it. |
+| `order_updated` | `seq`, `serverTime`, `order`, `events` | To the tablet and to every phone watching that order. Customer copies via `toCustomerView`. |
+| `menu_updated` | `seq`, `serverTime`, `menu`, `events` | To everyone (phone menu, basket labels; tablet Menu screen). |
+| `ordering_updated` | `seq`, `serverTime`, `ordering` | Closed/open (S9), paused/resumed (S5, S6). |
+| `result` | `requestId`, `ok`, `order?`, `refusal?` | Refusal kinds in §3.2 plus `failed`, `not_found`. On a refusal, `order` is the current state. |
+| `checkout_result` | `requestId`, `checkoutKey`, `outcome`: `created {access, order}` / `payment_failed` / `refused {refusal}` / `unknown` | `refusal` = R1 to R4, G1 or `invalid` (§3.3). |
+| `error` | `code` (`bad_message`, `protocol_mismatch`, `not_allowed`, `server_error`), `message`, `requestId?` | Malformed or wrong-version messages, a message before `hello`, a message the role may not send, `dev` with dev tools off, `watch_order` with a wrong token. `requestId` is set when the refused message had one, so the client can settle that request. |
+| `pong` | `at`, `serverTime` | Keepalive and clock offset. |
+
+**Versioning and ordering:** `seq` increases by one for every server message that changes state, per server process; a client ignores an `order_updated` whose `order.version` is not higher than the one it holds. A new server process restarts `seq` but sends a snapshot first, so clients reset.
+
+**Reconnection:** clients ping every `PING_INTERVAL_MS` (10 s); no `pong` within `PONG_TIMEOUT_MS` (5 s), or a socket close, means offline. Retry with `reconnectDelay(attempt)` (exponential, full jitter, 0.5 s base, 10 s cap). On reconnect: `hello` → `snapshot` → compare with what was on screen to raise offline-time alerts (tablet) and to resolve actions whose result never arrived (phone P6-N4, tablet OC-34). The tablet shows "Reconnecting…" while socket-connected but before the snapshot (T1-6, `blocked.refreshing`). Ordering pause: the server pauses ordering when no barista connection has been open for 2 minutes and resumes when the tablet reconnects and has its snapshot; the tablet's own 2-minute count drives only its paused line (S5).
+
+**Clock:** every message carries `serverTime`. Clients keep `offset = serverTime − Date.now()` and pass it to `useNow(interval, offset)`, so countdowns follow the server clock, including the dev panel's "move the clock forward".
+
+---
+
+## 5. Package API: `@kirks/design-system`
+
+`import { ... } from '@kirks/design-system'`; CSS: `@import '@kirks/design-system/styles.css';` plus `@source './';` in each app's CSS entry (the shells already do this). Test helpers: `@kirks/design-system/test-utils` (`renderWithProviders`, `expectNoAxeViolations`, `axeViolations`; axe colour contrast is off in jsdom, contrast comes from the README token pairs).
+
+**Setup:** wrap each app once in `<DesignSystemProvider timeZone={cafeTimeZone} assertive /* phone only */ toastPlacement="end" /* tablet */>`. It provides `useFormat()` (`time(iso)`, `money(pence)`), the live regions (`useAnnounce()(message, 'polite' | 'assertive')`, batched, in their own host outside dialogs' inert background) and the toast region (`useToast().show({message, action?})`). The tablet sets `data-device="tablet"` on `<html>` (done in `apps/tablet/index.html`).
+
+Hooks: `useNow(intervalMs, offsetMs)`, `useLoadingDelay(active)` (`--loading-show-delay`), `useStickyOffsets({top, bottom})` (already used by the page layouts), `useStableId`.
+
+| components.md | Export | Key props and behaviour |
+| --- | --- | --- |
+| §1 Button | `Button`, `ButtonLink`, `BlockedReason` | `variant` primary/secondary/quiet/destructive; `icon`; `fullWidth`; `blocked` + `describedBy` ("can't be used": `aria-disabled`, focusable, grey, taps ignored); `pending` (another action loading: taps ignored, grey only after the delay, no reason); `loading` + `loadingLabel` ("Paying…") or `busyText` ("Updating…"); `inverse` (toast). `ButtonLink` = as-link option; blocked → no `href`, `role="link"`, `aria-disabled`, `tabIndex 0`. Pass deck accessible names as `aria-label`. |
+| §2 Text input | `TextInput` | `label`, `hint`, `error` (also "at length limit"), `blocked` + `blockedReasonId`; pass `autoComplete="given-name"`, `autoCapitalize="words"`, `maxLength={20}` on P5. |
+| §3 Option chooser | `RadioGroup`, `CheckboxGroup`, `SelectField` | Radio dot (0.3.2): `size-radio-dot`, centred in the `size-icon-size` ring, `bg-selected-border`. `options: ChoiceOption[]` (`label`, `secondary`, `unavailable` → tag + name "{option}, unavailable", `blockedReason`, `describedById` for P4-7); `legendContent` (P4 `<h1>` in the legend); `error`; `message` (P2-3 info banner); `firstInputRef` / `selectRef` for focus on submit errors. |
+| §4 Quantity stepper | `QuantityStepper` | `value`, `onChange`, `min`/`max` (1/10), `mode` add/edit (minimum reason), `blocked`; names "Decrease quantity" / "Increase quantity"; announces "Quantity {quantity}". |
+| §5 Card | `Card` | `title` (real heading, `headingLevel` 2/3, `titleId`), `variant` default/flat, `footer`. |
+| §6 List row | `List`, `NavigationRow`, `ItemRow`, `MenuEntryRow` | Navigation: `state` default / `unavailable` (P1-4) / `blocked` (P6-S5, with `blockedReasonId`), `accessibleName` ("View order {n}"), `trailing`, `trailingText`, `itemKey` (focus by identity). Item: `quantity`, `name`, `options`, `price`, `state`, `swappedFrom`, `unavailableOption` (P3-4 line), `changed` (tablet), `actions`. Menu entry: `name`, `kind`, `available`, `onToggle`, `loading`, `blocked`, nested children; names "Mark unavailable, {x}" / "Make available, {x}". |
+| §7 Order card | `OrderCard`, `BaristaActions` | `OrderCard`: `order` (an `OrderView`), `audience`, `variant` full/summary, `header` phone / board / detail, `now`, `connection`, `showMoney`, `href` + `onOpen` (board open link, summary link), `cue` (`arrival` / `start_by` / `change`; drives the attention level), `changedItemIds`, `readyAlert`, `noticeActions`, `actions`, `refusal` (inline error banner above actions), `itemActions` (T2 "Mark unavailable"), `itemExtra`. `BaristaActions`: `order`, `now`, `connection` online/offline/refreshing, `pendingAction`, `onAction('start_making' \| 'mark_ready' \| 'mark_picked_up' \| 'undo' \| 'add_time' \| 'acknowledge')`; lays out the one primary, "Add 5 min", "Got it", quiet "Undo" + "{s} s left" on the opposite side, and the one blocked reason (offline, refreshing, or "Can't mark ready until {first name} chooses a swap or refund."). |
+| §8 Order status | `OrderStatus`, `StatusBadge`, `FlagTag`, `ItemStateTag` | The shared component, 8 slots, same on both apps (details below). |
+| §7 cue tag | `CueTag` | `cue` arrival/start_by/change, text from the deck. |
+| §9 Banner | `Banner` | `tone` info/closed/success/warning/sound_off/error/offline/paused; `title`; `lines`; `actions`; `onDismiss` (visible "Close", name "Close message"); `live` status/alert/off (default alert for error and warning, else status); `focusable` (refusal outcomes; focus it from the app); `loading` ("Reconnecting…"); `onPage` (offline banner on the page background). |
+| §10 Dialog | `Dialog` | `open`, `title`, body `children`, `content` (T3 chooser, affected lists), `error` (banner), `variant` confirm/destructive, labels, `onConfirm`, `onDismiss`, `confirming` + `confirmingLabel`/`busyText`, `confirmBlockedReason`, `confirmPending`, `initialFocus`, `layout` stacked (phone) / inline (tablet). Focus rules, Escape, no scrim close, focus trap, inert background, focus return all built in. |
+| §11 Toast | `ToastProvider` (in the provider), `useToast` | One at a time, ≥ `--toast-duration`, paused on hover/focus, never steals focus, adds its height to `scroll-padding-bottom`; optional one action with `ariaLabel`. |
+| §12 Live region | `LiveRegionProvider` (in the provider), `useAnnounce` | Polite always; assertive only with `assertive` (phone). Same text twice re-announces; messages within 150 ms batch. |
+| §13 Countdown | `MinutesCountdown`, `SecondsCountdown` | Minutes: `format` barista "({m} min left)" / customer "Choose within {m} min or we'll refund it." / summary "Choose within {m} min"; `role="timer"`, never 0, renders nothing once ended. Seconds: "{s} s left" + decorative bar, low from 3 s. |
+| §14 Loading indicator | `Spinner`, `LoadingBlock` | Spinner aria-hidden, static ring under reduced motion. `LoadingBlock label="Loading orders…"` shows after the delay. |
+| Icons (README) | `Icon`, `icons` | Lucide 1.88 via `lucide-react`, canonical names only, as the README writes them (`'bell-ring'`, `'undo-2'`, `'triangle-exclamation-point'`; a test reads the README table); licence notice in `packages/design-system/ICONS-LICENSE.md`. |
+
+**Order status (`OrderStatus`) inputs** (components.md §8, keys in snake case): `status`, `audience`, `variant` (full/compact), `cancellationReason`, `flags`, `pickup`, `readyBy`, `timeAdded`, `unavailableItems` (`[{itemId, name, windowEndsAt}]`), `connection`, `firstName`, `totalRefunded` ({amount} in cancellation descriptions), `timestamps` (from the card), `now`, `readyAlert`, `noticeActions` (`chooseSwapHref`, `onChooseSwap`, `onRefund`, `refundingItemId`, `blockedReasonId`). `OrderCard` fills all of these from an `OrderView`, so screens normally use `OrderCard`; use `OrderStatus` directly only for compact rows (P7: `variant="compact" audience="customer"`). Behaviour: slot 1 badge (fill + icon + label); slot 2 audience reason label; slot 3 customer description (scheduled variant; cancellation descriptions with Total refunded); slot 4 pickup line always; slot 5 only while Received or Being made, time-added line replaces "Ready around" on ASAP and sits under "Pickup at" on scheduled; slot 6 flags in order with the contract's audience wording (label with a full stop when detail follows; barista minutes from the soonest window; barista offline time's-up two lines); slot 7 customer notices (one warning banner per Unavailable item with its time left, 1-minute warning with `timer`, offline note, offline time's-up line, "Choose a swap" / "Refund this item" with names "Choose a swap for {item}" / "Refund this item, {item}"), and the Pickup overdue info notice; slot 8 every timestamp in time order, gap only, "Started" for the barista only. Cancelled orders drop the flag and notices but keep item states. Not a live region. Ready alert (customer, full, Ready, after ready confirmed): success highlight, fades in over `--duration-slow`, instant under reduced motion; the app adds vibration and the assertive announcement.
+
+**Patterns** (`patterns.md`): `PhonePage` (header, sticky banner strip, content column, sticky bottom bar with safe area, sticky offsets), `TabletPage` + `Clock` (sticky header with `<h1>`, header items, banner strip, board area), `EmptyState`, `CollapsibleGroup` (Later today), `StartScreen` (T0; 0.3.2 layout: the tablet 12-column grid with `--layout-grid-gap` and `--space-page-margin`, block in columns 5 to 8, centred vertically in a `min-h-viewport` page, as `docs/ui/order-ahead-tablet/preview.css` `.app-main.start` / `.cols--start`). Composed in screens from the parts above: forms and validation (§2), loading (§4: `LoadingBlock`, button loading), error (§5: `Banner` error/offline with `role` rules), outcomes (§6), Undo (§7: `BaristaActions`), confirmations (§8: `Dialog`), offline/closed/paused/sound off (§9: `Banner` tones), checkout states (§10), timed choice (§11: `OrderStatus` notices, blocked `NavigationRow`s), attention (§12: `OrderCard` `cue`, `changedItemIds`), announcements (§13: `useAnnounce` with the decks' `a11y.*` strings), lists of orders (§14: `groupBoard` + `OrderCard`), blocked controls (§15: `blocked` + `BlockedReason` with one id, replaced in place), tablet message strip (§18: `useToast` for confirmations, `Banner` error for refusals).
+
+Tests (0.3.2): 171 in the package. At step 1: 154 component and pattern tests (variants, states, keyboard and focus, accessible names in the "{label}, {target}" form, axe) and 11 token and Tailwind checks.
+
+---
+
+## 6. App and server shells
+
+- `apps/phone`: Vite + React + Tailwind (via `@tailwindcss/vite`) wired to the design-system stylesheet; `DesignSystemProvider` with the assertive region; `react-router` with one placeholder route rendering `PhonePage` + `EmptyState` (marked `TODO(phase5-step3)`). One test (renders, assertive region present, axe).
+- `apps/tablet`: same, `<html data-device="tablet">`, toasts bottom right; renders the real `StartScreen` (T0) then a placeholder `TabletPage`. One test (focus on "Show orders", axe, placeholder board, no assertive region).
+- `apps/server`: built in step 2, see §9. Scripts read the root `.env` (`--env-file-if-exists=../../.env`); Vite reads it too (`envDir: '../..'`, `VITE_*` only).
+
+No visual comparison with the designs was possible in this step: there are no screens yet (only placeholders). Steps 3 and 4 compare each screen with `docs/ui/` at 390 × 844 (phone) and 1194 × 834 (tablet).
+
+---
+
+## 7. What steps 2 and 3 must do (pointers)
+
+**Step 2 (server): done, see §9.** The original pointer list: implement §4 with `ws` on `SYNC_PATH`; store `Order` JSON plus indexed columns (id, business day, number, status) in SQLite; one in-process queue per order (first request wins); cache results by `requestId` and checkouts by `checkoutKey`; order numbers restart per `businessDay`; schedule `tick` at `nextTimerAt` for every open order and `closingSweep` at `closesAt`; call `confirmRefund` right after any refund (stub); seed the menu from a JSON file with the design items (fixtures in `@kirks/orders/test-fixtures` match the designs); payment stub with `fail_next_payment`; dev clock offset added to every `now`; ordering pause after 2 minutes without a barista connection; web push with `web-push` and the VAPID env keys per the push table in §3.2; access tokens of at least 16 random characters per order, never logged.
+
+**Step 3 (apps):** build every state in the flows from the components above, never re-typing contract words (use `phoneCopy` / `tabletCopy` keys and the `OrderCard`/`OrderStatus` keys). Keep a socket client that follows §4 (no queued actions, snapshot on reconnect, `useNow` with the server offset). Phone: basket, first name and order access in `localStorage` (today only, U3 to U5), service worker `public/sw.js` for push, Ready alert + `navigator.vibrate` + assertive announcement on `ready_confirmed`, focus rules from the phone flow §6. Tablet: wake lock, sound unlock on T0, two sounds and the 60-second reminder, "Just in" / "Time to start" kept through a reload with the cue helper (§10.2), Later today collapsed on load, nothing moves under a finger (hold positions while touched or in Undo), message strip via toasts and banners. Dev panel only with `?dev`. Run `pnpm test`: the CSS check covers app classes automatically.
+
+---
+
+## 8. Gaps, assumptions and open questions
+
+| # | Gap or assumption | Owner | What the code does now |
+| --- | --- | --- | --- |
+| 1 | In the pinned Lucide (1.88.0) the canonical name of `triangle-alert` is now `triangle-exclamation-point`; `triangle-alert` survives only as an alias. Every other README icon name is canonical. | Design Systems (README "Icons" table) | **Resolved (DS 0.3.2):** canonical `triangle-exclamation-point` / `TriangleExclamationPoint` in `icons.tsx`, the flag map and the warning banner. |
+| 2 | components.md doesn't size the radio dot (option chooser, selected) or set the start screen block width. | Design Systems | **Resolved (DS 0.3.2):** dot = `calc(var(--icon-size) / 2)` (`size-radio-dot`), centred, `--color-selected-border`; start screen on the 12-column grid, columns 5 to 8, centred vertically; `max-w-layout-content-max-width` and `pt-7` removed. |
+| 3 | "{count} changes to check" (T1b): count of orders with changes, or of changes? Tablet flow §2.1 says "a count of orders with changes". | UX | **Resolved (tablet 2026-12-05a):** counts orders; `changes.one` "1 order to check", `changes.many` "{count} orders to check". `ordersWithChanges()` unchanged. |
+| 4 | Phone announcement wording is given as examples ("Order 42, Being made.", "Order 42, Cancelled, Cancelled by you."), not keys. | UX | **Resolved (phone 2026-12-05a, copy deck §5.4):** `a11y.status_with_label` replaced by `a11y.cancelled`, `a11y.unavailable`, `a11y.running_late`, `a11y.time_added`, `a11y.pickup_overdue`, `a11y.payment`, `a11y.back_online`, `a11y.basket_unavailable`; `a11y.status` kept; priorities and the four rules as data (§3.4). |
+| 5 | The closing sweep cancels orders that still have changes waiting for "Got it"; §5.4 sends swept orders straight to Finished today with no "Got it". | UX | **Resolved:** confirmed by the contract's Phase 5 clarification (2026-12-05). The sweep clears `changesToCheck`; an order already Cancelled before closing is not swept and stays marked until "Got it". Tested in `machine.test.ts`, the server's S4 test and `persistence.test.ts` (cleared state survives a restart and a tablet reload). The code was already right; no fix needed. |
+| 6 | Should "Just in" / "Time to start" survive a tablet reload? Ground rule 4 stores only "Got it" on the server. | UX | **Resolved (tablet 2026-12-05a, §2.5 rule 8, TA9):** kept in the tablet's browser storage for today, restored silently after a reload; no record means no arrival or start-by cues. Helper `cues.ts` (§10.2). The earlier plan to mark every unseen Received order "Just in" is dropped. |
+| 7 | A Mark ready that crosses with B6/B8 is refused with the general refusal, which reads "It's now Being made." (the status didn't change; an item did). | UX | **Resolved (tablet 2026-12-05a, §2.15, OC-48):** `refusal.barista` then `blocked.mark_ready` as a second line; the refusal carries `blocked: 'mark_ready'` (§10.3). |
+| 8 | Proposals applied as defaults: OQ 1, 2, 5, 6, 8, 9, 10, 11, 12, 13, 15 (contract still labels them proposals). OQ 3 follows the tablet flow (B6 applied as B8). | Chief of Staff / UX | All values in `OrdersConfig`, one place to change. |
+| 9 | Opening hours (A1) and currency (A9) are placeholders: 07:30 to 17:00, GBP. Time zone (A8) confirmed by the user on 2026-12-07: the cafe is in New York, `America/New_York` (default in `OrdersConfig` and `.env.example`). | Chief of Staff (owner) | Env `CAFE_OPENS`, `CAFE_CLOSES`, `CAFE_TIME_ZONE`; currency in `formatMoney`. |
+| 10 | `node:sqlite` is experimental in Node 22 (one warning at start). | Build (step 2) | Used; all SQL is in `apps/server/src/store.ts`. |
+| 11 | No screens yet, so no comparison with `docs/ui/`. | Build (steps 3, 4) | Shell placeholders marked `TODO(phase5-step3)`. |
+
+No question blocks step 3. Step 2's own gaps and assumptions are in §9.11.
+
+---
+
+## 9. Order server (`apps/server`, Phase 5 step 2)
+
+The server is the only place orders live (contract ground rule 1). It speaks the protocol in §4 over one WebSocket per app tab, keeps every order in SQLite, runs every time-driven rule on its own clock, takes stubbed payments and sends web push. Step 3 agents should need only this section and §4.
+
+### 9.1 Run it
+
+Needs **Node 22** (`nvm use`; this machine's default shell Node is 20, which has no `node:sqlite`).
+
+```sh
+pnpm install
+cp .env.example .env                    # placeholders only, never commit .env
+pnpm dev                                # repo root: phone 5173, tablet 5174, server 8787 (tsx watch)
+pnpm --filter @kirks/server dev         # the server alone
+pnpm --filter @kirks/server vapid       # print VAPID .env lines (push on)
+pnpm build && pnpm --filter @kirks/server start   # run the built bundle (node dist/index.js)
+pnpm --filter @kirks/server test        # the server's tests only
+```
+
+Start-up log (one line each, prefixed `[server]`): protocol version; database path, schema version, order count and menu size; `push: on` or `push: off (set VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY and VAPID_SUBJECT to turn it on)`; `dev tools: on (DEV_TOOLS=1), server clock …, offset … ms` or `dev tools: off`; cafe hours and whether ordering is open now; `listening on ws://127.0.0.1:8787/ws (health http://127.0.0.1:8787/health)`. With `HOST=0.0.0.0` it also prints `on the local network: ws://<ip>:8787/ws` for each LAN address. While running it logs orders created, actions applied (by event type), menu changes, refused checkouts (code only), tablet connects and disconnects, pause and resume, pushes sent, and dev actions. It never logs access tokens, push endpoints (host only) or keys. Node prints one `ExperimentalWarning` for SQLite at start; that's expected. Ctrl+C (SIGINT) or SIGTERM closes every socket with code 1001, waits up to 2 s for pushes in flight, closes the database and logs `stopped`.
+
+Reset all data: stop the server and delete `apps/server/data/orders.db*` (gitignored). The menu is re-seeded on the next start.
+
+### 9.2 Environment variables (root `.env`; placeholders in `.env.example`)
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `PORT` | `8787` | HTTP and WebSocket port. |
+| `HOST` | `127.0.0.1` | This computer only. `0.0.0.0` also serves the local network (phones and tablets on the same Wi-Fi; set the apps' `VITE_SYNC_URL` to `ws://<computer's IP>:8787/ws`). |
+| `DATABASE_PATH` | `apps/server/data/orders.db` | SQLite file. A relative path is read from the repo root. `:memory:` for a throwaway run. |
+| `CAFE_TIME_ZONE` | `America/New_York` | Cafe time zone, IANA name (A8; confirmed by the user 2026-12-07). |
+| `CAFE_OPENS` / `CAFE_CLOSES` | `07:30` / `17:00` | Opening hours (A1, placeholders). Ordering ends 30 min before closing (OQ 15); the closing sweep runs at closing. |
+| `DEV_TOOLS` | off | `1` accepts `dev` messages (§9.7) and applies the stored dev clock offset. Leave off outside local development. |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | empty | Web push. Push is on only when all three are set (§9.8). Never commit real keys. |
+| `VITE_SYNC_URL` | `ws://localhost:8787/ws` | Read by the apps, not the server. |
+
+Every other contract duration (Undo 10 s, choice window 5 min, grace 15 min, pause after 2 min, prep 10 min + 2 min per order) is in `OrdersConfig` (§3.3), not env.
+
+### 9.3 Connecting from an app (what step 3 builds against)
+
+1. **Open** `VITE_SYNC_URL` (`ws://<host>:8787/ws`). Any other path is refused (HTTP 404).
+2. **Send `hello`** first: `{type:'hello', protocol:1, role, clientId, orders?}`. `clientId` must be stable per browser (`localStorage`): it scopes the reply cache (step 6) and the dev "drop self" action. The phone sends every `{orderId, token}` it saved today; entries with a wrong token are silently left out. Anything other than `hello` or `ping` before it gets `error bad_message "Send hello first"`.
+3. **Receive `snapshot`** and replace all local state with it (orders, menu, ordering, `pushPublicKey`, `devTools`, `serverTime`, and `timeZone`, the cafe's IANA time zone, e.g. `America/New_York`: format every `{time}` in it; optional in protocol 1, always sent by this server; §11.1). Barista: every order of the current business day (cafe time zone) plus any order still open. Customer: only the orders it has access to. This happens on **every** `hello`, so do it on every reconnect, then compare with what was on screen (§4 Reconnection).
+4. **Keep the clock offset** from every message's `serverTime` (§4 Clock). After a dev clock move every client gets an `ordering_updated` carrying the new `serverTime`.
+5. **Apply `order_updated`** only if `order.version` is higher than the one held. `seq` is one counter per server process shared by all clients, so a phone sees gaps; don't use it for ordering, use `version`. A new server process restarts `seq` and every client gets a fresh snapshot after reconnecting.
+6. **Requests** carry a `requestId` (a fresh UUID per user action; reuse it only to retry the same action). The server answers each with exactly one reply. A repeated `requestId` from the same `clientId` gets the stored reply and is never applied twice, also after a server restart (replies are kept 2 days). On the requesting socket the broadcast `order_updated` (if anything changed) arrives **before** the `result`, so when the result arrives local state is already current.
+7. **Roles:** a phone may send `watch_order`, `checkout`, `checkout_status`, `customer_action`, `push_subscribe`, `push_unsubscribe`; a tablet `barista_action`, `acknowledge`, `mark_unavailable`, `make_available`. Both may send `ping` and `dev`. The wrong role gets `error not_allowed` with the `requestId`.
+
+| Request | Reply | Also broadcast |
+| --- | --- | --- |
+| `checkout` | `checkout_result` with `created {access, order}`, `payment_failed`, or `refused {refusal}` (R1, R2, R3, R4, G1 or `invalid`, §3.3). Checked before payment; never charged unless created. `invalid` (contract §5.6 Phase 5 clarification) is checked after R1 and R2 and before R3: an empty cart, or lines that can't be priced against the current menu; it carries `lineIndexes` (every failing line; optional in protocol 1) and `detail` (logs only). The phone runs the same check itself, `cartLineProblems(menu, lines)`, and shows `refusal.invalid` (P3-11, those lines marked Unavailable) or `refusal.invalid_unknown` (P3-11a) via `checkoutInvalidKey(count)`. | `order_updated` (event `order_created`) to tablets. The phone that checked out now watches the order (no separate `order_updated` for the creation: use `outcome.order`). |
+| `checkout` again with the **same** `checkoutKey` | The same outcome (for `created`, the same `access` and the order **as it is now**). Never a second charge or order. | Nothing. |
+| `checkout_status` | Stored outcome for the key (including `refused invalid`), or `unknown` (the server never received it: back to the cart, "connection dropped" message). A `created` reply also makes this socket watch the order. | Nothing. |
+| `customer_action` (`cancel`, `choose_swap`, `refund_item`) | `result ok` with the customer view, or `ok:false` with `refusal` (`CUSTOMER_ACTION_REFUSAL_KINDS`: `duplicate`, `cancel_too_late`, `order_cancelled`, `already_refunded`, `invalid`, `failed`, `not_found`). With the current customer view except `failed` and `not_found`, which come with **no** order. A wrong token or unknown order gets `not_found` (existence is never revealed). Phone copy for the last three (phone flow 2026-12-07c, P6-27 to P6-29): `customerActionRefusalKey(refusal, after?)` gives `action.not_applied` (`invalid`), `action.failed` or `action.not_applied` (`failed`: fetch the order again first with `watch_order`, then pass `{stillOffered}`: whether the same action is still offered), `action.order_not_found` (`not_found`: drop the order from this phone, P7-7). `isCustomerChangeNotApplied(r)` picks those three out. | The order to tablets and to every phone watching it. |
+| `barista_action` | `result` with the barista view; refusals `duplicate`, `conflict {status}`, `undo_too_late {status}`, `invalid` (an `expectedStatus` the action never expects), `not_found`. | Same. |
+| `acknowledge` | `result`; `duplicate` if those change ids are already acknowledged. | Same (customers get it without the `acknowledged` event). |
+| `mark_unavailable` | `result`, with `order` (barista view) only when `fromOrder` was given; refusals `duplicate` (already unavailable, Menu screen), `conflict`/`invalid` (from an order), `invalid` (unknown menu item or option). | Each changed order, then `menu_updated` to everyone. |
+| `make_available` | `result`; `duplicate` if already available. | `menu_updated` to everyone. Open orders don't change (B9). |
+| `push_subscribe` | `result ok` if at least one access is valid, else `not_found`. Stored per order. | Nothing (C7). |
+| `push_unsubscribe` | `result ok` (removes that endpoint for every order). | Nothing. |
+| `watch_order` (no `requestId`) | `order_updated` with the customer view and `events: []`, or `error not_allowed` for a wrong token. | Nothing. |
+| `dev` | `result ok`, or `error not_allowed` when dev tools are off. | See §9.7. |
+| `ping` | `pong {at, serverTime}`. | Nothing. |
+
+**Server errors:** if a handler throws, requests that expect a `result` get `result ok:false refusal {kind:'failed'}` with no order (tablet `action.failed` / `menu.failed` with "Try again"; phone P6-28, see `customer_action` above); `checkout`, `checkout_status` and `dev` get `error server_error` with the `requestId` (phone: treat as Checking payment and ask `checkout_status`). Failed replies are not cached, so the same `requestId` can be retried.
+
+**Events to customers:** phones get the same events as tablets except `acknowledged` and `start_by_reached` (tablet-only). Every event the app reacts to arrives with the order it describes: `ready_confirmed` (in-page Ready alert, vibration, assertive announcement), `item_unavailable`, `item_swapped`, `item_refunded {by}`, `order_cancelled {reason, sweep}`, `status_changed {undo}`, `time_added`, `flag_started/stopped`, `pickup_overdue_started`, `refund_confirmed`, `undo_closed`.
+
+**Refunds:** the stub confirms instantly, so a refund and its confirmation arrive in **one** update: `refundInProgress` is already `false` and the events hold both `item_refunded`/`order_cancelled`/`item_swapped` and `refund_confirmed`. "Refund in progress" is never shown with the stub (contract S7, A7).
+
+**Socket close codes:** `1001` server shutting down; `4000` dropped by the dev panel; `4001` reconnect refused by the dev panel (sent in reply to `hello`, before any snapshot). Treat all three like any other drop: offline, then reconnect with `reconnectDelay`. The server also pings each socket every 30 s and closes one that missed the previous ping.
+
+**Ordering pause (S5, S6):** the server counts barista connections that have had their snapshot. When there are none for 2 minutes (on the server clock, so a dev clock move counts), it pauses ordering and broadcasts `ordering_updated {paused:true}`; checkouts then get R2. When a tablet's `hello` has been answered with its snapshot, ordering resumes and everyone gets `ordering_updated {paused:false}`. That tablet's own snapshot still says `paused:true`; the resume message follows straight after (tablet "Back online. Customers can order again."). The count also starts at server start: with no tablet connected, ordering pauses 2 minutes after the server starts.
+
+**Ordering hours (S9):** `ordering_updated` is broadcast at the opening time, when ordering ends (30 min before closing) and at closing.
+
+### 9.4 HTTP endpoints (same port)
+
+| Path | Reply |
+| --- | --- |
+| `GET /health` | `{ok:true, protocol, serverTime, push, devTools}` |
+| `GET /push/public-key` | `{publicKey}` (VAPID public key, or `null` when push is off). The snapshot carries the same value as `pushPublicKey`. |
+
+CORS is open (`*`, GET only); responses are `no-store`. Nothing else is served.
+
+### 9.5 Storage (SQLite, `src/store.ts`)
+
+`PRAGMA journal_mode=WAL`, `foreign_keys=ON`. The schema version is `PRAGMA user_version`; `MIGRATIONS` in `store.ts` is a list, one entry per version, applied in order in a transaction at start (never edit a shipped entry; add a new one). A database newer than the server is refused.
+
+| Table (schema v1) | Columns | Holds |
+| --- | --- | --- |
+| `orders` | `id` PK, `business_day`, `order_number` (unique per day), `status`, `version`, `body` (the full `Order` JSON), `updated_at` | Every order. The JSON is the truth; the other columns are for indexes and inspection. |
+| `order_access` | `order_id` PK → orders, `token` | The guest access token per order (32 random URL-safe characters). Never in the order, never logged. |
+| `checkouts` | `checkout_key` PK, `outcome` JSON, `order_id`, `created_at` | One row per checkout attempt: the outcome replayed for repeats and `checkout_status`. |
+| `request_results` | `request_key` PK (`clientId:requestId`), `reply` JSON, `created_at` | The reply cache; rows older than 2 days are deleted at start. |
+| `menu` | `id`=1, `body` JSON, `updated_at` | The menu with its availability. Seeded once from `apps/server/seed/menu.json`. |
+| `push_subscriptions` | (`endpoint`, `order_id`) PK, `subscription` JSON, `created_at` | Web push subscriptions per order. |
+| `meta` | `key` PK, `value` | `clock_offset_ms` (dev clock). |
+
+**Memory and disk agree:** the service loads every order, access token and the menu at start. Every change (the order rows, plus access, checkout, menu, push rows and the cached reply) is written in **one** transaction; only after the commit does the in-memory copy change, and only then is anything broadcast. Node runs each message to completion and every handler is synchronous (`node:sqlite` and the payment stub are synchronous), so requests are applied one at a time in arrival order (first request wins, §5.8) with no extra queue.
+
+**Menu seed** (`seed/menu.json`): the ten menu items of `docs/ui/order-ahead-phone/p1-menu.html` in its order and prices, with the options of `p2-item-options.html`. The seven items in `@kirks/orders/test-fixtures` are copied exactly (a test keeps them identical). See §9.11 for the three items whose options the designs don't show.
+
+### 9.6 Scheduler rules (server clock) mapped to the contract
+
+One timer (`src/scheduler.ts`) sleeps until the soonest of: every open order's `nextTimerAt` (§3.2), every open order's closing time, the next ordering-hours change and the pause deadline. It wakes at least every 30 s, at once after any request that changed something, and at once after a dev clock move. Every rule reads the server clock (`wall clock + dev offset`), so after a restart or a clock jump everything already due is applied on the first run, before any client gets a snapshot.
+
+| Rule | Contract | How |
+| --- | --- | --- |
+| Undo window ends; ready confirmed if still Ready | B2, B4, S10, OQ 1 | `tick` at `undo.expiresAt`. Ready confirmed push. |
+| Choice window ends with no choice: system refund; last item cancels | S1, §5.1, OQ 5 | `tick` at each `choiceWindowEndsAt`; refund through the stub, then `confirmRefund`. |
+| Running late starts (and the time-added line ends) | S2, §5.3, B7 | `tick` just after `readyBy`. |
+| Pickup overdue, once | S3, §5.4, OQ 13 | `tick` just after the later of Ready + 15 min or pickup + 15 min. One push. |
+| Start-by reached (Later today → Received group) | S8, §2.2, OQ 10 | `tick` at `startBy`. Event to tablets only. |
+| Closing sweep | S4, §5.4, OQ 4 | `closingSweep` for every open order once its business day's closing time has passed (also orders left open from an earlier day). No "Got it", clears pending changes, push. |
+| Ordering hours end and start | S9, OQ 15 | `ordering_updated` at opening, ordering end and closing. |
+| Ordering paused after 2 min without a tablet; resumes on its snapshot | S5, S6, OQ 8 | See §9.3. |
+| Refund confirmed | S7 | Not timed: straight after every refund (stub). |
+| Requests judged against the order as it is now | §5.8 | Every machine call applies what's due first; a refusal's ticked order is saved and broadcast too. |
+
+### 9.7 Dev tools (`DEV_TOOLS=1` only; the apps' `?dev` panel)
+
+| `action` | Effect |
+| --- | --- |
+| `fail_next_payment` | The next charge is declined (Payment failed); later charges succeed. |
+| `advance_clock {ms}` | Moves the server clock forward (stored in SQLite, so it survives a restart while dev tools stay on). Runs every due rule at once, then broadcasts `ordering_updated` to everyone with the new `serverTime`. Reaches "Time's up" (5 min), Running late (10 min + per order), Pickup overdue (15 min after Ready), start-by, ordering end (16:30) and the closing sweep (17:00). |
+| `reset_clock` | Offset back to 0. Moving back can leave times in the future; dev only. |
+| `drop_connections {target, refuseReconnectMs?}` | Replies `ok`, then closes the matching sockets with code 4000: `self` (every socket with the sender's `clientId`), `customers`, `baristas` or `all`. With `refuseReconnectMs`, matching `hello`s are answered by a close with 4001 for that long (wall clock); with `all`, new sockets are refused at the HTTP upgrade (503). Use it for offline, "Reconnecting…", the 2-minute pause and the reconnect alerts. |
+| `restore_connections` | Ends any refusal at once. |
+
+With `DEV_TOOLS` off every `dev` message gets `error not_allowed` (with `requestId`) and changes nothing, the snapshot says `devTools:false`, and a clock offset stored by an earlier dev session is ignored (logged as a warning).
+
+### 9.8 Web push
+
+- **Keys:** `pnpm --filter @kirks/server vapid` prints `VAPID_PUBLIC_KEY=…`, `VAPID_PRIVATE_KEY=…`, `VAPID_SUBJECT=mailto:you@example.invalid`. Paste into the root `.env` (gitignored), set a real contact in `VAPID_SUBJECT` if you like, restart. The log says `push: on`. Without all three keys push is quietly off and everything else works.
+- **Phone side (step 3):** read `pushPublicKey` from the snapshot (or `GET /push/public-key`); if `null`, don't offer notifications. Register `public/sw.js`, call `pushManager.subscribe({userVisibleOnly: true, applicationServerKey: pushPublicKey})`, then send `push_subscribe` with every saved order access and `subscription.toJSON()`. Send it again after each new order (subscriptions are stored per order). `push_unsubscribe {endpoint}` when the customer turns notifications off (C7).
+- **What is sent:** only the push-worthy events (§3.2 push table): Ready on ready confirmed (urgency high), one per item marked unavailable, a system refund when the order is not cancelled, the cancellation when S1 refunds the last item (instead of the refund push), each closing-sweep cancellation, and Pickup overdue once. Customer actions never push. Payload (JSON): `{key, title, body, orderId, orderNumber, tag, renotify}`, where `title` is `push.title` "Order 1", `body` is the copy deck text (`push.ready` "Order 1 is ready. Pick it up at the counter."), `tag` is `order-{orderId}` (one notification per order for every kind; `pushTag()` in `push.ts` is the only place it is built) and `renotify` is `true` (§10.4). TTL 1 hour. A subscription the push service reports gone (404/410) is deleted; other failures are logged and never affect the order update.
+- **Testing on a computer:** Chrome or Firefox on `http://localhost:5173` (localhost counts as a secure context). Allow notifications, place an order, then on the tablet Start making, Mark ready and wait 10 s (or `advance_clock` 10 s).
+- **Testing on an iPhone:** web push works only for a site **added to the Home Screen** (iOS 16.4 or later) and served over **HTTPS**. A LAN address like `http://192.168.x.x:5173` is not a secure context, so push can't be tested on an iPhone with the plain dev setup: serve the phone app over HTTPS (for example a tunnelling tool or a locally trusted certificate) with the server reachable over `wss://`. Then: open the site in Safari, Share → Add to Home Screen, open it **from the Home Screen icon**, and only then ask for notification permission (the request must come from a tap). Android Chrome needs HTTPS too but no home-screen step. In-app status and the in-page Ready alert work everywhere without push (contract 5.9).
+
+### 9.9 Code layout (`apps/server/src`)
+
+| File | What it does |
+| --- | --- |
+| `index.ts` | Entry: config from env, start, LAN addresses, SIGINT/SIGTERM shutdown. |
+| `config.ts` | `loadConfig(env)` (§9.2). |
+| `server.ts` | `startServer(config, deps)`: HTTP endpoints, upgrade on `/ws`, validation, hello/snapshot, roles, reply cache lookup, broadcast, dev tools, heartbeat, `stop()`. |
+| `service.ts` | `OrderService`: in-memory state + SQLite commits, checkout, customer/barista/menu/push handlers, `runDue`, `nextWakeAt`, ordering pause. All order rules come from `@kirks/orders`. |
+| `scheduler.ts` | The one timer. |
+| `store.ts` | SQLite schema, migrations, queries. The only file with SQL. |
+| `payment.ts` | `PaymentStub` (charge once per key, `failNextPayment`, instant refund). Synchronous on purpose; a real (async) provider needs a per-checkout-key lock. |
+| `push.ts` | `pushTag(orderId)`, `pushMessagesFor(order, events)` and `PushService` (web-push). |
+| `clock.ts`, `logger.ts`, `menu-seed.ts`, `scripts/vapid.ts` | Server clock with dev offset; log lines; seed loader; key generator. |
+| `test/harness.ts` | Test server on a random port with a temp SQLite file, and `TestClient` (validates every server message with Zod, holds state like an app, `agree()` for two-client checks). |
+
+### 9.10 Tests (`pnpm --filter @kirks/server test`: 86 tests, about 2.5 s)
+
+Every test runs a real server on a random port with a temporary SQLite file; every message a client receives is validated against the server-message schema, and `agree()` checks the phone's copy equals the tablet's (customer projection) and the server's record at the same version.
+
+| File | Tests | Covers |
+| --- | --- | --- |
+| `sync.test.ts` | 37 | Contract §4 and §5 rows with a phone and a tablet (table below). |
+| `protocol.test.ts` | 12 | Bad JSON, schema errors, protocol mismatch, hello first, roles, HTTP endpoints and other paths, snapshot contents, tablet sees all and phone sees its own, tokens, customer views without tablet data, `watch_order`, `serverTime` and `seq`, repeated `requestId` per client. |
+| `scheduler.test.ts` | 9 | Each timed rule firing on its own with short durations (S10, S1, S2, S3, S4 + S9, S5), and restart catch-up (sweep after closing, ready confirmed and late Undo after restart, dev clock offset kept). |
+| `persistence.test.ts` | 7 | Restart keeps orders, menu, "Got it" state, access and numbering; the closing sweep's cleared "Got it" survives a restart while a Cancelled order stays marked; repeated `requestId` and checkout key after restart; memory equals SQLite; other days stored but not in the tablet snapshot; migrations and rollback. |
+| `dev-tools.test.ts` | 6 | Off: every dev action refused, stored offset ignored. On: fail next payment once, clock move and reset (applied once per `requestId`), drop and refuse by role, `self`, `all` refused at upgrade. |
+| `push.test.ts` | 11 | web-push mocked: off without keys; keys used and published; every push-worthy event with its exact text; title `Order {n}`, tag `order-{orderId}` and `renotify` on every kind; no push for Mark ready itself, B5, customer actions; Pickup overdue once; sweep reasons; per-order subscriptions; 410 removes; failures don't break updates. |
+| `menu-seed.test.ts`, `config.test.ts` | 2 + 2 | Seed matches the designs and the fixtures; config defaults and the driver. |
+
+**Contract §4 and §5 sync checklist, row by row** (test names in `sync.test.ts` start with the row):
+
+| Rows | Covered by |
+| --- | --- |
+| B1, C4 | "B1 Start making …" (cancel after it is `cancel_too_late`) |
+| B2, §5.2 undo interplay, §5.8 "undo / earlier cancel refused" | "B2 Undo Start making …" |
+| B3, S10 | "B3 + S10 …"; push in `push.test.ts` |
+| B4 | "B4 Undo Mark ready …" (Running late comes back) |
+| B5, §5.8 "Mark ready window / picked up" | "B5 …"; no late push in `push.test.ts` |
+| B6 (as B8, OQ 3), Mark ready blocked | "B6 …" |
+| B7, §5.3 | "B7 Add 5 min …" (repeat tap, time passes again) |
+| B8, R3 after it | "B8 …" (two phones, Ready order untouched) |
+| B9 | "B9 …" |
+| C1 (ASAP, scheduled, A2 estimate) | "C1 …" |
+| C2, §5.6 payment failed | "C2 …" |
+| C2a, R3, R4, G1, invalid | "C2a …" |
+| C3, S7, "Got it" | "C3 + S7 …" |
+| C5 | "C5 …" |
+| C6, last item | "C6 …" |
+| C7 | "C7 …" |
+| S1, §5.1 last item | "S1 …" |
+| S2 | "S2 …" |
+| S3, §5.4 | "S3 …" |
+| S4, §5.4, sweep clears pending "Got it", §5.8 "customer cancelled first: sweep skips" | "S4 …" |
+| S5, S6, R2, §5.8 checkout vs pause | "S5 + S6 …" |
+| S8 | "S8 …" |
+| S9, R1, §5.8 checkout vs hours end, A3 numbering | "S9 …" |
+| §5.1 OQ 11 (swapped item unavailable again) | "5.1 a swapped item …" |
+| §5.1 / §5.8 choice vs window end | "5.1 conflict …" |
+| §5.5 phone offline, windows keep running | "5.5 phone offline …" |
+| §5.5 tablet offline, orders and cancellations while offline, "Got it" survives reload | "5.5 tablet offline …" |
+| §5.5 action sent just before dropping | "5.5 action sent just before dropping …" |
+| §5.6 Checking payment (created, payment failed, refused, unknown) | "5.6 Checking payment …" |
+| §5.7 checkout key, declined key | "5.7 Duplicate submit …" |
+| §5.7 barista double tap; customer repeat | "5.7 Duplicate barista taps …"; repeat cancel in "C3 + S7" |
+| §5.8 cancel vs Start making (customer first) | "5.8 … customer cancels first" |
+| §5.8 customer action vs closing sweep | "5.8 … system cancels first (closing sweep)" |
+| §5.8 customer action vs S1 last item | "5.8 … after S1 cancelled the order" |
+| §5.8 sweep vs Mark picked up | "5.8 … closing sweep first" |
+| §5.8 late Undo | "5.8 … Undo after its 10 s window" |
+| §5.8 Undo after another change | "5.8 … Undo inside the window after the order moved on" |
+| §5.9 push not available | `push.test.ts` "push off" |
+
+**Not server-testable (client-only), with reason:** §5.1 "Time's up" while offline, §5.5 offline first load, "Reconnecting…", "Last updated", "Back online" wording and "Server unreachable for both" are what an app shows when it can't hear the server; the server's part (windows keep running, the snapshot on reconnect) is covered above, and step 4's end-to-end test covers the screens. §5.6 "payment taken before a pause, then created" can't happen as a race here: checks and payment run in one synchronous step, so a checkout is either refused before payment or created.
+
+### 9.11 Step 2 gaps, assumptions and open questions
+
+| # | Gap or assumption | Owner | What the code does now |
+| --- | --- | --- | --- |
+| S1 | The designs show three menu items only on the menu list with a "from" price, not their options: "Iced caramel oat-milk macchiato with cold foam" (from £4.60), "Hot chocolate" (from £3.20); "Cheese and ham toastie" (£5.50) has no options shown. | UX / Chief of Staff (menu content is the owner's) | **Resolved (phone 2026-12-05b, §2.1):** UX recorded the same sample menu; no change. Seed data only: macchiato = Size + Extras, hot chocolate = Size + Milk, toastie none, prices as designed. Edit `seed/menu.json` (and delete the database) to change. |
+| S2 | The copy deck gives push **bodies** but no notification **title**, and no tap target. | UX | **Resolved (phone 2026-12-05b, §4.15):** title `push.title` "Order {n}" in the payload, tag `order-{orderId}` with `renotify: true`; tap rules for `sw.js` in §10.4. |
+| S3 | The ordering pause also counts from server start, so ordering pauses 2 minutes after the server starts if no tablet connects. The contract speaks of the tablet "offline for more than 2 minutes". | UX (confirm) | **Resolved (2026-12-05b, phone F15, tablet §2.14 step 6):** confirmed as built; no change. |
+| S4 | iPhone push needs HTTPS and a home-screen install; the local dev setup is plain HTTP on the LAN. | Chief of Staff (accepted limited reach, OQ 7) | Documented in §9.8; no HTTPS tooling added (it would be a new dependency). |
+| S5 | Every order is loaded into memory at start (fine for one cafe; grows by days). | Build (later) | Add pruning or load-by-day when hosting is chosen. |
+| S6 | The payment stub is synchronous; a real provider will be async. | Build (when a provider is chosen) | Documented in `payment.ts`: add a per-checkout-key lock around charge and create. |
+| S7 | The tsup bundle stripped the `node:` prefix, so `node dist/index.js` (step 1 config) failed to import `sqlite`. | Build | Fixed: `removeNodeProtocol: false` in `tsup.config.ts`. |
+
+### 9.12 Changes to the protocol and to `@kirks/orders` in step 2
+
+Both additive; `PROTOCOL_VERSION` stays 1; all 447 `@kirks/orders` tests pass (one new).
+
+- `devSchema` gains `drop_connections {target, refuseReconnectMs?}` and `restore_connections` (§9.7). Step 1's note that dropping the connection is client-side only no longer holds: the server can do it too.
+- `errorSchema` gains optional `requestId`.
+- Clarified (no schema change): `checkout` and `checkout_status` are idempotent by `checkoutKey` and always answer with the current order, rather than replaying a cached reply by `requestId`; `mark_unavailable`'s `result` has `order` only with `fromOrder`; customers don't get the `acknowledged` and `start_by_reached` events; `watch_order` with a wrong token gets `error not_allowed`; close codes 4000, 4001 and 1001.
+
+---
+
+## 10. Gap decisions applied (DS 0.3.2, flows 2026-12-05b): what step 3 wires in
+
+Design Systems settled gaps 1 and 2 in **0.3.2** (README changelog, components.md §3, §8, §9, patterns.md §17); UX settled gaps 3 to 7 in flows **2026-12-05a** and step 2's S1 to S3 in **2026-12-05b** (tablet §10, phone §11 change logs; contract "Phase 5 clarification (2026-12-05)"). All are now in code with tests; §8 and §9.11 mark each one resolved. Note: the design-system README has since moved to **0.4.0** (new patterns.md §19, phone app icon, manifest and notification icons). Nothing in 0.4.0 changes the shared packages, so `@kirks/design-system` stays 0.3.2; 0.4.0 is phone-app work for step 3.
+
+### 10.1 Design system 0.3.2 in code
+
+| Decision | Code | Test |
+| --- | --- | --- |
+| Canonical Lucide `triangle-exclamation-point` | `src/icons.tsx`, `Tags.tsx` (`flagIcon.swap_or_refund_needed`), `Banner.tsx` (warning) | `Icons.test.tsx` (canonical, no alias; every README "Icons" name is in the map), `Tags.test.tsx`, `Banner.test.tsx` |
+| Radio dot `calc(var(--icon-size) / 2)`, centred, `--color-selected-border` | `OptionChooser.tsx` (`size-radio-dot`), `styles/utilities.css` | `OptionChooser.test.tsx`; `tailwind.test.ts` (compiled CSS, token-only check passes) |
+| Start screen on the tablet 12-column grid, columns 5 to 8, centred vertically | `patterns/StartScreen.tsx` (`grid min-h-viewport content-center px-page-margin pt-5 pb-6` > `grid-cols-layout-tablet-columns gap-x-layout-grid-gap` > `col-start-5 col-span-4`), as `preview.css:111, 114, 122-126` | `Patterns.test.tsx` (classes, no `max-w-layout-content-max-width` / `pt-7`, axe) |
+
+### 10.2 Tablet cues through a reload (`@kirks/orders` `cues.ts`)
+
+Tablet §2.5 rule 8, §2.2 entry 1, TA9. Pure functions; storage behind an interface. The server stores nothing for these cues ("Check this order" still comes from the server's `changesToCheck`).
+
+```ts
+interface CueStorage { load(): string | null; save(value: string): void }
+webCueStorage(window.localStorage, key = CUE_STORAGE_KEY /* 'kirks.tablet.cues.v1' */): CueStorage
+loadCueRecord(storage, businessDay): CueRecord | null   // null = no record (none, unreadable, other day)
+saveCueRecord(storage, record): void
+syncCues(record | null, orders: {id, status, startByReached}[], businessDay)
+  -> { record, alerts: {orderId, cue: 'arrival' | 'start_by'}[], changed }
+touchOrder(record, orderId): CueRecord                   // first touch clears both cues on that order
+cuesFor(record, orderId): ('arrival' | 'start_by')[]     // what OrderCard's `cue` shows
+emptyCueRecord(businessDay)
+```
+
+How the tablet wires it (step 3):
+
+1. On start: `record = loadCueRecord(storage, businessDay(serverNow, timeZone))`.
+2. On **every** snapshot (first load, reload, reconnect) call `syncCues(record, snapshot.orders, day)`; on every `order_updated` call it with that order. Save when `changed`. For each entry in `alerts`, play the arrival or start-by sound and announce it as for a live arrival or S8. Never play anything for cues that `syncCues` restores: it returns no alert for them.
+3. Rules the helper applies: an order the record already holds keeps its cues as recorded (no sound); an open order the record has never seen (arrived during the reload, or offline) gets the normal arrival alert and "Just in"; a recorded order that reached start-by in the meantime and is still Received gets the start-by alert and "Time to start"; **with no record**, every open order is recorded with **no** arrival or start-by cue and no sound, and later arrivals alert as normal. It never marks every unseen Received order "Just in".
+4. On first touch of an order (open it, or tap any of its actions): `record = touchOrder(record, id)`, then save.
+5. A record from another business day is ignored and replaced.
+
+Tests: `packages/orders/src/cues.test.ts` (15).
+
+### 10.3 Mark ready refused by an item becoming Unavailable (OC-48)
+
+- **Server:** when Mark ready reaches an order with an Unavailable item (it crossed with B6/B8), the reply is `{type:'result', ok:false, refusal:{kind:'conflict', status, blocked:'mark_ready'}, order}`. `blocked` is optional in `refusalSchema` and only ever `'mark_ready'`; a plain conflict has no `blocked`. Additive, `PROTOCOL_VERSION` stays 1.
+- **Tablet message strip rule (tablet §2.15):** show `baristaRefusalLines(refusal, order)` from `@kirks/orders`: `refusal.barista` "Order {n} changed before your tap went through. It's now {status}." then, when `blocked === 'mark_ready'`, `blocked.mark_ready` "Can't mark ready until {first name} chooses a swap or refund." as a **second line** of the same message. It clears on the barista's **next action**, never on a timer. `baristaRefusalLines` also gives `undo.too_late` and `action.failed`, and `null` for a duplicate (nothing shown).
+- Tests: `machine.test.ts`, `protocol.test.ts`, `strings.test.ts`, and the server's B6 test in `sync.test.ts` (over the wire, then rendered).
+
+### 10.4 Push title and tag (phone §4.15)
+
+- Payload: `{key, title, body, orderId, orderNumber, tag, renotify: true}`. `title` = `push.title` "Order {n}" (new phone key, in `phoneCopy`), the same for every kind; `body` = the locked `push.*` text; `tag` = `pushTag(orderId)` = `order-{orderId}`, defined once in `apps/server/src/push.ts`.
+- `sw.js` (step 3) uses the payload as sent and never builds its own tag or title: `showNotification(title, {body, tag, renotify, data: {orderId}})`. On tap: close the notification; focus a window already on that order's page, otherwise open a new window on it. When an order page becomes visible, close that order's notifications (`getNotifications({tag})`). No announcement and no in-page Ready alert on arrival from a tap. Icons per design system 0.4.0 patterns.md §19.
+- Tests: `push.test.ts` (full payload for Ready; one tag, one title and `renotify` across four kinds on one order).
+
+### 10.5 Closing sweep and "Got it"
+
+Already correct in step 2; now covered explicitly. `closingSweep` sets `changesToCheck: []` on the orders it cancels, and the server stores the order, so a reload or restart doesn't bring the change back. Orders already Cancelled are skipped, so one still waiting for "Got it" stays marked until the barista taps it. Tests: `machine.test.ts` ("closing sweep and Got it"), `sync.test.ts` S4, `persistence.test.ts` (sweep, restart, reload, then "Got it").
+
+### 10.6 Test counts after this change
+
+`@kirks/orders` 486, `@kirks/server` 86, `@kirks/design-system` 171, phone shell 1, tablet shell 1: 745 in total, all passing. (Stage A counts: §11.6.)
+
+### 10.7 Open items
+
+- Resolved 2026-12-07: the user confirmed the cafe is in New York. `CAFE_TIME_ZONE` is `America/New_York` in `.env.example` and as the `OrdersConfig` default (replacing the `Europe/London` placeholder and the invalid local edit `United States/New_York`).
+- Design system 0.4.0 (phone app icon, manifest, notification icons) is not in `@kirks/design-system`; it is step 3 phone-app work.
+
+---
+
+## 11. Stage A: US conventions and design system 0.6.3 (2026-12-07)
+
+Shared code only (`packages/orders`, `packages/design-system`, `apps/server`). `apps/phone` and `apps/tablet` are not touched: stage B wires the APIs below in and removes the apps' local patches. Sources: contract rev 5 (changelog: 18 locked strings old to new; §3 `{time}` and `{amount}`; §5.6 checkout `invalid`), phone flow 2026-12-07e, tablet flow 2026-12-07e §2.15, glossary, DS 0.6.3 (README changelog 0.5.0 to 0.6.3, reuse-ladder tables, components.md §6 to §9, patterns.md §1, §16, §18).
+
+### 11.1 `@kirks/orders` and the server
+
+| Item | What changed | API for stage B |
+| --- | --- | --- |
+| Copy | Every string matches the decks word for word ("Canceled", "Canceling…", "cart", "Back to cart", "Your cart is saved", "anymore", "to continue", …). Keys unchanged (`basket.*`, `status.cancelled`, `checkout.back_to_basket`; data keys `cancelled`, `cancelledAt`, internal `Basket`). Five new phone keys: `refusal.invalid`, `refusal.invalid_unknown`, `action.not_applied`, `action.failed`, `action.order_not_found`. `strings.test.ts` reads the current flow files and checks every row. Phone announcements follow 07e: `swap.success` (P6-14) and `refund.item_success` (P6-16) are urgent with delivery `focus`. | `phoneCopy`, `tabletCopy` as before; `checkoutInvalidKey(failingLineCount)`, `customerActionRefusalKey(refusal, {stillOffered})`; `phoneAnnouncements`, `announcementDelivery()` |
+| Money | `formatMoney` defaults to `en-US` / `USD`: "$4.60", "$1,020.00", never "US$". New `formatPriceDelta` gives "+$0.50". Type `Cents` (minor units); The old `Pence` alias is removed (phase 5 follow-up). | `formatMoney(cents)`, `formatPriceDelta(cents)`, `CAFE_LOCALE`, `CAFE_CURRENCY`, type `Cents` |
+| Time | `formatTime` is always 12-hour `en-US` in the cafe's time zone: "7:30 AM", no leading zero, with U+202F (`TIME_SPACE`) before AM/PM on every engine (some give a plain space). The old `locale` and `hour12` options are removed (phase 5 follow-up). Internal parsing (`zonedParts`) stays 24-hour and never reaches the screen. | `formatTime(iso, {timeZone})`, `TIME_SPACE` |
+| Push | Bodies use the new text ("Order 1 was canceled: …", "$7.60"); server push tests updated. | none |
+| Menu seed | `semi` "2% milk", `soya` "Soy milk", `toastie` "Grilled ham and cheese"; ids unchanged. | none |
+| Checkout `invalid` | Refused before payment (after R1, R2; before R3), never charged; `lineIndexes` lists every failing line; `checkout_status` returns the same outcome. | `cartLineProblems(menu, lines)`, `cartLineProblem(menu, line)`, `CheckoutWireRefusal` |
+| Customer-action refusals | Typed for the phone (§9.3 table). | `CUSTOMER_ACTION_REFUSAL_KINDS`, `CustomerActionRefusal`, `isCustomerActionRefusal`, `CUSTOMER_CHANGE_NOT_APPLIED_KINDS`, `CustomerChangeNotApplied`, `isCustomerChangeNotApplied` |
+| Tablet inline messages | `inline-messages.ts` (tablet flow §2.15, DS patterns.md §18): one message per order; cleared by the next successful (or quietly duplicate) action on that order, replaced by a refused or failed one, kept while it runs; cleared by an order change only when the message is no longer true (status differs from the one it names, or for OC-48 "Mark ready" no longer blocked); never a timer; app keeps it in memory only, so a reload clears it. `shouldClearInlineMessage(message, nextOrder)` compares against the status stored in the message, so it needs no previous order. | `nextInlineMessages(state, event)`, `shouldClearInlineMessage`, `inlineMessageFromRefusal`, `inlineMessageLines`, `isMarkReadyBlocked` |
+| Tablet focus | Focus rule 2 (07d): `mainAction(actions)` picks usable primary, then "Got it", then blocked primary, then the first other action; `null` means the "Order {n}" link (T1) or T2 `<h1>`. Focus rule 5 (07e): `focusAfterCardLeaves({removedIndex, groupAfter, groupRendered})` gives the next card in the group, else the previous, else the group heading, else the list heading. | `mainAction`, `focusAfterCardLeaves`, `FocusableAction`, `CardLeftFocusTarget` |
+| Time zone | The snapshot has an optional `timeZone` (IANA, validated with `Intl`); the server always sends `config.orders.timeZone` (`CAFE_TIME_ZONE`, default `America/New_York`). Protocol stays 1. Answers tablet Q1. | `SnapshotMessage['timeZone']`, `isTimeZone` |
+
+### 11.2 `@kirks/design-system` 0.6.3
+
+`DESIGN_SYSTEM_VERSION` and the package version are `0.6.3`; `tokens.css` is unchanged (header 0.3.1), so `pnpm tokens:check` stays in sync.
+
+| DS rule | In code | API for stage B |
+| --- | --- | --- |
+| Zero offsets (README rule 1, 0.6.0) | Generated `@utility` classes in `theme.css` (`token-pipeline.ts` `zeroUtilities`): `top-0`, `right-0`, `bottom-0`, `left-0`, `start-0`, `end-0`, `inset-0`, `inset-x-0`, `inset-y-0`, and `m-0`/`mx-0`/…, `p-0`/`px-0`/…, `gap-0`, `gap-x-0`, `gap-y-0`. The token-only check accepts them; other raw offsets still fail. | Stage B removes the apps' own `@utility top-0` etc. in `apps/*/src/index.css` and the tablet `SubPage.tsx` |
+| `NavigationRow` at large text (§6) | Wrapping flex row, `gap-3`, `py-3`; leading content `row-leading` (`flex: 1 1 calc(var(--type-body-size)*8)`, `min-inline-size: min(100%, …)`); trailing group (price or text plus chevron) `flex-none ms-auto`. | unchanged props; `data-part="row-leading"` / `"row-trailing"` |
+| List inside a card (§6) | `<List inCard>`: rows `px-0`, `bg-transparent`, hover fill and block padding kept, the standard ring outside (`--focus-ring-offset`). | `List` prop `inCard` |
+| `ItemRow` actions placement (§6) | `actionsPlacement: 'below' \| 'trailing'`; trailing = item text (grows), price, actions (`ms-auto`, wrap under at the end when narrow). | `ItemRow` prop `actionsPlacement` |
+| `TabletPage` (patterns.md §1) | Sticky surface bar (`top-0`, `z-banner`, `bg-surface`, bottom `border-b-base border-border-subtle`); header row `flex-wrap items-center gap-target-gap py-3 px-page-margin`: leading slot, `<h1>`, clock, `flex-1` spacer, trailing items; banners on the bar (`gap-3 px-page-margin pb-3`). `Clock` is now a `<p>` with the time in `TimeText`. | `TabletPage` props `leading`, `heading`, `headingId`, `headingRef`, `headingFocusable` (`tabindex="-1"` and ring), `clock`, `headerItems`, `banners`. T1 passes the clock as `clock`, not in `headerItems` |
+| `OrderCard` detail (§7, T2) | `header="detail"`: no heading inside; `aria-labelledby={headingId}` (the page `<h1>`; `aria-label` fallback). Two columns as a wrapping flex row: `detail-col-main` (status, start-by, items with `trailing` actions) and `detail-col-side` (money, `refusal`, `actions`), `gap-6` between, `gap-5` within; one column when two card minimums plus the gap don't fit. | Put the `<h1>` "Order {n}, {first name}" in `TabletPage` and pass its id as `headingId`; pass `<BaristaActions layout="detail">` |
+| `OrderCard` phone header (§7, M-1) | `flex-col gap-1`; "for {first name}" a `<p>` at `text-title font-regular leading-heading`. | unchanged props |
+| `OrderCard` summary (§7, M3) | One link, `gap-3`, `hover:bg-surface-sunken`; "Order {n}" `text-display font-bold font-numeric`; name `text-title font-semibold`; compact status; finishing time; `chevron-right` in `text-action-primary` at the end (`aria-hidden`). | unchanged props |
+| `BaristaActions` (§7, M5) | One wrapping row `justify-end gap-target-gap`: Undo (`me-auto`), the blocked reason (`blocked-reason-beside`: `flex: 1 1 0`, `min-width: calc(var(--type-body-size)*6)`), "Got it", "Add 5 min", primary. `layout="detail"`: a lone button is full width (as the T2 previews draw; not when a reason sits beside it). | `BaristaActions` prop `layout` |
+| Dialog blocked reason (§7) | Inline layout: the reason takes its own line (`basis-full text-end`) above the buttons. | none |
+| `CollapsibleGroup` (patterns.md §16, M4) | `<h2>`, then the summary `<p>` and the cue tag in one wrapping row (`gap-y-2 gap-x-target-gap`). | new prop `toggleRef` (focus rule 5 step 3); build `summary` with `fillTime` |
+| Times on one line (§8) | `TimeText` wraps only the time value in `whitespace-nowrap`; `fillTime(template, values)` fills a sentence and wraps just `{time}`. Used for pickup, ready-by, timestamps (slot 8), start-by, the summary time and the clock. Badges, tags and flags never get it. | `TimeText`, `fillTime`. Tests: a line holding a time is now split across elements, so `getByText('Pickup at …')` fails; use `toHaveTextContent` on the line (it normalizes U+202F to a space; compare raw `textContent` with `\u202F`) |
+| `Banner` (§9, 0.6.2) | `announce: 'focus' \| 'alert' \| 'status' \| 'off'`. Focus: `tabindex="-1"`, ring, no role, no `aria-live`, no name. Alert / status: the role, never focusable. Off: no role. Default: alert for error and warning, status for the rest. The deprecated `live` and `focusable` props are removed (phase 5 follow-up); use `announce`. | `Banner` prop `announce`; `bannerAnnounceMode()` |
+| Test utils | `renderWithProviders` uses the app defaults: `en-US`, 12-hour, USD (only `timeZone: 'UTC'` is set). `DesignSystemProvider` no longer takes `locale` or `hour12` (removed in the phase 5 follow-up). | `renderWithProviders` |
+
+### 11.3 Gaps resolved by this stage
+
+Phone notes (`docs/build/order-ahead-phone.md` §8): **design-gap #1** (zero utilities), **design-gap #2** (navigation row at 200% text), **M-1** (P6 first name under the heading), **M-2** (P7 rows flush in the card), **G-3** (copy for `invalid` / `failed` / `not_found` and checkout `invalid`: keys and helpers above), **M-3** (times now always `en-US` 12-hour). Tablet notes (`docs/build/order-ahead-tablet.md` §8): **DS-1** (`TabletPage` leading slot), **DS-2** (zero utilities), **M1** (header bar), **M2** (T2 two columns), **M3** (T4 summary look), **M4** ("Next start by" beside the heading), **M5** (blocked reason beside the buttons), **M6** and gap **3** (12-hour times without a leading zero, USD), gap **4** ("Canceled" strings), **Q1** (time zone in the snapshot), **Q2** (shared packages updated). Each is resolved in the shared code; the app side lands in stage B.
+
+### 11.4 Open items
+
+- **TODO(design-gap DS-T2-cue), Design Systems / UI:** the T2 detail layout has no card header, and neither components.md §7 nor the T2 preview says where the cue tag ("Check this order") goes on T2. In code it is first in the main column. Recommended: confirm that, or say it isn't shown on T2.
+- **T2 lone button full width:** components.md §7 says "the primary action is full width of the column"; the previews draw it full width only when it is alone (a blocked primary with its reason is not). Code follows the previews. Design Systems to confirm the wording.
+- **`Pence` alias and deprecated options** (`formatTime` `locale`/`hour12`, provider `locale`/`hour12`, `Banner` `live`/`focusable`): removed in the phase 5 follow-up, after a repo search showed nothing used them. `formatMoney`'s own `locale` option stays (it was not part of the approval).
+- The S5 + S6 server sync test (2-minute pause) timed out once under a parallel run (`timed out waiting for a message (customer)`) and passed on three reruns and in the final run: a timing flake in the test harness, not a product change. Watch it.
+
+### 11.5 What stage B must change (tests that now fail)
+
+Run against this stage, without app changes: phone 24 of 135 tests fail (menu, basket, pay, order and swap screens), tablet 18 of 84 (actions, alerts, App, screens, states). Causes: "Cancelled" / "basket" / "£" expectations, 24-hour times ("10:20" vs "10:20 AM"), lines split by `TimeText` (`getByText` on a whole line), T2 now labeled by the page `<h1>` (no heading in the card), the tablet `MessageBanner` OC-31 now has no `role="alert"` when focused, and the new header and group layout. Both apps still typecheck.
+
+### 11.6 Test counts (stage A)
+
+`@kirks/orders` 555 (9 files), `@kirks/server` 90 (8 files), `@kirks/design-system` 193 (14 files): 838, all passing. `pnpm tokens:check` in sync. Typecheck and build pass for the three packages; ESLint and Prettier clean on them.
+
+---
+
+## 12. Phase 5 step 4: shared fix, version 0.6.6, end-to-end test (2026-12-07)
+
+### 12.1 Shared bug: Mark unavailable from a Canceled or Picked up order
+
+Symptom: `mark_unavailable` with `fromOrder` on an order that was already Canceled or Picked up got `refusal: invalid` ("unknown order") instead of `conflict {status}` (§4; tablet T3-6).
+
+Cause: not the state machine. `markUnavailable` in `@kirks/orders` already answers `conflict {status}` for any order it is given that is not Received or Being made (a test now pins this for `cancelled` and `picked_up`, `machine.test.ts`). The server (`apps/server/src/service.ts` `markUnavailable`) passed it only the open orders (`ACTIVE`), so a closed order was "unknown" to it. Fix: the server also passes the order named in `fromOrder`, whatever its status. Menu-screen use (no `fromOrder`) is unchanged. New test in `apps/server/src/sync.test.ts` (B6 from a Canceled and from a Picked up order: `conflict` with the real status, menu untouched); it fails without the fix.
+
+Left in place on purpose: the tablet's workaround in `apps/tablet/src/actions/actions.ts` (reads `invalid` plus a canceled or picked-up order as a conflict, test in `screens.test.tsx`). It is now never reached with the real server and can be removed later (tablet notes New-1, Q6). No tablet test broke.
+
+### 12.2 Version 0.6.6
+
+`@kirks/design-system` `package.json` and `DESIGN_SYSTEM_VERSION` are `0.6.6`, matching `docs/design-system/README.md`; the version test in `tailwind.test.ts` says 0.6.6 (it still requires the README to carry a changelog row for it). `tokens.css` is unchanged (header 0.3.1). `.vitest/` is in `.gitignore`.
+
+One more fix found by `pnpm test`, already failing at the tablet commit: the CSS check (`tailwind.test.ts`, "no class used anywhere ... breaks the rule") reported `.container` (`max-width: 1024px`) because the word "container" appears in app code (a variable name in `apps/tablet/src/app/focus.ts` and the test harnesses). Tailwind's scanner took it as the `container` utility. `container` is now in the `@source not inline(...)` list in `packages/design-system/src/styles/utilities.css`, with the other bare utilities that are never generated.
+
+### 12.3 End-to-end test (`e2e/`)
+
+A real phone and a real tablet in two browser contexts, open together, through the real server. After each action it checks that the two apps agree with each other and with the contract wording.
+
+**Run it**
+
+```sh
+nvm use                       # Node 22
+pnpm install
+pnpm test:e2e:install         # once: downloads Chromium (pnpm exec playwright install chromium)
+pnpm test:e2e                 # about 35 s in total, including building both apps
+pnpm test:e2e -g "C4"         # one test by name
+E2E_DUMP=1 pnpm test:e2e      # debug aid: print each app's visible text where a test calls dump()
+pnpm exec tsc -p e2e          # type-check the e2e code
+```
+
+**What the harness does**
+
+| Piece | File | What |
+| --- | --- | --- |
+| Config | `e2e/playwright.config.ts` | One worker (every test restarts the server on the one port the apps were built for), no retries, headless Chromium, browser time zone `Europe/London` on purpose (times must follow the snapshot's `America/New_York`). |
+| Global setup | `e2e/global-setup.ts` | Picks three free ports (server, phone, tablet) by binding port 0. Builds both apps with `vite build` into a temporary folder (the apps' own `dist/` is untouched), with `VITE_SYNC_URL` and `CAFE_TIME_ZONE` set in the process environment (this wins over the user's root `.env`, which is never read or edited). Serves them with `vite preview`. Teardown stops them and deletes the folder. Production builds, as in the app runs of §7 of the app notes. |
+| Server | `e2e/support/server.ts` | Per test: `apps/server/src/index.ts` through tsx, a fresh SQLite file in the temporary folder, `DEV_TOOLS=1`, `TZ` and `CAFE_TIME_ZONE` `America/New_York`, push off, on the port from the setup. Stopped and its file deleted after the test. Nothing else is reused between tests. |
+| Clock | `e2e/support/devtools.ts` | Before the pages open, moves the server clock (dev tool `advance_clock`, over a bare WebSocket) to the next 10:00 in the cafe zone, so every test starts at the same time of day whenever it runs (the cafe is open 7:30 AM to 5:00 PM and a night-time run would otherwise find ordering closed). A tablet-role socket stays open during the jump so the 2-minute "no tablet" pause does not fire. |
+| Pages | `e2e/support/fixtures.ts`, `apps.ts` | Fixture `cafe`: server, a phone page (390x844) and a tablet page (1194x834) in separate contexts, and a check that neither app threw an uncaught error. `PhoneApp` and `TabletApp` find everything by role and accessible name (the app notes' lists); no test ids, no CSS. |
+| Wire control | `e2e/support/hold.ts` | A pass-through for the phone's WebSocket (`page.routeWebSocket`, built into Playwright) that can hold back `order_updated` messages (to reproduce "the customer has not heard yet" for C4) and send each `checkout` twice (the wire-level double send for §5.7). Replies, snapshots, pongs and closes pass straight through. |
+
+No fixed sleeps: every wait is an assertion on visible state. The only real-time waits are Playwright's own polling. Ten-second Undo windows and five-minute windows are passed with the apps' dev panels ("+10 s", "+5 min", "+15 min", "To closing"), as a person would. Offline is the dev panels' "Drop me and refuse reconnects for 30 s" and "Drop tablets for 30 s", then "Restore connections".
+
+**Row coverage** (`pnpm test:e2e`, 19 tests; contract rev 5 §4 and §5)
+
+| Rows | Test (file) | What is checked on both apps |
+| --- | --- | --- |
+| C1, B1, B3, S10, B5 | Happy path (`lifecycle`) | Phone places; tablet "Just in" in Received; Start making: Being made on both, no Cancel order; Mark ready: Ready, ready-by line gone; "+10 s": Undo gone, still Ready; Mark picked up: off the board, phone Picked up, in Finished today. Prices in dollars, 12-hour cafe-zone times (10:00 AM, 10:10 AM) on both. |
+| B2 | Undo Start making (`lifecycle`) | Back to Received on both, Cancel order offered again, ready-by line present. |
+| B2, B3, B4 | Undo windows (`lifecycle`) | Start making Undo gone after 10 s; Mark ready then Undo: Being made, "Ready around 10:10 AM" back on both, the first window does not return. |
+| C3, S7 | Cancel while Received (`cancel`) | Dialog "Cancel order N? We'll refund $3.80."; phone "Canceled", "Canceled by you", "You canceled this order. We've refunded $3.80.", Refunded; tablet "Canceled", "Canceled by customer", "Check this order", "1 order to check"; Got it; Finished today. |
+| C4, 5.8 | Cancel too late (`cancel`) | Phone held on the old state, cancel confirmed: the locked too-late sentence, then Being made on the phone, unchanged and unmarked on the tablet. |
+| B6, C5 | Swap (`unavailable`) | Tablet marks "Oat milk only"; tablet "Swap or refund needed. Waiting for Sam", "Can't mark ready until Sam chooses a swap or refund." with Mark ready disabled; phone choice with the 5 min line; swap to Americano ("We'll refund the difference of $0.90."); both show Swapped from Latte, Partly refunded, refunded $0.90; tablet "Check this order" and Mark ready enabled; Got it; Ready. |
+| B6, C6 | Refund (`unavailable`) | "Refund this item, Latte" then "We've refunded $3.80 for Latte."; tablet Mark ready enabled; order carries on to Ready. |
+| B6, C6, 5.1 | Refund the last item (`unavailable`) | Canceled with "All items unavailable" on both. |
+| S1 | Choice window ends (`unavailable`) | "+5 min": system refund on both, Mark ready enabled. |
+| S2, B7, 5.3 | Running late and Add 5 min (`time`) | "+15 min": "Running late." and "We're working on it." (phone), "Running late" tag (tablet); Add 5 min twice: "Ready around 10:15 AM" then "Now ready around 10:20 AM.", flag and button gone on both. |
+| S3, 5.4 | Pickup overdue (`time`) | "+15 min" after Ready: tablet "Pickup overdue", phone "Your order is waiting at the counter."; cleared on pickup. |
+| S4, 5.4 | Closing sweep (`time`) | "To closing": Not made before closing (refunded $3.00) and Not picked up (no refund, locked sentence) on the phone; both in Finished today on the tablet. |
+| S5, S6, S9 | Pause, resume, closing (`time`) | Tablet dropped, "+4 min": phone "Ordering ahead is paused right now..."; tablet back: "Ordering ahead is back on..." and "Back online. Customers can order again."; "To closing": "We're closed. Ordering ahead opens at 7:30 AM." |
+| 5.5 | Phone offline (`connection`) | "You're offline. Last updated ...", Cancel order disabled with its reason; order goes Ready while away (stale Received shown meanwhile); reconnect snapshot: Ready, offline gone, no ready-by line; next change arrives live. |
+| 5.5, C1, C3 | Tablet offline (`connection`) | "Tablet offline. Last updated ... Orders may be out of date.", Start making disabled with "Can't be used while the tablet is offline."; phone cancels A and places B; reconnect: B with "Just in", A "Canceled by customer" and "Check this order"; next action live. |
+| 5.7 | Double tap (`checkout`) | Two taps on Pay: one order, number 1; the next order is number 2 and the board holds exactly two. |
+| 5.7 | Double send on the wire (`checkout`) | The same checkout message sent twice: one order, the next is number 2. |
+| C2, 5.6 | Payment failure (`checkout`) | "Fail the next payment": the locked "Your payment didn't go through..." sentence; no card on the tablet; Try again: order 1 on both. |
+| Copy | US wording (`copy`) | "from $3.40", "$2.50", "Cart" and "Your cart", "Total $3.80"; Later today slots start at "10:30 AM" (a London render would say 3:30 PM) and none is 24-hour; "Canceled" on both apps; no "Cancelled", "basket", "£". |
+
+**Rows the e2e test deliberately does not cover** (the server's `sync.test.ts` covers every §4 and §5 row against two protocol clients, and each app's own tests cover its screens):
+
+| Rows | Why |
+| --- | --- |
+| B8, B9 | Menu screen (T5, T6) and the phone menu reacting; the e2e would add UI paths only. Covered by `sync.test.ts` (B8, B9) and the tablet `screens.test.tsx`. |
+| C2a (R1 to R4, G1, `invalid`) | Refusals before payment need a menu or hours change during checkout; covered by `sync.test.ts` and phone `pay.test.tsx`. The phone notes (§7) record a real-server run of `invalid`. |
+| C7, 5.9 | Push needs a browser push service; headless Chromium has none. Unit tests only (phone `push.test.tsx`, server `push.test.ts`). |
+| S7 (as its own row), 5.1 refund in progress | The stub confirms refunds instantly, so "Refund in progress" never shows; refund amounts are asserted in the swap and refund tests. |
+| S8 | Start-by reached has no customer-visible change; a tablet cue only, covered by tablet `alerts.test.tsx`. |
+| 5.2 beyond C3, 5.8 beyond C4 | Other crossed requests (OC-15, OC-16, OC-20, OC-34, OC-48) need two baristas or sub-second timing; `sync.test.ts` and tablet `actions.test.tsx` cover them with the server's real reply shapes. |
+| 5.6 outcomes other than declined | "Checking payment" after a drop mid-checkout (`checkout_status`) and the never-arrived outcome: `sync.test.ts` and phone `pay.test.tsx`. |
+| Sounds, vibration, screen wake, time zones | Out of scope for this test (sounds A and B: tablet `unit.test.ts`; time zone: shown through the London browser in every time assertion). |
+
+**Known limits.** No real push (see above). No real devices: headless Chromium only, at one phone size and one tablet size; touch is enabled but there is no iOS Safari or Android Chrome. One server per test on one port means no parallel workers (about 35 s in total). The tablet app is the production build, served by `vite preview`; the sync server runs from source through tsx, not the tsup bundle. The apps' hidden radio and checkbox inputs are set with `check({ force: true })` (phone notes, QA item). Times read from the page are compared with `\s` before AM and PM because the apps use U+202F there (`TIME_SPACE`, §11.1); Playwright's string matching normalizes it, regexes do not.
+
+**Results.** See §12.4.
+
+### 12.4 Test counts (step 4)
+
+| Check | Result |
+| --- | --- |
+| `pnpm typecheck` | pass (all five packages); `pnpm exec tsc -p e2e` pass |
+| `pnpm test` | **1102 passed**: `@kirks/orders` 556 (+1), `@kirks/server` 91 (+1), `@kirks/design-system` 193, phone 159, tablet 103. The phone's `menu.test.tsx` "P0-6 server unreachable" failed once in one full run (timing) and passed in 5 later runs, alone and in full (watch it). |
+| `pnpm build` | pass |
+| `pnpm tokens:check` | in sync |
+| `pnpm lint` | ESLint 0 errors, 19 warnings (all `react-refresh/only-export-components` in `apps/phone/src`, not touched in step 4); Prettier clean |
+| `pnpm test:e2e` | **19 passed in each of 3 runs in a row** (36.3 s, 34.5 s, 36.3 s; wall time about 35 to 37 s with the app builds), no retries, no flaky marks |
+
+### 12.5 Phase 5 follow-up: cleanup, flaky phone test, versioned e2e runs
+
+**Deletions (approved).** `apps/tablet/src/components/SubPage.tsx`, the empty `apps/tablet/src/app/format.ts`, and the deprecated compatibility names: `Pence`, the `locale` and `hour12` options of `formatTime` and `DesignSystemProvider`, and the `Banner` props `live` and `focusable` (use `announce`). A repo search (apps, packages, e2e, tests, docs) found no remaining use first. `formatMoney`'s own `locale` option stays (it was not on the list). The tablet's invalid-as-conflict workaround in `actions.ts` stays.
+
+**The flaky phone test.** Cause: the phone test harness runs fake timers with `shouldAdvanceTime: true`, so the fake clock also follows real time, and it gave the sync client a reconnect jitter of 0, so every retry was due at once. "P0-6 server unreachable" (and "P5-10 / P5-11" in `pay.test.tsx`) assert the banner right after the third failed reconnect. On a busy machine a few real milliseconds passed between the last `drop()` and the assertion, the zero-delay retry fired, the status went back to "reconnecting" and the banner said "Reconnecting…" instead of the server message. Reproduced with 10 busy-loop processes running (about 1 run in 3 failed). Fix: the harness `setup()` takes `random` (default unchanged, 0); those two tests pass `() => 1`, so after three failures the next retry is 10 s away. The tests still check exactly the same thing: three failed reconnects with a network show the server message.
+
+**Run history.** `pnpm test:e2e` (`e2e/run.ts`) runs the whole suite into a new folder, `pnpm test:e2e -g "C4"` runs part of it (marked "partial" in the index), `pnpm test:e2e:latest` prints the newest run's summary (the first row of the index).
+
+| Topic | Rule |
+| --- | --- |
+| Folder name | `e2e/runs/<YYYY-MM-DD>_<HHMM>_<short-git-sha>/`, in the local time of the machine that ran it. If the name is taken (same minute and commit) a counter is added: `..._<sha>-2`, `-3`. The folder is created without overwrite; a run never touches or deletes another run's folder. |
+| In each folder, committed | `summary.md` (counts, duration, commit and whether the working tree was clean, Node, Playwright and Chromium versions, and every test with its contract rows and result); `results.json` (Playwright JSON); `results.xml` (JUnit); `report/index.html` (the Playwright HTML report). |
+| Size limit | The committed report (everything in `report/` except `data/`) is about 0.6 MB for a passing run. If it is over 2 MB, the script writes a `.gitignore` containing `*` inside `report/`, says so in `summary.md`, and the report stays local. |
+| Not committed (`.gitignore`) | `e2e/runs/*/artifacts/` and `e2e/runs/*/report/data/`: traces, videos and screenshots, which exist only for failed tests (`trace: retain-on-failure`, `screenshot: only-on-failure`). Open a failed run's report locally with `pnpm exec playwright show-report e2e/runs/<folder>/report`. |
+| Index | `e2e/runs/README.md`: one row per run, newest first: date, commit (`(dirty)` if the working tree had uncommitted changes outside `e2e/runs`), result, passed, failed, flaky, skipped, duration, link to the run's `summary.md`. The script adds the new row on top and never rewrites older rows. |
+| Exit code | `pnpm test:e2e` exits non-zero if any test failed (or Playwright could not run), and still records the run: a run with no results says so in `summary.md` and shows `-` in the index. |
+| Adding a run | `pnpm test:e2e`, then `git add e2e/runs/README.md e2e/runs/<new folder>` and commit. Runs on a clean tree after the code was committed are the useful ones: the commit in the name is then the code that ran. |
+| Other output | A plain `pnpm exec playwright test --config e2e/playwright.config.ts` (no run folder) still writes to the old, ignored `e2e/test-results/`. |
+
+First recorded runs (see `e2e/runs/README.md`): three clean-tree runs on commit `9de5ff3` (19 passed each, 35 to 37 s), plus one earlier trial run on `9ee457c` made while the run script was being written (tree not clean, also 19 passed).
+
+**Test counts after this change.** `pnpm typecheck` pass; `pnpm test` **1101 passed** (`@kirks/orders` 556, `@kirks/server` 91, `@kirks/design-system` 192 (one test of the removed `focusable` alias was removed with it), phone 159, tablet 103); `pnpm build` pass; `pnpm tokens:check` in sync; `pnpm lint` 0 errors, 19 warnings (the known `react-refresh` ones in the phone app), Prettier clean; phone suite run 10 times in a row with 10 busy processes running: 10 of 10 passed (before the fix about 1 in 3 failed under the same load).

@@ -1,0 +1,54 @@
+<testsuites id="" name="" tests="19" failures="0" skipped="0" errors="0" time="35.311061">
+<testsuite name="cancel.spec.ts" timestamp="2026-12-08T04:33:49.497Z" hostname="" tests="2" failures="0" skipped="0" time="3.124" errors="0">
+<testcase name="cancel › C3: the customer cancels while Received; both apps say Canceled, with the right reason and refund" classname="cancel.spec.ts" time="1.711">
+</testcase>
+<testcase name="cancel › C4: a cancel that reaches the server after Start making is refused as too late, and both apps agree it is Being made" classname="cancel.spec.ts" time="1.413">
+</testcase>
+</testsuite>
+<testsuite name="checkout.spec.ts" timestamp="2026-12-08T04:33:49.497Z" hostname="" tests="3" failures="0" skipped="0" time="6.611" errors="0">
+<testcase name="checkout › §5.7: a double tap on Pay places one order" classname="checkout.spec.ts" time="3.643">
+</testcase>
+<testcase name="checkout › §5.7: the same checkout sent twice on the wire (same request, same key) is one order" classname="checkout.spec.ts" time="1.706">
+</testcase>
+<testcase name="checkout › C2: a declined payment places no order and shows nothing on the tablet; Try again then succeeds" classname="checkout.spec.ts" time="1.262">
+</testcase>
+</testsuite>
+<testsuite name="connection.spec.ts" timestamp="2026-12-08T04:33:49.497Z" hostname="" tests="2" failures="0" skipped="0" time="3.828" errors="0">
+<testcase name="offline and reconnect › §5.5 phone offline: it says so, and on reconnect catches up with a full snapshot and matches the tablet" classname="connection.spec.ts" time="1.726">
+</testcase>
+<testcase name="offline and reconnect › §5.5 tablet offline: it says so, and on reconnect shows the cancel and the new order the phone made meanwhile" classname="connection.spec.ts" time="2.102">
+</testcase>
+</testsuite>
+<testsuite name="copy.spec.ts" timestamp="2026-12-08T04:33:49.497Z" hostname="" tests="1" failures="0" skipped="0" time="1.348" errors="0">
+<testcase name="copy › US wording on every phone screen of an order, and &quot;Canceled&quot; on both apps" classname="copy.spec.ts" time="1.348">
+</testcase>
+</testsuite>
+<testsuite name="lifecycle.spec.ts" timestamp="2026-12-08T04:33:49.497Z" hostname="" tests="3" failures="0" skipped="0" time="4.594" errors="0">
+<testcase name="lifecycle › C1 + B1 + B3 + S10 + B5: place, start, ready, ready confirmed, picked up; phone and tablet agree at every step" classname="lifecycle.spec.ts" time="1.63">
+</testcase>
+<testcase name="lifecycle › B2: Undo Start making puts the order back to Received on both, and cancel is offered again" classname="lifecycle.spec.ts" time="1.401">
+</testcase>
+<testcase name="lifecycle › B2 + B3 + B4: the Undo window on Start making ends after 10 s; Undo Mark ready brings the ready-by line back" classname="lifecycle.spec.ts" time="1.563">
+</testcase>
+</testsuite>
+<testsuite name="time.spec.ts" timestamp="2026-12-08T04:33:49.497Z" hostname="" tests="4" failures="0" skipped="0" time="6.476" errors="0">
+<testcase name="time rules › S2 + B7: Running late on both apps; Add 5 min moves the ready-by time, and the flag goes when it is no longer late" classname="time.spec.ts" time="1.578">
+</testcase>
+<testcase name="time rules › S3: Pickup overdue 15 minutes after Ready; the tablet flags it and the phone says the order is waiting" classname="time.spec.ts" time="1.589">
+</testcase>
+<testcase name="time rules › S4: the closing sweep cancels what was not made or not picked up, with the right reason on each app" classname="time.spec.ts" time="2.048">
+</testcase>
+<testcase name="time rules › S5 + S6 + S9: ordering pauses after 2 minutes without a tablet and resumes when it is back; closing ends ordering" classname="time.spec.ts" time="1.261">
+</testcase>
+</testsuite>
+<testsuite name="unavailable.spec.ts" timestamp="2026-12-08T04:33:49.497Z" hostname="" tests="4" failures="0" skipped="0" time="7.393" errors="0">
+<testcase name="unavailable items › B6 + C5: the tablet marks the latte unavailable, the phone swaps it, the tablet reacts and Mark ready opens up" classname="unavailable.spec.ts" time="2.081">
+</testcase>
+<testcase name="unavailable items › B6 + C6: the customer refunds the unavailable item; the tablet reacts and the rest of the order goes on" classname="unavailable.spec.ts" time="1.818">
+</testcase>
+<testcase name="unavailable items › B6 + C6: refunding the last item cancels the order as All items unavailable on both apps" classname="unavailable.spec.ts" time="1.708">
+</testcase>
+<testcase name="unavailable items › S1: when the 5-minute choice window ends the item is refunded by the system on both apps" classname="unavailable.spec.ts" time="1.786">
+</testcase>
+</testsuite>
+</testsuites>
