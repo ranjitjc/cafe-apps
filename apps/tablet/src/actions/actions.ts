@@ -14,6 +14,7 @@
  *                  change only when the message is no longer true; never by a timer. Opening T2,
  *                  blocked taps, other orders and menu actions send it nothing. In memory only,
  *                  so a reload clears it (rule 6).
+ *                  A duplicate tap (T1f-2) is refused quietly: nothing is shown.
  *  - `retry`       "Try again" for a failure message (T1f-3, OC-24): repeats the same request
  *                  with the same requestId; the card's own button for that action does the same.
  *  - `page`        the page-level message when the order has left the board (OC-31; OC-34):

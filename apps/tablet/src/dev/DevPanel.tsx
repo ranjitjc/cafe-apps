@@ -1,6 +1,6 @@
 /**
- * Dev panel: only with `?dev` in the URL, and only useful when the server runs with
- * DEV_TOOLS=1 (otherwise it says so). Sends the server's dev messages (build notes §9.7) so the
+ * Dev panel: only with `?dev` in the URL and when the server runs with DEV_TOOLS=1 (or this is
+ * a Vite dev build, where it says so when the server has them off; see DevPanelGate). Sends the server's dev messages (build notes §9.7) so the
  * late, overdue, "Time's up", Undo-expiry, offline, pause and closing-sweep states can be
  * reached. The words here are developer text, not product copy, and never show at the counter
  * without `?dev`.
@@ -18,6 +18,17 @@ const OUTCOME_TEXT: Record<DevOutcome, string> = {
   unreachable: "Couldn't reach the server.",
   error: 'The server refused that.',
 };
+
+/**
+ * Renders the panel only with `?dev` (`services.devMode`) AND either the server's snapshot saying
+ * `devTools: true` or a Vite dev build; otherwise nothing at all (QA code review issue 4).
+ */
+export function DevPanelGate() {
+  const { deps } = useServices();
+  const state = useTabletState();
+  if (!deps.devMode || !(state.devTools || import.meta.env.DEV)) return null;
+  return <DevPanel />;
+}
 
 export function DevPanel() {
   const { conn, deps } = useServices();

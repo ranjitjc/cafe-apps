@@ -51,7 +51,7 @@ const payload = {
 };
 
 describe('sw.js', () => {
-  it('PN-1: shows exactly the server title, body, tag and renotify, with the app icon and badge, and no vibrate', async () => {
+  it('PN-1 / PN-2: shows exactly the server title, body, tag (order-{orderId}: a newer push for the same order replaces the older one) and renotify (it alerts again), with the app icon and badge, and no vibrate', async () => {
     const w = loadWorker();
     await w.fire('push', { data: { json: () => payload } });
     expect(w.self.registration.showNotification).toHaveBeenCalledWith('Order 42', {

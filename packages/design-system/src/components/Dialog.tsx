@@ -193,7 +193,10 @@ export function Dialog({
             {dismissButton}
           </div>
         ) : (
-          <div className="flex flex-wrap items-center justify-end gap-target-gap">
+          <div
+            className="flex flex-wrap items-center justify-end gap-target-gap"
+            data-part="dialog-actions"
+          >
             {/* In a dialog the blocked reason takes its own full line above the actions, at the
                 inline end (components.md §7 "Actions area layout", 0.6.0; T3 preview). */}
             {blocked ? (

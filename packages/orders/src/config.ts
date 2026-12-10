@@ -62,6 +62,42 @@ export const defaultConfig: OrdersConfig = {
   maxFirstNameLength: 20,
 };
 
+const HH_MM = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+/** Minutes after midnight for an "HH:MM" string, or null when it isn't one. */
+export function parseClockTime(value: string): number | null {
+  if (!HH_MM.test(value)) return null;
+  return Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
+}
+
+/**
+ * Throws a plain-English Error for a setting the rules can't work with: a time zone `Intl` doesn't
+ * know, opening or closing time that isn't "HH:MM" (24-hour, as written in .env), or a closing time
+ * at or before opening. Called at start-up so a typo fails there, not at the first date calculation.
+ */
+export function validateOrdersConfig(config: OrdersConfig): OrdersConfig {
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: config.timeZone });
+  } catch {
+    throw new Error(
+      `CAFE_TIME_ZONE must be an IANA time zone such as America/New_York, got "${config.timeZone}"`,
+    );
+  }
+  const open = parseClockTime(config.openingHours.open);
+  const close = parseClockTime(config.openingHours.close);
+  if (open === null)
+    throw new Error(`CAFE_OPENS must be HH:MM (00:00 to 23:59), got "${config.openingHours.open}"`);
+  if (close === null)
+    throw new Error(
+      `CAFE_CLOSES must be HH:MM (00:00 to 23:59), got "${config.openingHours.close}"`,
+    );
+  if (close <= open)
+    throw new Error(
+      `CAFE_CLOSES (${config.openingHours.close}) must be after CAFE_OPENS (${config.openingHours.open})`,
+    );
+  return config;
+}
+
 export function makeConfig(overrides: Partial<OrdersConfig> = {}): OrdersConfig {
-  return { ...defaultConfig, ...overrides };
+  return validateOrdersConfig({ ...defaultConfig, ...overrides });
 }

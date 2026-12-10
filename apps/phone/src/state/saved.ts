@@ -101,12 +101,16 @@ const isLine = (v: unknown): v is BasketLine =>
   v.optionIds.every((x) => typeof x === 'string') &&
   typeof v.quantity === 'number';
 
-export function readBasket(day: string): BasketLine[] {
+/**
+ * The saved cart for the cafe's day. With `day` null (before the first snapshot, when the cafe's
+ * day isn't known) the saved lines are returned whatever day they were saved on.
+ */
+export function readBasket(day: string | null): BasketLine[] {
   const b = readJson(
     KEYS.basket,
     (v): v is Basket => isObject(v) && typeof v.businessDay === 'string' && Array.isArray(v.lines),
   );
-  if (!b || b.businessDay !== day) return [];
+  if (!b || (day !== null && b.businessDay !== day)) return [];
   return b.lines.filter(isLine);
 }
 

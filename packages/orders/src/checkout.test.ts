@@ -37,7 +37,7 @@ const check = (
     },
   );
 
-describe('checkCheckout (contract §5.6: R1, R2, R3, R4 then G1, before any payment)', () => {
+describe('checkCheckout (contract §5.6: R1, R2, `invalid`, R3, R4, G1, before any payment)', () => {
   it('passes and prices a valid basket', () => {
     const r = check();
     expect(r).toMatchObject({ ok: true, total: 380 * 2 + 320 });
@@ -62,6 +62,21 @@ describe('checkCheckout (contract §5.6: R1, R2, R3, R4 then G1, before any paym
     expect(check({}, { now: new Date('2026-12-05T17:00:00Z'), paused: true })).toEqual({
       ok: false,
       refusal: { code: 'R1', opensAt: '2026-12-06T07:30:00.000Z' },
+    });
+  });
+
+  it('an empty cart is reported after R1 and R2: closed first, then paused, then invalid (review 1 issue 15)', () => {
+    expect(check({ lines: [] }, { now: new Date('2026-12-05T17:00:00Z') })).toEqual({
+      ok: false,
+      refusal: { code: 'R1', opensAt: '2026-12-06T07:30:00.000Z' },
+    });
+    expect(check({ lines: [] }, { paused: true })).toEqual({ ok: false, refusal: { code: 'R2' } });
+    expect(
+      check({ lines: [] }, { now: new Date('2026-12-05T17:00:00Z'), paused: true }),
+    ).toMatchObject({ ok: false, refusal: { code: 'R1' } });
+    expect(check({ lines: [] })).toEqual({
+      ok: false,
+      refusal: { code: 'invalid', detail: 'empty cart', lineIndexes: [] },
     });
   });
 

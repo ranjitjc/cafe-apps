@@ -16,6 +16,7 @@ import {
   refusedMsg,
   renderApp,
   reply,
+  snapshotMsg,
   startWith,
   unavailable,
   updatedMsg,
@@ -327,6 +328,39 @@ describe('T4 Finished today', () => {
 });
 
 describe('T5 Menu screen and T6', () => {
+  it('T5-1 Loading: "Loading menu…" until the snapshot brings the menu, with Back to orders', async () => {
+    const h = renderApp();
+    await h.user.click(screen.getByRole('button', { name: 'Show orders' }));
+    await act(async () => {
+      window.history.pushState(null, '', '/menu');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    expect(screen.getByRole('heading', { level: 1, name: 'Menu' })).toBeInTheDocument();
+    expect(screen.getByText('Loading menu…')).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Back to orders' })).toBeVisible();
+    act(() => {
+      h.server().open();
+      h.server().receive(snapshotMsg([]));
+    });
+    expect(screen.queryByText('Loading menu…')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Mark unavailable, Latte' })).toBeVisible();
+  });
+
+  it('T5-2 Load error: the first load fails while connecting: "Couldn\'t load the menu. Try again." with Try again (polite status) and Back to orders', async () => {
+    const h = renderApp();
+    await h.user.click(screen.getByRole('button', { name: 'Show orders' }));
+    await act(async () => {
+      window.history.pushState(null, '', '/menu');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    act(() => h.server().drop());
+    const msg = await screen.findByText("Couldn't load the menu. Try again.");
+    expect(msg.closest('[role="status"]')).not.toBeNull();
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Back to orders' })).toBeVisible();
+    expect(screen.queryByText('Loading menu…')).toBeNull();
+  });
+
   it('T5-3: every item and its options, each with Mark unavailable; title; focus', async () => {
     const h = renderApp();
     await startWith(h, []);

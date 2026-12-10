@@ -1,5 +1,5 @@
 /**
- * @kirks/design-system: Kirk's Cafe design system 0.6.3 in code.
+ * @kirks/design-system: Kirk's Cafe design system 0.6.10 in code.
  * See docs/build/order-ahead.md, "Package API: @kirks/design-system".
  * Stylesheet: import '@kirks/design-system/styles.css' once in each app's CSS entry.
  */

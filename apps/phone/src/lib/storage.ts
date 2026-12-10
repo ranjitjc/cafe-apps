@@ -89,7 +89,14 @@ if (typeof window !== 'undefined') {
 }
 
 export function newId(): string {
-  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID();
+  const c: Partial<Crypto> = typeof crypto === 'undefined' ? {} : crypto;
+  if (c.randomUUID) return c.randomUUID();
+  // randomUUID needs a secure context (not plain http on the LAN); getRandomValues does not.
+  // Either way the id is at least 16 characters, which the server requires of a checkout key.
+  if (c.getRandomValues)
+    return Array.from(c.getRandomValues(new Uint8Array(16)), (b: number) =>
+      b.toString(16).padStart(2, '0'),
+    ).join('');
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 }
 

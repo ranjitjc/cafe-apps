@@ -5,12 +5,13 @@
 import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
 import { min, T0 } from '@kirks/orders/test-fixtures';
 import { act, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   barista,
   customer,
   FakeSound,
   newOrder,
+  ordering,
   renderApp,
   snapshotMsg,
   startWith,
@@ -187,6 +188,29 @@ describe('T1 order list', () => {
     expect(document.title).toBe("Order 5, Kofi · Kirk's Cafe counter");
   });
 
+  it('T1-7 ordering hours end, then start: nothing extra on the order list (no message, no sound, no announcement)', async () => {
+    const h = renderApp();
+    await startWith(h, [view(newOrder({ number: 1 }))]);
+    const before = document.body.textContent;
+    const polite = screen.getByTestId('live-polite').textContent;
+    const send = (open: boolean, seq: number) =>
+      act(() =>
+        h.server().receive({
+          type: 'ordering_updated',
+          seq,
+          serverTime: T0.toISOString(),
+          ordering: { ...ordering(), open },
+        }),
+      );
+    send(false, 900); // S9: ordering hours end
+    expect(document.body.textContent).toBe(before);
+    send(true, 901); // and start
+    expect(document.body.textContent).toBe(before);
+    expect(screen.getByTestId('live-polite').textContent).toBe(polite);
+    expect(h.sound.played).toEqual([]);
+    expect(screen.getByRole('article', { name: /^Order 1\b/ })).toBeVisible();
+  });
+
   it('T1-8: sound blocked shows "Order sounds are off." until "Turn on sounds" works', async () => {
     const sound = new FakeSound('locked', 'off');
     const h = renderApp({ sound });
@@ -206,11 +230,14 @@ describe('T1 order list', () => {
     expect(screen.getByTestId('live-polite')).toBeInTheDocument();
   });
 
-  it('Running late orders show "Add 5 min" next to the main action, named for the order', async () => {
+  it('OC-25 Running late: the flag, "Ready around {time}" kept as the one ready-by line, no alert; "Add 5 min" next to the main action, named for the order', async () => {
     const h = renderApp();
     const late = ticked(newOrder({ number: 43, name: 'Ben' }), new Date(+T0 + min(11))).order;
     await startWith(h, [view(late)], { now: new Date(+T0 + min(11)) });
     expect(screen.getByText('Running late')).toBeVisible();
+    expect(screen.getByText(/^Ready around/)).toHaveTextContent('Ready around 10:10 AM');
+    expect(screen.queryByText(/^Now ready around/)).toBeNull();
+    expect(h.sound.played).toEqual([]);
     expect(screen.getByRole('button', { name: 'Add 5 min, Order 43' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Start making, Order 43' })).toBeInTheDocument();
   });
@@ -223,7 +250,41 @@ describe('dev panel', () => {
     expect(screen.queryByRole('complementary', { name: 'Dev tools' })).toBeNull();
   });
 
-  it('shows with ?dev, and says when the server has dev tools off', async () => {
+  it('with ?dev but the server reporting devTools: false, in a production build: not rendered at all', async () => {
+    vi.stubEnv('DEV', false);
+    try {
+      const h = renderApp({ url: '/?dev' });
+      await startWith(h, [], { devTools: false });
+      expect(screen.queryByRole('complementary', { name: 'Dev tools' })).toBeNull();
+      expect(screen.queryByText('Dev tools')).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('with ?dev and the server reporting devTools: true, in a production build: shown', async () => {
+    vi.stubEnv('DEV', false);
+    try {
+      const h = renderApp({ url: '/?dev' });
+      await startWith(h, [], { devTools: true });
+      expect(screen.getByRole('complementary', { name: 'Dev tools' })).toBeInTheDocument();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('without ?dev it is absent even when the server has dev tools on', async () => {
+    vi.stubEnv('DEV', false);
+    try {
+      const h = renderApp();
+      await startWith(h, [], { devTools: true });
+      expect(screen.queryByRole('complementary', { name: 'Dev tools' })).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('in a Vite dev build with ?dev: shows, and says when the server has dev tools off', async () => {
     const h = renderApp({ url: '/?dev' });
     await startWith(h, [], { devTools: false });
     const panel = screen.getByRole('complementary', { name: 'Dev tools' });

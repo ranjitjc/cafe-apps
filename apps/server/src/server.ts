@@ -14,6 +14,7 @@ import type { AddressInfo } from 'node:net';
 import type { Duplex } from 'node:stream';
 import { WebSocket, WebSocketServer, type RawData } from 'ws';
 import {
+  isAllowedPushEndpoint,
   parseClientMessage,
   PROTOCOL_VERSION,
   SYNC_PATH,
@@ -24,7 +25,7 @@ import {
   type ServerMessage,
 } from '@kirks/orders';
 import { createClock, type Clock } from './clock.ts';
-import type { ServerConfig } from './config.ts';
+import { isLocalOrigin, type ServerConfig } from './config.ts';
 import { consoleLogger, type Logger } from './logger.ts';
 import { loadMenuSeed } from './menu-seed.ts';
 import { PaymentStub } from './payment.ts';
@@ -118,7 +119,9 @@ export async function startServer(
     log,
     seedMenu: loadMenuSeed(),
   });
-  const push = new PushService(config.vapid, store, log, deps.webPush);
+  const push = new PushService(config.vapid, store, log, deps.webPush, (endpoint) =>
+    isAllowedPushEndpoint(endpoint, config.pushAllowedHostSuffixes),
+  );
 
   const conns = new Set<Conn>();
   let nextConnId = 1;
@@ -376,6 +379,16 @@ export async function startServer(
       );
     const parsed = parseClientMessage(raw);
     if (!parsed.ok) return error(conn, 'bad_message', parsed.error, requestId);
+    if (
+      parsed.message.type === 'push_subscribe' &&
+      !isAllowedPushEndpoint(parsed.message.subscription.endpoint, config.pushAllowedHostSuffixes)
+    )
+      return error(
+        conn,
+        'bad_message',
+        'Push endpoint must be on a known push service host',
+        requestId,
+      );
     try {
       dispatch(conn, parsed.message);
     } catch (e) {
@@ -418,11 +431,23 @@ export async function startServer(
     else json(404, { error: 'not_found' });
   });
 
+  const extraOrigins = new Set(config.allowedOrigins);
+  const originAllowed = (origin: string) => isLocalOrigin(origin) || extraOrigins.has(origin);
+
   const wss = new WebSocketServer({ noServer: true, maxPayload: MAX_MESSAGE_BYTES });
   http.on('upgrade', (req: IncomingMessage, socket: Duplex, head: Buffer) => {
     const path = new URL(req.url ?? '/', 'http://x').pathname;
     if (path !== SYNC_PATH) {
       socket.end('HTTP/1.1 404 Not Found\r\n\r\n');
+      return;
+    }
+    // Browsers always send Origin on a WebSocket upgrade and a page can't change it, so this
+    // stops other web pages from using the visitor's browser to reach the server. Clients that
+    // are not browsers send no Origin and are not constrained by it.
+    const origin = req.headers.origin;
+    if (origin !== undefined && !originAllowed(origin)) {
+      log.warn(`refused a WebSocket from origin ${origin.slice(0, 100)}`);
+      socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');
       return;
     }
     if (refusal?.target === 'all' && clock.wall() < refusal.until) {
@@ -492,6 +517,11 @@ export async function startServer(
     config.devTools
       ? `dev tools: on (DEV_TOOLS=1), server clock ${serverTime()}, offset ${clock.offsetMs()} ms`
       : 'dev tools: off',
+  );
+  log.info(
+    config.allowedOrigins.length
+      ? `browser origins: localhost, 127.0.0.1 and ${config.allowedOrigins.join(', ')}`
+      : 'browser origins: localhost and 127.0.0.1 only (ALLOWED_ORIGINS adds more)',
   );
   const o = config.orders;
   log.info(

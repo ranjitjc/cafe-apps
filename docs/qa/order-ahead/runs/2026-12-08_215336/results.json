@@ -1,0 +1,213 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead/"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215336/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215336/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215336/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215336",
+          "feature": "order-ahead",
+          "runId": "2026-12-08_215336"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "order-ahead/zz-probe.spec.ts",
+      "file": "order-ahead/zz-probe.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "probe2",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 60123,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead/zz-probe.spec.ts",
+                        "column": 59,
+                        "line": 29
+                      },
+                      "message": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: 'Back to menu' })\u001b[22m\n\n\n  27 |   log('TABLET READY card html: ' + (await tabletCard(tablet, n).innerHTML()).replace(/<svg.*?<\\/svg>/g, '').slice(0, 3000));\n  28 |   // second order, scheduled\n> 29 |   await phone.getByRole('link', { name: 'Back to menu' }).click();\n     |                                                           ^\n  30 |   await fillCheckout(phone, { pickup: 'Later today', lines: [{ item: 'Banana bread' }], name: 'Zed' });\n  31 |   log('PHONE SLOTS PAGE: ' + norm(await phone.locator('body').innerText()));\n  32 |   log('PHONE radios: ' + (await phone.getByRole('radio').evaluateAll((els) => els.map((e) => (e as HTMLInputElement).labels?.[0]?.innerText ?? e.getAttribute('aria-label')))).join(' | '));\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead/zz-probe.spec.ts:29:59"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-09T02:53:38.118Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215336/artifacts/order-ahead-zz-probe-probe2-chromium/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215336/artifacts/order-ahead-zz-probe-probe2-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "server.log",
+                      "contentType": "text/plain",
+                      "body": "KG5vZGU6NDk4NjgpIEV4cGVyaW1lbnRhbFdhcm5pbmc6IFNRTGl0ZSBpcyBhbiBleHBlcmltZW50YWwgZmVhdHVyZSBhbmQgbWlnaHQgY2hhbmdlIGF0IGFueSB0aW1lCihVc2UgYG5vZGUgLS10cmFjZS13YXJuaW5ncyAuLi5gIHRvIHNob3cgd2hlcmUgdGhlIHdhcm5pbmcgd2FzIGNyZWF0ZWQpCltzZXJ2ZXJdIEtpcmsncyBDYWZlIG9yZGVyIHNlcnZlciwgcHJvdG9jb2wgdjEKW3NlcnZlcl0gZGF0YWJhc2UgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLWRsb2k2dy9kYi10MC1mMzQ0OTViNzViNDU2NDdlNmMzNi1iY2VlNDBhMDcwZjdiMmI4N2ZjYS9vcmRlcnMuZGIgKHNjaGVtYSB2MSwgMCBvcmRlcihzKSwgbWVudSAxMCBpdGVtcykKW3NlcnZlcl0gcHVzaDogb2ZmIChzZXQgVkFQSURfUFVCTElDX0tFWSwgVkFQSURfUFJJVkFURV9LRVkgYW5kIFZBUElEX1NVQkpFQ1QgdG8gdHVybiBpdCBvbikKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0wOVQwMjo1MzozOS44OTZaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6NTE5NzUvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjUxOTc1L2hlYWx0aCkKW3NlcnZlcl0gdGFibGV0IGNvbm5lY3RlZCAoY2xpZW50IHFhLWRldi1hLCAwIHdhdGNoZWQpCltzZXJ2ZXJdIGRldjogc2VydmVyIGNsb2NrIG5vdyAyMDI2LTEyLTA5VDE1OjAwOjAwLjExMFogKG9mZnNldCA0MzU4MDAwMCBtcykKW3NlcnZlcl0gdGFibGV0IGRpc2Nvbm5lY3RlZApbc2VydmVyXSB0YWJsZXQgY29ubmVjdGVkIChjbGllbnQgdGFibGV0LWQsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgZWFhYzhhODksIDAgd2F0Y2hlZCkKW3NlcnZlcl0gb3JkZXIgMSBjcmVhdGVkIChBU0FQKQpbc2VydmVyXSBvcmRlciAxOiBzdGF0dXNfY2hhbmdlZApbc2VydmVyXSBvcmRlciAxOiBzdGF0dXNfY2hhbmdlZApbc2VydmVyXSB0YWJsZXQgY29ubmVjdGVkIChjbGllbnQgcWEtZGV2LTYsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gZGV2OiBzZXJ2ZXIgY2xvY2sgbm93IDIwMjYtMTItMDlUMTU6MDA6MTIuMjg3WiAob2Zmc2V0IDQzNTkxMDAwIG1zKQpbc2VydmVyXSBvcmRlciAxOiByZWFkeV9jb25maXJtZWQsIHVuZG9fY2xvc2VkCltzZXJ2ZXJdIHRhYmxldCBkaXNjb25uZWN0ZWQK"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead/runs/2026-12-08_215336/artifacts/order-ahead-zz-probe-probe2-chromium/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f34495b75b45647e6c36-bcee40a070f7b2b87fca",
+          "file": "order-ahead/zz-probe.spec.ts",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T02:53:37.701Z",
+    "duration": 62056.284,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

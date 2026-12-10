@@ -76,9 +76,9 @@ pnpm build
 pnpm tokens           # regenerate packages/design-system/src/tokens/ from docs/design-system/tokens.css
 ```
 
-To try the apps from a real phone or tablet on the same network, run `pnpm --filter @kirks/phone dev:lan` (or `@kirks/tablet`) and set `HOST=0.0.0.0` for the server.
+To try the apps from a real phone or tablet on the same network, run `pnpm --filter @kirks/phone dev:lan` (or `@kirks/tablet`) and set `HOST=0.0.0.0` for the server. The server refuses a browser page whose address isn't `localhost` or `127.0.0.1`, so also list each app's address in `ALLOWED_ORIGINS` in `.env` (comma-separated full origins, no wildcards), for example `ALLOWED_ORIGINS=http://192.168.1.20:5173,http://192.168.1.20:5174`, then restart the server. Anyone on that network who can reach the server can still act as the tablet (there is no passcode yet), so use a network you trust.
 
-The server keeps orders in SQLite at `apps/server/data/orders.db` (gitignored; delete the file to start empty). Web push is off until you run `pnpm --filter @kirks/server vapid` and paste the printed lines into `.env`. `DEV_TOOLS=1` lets the apps' `?dev` panel fail the next payment, move the server clock and drop connections. Server details, env vars and the protocol: [`docs/build/order-ahead.md`](docs/build/order-ahead.md) §4 and §9.
+The server keeps orders in SQLite at `apps/server/data/orders.db` (gitignored; delete the file to start empty). Web push is off until you run `pnpm --filter @kirks/server vapid` and paste the printed lines into `.env`. `DEV_TOOLS=1` (off by default; `.env.example` ships `DEV_TOOLS=0`) is needed for the apps' `?dev` panel: with it, the panel can fail the next payment, move the server clock and drop connections; without it, `?dev` shows nothing in a built app. Server details, env vars and the protocol: [`docs/build/order-ahead.md`](docs/build/order-ahead.md) §4 and §9.
 
 | Folder | What it is |
 | --- | --- |

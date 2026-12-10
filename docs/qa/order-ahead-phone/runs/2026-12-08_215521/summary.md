@@ -1,0 +1,18 @@
+# QA run 2026-12-08_215521: order-ahead-phone
+
+- **Overall:** failed
+- **Passed:** 0, **failed:** 7, **skipped:** 0
+- **Target:** HTML designs in docs/ui/ (opened from disk)
+- **Full results:** [results.json](results.json)
+
+## Checks
+
+| Check | Result | Error | Evidence |
+| --- | --- | --- | --- |
+| screens.spec.ts › Phone screens (app), 390x844 › title, language, axe, targets, focus and reflow on every screen of the order flow | failed | Error: phone preview exited early (1): | [error-context.md](artifacts/order-ahead-phone-screens--97571-ry-screen-of-the-order-flow-chromium/error-context.md) |
+| screens.spec.ts › Phone screens (app), 320 wide › title, language, axe, targets, focus and reflow on every screen of the order flow | failed | Error: phone preview exited early (1): | [error-context.md](artifacts/order-ahead-phone-screens--1cc79-ry-screen-of-the-order-flow-chromium/error-context.md) |
+| screens.spec.ts › Phone screens (app), 390x844 with text at 200% › title, language, axe, targets, focus and reflow on every screen of the order flow | failed | Error: phone preview exited early (1): | [error-context.md](artifacts/order-ahead-phone-screens--86867-ry-screen-of-the-order-flow-chromium/error-context.md) |
+| screens.spec.ts › Phone screens (app), 320 wide with text at 200% › title, language, axe, targets, focus and reflow on every screen of the order flow | failed | Error: phone preview exited early (1): | [error-context.md](artifacts/order-ahead-phone-screens--f5c83-ry-screen-of-the-order-flow-chromium/error-context.md) |
+| screens.spec.ts › Phone app (app), page basics › the dev panel is only there with ?dev, and money, times and wording follow the US rules | failed | Error: phone preview exited early (1): | [error-context.md](artifacts/order-ahead-phone-screens--85b27-wording-follow-the-US-rules-chromium/error-context.md) |
+| screens.spec.ts › Phone app (app), page basics › a placed order shows dollars, the 12-hour cafe-zone time and the order-number heading | failed | Error: phone preview exited early (1): | [error-context.md](artifacts/order-ahead-phone-screens--9dff1-nd-the-order-number-heading-chromium/error-context.md) |
+| screens.spec.ts › Phone app (app), page basics › the cart link name carries the count ("Cart, 1 item") and the menu announces the add | failed | Error: phone preview exited early (1): | [error-context.md](artifacts/order-ahead-phone-screens--b856f--the-menu-announces-the-add-chromium/error-context.md) |

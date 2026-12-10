@@ -7,6 +7,14 @@
  * the notifications card (P6-N5 to N8) and the "saved on this phone" note (P6-N9). First-load
  * states: P6-0 to P6-0c.
  *
+ * State IDs rendered by the order card from the server's order (no code of their own here):
+ * P6-1 to P6-10 the statuses, P6-11 / P6-12 / P6-12a the per-item notices (B9 changes nothing: the order
+ * never reads the menu), P6-19 / P6-20 the Running late and time-added wording, P6-21 both flags
+ * (Swap or refund first), P6-P1 to P6-P5 the payment state (P6-P4 "Refund in progress" and its
+ * P6-P5 confirmation come from `refundInProgress` and `refund_confirmed`, announced in
+ * orderEffects.ts), P6-N1a the local countdown note. This file: P6-C1 / P6-C2 the cancel dialog
+ * ("Canceling…"), P6-C8 an item becoming Unavailable while it is open (the dialog stays).
+ *
  * Banners (DS components.md §9): an outcome message is focused or silent, chosen when it
  * appears (the session decides) and never switched; a new outcome is a new element. P6-N9 is
  * not announced (no role, no tabindex, read in page order). Focus after "Close" on P6-14, P6-16
@@ -94,7 +102,7 @@ export function OrderScreen() {
   const announce = useAnnounce();
   const link = useLink();
   const location = useLocation();
-  const saved = useSavedOrders();
+  const saved = useSavedOrders({ keepBeforeSnapshot: true });
   const access = saved.find((o) => o.orderId === orderId);
   const order = s.orders[orderId];
   const session = useStore(sessions.store)[orderId];

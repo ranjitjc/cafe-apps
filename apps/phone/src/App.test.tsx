@@ -9,7 +9,7 @@ import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
 import { defaultConfig, formatMoney, formatTime, phoneCopy } from '@kirks/orders';
 import { T0, min, sec } from '@kirks/orders/test-fixtures';
 import { screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { iconDrift, tokenValue } from '../scripts/icons.ts';
 import {
   cancelledAnnouncement,
@@ -65,7 +65,31 @@ describe('dev panel', () => {
     expect(screen.queryByText(/Fail the next payment/)).toBeNull();
   });
 
-  it('with ?dev but DEV_TOOLS off: shows the note, and the server refuses its actions', async () => {
+  it('with ?dev but the server reporting devTools: false, in a production build: not rendered at all', async () => {
+    vi.stubEnv('DEV', false);
+    try {
+      const h = setup({ dev: true });
+      await h.connect({ devTools: false });
+      expect(screen.queryByRole('complementary', { name: 'Developer tools' })).toBeNull();
+      expect(screen.queryByText(/Developer tools/)).toBeNull();
+      expect(screen.queryByText(/Fail the next payment/)).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('with ?dev and the server reporting devTools: true, in a production build: shown', async () => {
+    vi.stubEnv('DEV', false);
+    try {
+      const h = setup({ dev: true });
+      await h.connect({ devTools: true });
+      expect(screen.getByRole('complementary', { name: 'Developer tools' })).toBeInTheDocument();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('with ?dev but DEV_TOOLS off, in a Vite dev build: shows the note, and the server refuses its actions', async () => {
     const h = setup({ dev: true });
     await h.connect({ devTools: false });
     expect(screen.getByText(/Server dev tools are OFF/)).toBeInTheDocument();

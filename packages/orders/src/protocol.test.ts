@@ -8,7 +8,9 @@ import {
   isCustomerChangeNotApplied,
   isTimeZone,
   PROTOCOL_VERSION,
+  isAllowedPushEndpoint,
   parseClientMessage,
+  parsePushHostSuffixes,
   parseServerMessage,
   reconnectDelay,
   type orderViewSchema,
@@ -179,7 +181,7 @@ describe('sync protocol schemas', () => {
       parseClientMessage({
         type: 'checkout',
         requestId: 'r2',
-        checkoutKey: 'k1',
+        checkoutKey: '2b1f6c0e-5a52-4b8f-9d1e-0c4f7a9e3b21',
         customerFirstName: 'Sam',
         pickup: { kind: 'scheduled', time: '2026-12-05T10:15:00.000Z' },
         lines: [{ menuItemId: 'latte', optionIds: ['regular'], quantity: 1 }],
@@ -193,6 +195,121 @@ describe('sync protocol schemas', () => {
         action: { type: 'cancel' },
       }).ok,
     ).toBe(true);
+  });
+
+  it('refuses a checkout key under 16 characters (a repeat returns the access token)', () => {
+    const checkout = (checkoutKey: string) =>
+      parseClientMessage({
+        type: 'checkout',
+        requestId: 'r2',
+        checkoutKey,
+        customerFirstName: 'Sam',
+        pickup: { kind: 'scheduled', time: '2026-12-05T10:15:00.000Z' },
+        lines: [{ menuItemId: 'latte', optionIds: ['regular'], quantity: 1 }],
+      }).ok;
+    expect(checkout('k')).toBe(false);
+    expect(checkout('123456789012345')).toBe(false);
+    expect(checkout('1234567890123456')).toBe(true);
+    expect(checkout('2b1f6c0e-5a52-4b8f-9d1e-0c4f7a9e3b21')).toBe(true);
+    expect(
+      parseClientMessage({ type: 'checkout_status', requestId: 'r', checkoutKey: 'short' }).ok,
+    ).toBe(false);
+  });
+
+  it('accepts a push endpoint only on https and a public host name (review issue 2)', () => {
+    const subscribe = (endpoint: string) =>
+      parseClientMessage({
+        type: 'push_subscribe',
+        requestId: 'r',
+        access: [{ orderId: 'o1', token: 'x'.repeat(32) }],
+        subscription: { endpoint, keys: { p256dh: 'p', auth: 'a' } },
+      }).ok;
+    expect(subscribe('https://push.example.com/send/abc')).toBe(true);
+    expect(subscribe('https://fcm.googleapis.com/fcm/send/abc:def')).toBe(true);
+    expect(subscribe('https://push.example.invalid/sub/1')).toBe(true);
+    for (const bad of [
+      'http://push.example.com/send/abc',
+      'http://127.0.0.1/send',
+      'https://127.0.0.1/send',
+      'https://10.0.0.5/send',
+      'https://192.168.1.1/send',
+      'https://169.254.169.254/latest',
+      'https://2130706433/send',
+      'https://0x7f.1/send',
+      'https://[::1]/send',
+      'https://[fd00::1]/send',
+      'https://localhost/send',
+      'https://LOCALHOST:8443/send',
+      'https://localhost./send',
+      'https://printer.local/send',
+      'https://db.internal/send',
+      'https://app.localhost/send',
+      'https://intranet/send',
+      'https://user:pw@push.example.com/send',
+      'ftp://push.example.com/send',
+      'not a url',
+    ])
+      expect(subscribe(bad), bad).toBe(false);
+  });
+
+  it('allows push endpoints only on a known push service host, or a suffix the server adds (review 1 issue 13)', () => {
+    for (const ok of [
+      'https://fcm.googleapis.com/fcm/send/abc:def',
+      'https://fcm.googleapis.com/wp/abc',
+      'https://jmt17.google.com/fcm/send/abc',
+      'https://updates.push.services.mozilla.com/wpush/v2/abc',
+      'https://web.push.apple.com/QGxyz',
+      'https://push.apple.com/x',
+      'https://wns2-par02p.notify.windows.com/w/?token=abc',
+      'https://FCM.googleapis.com./fcm/send/abc',
+    ])
+      expect(isAllowedPushEndpoint(ok), ok).toBe(true);
+    for (const bad of [
+      'https://fcm.googleapis.com.evil.example/fcm/send/abc',
+      'https://evilfcm.googleapis.com.example/x',
+      'https://notfcm.googleapis.com/x',
+      'https://googleapis.com/x',
+      'https://google.com/fcm/send/abc',
+      'https://www.google.com/fcm/send/abc',
+      'https://jmt17.google.com.evil.example/x',
+      'https://notpush.apple.com.evil.example/x',
+      'https://evilpush.apple.com/x',
+      'https://evilnotify.windows.com/x',
+      'https://updates.evilpush.services.mozilla.com.example/x',
+      'https://evil.example/https://fcm.googleapis.com/x',
+      'https://fcm.googleapis.com@evil.example/x',
+      'https://push.example.com/send/abc',
+      'http://fcm.googleapis.com/fcm/send/abc',
+      'https://127.0.0.1/send',
+    ])
+      expect(isAllowedPushEndpoint(bad), bad).toBe(false);
+    expect(isAllowedPushEndpoint('https://push.example.com/send/abc', ['example.com'])).toBe(true);
+    expect(isAllowedPushEndpoint('https://push.example.com.evil.example/x', ['example.com'])).toBe(
+      false,
+    );
+    // An added suffix never makes an unsafe shape pass.
+    expect(isAllowedPushEndpoint('https://localhost/x', ['localhost'])).toBe(false);
+  });
+
+  it('PUSH_ALLOWED_HOST_SUFFIXES: empty by default; host-name suffixes only', () => {
+    expect(parsePushHostSuffixes(undefined)).toEqual([]);
+    expect(parsePushHostSuffixes(' ')).toEqual([]);
+    expect(parsePushHostSuffixes('push.example.com, other.example.org')).toEqual([
+      'push.example.com',
+      'other.example.org',
+    ]);
+    for (const bad of [
+      '*.example.com',
+      'https://push.example.com',
+      'push.example.com/path',
+      'push.example.com:443',
+      'PUSH.example.com',
+      'com',
+      '10.0.0.1',
+      'push..example.com',
+      'push.example.com,',
+    ])
+      expect(() => parsePushHostSuffixes(bad), bad).toThrow(/PUSH_ALLOWED_HOST_SUFFIXES/);
   });
 
   it('rejects malformed requests and wrong protocol versions', () => {

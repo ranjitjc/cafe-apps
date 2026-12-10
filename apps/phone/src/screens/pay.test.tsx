@@ -232,7 +232,34 @@ describe('P5 Check and pay', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Order 42' })).toBeInTheDocument();
   });
 
-  it('E2: reopening with an unfinished checkout lands on Checking payment and asks with the same key; unknown → P3-7', async () => {
+  it('P5-14 paid just before a pause: the payment was taken, so it goes to P6 Received as normal (no refusal message)', async () => {
+    const h = await onPay();
+    await typeAndPay('Sam');
+    // Ordering pauses while the payment is being taken; the server had already created the order.
+    await h.send({
+      type: 'ordering_updated',
+      seq: 9,
+      serverTime: new Date(Date.now()).toISOString(),
+      ordering: openOrdering(new Date(T0), true),
+    });
+    const o = order42();
+    await answer(h, {
+      kind: 'created',
+      access: { orderId: o.id, token: 'tok-1234567890abcdef' },
+      order: view(o),
+    });
+    await h.tick(50);
+    await flushAnnouncements();
+    expect(screen.getByRole('heading', { level: 1, name: 'Order 42' })).toBeInTheDocument();
+    expect(h.page.getByText('Received')).toBeInTheDocument();
+    expect(h.page.queryByText(phoneCopy['ordering.paused'])).toBeNull();
+    expect(h.page.queryByText(phoneCopy['refusal.r2_paused'])).toBeNull();
+    expect(JSON.parse(localStorage.getItem('kirks.phone.orders.v1')!)).toEqual([
+      expect.objectContaining({ orderId: o.id, orderNumber: 42 }),
+    ]);
+  });
+
+  it('E2: reopening with an unfinished checkout lands on Checking payment (P5-6) and asks with the same key; P5-15 unknown (the request never arrived) → P3-7', async () => {
     seedBasket([LATTE_OAT]);
     localStorage.setItem(
       PENDING,
@@ -279,7 +306,7 @@ describe('P5 Check and pay', () => {
     expect(h.page.getByText(phoneCopy['checkout.failed'])).toBeInTheDocument();
   });
 
-  it('R1 closed → P3-8 with the message focused (announced by focus, not the live region)', async () => {
+  it('P5-13 R1 closed → P3-8 with the message focused (announced by focus, not the live region)', async () => {
     const h = await onPay();
     const rec = recordAnnouncements();
     await typeAndPay();
@@ -297,7 +324,7 @@ describe('P5 Check and pay', () => {
     expect(rec.texts().join(' ')).not.toContain("You haven't been charged");
   });
 
-  it('R2 paused → P3-9: "Choose pickup time" still works', async () => {
+  it('P5-13 R2 paused → P3-9: "Choose pickup time" still works', async () => {
     const h = await onPay();
     await typeAndPay();
     await answer(h, { kind: 'refused', refusal: { code: 'R2' } });
@@ -308,7 +335,7 @@ describe('P5 Check and pay', () => {
     );
   });
 
-  it('R3 → P3-10: every affected line marked Unavailable, "Choose pickup time" blocked until changed', async () => {
+  it('P5-13 R3 → P3-10: every affected line marked Unavailable, "Choose pickup time" blocked until changed', async () => {
     const h = await onPay();
     await typeAndPay();
     await answer(h, {
@@ -327,7 +354,7 @@ describe('P5 Check and pay', () => {
     );
   });
 
-  it('R4 → P4-6: back on pickup time with the time cleared and the message focused; the next pay uses a new key', async () => {
+  it('P5-13 R4 → P4-6: back on pickup time with the time cleared and the message focused; the next pay uses a new key', async () => {
     seedPickup({ kind: 'later', time: at('11:00') });
     const h = await onPay();
     await typeAndPay();
@@ -351,7 +378,7 @@ describe('P5 Check and pay', () => {
     expect(h.last('checkout').pickup).toEqual({ kind: 'scheduled', time: at('11:15') });
   });
 
-  it('invalid → P3-11: the lines the menu check fails are marked; a gone menu item offers only "Remove"; pickup blocked; focus on the message; new key next time', async () => {
+  it('P5-13 invalid → P3-11: the lines the menu check fails are marked; a gone menu item offers only "Remove"; pickup blocked; focus on the message; new key next time', async () => {
     seedBasket([
       { ...LATTE_OAT, optionIds: ['regular', 'oat', 'vanilla'] },
       { menuItemId: 'banana_bread', optionIds: [], quantity: 1 },
@@ -419,7 +446,7 @@ describe('P5 Check and pay', () => {
     expect(h.last('checkout').checkoutKey).not.toBe(first);
   });
 
-  it('invalid with nothing the phone can mark → P3-11a: the general message, nothing marked, "Choose pickup time" works; also from Checking payment', async () => {
+  it('P5-13 invalid with nothing the phone can mark → P3-11a: the general message, nothing marked, "Choose pickup time" works; also from Checking payment', async () => {
     const h = await onPay();
     await typeAndPay();
     const key = h.last('checkout').checkoutKey;

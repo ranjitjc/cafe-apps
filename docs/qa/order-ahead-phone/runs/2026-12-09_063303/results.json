@@ -1,0 +1,327 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead-phone/",
+      "--grep",
+      "saved cart"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063303/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063303/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063303/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063303",
+          "feature": "order-ahead-phone",
+          "runId": "2026-12-09_063303"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "order-ahead-phone/first-load-cart.spec.ts",
+      "file": "order-ahead-phone/first-load-cart.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phone first load, saved cart (app)",
+          "file": "order-ahead-phone/first-load-cart.spec.ts",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "/basket with the server unreachable and the phone clock a day ahead of the server: the saved cart is not reported as empty, and it shows once the server answers",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 22156,
+                      "error": {
+                        "message": "Error: while the server is unreachable the cart page does not say the cart is empty (flow F7)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/empty/i\u001b[39m\nReceived string:      \u001b[31m\"Back\u001b[39m\n\u001b[31mYour cart\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mYour cart is \u001b[7mempty\u001b[27m.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mAdd something from the menu to get started.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mBack to menu\"\u001b[39m",
+                        "stack": "Error: while the server is unreachable the cart page does not say the cart is empty (flow F7)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/empty/i\u001b[39m\nReceived string:      \u001b[31m\"Back\u001b[39m\n\u001b[31mYour cart\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mYour cart is \u001b[7mempty\u001b[27m.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mAdd something from the menu to get started.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mBack to menu\"\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts:33:119",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts",
+                          "column": 119,
+                          "line": 33
+                        },
+                        "snippet": " \u001b[90m 31 |\u001b[39m       \u001b[36mawait\u001b[39m second\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m3000\u001b[39m)\u001b[33m;\u001b[39m \u001b[90m// let the first connection attempts fail\u001b[39m\n \u001b[90m 32 |\u001b[39m       \u001b[36mconst\u001b[39m text \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m second\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mbody\u001b[33m.\u001b[39minnerText)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(text\u001b[33m,\u001b[39m \u001b[32m'while the server is unreachable the cart page does not say the cart is empty (flow F7)'\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/empty/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 34 |\u001b[39m       \u001b[36mawait\u001b[39m expect(second\u001b[33m.\u001b[39mgetByText(\u001b[35m/Latte/\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m,\u001b[39m \u001b[32m'the saved Latte is shown once the server answers'\u001b[39m)\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m45_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m       \u001b[36mawait\u001b[39m ctx\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m\n \u001b[90m 36 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts",
+                            "column": 119,
+                            "line": 33
+                          },
+                          "message": "Error: while the server is unreachable the cart page does not say the cart is empty (flow F7)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/empty/i\u001b[39m\nReceived string:      \u001b[31m\"Back\u001b[39m\n\u001b[31mYour cart\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mYour cart is \u001b[7mempty\u001b[27m.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mAdd something from the menu to get started.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mBack to menu\"\u001b[39m\n\n  31 |       await second.waitForTimeout(3000); // let the first connection attempts fail\n  32 |       const text = await second.evaluate(() => document.body.innerText);\n> 33 |       expect.soft(text, 'while the server is unreachable the cart page does not say the cart is empty (flow F7)').not.toMatch(/empty/i);\n     |                                                                                                                       ^\n  34 |       await expect(second.getByText(/Latte/).first(), 'the saved Latte is shown once the server answers').toBeVisible({ timeout: 45_000 });\n  35 |       await ctx.close();\n  36 |     });\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts:33:119"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:33:04.548Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIGFwcHMgc3RhcnQsIGF0dGVtcHQgMTogc2VydmVyIDI2NDEyLCBwaG9uZSAyMjQwMiwgdGFibGV0IDIwODYyLCBmb2xkZXIgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLXZoWUJiaiAtLS0KW3Bob25lIGJ1aWxkXSBleGl0IDAKG1szM21bcGx1Z2luIGJ1aWx0aW46dml0ZS1yZXBvcnRlcl0gG1szMzsxbQooISkgU29tZSBjaHVua3MgYXJlIGxhcmdlciB0aGFuIDUwMCBrQiBhZnRlciBtaW5pZmljYXRpb24uIENvbnNpZGVyOgotIFVzaW5nIGR5bmFtaWMgaW1wb3J0KCkgdG8gY29kZS1zcGxpdCB0aGUgYXBwbGljYXRpb24KLSBVc2UgYnVpbGQucm9sbGRvd25PcHRpb25zLm91dHB1dC5jb2RlU3BsaXR0aW5nIHRvIGltcHJvdmUgY2h1bmtpbmc6IGh0dHBzOi8vcm9sbGRvd24ucnMvcmVmZXJlbmNlL091dHB1dE9wdGlvbnMuY29kZVNwbGl0dGluZwotIEFkanVzdCBjaHVuayBzaXplIGxpbWl0IGZvciB0aGlzIHdhcm5pbmcgdmlhIGJ1aWxkLmNodW5rU2l6ZVdhcm5pbmdMaW1pdC4bWzBtG1szOW0KW3RhYmxldCBidWlsZF0gZXhpdCAwCltwaG9uZSBwcmV2aWV3XSAgIBtbMzJt4p6cG1szOW0gIBtbMW1Mb2NhbBtbMjJtOiAgIBtbMzZtaHR0cDovLzEyNy4wLjAuMTobWzFtMjI0MDIbWzIybS8bWzM5bQpbdGFibGV0IHByZXZpZXddICAgG1szMm3inpwbWzM5bSAgG1sxbUxvY2FsG1syMm06ICAgG1szNm1odHRwOi8vMTI3LjAuMC4xOhtbMW0yMDg2MhtbMjJtLxtbMzltCi0tLSBzZXJ2ZXIgc3RhcnQsIGF0dGVtcHQgMSAocG9ydCAyNjQxMikgLS0tCihub2RlOjUxNDQ3KSBFeHBlcmltZW50YWxXYXJuaW5nOiBTUUxpdGUgaXMgYW4gZXhwZXJpbWVudGFsIGZlYXR1cmUgYW5kIG1pZ2h0IGNoYW5nZSBhdCBhbnkgdGltZQooVXNlIGBub2RlIC0tdHJhY2Utd2FybmluZ3MgLi4uYCB0byBzaG93IHdoZXJlIHRoZSB3YXJuaW5nIHdhcyBjcmVhdGVkKQpbc2VydmVyXSBLaXJrJ3MgQ2FmZSBvcmRlciBzZXJ2ZXIsIHByb3RvY29sIHYxCltzZXJ2ZXJdIGRhdGFiYXNlIC92YXIvZm9sZGVycy9iOC94bjZ2ZmQ0OTJ0ZzNxZHE0Mnp5ZnZtcGgwMDAwZ24vVC9raXJrcy1xYS12aFlCYmovZGItdDAtZTNkY2ZiYTU5ZmIyYjU5MjFhMGUtZDlmNzU3NTYyODc4ZmQ0ZjFmNDQvb3JkZXJzLmRiIChzY2hlbWEgdjEsIDAgb3JkZXIocyksIG1lbnUgMTAgaXRlbXMpCltzZXJ2ZXJdIHB1c2g6IG9mZiAoc2V0IFZBUElEX1BVQkxJQ19LRVksIFZBUElEX1BSSVZBVEVfS0VZIGFuZCBWQVBJRF9TVUJKRUNUIHRvIHR1cm4gaXQgb24pCltzZXJ2ZXJdIGRldiB0b29sczogb24gKERFVl9UT09MUz0xKSwgc2VydmVyIGNsb2NrIDIwMjYtMTItMDlUMTE6MzM6MDcuMDQwWiwgb2Zmc2V0IDAgbXMKW3NlcnZlcl0gYnJvd3NlciBvcmlnaW5zOiBsb2NhbGhvc3QgYW5kIDEyNy4wLjAuMSBvbmx5IChBTExPV0VEX09SSUdJTlMgYWRkcyBtb3JlKQpbc2VydmVyXSBjYWZlIGhvdXJzIDA3OjMwLTE3OjAwIEFtZXJpY2EvTmV3X1lvcms7IG9yZGVyaW5nIGNsb3NlZCBub3cKW3NlcnZlcl0gbGlzdGVuaW5nIG9uIHdzOi8vMTI3LjAuMC4xOjI2NDEyL3dzIChoZWFsdGggaHR0cDovLzEyNy4wLjAuMToyNjQxMi9oZWFsdGgpCltzZXJ2ZXJdIHRhYmxldCBjb25uZWN0ZWQgKGNsaWVudCBxYS1kZXYtOCwgMCB3YXRjaGVkKQpbc2VydmVyXSBkZXY6IHNlcnZlciBjbG9jayBub3cgMjAyNi0xMi0wOVQxNTowMDowMC40MTVaIChvZmZzZXQgMTI0MTMwMDAgbXMpCltzZXJ2ZXJdIHRhYmxldCBkaXNjb25uZWN0ZWQKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgNTZlYTg5NmYsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgcWEtZGV2LWIsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gZGV2OiBkcm9wcGVkIDIgY29ubmVjdGlvbihzKSAoYWxsKSwgcmVmdXNpbmcgcmVjb25uZWN0cyBmb3IgMTUwMDAgbXMKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgNTZlYTg5NmYsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgNTZlYTg5NmYsIDAgd2F0Y2hlZCkK"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063303/artifacts/order-ahead-phone-first-lo-0ddb1-ows-once-the-server-answers-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063303/artifacts/order-ahead-phone-first-lo-0ddb1-ows-once-the-server-answers-chromium/test-failed-2.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063303/artifacts/order-ahead-phone-first-lo-0ddb1-ows-once-the-server-answers-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts",
+                        "column": 119,
+                        "line": 33
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e3dcfba59fb2b5921a0e-d9f757562878fd4f1f44",
+              "file": "order-ahead-phone/first-load-cart.spec.ts",
+              "line": 18,
+              "column": 5
+            },
+            {
+              "title": "/basket with the server unreachable and the phone clock a day behind the server: the saved cart is not reported as empty, and it shows once the server answers",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16861,
+                      "error": {
+                        "message": "Error: while the server is unreachable the cart page does not say the cart is empty (flow F7)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/empty/i\u001b[39m\nReceived string:      \u001b[31m\"Back\u001b[39m\n\u001b[31mYour cart\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mYour cart is \u001b[7mempty\u001b[27m.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mAdd something from the menu to get started.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mBack to menu\"\u001b[39m",
+                        "stack": "Error: while the server is unreachable the cart page does not say the cart is empty (flow F7)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/empty/i\u001b[39m\nReceived string:      \u001b[31m\"Back\u001b[39m\n\u001b[31mYour cart\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mYour cart is \u001b[7mempty\u001b[27m.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mAdd something from the menu to get started.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mBack to menu\"\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts:33:119",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts",
+                          "column": 119,
+                          "line": 33
+                        },
+                        "snippet": " \u001b[90m 31 |\u001b[39m       \u001b[36mawait\u001b[39m second\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m3000\u001b[39m)\u001b[33m;\u001b[39m \u001b[90m// let the first connection attempts fail\u001b[39m\n \u001b[90m 32 |\u001b[39m       \u001b[36mconst\u001b[39m text \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m second\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mbody\u001b[33m.\u001b[39minnerText)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(text\u001b[33m,\u001b[39m \u001b[32m'while the server is unreachable the cart page does not say the cart is empty (flow F7)'\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/empty/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 34 |\u001b[39m       \u001b[36mawait\u001b[39m expect(second\u001b[33m.\u001b[39mgetByText(\u001b[35m/Latte/\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m,\u001b[39m \u001b[32m'the saved Latte is shown once the server answers'\u001b[39m)\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m45_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m       \u001b[36mawait\u001b[39m ctx\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m\n \u001b[90m 36 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts",
+                            "column": 119,
+                            "line": 33
+                          },
+                          "message": "Error: while the server is unreachable the cart page does not say the cart is empty (flow F7)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/empty/i\u001b[39m\nReceived string:      \u001b[31m\"Back\u001b[39m\n\u001b[31mYour cart\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mYour cart is \u001b[7mempty\u001b[27m.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mAdd something from the menu to get started.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mBack to menu\"\u001b[39m\n\n  31 |       await second.waitForTimeout(3000); // let the first connection attempts fail\n  32 |       const text = await second.evaluate(() => document.body.innerText);\n> 33 |       expect.soft(text, 'while the server is unreachable the cart page does not say the cart is empty (flow F7)').not.toMatch(/empty/i);\n     |                                                                                                                       ^\n  34 |       await expect(second.getByText(/Latte/).first(), 'the saved Latte is shown once the server answers').toBeVisible({ timeout: 45_000 });\n  35 |       await ctx.close();\n  36 |     });\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts:33:119"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:33:29.302Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIGFwcHMgc3RhcnQsIGF0dGVtcHQgMTogc2VydmVyIDIxMTUzLCBwaG9uZSAyMzg1NSwgdGFibGV0IDIwNTgzLCBmb2xkZXIgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLWhFVDBZTyAtLS0KW3Bob25lIGJ1aWxkXSBleGl0IDAKG1szM21bcGx1Z2luIGJ1aWx0aW46dml0ZS1yZXBvcnRlcl0gG1szMzsxbQooISkgU29tZSBjaHVua3MgYXJlIGxhcmdlciB0aGFuIDUwMCBrQiBhZnRlciBtaW5pZmljYXRpb24uIENvbnNpZGVyOgotIFVzaW5nIGR5bmFtaWMgaW1wb3J0KCkgdG8gY29kZS1zcGxpdCB0aGUgYXBwbGljYXRpb24KLSBVc2UgYnVpbGQucm9sbGRvd25PcHRpb25zLm91dHB1dC5jb2RlU3BsaXR0aW5nIHRvIGltcHJvdmUgY2h1bmtpbmc6IGh0dHBzOi8vcm9sbGRvd24ucnMvcmVmZXJlbmNlL091dHB1dE9wdGlvbnMuY29kZVNwbGl0dGluZwotIEFkanVzdCBjaHVuayBzaXplIGxpbWl0IGZvciB0aGlzIHdhcm5pbmcgdmlhIGJ1aWxkLmNodW5rU2l6ZVdhcm5pbmdMaW1pdC4bWzBtG1szOW0KW3RhYmxldCBidWlsZF0gZXhpdCAwCltwaG9uZSBwcmV2aWV3XSAgIBtbMzJt4p6cG1szOW0gIBtbMW1Mb2NhbBtbMjJtOiAgIBtbMzZtaHR0cDovLzEyNy4wLjAuMTobWzFtMjM4NTUbWzIybS8bWzM5bQpbdGFibGV0IHByZXZpZXddICAgG1szMm3inpwbWzM5bSAgG1sxbUxvY2FsG1syMm06ICAgG1szNm1odHRwOi8vMTI3LjAuMC4xOhtbMW0yMDU4MxtbMjJtLxtbMzltCi0tLSBzZXJ2ZXIgc3RhcnQsIGF0dGVtcHQgMSAocG9ydCAyMTE1MykgLS0tCihub2RlOjUxNjE5KSBFeHBlcmltZW50YWxXYXJuaW5nOiBTUUxpdGUgaXMgYW4gZXhwZXJpbWVudGFsIGZlYXR1cmUgYW5kIG1pZ2h0IGNoYW5nZSBhdCBhbnkgdGltZQooVXNlIGBub2RlIC0tdHJhY2Utd2FybmluZ3MgLi4uYCB0byBzaG93IHdoZXJlIHRoZSB3YXJuaW5nIHdhcyBjcmVhdGVkKQpbc2VydmVyXSBLaXJrJ3MgQ2FmZSBvcmRlciBzZXJ2ZXIsIHByb3RvY29sIHYxCltzZXJ2ZXJdIGRhdGFiYXNlIC92YXIvZm9sZGVycy9iOC94bjZ2ZmQ0OTJ0ZzNxZHE0Mnp5ZnZtcGgwMDAwZ24vVC9raXJrcy1xYS1oRVQwWU8vZGItdDEtZTNkY2ZiYTU5ZmIyYjU5MjFhMGUtMThmODVmYzNkYzM5NGFjMTUxOTcvb3JkZXJzLmRiIChzY2hlbWEgdjEsIDAgb3JkZXIocyksIG1lbnUgMTAgaXRlbXMpCltzZXJ2ZXJdIHB1c2g6IG9mZiAoc2V0IFZBUElEX1BVQkxJQ19LRVksIFZBUElEX1BSSVZBVEVfS0VZIGFuZCBWQVBJRF9TVUJKRUNUIHRvIHR1cm4gaXQgb24pCltzZXJ2ZXJdIGRldiB0b29sczogb24gKERFVl9UT09MUz0xKSwgc2VydmVyIGNsb2NrIDIwMjYtMTItMDlUMTE6MzM6MzEuNDk2Wiwgb2Zmc2V0IDAgbXMKW3NlcnZlcl0gYnJvd3NlciBvcmlnaW5zOiBsb2NhbGhvc3QgYW5kIDEyNy4wLjAuMSBvbmx5IChBTExPV0VEX09SSUdJTlMgYWRkcyBtb3JlKQpbc2VydmVyXSBjYWZlIGhvdXJzIDA3OjMwLTE3OjAwIEFtZXJpY2EvTmV3X1lvcms7IG9yZGVyaW5nIGNsb3NlZCBub3cKW3NlcnZlcl0gbGlzdGVuaW5nIG9uIHdzOi8vMTI3LjAuMC4xOjIxMTUzL3dzIChoZWFsdGggaHR0cDovLzEyNy4wLjAuMToyMTE1My9oZWFsdGgpCltzZXJ2ZXJdIHRhYmxldCBjb25uZWN0ZWQgKGNsaWVudCBxYS1kZXYtOCwgMCB3YXRjaGVkKQpbc2VydmVyXSBkZXY6IHNlcnZlciBjbG9jayBub3cgMjAyNi0xMi0wOVQxNTowMDowMC44MDFaIChvZmZzZXQgMTIzODkwMDAgbXMpCltzZXJ2ZXJdIHRhYmxldCBkaXNjb25uZWN0ZWQKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgODk1MTU5YmMsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgcWEtZGV2LTcsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gZGV2OiBkcm9wcGVkIDIgY29ubmVjdGlvbihzKSAoYWxsKSwgcmVmdXNpbmcgcmVjb25uZWN0cyBmb3IgMTUwMDAgbXMKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgODk1MTU5YmMsIDAgd2F0Y2hlZCkK"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063303/artifacts/order-ahead-phone-first-lo-5387a-ows-once-the-server-answers-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063303/artifacts/order-ahead-phone-first-lo-5387a-ows-once-the-server-answers-chromium/test-failed-2.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063303/artifacts/order-ahead-phone-first-lo-5387a-ows-once-the-server-answers-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts",
+                        "column": 119,
+                        "line": 33
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e3dcfba59fb2b5921a0e-18f85fc3dc394ac15197",
+              "file": "order-ahead-phone/first-load-cart.spec.ts",
+              "line": 18,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T11:33:04.048Z",
+    "duration": 43975.549999999996,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

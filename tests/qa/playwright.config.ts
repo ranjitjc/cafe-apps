@@ -9,11 +9,19 @@ const feature = process.env.QA_FEATURE ?? 'adhoc';
 const runId = process.env.QA_RUN_ID ?? 'local';
 const runDir = join(repoRoot, 'docs', 'qa', feature, 'runs', runId);
 
+// Features whose checks can use the real stack (lib/stack.ts). Each test restarts the server on
+// the port the apps were built for, so they run one at a time.
+const stackFeatures = ['order-ahead-phone', 'order-ahead-tablet', 'order-ahead'];
+const usesStack = stackFeatures.includes(feature);
+
 export default defineConfig({
   testDir: __dirname,
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
+  ...(usesStack ? { workers: 1 } : {}),
   testMatch: '**/*.spec.ts',
   testIgnore: ['node_modules/**'],
-  fullyParallel: true,
+  fullyParallel: !usesStack,
   retries: 0,
   forbidOnly: true,
   // Screenshots of failures, kept next to the summary for the record.

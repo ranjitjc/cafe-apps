@@ -1,0 +1,1853 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead-phone/"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063354/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063354/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063354/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063354",
+          "feature": "order-ahead-phone",
+          "runId": "2026-12-09_063354"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "order-ahead-phone/first-load-cart.spec.ts",
+      "file": "order-ahead-phone/first-load-cart.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phone first load, saved cart (app)",
+          "file": "order-ahead-phone/first-load-cart.spec.ts",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "/basket with the server unreachable and the phone clock a day ahead of the server: the saved cart is not reported as empty, and it shows once the server answers",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 18893,
+                      "error": {
+                        "message": "Error: while the server is unreachable the cart page does not say the cart is empty (flow F7)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/empty/i\u001b[39m\nReceived string:      \u001b[31m\"Back\u001b[39m\n\u001b[31mYour cart\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mYour cart is \u001b[7mempty\u001b[27m.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mAdd something from the menu to get started.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mBack to menu\"\u001b[39m",
+                        "stack": "Error: while the server is unreachable the cart page does not say the cart is empty (flow F7)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/empty/i\u001b[39m\nReceived string:      \u001b[31m\"Back\u001b[39m\n\u001b[31mYour cart\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mYour cart is \u001b[7mempty\u001b[27m.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mAdd something from the menu to get started.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mBack to menu\"\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts:33:119",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts",
+                          "column": 119,
+                          "line": 33
+                        },
+                        "snippet": " \u001b[90m 31 |\u001b[39m       \u001b[36mawait\u001b[39m second\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m3000\u001b[39m)\u001b[33m;\u001b[39m \u001b[90m// let the first connection attempts fail\u001b[39m\n \u001b[90m 32 |\u001b[39m       \u001b[36mconst\u001b[39m text \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m second\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mbody\u001b[33m.\u001b[39minnerText)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(text\u001b[33m,\u001b[39m \u001b[32m'while the server is unreachable the cart page does not say the cart is empty (flow F7)'\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/empty/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 34 |\u001b[39m       \u001b[36mawait\u001b[39m expect(second\u001b[33m.\u001b[39mgetByText(\u001b[35m/Latte/\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m,\u001b[39m \u001b[32m'the saved Latte is shown once the server answers'\u001b[39m)\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m45_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m       \u001b[36mawait\u001b[39m ctx\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m\n \u001b[90m 36 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts",
+                            "column": 119,
+                            "line": 33
+                          },
+                          "message": "Error: while the server is unreachable the cart page does not say the cart is empty (flow F7)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/empty/i\u001b[39m\nReceived string:      \u001b[31m\"Back\u001b[39m\n\u001b[31mYour cart\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mYour cart is \u001b[7mempty\u001b[27m.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mAdd something from the menu to get started.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mBack to menu\"\u001b[39m\n\n  31 |       await second.waitForTimeout(3000); // let the first connection attempts fail\n  32 |       const text = await second.evaluate(() => document.body.innerText);\n> 33 |       expect.soft(text, 'while the server is unreachable the cart page does not say the cart is empty (flow F7)').not.toMatch(/empty/i);\n     |                                                                                                                       ^\n  34 |       await expect(second.getByText(/Latte/).first(), 'the saved Latte is shown once the server answers').toBeVisible({ timeout: 45_000 });\n  35 |       await ctx.close();\n  36 |     });\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts:33:119"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:33:55.697Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIGFwcHMgc3RhcnQsIGF0dGVtcHQgMTogc2VydmVyIDI2NjgzLCBwaG9uZSAyNDUwNSwgdGFibGV0IDI5NTIzLCBmb2xkZXIgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLVZOTzUwUSAtLS0KW3Bob25lIGJ1aWxkXSBleGl0IDAKG1szM21bcGx1Z2luIGJ1aWx0aW46dml0ZS1yZXBvcnRlcl0gG1szMzsxbQooISkgU29tZSBjaHVua3MgYXJlIGxhcmdlciB0aGFuIDUwMCBrQiBhZnRlciBtaW5pZmljYXRpb24uIENvbnNpZGVyOgotIFVzaW5nIGR5bmFtaWMgaW1wb3J0KCkgdG8gY29kZS1zcGxpdCB0aGUgYXBwbGljYXRpb24KLSBVc2UgYnVpbGQucm9sbGRvd25PcHRpb25zLm91dHB1dC5jb2RlU3BsaXR0aW5nIHRvIGltcHJvdmUgY2h1bmtpbmc6IGh0dHBzOi8vcm9sbGRvd24ucnMvcmVmZXJlbmNlL091dHB1dE9wdGlvbnMuY29kZVNwbGl0dGluZwotIEFkanVzdCBjaHVuayBzaXplIGxpbWl0IGZvciB0aGlzIHdhcm5pbmcgdmlhIGJ1aWxkLmNodW5rU2l6ZVdhcm5pbmdMaW1pdC4bWzBtG1szOW0KW3RhYmxldCBidWlsZF0gZXhpdCAwCltwaG9uZSBwcmV2aWV3XSAgIBtbMzJt4p6cG1szOW0gIBtbMW1Mb2NhbBtbMjJtOiAgIBtbMzZtaHR0cDovLzEyNy4wLjAuMTobWzFtMjQ1MDUbWzIybS8bWzM5bQpbdGFibGV0IHByZXZpZXddICAgG1szMm3inpwbWzM5bSAgG1sxbUxvY2FsG1syMm06ICAgG1szNm1odHRwOi8vMTI3LjAuMC4xOhtbMW0yOTUyMxtbMjJtLxtbMzltCi0tLSBzZXJ2ZXIgc3RhcnQsIGF0dGVtcHQgMSAocG9ydCAyNjY4MykgLS0tCihub2RlOjUxNzc0KSBFeHBlcmltZW50YWxXYXJuaW5nOiBTUUxpdGUgaXMgYW4gZXhwZXJpbWVudGFsIGZlYXR1cmUgYW5kIG1pZ2h0IGNoYW5nZSBhdCBhbnkgdGltZQooVXNlIGBub2RlIC0tdHJhY2Utd2FybmluZ3MgLi4uYCB0byBzaG93IHdoZXJlIHRoZSB3YXJuaW5nIHdhcyBjcmVhdGVkKQpbc2VydmVyXSBLaXJrJ3MgQ2FmZSBvcmRlciBzZXJ2ZXIsIHByb3RvY29sIHYxCltzZXJ2ZXJdIGRhdGFiYXNlIC92YXIvZm9sZGVycy9iOC94bjZ2ZmQ0OTJ0ZzNxZHE0Mnp5ZnZtcGgwMDAwZ24vVC9raXJrcy1xYS1WTk81MFEvZGItdDAtZTNkY2ZiYTU5ZmIyYjU5MjFhMGUtZDlmNzU3NTYyODc4ZmQ0ZjFmNDQvb3JkZXJzLmRiIChzY2hlbWEgdjEsIDAgb3JkZXIocyksIG1lbnUgMTAgaXRlbXMpCltzZXJ2ZXJdIHB1c2g6IG9mZiAoc2V0IFZBUElEX1BVQkxJQ19LRVksIFZBUElEX1BSSVZBVEVfS0VZIGFuZCBWQVBJRF9TVUJKRUNUIHRvIHR1cm4gaXQgb24pCltzZXJ2ZXJdIGRldiB0b29sczogb24gKERFVl9UT09MUz0xKSwgc2VydmVyIGNsb2NrIDIwMjYtMTItMDlUMTE6MzM6NTcuOTk1Wiwgb2Zmc2V0IDAgbXMKW3NlcnZlcl0gYnJvd3NlciBvcmlnaW5zOiBsb2NhbGhvc3QgYW5kIDEyNy4wLjAuMSBvbmx5IChBTExPV0VEX09SSUdJTlMgYWRkcyBtb3JlKQpbc2VydmVyXSBjYWZlIGhvdXJzIDA3OjMwLTE3OjAwIEFtZXJpY2EvTmV3X1lvcms7IG9yZGVyaW5nIGNsb3NlZCBub3cKW3NlcnZlcl0gbGlzdGVuaW5nIG9uIHdzOi8vMTI3LjAuMC4xOjI2NjgzL3dzIChoZWFsdGggaHR0cDovLzEyNy4wLjAuMToyNjY4My9oZWFsdGgpCltzZXJ2ZXJdIHRhYmxldCBjb25uZWN0ZWQgKGNsaWVudCBxYS1kZXYtNywgMCB3YXRjaGVkKQpbc2VydmVyXSBkZXY6IHNlcnZlciBjbG9jayBub3cgMjAyNi0xMi0wOVQxNTowMDowMC4zMDRaIChvZmZzZXQgMTIzNjIwMDAgbXMpCltzZXJ2ZXJdIHRhYmxldCBkaXNjb25uZWN0ZWQKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgMzQ1YTQwMmUsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgcWEtZGV2LTUsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gZGV2OiBkcm9wcGVkIDIgY29ubmVjdGlvbihzKSAoYWxsKSwgcmVmdXNpbmcgcmVjb25uZWN0cyBmb3IgMTUwMDAgbXMKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgMzQ1YTQwMmUsIDAgd2F0Y2hlZCkK"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063354/artifacts/order-ahead-phone-first-lo-0ddb1-ows-once-the-server-answers-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063354/artifacts/order-ahead-phone-first-lo-0ddb1-ows-once-the-server-answers-chromium/test-failed-2.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063354/artifacts/order-ahead-phone-first-lo-0ddb1-ows-once-the-server-answers-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts",
+                        "column": 119,
+                        "line": 33
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e3dcfba59fb2b5921a0e-d9f757562878fd4f1f44",
+              "file": "order-ahead-phone/first-load-cart.spec.ts",
+              "line": 18,
+              "column": 5
+            },
+            {
+              "title": "/basket with the server unreachable and the phone clock a day behind the server: the saved cart is not reported as empty, and it shows once the server answers",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 18397,
+                      "error": {
+                        "message": "Error: while the server is unreachable the cart page does not say the cart is empty (flow F7)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/empty/i\u001b[39m\nReceived string:      \u001b[31m\"Back\u001b[39m\n\u001b[31mYour cart\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mYour cart is \u001b[7mempty\u001b[27m.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mAdd something from the menu to get started.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mBack to menu\"\u001b[39m",
+                        "stack": "Error: while the server is unreachable the cart page does not say the cart is empty (flow F7)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/empty/i\u001b[39m\nReceived string:      \u001b[31m\"Back\u001b[39m\n\u001b[31mYour cart\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mYour cart is \u001b[7mempty\u001b[27m.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mAdd something from the menu to get started.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mBack to menu\"\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts:33:119",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts",
+                          "column": 119,
+                          "line": 33
+                        },
+                        "snippet": " \u001b[90m 31 |\u001b[39m       \u001b[36mawait\u001b[39m second\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m3000\u001b[39m)\u001b[33m;\u001b[39m \u001b[90m// let the first connection attempts fail\u001b[39m\n \u001b[90m 32 |\u001b[39m       \u001b[36mconst\u001b[39m text \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m second\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mbody\u001b[33m.\u001b[39minnerText)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 33 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(text\u001b[33m,\u001b[39m \u001b[32m'while the server is unreachable the cart page does not say the cart is empty (flow F7)'\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/empty/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 34 |\u001b[39m       \u001b[36mawait\u001b[39m expect(second\u001b[33m.\u001b[39mgetByText(\u001b[35m/Latte/\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m,\u001b[39m \u001b[32m'the saved Latte is shown once the server answers'\u001b[39m)\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m45_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m       \u001b[36mawait\u001b[39m ctx\u001b[33m.\u001b[39mclose()\u001b[33m;\u001b[39m\n \u001b[90m 36 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts",
+                            "column": 119,
+                            "line": 33
+                          },
+                          "message": "Error: while the server is unreachable the cart page does not say the cart is empty (flow F7)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/empty/i\u001b[39m\nReceived string:      \u001b[31m\"Back\u001b[39m\n\u001b[31mYour cart\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mYour cart is \u001b[7mempty\u001b[27m.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mAdd something from the menu to get started.\u001b[39m\n\u001b[31m\u001b[39m\n\u001b[31mBack to menu\"\u001b[39m\n\n  31 |       await second.waitForTimeout(3000); // let the first connection attempts fail\n  32 |       const text = await second.evaluate(() => document.body.innerText);\n> 33 |       expect.soft(text, 'while the server is unreachable the cart page does not say the cart is empty (flow F7)').not.toMatch(/empty/i);\n     |                                                                                                                       ^\n  34 |       await expect(second.getByText(/Latte/).first(), 'the saved Latte is shown once the server answers').toBeVisible({ timeout: 45_000 });\n  35 |       await ctx.close();\n  36 |     });\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts:33:119"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:34:17.046Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIGFwcHMgc3RhcnQsIGF0dGVtcHQgMTogc2VydmVyIDI5ODE2LCBwaG9uZSAyNDg4OSwgdGFibGV0IDI5NDg4LCBmb2xkZXIgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLWRxNVhYdSAtLS0KW3Bob25lIGJ1aWxkXSBleGl0IDAKG1szM21bcGx1Z2luIGJ1aWx0aW46dml0ZS1yZXBvcnRlcl0gG1szMzsxbQooISkgU29tZSBjaHVua3MgYXJlIGxhcmdlciB0aGFuIDUwMCBrQiBhZnRlciBtaW5pZmljYXRpb24uIENvbnNpZGVyOgotIFVzaW5nIGR5bmFtaWMgaW1wb3J0KCkgdG8gY29kZS1zcGxpdCB0aGUgYXBwbGljYXRpb24KLSBVc2UgYnVpbGQucm9sbGRvd25PcHRpb25zLm91dHB1dC5jb2RlU3BsaXR0aW5nIHRvIGltcHJvdmUgY2h1bmtpbmc6IGh0dHBzOi8vcm9sbGRvd24ucnMvcmVmZXJlbmNlL091dHB1dE9wdGlvbnMuY29kZVNwbGl0dGluZwotIEFkanVzdCBjaHVuayBzaXplIGxpbWl0IGZvciB0aGlzIHdhcm5pbmcgdmlhIGJ1aWxkLmNodW5rU2l6ZVdhcm5pbmdMaW1pdC4bWzBtG1szOW0KW3RhYmxldCBidWlsZF0gZXhpdCAwCltwaG9uZSBwcmV2aWV3XSAgIBtbMzJt4p6cG1szOW0gIBtbMW1Mb2NhbBtbMjJtOiAgIBtbMzZtaHR0cDovLzEyNy4wLjAuMTobWzFtMjQ4ODkbWzIybS8bWzM5bQpbdGFibGV0IHByZXZpZXddICAgG1szMm3inpwbWzM5bSAgG1sxbUxvY2FsG1syMm06ICAgG1szNm1odHRwOi8vMTI3LjAuMC4xOhtbMW0yOTQ4OBtbMjJtLxtbMzltCi0tLSBzZXJ2ZXIgc3RhcnQsIGF0dGVtcHQgMSAocG9ydCAyOTgxNikgLS0tCihub2RlOjUxODM2KSBFeHBlcmltZW50YWxXYXJuaW5nOiBTUUxpdGUgaXMgYW4gZXhwZXJpbWVudGFsIGZlYXR1cmUgYW5kIG1pZ2h0IGNoYW5nZSBhdCBhbnkgdGltZQooVXNlIGBub2RlIC0tdHJhY2Utd2FybmluZ3MgLi4uYCB0byBzaG93IHdoZXJlIHRoZSB3YXJuaW5nIHdhcyBjcmVhdGVkKQpbc2VydmVyXSBLaXJrJ3MgQ2FmZSBvcmRlciBzZXJ2ZXIsIHByb3RvY29sIHYxCltzZXJ2ZXJdIGRhdGFiYXNlIC92YXIvZm9sZGVycy9iOC94bjZ2ZmQ0OTJ0ZzNxZHE0Mnp5ZnZtcGgwMDAwZ24vVC9raXJrcy1xYS1kcTVYWHUvZGItdDEtZTNkY2ZiYTU5ZmIyYjU5MjFhMGUtMThmODVmYzNkYzM5NGFjMTUxOTcvb3JkZXJzLmRiIChzY2hlbWEgdjEsIDAgb3JkZXIocyksIG1lbnUgMTAgaXRlbXMpCltzZXJ2ZXJdIHB1c2g6IG9mZiAoc2V0IFZBUElEX1BVQkxJQ19LRVksIFZBUElEX1BSSVZBVEVfS0VZIGFuZCBWQVBJRF9TVUJKRUNUIHRvIHR1cm4gaXQgb24pCltzZXJ2ZXJdIGRldiB0b29sczogb24gKERFVl9UT09MUz0xKSwgc2VydmVyIGNsb2NrIDIwMjYtMTItMDlUMTE6MzQ6MTkuMTY4Wiwgb2Zmc2V0IDAgbXMKW3NlcnZlcl0gYnJvd3NlciBvcmlnaW5zOiBsb2NhbGhvc3QgYW5kIDEyNy4wLjAuMSBvbmx5IChBTExPV0VEX09SSUdJTlMgYWRkcyBtb3JlKQpbc2VydmVyXSBjYWZlIGhvdXJzIDA3OjMwLTE3OjAwIEFtZXJpY2EvTmV3X1lvcms7IG9yZGVyaW5nIGNsb3NlZCBub3cKW3NlcnZlcl0gbGlzdGVuaW5nIG9uIHdzOi8vMTI3LjAuMC4xOjI5ODE2L3dzIChoZWFsdGggaHR0cDovLzEyNy4wLjAuMToyOTgxNi9oZWFsdGgpCltzZXJ2ZXJdIHRhYmxldCBjb25uZWN0ZWQgKGNsaWVudCBxYS1kZXYtNywgMCB3YXRjaGVkKQpbc2VydmVyXSBkZXY6IHNlcnZlciBjbG9jayBub3cgMjAyNi0xMi0wOVQxNTowMDowMC40ODVaIChvZmZzZXQgMTIzNDEwMDAgbXMpCltzZXJ2ZXJdIHRhYmxldCBkaXNjb25uZWN0ZWQKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgYTEyN2ViZTksIDAgd2F0Y2hlZCkKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgcWEtZGV2LTgsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gZGV2OiBkcm9wcGVkIDIgY29ubmVjdGlvbihzKSAoYWxsKSwgcmVmdXNpbmcgcmVjb25uZWN0cyBmb3IgMTUwMDAgbXMKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgYTEyN2ViZTksIDAgd2F0Y2hlZCkKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgYTEyN2ViZTksIDAgd2F0Y2hlZCkK"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063354/artifacts/order-ahead-phone-first-lo-5387a-ows-once-the-server-answers-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063354/artifacts/order-ahead-phone-first-lo-5387a-ows-once-the-server-answers-chromium/test-failed-2.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063354/artifacts/order-ahead-phone-first-lo-5387a-ows-once-the-server-answers-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/first-load-cart.spec.ts",
+                        "column": 119,
+                        "line": 33
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e3dcfba59fb2b5921a0e-18f85fc3dc394ac15197",
+              "file": "order-ahead-phone/first-load-cart.spec.ts",
+              "line": 18,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead-phone/large-text.spec.ts",
+      "file": "order-ahead-phone/large-text.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phone rows at 200% text (app), 390 wide",
+          "file": "order-ahead-phone/large-text.spec.ts",
+          "line": 51,
+          "column": 8,
+          "specs": [
+            {
+              "title": "P2 option rows wrap inside the column (issue 11), the radio dot still shows, and every control and price stays on screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1200,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:34:37.623Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-8d4171cb0db1deffc964",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 52,
+              "column": 5
+            },
+            {
+              "title": "P2: tabbing to each option row keeps at least part of the row, and the focused input, below the sticky header (WCAG 2.4.11 AA: not entirely hidden)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "focus under the sticky header",
+                      "description": "INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 180px, 0px under the sticky header, 180px visible | INPUT \"Vanilla syrup+$0.50\": row 228px, 0px under the sticky header, 228px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 180px, 0px under the sticky header, 180px visible | INPUT \"Vanilla syrup+$0.50\": row 228px, 0px under the sticky header, 228px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 180px, 0px under the sticky header, 180px visible | INPUT \"Vanilla syrup+$0.50\": row 228px, 0px under the sticky header, 228px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1177,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:34:40.626Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "focus under the sticky header",
+                          "description": "INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 180px, 0px under the sticky header, 180px visible | INPUT \"Vanilla syrup+$0.50\": row 228px, 0px under the sticky header, 228px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 180px, 0px under the sticky header, 180px visible | INPUT \"Vanilla syrup+$0.50\": row 228px, 0px under the sticky header, 228px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 180px, 0px under the sticky header, 180px visible | INPUT \"Vanilla syrup+$0.50\": row 228px, 0px under the sticky header, 228px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-3abdc67b73a1dfaae890",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 75,
+              "column": 5
+            },
+            {
+              "title": "P3 cart: with three lines, rows wrap inside the column and the price, edit and remove controls stay on screen (issue 11 follow-up, components.md section 6)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1487,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:34:41.808Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-b7c29d1e7a8bda2b2393",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 109,
+              "column": 5
+            },
+            {
+              "title": "P6-N9 banner: the Close button stays on screen and does not push the page sideways (issue 10)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "banner message width",
+                      "description": "194 px at 390 wide; Close top 1594 px, message bottom 1570 px"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1750,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:34:43.300Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "banner message width",
+                          "description": "194 px at 390 wide; Close top 1594 px, message bottom 1570 px"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "banner at 200% text",
+                          "contentType": "image/png",
+                          "body": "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"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-10bf438bd10006f500fe",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 130,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone rows at 200% text (app), 320 wide",
+          "file": "order-ahead-phone/large-text.spec.ts",
+          "line": 51,
+          "column": 8,
+          "specs": [
+            {
+              "title": "P2 option rows wrap inside the column (issue 11), the radio dot still shows, and every control and price stays on screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1010,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:34:45.055Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-b44d846995b1fcc9431c",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 52,
+              "column": 5
+            },
+            {
+              "title": "P2: tabbing to each option row keeps at least part of the row, and the focused input, below the sticky header (WCAG 2.4.11 AA: not entirely hidden)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "focus under the sticky header",
+                      "description": "INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 468px, 44px under the sticky header, 424px visible | INPUT \"Vanilla syrup+$0.50\": row 564px, 80px under the sticky header, 472px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 468px, 44px under the sticky header, 424px visible | INPUT \"Vanilla syrup+$0.50\": row 564px, 80px under the sticky header, 472px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 468px, 44px under the sticky header, 424px visible | INPUT \"Vanilla syrup+$0.50\": row 564px, 80px under the sticky header, 472px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1156,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:34:46.072Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "focus under the sticky header",
+                          "description": "INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 468px, 44px under the sticky header, 424px visible | INPUT \"Vanilla syrup+$0.50\": row 564px, 80px under the sticky header, 472px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 468px, 44px under the sticky header, 424px visible | INPUT \"Vanilla syrup+$0.50\": row 564px, 80px under the sticky header, 472px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible | INPUT \"Regular\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Whole milk\": row 84px, 0px under the sticky header, 84px visible | INPUT \"Extra shot+$0.60\": row 468px, 44px under the sticky header, 424px visible | INPUT \"Vanilla syrup+$0.50\": row 564px, 80px under the sticky header, 472px visible | BUTTON \"Decrease quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Increase quantity\": row 44px, 0px under the sticky header, 44px visible | BUTTON \"Add to cart\": row 48px, 0px under the sticky header, 48px visible"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-2b8bdfc5ccc1505f7013",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 75,
+              "column": 5
+            },
+            {
+              "title": "P3 cart: with three lines, rows wrap inside the column and the price, edit and remove controls stay on screen (issue 11 follow-up, components.md section 6)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1486,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:34:47.234Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-bf870265078fe95cd95c",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 109,
+              "column": 5
+            },
+            {
+              "title": "P6-N9 banner: the Close button stays on screen and does not push the page sideways (issue 10)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "banner message width",
+                      "description": "124 px at 320 wide; Close top 2141 px, message bottom 2117 px"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1666,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:34:48.726Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "banner message width",
+                          "description": "124 px at 320 wide; Close top 2141 px, message bottom 2117 px"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "banner at 200% text",
+                          "contentType": "image/png",
+                          "body": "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"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-9bf923ee0376c7345b10",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 130,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone first load (app)",
+          "file": "order-ahead-phone/large-text.spec.ts",
+          "line": 184,
+          "column": 8,
+          "specs": [
+            {
+              "title": "order page, server unreachable, phone clock a day ahead of the server: \"Can't load your order right now. We'll keep trying.\", never \"not found\"; it recovers on its own",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 25443,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:34:50.398Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-3f11e3b8c3f173e738ab",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 185,
+              "column": 5
+            },
+            {
+              "title": "order page, server unreachable, phone clock a day behind the server: \"Can't load your order right now. We'll keep trying.\", never \"not found\"; it recovers on its own",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20230,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:35:15.847Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-bfd4697d17a2fb205d91",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 185,
+              "column": 5
+            },
+            {
+              "title": "order page, server unreachable, phone clock two days ahead of the server: \"Can't load your order right now. We'll keep trying.\", never \"not found\"; it recovers on its own",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17717,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:35:36.082Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-9f644d0962a924b3465d",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 185,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone first load (app), order not on this phone",
+          "file": "order-ahead-phone/large-text.spec.ts",
+          "line": 203,
+          "column": 6,
+          "specs": [
+            {
+              "title": "P6-0c: an order id this phone never saved says \"We can't find this order\" once the server has answered",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 974,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:35:53.805Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2dfbb485229fe8e4fa05-3aea52e8a96239bf8c39",
+              "file": "order-ahead-phone/large-text.spec.ts",
+              "line": 204,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead-phone/screens.spec.ts",
+      "file": "order-ahead-phone/screens.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phone screens (app), 390x844",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 40,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "target-size covered only at the first scroll position",
+                      "description": "P1 menu: a[href$=\"toastie\"]: first scan {\"messageKey\":\"partiallyObscured\",\"minSize\":24,\"width\":356,\"height\":18} related [.inline-flex]; after scrolling it to the middle: fine"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6626,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:35:54.789Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "target-size covered only at the first scroll position",
+                          "description": "P1 menu: a[href$=\"toastie\"]: first scan {\"messageKey\":\"partiallyObscured\",\"minSize\":24,\"width\":356,\"height\":18} related [.inline-flex]; after scrolling it to the middle: fine"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-b225e58f90e854c1937a",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 41,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone screens (app), 320 wide",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 40,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6743,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:36:01.420Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-3a3653ae419a347fcd4c",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 41,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone screens (app), 390x844 with text at 200%",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 40,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6576,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:36:08.168Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-ae2b6a43cb698b29cc9b",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 41,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone screens (app), 320 wide with text at 200%",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 40,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6403,
+                      "error": {
+                        "message": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"input#extras-_r_2_-extra_shot.sr-only \\\"Extra shot+$0.60\\\" is covered by header.mx-auto.flex.w-full when focused\",\u001b[39m\n\u001b[31m+   \"input#extras-_r_2_-vanilla.sr-only \\\"Vanilla syrup+$0.50\\\" is covered by header.mx-auto.flex.w-full when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"input#extras-_r_2_-extra_shot.sr-only \\\"Extra shot+$0.60\\\" is covered by header.mx-auto.flex.w-full when focused\",\u001b[39m\n\u001b[31m+   \"input#extras-_r_2_-vanilla.sr-only \\\"Vanilla syrup+$0.50\\\" is covered by header.mx-auto.flex.w-full when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at expectFocusNotObscured (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:116:84)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:68:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:82:7",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                          "column": 84,
+                          "line": 116
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39morder-ahead-phone/helpers.ts:116\n\n \u001b[90m 114 |\u001b[39m     \u001b[36mif\u001b[39m (r\u001b[33m.\u001b[39mcovered) covered\u001b[33m.\u001b[39mpush(\u001b[32m`${r.label} is covered by ${r.by} when focused`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 115 |\u001b[39m   }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 116 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(covered\u001b[33m,\u001b[39m \u001b[32m'focus hidden behind a sticky or fixed part (WCAG 2.4.11)'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 117 |\u001b[39m }\n \u001b[90m 118 |\u001b[39m\n \u001b[90m 119 |\u001b[39m \u001b[90m/**\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 84,
+                            "line": 116
+                          },
+                          "message": "Error: focus hidden behind a sticky or fixed part (WCAG 2.4.11)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"input#extras-_r_2_-extra_shot.sr-only \\\"Extra shot+$0.60\\\" is covered by header.mx-auto.flex.w-full when focused\",\u001b[39m\n\u001b[31m+   \"input#extras-_r_2_-vanilla.sr-only \\\"Vanilla syrup+$0.50\\\" is covered by header.mx-auto.flex.w-full when focused\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at order-ahead-phone/helpers.ts:116\n\n  114 |     if (r.covered) covered.push(`${r.label} is covered by ${r.by} when focused`);\n  115 |   }\n> 116 |   expect.soft(covered, 'focus hidden behind a sticky or fixed part (WCAG 2.4.11)').toEqual([]);\n      |                                                                                    ^\n  117 | }\n  118 |\n  119 | /**\n    at expectFocusNotObscured (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:116:84)\n    at checkScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:68:9)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/screens.spec.ts:82:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:36:14.750Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIGFwcHMgc3RhcnQsIGF0dGVtcHQgMTogc2VydmVyIDI1MzM1LCBwaG9uZSAyMzk3NSwgdGFibGV0IDI3NTU1LCBmb2xkZXIgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLWNVeHpMeSAtLS0KW3Bob25lIGJ1aWxkXSBleGl0IDAKG1szM21bcGx1Z2luIGJ1aWx0aW46dml0ZS1yZXBvcnRlcl0gG1szMzsxbQooISkgU29tZSBjaHVua3MgYXJlIGxhcmdlciB0aGFuIDUwMCBrQiBhZnRlciBtaW5pZmljYXRpb24uIENvbnNpZGVyOgotIFVzaW5nIGR5bmFtaWMgaW1wb3J0KCkgdG8gY29kZS1zcGxpdCB0aGUgYXBwbGljYXRpb24KLSBVc2UgYnVpbGQucm9sbGRvd25PcHRpb25zLm91dHB1dC5jb2RlU3BsaXR0aW5nIHRvIGltcHJvdmUgY2h1bmtpbmc6IGh0dHBzOi8vcm9sbGRvd24ucnMvcmVmZXJlbmNlL091dHB1dE9wdGlvbnMuY29kZVNwbGl0dGluZwotIEFkanVzdCBjaHVuayBzaXplIGxpbWl0IGZvciB0aGlzIHdhcm5pbmcgdmlhIGJ1aWxkLmNodW5rU2l6ZVdhcm5pbmdMaW1pdC4bWzBtG1szOW0KW3RhYmxldCBidWlsZF0gZXhpdCAwCltwaG9uZSBwcmV2aWV3XSAgIBtbMzJt4p6cG1szOW0gIBtbMW1Mb2NhbBtbMjJtOiAgIBtbMzZtaHR0cDovLzEyNy4wLjAuMTobWzFtMjM5NzUbWzIybS8bWzM5bQpbdGFibGV0IHByZXZpZXddICAgG1szMm3inpwbWzM5bSAgG1sxbUxvY2FsG1syMm06ICAgG1szNm1odHRwOi8vMTI3LjAuMC4xOhtbMW0yNzU1NRtbMjJtLxtbMzltCi0tLSBzZXJ2ZXIgc3RhcnQsIGF0dGVtcHQgMSAocG9ydCAyNTMzNSkgLS0tCihub2RlOjUyMzg2KSBFeHBlcmltZW50YWxXYXJuaW5nOiBTUUxpdGUgaXMgYW4gZXhwZXJpbWVudGFsIGZlYXR1cmUgYW5kIG1pZ2h0IGNoYW5nZSBhdCBhbnkgdGltZQooVXNlIGBub2RlIC0tdHJhY2Utd2FybmluZ3MgLi4uYCB0byBzaG93IHdoZXJlIHRoZSB3YXJuaW5nIHdhcyBjcmVhdGVkKQpbc2VydmVyXSBLaXJrJ3MgQ2FmZSBvcmRlciBzZXJ2ZXIsIHByb3RvY29sIHYxCltzZXJ2ZXJdIGRhdGFiYXNlIC92YXIvZm9sZGVycy9iOC94bjZ2ZmQ0OTJ0ZzNxZHE0Mnp5ZnZtcGgwMDAwZ24vVC9raXJrcy1xYS1jVXh6THkvZGItdDItNTRhZTA5M2M4Yzc1Nzg1MzA0YTktOWRiMmRiMzBlMjZmNGNjNTFhZjQvb3JkZXJzLmRiIChzY2hlbWEgdjEsIDAgb3JkZXIocyksIG1lbnUgMTAgaXRlbXMpCltzZXJ2ZXJdIHB1c2g6IG9mZiAoc2V0IFZBUElEX1BVQkxJQ19LRVksIFZBUElEX1BSSVZBVEVfS0VZIGFuZCBWQVBJRF9TVUJKRUNUIHRvIHR1cm4gaXQgb24pCltzZXJ2ZXJdIGRldiB0b29sczogb24gKERFVl9UT09MUz0xKSwgc2VydmVyIGNsb2NrIDIwMjYtMTItMDlUMTE6MzY6MTUuMTM0Wiwgb2Zmc2V0IDAgbXMKW3NlcnZlcl0gYnJvd3NlciBvcmlnaW5zOiBsb2NhbGhvc3QgYW5kIDEyNy4wLjAuMSBvbmx5IChBTExPV0VEX09SSUdJTlMgYWRkcyBtb3JlKQpbc2VydmVyXSBjYWZlIGhvdXJzIDA3OjMwLTE3OjAwIEFtZXJpY2EvTmV3X1lvcms7IG9yZGVyaW5nIGNsb3NlZCBub3cKW3NlcnZlcl0gbGlzdGVuaW5nIG9uIHdzOi8vMTI3LjAuMC4xOjI1MzM1L3dzIChoZWFsdGggaHR0cDovLzEyNy4wLjAuMToyNTMzNS9oZWFsdGgpCltzZXJ2ZXJdIHRhYmxldCBjb25uZWN0ZWQgKGNsaWVudCBxYS1kZXYtNSwgMCB3YXRjaGVkKQpbc2VydmVyXSBkZXY6IHNlcnZlciBjbG9jayBub3cgMjAyNi0xMi0wOVQxNTowMDowMC41MThaIChvZmZzZXQgMTIyMjUwMDAgbXMpCltzZXJ2ZXJdIHRhYmxldCBkaXNjb25uZWN0ZWQKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgYTM1MzM4YTQsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gb3JkZXIgMSBjcmVhdGVkIChBU0FQKQo="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063354/artifacts/order-ahead-phone-screens--f5c83-ry-screen-of-the-order-flow-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-09_063354/artifacts/order-ahead-phone-screens--f5c83-ry-screen-of-the-order-flow-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                        "column": 84,
+                        "line": 116
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-9db2db30e26f4cc51af4",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 41,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone app (app), page basics",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 120,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the dev panel is only there with ?dev, and money, times and wording follow the US rules",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1202,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:36:21.579Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-19af0357342e277e534c",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 121,
+              "column": 3
+            },
+            {
+              "title": "a placed order shows dollars, the 12-hour cafe-zone time and the order-number heading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1360,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:36:24.669Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-a6bbb33510ffe674414e",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 133,
+              "column": 3
+            },
+            {
+              "title": "the cart link name carries the count (\"Cart, 1 item\") and the menu announces the add",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1024,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:36:26.035Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-dead0774dfacf8885661",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 145,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead-phone/states.spec.ts",
+      "file": "order-ahead-phone/states.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phone states (app)",
+          "file": "order-ahead-phone/states.spec.ts",
+          "line": 47,
+          "column": 6,
+          "specs": [
+            {
+              "title": "P0-1 closed: the message, no live role on first load, accessible at 390 and with text at 200%",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2065,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:36:27.070Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-19ae4e02463e995542c3",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "P0-2 and P0-3 paused, then resumed when a tablet reconnects: paused text, resumed is polite",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2207,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:36:29.140Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-da6c2ecd4a74944b2924",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 63,
+              "column": 3
+            },
+            {
+              "title": "P0-4 offline: \"You're offline. Last updated\", polite not alert, then back online",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3944,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:36:31.352Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-a9a9a431cac91efea9bb",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 83,
+              "column": 3
+            },
+            {
+              "title": "P5-12 payment failed: the locked sentence, the banner is focused with no live role, Try again works",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2250,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:36:35.303Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-c5de895bb7b55d2a6afa",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 101,
+              "column": 3
+            },
+            {
+              "title": "P6 Received, Being made, Running late, Ready, Pickup overdue: wording, polite status and accessibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4213,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:36:37.558Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-0da296c44c150e49408d",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 128,
+              "column": 3
+            },
+            {
+              "title": "P6-11 to P6-17 unavailable item: notice, one minute left, window ends with a system refund and cancel",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3948,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:36:41.776Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-279dcfa2cd9b5981ada1",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 158,
+              "column": 3
+            },
+            {
+              "title": "P6-C1 cancel dialog: a real dialog with the locked question, focus inside, Escape closes, then Canceled by you",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2195,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T11:36:45.730Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-450358be2be60b1abc71",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 192,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T11:33:55.257Z",
+    "duration": 172720.468,
+    "expected": 25,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

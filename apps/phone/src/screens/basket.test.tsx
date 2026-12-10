@@ -1,6 +1,12 @@
 /**
  * P2 Item options (add and edit modes), P3 Your basket and P4 Pickup time (phone flow §4.3 to
  * §4.5), with live availability (B8, B9) from the scripted server.
+ *
+ * P3-12, P3-12a, P3-12b (phone flow rev 2026-12-09a, QA N1): the cart with saved lines before the
+ * first snapshot (no menu yet): loading, then the first-load offline or server message with
+ * "Try again"; "Choose pickup time" blocked with `blocked.basket_loading`; no lines, prices or
+ * total; never "Your cart is empty." with saved lines; focus on the heading and it never moves;
+ * the failure message announced once, politely; the menu arriving shows P3-1 (or P3-4).
  */
 import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
 import { orderingState, phoneCopy, phoneText } from '@kirks/orders';
@@ -195,6 +201,27 @@ describe('P3 Your cart', () => {
     await expectNoAxeViolations(document.body);
   });
 
+  it('F7: a cart saved under another day than the phone clock, no snapshot yet (server unreachable): never "empty"; the day check starts once the server answers', async () => {
+    localStorage.setItem(
+      'kirks.phone.basket.v1',
+      JSON.stringify({
+        businessDay: '2026-12-04',
+        lines: [{ id: 'line-1', ...LATTE_OAT }],
+      }),
+    );
+    const h = setup({ path: '/basket' });
+    await h.drop(1006);
+    expect(h.page.queryByText(phoneCopy['basket.empty_title'])).toBeNull();
+    expect(
+      screen.getByRole('heading', { level: 1, name: phoneCopy['basket.heading'] }),
+    ).toBeInTheDocument();
+    // Once the server answers, the cafe's day is known and the cart is read by it (the cart is
+    // for another day, so it is the empty cart: the day ended, flow F42).
+    await h.tick(1000);
+    await h.connect();
+    expect(h.page.getByText(phoneCopy['basket.empty_title'])).toBeInTheDocument();
+  });
+
   it('P3-2 removed (polite, focus to the next row) and P3-3 empty', async () => {
     seedBasket([LATTE_OAT, CROISSANT]);
     const h = setup({ path: '/basket' });
@@ -259,6 +286,202 @@ describe('P3 Your cart', () => {
     });
     await user().click(screen.getByRole('link', { name: 'Change Latte' }));
     expect(screen.getByRole('radio', { name: /Whole milk/ })).toBeChecked();
+  });
+});
+
+describe('P3-12 / P3-12a / P3-12b Your cart before the first snapshot', () => {
+  const expectBlockedContinue = () => {
+    const b = screen.getByRole('button', { name: phoneCopy['basket.continue'] });
+    expect(b).toHaveAttribute('aria-disabled', 'true');
+    expect(b).toHaveAccessibleDescription(phoneCopy['blocked.basket_loading']);
+    expect(screen.getByText(phoneCopy['blocked.basket_loading'])).toBeInTheDocument();
+  };
+  const expectNoList = () => {
+    expect(screen.queryByText(/Latte/)).toBeNull();
+    expect(screen.queryByText(/\$/)).toBeNull();
+    expect(screen.queryByText(/Total/)).toBeNull();
+    expect(screen.queryByText(phoneCopy['basket.empty_title'])).toBeNull();
+    expect(screen.queryByText(/Last updated/)).toBeNull();
+  };
+  // Focus starts at the top of the page on a first load (as everywhere in the phone app) and
+  // nothing in these states moves it; on arrival from another screen it is the "Your cart"
+  // heading, which is focusable (tabindex -1, flow §6 item 6). Compare with where it started.
+  const startedAt = document.body;
+  const headingFocused = () => {
+    expect(document.activeElement).toBe(startedAt);
+    expect(
+      screen.getByRole('heading', { level: 1, name: phoneCopy['basket.heading'] }),
+    ).toHaveAttribute('tabindex', '-1');
+  };
+
+  it('P3-12: heading, "Loading your cart…" where the list would be, no lines, prices or total, blocked "Choose pickup time" with its reason, focus on the heading, nothing announced', async () => {
+    seedBasket([LATTE_OAT, CROISSANT]);
+    const rec = recordAnnouncements();
+    setup({ path: '/basket' });
+    expect(
+      screen.getByRole('heading', { level: 1, name: phoneCopy['basket.heading'] }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Loading your cart…')).toBeInTheDocument();
+    expect(phoneCopy['basket.loading']).toBe('Loading your cart…');
+    expectNoList();
+    expectBlockedContinue();
+    expect(
+      screen.getByRole('link', { name: phoneCopy['common.back.to_menu'] }),
+    ).toBeInTheDocument();
+    headingFocused();
+    await flushAnnouncements();
+    expect(rec.log).toEqual([]);
+    await expectNoAxeViolations(document.body);
+  });
+
+  it('P3-12: a blocked "Choose pickup time" does nothing when pressed', async () => {
+    seedBasket([LATTE_OAT]);
+    const h = setup({ path: '/basket' });
+    await user().click(screen.getByRole('button', { name: phoneCopy['basket.continue'] }));
+    expect(
+      screen.getByRole('heading', { level: 1, name: phoneCopy['basket.heading'] }),
+    ).toBeInTheDocument();
+    expect(h.page.queryByText(phoneCopy['basket.empty_title'])).toBeNull();
+  });
+
+  it('P3-12 to P3-1: when the menu arrives the list and total appear under the heading, focus stays, nothing is announced', async () => {
+    seedBasket([LATTE_OAT, CROISSANT]);
+    const h = setup({ path: '/basket' });
+    const rec = recordAnnouncements();
+    await h.connect();
+    await flushAnnouncements();
+    expect(screen.queryByText(phoneCopy['basket.loading'])).toBeNull();
+    expect(h.page.getByText('2 x Latte')).toBeInTheDocument();
+    expect(h.page.getByText(phoneText('detail.total', { amount: '$10.80' }))).toBeInTheDocument();
+    const b = screen.getByRole('button', { name: phoneCopy['basket.continue'] });
+    expect(b).not.toHaveAttribute('aria-disabled', 'true');
+    expect(screen.queryByText(phoneCopy['blocked.basket_loading'])).toBeNull();
+    headingFocused();
+    expect(rec.log).toEqual([]);
+  });
+
+  it('P3-12 to P3-4: when the menu check marks a line, the list shows it Unavailable and "Choose pickup time" is blocked for that reason', async () => {
+    seedBasket([LATTE_OAT, CROISSANT]);
+    const h = setup({ path: '/basket' });
+    await h.connect({
+      menu: menuWith((m) => {
+        m.options.oat!.available = false;
+      }),
+    });
+    expect(screen.queryByText(phoneCopy['basket.loading'])).toBeNull();
+    expect(h.page.getAllByText(phoneCopy['item.unavailable']).length).toBeGreaterThan(0);
+    const b = screen.getByRole('button', { name: phoneCopy['basket.continue'] });
+    expect(b).toHaveAttribute('aria-disabled', 'true');
+    expect(b).toHaveAccessibleDescription(phoneCopy['blocked.basket_unavailable']);
+    headingFocused();
+  });
+
+  it('P3-12a: offline: the message replaces the loading message, with "Try again"; announced once, politely; blocked button and reason stay; no P0-4 banner; focus stays', async () => {
+    seedBasket([LATTE_OAT]);
+    const rec = recordAnnouncements();
+    const h = setup({ path: '/basket', online: false });
+    await h.tick(0);
+    await flushAnnouncements();
+    expect(screen.getByText("Can't load your cart. You're offline.")).toBeInTheDocument();
+    expect(phoneCopy['basket.first_load_offline']).toBe("Can't load your cart. You're offline.");
+    expect(screen.queryByText(phoneCopy['basket.loading'])).toBeNull();
+    expect(screen.getByRole('button', { name: phoneCopy['common.try_again'] })).toBeInTheDocument();
+    expectNoList();
+    expectBlockedContinue();
+    headingFocused();
+    // Polite, once: by its own role="status" banner (DS §9), never also sent to the live region.
+    const banner = screen
+      .getByText(phoneCopy['basket.first_load_offline'])
+      .closest('[role="status"]');
+    expect(banner).not.toBeNull();
+    expect(rec.log).toEqual([]);
+    // A retry that fails again keeps the message and does not announce it again.
+    await user().click(screen.getByRole('button', { name: phoneCopy['common.try_again'] }));
+    await h.tick(5000);
+    await flushAnnouncements();
+    expect(screen.getByText(phoneCopy['basket.first_load_offline'])).toBeInTheDocument();
+    // The same element, not a new one: a retry that fails again is not announced again.
+    expect(
+      screen.getByText(phoneCopy['basket.first_load_offline']).closest('[role="status"]'),
+    ).toBe(banner);
+    expect(rec.log).toEqual([]);
+    // Focus is where the customer put it (on "Try again" they pressed); nothing moved it.
+    expect(document.activeElement).toHaveAccessibleName(phoneCopy['common.try_again']);
+    await expectNoAxeViolations(document.body);
+  });
+
+  it('P3-12a to P3-1: the connection returns after "Try again": the saved lines appear', async () => {
+    seedBasket([LATTE_OAT]);
+    const h = setup({ path: '/basket', online: false });
+    await h.tick(0);
+    h.setOnline(true);
+    await user().click(screen.getByRole('button', { name: phoneCopy['common.try_again'] }));
+    await h.connect();
+    expect(h.page.getByText('2 x Latte')).toBeInTheDocument();
+    expect(screen.queryByText(phoneCopy['basket.first_load_offline'])).toBeNull();
+    expect(h.page.queryByText(phoneCopy['basket.empty_title'])).toBeNull();
+  });
+
+  it('P3-12b: the server errors: its message with "Try again", announced once, politely; retries on its own; never "empty"; focus stays', async () => {
+    seedBasket([LATTE_OAT]);
+    const rec = recordAnnouncements();
+    const h = setup({ path: '/basket' });
+    await h.drop(1006);
+    await flushAnnouncements();
+    expect(
+      screen.getByText("Can't load your cart right now. We'll keep trying."),
+    ).toBeInTheDocument();
+    expect(phoneCopy['basket.first_load_server']).toBe(
+      "Can't load your cart right now. We'll keep trying.",
+    );
+    expect(screen.queryByText(phoneCopy['basket.loading'])).toBeNull();
+    expect(screen.getByRole('button', { name: phoneCopy['common.try_again'] })).toBeInTheDocument();
+    expectNoList();
+    expectBlockedContinue();
+    headingFocused();
+    const banner = screen
+      .getByText(phoneCopy['basket.first_load_server'])
+      .closest('[role="status"]');
+    expect(banner).not.toBeNull();
+    expect(rec.log).toEqual([]);
+    // Retries automatically; a retry that fails again is not announced again.
+    await h.tick(5000);
+    expect(h.sockets.length).toBeGreaterThan(1);
+    await h.drop(1006);
+    await flushAnnouncements();
+    expect(screen.getByText(phoneCopy['basket.first_load_server']).closest('[role="status"]')).toBe(
+      banner,
+    );
+    expect(rec.log).toEqual([]);
+    headingFocused();
+    await expectNoAxeViolations(document.body);
+  });
+
+  it('P3-12b to P3-1 / P3-4: the server answers: the saved lines appear, never "Your cart is empty."', async () => {
+    seedBasket([LATTE_OAT]);
+    const h = setup({ path: '/basket' });
+    await h.drop(1006);
+    await h.tick(5000);
+    await h.connect();
+    expect(h.page.getByText('2 x Latte')).toBeInTheDocument();
+    expect(h.page.queryByText(phoneCopy['basket.empty_title'])).toBeNull();
+  });
+
+  it('P3-12: saved lines from another day (phone clock off) show P3-12 and never "empty" until the snapshot; no saved lines at all is P3-3 straight away', async () => {
+    localStorage.setItem(
+      'kirks.phone.basket.v1',
+      JSON.stringify({ businessDay: '2026-12-04', lines: [{ id: 'line-1', ...LATTE_OAT }] }),
+    );
+    const h = setup({ path: '/basket' });
+    expect(screen.getByText(phoneCopy['basket.loading'])).toBeInTheDocument();
+    expect(h.page.queryByText(phoneCopy['basket.empty_title'])).toBeNull();
+  });
+
+  it('P3-3 (no saved lines) is unchanged before the snapshot: "Your cart is empty." and no blocked reason', async () => {
+    const h = setup({ path: '/basket' });
+    expect(h.page.getByText(phoneCopy['basket.empty_title'])).toBeInTheDocument();
+    expect(screen.queryByText(phoneCopy['basket.loading'])).toBeNull();
+    expect(screen.queryByText(phoneCopy['blocked.basket_loading'])).toBeNull();
   });
 });
 

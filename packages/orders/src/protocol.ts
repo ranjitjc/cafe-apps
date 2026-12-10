@@ -35,6 +35,125 @@ export function isTimeZone(value: string): boolean {
   }
 }
 const id = z.string().min(1).max(100);
+/** A checkout key must be hard to guess: a repeat returns the order's access token (§5.7). A UUID is 36. */
+export const MIN_CHECKOUT_KEY_LENGTH = 16;
+const checkoutKey = z.string().min(MIN_CHECKOUT_KEY_LENGTH).max(100);
+
+/**
+ * Host-name suffixes of the browsers' push services (Web Push, RFC 8030). A push endpoint host
+ * must equal one of these or be a sub-domain of one, whole labels only (`fcm.googleapis.com.evil.example`
+ * and `notfcm.googleapis.com` are not). `PUSH_ALLOWED_HOST_SUFFIXES` (server) adds more. Checked
+ * 2026-12-09 (docs/build/order-ahead.md section 9.8). Browsers treat endpoints as opaque, so a
+ * browser can move to another host: if notifications stop for one browser, look at its endpoint.
+ *  - `fcm.googleapis.com`: Chrome, Edge (Chromium builds that use Google's service), Opera, Brave,
+ *    Samsung Internet and other Chromium browsers, on Android and desktop (Firebase Cloud
+ *    Messaging; stable-channel endpoints look like `https://fcm.googleapis.com/fcm/send/...`).
+ *    Sources: Chromium's `push_messaging_constants.cc` (kPushMessagingGcmEndpoint-style constants,
+ *    seen in an old branch on chromium.googlesource.com), and Pushpad's "What are the browser push
+ *    services?" (https://pushpad.xyz/blog/what-are-the-browser-push-services). No MDN page names a host.
+ *  - `jmt17.google.com`: Chromium on every channel except Stable (Beta, Dev, Canary, unbranded
+ *    builds). NOT confirmed against Chromium's current source (not reachable from here); taken from
+ *    third-party reports that quote `push_messaging_constants.cc`
+ *    (https://github.com/WeGotWorkspace/WeGotWorkspace/issues/1891). A Google host, so allowed by name.
+ *  - `push.services.mozilla.com`: Firefox, Mozilla autopush. The production endpoint is
+ *    `https://updates.push.services.mozilla.com/wpush/...` (a sub-domain of this entry).
+ *    Source: Mozilla autopush documentation (https://autopush.readthedocs.io/) and Mozilla's VAPID
+ *    blog post (https://blog.mozilla.org/services/2016/08/23/sending-vapid-identified-webpush-notifications-via-mozillas-push-service/).
+ *    Mozilla's stage and dev hosts (`mozaws.net`) are not production and are not listed.
+ *  - `push.apple.com`: Safari on macOS 13+ and iOS/iPadOS 16.4+ Home Screen web apps. Endpoints
+ *    are on `web.push.apple.com`. Apple's own guidance is to allow every sub-domain of push.apple.com:
+ *    https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers
+ *    and https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/ ("*.push.apple.com").
+ *    The exact `web.push.apple.com` name is from third-party sources, not Apple's pages.
+ *  - `notify.windows.com`: Windows Push Notification Services. Microsoft says a WNS channel must
+ *    be on this domain and the sub-domain changes
+ *    (https://learn.microsoft.com/en-us/windows/apps/develop/notifications/push-notifications/wns-overview).
+ *    That Edge uses WNS for web push is from third-party reports (one reported endpoint host:
+ *    `wns2-par02p.notify.windows.com`), not a Microsoft page; Edge on Chromium may use
+ *    fcm.googleapis.com instead.
+ */
+export const KNOWN_PUSH_HOST_SUFFIXES: readonly string[] = [
+  'fcm.googleapis.com',
+  'jmt17.google.com',
+  'push.services.mozilla.com',
+  'push.apple.com',
+  'notify.windows.com',
+];
+
+/**
+ * True for a web push endpoint that is shaped safely: `https:`, no credentials, and a host that is a
+ * name on the public internet (not an IP address, `localhost`, or a `.local`, `.internal` or
+ * `.localhost` name). The server sends a request to this URL, so it must not reach internal hosts.
+ */
+export function isPublicPushEndpoint(value: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== 'https:' || url.username || url.password) return false;
+  const host = url.hostname.toLowerCase().replace(/\.$/, '');
+  if (!host || host.includes(':') || host.startsWith('[')) return false; // IPv6
+  if (/^[0-9.]+$/.test(host) || /^0x[0-9a-f]+$/.test(host)) return false; // IPv4 in any form
+  if (!host.includes('.')) return false; // single-label names such as "localhost" or "intranet"
+  return !['localhost', 'local', 'internal'].some((s) => host === s || host.endsWith(`.${s}`));
+}
+/** The host of an https URL, lower-case without a trailing dot, or null when it isn't a URL. */
+function hostOfUrl(value: string): string | null {
+  try {
+    return new URL(value).hostname.toLowerCase().replace(/\.$/, '');
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * True when the endpoint is safely shaped (`isPublicPushEndpoint`) and its host is, or is a
+ * sub-domain of, a known push service (`KNOWN_PUSH_HOST_SUFFIXES`) or one of `extraSuffixes`
+ * (the server's `PUSH_ALLOWED_HOST_SUFFIXES`). A name is checked, not what it resolves to, so
+ * only hosts that are trusted by name can be called.
+ */
+export function isAllowedPushEndpoint(
+  value: string,
+  extraSuffixes: readonly string[] = [],
+): boolean {
+  if (!isPublicPushEndpoint(value)) return false;
+  const host = hostOfUrl(value);
+  if (!host) return false;
+  return [...KNOWN_PUSH_HOST_SUFFIXES, ...extraSuffixes].some(
+    (suffix) => host === suffix || host.endsWith(`.${suffix}`),
+  );
+}
+
+/**
+ * Checks `PUSH_ALLOWED_HOST_SUFFIXES`: comma-separated host-name suffixes such as
+ * `push.example.com`, lower-case letters, digits and hyphens, at least two labels, no scheme, port,
+ * path or wildcard, and not an IP address. Throws an error naming the variable.
+ */
+export function parsePushHostSuffixes(value: string | undefined): string[] {
+  if (!value?.trim()) return [];
+  return value.split(',').map((raw) => {
+    const entry = raw.trim();
+    const bad = (why: string) =>
+      new Error(
+        `PUSH_ALLOWED_HOST_SUFFIXES entries must be host-name suffixes such as push.example.com (${why}), got "${entry}"`,
+      );
+    if (entry.includes('*')) throw bad('no wildcards');
+    if (entry !== entry.toLowerCase()) throw bad('lower case only');
+    if (/^[0-9.]+$/.test(entry)) throw bad('not an IP address');
+    const label = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/;
+    const labels = entry.split('.');
+    if (labels.length < 2 || !labels.every((l) => label.test(l)))
+      throw bad('at least two labels of letters, digits and hyphens; no scheme, port or path');
+    return entry;
+  });
+}
+
+const pushEndpoint = z
+  .url()
+  .max(2000)
+  .refine(isPublicPushEndpoint, 'Push endpoint must be an https URL on a public host name');
 const requestId = z.string().min(1).max(100);
 
 /* ---------------------------------------------------------------------------------------- */
@@ -260,7 +379,7 @@ export const checkoutSchema = z.object({
   type: z.literal('checkout'),
   requestId,
   /** One key per checkout attempt (§5.7): repeats reuse it, Try again and post-refusal get a new one. */
-  checkoutKey: id,
+  checkoutKey,
   customerFirstName: z.string().max(200),
   pickup: pickupSchema,
   lines: z.array(basketLineSchema).max(50),
@@ -270,7 +389,7 @@ export const checkoutSchema = z.object({
 export const checkoutStatusSchema = z.object({
   type: z.literal('checkout_status'),
   requestId,
-  checkoutKey: id,
+  checkoutKey,
 });
 
 export const customerActionSchema = z.object({
@@ -295,7 +414,7 @@ export const pushSubscribeSchema = z.object({
   access: z.array(orderAccessSchema).min(1).max(50),
   /** PushSubscription.toJSON() from the phone's service worker registration. */
   subscription: z.object({
-    endpoint: z.url(),
+    endpoint: pushEndpoint,
     expirationTime: z.number().nullable().optional(),
     keys: z.object({ p256dh: z.string(), auth: z.string() }),
   }),
@@ -304,7 +423,7 @@ export const pushSubscribeSchema = z.object({
 export const pushUnsubscribeSchema = z.object({
   type: z.literal('push_unsubscribe'),
   requestId,
-  endpoint: z.url(),
+  endpoint: z.url().max(2000),
 });
 
 export const baristaActionSchema = z.object({

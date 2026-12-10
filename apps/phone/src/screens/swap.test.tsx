@@ -88,6 +88,18 @@ describe('P6-S Swap picker', () => {
     expect(rec.log).toEqual([]);
   });
 
+  it('P6-S3 Loading: opened before the order and menu have loaded: "Loading swaps…" with Back, then the picker', async () => {
+    const u = flagged();
+    const h = setup({ path: PICKER, saved: [u.order] });
+    expect(h.page.getByText(phoneCopy['swap.loading'])).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Choose a swap for Latte' })).toBeNull();
+    await h.connect({ orders: [view(u.order)], menu: u.menu });
+    expect(h.page.queryByText(phoneCopy['swap.loading'])).toBeNull();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Choose a swap for Latte' }),
+    ).toBeInTheDocument();
+  });
+
   it('P6-S4: the window ends while the picker is open: back to P6 with the message focused (not announced)', async () => {
     const { h, order } = await onPicker();
     const rec = recordAnnouncements();
@@ -183,7 +195,7 @@ describe('P2 swap mode', () => {
     expect(h.page.getByText(phoneText('swap.difference', { amount: '$0.20' }))).toBeInTheDocument();
   });
 
-  it('P2-9 then P6-14: "Swapping…", then P6 with "Swapped", "Swapped from Latte", the thanks focused (07e) with "Close" back to the heading, Partly refunded', async () => {
+  it('P2-9 / P6-13 then P6-14: "Swapping…", then P6 with "Swapped", "Swapped from Latte", the thanks focused (07e) with "Close" back to the heading, Partly refunded', async () => {
     const { h, order } = await onPicker(`${PICKER}/flat_white`);
     const rec = recordAnnouncements();
     const u = user();

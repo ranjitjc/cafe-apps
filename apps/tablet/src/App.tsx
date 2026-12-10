@@ -1,5 +1,5 @@
 /**
- * Counter tablet app (order-ahead-tablet): T0 start screen, then the order list (T1) and its
+ * Counter tablet app (order-ahead-tablet): T0 start screen (T0-1: one "Show orders" button), then the order list (T1) and its
  * screens T2, T4, T5 with the dialogs T3 and T6, connected to the order server.
  * Flow: docs/ux/order-ahead-tablet/flow.md (rev 2026-12-07e). Designs:
  * docs/ui/order-ahead-tablet/. Build notes: docs/build/order-ahead-tablet.md.
@@ -22,7 +22,7 @@ import {
 } from './app/services.ts';
 import { SessionContext } from './app/session.ts';
 import { stableClientId, SYNC_URL } from './config.ts';
-import { DevPanel } from './dev/DevPanel.tsx';
+import { DevPanelGate } from './dev/DevPanel.tsx';
 import { BrowserScreenControl, type ScreenControl } from './device/screen.ts';
 import { WebAudioSoundPlayer, type SoundPlayer } from './device/sound.ts';
 import { FinishedTodayScreen } from './screens/FinishedToday.tsx';
@@ -122,7 +122,7 @@ function TabletRoot({
             }}
           />
         )}
-        {services.devMode ? <DevPanel /> : null}
+        <DevPanelGate />
       </SessionContext.Provider>
     </ServicesProvider>
   );

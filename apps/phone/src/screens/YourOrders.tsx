@@ -1,6 +1,7 @@
 /**
  * P7 Your orders (phone flow §4.13): a card at the top of P1 with today's orders saved on this
- * phone, open orders first, then "Earlier today". The rows are a list inside the card
+ * phone, open orders first, then "Earlier today". P7-1 one order ("Your order"), P7-2 several
+ * ("Your orders"), P7-4 Ready: the label is the live status of each order (`OrderStatus`). The rows are a list inside the card
  * (components.md §6 "List inside a card", `List inCard`), flush with the card's content edge. Live status labels; P7-3 shows the swap flag
  * with the soonest time left (P6-11b); P7-6 offline keeps the last known statuses with
  * "Last updated {time}"; P7-5 no panel; P7-7 forgotten orders disappear quietly.

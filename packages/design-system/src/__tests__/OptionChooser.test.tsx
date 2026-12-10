@@ -37,6 +37,29 @@ describe('Option chooser (components.md §3)', () => {
     expect(whole).toBeChecked();
   });
 
+  it('keyboard focus on a hidden input scrolls the whole row into view (0.6.8, N2)', async () => {
+    const scroll = vi.fn();
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (
+      this: Element,
+      arg?: boolean | ScrollIntoViewOptions,
+    ) {
+      scroll(this, arg);
+    };
+    try {
+      render(<Milk />);
+      const row = screen.getByRole('radio', { name: 'Oat milk' }).closest('label')!;
+      expect(row).toHaveClass('scroll-margin-ring');
+      expect(screen.getByRole('radio', { name: 'Oat milk' })).toHaveClass('top-0');
+      await userEvent.tab(); // Whole milk is checked: Tab lands on it
+      expect(scroll).toHaveBeenCalledTimes(1);
+      const whole = screen.getByRole('radio', { name: 'Whole milk' }).closest('label');
+      expect(scroll).toHaveBeenCalledWith(whole, { block: 'nearest' });
+    } finally {
+      Element.prototype.scrollIntoView = original;
+    }
+  });
+
   it('radio dot: half the indicator (size-radio-dot), centered, --color-selected-border, shown when selected (0.3.2)', () => {
     render(<Milk />);
     const row = screen.getByRole('radio', { name: 'Whole milk' }).closest('label')!;
@@ -159,6 +182,17 @@ describe('Option chooser (components.md §3)', () => {
     expect(select).toHaveAccessibleDescription('Choose a pickup time.');
     await userEvent.selectOptions(select, 'b');
     expect(onChange).toHaveBeenCalledWith('b');
+  });
+
+  it('wraps inside the column (text at 200%, 320 px): the group may shrink, the label breaks, the price stays whole', () => {
+    render(<Milk />);
+    const group = screen.getByRole('group', { name: 'Milk' });
+    expect(group.className).toContain('min-w-0');
+    const row = screen.getByText('Oat milk').closest('[data-part="option-row"]')!;
+    expect(row.className).toContain('w-full');
+    expect(screen.getByText('Oat milk').className).toContain('min-w-0');
+    expect(screen.getByText('Oat milk').className).toContain('wrap-anywhere');
+    expect(row.querySelector('[id$="-secondary"]')!.className).toContain('shrink-0');
   });
 
   it('has no axe violations', async () => {

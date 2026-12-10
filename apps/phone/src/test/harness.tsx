@@ -105,12 +105,12 @@ export interface Harness {
 
 export const view = (o: Order): OrderView => toCustomerView(o);
 
-export function savedFor(order: Order): SavedOrder {
+export function savedFor(order: Order, businessDay = '2026-12-05'): SavedOrder {
   return {
     orderId: order.id,
     token: TOKEN,
     orderNumber: order.orderNumber,
-    businessDay: '2026-12-05',
+    businessDay,
     placedAt: order.placedAt,
   };
 }
@@ -119,6 +119,8 @@ export function setup(
   opts: {
     path?: string;
     saved?: Order[];
+    /** The business day stored with each saved order (default: the harness day). */
+    savedDay?: string;
     online?: boolean;
     dev?: boolean;
     /**
@@ -131,7 +133,7 @@ export function setup(
   } = {},
 ): Harness {
   vi.useFakeTimers({ shouldAdvanceTime: true, now: T0 });
-  for (const o of opts.saved ?? []) saveOrder(savedFor(o));
+  for (const o of opts.saved ?? []) saveOrder(savedFor(o, opts.savedDay));
   let online = opts.online ?? true;
   const sockets: FakeSocket[] = [];
   const client = new SyncClient({

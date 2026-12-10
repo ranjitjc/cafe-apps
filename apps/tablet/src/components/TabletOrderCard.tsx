@@ -5,6 +5,25 @@
  * layout, labeled by the page's <h1> through `headingId`, money shown, per-item "Mark
  * unavailable" on each item's row, the actions area in its `detail` layout). The order's one
  * inline message shows in both places (shared state, flow §2.15 rule 1).
+ *
+ * State IDs (tablet flow §3.3 "Order card"). Status, flags, item states and payment come from the
+ * server's order through the design system's OrderCard; this file adds the actions, the cue and
+ * the inline message. Tests: states.test.tsx, actions.test.tsx, alerts.test.tsx (build notes §6).
+ *  - OC-1, OC-2, OC-3, OC-4  arrival and start-by: the "Just in" / "Time to start" cue (alerts.ts)
+ *  - OC-7, OC-11, OC-17, OC-22, OC-26  "Updating…" while Start making, Mark ready, Mark picked up,
+ *    Got it or Add 5 min runs (the `loading` button, one request at a time)
+ *  - OC-8, OC-12  Being made / Ready with "Undo" and its countdown; OC-9, OC-13 after Undo
+ *  - OC-10, OC-14  the countdown is over (Being made / ready confirmed): no Undo
+ *  - OC-16, OC-20, OC-24, OC-34, OC-48  the inline order message (actions.ts)
+ *  - OC-18, OC-29, OC-30  the card leaves the board (picked up, swept)
+ *  - OC-19, OC-23, OC-40 to OC-46  changes to check and "Got it" (`changesToCheck`)
+ *  - OC-25, OC-27, OC-28  Running late with "Add 5 min", the time-added line, Pickup overdue
+ *  - OC-32  payment label and totals (T2, money shown)
+ *  - OC-33, OC-38  offline: actions blocked with the reason; the time's-up note
+ *  - OC-36, OC-37, OC-39  Swap or refund needed with the minutes left; OC-47 nothing changes on
+ *    B9 (the card reads only the order, never the menu)
+ *  - OC-5, OC-6, OC-21, OC-35  no tablet code by design: the server sends the tablet nothing
+ *    (tests: apps/server/src/sync.test.ts)
  */
 import { BaristaActions, OrderCard, type BaristaActionName } from '@kirks/design-system';
 import { defaultConfig, type OrderItem, type OrderView } from '@kirks/orders';

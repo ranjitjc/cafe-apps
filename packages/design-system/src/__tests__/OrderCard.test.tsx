@@ -309,6 +309,9 @@ describe('Barista actions (components.md §7 actions, patterns.md §7, §15)', (
     const area = document.querySelector('[data-part="barista-actions"]')!;
     expect(area.className).toContain('flex-wrap');
     expect(area.className).toContain('justify-end');
+    expect(area.className).toContain('gap-target-gap');
+    expect(area.className).not.toMatch(/overflow-hidden|flex-nowrap/);
+    for (const b of area.querySelectorAll('button')) expect(b.className).toContain('button-box');
     const first = area.firstElementChild!;
     expect(first).toContainElement(undo);
     expect(first.className).toContain('me-auto');

@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { Banner, bannerAnnounceMode, type BannerTone } from '../components/Banner.tsx';
+import { Button } from '../components/Button.tsx';
 import { expectNoAxeViolations } from '../test-utils/index.ts';
 
 const tones: [BannerTone, string, 'status' | 'alert'][] = [
@@ -139,6 +140,63 @@ describe('Banner (components.md §9)', () => {
     expect(b.className).toContain('border-y-border-subtle');
     expect(b).toHaveTextContent("Customers can't order ahead until the tablet is back online.");
     expect(b.querySelector('[data-part="spinner"]')).toBeTruthy();
+  });
+
+  it('wraps: the box can wrap, the message group comes first and "Close" is a separate item after it (text at 200%, 320 px)', () => {
+    render(
+      <Banner tone="info" onDismiss={() => {}}>
+        This order is saved on this phone. Open cafe.example again to find it.
+      </Banner>,
+    );
+    const box = screen.getByText(/saved on this phone/).closest('[data-part="banner"]')!;
+    expect(box.className).toContain('flex-wrap');
+    const [group, close] = Array.from(box.children);
+    // The message group claims the full row when "Close" does not fit beside it, so "Close" drops
+    // under the message at the inline start; it keeps its own full-size button.
+    expect(group!.className).toContain('row-leading');
+    expect(group).toHaveTextContent('saved on this phone');
+    expect(close).toBe(screen.getByRole('button', { name: 'Close message' }));
+    expect(close!.className).toContain('button-box');
+    expect(screen.getByRole('button', { name: 'Close message' })).toHaveTextContent('Close');
+  });
+
+  it('long words wrap inside the message (a host name never widens the banner)', () => {
+    render(<Banner tone="info">Open 127.0.0.1:49327 again</Banner>);
+    const column = screen.getByText(/127\.0\.0\.1/).parentElement!;
+    expect(column.className).toContain('wrap-anywhere');
+    expect(column.className).toContain('min-w-0');
+  });
+
+  it('keeps its announcement mode when it wraps (focus: no role; status: role)', () => {
+    const { rerender } = render(
+      <Banner tone="info" announce="focus" onDismiss={() => {}}>
+        Message
+      </Banner>,
+    );
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(document.querySelector('[data-part="banner"]')).toHaveAttribute('tabindex', '-1');
+    rerender(
+      <Banner tone="info" announce="status" onDismiss={() => {}}>
+        Message
+      </Banner>,
+    );
+    expect(screen.getByRole('status')).toBeInTheDocument();
+  });
+
+  it('actions group: natural width, never below its longest word, wraps under the message (0.6.10)', () => {
+    render(
+      <Banner tone="error" actions={<Button>Try again</Button>} onDismiss={() => {}}>
+        Message
+      </Banner>,
+    );
+    const group = document.querySelector('[data-part="banner-actions"]')!;
+    expect(group.className).toContain('banner-actions');
+    expect(group.className).toContain('flex-wrap');
+    expect(group.className).not.toMatch(/min-w-0|shrink-0|wrap-anywhere|overflow-hidden/);
+    expect(group).toContainElement(screen.getByRole('button', { name: 'Try again' }));
+    // The message column may keep wrap-anywhere (long host names); the buttons never do.
+    for (const b of screen.getAllByRole('button'))
+      expect(b.className).not.toContain('wrap-anywhere');
   });
 
   it('has no axe violations', async () => {

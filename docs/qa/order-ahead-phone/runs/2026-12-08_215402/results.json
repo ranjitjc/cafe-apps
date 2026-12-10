@@ -1,0 +1,1148 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead-phone/"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402",
+          "feature": "order-ahead-phone",
+          "runId": "2026-12-08_215402"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "order-ahead-phone/screens.spec.ts",
+      "file": "order-ahead-phone/screens.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phone screens (app), 390x844",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 39,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2,
+                      "error": {
+                        "message": "Error: phone preview exited early (1):\n",
+                        "stack": "Error: phone preview exited early (1):\n\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                          "column": 40,
+                          "line": 127
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/stack.ts:127\n\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m until \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m30_000\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mwhile\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m until) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     \u001b[36mif\u001b[39m (child\u001b[33m.\u001b[39mexitCode \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${what} exited early (${child.exitCode}):\\n${log.join('')}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     \u001b[36mtry\u001b[39m {\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m fetch(url))\u001b[33m.\u001b[39mok) \u001b[36mreturn\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m     } \u001b[36mcatch\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                            "column": 40,
+                            "line": 127
+                          },
+                          "message": "Error: phone preview exited early (1):\n\n\n   at lib/stack.ts:127\n\n  125 |   const until = Date.now() + 30_000;\n  126 |   while (Date.now() < until) {\n> 127 |     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\\n${log.join('')}`);\n      |                                        ^\n  128 |     try {\n  129 |       if ((await fetch(url)).ok) return;\n  130 |     } catch {\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:54:04.219Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts/order-ahead-phone-screens--97571-ry-screen-of-the-order-flow-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                        "column": 40,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-b225e58f90e854c1937a",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 40,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone screens (app), 320 wide",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 39,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2,
+                      "error": {
+                        "message": "Error: phone preview exited early (1):\n",
+                        "stack": "Error: phone preview exited early (1):\n\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                          "column": 40,
+                          "line": 127
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/stack.ts:127\n\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m until \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m30_000\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mwhile\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m until) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     \u001b[36mif\u001b[39m (child\u001b[33m.\u001b[39mexitCode \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${what} exited early (${child.exitCode}):\\n${log.join('')}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     \u001b[36mtry\u001b[39m {\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m fetch(url))\u001b[33m.\u001b[39mok) \u001b[36mreturn\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m     } \u001b[36mcatch\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                            "column": 40,
+                            "line": 127
+                          },
+                          "message": "Error: phone preview exited early (1):\n\n\n   at lib/stack.ts:127\n\n  125 |   const until = Date.now() + 30_000;\n  126 |   while (Date.now() < until) {\n> 127 |     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\\n${log.join('')}`);\n      |                                        ^\n  128 |     try {\n  129 |       if ((await fetch(url)).ok) return;\n  130 |     } catch {\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:54:05.874Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts/order-ahead-phone-screens--1cc79-ry-screen-of-the-order-flow-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                        "column": 40,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-3a3653ae419a347fcd4c",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 40,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone screens (app), 390x844 with text at 200%",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 39,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2,
+                      "error": {
+                        "message": "Error: phone preview exited early (1):\n",
+                        "stack": "Error: phone preview exited early (1):\n\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                          "column": 40,
+                          "line": 127
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/stack.ts:127\n\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m until \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m30_000\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mwhile\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m until) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     \u001b[36mif\u001b[39m (child\u001b[33m.\u001b[39mexitCode \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${what} exited early (${child.exitCode}):\\n${log.join('')}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     \u001b[36mtry\u001b[39m {\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m fetch(url))\u001b[33m.\u001b[39mok) \u001b[36mreturn\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m     } \u001b[36mcatch\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                            "column": 40,
+                            "line": 127
+                          },
+                          "message": "Error: phone preview exited early (1):\n\n\n   at lib/stack.ts:127\n\n  125 |   const until = Date.now() + 30_000;\n  126 |   while (Date.now() < until) {\n> 127 |     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\\n${log.join('')}`);\n      |                                        ^\n  128 |     try {\n  129 |       if ((await fetch(url)).ok) return;\n  130 |     } catch {\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:54:07.307Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts/order-ahead-phone-screens--86867-ry-screen-of-the-order-flow-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                        "column": 40,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-ae2b6a43cb698b29cc9b",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 40,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone screens (app), 320 wide with text at 200%",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 39,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on every screen of the order flow",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2,
+                      "error": {
+                        "message": "Error: phone preview exited early (1):\n",
+                        "stack": "Error: phone preview exited early (1):\n\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                          "column": 40,
+                          "line": 127
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/stack.ts:127\n\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m until \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m30_000\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mwhile\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m until) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     \u001b[36mif\u001b[39m (child\u001b[33m.\u001b[39mexitCode \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${what} exited early (${child.exitCode}):\\n${log.join('')}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     \u001b[36mtry\u001b[39m {\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m fetch(url))\u001b[33m.\u001b[39mok) \u001b[36mreturn\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m     } \u001b[36mcatch\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                            "column": 40,
+                            "line": 127
+                          },
+                          "message": "Error: phone preview exited early (1):\n\n\n   at lib/stack.ts:127\n\n  125 |   const until = Date.now() + 30_000;\n  126 |   while (Date.now() < until) {\n> 127 |     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\\n${log.join('')}`);\n      |                                        ^\n  128 |     try {\n  129 |       if ((await fetch(url)).ok) return;\n  130 |     } catch {\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:54:08.846Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts/order-ahead-phone-screens--f5c83-ry-screen-of-the-order-flow-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                        "column": 40,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-9db2db30e26f4cc51af4",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 40,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Phone app (app), page basics",
+          "file": "order-ahead-phone/screens.spec.ts",
+          "line": 116,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the dev panel is only there with ?dev, and money, times and wording follow the US rules",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2,
+                      "error": {
+                        "message": "Error: phone preview exited early (1):\n",
+                        "stack": "Error: phone preview exited early (1):\n\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                          "column": 40,
+                          "line": 127
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/stack.ts:127\n\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m until \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m30_000\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mwhile\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m until) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     \u001b[36mif\u001b[39m (child\u001b[33m.\u001b[39mexitCode \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${what} exited early (${child.exitCode}):\\n${log.join('')}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     \u001b[36mtry\u001b[39m {\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m fetch(url))\u001b[33m.\u001b[39mok) \u001b[36mreturn\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m     } \u001b[36mcatch\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                            "column": 40,
+                            "line": 127
+                          },
+                          "message": "Error: phone preview exited early (1):\n\n\n   at lib/stack.ts:127\n\n  125 |   const until = Date.now() + 30_000;\n  126 |   while (Date.now() < until) {\n> 127 |     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\\n${log.join('')}`);\n      |                                        ^\n  128 |     try {\n  129 |       if ((await fetch(url)).ok) return;\n  130 |     } catch {\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:54:10.400Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts/order-ahead-phone-screens--85b27-wording-follow-the-US-rules-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                        "column": 40,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-19af0357342e277e534c",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 117,
+              "column": 3
+            },
+            {
+              "title": "a placed order shows dollars, the 12-hour cafe-zone time and the order-number heading",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2,
+                      "error": {
+                        "message": "Error: phone preview exited early (1):\n",
+                        "stack": "Error: phone preview exited early (1):\n\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                          "column": 40,
+                          "line": 127
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/stack.ts:127\n\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m until \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m30_000\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mwhile\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m until) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     \u001b[36mif\u001b[39m (child\u001b[33m.\u001b[39mexitCode \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${what} exited early (${child.exitCode}):\\n${log.join('')}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     \u001b[36mtry\u001b[39m {\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m fetch(url))\u001b[33m.\u001b[39mok) \u001b[36mreturn\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m     } \u001b[36mcatch\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                            "column": 40,
+                            "line": 127
+                          },
+                          "message": "Error: phone preview exited early (1):\n\n\n   at lib/stack.ts:127\n\n  125 |   const until = Date.now() + 30_000;\n  126 |   while (Date.now() < until) {\n> 127 |     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\\n${log.join('')}`);\n      |                                        ^\n  128 |     try {\n  129 |       if ((await fetch(url)).ok) return;\n  130 |     } catch {\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:54:11.853Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts/order-ahead-phone-screens--9dff1-nd-the-order-number-heading-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                        "column": 40,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-a6bbb33510ffe674414e",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 129,
+              "column": 3
+            },
+            {
+              "title": "the cart link name carries the count (\"Cart, 1 item\") and the menu announces the add",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1,
+                      "error": {
+                        "message": "Error: phone preview exited early (1):\n",
+                        "stack": "Error: phone preview exited early (1):\n\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                          "column": 40,
+                          "line": 127
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/stack.ts:127\n\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m until \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m30_000\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mwhile\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m until) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     \u001b[36mif\u001b[39m (child\u001b[33m.\u001b[39mexitCode \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${what} exited early (${child.exitCode}):\\n${log.join('')}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     \u001b[36mtry\u001b[39m {\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m fetch(url))\u001b[33m.\u001b[39mok) \u001b[36mreturn\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m     } \u001b[36mcatch\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                            "column": 40,
+                            "line": 127
+                          },
+                          "message": "Error: phone preview exited early (1):\n\n\n   at lib/stack.ts:127\n\n  125 |   const until = Date.now() + 30_000;\n  126 |   while (Date.now() < until) {\n> 127 |     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\\n${log.join('')}`);\n      |                                        ^\n  128 |     try {\n  129 |       if ((await fetch(url)).ok) return;\n  130 |     } catch {\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:54:13.267Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts/order-ahead-phone-screens--b856f--the-menu-announces-the-add-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                        "column": 40,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "54ae093c8c75785304a9-dead0774dfacf8885661",
+              "file": "order-ahead-phone/screens.spec.ts",
+              "line": 141,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead-phone/states.spec.ts",
+      "file": "order-ahead-phone/states.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phone states (app)",
+          "file": "order-ahead-phone/states.spec.ts",
+          "line": 47,
+          "column": 6,
+          "specs": [
+            {
+              "title": "P0-1 closed: the message, no live role on first load, accessible at 390 and with text at 200%",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1,
+                      "error": {
+                        "message": "Error: phone preview exited early (1):\n",
+                        "stack": "Error: phone preview exited early (1):\n\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                          "column": 40,
+                          "line": 127
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/stack.ts:127\n\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m until \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m30_000\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mwhile\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m until) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     \u001b[36mif\u001b[39m (child\u001b[33m.\u001b[39mexitCode \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${what} exited early (${child.exitCode}):\\n${log.join('')}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     \u001b[36mtry\u001b[39m {\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m fetch(url))\u001b[33m.\u001b[39mok) \u001b[36mreturn\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m     } \u001b[36mcatch\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                            "column": 40,
+                            "line": 127
+                          },
+                          "message": "Error: phone preview exited early (1):\n\n\n   at lib/stack.ts:127\n\n  125 |   const until = Date.now() + 30_000;\n  126 |   while (Date.now() < until) {\n> 127 |     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\\n${log.join('')}`);\n      |                                        ^\n  128 |     try {\n  129 |       if ((await fetch(url)).ok) return;\n  130 |     } catch {\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:54:14.699Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts/order-ahead-phone-states-P-c6076-t-390-and-with-text-at-200--chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                        "column": 40,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-19ae4e02463e995542c3",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "P0-2 and P0-3 paused, then resumed when a tablet reconnects: paused text, resumed is polite",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1,
+                      "error": {
+                        "message": "Error: phone preview exited early (1):\n",
+                        "stack": "Error: phone preview exited early (1):\n\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                          "column": 40,
+                          "line": 127
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/stack.ts:127\n\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m until \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m30_000\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mwhile\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m until) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     \u001b[36mif\u001b[39m (child\u001b[33m.\u001b[39mexitCode \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${what} exited early (${child.exitCode}):\\n${log.join('')}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     \u001b[36mtry\u001b[39m {\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m fetch(url))\u001b[33m.\u001b[39mok) \u001b[36mreturn\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m     } \u001b[36mcatch\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                            "column": 40,
+                            "line": 127
+                          },
+                          "message": "Error: phone preview exited early (1):\n\n\n   at lib/stack.ts:127\n\n  125 |   const until = Date.now() + 30_000;\n  126 |   while (Date.now() < until) {\n> 127 |     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\\n${log.join('')}`);\n      |                                        ^\n  128 |     try {\n  129 |       if ((await fetch(url)).ok) return;\n  130 |     } catch {\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:54:16.131Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts/order-ahead-phone-states-P-7f95e-used-text-resumed-is-polite-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                        "column": 40,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-da6c2ecd4a74944b2924",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 63,
+              "column": 3
+            },
+            {
+              "title": "P0-4 offline: \"You're offline. Last updated\", polite not alert, then back online",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1,
+                      "error": {
+                        "message": "Error: phone preview exited early (1):\n",
+                        "stack": "Error: phone preview exited early (1):\n\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                          "column": 40,
+                          "line": 127
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/stack.ts:127\n\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m until \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m30_000\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mwhile\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m until) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     \u001b[36mif\u001b[39m (child\u001b[33m.\u001b[39mexitCode \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${what} exited early (${child.exitCode}):\\n${log.join('')}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     \u001b[36mtry\u001b[39m {\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m fetch(url))\u001b[33m.\u001b[39mok) \u001b[36mreturn\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m     } \u001b[36mcatch\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                            "column": 40,
+                            "line": 127
+                          },
+                          "message": "Error: phone preview exited early (1):\n\n\n   at lib/stack.ts:127\n\n  125 |   const until = Date.now() + 30_000;\n  126 |   while (Date.now() < until) {\n> 127 |     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\\n${log.join('')}`);\n      |                                        ^\n  128 |     try {\n  129 |       if ((await fetch(url)).ok) return;\n  130 |     } catch {\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:54:17.556Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts/order-ahead-phone-states-P-7da36--not-alert-then-back-online-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                        "column": 40,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-a9a9a431cac91efea9bb",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 83,
+              "column": 3
+            },
+            {
+              "title": "P5-12 payment failed: the locked sentence, the banner is focused with no live role, Try again works",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1,
+                      "error": {
+                        "message": "Error: phone preview exited early (1):\n",
+                        "stack": "Error: phone preview exited early (1):\n\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                          "column": 40,
+                          "line": 127
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/stack.ts:127\n\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m until \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m30_000\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mwhile\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m until) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     \u001b[36mif\u001b[39m (child\u001b[33m.\u001b[39mexitCode \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${what} exited early (${child.exitCode}):\\n${log.join('')}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     \u001b[36mtry\u001b[39m {\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m fetch(url))\u001b[33m.\u001b[39mok) \u001b[36mreturn\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m     } \u001b[36mcatch\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                            "column": 40,
+                            "line": 127
+                          },
+                          "message": "Error: phone preview exited early (1):\n\n\n   at lib/stack.ts:127\n\n  125 |   const until = Date.now() + 30_000;\n  126 |   while (Date.now() < until) {\n> 127 |     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\\n${log.join('')}`);\n      |                                        ^\n  128 |     try {\n  129 |       if ((await fetch(url)).ok) return;\n  130 |     } catch {\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:54:18.981Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts/order-ahead-phone-states-P-2e38c-o-live-role-Try-again-works-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                        "column": 40,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-c5de895bb7b55d2a6afa",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 101,
+              "column": 3
+            },
+            {
+              "title": "P6 Received, Being made, Running late, Ready, Pickup overdue: wording, polite status and accessibility",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1,
+                      "error": {
+                        "message": "Error: phone preview exited early (1):\n",
+                        "stack": "Error: phone preview exited early (1):\n\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                          "column": 40,
+                          "line": 127
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/stack.ts:127\n\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m until \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m30_000\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mwhile\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m until) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     \u001b[36mif\u001b[39m (child\u001b[33m.\u001b[39mexitCode \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${what} exited early (${child.exitCode}):\\n${log.join('')}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     \u001b[36mtry\u001b[39m {\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m fetch(url))\u001b[33m.\u001b[39mok) \u001b[36mreturn\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m     } \u001b[36mcatch\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                            "column": 40,
+                            "line": 127
+                          },
+                          "message": "Error: phone preview exited early (1):\n\n\n   at lib/stack.ts:127\n\n  125 |   const until = Date.now() + 30_000;\n  126 |   while (Date.now() < until) {\n> 127 |     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\\n${log.join('')}`);\n      |                                        ^\n  128 |     try {\n  129 |       if ((await fetch(url)).ok) return;\n  130 |     } catch {\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:54:20.409Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts/order-ahead-phone-states-P-ba355-te-status-and-accessibility-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                        "column": 40,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-0da296c44c150e49408d",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 128,
+              "column": 3
+            },
+            {
+              "title": "P6-11 to P6-17 unavailable item: notice, one minute left, window ends with a system refund and cancel",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1,
+                      "error": {
+                        "message": "Error: phone preview exited early (1):\n",
+                        "stack": "Error: phone preview exited early (1):\n\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                          "column": 40,
+                          "line": 127
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/stack.ts:127\n\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m until \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m30_000\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mwhile\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m until) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     \u001b[36mif\u001b[39m (child\u001b[33m.\u001b[39mexitCode \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${what} exited early (${child.exitCode}):\\n${log.join('')}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     \u001b[36mtry\u001b[39m {\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m fetch(url))\u001b[33m.\u001b[39mok) \u001b[36mreturn\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m     } \u001b[36mcatch\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                            "column": 40,
+                            "line": 127
+                          },
+                          "message": "Error: phone preview exited early (1):\n\n\n   at lib/stack.ts:127\n\n  125 |   const until = Date.now() + 30_000;\n  126 |   while (Date.now() < until) {\n> 127 |     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\\n${log.join('')}`);\n      |                                        ^\n  128 |     try {\n  129 |       if ((await fetch(url)).ok) return;\n  130 |     } catch {\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:54:21.828Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts/order-ahead-phone-states-P-6e20b--a-system-refund-and-cancel-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                        "column": 40,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-279dcfa2cd9b5981ada1",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 158,
+              "column": 3
+            },
+            {
+              "title": "P6-C1 cancel dialog: a real dialog with the locked question, focus inside, Escape closes, then Canceled by you",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1,
+                      "error": {
+                        "message": "Error: phone preview exited early (1):\n",
+                        "stack": "Error: phone preview exited early (1):\n\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                          "column": 40,
+                          "line": 127
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/stack.ts:127\n\n \u001b[90m 125 |\u001b[39m   \u001b[36mconst\u001b[39m until \u001b[33m=\u001b[39m \u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m+\u001b[39m \u001b[35m30_000\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mwhile\u001b[39m (\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow() \u001b[33m<\u001b[39m until) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m     \u001b[36mif\u001b[39m (child\u001b[33m.\u001b[39mexitCode \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${what} exited early (${child.exitCode}):\\n${log.join('')}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m     \u001b[36mtry\u001b[39m {\n \u001b[90m 129 |\u001b[39m       \u001b[36mif\u001b[39m ((\u001b[36mawait\u001b[39m fetch(url))\u001b[33m.\u001b[39mok) \u001b[36mreturn\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m     } \u001b[36mcatch\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                            "column": 40,
+                            "line": 127
+                          },
+                          "message": "Error: phone preview exited early (1):\n\n\n   at lib/stack.ts:127\n\n  125 |   const until = Date.now() + 30_000;\n  126 |   while (Date.now() < until) {\n> 127 |     if (child.exitCode !== null) throw new Error(`${what} exited early (${child.exitCode}):\\n${log.join('')}`);\n      |                                        ^\n  128 |     try {\n  129 |       if ((await fetch(url)).ok) return;\n  130 |     } catch {\n    at waitFor (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:127:40)\n    at buildApps (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:438:7)\n    at Object.exports.test._test.test.extend.stackBuild.scope (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts:453:34)"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "\u001b[33m[plugin builtin:vite-reporter] \u001b[33;1m\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[0m\u001b[39m\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T02:54:23.241Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-phone/runs/2026-12-08_215402/artifacts/order-ahead-phone-states-P-ce17b-closes-then-Canceled-by-you-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/stack.ts",
+                        "column": 40,
+                        "line": 127
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "21dcf0029cdaf178895d-450358be2be60b1abc71",
+              "file": "order-ahead-phone/states.spec.ts",
+              "line": 192,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T02:54:03.622Z",
+    "duration": 20795.524,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 14,
+    "flaky": 0
+  }
+}

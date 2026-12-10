@@ -1,5 +1,8 @@
 /**
  * T1 Order list (tablet flow §2.3, §2.4, §2.14; state inventory T1-1 to T1-9, T1b, T1c, T1d).
+ * T1b-1 and T1b-2 (changes summary: hidden, or the count of orders with a change waiting); T1c-1
+ * and T1c-2 (Later today collapsed or expanded; collapsed on every load); T1-7 (ordering hours
+ * end or start): nothing extra, by design.
  * Design: docs/ui/order-ahead-tablet/order-list.html (Later today full width at the top, then
  * Received, Being made and Ready side by side; the DS tablet page header with the clock right
  * after "Orders", then the changes summary, "Finished today" and "Menu" at the inline end).

@@ -259,8 +259,8 @@ export function OrderCard(props: OrderCardProps) {
         data-attention={level ?? undefined}
       >
         <div className="detail-col-main flex flex-col gap-5" data-part="detail-main">
-          {/* TODO(design-gap DS-T2-cue): the detail layout has no header, so the cue tag's place
-              in T2 isn't drawn; it stays first in the main column until Design Systems says. */}
+          {/* T2 has no header: the cue tag is first in the main column, on its own line above
+              the order status (components.md §8, 0.6.6). */}
           {cueTag ? <div className="flex flex-wrap gap-2">{cueTag}</div> : null}
           {status}
           {startBy}

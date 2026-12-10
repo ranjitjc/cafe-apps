@@ -22,6 +22,7 @@ import {
   rid,
   SEC,
   startTestServer,
+  tempDbPath,
   TestClient,
 } from './test/harness.ts';
 
@@ -98,6 +99,89 @@ describe('push on', () => {
     expect(await (await fetch(`${server.httpUrl}/push/public-key`)).json()).toEqual({
       publicKey: vapid.publicKey,
     });
+  });
+
+  it('refuses endpoints the server must not call, and keeps at most 5 subscriptions per order', async () => {
+    const { tablet, order, subscribe } = await setup(true);
+    for (const bad of ['http://127.0.0.1/x', 'https://192.168.0.9/x', 'https://localhost/x']) {
+      const r = await subscribe(bad);
+      expect(r).toMatchObject({ type: 'error', code: 'bad_message' });
+    }
+    for (let i = 1; i <= 7; i++) await subscribe(`https://push.example.com/sub/${i}`);
+    await tablet.request(barista(order.id, 'start_making', 'received'));
+    await tablet.request(barista(order.id, 'mark_ready', 'being_made'));
+    await advance(tablet, 10 * SEC);
+    await sent();
+    expect(sendNotification.mock.calls.map((c) => c[0].endpoint).sort()).toEqual(
+      [3, 4, 5, 6, 7].map((i) => `https://push.example.com/sub/${i}`),
+    );
+  });
+
+  it('refuses a look-alike of a known push host, and accepts the known hosts (review 1 issue 13)', async () => {
+    const { subscribe } = await setup(true);
+    for (const bad of [
+      'https://fcm.googleapis.com.evil.example/fcm/send/abc',
+      'https://push.evil.example/send',
+      'https://example.com.evil.net/send',
+    ])
+      expect(await subscribe(bad), bad).toMatchObject({ type: 'error', code: 'bad_message' });
+    for (const good of [
+      'https://fcm.googleapis.com/fcm/send/abc',
+      'https://updates.push.services.mozilla.com/wpush/v2/abc',
+      'https://web.push.apple.com/QGxyz',
+    ])
+      expect(await subscribe(good), good).toMatchObject({ ok: true });
+  });
+
+  it('a production server (no extra suffixes) refuses the test hosts', async () => {
+    await server.stop();
+    server = await startTestServer({ vapid, pushAllowedHostSuffixes: [] });
+    const phone = track(await TestClient.connect(server.url, 'customer'));
+    const placed = await placeOrder(phone);
+    const sub = (endpoint: string) =>
+      phone.request({
+        type: 'push_subscribe',
+        requestId: rid(),
+        access: [placed.access],
+        subscription: { endpoint, keys: { p256dh: 'p', auth: 'a' } },
+      });
+    expect(await sub('https://push.example.com/sub/1')).toMatchObject({ code: 'bad_message' });
+    expect(await sub('https://fcm.googleapis.com/fcm/send/abc')).toMatchObject({ ok: true });
+  });
+
+  it('send-time recheck: a stored subscription whose host is no longer allowed is skipped, the allowed one is still sent to', async () => {
+    const databasePath = tempDbPath();
+    // First run: both hosts are allowed when the subscriptions are stored.
+    server = await startTestServer({ vapid, databasePath });
+    const phone = track(await TestClient.connect(server.url, 'customer'));
+    const placed = await placeOrder(phone);
+    for (const endpoint of [
+      'https://push.example.com/sub/old',
+      'https://push.example.invalid/sub/ok',
+    ])
+      expect(
+        await phone.request({
+          type: 'push_subscribe',
+          requestId: rid(),
+          access: [placed.access],
+          subscription: { endpoint, keys: { p256dh: 'p', auth: 'a' } },
+        }),
+      ).toMatchObject({ ok: true });
+    await server.stop();
+    // Second run, same database: the allow-list changed (PUSH_ALLOWED_HOST_SUFFIXES), so
+    // "example.com" is no longer allowed, but its stored subscription is still in the database.
+    sendNotification.mockClear();
+    server = await startTestServer({
+      vapid,
+      databasePath,
+      pushAllowedHostSuffixes: ['example.invalid'],
+    });
+    const tablet = track(await TestClient.connect(server.url, 'barista'));
+    await markUnavailable(tablet, { kind: 'menu_item', menuItemId: 'latte' });
+    await server.push.idle();
+    expect(sendNotification.mock.calls.map((c) => c[0].endpoint)).toEqual([
+      'https://push.example.invalid/sub/ok',
+    ]);
   });
 
   it('B3/S10: Ready only on ready confirmed; nothing for Start making or Mark ready itself', async () => {

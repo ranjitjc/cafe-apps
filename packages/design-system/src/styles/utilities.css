@@ -116,6 +116,7 @@
  */
 @utility badge-box {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -130,6 +131,7 @@
 
 @utility tag-box-edged {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -149,6 +151,7 @@
 
 @utility tag-box {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -159,6 +162,58 @@
     calc((var(--tag-min-height) - var(--type-label-size) * var(--line-height-body)) / 2)
   );
   border-radius: var(--radius-sm);
+}
+
+/*
+ * Option rows (components.md §3, "Focus scrolls the whole row into view", 0.6.8): the row's
+ * scroll margin is the focus ring plus its offset, on top of the page's scroll padding (which
+ * holds the measured sticky heights, patterns.md §1).
+ */
+@utility scroll-margin-ring {
+  scroll-margin-block: calc(var(--focus-ring-width) + var(--focus-ring-offset));
+}
+
+/*
+ * The label of a badge or tag wraps at word boundaries only: the flex basis is the longest word,
+ * so when that word doesn't fit beside the icon the label drops under it (and then wraps between
+ * words) instead of the word breaking mid-word. A word longer than the whole box still breaks as a
+ * last resort (`break-word` doesn't shrink the min-content size, unlike `anywhere`).
+ */
+@utility badge-text {
+  flex: 1 1 min-content;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/*
+ * Button box (components.md §1 "Label wrapping: between words only", 0.6.10): at least the control
+ * height (grows with the label's lines), never narrower than the target minimum or the longest
+ * word, never wider than its container. `min-content` is only the longest word because the label
+ * uses overflow-wrap: break-word (never `anywhere` or break-all, which shrink min-content).
+ */
+@utility button-box {
+  min-block-size: var(--control-height);
+  min-inline-size: max(var(--target-min), min-content);
+  max-inline-size: 100%;
+  white-space: normal;
+  flex: 0 1 auto;
+}
+
+/* The label inside a button: wraps between words; a word wider than the row breaks last. */
+@utility button-label {
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+/*
+ * Banner actions group (components.md §9 "Banner layout and large text", 0.6.10): natural width,
+ * never narrower than its longest word, never wider than the message column. It drops under the
+ * message (wrapping row) when the longest word doesn't fit beside it.
+ */
+@utility banner-actions {
+  flex: 0 1 auto;
+  min-inline-size: min-content;
+  max-inline-size: 100%;
 }
 
 /* Icon centered on the first line of a label-size line (not on the whole box). */
