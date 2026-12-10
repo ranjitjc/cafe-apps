@@ -127,3 +127,31 @@ UX changed one string and added one rule. Version stays **0.7.0**; no token, com
 - **Left alone as history:** the "Closed in UX revision 2026-12-10c" paragraph and the UX hand-off line in "Decided conflicts", the README changelog rows, and `features/order-ahead-tablet.md` ("aligned with 10b").
 
 Files changed: `docs/design-system/features/order-ahead-tablet-passcode.md`, `docs/design-system/README.md`, this file. Not touched: `components.md`, `patterns.md` (no revision reference to update), UX docs, `docs/ui/`, code, `tokens.css`. Uncommitted (no shell).
+
+---
+
+## Decision 2026-12-10: UI's proposed addition (min-inline-size and minmax track) for narrow widths at large text
+
+**Decision: accepted, widened.** Version stays **0.7.0** (no bump).
+
+**Proposal (UI, `03-ui.md` "QA fix 2026-12-10"):** inside a grid or flex layout, the field and its form need `min-inline-size: 0` and the form's grid track `minmax(0, 1fr)`.
+
+**Reuse ladder.** Rung 1/2: it adds no component, variant, state or token. It is a usage rule for the existing text input (components.md §2) and the existing tablet grid (README "Layout"). Nothing existing was wrong; the rule was missing. So it is recorded as wording, not as an addition to the parts list. It is widened because UI's wording covers only the field, while the two fixes (UI's frames, Build's `PasscodeStep.tsx` and `grid-single-column`) show the cause is the layout: rem-based gaps double with text size, so the 12-column grid plus gaps exceeds the screen, and grid items default to `min-inline-size: auto`. The extra clause (below `--breakpoint-tablet-min` a block is one `minmax(0, 1fr)` column; the 12-column grid and gap start at it) is Build's finding and is the rule that keeps any block on the grid safe.
+
+**Why 0.7.0 and not 0.7.1.** Nothing is added, renamed or retired; the rule records behavior already built and approved in frames, and 0.7.0 was not released (same-day follow-ups to 0.7.0 are already recorded this way). A bump would make Build change `version.ts`, `package.json` and the describe title and `toBe` in `packages/design-system/src/tailwind.test.ts` for no reader benefit. **Code version test: no change.** README stays 0.7.0, code stays 0.7.0.
+
+**Where it is written**
+- `components.md` §2 Secret entry: new bullet "Never wider than its container (0.7.0)", stated for every text input.
+- `patterns.md` §1 (after "Large text"): new "Grids and narrow widths at large text" with three rules; §20 new rule 12 pointing to it.
+- `README.md` Tablet guidance: one bullet; it names the `grid-single-column` utility because the README already mentions generated utilities; changelog 0.7.0 row extended.
+- Not touched: `tokens.css`, feature specs (they don't quote layout widths; the tablet passcode spec's large-text bullet is already covered by §20 rule 11 and 12).
+
+**StartScreen (T1-0 per Build; T0-1 in the docs).** The docs say the start screen block is the middle 4 of 12 columns (patterns.md §17, "Block width"), with no rule for narrow widths. So the same overflow is possible at 390 px and 200% text. I wrote rule 1 of the new section to cover it and rule 3 asks for the check; I did not mark it as confirmed (QA is checking). It has no input, so rule 2 doesn't apply.
+
+**Code and frames**
+- **Frames (UI):** nothing further for `passcode.html`; the QA fix already follows the rule. UI to check other 12-column frames at 390 px and 200% text (T0-1 start screen) if QA finds an overflow.
+- **Code (Build):** nothing required for the passcode step. Check `StartScreen` and any other component on the 12-column grid for `grid-single-column` below `tablet-min` once QA reports. No token change, no version change, no test change.
+
+**Questions:** none blocking. Assumption: T0-1's frames and `StartScreen` are the only other 12-column single-block screens; the T1 board uses its own card grid, which wraps and isn't covered here.
+
+Files changed: `docs/design-system/README.md`, `docs/design-system/components.md`, `docs/design-system/patterns.md`, this file. Not touched: `tokens.css`, `docs/ui/`, code. Uncommitted (no shell).
