@@ -1,0 +1,90 @@
+# Build report: barista passcode (tablet and server)
+
+Builder: Build. Date: 2026-12-10. Branch `claude/order-ahead-passcode`. Built from: UX `passcode.md` and `flow.md` rev 2026-12-10c, design system **0.7.0** (`features/order-ahead-tablet-passcode.md`, `components.md`, `patterns.md` §20), UI frames `passcode.html`. Nothing in `docs/ux/`, `docs/ui/`, `docs/design-system/` or `.env` was touched.
+
+## Result in one paragraph
+
+With `BARISTA_PASSCODE` set, the server accepts the barista role only with a device token, issued once for the right passcode. A tablet with no token asks "is a passcode needed?", shows every state T0-2 to T0-17 with the UX copy word for word, and signs out cleanly (screens, dialogs, sounds and in-flight taps gone) when the server refuses its token. No passcode on a loopback `HOST` behaves as before; no passcode on any other `HOST` refuses to start. Typecheck, lint (0 errors, the same 19 known phone warnings), build and `tokens:check` pass. `pnpm test` 1281 passed (was 1176). The default e2e run is 19 of 19.
+
+## Answer to UX open question 5
+
+**Yes: a tablet without a valid token counts as "no tablet" for the 2-minute ordering pause.** The pause counts only barista connections that have been given a snapshot (`OrderService.baristaJoined`, `service.ts`). A `hello` with `role: "barista"` and no valid token never becomes a barista connection (the server sends `auth_required` and closes it), and a tablet sitting on the passcode step has no barista connection at all. So after 2 minutes customers see the paused banner, and signing in resumes ordering (S5, S6). Test: `apps/server/src/passcode.test.ts` ("a revoked tablet does not count as a connected tablet for the 2-minute ordering pause").
+
+**So line 4 of T0-5 and T0-17 (`passcode.signed_out.paused`) stays. No change to UX or UI is needed**, and I built it with the line. One qualifier you may want to keep in mind: the line is true while no other signed-in tablet is connected (the contract assumes one tablet).
+
+## What was built
+
+| Area | Where |
+| --- | --- |
+| Shared protocol (additive; `PROTOCOL_VERSION` stays 1) | `packages/orders/src/protocol.ts`: `passcode_status`, `passcode_check`, `hello.deviceToken`; server `passcode_state`, `passcode_result`, `auth_required`; limits and `normalizePasscode` |
+| Copy | `packages/orders/src/strings.ts`: 20 `passcode.*` keys and `title.passcode`; `strings.test.ts` checks each against `passcode.md` 4.1 word for word and that none is missing |
+| Server | `apps/server/src/passcode.ts` (start-up rules, `PasscodeGate`), `config.ts` (`baristaPasscode`), `server.ts` (hello gate, pre-hello messages, dev rule), `index.ts` (plain start-up error, exit 1) |
+| Design system 0.7.0 in code | `TextInput` secret entry (`beside`, `liveMessage` alert slot, `invalid`, `afterMessage`), `WaitCountdown` ("Seconds, wait"), `PasscodeStep` and `PasscodeWaiting` patterns, `useLiveSlotText`, `secret-field` utility; version in `version.ts`, `package.json`, `index.ts`, two literals in `tailwind.test.ts` |
+| Tablet | `passcode/{api,controller,tokens}.ts`, `screens/PasscodeScreen.tsx`, `App.tsx`, `sync/connection.ts` (`auth_required`, `deviceToken`), `actions.ts` and `alerts.ts` sign-out handling, `dev/devChannel.ts` (token) |
+| Docs | `.env.example`, `README.md`, `docs/build/order-ahead.md` §4, §9.2, §9.3a, §12.11; `docs/build/order-ahead-tablet.md` §3.1 (T0-n → code) and §9 |
+| e2e | `pnpm test:e2e:passcode` (separate run, 4 tests); default run unchanged |
+
+### Token design (your choice, documented in `order-ahead.md` §9.3a)
+
+A 32-byte random secret is made once and kept in the database (`meta`). It is **not** derived from the passcode: a token signed with a key made only from a 6-digit passcode would let anyone holding one token find the passcode offline in seconds. The signing key is `HMAC-SHA256(secret, passcode)`; a token is `v1.<random nonce>.<HMAC(key, nonce)>`. No token table. Changing the passcode changes the key, so every token fails at the next start; restarting with the same passcode keeps them. The passcode is compared as an HMAC with `timingSafeEqual`, tokens are verified with `timingSafeEqual`, and the passcode is never stored or logged. Lockout is per cafe and in memory (a restart clears it).
+
+### Questions went over the WebSocket, not HTTP
+
+`passcode_status` and `passcode_check` are two pre-`hello` messages on the existing socket. Reasons: the origin check already covers them, no CORS preflight to open for a POST (the server's CORS is GET-only), and the tablet tests reuse the fake socket. The tablet uses a short-lived socket of its own for each question, so nothing shares the order connection.
+
+## State map (T0-n → code → test)
+
+The full table is `docs/build/order-ahead-tablet.md` §3.1. All of T0-2 to T0-14 and T0-17 are built and tested in `apps/tablet/src/passcode.test.tsx` (36 tests) and `packages/design-system/src/__tests__/PasscodeStep.test.tsx`; T0-15 and T0-16 are T1's states reached from the new flow (T0-16 tested: "Reconnecting…", then "Back online.").
+
+Rules checked in tests: empty `role="alert"` slot in the page before use and text set after it; T0-17 opened already locked is static text outside the alert slot while T0-5 holds focus; the countdown is a sibling of the alert slot and never in `aria-describedby`; toggle usable while checking and locked and keeps focus; no `maxlength`, paste works; `autocomplete="current-password"`; field cleared only after a server-rejected passcode; same text twice cleared and set again; T0-11 banner removed at 0 moves focus to the field; T0-12 is `role="status"` and never moves focus; one title for the step; no offline banner or retry on sign-out; sign-out removes screens, an open dialog and every customer name from the page, stops the reminder sound, and drops the in-flight tap (no second request is ever sent).
+
+## "Done means" checklist
+
+| Criterion | How it is met |
+| --- | --- |
+| All states mapped with exact copy | §3.1 of the tablet notes; copy keys tested against `passcode.md` |
+| Wrong passcode | `passcode.test.ts` (gate and wire), `passcode.test.tsx` T0-9, e2e |
+| Lockout, 5 tries / 1 minute, per cafe | `passcode.test.ts` ("lockout… per cafe", gate unit tests with a fake clock), `passcode.test.tsx` T0-10, T0-12, e2e |
+| Reload during lockout | `passcode.test.tsx` ("a reload during a lockout opens the step already locked, with the time left"), server "arrives already locked", e2e |
+| 9+ digit paste | `passcode.test.tsx` T0-7 ("9 or more digits… never cut off", nothing sent), server `invalid` is not a try |
+| Token revoked by restart | `passcode.test.ts` (same DB: same passcode keeps the token, new passcode revokes), `passcode.test.tsx` T0-5, e2e (restart with another passcode) |
+| Start-up refusal | `passcode.test.ts` ("start-up rules"): exact UX §7 wording for no passcode on a non-loopback host and for a malformed passcode (never repeating it) |
+| Server never logs digits or tokens | `passcode.test.ts`: gate log and full-server log checked for the passcode, wrong entries, tokens |
+| Root test count | `pnpm test`: orders 591, server 125, design system 227, phone 184, tablet 154 = **1281** (1176 before) |
+| typecheck / lint / build / tokens | all pass; lint 0 errors and the same 19 known warnings (all in `apps/phone`) |
+| e2e 19 of 19, default run | `pnpm test:e2e`: 19 passed (`e2e/runs/2026-12-10_0540_f27ce14`, clean tree; an earlier run `2026-12-10_0534_43af27b` also 19) |
+| Also run | `pnpm test:e2e:passcode`: 4 passed, 6 of 6 repeated runs stable after fixing one flaky wait in my own spec |
+
+## Check against the design
+
+I built the tablet into a scratch folder with a passcode server and took screenshots at 1194 and 390 px (T0-4, T0-7, T0-9, T0-10, T0-11) and compared them with `passcode.html`. Layout, order of parts, the toggle beside the field and the blocked field and button match. Not compared: 200% text frames and the on-screen keyboard frames (needs a real device). Deviations:
+
+1. **T0-2 uses its own small block** (spinner and words, left aligned as in the frame) instead of `LoadingBlock`, which is centered and has `role="status"`. The spec says mode None.
+2. The field's flex floor of 8 body-size units is a hand-written utility (`secret-field`), with a comment saying what the 8 counts (DS review item 4).
+
+## What I could not check (needs a device or QA)
+
+- **Browser save-password prompt (UX Q7).** I cannot see browser UI from automation, so **this is unverified**. Expect it: with `autocomplete="current-password"` and a form that goes away after a successful submit, Chrome and Safari (iPadOS) may offer "Save password?". It would save the cafe passcode in that browser's password manager. On a shared counter tablet the token is already in that browser, so it adds little exposure, but the prompt is an extra tap for the barista once. QA to check on the real tablet browser; if it is intrusive, that is a UX decision (the alternatives are weaker for WCAG 3.3.8).
+- VoiceOver (iPadOS Safari), TalkBack, NVDA: double reading of the alert plus the field description. I did not build the pre-approved fallback (components.md §2 rule 4) because nothing was observed.
+- The on-screen keyboard keeping field, message and "Show orders" visible together; full screen and sound after the passcode submit on a real tablet (sound unlock runs synchronously in the submit tap, before the network answer; full screen is requested after the answer).
+- The QA suite (`tests/qa`) was **not run**: its runner writes into `docs/qa/`, which is QA's. Its tablet specs click "Show orders", which now appears after the passcode check (a moment on a loopback server); Playwright waits for it, but QA should re-run `order-ahead-tablet`.
+
+## Design gaps and decisions for owners
+
+| # | Item | Owner | What I did | Recommended |
+| --- | --- | --- | --- | --- |
+| 1 | A tablet that **never had a token** meets a server that now wants a passcode (it was started without one, then the server restarted with one). UX covers "a stored token rejected" only. | UX | Shows the step as T0-4 (no "You've been signed out.") unless the order list had loaded, then T0-5 | Accept, or say T0-5 always |
+| 2 | `passcode.signed_out.body` says "…Enter it to carry on." The repo's US-English test (contract revision 5) bans "carry on". | UX | Used the words exactly; exempted that one key in `strings.test.ts` with a comment | Change to "continue" if UX agrees |
+| 3 | The wrong-try count never expires on its own: it resets after a lockout or a correct passcode, so five stray typos over weeks cause a lockout. | UX / owner | Built as specified (one count per cafe) | Ask whether it should reset after some idle time |
+| 4 | The lockout is in memory: a server restart clears it. | owner | Accepted (restarting needs access to the machine) | Note only |
+| 5 | With a passcode, **the phone's `?dev` panel stops working** (dev messages need a signed-in tablet) and a customer snapshot says `devTools: false`. This follows your decision "dev messages from non-barista rejected". | CoS | Built; documented | Note only |
+| 6 | The tablet's `?dev` side channel now connects as a barista with its token when it has one, so while that socket is open it counts as a tablet for the pause logic. Dev only, passcode on only. | CoS | Built | Note only |
+| 7 | `tests/qa/lib/stack.ts` does not clear `BARISTA_PASSCODE`, so a value in the shell would turn the QA stack into a passcode run. The e2e harness now clears it. | CoS / QA | Not changed (fixed setup) | Add `BARISTA_PASSCODE: ''` to the server env there |
+
+## Other things to know
+
+- Existing tablet tests keep a stored token by default in `test/harness.tsx` (`renderApp` seeds `'test-token'`), so T0 is T0-1 at once; the new tests pass `tokens: memoryTokenStore()`. No existing test was changed except `config.test.ts` (its `HOST=0.0.0.0` case now needs a passcode, which is the new rule) and the "carry on" exemption in `strings.test.ts`. Nothing was skipped, disabled or deleted.
+- I ran `prettier --write` inside the design-system package once, which reformatted the generated token files; I regenerated them with `pnpm tokens` and `tokens:check` passes with no diff.
+- An empty file `/tmp/dbg.test.tsx` was created by a shell slip of mine. It is outside the repo and I did not delete it; remove it if you like.
+- No secrets in the repo; the only new variable is `BARISTA_PASSCODE` (placeholder, empty, in `.env.example`).
+- Commits on the branch (not pushed), after `83d0909`: `b39277a` protocol, copy and server; `ee68981` design system 0.7.0; `43af27b` tablet; `4bb1cbe` e2e passcode run; `f27ce14` docs; then the spec fix, this report and the e2e run records.

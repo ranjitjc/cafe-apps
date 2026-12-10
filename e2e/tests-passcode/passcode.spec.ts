@@ -80,11 +80,17 @@ test('five wrong tries lock out for a minute, also after a reload (per cafe), wi
 }) => {
   void server;
   await tablet.goto(env.tabletUrl);
-  for (let i = 0; i < 5; i++) {
-    await passcodeField(tablet).fill(WRONG);
-    await passcodeField(tablet).press('Enter');
-    if (i < 4) await expect(tablet.getByText(/tries? left/)).toBeVisible();
+  // Each wrong try shows its own count; wait for it before the next one.
+  for (const left of [
+    "That passcode isn't right. 4 tries left.",
+    "That passcode isn't right. 3 tries left.",
+    "That passcode isn't right. 2 tries left.",
+    "That passcode isn't right. 1 try left before a 1-minute wait.",
+  ]) {
+    await enter(tablet, WRONG);
+    await expect(tablet.getByText(left)).toBeVisible();
   }
+  await enter(tablet, WRONG);
   await expect(
     tablet.getByText('Too many wrong tries. Wait 1 minute, then try again.'),
   ).toBeVisible();
