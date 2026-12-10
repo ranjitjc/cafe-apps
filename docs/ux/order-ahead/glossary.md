@@ -6,6 +6,7 @@ Source of truth for how these terms behave: [order-contract.md](./order-contract
 
 **Changes:**
 
+- **2026-12-10 (barista passcode):** added **passcode** and **signed out** (tablet only; see "Counter tablet access" below). Additive only: no existing term, definition or locked wording changed, and the order contract is not changed.
 - **2026-12-07 (Phase 5 clarification):** **refused before payment** and **checkout attempt** now also cover the server's `invalid` refusal, a cart that no longer matches the menu (contract §5.6, Phase 5 clarification; phone flow 2026-12-07c, P3-11 and P3-11a). Definitions widened only: no term added, renamed or removed, and no locked wording changed.
 
 Items marked **(proposal)** come from the order contract's proposals and stay provisional until the related open question is answered. Items marked **(confirmed)** come from open questions the user has answered.
@@ -26,6 +27,17 @@ Items marked **(proposal)** come from the order contract's proposals and stay pr
 | **counter tablet** | The single landscape tablet at the counter running the barista app. In barista-facing copy, "tablet" is fine. | POS, terminal, iPad, kiosk, device (in copy) |
 | **phone** | The customer's own device running the customer app (a mobile website). | handset, mobile (as a noun) |
 | **counter** | The place in the cafe where customers pick up orders. | pickup point, collection point, bar, pass |
+
+## Counter tablet access
+
+Added 2026-12-10 for the barista passcode (tablet only; the customer phone never shows either term). Details: `docs/ux/order-ahead-tablet/passcode.md`.
+
+| Term | Definition | Words to avoid |
+| --- | --- | --- |
+| **passcode** (tablet only) | The cafe's one numeric code (6 to 8 digits) that the barista enters on the counter tablet. Customers never see or need it. | PIN, password, code, key, login |
+| **signed out** (tablet only) | The state where the tablet's stored permission no longer works, so it asks for the passcode again. Wording used in the message "You've been signed out." No buttons or labels say "sign in" or "log in"; the button stays "Show orders". | logged out, locked, kicked out, session expired |
+
+"Device token" and "lockout" are internal words: never in barista copy.
 
 ## Screens and groups
 
