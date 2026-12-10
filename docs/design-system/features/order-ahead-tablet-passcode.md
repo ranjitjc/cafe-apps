@@ -1,6 +1,6 @@
 # Component spec: order-ahead-tablet, barista passcode step
 
-**Design system:** 0.7.0 (2026-12-10). **Source:** `docs/ux/order-ahead-tablet/passcode.md` and `flow.md`, revision **2026-12-10b** (states T0-2 to T0-17, copy keys `passcode.*`, announcement modes, focus targets and focus rule 7, accessibility notes, section 9 open questions). Contract revision 5 is untouched. Extends [`order-ahead-tablet.md`](./order-ahead-tablet.md) (row T0). **Follow-up 2026-12-10 (still 0.7.0):** brought in line with revision 2026-12-10b; the five conflicts of the first version are decided (see "Decided conflicts" at the end).
+**Design system:** 0.7.0 (2026-12-10). **Source:** `docs/ux/order-ahead-tablet/passcode.md` and `flow.md`, revision **2026-12-10c** (states T0-2 to T0-17, copy keys `passcode.*`, announcement modes, focus targets and focus rule 7, accessibility notes, section 9 open questions). Contract revision 5 is untouched. Extends [`order-ahead-tablet.md`](./order-ahead-tablet.md) (row T0). **Follow-up 2026-12-10 (still 0.7.0):** brought in line with revision 2026-12-10b; the five conflicts of the first version are decided (see "Decided conflicts" at the end).
 **For:** UI, to draw the frames for T0-2 to T0-14 and T0-17 (T0-15 and T0-16 are T1's existing states). This says which parts to use and how; it does not lay out the screen. Copy is quoted from `passcode.md` section 4.1 by key; it is not written here.
 **Device:** `data-device="tablet"` (56 px targets, 60 px controls, 16 px minimum type). Landscape. The large-text checks (200%) start at **390 px**; button labels wrap between words only, never inside one (components.md §1 "Label wrapping").
 
@@ -86,11 +86,11 @@ Mode = components.md §9 announcement mode (Focused: no `role`, `tabindex="-1"`,
 4. **"Show passcode" during checking and lockout:** decided, usable. Closed.
 5. **T0-10 inline vs T0-11 banner:** kept by UX, different focus targets. Closed. If UI finds the look jarring, it is not a system rule.
 
-**Still open (UX, one wording point, not blocking):** UX rule 7 and the T0-17 "Clears when" cell say focus "was already in the field" when the inline lockout ends. After T0-17 opens already locked, focus may be on T0-5's container (or on the blocked field if the barista tabbed there). This spec says "focus doesn't move" in every inline case, which is true of both. Suggested UX wording: "focus stays where it is". **UX line:** passcode.md section 3.2 rule 7, and the T0-17 "Clears when" cell.
+**Closed in UX revision 2026-12-10c:** the one wording point (UX rule 7 and the T0-17 "Clears when" cell said focus "was already in the field" when an inline lockout ends) is fixed. UX now says "focus stays where it is" (it may be on T0-5's container if T0-17 opened already locked), which matches this spec. Nothing is open.
 
 ## Hand-off
 
 - **UI:** frames for T0-2 to T0-14 and T0-17 from the table (T0-17: T0-5 above, lockout inline under the field; one frame "arrived locked" and one "lockout starts now" are the same picture); check the five tests above; the on-screen keyboard check on the real tablet size; no new colors, sizes or radii.
 - **Build:** the secret-entry composition, the "entry not at fault" message state, the wait countdown, the two slots and the focus rules (including focus to the field when T0-11 ends, and the static lockout element in T0-17 opened already locked); one `<form>`. Keep the same input element when toggling its `type`. Confirm the open Build items (server "is a passcode needed", the paused line, `autocomplete` prompt). Bump the package to 0.7.0 when done.
-- **UX:** the one wording point above. Nothing else.
+- **UX:** nothing open (the wording point was fixed in revision 2026-12-10c).
 - **QA:** screen-reader check for double reading and cut-off alerts (components.md §2 fallback), VoiceOver on iPadOS Safari first.
