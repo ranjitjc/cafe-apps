@@ -129,11 +129,25 @@ export class ActionsController {
   private readonly listeners = new Set<() => void>();
   private unresolved: Unresolved[] = [];
   private pageId = 0;
+  /** Bumps when the tablet is signed out: answers to taps sent before that are dropped. */
+  private epoch = 0;
   ui: ActionsUi = { toast: () => {}, touch: () => {}, focusIsOn: () => false };
 
   constructor(private readonly conn: TabletConnection) {
     conn.onSnapshot((e) => this.handleSnapshot(e));
     conn.onOrder((e) => this.handleOrder(e));
+    conn.onSignedOut(() => this.signOut());
+  }
+
+  /**
+   * Signed out (passcode.md 2.3 C.3 and C.6): every tap in flight, open message and retry is
+   * dropped. Nothing is queued or retried; after signing in the list shows the server's truth.
+   */
+  signOut() {
+    this.epoch++;
+    this.unresolved = [];
+    this.pageId++;
+    this.set({ ...empty });
   }
 
   getState = () => this.state;
@@ -247,7 +261,9 @@ export class ActionsController {
     const msg = this.message(order, name);
     this.set({ pending: { ...this.state.pending, [order.id]: name } });
     if (retrying) this.setRetrying(order.id, true);
+    const epoch = this.epoch;
     const reply = await this.conn.request(msg, requestId);
+    if (epoch !== this.epoch) return; // signed out meanwhile: the tap is dropped, not retried
     this.set({ pending: omit(this.state.pending, order.id) });
     if (retrying) this.setRetrying(order.id, false);
     this.handleReply(order, name, requestId, reply);
@@ -367,11 +383,12 @@ export class ActionsController {
     this.clearPage();
     this.set({ menuError: null });
     if (fromOrder) this.ui.touch(fromOrder.orderId);
+    const epoch = this.epoch;
     const reply = await this.conn.request(
       { type: 'mark_unavailable', target, ...(fromOrder ? { fromOrder } : {}) },
       requestId,
     );
-    if (reply.kind !== 'result') return { kind: 'failed' };
+    if (reply.kind !== 'result' || epoch !== this.epoch) return { kind: 'failed' };
     const m = reply.message;
     if (m.ok || m.refusal.kind === 'duplicate') {
       if (fromOrder) this.inline({ type: 'action_succeeded', orderId: fromOrder.orderId });
@@ -410,7 +427,9 @@ export class ActionsController {
     if (this.state.menuPending[key]) return;
     this.clearPage();
     this.set({ menuPending: { ...this.state.menuPending, [key]: true }, menuError: null });
+    const epoch = this.epoch;
     const reply = await this.conn.request({ type: 'make_available', target }, requestId);
+    if (epoch !== this.epoch) return;
     this.set({ menuPending: omit(this.state.menuPending, key) });
     const ok =
       reply.kind === 'result' && (reply.message.ok || reply.message.refusal.kind === 'duplicate');

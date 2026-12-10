@@ -16,6 +16,12 @@
  *  - refreshing          connected again, waiting for the snapshot (T1-6)
  * Back online (T1d-4 / T1d-5) is `backOnline`, set from the snapshot's pause state, never on the
  * first load (tablet flow §2.14 step 6).
+ *
+ * Signed out (barista passcode, passcode.md 2.3 C): when the server answers `hello` with
+ * `auth_required` (the device token no longer works), the connection stops for good (no retries,
+ * no offline banner), pending requests are dropped, and `signedOut` is set. The held orders stay in
+ * memory only so that signing in again is a normal reconnect (T0-16): nothing shows them while
+ * `signedOut`. `start()` after a correct passcode connects again.
  */
 import {
   defaultConfig,
@@ -62,6 +68,8 @@ export interface TabletState {
    * cue record's business day use it (falling back to the shared default, `cafeTimeZone`).
    */
   timeZone: string | null;
+  /** The server refused this tablet's device token: show the passcode step (T0-5), not the orders. */
+  signedOut: boolean;
 }
 
 /** The cafe's time zone for `state`: the snapshot's, else the shared default. */
@@ -84,6 +92,13 @@ export interface OrderEvent {
   order: OrderView;
   events: DomainEvent[];
   serverNow: number;
+}
+
+export interface SignedOutEvent {
+  /** `token_rejected`: a token was sent and refused. `passcode_required`: none was sent. */
+  reason: 'token_rejected' | 'passcode_required';
+  /** The order list had been loaded (so it was showing) before this. */
+  wasLoaded: boolean;
 }
 
 export interface MenuEvent {
@@ -132,6 +147,8 @@ export interface ConnectionOptions {
   pauseAfterOfflineMs?: number;
   requestTimeoutMs?: number;
   backOnlineMs?: number;
+  /** The device token to send in `hello` (read each time), or null when the tablet has none. */
+  deviceToken?: () => string | null;
 }
 
 type Listener<T> = (event: T) => void;
@@ -149,6 +166,7 @@ const initialState: TabletState = {
   pausedLine: false,
   backOnline: null,
   timeZone: null,
+  signedOut: false,
 };
 
 export class TabletConnection {
@@ -157,6 +175,7 @@ export class TabletConnection {
   private readonly snapshotListeners = new Set<Listener<SnapshotEvent>>();
   private readonly orderListeners = new Set<Listener<OrderEvent>>();
   private readonly menuListeners = new Set<Listener<MenuEvent>>();
+  private readonly signedOutListeners = new Set<Listener<SignedOutEvent>>();
   private socket: WebSocketLike | null = null;
   private socketOpen = false;
   private attempt = 0;
@@ -212,6 +231,11 @@ export class TabletConnection {
     return () => this.menuListeners.delete(listener);
   }
 
+  onSignedOut(listener: Listener<SignedOutEvent>): () => void {
+    this.signedOutListeners.add(listener);
+    return () => this.signedOutListeners.delete(listener);
+  }
+
   /** Server-clock now. */
   serverNow(): number {
     return Date.now() + this.state.offsetMs;
@@ -235,8 +259,44 @@ export class TabletConnection {
   start(): void {
     if (!this.stopped) return;
     this.stopped = false;
-    if (this.state.phase === 'idle') this.set({ phase: 'loading' });
+    if (this.state.signedOut) {
+      // Signing back in: a reconnect if the list had been loaded (T1-6, then T1d-4 or T1d-5),
+      // else a normal first load (T1-1).
+      this.set({ signedOut: false, phase: this.state.loaded ? 'refreshing' : 'loading' });
+    } else if (this.state.phase === 'idle') this.set({ phase: 'loading' });
     this.connect();
+  }
+
+  /** The hello for this tablet, with its device token when it has one. */
+  private hello(): ClientMessage {
+    const deviceToken = this.options.deviceToken?.();
+    return {
+      type: 'hello',
+      protocol: PROTOCOL_VERSION,
+      role: 'barista',
+      clientId: this.options.clientId,
+      ...(deviceToken ? { deviceToken } : {}),
+    };
+  }
+
+  /**
+   * The server doesn't accept this tablet as the barista (passcode.md 2.3 C). Stop: no reconnect
+   * loop, no offline banner. What the screens do about it is the app's (`onSignedOut`).
+   */
+  private handleAuthRequired(reason: SignedOutEvent['reason']) {
+    const wasLoaded = this.state.loaded;
+    this.stop();
+    this.attempt = 0;
+    this.offlineSince = null;
+    this.recheckPending = false;
+    this.set({
+      signedOut: true,
+      phase: wasLoaded ? 'offline' : 'idle',
+      attempting: false,
+      pausedLine: false,
+      backOnline: null,
+    });
+    for (const l of this.signedOutListeners) l({ reason, wasLoaded });
   }
 
   stop(): void {
@@ -267,12 +327,7 @@ export class TabletConnection {
   recheck(): boolean {
     if (!this.socket || !this.socketOpen) return false;
     this.recheckPending = true;
-    this.sendRaw({
-      type: 'hello',
-      protocol: PROTOCOL_VERSION,
-      role: 'barista',
-      clientId: this.options.clientId,
-    });
+    this.sendRaw(this.hello());
     return true;
   }
 
@@ -292,12 +347,7 @@ export class TabletConnection {
       if (this.socket !== socket) return;
       this.socketOpen = true;
       if (this.state.loaded) this.set({ phase: 'refreshing', attempting: false });
-      this.sendRaw({
-        type: 'hello',
-        protocol: PROTOCOL_VERSION,
-        role: 'barista',
-        clientId: this.options.clientId,
-      });
+      this.sendRaw(this.hello());
       this.startPing();
     };
     socket.onmessage = (ev) => {
@@ -451,6 +501,8 @@ export class TabletConnection {
       case 'ordering_updated':
         this.set({ ...this.noteServerTime(msg.serverTime), ordering: msg.ordering });
         return;
+      case 'auth_required':
+        return this.handleAuthRequired(msg.reason);
       case 'pong':
         if (this.pongTimer) clearTimeout(this.pongTimer);
         this.pongTimer = null;

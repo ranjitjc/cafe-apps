@@ -1,6 +1,7 @@
 /**
  * Dev-panel side channel. Dev actions go over their own short-lived socket (role customer, a
- * separate client id), so the panel keeps working while the tablet itself is offline or its
+ * separate client id; with a barista passcode on the server, role barista with the tablet's device
+ * token, because the server accepts dev messages from a signed-in tablet only), so the panel keeps working while the tablet itself is offline or its
  * reconnects are refused: "Restore connections" must reach the server even then. Dropping
  * "this tablet" goes over the tablet's own connection instead (target `self`).
  * Accepted by the server only with DEV_TOOLS=1 (build notes §9.7).
@@ -18,6 +19,7 @@ export function sendDevAction(
   createSocket: (url: string) => WebSocketLike = (u) =>
     new WebSocket(u) as unknown as WebSocketLike,
   timeoutMs = 5000,
+  deviceToken: string | null = null,
 ): Promise<DevOutcome> {
   return new Promise((resolve) => {
     let done = false;
@@ -45,8 +47,10 @@ export function sendDevAction(
         JSON.stringify({
           type: 'hello',
           protocol: PROTOCOL_VERSION,
-          role: 'customer',
+          // With a token the panel is the tablet's own side channel (a passcode is set).
+          role: deviceToken ? 'barista' : 'customer',
           clientId: `${clientId}.dev`,
+          ...(deviceToken ? { deviceToken } : {}),
         }),
       );
     };

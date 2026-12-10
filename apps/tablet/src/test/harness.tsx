@@ -24,6 +24,7 @@ import { vi } from 'vitest';
 import { App, type AppProps } from '../App.tsx';
 import type { Services } from '../app/services.ts';
 import type { SoundKind, SoundPlayer, SoundState } from '../device/sound.ts';
+import { memoryTokenStore } from '../passcode/tokens.ts';
 import type { WebSocketLike } from '../sync/connection.ts';
 
 /* ---------------------------------------------------------------------------------------- */
@@ -321,6 +322,11 @@ export function renderApp(
     sound?: FakeSound;
     /** A real player instead of the FakeSound (e.g. WebAudioSoundPlayer on a FakeAudioContext). */
     player?: SoundPlayer;
+    /**
+     * The stored device token. By default the tablet already has one ('test-token'), so T0 is
+     * T0-1 ("Show orders") at once, as the order tests expect; pass `tokens: memoryTokenStore()`
+     * for a tablet with none (T0-2 and the passcode step).
+     */
   } & Partial<AppProps> = {},
 ): Harness {
   window.history.replaceState(null, '', opts.url ?? '/');
@@ -343,6 +349,8 @@ export function renderApp(
       sound={opts.player ?? sound}
       screen={screenControl}
       requestTimeoutMs={opts.requestTimeoutMs ?? 3000}
+      tokens={opts.tokens ?? memoryTokenStore('test-token')}
+      {...(opts.passcodeApi ? { passcodeApi: opts.passcodeApi } : {})}
       onServices={(s) => {
         services = s;
       }}
