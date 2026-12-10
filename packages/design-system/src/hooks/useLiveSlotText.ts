@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 /**
  * The text a fixed live slot (a `role="alert"` or `role="status"` element that is already in the
@@ -19,7 +20,10 @@ export function useLiveSlotText(
   const callback = useRef(onShown);
   callback.current = onShown;
   useEffect(() => {
-    setShown(null);
+    // The empty slot must reach the page before the text is set again. Without `flushSync` React
+    // can still be holding the clear when the frame callback runs, merges the two updates and sees
+    // no change (the same words twice then write nothing and are not announced again).
+    flushSync(() => setShown(null));
     if (text === null) return;
     const id = requestAnimationFrame(() => setShown(text));
     return () => cancelAnimationFrame(id);

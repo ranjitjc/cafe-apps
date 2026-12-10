@@ -223,6 +223,64 @@ describe('T0-7 not a valid entry', () => {
   });
 });
 
+/** Counts text written into the alert slot, and where focus was after each tap on the button. */
+function watchSlot() {
+  const writes: string[] = [];
+  const observer = new MutationObserver(() => {
+    const t = (slot().textContent ?? '').trim();
+    if (t) writes.push(t);
+  });
+  observer.observe(slot(), { childList: true, subtree: true, characterData: true });
+  return { writes, stop: () => observer.disconnect() };
+}
+
+describe('the same message twice in a row (passcode.md 3.2 rule 3, T0-7, T0-13, T0-14)', () => {
+  it('T0-7: three taps on "Show orders" with the same invalid entry: 3 writes, focus in the field each time', async () => {
+    const { h } = await openStep();
+    await h.user.type(field(), '12345');
+    const w = watchSlot();
+    for (let i = 1; i <= 3; i++) {
+      await h.user.click(submitButton());
+      await waitFor(() => expect(w.writes).toHaveLength(i));
+      await waitFor(() => expect(field()).toHaveFocus());
+      expect(field()).toHaveValue('12345'); // the entry is not changed between taps
+    }
+    expect(w.writes).toEqual(Array(3).fill(c['passcode.invalid']));
+    w.stop();
+  });
+
+  it('T0-13: the same "no connection" message twice in a row is set again and focus goes to the field', async () => {
+    const { h } = await openStep();
+    await h.user.type(field(), PASSCODE);
+    const w = watchSlot();
+    for (let i = 1; i <= 3; i++) {
+      await h.user.click(submitButton());
+      const socket = await checkSocket(h, i);
+      act(() => socket.open());
+      act(() => socket.drop());
+      await waitFor(() => expect(w.writes).toHaveLength(i));
+      await waitFor(() => expect(field()).toHaveFocus());
+    }
+    expect(w.writes).toEqual(Array(3).fill(c['passcode.offline']));
+    w.stop();
+  });
+
+  it('T0-14: the same "went wrong on our side" message twice in a row is set again and focus goes to the field', async () => {
+    const { h } = await openStep();
+    await h.user.type(field(), PASSCODE);
+    const w = watchSlot();
+    for (let i = 1; i <= 3; i++) {
+      await h.user.click(submitButton());
+      const socket = await checkSocket(h, i);
+      answer(socket, { type: 'error', code: 'server_error', message: 'x' }, 'passcode_check');
+      await waitFor(() => expect(w.writes).toHaveLength(i));
+      await waitFor(() => expect(field()).toHaveFocus());
+    }
+    expect(w.writes).toEqual(Array(3).fill(c['passcode.failed']));
+    w.stop();
+  });
+});
+
 describe('T0-8 checking, T0-9 wrong, T0-15 success', () => {
   it('sends the digits (spaces removed), shows the busy state, keeps the toggle usable, and ignores repeat taps', async () => {
     const { h } = await openStep();

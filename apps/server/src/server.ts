@@ -28,7 +28,7 @@ import {
 } from '@kirks/orders';
 import { createClock, type Clock } from './clock.ts';
 import { isLocalOrigin, type ServerConfig } from './config.ts';
-import { consoleLogger, type Logger } from './logger.ts';
+import { consoleLogger, logSafe, type Logger } from './logger.ts';
 import { loadMenuSeed } from './menu-seed.ts';
 import { PasscodeGate } from './passcode.ts';
 import { PaymentStub } from './payment.ts';
@@ -47,6 +47,28 @@ export const CLOSE_DEV_REFUSED = 4001;
 /** A barista `hello` without a valid device token: `auth_required` is sent, then this close. */
 export const CLOSE_AUTH_REQUIRED = 4003;
 export const MAX_MESSAGE_BYTES = 64 * 1024;
+/** Closes a socket that sent too much before its `hello` (policy violation). */
+export const CLOSE_TOO_MANY_MESSAGES = 1008;
+/** Closes a socket that never sent a `hello`. */
+export const CLOSE_NO_HELLO = 4004;
+
+/**
+ * Limits on a socket that is not in a role yet (no accepted `hello`), docs/build/order-ahead.md
+ * §9.3a. Normal use is one `hello`, or on the tablet's passcode step one `passcode_status` or
+ * `passcode_check` on a socket of its own, so these are far above anything an app does.
+ */
+export interface PreHelloLimits {
+  /** A socket with no accepted `hello` after this long is closed. */
+  helloTimeoutMs: number;
+  /** More than this many messages in `windowMs` from a socket not in a role closes it. */
+  maxMessages: number;
+  windowMs: number;
+}
+export const DEFAULT_PRE_HELLO_LIMITS: PreHelloLimits = {
+  helloTimeoutMs: 30_000,
+  maxMessages: 20,
+  windowMs: 10_000,
+};
 
 const CUSTOMER_TYPES = new Set<ClientMessage['type']>([
   'watch_order',
@@ -74,6 +96,10 @@ interface Conn {
   /** Has had its snapshot. */
   ready: boolean;
   alive: boolean;
+  /** Messages received while not in a role, in the current window. */
+  preHelloCount: number;
+  preHelloWindowStart: number;
+  helloTimer: ReturnType<typeof setTimeout> | null;
 }
 
 interface Refusal {
@@ -89,6 +115,8 @@ export interface ServerDeps {
   logger?: Logger;
   /** Replace the web-push library (normally tests mock the module instead). */
   webPush?: WebPushLike;
+  /** Replace the limits on sockets with no role yet (tests make them short). */
+  preHello?: Partial<PreHelloLimits>;
 }
 
 export interface RunningServer {
@@ -257,7 +285,7 @@ export async function startServer(
       // barista: the tablet shows the passcode step (T0-5) and does not retry.
       const hadToken = msg.deviceToken !== undefined;
       log.warn(
-        `refused a tablet connection: ${hadToken ? 'its device token is no longer valid' : 'it sent no device token'} (client ${msg.clientId.slice(0, 8)})`,
+        `refused a tablet connection: ${hadToken ? 'its device token is no longer valid' : 'it sent no device token'} (client ${logSafe(msg.clientId, 8)})`,
       );
       if (conn.ready && conn.role === 'barista') {
         // A second hello on a live barista connection (a re-check) that fails: it is a barista no more.
@@ -286,7 +314,7 @@ export async function startServer(
     send(conn, snapshot(conn));
     conn.ready = true;
     log.info(
-      `${msg.role === 'barista' ? 'tablet' : 'phone'} connected (client ${msg.clientId.slice(0, 8)}, ${conn.watched.size} watched)`,
+      `${msg.role === 'barista' ? 'tablet' : 'phone'} connected (client ${logSafe(msg.clientId, 8)}, ${conn.watched.size} watched)`,
     );
     if (msg.role === 'barista' && !wasBarista) {
       if (service.baristaJoined()) broadcastOrdering();
@@ -415,8 +443,24 @@ export async function startServer(
     }
   };
 
+  const preHello = { ...DEFAULT_PRE_HELLO_LIMITS, ...deps.preHello };
+
   const onMessage = (conn: Conn, data: RawData, isBinary: boolean) => {
     conn.alive = true;
+    if (conn.role === null) {
+      // Not signed in as anything yet: a modest message-rate cap (§9.3a).
+      const t = Date.now();
+      if (t - conn.preHelloWindowStart >= preHello.windowMs) {
+        conn.preHelloWindowStart = t;
+        conn.preHelloCount = 0;
+      }
+      if (++conn.preHelloCount > preHello.maxMessages) {
+        if (conn.preHelloCount === preHello.maxMessages + 1)
+          log.warn(`closed socket ${conn.id}: too many messages before hello`);
+        conn.ws.close(CLOSE_TOO_MANY_MESSAGES, 'too many messages');
+        return;
+      }
+    }
     let raw: unknown;
     try {
       if (isBinary) throw new Error('binary');
@@ -501,7 +545,7 @@ export async function startServer(
     // are not browsers send no Origin and are not constrained by it.
     const origin = req.headers.origin;
     if (origin !== undefined && !originAllowed(origin)) {
-      log.warn(`refused a WebSocket from origin ${origin.slice(0, 100)}`);
+      log.warn(`refused a WebSocket from origin ${logSafe(origin, 100)}`);
       socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');
       return;
     }
@@ -521,12 +565,23 @@ export async function startServer(
       watched: new Set(),
       ready: false,
       alive: true,
+      preHelloCount: 0,
+      preHelloWindowStart: Date.now(),
+      helloTimer: null,
     };
     conns.add(conn);
+    conn.helloTimer = setTimeout(() => {
+      conn.helloTimer = null;
+      if (conn.role !== null) return;
+      log.info(`closed socket ${conn.id}: no hello`);
+      conn.ws.close(CLOSE_NO_HELLO, 'no hello');
+    }, preHello.helloTimeoutMs);
+    conn.helloTimer.unref();
     ws.on('message', (data, isBinary) => onMessage(conn, data, isBinary));
     ws.on('pong', () => (conn.alive = true));
     ws.on('error', (e) => log.warn(`socket ${conn.id}: ${e.message}`));
     ws.on('close', () => {
+      if (conn.helloTimer) clearTimeout(conn.helloTimer);
       conns.delete(conn);
       if (conn.ready && conn.role === 'barista') {
         service.baristaLeft();

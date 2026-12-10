@@ -297,3 +297,12 @@
   flex: 1 1 calc(var(--type-body-size) * 8);
   min-inline-size: 0;
 }
+
+/*
+ * One column that can shrink below its content (`minmax(0, 1fr)`; plain `grid` makes an `auto`
+ * column whose minimum is the widest word or control, which at large text pushes the page
+ * sideways). The passcode step uses it up to `tablet-min`, where the 12 columns start.
+ */
+@utility grid-single-column {
+  grid-template-columns: minmax(0, 1fr);
+}

@@ -149,3 +149,31 @@ test('the phone needs no passcode, and a script that claims to be the barista wi
   expect(await first).toEqual({ type: 'auth_required', reason: 'passcode_required' });
   ws.close();
 });
+
+test('the same invalid entry three times: the message is written into the alert slot each time and focus goes to the field (passcode.md 3.2 rule 3)', async ({
+  server,
+  tablet,
+}) => {
+  void server;
+  await tablet.goto(env.tabletUrl);
+  await expect(passcodeField(tablet)).toBeFocused();
+  await tablet.evaluate(() => {
+    (window as unknown as { __writes: number }).__writes = 0;
+    new MutationObserver((records) => {
+      for (const r of records) {
+        const el = r.target instanceof Element ? r.target : r.target.parentElement;
+        if (el?.closest('[role=alert]') && [...r.addedNodes].some((n) => n.textContent?.trim())) {
+          (window as unknown as { __writes: number }).__writes++;
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  });
+  await passcodeField(tablet).fill('12345');
+  for (let i = 1; i <= 3; i++) {
+    await tablet.getByRole('button', { name: 'Show orders' }).click();
+    await expect
+      .poll(() => tablet.evaluate(() => (window as unknown as { __writes: number }).__writes))
+      .toBe(i);
+    await expect(passcodeField(tablet)).toBeFocused();
+  }
+});

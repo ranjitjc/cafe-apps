@@ -433,3 +433,108 @@ describe('without a passcode (loopback, as before)', () => {
 
 // Keep a reference so an unused-import lint can't hide a removed clock helper.
 void clockFrom;
+
+/* ------------------------------------------------------------------ hardening (QA 2026-12-10) */
+
+const rawSocket = async (url: string) => {
+  const { WebSocket } = await import('ws');
+  const ws = new WebSocket(url);
+  await new Promise<void>((resolve, reject) => {
+    ws.once('open', () => resolve());
+    ws.once('error', reject);
+  });
+  const closed = new Promise<number>((resolve) => ws.once('close', (code) => resolve(code)));
+  return { ws, closed };
+};
+
+describe('client-supplied values in the log (QA issue 4)', () => {
+  it('logSafe removes line breaks and other control characters and cuts to the length', async () => {
+    const { logSafe } = await import('./logger.ts');
+    expect(logSafe('ab\nFAKE: forged\r\n', 100)).toBe('ab?FAKE: forged??');
+    expect(logSafe('a\u0000b\u001bc\u007fd\u0085e f g')).toBe('a?b?c?d?e?f?g');
+    expect(logSafe('0123456789', 8)).toBe('01234567');
+    expect(logSafe('ab\nFAKE', 8)).toBe('ab?FAKE');
+  });
+
+  it('a client id with a line break cannot forge a log line (an Origin is cleaned the same way)', async () => {
+    const { lines, log } = memoryLog();
+    server = await startTestServer({ baristaPasscode: PASSCODE, deps: { logger: log } });
+    const { ws, closed } = await rawSocket(server.url);
+    ws.send(
+      JSON.stringify({
+        type: 'hello',
+        protocol: 1,
+        role: 'barista',
+        clientId: 'ab\nFAKE: forged log line',
+      }),
+    );
+    await closed;
+    const ok = await rawSocket(server.url);
+    ok.ws.send(
+      JSON.stringify({ type: 'hello', protocol: 1, role: 'customer', clientId: 'cd\r\nFAKE: two' }),
+    );
+    await new Promise((r) => setTimeout(r, 100));
+    ok.ws.close();
+    const { WebSocket } = await import('ws');
+    const bad = new WebSocket(server.url, { headers: { origin: 'http://evil.test' } });
+    await new Promise((r) => bad.once('error', r).once('close', r));
+    // Every logged line is one line; none starts with the forged text.
+    const all = lines.flatMap((l) => l.split(/[\r\n]/));
+    expect(all.length).toBe(lines.length);
+    expect(all.some((l) => l.startsWith('FAKE'))).toBe(false);
+    expect(lines.some((l) => l.includes('(client ab?FAKE'))).toBe(true);
+    expect(lines.some((l) => l.includes('origin http://evil.test'))).toBe(true);
+  });
+});
+
+describe('sockets with no role yet (QA issue 5)', () => {
+  it('a socket that sends no hello is closed after the idle time; one that says hello is kept', async () => {
+    server = await startTestServer({ deps: { preHello: { helloTimeoutMs: 150 } } });
+    const idle = await rawSocket(server.url);
+    const kept = await rawSocket(server.url);
+    kept.ws.send(
+      JSON.stringify({ type: 'hello', protocol: 1, role: 'customer', clientId: 'kept-client' }),
+    );
+    expect(await idle.closed).toBe(4004);
+    await new Promise((r) => setTimeout(r, 300));
+    expect(kept.ws.readyState).toBe(kept.ws.OPEN);
+    kept.ws.close();
+  });
+
+  it('a socket not in a role is closed after too many messages; the count starts again each window', async () => {
+    server = await startTestServer({
+      deps: { preHello: { maxMessages: 5, windowMs: 400, helloTimeoutMs: 60_000 } },
+    });
+    const ping = JSON.stringify({ type: 'passcode_status', requestId: 'r' });
+    const ok = await rawSocket(server.url);
+    for (let i = 0; i < 5; i++) ok.ws.send(ping);
+    await new Promise((r) => setTimeout(r, 500)); // a new window
+    for (let i = 0; i < 5; i++) ok.ws.send(ping);
+    await new Promise((r) => setTimeout(r, 100));
+    expect(ok.ws.readyState).toBe(ok.ws.OPEN);
+    const burst = await rawSocket(server.url);
+    let answers = 0;
+    burst.ws.on('message', () => answers++);
+    for (let i = 0; i < 50; i++) burst.ws.send(ping);
+    expect(await burst.closed).toBe(1008);
+    expect(answers).toBeLessThanOrEqual(5);
+    ok.ws.close();
+  });
+
+  it('a socket in a role is not limited (a tablet or phone can send as many messages as it needs)', async () => {
+    server = await startTestServer({
+      deps: { preHello: { maxMessages: 3, windowMs: 60_000, helloTimeoutMs: 200 } },
+    });
+    const { ws } = await rawSocket(server.url);
+    ws.send(JSON.stringify({ type: 'hello', protocol: 1, role: 'customer', clientId: 'c-1' }));
+    let pongs = 0;
+    ws.on('message', (d) => {
+      if (JSON.parse(String(d)).type === 'pong') pongs++;
+    });
+    for (let i = 0; i < 30; i++) ws.send(JSON.stringify({ type: 'ping', at: 1 }));
+    await new Promise((r) => setTimeout(r, 500)); // also past the idle time
+    expect(ws.readyState).toBe(ws.OPEN);
+    expect(pongs).toBe(30);
+    ws.close();
+  });
+});

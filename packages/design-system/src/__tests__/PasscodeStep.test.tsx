@@ -84,6 +84,27 @@ describe('secret entry (components.md §2, 0.7.0)', () => {
     expect(seen[0]).toBe('');
   });
 
+  it('the same words twice are written again even when the frame callback runs before React renders the clear', async () => {
+    const { rerender } = render(<Step message={c['passcode.invalid']} messageKey={1} />);
+    await screen.findByText(c['passcode.invalid']);
+    // A browser can run the frame callback before the scheduler renders the clear; a microtask does the same here.
+    const raf = vi
+      .spyOn(window, 'requestAnimationFrame')
+      .mockImplementation((cb) => (queueMicrotask(() => cb(0)), 1));
+    const writes: string[] = [];
+    const observer = new MutationObserver(() => {
+      const t = slot().textContent ?? '';
+      if (t) writes.push(t);
+    });
+    observer.observe(slot(), { childList: true, subtree: true, characterData: true });
+    rerender(<Step message={c['passcode.invalid']} messageKey={2} />);
+    await waitFor(() => expect(writes).toEqual([c['passcode.invalid']]));
+    rerender(<Step message={c['passcode.invalid']} messageKey={3} />);
+    await waitFor(() => expect(writes).toHaveLength(2));
+    observer.disconnect();
+    raf.mockRestore();
+  });
+
   it('"entry not at fault" (T0-13, T0-14): same message look, default edge, no aria-invalid, entry kept', async () => {
     render(<Step initial="482915" message={c['passcode.offline']} messageKey={1} />);
     await screen.findByText(c['passcode.offline']);
@@ -113,6 +134,17 @@ describe('secret entry (components.md §2, 0.7.0)', () => {
 });
 
 describe('PasscodeStep (patterns.md §20)', () => {
+  it('below the tablet width the step is one column that can shrink; the 12 columns start at tablet-min (large text must not overflow, QA issue 1)', () => {
+    const { container } = render(<Step />);
+    const grid = container.querySelector('[data-part="start-grid"]')!;
+    expect(grid.className).toContain('grid-single-column');
+    expect(grid.className).toContain('tablet-min:grid-cols-layout-tablet-columns');
+    expect(grid.className).not.toMatch(/(^|\s)grid-cols-layout-tablet-columns/);
+    expect(grid.className).not.toMatch(/(^|\s)gap-x-layout-grid-gap/);
+    expect(container.querySelector('main')!.className).toContain('grid-single-column');
+    expect(container.querySelector('form')!.className).toContain('grid-single-column');
+  });
+
   it('T0-4: heading, body, label, hint, field with focus, toggle, one primary; empty slots; no banner', async () => {
     render(<Step />);
     expect(screen.getByRole('heading', { level: 1, name: 'Barista passcode' })).toBeInTheDocument();

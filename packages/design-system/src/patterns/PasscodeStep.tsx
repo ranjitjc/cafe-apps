@@ -123,17 +123,17 @@ export function PasscodeStep({
   const countdown = lockout ? <WaitCountdown endsAt={lockout.endsAt} now={lockout.now} /> : null;
 
   return (
-    <main className="grid min-h-viewport content-center px-page-margin pt-5 pb-6">
+    <main className="grid min-h-viewport grid-single-column content-center px-page-margin pt-5 pb-6">
       <div
         data-part="start-grid"
-        className="grid grid-cols-layout-tablet-columns gap-x-layout-grid-gap"
+        className="grid grid-single-column tablet-min:grid-cols-layout-tablet-columns tablet-min:gap-x-layout-grid-gap"
       >
         <form
           noValidate
           aria-labelledby={headingId}
           onSubmit={submit}
           data-part="passcode-step"
-          className="col-span-full tablet-min:col-span-4 tablet-min:col-start-5 grid content-start"
+          className="col-span-full tablet-min:col-span-4 tablet-min:col-start-5 grid grid-single-column content-start"
         >
           {signedOut ? (
             <Banner
@@ -238,8 +238,8 @@ export function PasscodeStep({
 export function PasscodeWaiting({ offline = false }: { offline?: boolean }) {
   const delayed = useLoadingDelay(true);
   return (
-    <main className="grid min-h-viewport content-center px-page-margin pt-5 pb-6">
-      <div className="grid grid-cols-layout-tablet-columns gap-x-layout-grid-gap">
+    <main className="grid min-h-viewport grid-single-column content-center px-page-margin pt-5 pb-6">
+      <div className="grid grid-single-column tablet-min:grid-cols-layout-tablet-columns tablet-min:gap-x-layout-grid-gap">
         <div className="col-span-full tablet-min:col-span-4 tablet-min:col-start-5 grid content-start gap-4">
           {delayed || offline ? (
             <>
