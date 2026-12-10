@@ -1,0 +1,249 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v22.23.5/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead-tablet/",
+      "-g",
+      "T0-7 focus rule"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_062000/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_062000/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_062000/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_062000",
+          "feature": "order-ahead-tablet",
+          "runId": "2026-12-10_062000"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "order-ahead-tablet/passcode.spec.ts",
+      "file": "order-ahead-tablet/passcode.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Barista passcode, tablet screens (app)",
+          "file": "order-ahead-tablet/passcode.spec.ts",
+          "line": 105,
+          "column": 6,
+          "specs": [
+            {
+              "title": "T0-7 focus rule (3.2 rule 3): after every invalid submit by tap, focus is in the field, also the second time in a row with the same message; Enter in the field submits",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    },
+                    {
+                      "type": "alert slot writes",
+                      "description": "after submit 1: 1 text insertions into the alert slot so far; after submit 2: 1 text insertions into the alert slot so far; after submit 3: 1 text insertions into the alert slot so far"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2984,
+                      "error": {
+                        "message": "Error: the same invalid message submitted 3 times is set into the alert slot 3 times (so it is announced each time, WCAG 4.1.3)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m3\u001b[39m\nReceived:    \u001b[31m1\u001b[39m",
+                        "stack": "Error: the same invalid message submitted 3 times is set into the alert slot 3 times (so it is announced each time, WCAG 4.1.3)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m3\u001b[39m\nReceived:    \u001b[31m1\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts:301:150",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts",
+                          "column": 150,
+                          "line": 301
+                        },
+                        "snippet": " \u001b[90m 299 |\u001b[39m     testInfo\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'alert slot writes'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m announced\u001b[33m.\u001b[39mjoin(\u001b[32m'; '\u001b[39m) })\u001b[33m;\u001b[39m\n \u001b[90m 300 |\u001b[39m     \u001b[36mconst\u001b[39m inserts \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m (window \u001b[36mas\u001b[39m any)\u001b[33m.\u001b[39m__alertInserts \u001b[36mas\u001b[39m number)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 301 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(inserts\u001b[33m,\u001b[39m \u001b[32m'the same invalid message submitted 3 times is set into the alert slot 3 times (so it is announced each time, WCAG 4.1.3)'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m3\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 302 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(seen\u001b[33m,\u001b[39m \u001b[32m'focus after each tap on Show orders with an invalid entry'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([\n \u001b[90m 303 |\u001b[39m       \u001b[32m'submit 1: focus on the passcode field'\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 304 |\u001b[39m       \u001b[32m'submit 2: focus on the passcode field'\u001b[39m\u001b[33m,\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts",
+                            "column": 150,
+                            "line": 301
+                          },
+                          "message": "Error: the same invalid message submitted 3 times is set into the alert slot 3 times (so it is announced each time, WCAG 4.1.3)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m3\u001b[39m\nReceived:    \u001b[31m1\u001b[39m\n\n  299 |     testInfo.annotations.push({ type: 'alert slot writes', description: announced.join('; ') });\n  300 |     const inserts = await page.evaluate(() => (window as any).__alertInserts as number);\n> 301 |     expect.soft(inserts, 'the same invalid message submitted 3 times is set into the alert slot 3 times (so it is announced each time, WCAG 4.1.3)').toBeGreaterThanOrEqual(3);\n      |                                                                                                                                                      ^\n  302 |     expect.soft(seen, 'focus after each tap on Show orders with an invalid entry').toEqual([\n  303 |       'submit 1: focus on the passcode field',\n  304 |       'submit 2: focus on the passcode field',\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts:301:150"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts",
+                            "column": 84,
+                            "line": 302
+                          },
+                          "message": "Error: focus after each tap on Show orders with an invalid entry\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 2\u001b[39m\n\u001b[31m+ Received  + 2\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"submit 1: focus on the passcode field\",\u001b[22m\n\u001b[32m-   \"submit 2: focus on the passcode field\",\u001b[39m\n\u001b[32m-   \"submit 3: focus on the passcode field\",\u001b[39m\n\u001b[31m+   \"submit 2: focus on button \\\"Show orders\\\"\",\u001b[39m\n\u001b[31m+   \"submit 3: focus on button \\\"Show orders\\\"\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  300 |     const inserts = await page.evaluate(() => (window as any).__alertInserts as number);\n  301 |     expect.soft(inserts, 'the same invalid message submitted 3 times is set into the alert slot 3 times (so it is announced each time, WCAG 4.1.3)').toBeGreaterThanOrEqual(3);\n> 302 |     expect.soft(seen, 'focus after each tap on Show orders with an invalid entry').toEqual([\n      |                                                                                    ^\n  303 |       'submit 1: focus on the passcode field',\n  304 |       'submit 2: focus on the passcode field',\n  305 |       'submit 3: focus on the passcode field',\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts:302:84"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:20:01.264Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        },
+                        {
+                          "type": "alert slot writes",
+                          "description": "after submit 1: 1 text insertions into the alert slot so far; after submit 2: 1 text insertions into the alert slot so far; after submit 3: 1 text insertions into the alert slot so far"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIHBhc3Njb2RlIHNlcnZlciBzdGFydCwgYXR0ZW1wdCAxIC0tLQoobm9kZTo4NDIzNCkgRXhwZXJpbWVudGFsV2FybmluZzogU1FMaXRlIGlzIGFuIGV4cGVyaW1lbnRhbCBmZWF0dXJlIGFuZCBtaWdodCBjaGFuZ2UgYXQgYW55IHRpbWUKKFVzZSBgbm9kZSAtLXRyYWNlLXdhcm5pbmdzIC4uLmAgdG8gc2hvdyB3aGVyZSB0aGUgd2FybmluZyB3YXMgY3JlYXRlZCkKW3NlcnZlcl0gS2lyaydzIENhZmUgb3JkZXIgc2VydmVyLCBwcm90b2NvbCB2MQpbc2VydmVyXSBkYXRhYmFzZSAvdmFyL2ZvbGRlcnMvYjgveG42dmZkNDkydGczcWRxNDJ6eWZ2bXBoMDAwMGduL1Qva2lya3MtcWEtSFM5VzdXL3BjLXQwLWZjMmJkYTE4MzNiZjZiZWYxMjMzLTgzNTI0NWM1NGJjZmU5MDI1MTIzL29yZGVycy5kYiAoc2NoZW1hIHYxLCAwIG9yZGVyKHMpLCBtZW51IDEwIGl0ZW1zKQpbc2VydmVyXSBwdXNoOiBvZmYgKHNldCBWQVBJRF9QVUJMSUNfS0VZLCBWQVBJRF9QUklWQVRFX0tFWSBhbmQgVkFQSURfU1VCSkVDVCB0byB0dXJuIGl0IG9uKQpbc2VydmVyXSBiYXJpc3RhIHBhc3Njb2RlOiBvbiAodGFibGV0cyBlbnRlciBpdCBvbmNlOyBhIGNoYW5nZWQgcGFzc2NvZGUgc2lnbnMgZXZlcnkgdGFibGV0IG91dCkKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0xMFQxMToyMDowMy4zNzFaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6MjE4ODEvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjIxODgxL2hlYWx0aCkKW3NlcnZlcl0gYmFyaXN0YSBwYXNzY29kZTogd3JvbmcgdHJ5ICg0IGxlZnQpCg=="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_062000/artifacts/order-ahead-tablet-passcod-f8eaf--Enter-in-the-field-submits-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_062000/artifacts/order-ahead-tablet-passcod-f8eaf--Enter-in-the-field-submits-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts",
+                        "column": 150,
+                        "line": 301
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-835245c54bcfe9025123",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 267,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T11:20:00.872Z",
+    "duration": 5131.451999999999,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

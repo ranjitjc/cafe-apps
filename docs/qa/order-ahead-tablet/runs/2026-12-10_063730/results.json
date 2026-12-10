@@ -1,0 +1,134 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead-tablet/"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_063730/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_063730/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_063730/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_063730",
+          "feature": "order-ahead-tablet",
+          "runId": "2026-12-10_063730"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [],
+  "errors": [
+    {
+      "message": "SyntaxError: /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-hardening.spec.ts: Unterminated regular expression. (37:33)",
+      "stack": "SyntaxError: /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-hardening.spec.ts: Unterminated regular expression. (37:33)",
+      "location": {
+        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-hardening.spec.ts",
+        "line": 37,
+        "column": 34
+      },
+      "snippet": "\u001b[90m   at \u001b[39morder-ahead-tablet/passcode-hardening.spec.ts:37\n\n \u001b[90m 35 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(r\u001b[33m.\u001b[39mphoneTypes\u001b[33m,\u001b[39m \u001b[32m'the phone with an awkward client id still gets its snapshot'\u001b[39m)\u001b[33m.\u001b[39mtoContain(\u001b[32m'snapshot'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 36 |\u001b[39m     \u001b[36mawait\u001b[39m pc\u001b[33m.\u001b[39mflush()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 37 |\u001b[39m     \u001b[36mconst\u001b[39m lines \u001b[33m=\u001b[39m pc\u001b[33m.\u001b[39mtext\u001b[33m.\u001b[39msplit(\u001b[35m/\\r\\n|\\r|\\n|\u001b[39m\n \u001b[90m    |\u001b[39m                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 38 |\u001b[39m \u001b[35m|\u001b[39m\n \u001b[90m 39 |\u001b[39m \u001b[35m/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 40 |\u001b[39m     \u001b[36mconst\u001b[39m forged \u001b[33m=\u001b[39m lines\u001b[33m.\u001b[39mfilter((l) \u001b[33m=>\u001b[39m \u001b[35m/^FAKE\\d/\u001b[39m\u001b[33m.\u001b[39mtest(l\u001b[33m.\u001b[39mreplace(\u001b[35m/^\\[[^\\]]*\\]\\s*/\u001b[39m\u001b[33m,\u001b[39m \u001b[32m''\u001b[39m)) \u001b[33m||\u001b[39m l\u001b[33m.\u001b[39mstartsWith(\u001b[32m'FAKE'\u001b[39m))\u001b[33m;\u001b[39m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-10T11:37:31.337Z",
+    "duration": 133.404,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

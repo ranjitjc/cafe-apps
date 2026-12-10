@@ -1,0 +1,2601 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead-tablet/"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_063759/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_063759/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_063759/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_063759",
+          "feature": "order-ahead-tablet",
+          "runId": "2026-12-10_063759"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "order-ahead-tablet/passcode-design.spec.ts",
+      "file": "order-ahead-tablet/passcode-design.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Passcode step (design)",
+          "file": "order-ahead-tablet/passcode-design.spec.ts",
+          "line": 143,
+          "column": 6,
+          "specs": [
+            {
+              "title": "every frame T0-2 to T0-14 and T0-17, the 390 px / 200% variants and the keyboard frames are present",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 288,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:37:59.990Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-038d15e95b291397ab06",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 144,
+              "column": 3
+            },
+            {
+              "title": "page basics: lang, title, header (feature, source, design system version, assumptions) and no copy placeholders",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 127,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:38:00.498Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-fbe92e82e3320e5ae430",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 159,
+              "column": 3
+            },
+            {
+              "title": "index.html links the passcode screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 109,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:38:00.629Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-41cb2758476b88b7a4b7",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 174,
+              "column": 3
+            },
+            {
+              "title": "copy deck text is shown word for word in each frame (passcode.md 4.1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 226,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:38:00.741Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-befe86975aebf46153d4",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 179,
+              "column": 3
+            },
+            {
+              "title": "field, labels, hints and attributes follow accessibility notes 1 to 6 on every frame with a field",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 209,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:38:00.971Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-43972b77b4a77bdfb593",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 207,
+              "column": 3
+            },
+            {
+              "title": "state facts: invalid, busy, wrong, lockouts, success of lockout, offline, failure (passcode.md section 3 and 5)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 142,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:38:01.184Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-398da2de6a073bdef0d2",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 237,
+              "column": 3
+            },
+            {
+              "title": "axe (WCAG 2.2 AA) on every frame",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4110,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:38:01.329Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-48e527af1caacf03b1fc",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 357,
+              "column": 3
+            },
+            {
+              "title": "targets are at least 24 px (WCAG 2.5.8) and 44 px (design system) in every frame",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 117,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:38:05.443Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-78700a8cc9cca9ad378c",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 365,
+              "column": 3
+            },
+            {
+              "title": "focus is visible: every control shows a ring on keyboard focus, and the drawn focus frames match UX",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 386,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:38:05.563Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-04537a31daa68bc0eaba",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 385,
+              "column": 3
+            },
+            {
+              "title": "no horizontal scroll inside the 390 px frames (also at 200% text) and nothing cut off in any frame",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 126,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:38:05.953Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-7ebb845559b7a71eef0e",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 428,
+              "column": 3
+            },
+            {
+              "title": "the tries-left and keyboard frames keep field, message and button visible together",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 109,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:38:06.083Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-198bc4f7c649a22831f6",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 468,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead-tablet/passcode-hardening.spec.ts",
+      "file": "order-ahead-tablet/passcode-hardening.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Barista passcode hardening (app)",
+          "file": "order-ahead-tablet/passcode-hardening.spec.ts",
+          "line": 33,
+          "column": 6,
+          "specs": [
+            {
+              "title": "issue 4: client-chosen values (client id of a tablet, of a phone, of a refused hello) cannot forge a log line",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    },
+                    {
+                      "type": "log lines that carry a client id",
+                      "description": "[server] tablet connected (client ab?FAKE1, 0 watched) || [server] phone connected (client cd?FAKE2, 0 watched) || [server] refused a tablet connection: its device token is no longer valid (client ef?FAKE3)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2892,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:38:06.437Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        },
+                        {
+                          "type": "log lines that carry a client id",
+                          "description": "[server] tablet connected (client ab?FAKE1, 0 watched) || [server] phone connected (client cd?FAKE2, 0 watched) || [server] refused a tablet connection: its device token is no longer valid (client ef?FAKE3)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8303d9727ea1088b9e90-9369179c91d060b22043",
+              "file": "order-ahead-tablet/passcode-hardening.spec.ts",
+              "line": 34,
+              "column": 3
+            },
+            {
+              "title": "issue 5a: a socket that sends no hello is closed after about 30 s (4004); a phone that said hello is not; the phone still works",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    },
+                    {
+                      "type": "idle close",
+                      "description": "silent socket closed with 4004 after 30018 ms; at 20 s: {\"silentClosed\":null,\"phoneClosed\":null}; phone closed: null"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 37367,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:38:10.863Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        },
+                        {
+                          "type": "idle close",
+                          "description": "silent socket closed with 4004 after 30018 ms; at 20 s: {\"silentClosed\":null,\"phoneClosed\":null}; phone closed: null"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8303d9727ea1088b9e90-653781804d954e5944de",
+              "file": "order-ahead-tablet/passcode-hardening.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "issue 5b: 20 messages in 10 s are answered, the 21st closes the socket (1008); a fresh socket, a phone and a signed-in tablet are not capped",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    },
+                    {
+                      "type": "burst",
+                      "description": "{\"sent\":25,\"answered\":20,\"closed\":1008,\"freshSocketAnswers\":true,\"phoneAnswered\":60,\"phoneClosed\":null,\"baristaAnswered\":60,\"baristaClosed\":null}"
+                    },
+                    {
+                      "type": "flood after fix",
+                      "description": "sent 3000, answered 20, closed 1008, opened 150 of 150"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9360,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:38:48.241Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        },
+                        {
+                          "type": "burst",
+                          "description": "{\"sent\":25,\"answered\":20,\"closed\":1008,\"freshSocketAnswers\":true,\"phoneAnswered\":60,\"phoneClosed\":null,\"baristaAnswered\":60,\"baristaClosed\":null}"
+                        },
+                        {
+                          "type": "flood after fix",
+                          "description": "sent 3000, answered 20, closed 1008, opened 150 of 150"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8303d9727ea1088b9e90-76db1e8ddc96df848457",
+              "file": "order-ahead-tablet/passcode-hardening.spec.ts",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "normal tablet use is unaffected: the passcode step left idle for 40 s still accepts the passcode; a tablet with a token left at \"Show orders\" for 40 s still opens the list",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 200000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 120864,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:38:57.610Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8303d9727ea1088b9e90-a9174a34c5e99478869c",
+              "file": "order-ahead-tablet/passcode-hardening.spec.ts",
+              "line": 83,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead-tablet/passcode.spec.ts",
+      "file": "order-ahead-tablet/passcode.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Barista passcode, tablet screens (app)",
+          "file": "order-ahead-tablet/passcode.spec.ts",
+          "line": 105,
+          "column": 6,
+          "specs": [
+            {
+              "title": "T0-3 then T0-4: the tablet with no token and no server says it is offline, then shows the passcode step by itself; the step is accessible at 1194 px, 390 px and 200% text",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3268,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:40:58.566Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-ae9eb6386e7874fea36d",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 106,
+              "column": 3
+            },
+            {
+              "title": "T0-6, T0-7, T0-9: show/hide, invalid entries (not counted, kept, a 9+ digit paste is not cut), wrong tries count down 4, 3, 2, 1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2272,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:41:01.841Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-b14186f69378eb52cd2f",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 194,
+              "column": 3
+            },
+            {
+              "title": "T0-7 focus rule (3.2 rule 3): after every invalid submit by tap, focus is in the field, also the second time in a row with the same message; Enter in the field submits",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    },
+                    {
+                      "type": "alert slot writes",
+                      "description": "after submit 1: 1 text insertions into the alert slot so far; after submit 2: 2 text insertions into the alert slot so far; after submit 3: 3 text insertions into the alert slot so far"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2634,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:41:04.117Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        },
+                        {
+                          "type": "alert slot writes",
+                          "description": "after submit 1: 1 text insertions into the alert slot so far; after submit 2: 2 text insertions into the alert slot so far; after submit 3: 3 text insertions into the alert slot so far"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-835245c54bcfe9025123",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 267,
+              "column": 3
+            },
+            {
+              "title": "T0-10 and T0-11: a tap (or Enter) on the blocked \"Show orders\" changes nothing; the lockout message, countdown and blocked controls stay until the countdown ends (passcode.md 3.1 rule 2, accessibility note 7)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2537,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:41:06.755Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-30bbf8a5cac5c8322234",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 315,
+              "column": 3
+            },
+            {
+              "title": "T0-10, T0-11, T0-12: the fifth wrong try locks the step; a reload stays locked with the banner focused; at the end focus moves to the field, the count is back at 5, and the passcode (with spaces) works (about 75 s)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 61376,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:41:09.296Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-9d78a404bec6b58f07a7",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 349,
+              "column": 3
+            },
+            {
+              "title": "T0-15 and persistence: a correct passcode opens the order list, the token stays in the tablet across reloads, the passcode is never stored or logged; a second browser is asked again; the phone is untouched",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3718,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:42:10.676Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-bad3f1ceabbfda55bb56",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 477,
+              "column": 3
+            },
+            {
+              "title": "T0-5 and T0-16: a restart with a changed passcode signs the open tablet out (order screens gone, nothing sent), a restart with the same passcode does not, signing in again brings the list back",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5960,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:42:14.398Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-aceca1d9ea85f0544631",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 547,
+              "column": 3
+            },
+            {
+              "title": "T0-17: signed out and locked out together shows one focused message (T0-5) and the lockout inline; opening already locked is static, not announced",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1858,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:42:20.362Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-90484d7f5d6c503a81ca",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 636,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Barista passcode, server security (app)",
+          "file": "order-ahead-tablet/passcode.spec.ts",
+          "line": 711,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the barista role is unreachable without a valid token: no hello, bad tokens, customer sockets, dev messages, upgrade attempts",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9949,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:42:22.225Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-68a45847db685a88f2d0",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 712,
+              "column": 3
+            },
+            {
+              "title": "wrong tries are counted across separate connections, the fifth locks the cafe, the right passcode is refused while locked, and new connections see the lockout",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3510,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:42:32.178Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-f5c24bd3e5a31d86c12b",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 769,
+              "column": 3
+            },
+            {
+              "title": "device tokens: a token works on the server that issued it, tampered tokens do not, a changed passcode invalidates every token, the same passcode keeps them",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 10961,
+                      "error": {
+                        "message": "Error: tampered token (flipped) is refused\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                        "stack": "Error: tampered token (flipped) is refused\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts:796:70",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts",
+                          "column": 70,
+                          "line": 796
+                        },
+                        "snippet": " \u001b[90m 794 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a\u001b[33m.\u001b[39mgiven\u001b[33m.\u001b[39msnapshot\u001b[33m,\u001b[39m \u001b[32m'a valid token is accepted'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 795 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m k \u001b[36mof\u001b[39m [\u001b[32m'flipped'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'otherNonce'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'truncated'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'noMac'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'twoParts'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'v2'\u001b[39m]) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 796 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(a[k]\u001b[33m.\u001b[39msnapshot\u001b[33m,\u001b[39m \u001b[32m`tampered token (${k}) is refused`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 797 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(a[k]\u001b[33m.\u001b[39mtypes\u001b[33m.\u001b[39mjoin()\u001b[33m,\u001b[39m \u001b[32m`tampered token (${k}) gets auth_required`\u001b[39m)\u001b[33m.\u001b[39mtoContain(\u001b[32m'auth_required'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 798 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(a[k]\u001b[33m.\u001b[39mclosed\u001b[33m,\u001b[39m \u001b[32m`tampered token (${k}) closed with 4003`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m4003\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 799 |\u001b[39m     }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts",
+                            "column": 70,
+                            "line": 796
+                          },
+                          "message": "Error: tampered token (flipped) is refused\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n  794 |     expect.soft(a.given.snapshot, 'a valid token is accepted').toBe(true);\n  795 |     for (const k of ['flipped', 'otherNonce', 'truncated', 'noMac', 'twoParts', 'v2']) {\n> 796 |       expect.soft(a[k].snapshot, `tampered token (${k}) is refused`).toBe(false);\n      |                                                                      ^\n  797 |       expect.soft(a[k].types.join(), `tampered token (${k}) gets auth_required`).toContain('auth_required');\n  798 |       expect.soft(a[k].closed, `tampered token (${k}) closed with 4003`).toBe(4003);\n  799 |     }\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts:796:70"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts",
+                            "column": 82,
+                            "line": 797
+                          },
+                          "message": "Error: tampered token (flipped) gets auth_required\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"auth_required\"\u001b[39m\nReceived string:    \u001b[31m\"snapshot\"\u001b[39m\n\n  795 |     for (const k of ['flipped', 'otherNonce', 'truncated', 'noMac', 'twoParts', 'v2']) {\n  796 |       expect.soft(a[k].snapshot, `tampered token (${k}) is refused`).toBe(false);\n> 797 |       expect.soft(a[k].types.join(), `tampered token (${k}) gets auth_required`).toContain('auth_required');\n      |                                                                                  ^\n  798 |       expect.soft(a[k].closed, `tampered token (${k}) closed with 4003`).toBe(4003);\n  799 |     }\n  800 |     // Same passcode, restart: the token still works (decision: tokens never expire).\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts:797:82"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts",
+                            "column": 74,
+                            "line": 798
+                          },
+                          "message": "Error: tampered token (flipped) closed with 4003\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m4003\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n\n  796 |       expect.soft(a[k].snapshot, `tampered token (${k}) is refused`).toBe(false);\n  797 |       expect.soft(a[k].types.join(), `tampered token (${k}) gets auth_required`).toContain('auth_required');\n> 798 |       expect.soft(a[k].closed, `tampered token (${k}) closed with 4003`).toBe(4003);\n      |                                                                          ^\n  799 |     }\n  800 |     // Same passcode, restart: the token still works (decision: tokens never expire).\n  801 |     await pc.restart({ passcode: PASSCODE });\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts:798:74"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:42:35.694Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIHBhc3Njb2RlIHNlcnZlciBzdGFydCwgYXR0ZW1wdCAxIC0tLQoobm9kZTo5NjIwMykgRXhwZXJpbWVudGFsV2FybmluZzogU1FMaXRlIGlzIGFuIGV4cGVyaW1lbnRhbCBmZWF0dXJlIGFuZCBtaWdodCBjaGFuZ2UgYXQgYW55IHRpbWUKKFVzZSBgbm9kZSAtLXRyYWNlLXdhcm5pbmdzIC4uLmAgdG8gc2hvdyB3aGVyZSB0aGUgd2FybmluZyB3YXMgY3JlYXRlZCkKW3NlcnZlcl0gS2lyaydzIENhZmUgb3JkZXIgc2VydmVyLCBwcm90b2NvbCB2MQpbc2VydmVyXSBkYXRhYmFzZSAvdmFyL2ZvbGRlcnMvYjgveG42dmZkNDkydGczcWRxNDJ6eWZ2bXBoMDAwMGduL1Qva2lya3MtcWEtTzluSW9NL3BjLXQxLWZjMmJkYTE4MzNiZjZiZWYxMjMzLWFkMmU1ZWFlZDU5ZWMyMzkxNWNlL29yZGVycy5kYiAoc2NoZW1hIHYxLCAwIG9yZGVyKHMpLCBtZW51IDEwIGl0ZW1zKQpbc2VydmVyXSBwdXNoOiBvZmYgKHNldCBWQVBJRF9QVUJMSUNfS0VZLCBWQVBJRF9QUklWQVRFX0tFWSBhbmQgVkFQSURfU1VCSkVDVCB0byB0dXJuIGl0IG9uKQpbc2VydmVyXSBiYXJpc3RhIHBhc3Njb2RlOiBvbiAodGFibGV0cyBlbnRlciBpdCBvbmNlOyBhIGNoYW5nZWQgcGFzc2NvZGUgc2lnbnMgZXZlcnkgdGFibGV0IG91dCkKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0xMFQxMTo0MjozNS45NTVaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6MjQzNjcvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjI0MzY3L2hlYWx0aCkKW3NlcnZlcl0gYmFyaXN0YSBwYXNzY29kZSBhY2NlcHRlZDsgYSBkZXZpY2UgdG9rZW4gd2FzIGlzc3VlZApbc2VydmVyXSB0YWJsZXQgY29ubmVjdGVkIChjbGllbnQgcWEtdG9rLXEsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gdGFibGV0IGRpc2Nvbm5lY3RlZApbc2VydmVyXSB0YWJsZXQgY29ubmVjdGVkIChjbGllbnQgcWEtdG9rLXEsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gdGFibGV0IGRpc2Nvbm5lY3RlZApbc2VydmVyXSByZWZ1c2VkIGEgdGFibGV0IGNvbm5lY3Rpb246IGl0cyBkZXZpY2UgdG9rZW4gaXMgbm8gbG9uZ2VyIHZhbGlkIChjbGllbnQgcWEtdG9rLXEpCltzZXJ2ZXJdIHJlZnVzZWQgYSB0YWJsZXQgY29ubmVjdGlvbjogaXRzIGRldmljZSB0b2tlbiBpcyBubyBsb25nZXIgdmFsaWQgKGNsaWVudCBxYS10b2stcSkKW3NlcnZlcl0gcmVmdXNlZCBhIHRhYmxldCBjb25uZWN0aW9uOiBpdHMgZGV2aWNlIHRva2VuIGlzIG5vIGxvbmdlciB2YWxpZCAoY2xpZW50IHFhLXRvay1xKQpbc2VydmVyXSByZWZ1c2VkIGEgdGFibGV0IGNvbm5lY3Rpb246IGl0cyBkZXZpY2UgdG9rZW4gaXMgbm8gbG9uZ2VyIHZhbGlkIChjbGllbnQgcWEtdG9rLXEpCltzZXJ2ZXJdIHJlZnVzZWQgYSB0YWJsZXQgY29ubmVjdGlvbjogaXRzIGRldmljZSB0b2tlbiBpcyBubyBsb25nZXIgdmFsaWQgKGNsaWVudCBxYS10b2stcSkKW3NlcnZlcl0gU0lHVEVSTTogc2h1dHRpbmcgZG93bgpbc2VydmVyXSBzdG9wcGVkCi0tLSBwYXNzY29kZSBzZXJ2ZXIgc3RhcnQsIGF0dGVtcHQgMSAtLS0KKG5vZGU6OTYyNDIpIEV4cGVyaW1lbnRhbFdhcm5pbmc6IFNRTGl0ZSBpcyBhbiBleHBlcmltZW50YWwgZmVhdHVyZSBhbmQgbWlnaHQgY2hhbmdlIGF0IGFueSB0aW1lCihVc2UgYG5vZGUgLS10cmFjZS13YXJuaW5ncyAuLi5gIHRvIHNob3cgd2hlcmUgdGhlIHdhcm5pbmcgd2FzIGNyZWF0ZWQpCltzZXJ2ZXJdIEtpcmsncyBDYWZlIG9yZGVyIHNlcnZlciwgcHJvdG9jb2wgdjEKW3NlcnZlcl0gZGF0YWJhc2UgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLU85bklvTS9wYy10MS1mYzJiZGExODMzYmY2YmVmMTIzMy1hZDJlNWVhZWQ1OWVjMjM5MTVjZS9vcmRlcnMuZGIgKHNjaGVtYSB2MSwgMCBvcmRlcihzKSwgbWVudSAxMCBpdGVtcykKW3NlcnZlcl0gcHVzaDogb2ZmIChzZXQgVkFQSURfUFVCTElDX0tFWSwgVkFQSURfUFJJVkFURV9LRVkgYW5kIFZBUElEX1NVQkpFQ1QgdG8gdHVybiBpdCBvbikKW3NlcnZlcl0gYmFyaXN0YSBwYXNzY29kZTogb24gKHRhYmxldHMgZW50ZXIgaXQgb25jZTsgYSBjaGFuZ2VkIHBhc3Njb2RlIHNpZ25zIGV2ZXJ5IHRhYmxldCBvdXQpCltzZXJ2ZXJdIGRldiB0b29sczogb24gKERFVl9UT09MUz0xKSwgc2VydmVyIGNsb2NrIDIwMjYtMTItMTBUMTE6NDI6MzkuNzQxWiwgb2Zmc2V0IDAgbXMKW3NlcnZlcl0gYnJvd3NlciBvcmlnaW5zOiBsb2NhbGhvc3QgYW5kIDEyNy4wLjAuMSBvbmx5IChBTExPV0VEX09SSUdJTlMgYWRkcyBtb3JlKQpbc2VydmVyXSBjYWZlIGhvdXJzIDA3OjMwLTE3OjAwIEFtZXJpY2EvTmV3X1lvcms7IG9yZGVyaW5nIGNsb3NlZCBub3cKW3NlcnZlcl0gbGlzdGVuaW5nIG9uIHdzOi8vMTI3LjAuMC4xOjI0MzY3L3dzIChoZWFsdGggaHR0cDovLzEyNy4wLjAuMToyNDM2Ny9oZWFsdGgpCltzZXJ2ZXJdIHRhYmxldCBjb25uZWN0ZWQgKGNsaWVudCBxYS10b2stcSwgMCB3YXRjaGVkKQpbc2VydmVyXSB0YWJsZXQgZGlzY29ubmVjdGVkCltzZXJ2ZXJdIHRhYmxldCBjb25uZWN0ZWQgKGNsaWVudCBxYS10b2stcSwgMCB3YXRjaGVkKQpbc2VydmVyXSB0YWJsZXQgZGlzY29ubmVjdGVkCltzZXJ2ZXJdIHJlZnVzZWQgYSB0YWJsZXQgY29ubmVjdGlvbjogaXRzIGRldmljZSB0b2tlbiBpcyBubyBsb25nZXIgdmFsaWQgKGNsaWVudCBxYS10b2stcSkKW3NlcnZlcl0gcmVmdXNlZCBhIHRhYmxldCBjb25uZWN0aW9uOiBpdHMgZGV2aWNlIHRva2VuIGlzIG5vIGxvbmdlciB2YWxpZCAoY2xpZW50IHFhLXRvay1xKQpbc2VydmVyXSByZWZ1c2VkIGEgdGFibGV0IGNvbm5lY3Rpb246IGl0cyBkZXZpY2UgdG9rZW4gaXMgbm8gbG9uZ2VyIHZhbGlkIChjbGllbnQgcWEtdG9rLXEpCltzZXJ2ZXJdIHJlZnVzZWQgYSB0YWJsZXQgY29ubmVjdGlvbjogaXRzIGRldmljZSB0b2tlbiBpcyBubyBsb25nZXIgdmFsaWQgKGNsaWVudCBxYS10b2stcSkKW3NlcnZlcl0gcmVmdXNlZCBhIHRhYmxldCBjb25uZWN0aW9uOiBpdHMgZGV2aWNlIHRva2VuIGlzIG5vIGxvbmdlciB2YWxpZCAoY2xpZW50IHFhLXRvay1xKQpbc2VydmVyXSBTSUdURVJNOiBzaHV0dGluZyBkb3duCltzZXJ2ZXJdIHN0b3BwZWQKLS0tIHBhc3Njb2RlIHNlcnZlciBzdGFydCwgYXR0ZW1wdCAxIC0tLQoobm9kZTo5NjI1NikgRXhwZXJpbWVudGFsV2FybmluZzogU1FMaXRlIGlzIGFuIGV4cGVyaW1lbnRhbCBmZWF0dXJlIGFuZCBtaWdodCBjaGFuZ2UgYXQgYW55IHRpbWUKKFVzZSBgbm9kZSAtLXRyYWNlLXdhcm5pbmdzIC4uLmAgdG8gc2hvdyB3aGVyZSB0aGUgd2FybmluZyB3YXMgY3JlYXRlZCkKW3NlcnZlcl0gS2lyaydzIENhZmUgb3JkZXIgc2VydmVyLCBwcm90b2NvbCB2MQpbc2VydmVyXSBkYXRhYmFzZSAvdmFyL2ZvbGRlcnMvYjgveG42dmZkNDkydGczcWRxNDJ6eWZ2bXBoMDAwMGduL1Qva2lya3MtcWEtTzluSW9NL3BjLXQxLWZjMmJkYTE4MzNiZjZiZWYxMjMzLWFkMmU1ZWFlZDU5ZWMyMzkxNWNlL29yZGVycy5kYiAoc2NoZW1hIHYxLCAwIG9yZGVyKHMpLCBtZW51IDEwIGl0ZW1zKQpbc2VydmVyXSBwdXNoOiBvZmYgKHNldCBWQVBJRF9QVUJMSUNfS0VZLCBWQVBJRF9QUklWQVRFX0tFWSBhbmQgVkFQSURfU1VCSkVDVCB0byB0dXJuIGl0IG9uKQpbc2VydmVyXSBiYXJpc3RhIHBhc3Njb2RlOiBvbiAodGFibGV0cyBlbnRlciBpdCBvbmNlOyBhIGNoYW5nZWQgcGFzc2NvZGUgc2lnbnMgZXZlcnkgdGFibGV0IG91dCkKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0xMFQxMTo0Mjo0My4xMTZaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6MjQzNjcvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjI0MzY3L2hlYWx0aCkK"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_063759/artifacts/order-ahead-tablet-passcod-45c64-he-same-passcode-keeps-them-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts",
+                        "column": 70,
+                        "line": 796
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-ad2e5eaed59ec23915ce",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 788,
+              "column": 3
+            },
+            {
+              "title": "limits on unauthenticated messages: not JSON, binary, 70 KB, an over-long entry; and how much an unauthenticated client can send without a throttle",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    },
+                    {
+                      "type": "no throttle on unauthenticated messages",
+                      "description": "Sent 3000 passcode_status messages on one socket: 20 answered, socket closed code 1008. Opened 150 of 150 unauthenticated sockets at once."
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5654,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:42:46.961Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        },
+                        {
+                          "type": "no throttle on unauthenticated messages",
+                          "description": "Sent 3000 passcode_status messages on one socket: 20 answered, socket closed code 1008. Opened 150 of 150 unauthenticated sockets at once."
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-1591b039865b130f3d0c",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 815,
+              "column": 3
+            },
+            {
+              "title": "the origin check is intact and the barista role is still not reachable with an allowed origin",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 572,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:42:54.033Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-d20a4c25444dfcd586ab",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 836,
+              "column": 3
+            },
+            {
+              "title": "start-up: no passcode on a network address refuses to start; a bad passcode refuses; the messages are plain and never contain the passcode",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6457,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:42:54.613Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-3e233d9d6e753257b456",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 860,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead-tablet/screens.spec.ts",
+      "file": "order-ahead-tablet/screens.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Tablet screens (app), 1194x834",
+          "file": "order-ahead-tablet/screens.spec.ts",
+          "line": 45,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on T0 to T6",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5894,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:43:01.092Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "77880481154e0b63bec5-9e792b7dc35358d3658f",
+              "file": "order-ahead-tablet/screens.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Tablet screens (app), 1024x768",
+          "file": "order-ahead-tablet/screens.spec.ts",
+          "line": 45,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on T0 to T6",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5541,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:43:07.197Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "77880481154e0b63bec5-b7adb23c3178e64a2699",
+              "file": "order-ahead-tablet/screens.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Tablet screens (app), 1366x1024",
+          "file": "order-ahead-tablet/screens.spec.ts",
+          "line": 45,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on T0 to T6",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5507,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:43:12.742Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "77880481154e0b63bec5-68c19c95e9a7bd614b49",
+              "file": "order-ahead-tablet/screens.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Tablet screens (app), 1194x834 with text at 200%",
+          "file": "order-ahead-tablet/screens.spec.ts",
+          "line": 45,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on T0 to T6",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5429,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:43:18.253Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "77880481154e0b63bec5-084197169280c41647a3",
+              "file": "order-ahead-tablet/screens.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Tablet screens (app), 1024x768 with text at 200%",
+          "file": "order-ahead-tablet/screens.spec.ts",
+          "line": 45,
+          "column": 8,
+          "specs": [
+            {
+              "title": "title, language, axe, targets, focus and reflow on T0 to T6",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5436,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:43:23.685Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "77880481154e0b63bec5-411c00b475dc5642c54f",
+              "file": "order-ahead-tablet/screens.spec.ts",
+              "line": 46,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead-tablet/sound-banner.spec.ts",
+      "file": "order-ahead-tablet/sound-banner.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Tablet sound-off banner (app), 390 wide, text at 200%",
+          "file": "order-ahead-tablet/sound-banner.spec.ts",
+          "line": 24,
+          "column": 8,
+          "specs": [
+            {
+              "title": "T1-8: \"Turn on sounds\" breaks between words only and the page does not scroll sideways",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "label lines",
+                      "description": "T1-8 \"Turn on sounds\" at 390 wide: [\"Turn\",\"on\",\"sounds\"]"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 960,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:43:29.128Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "label lines",
+                          "description": "T1-8 \"Turn on sounds\" at 390 wide: [\"Turn\",\"on\",\"sounds\"]"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "51216f70f59f190e71ed-effff6757b5fda5a7910",
+              "file": "order-ahead-tablet/sound-banner.spec.ts",
+              "line": 25,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Tablet sound-off banner (app), 1024 wide, text at 200%",
+          "file": "order-ahead-tablet/sound-banner.spec.ts",
+          "line": 24,
+          "column": 8,
+          "specs": [
+            {
+              "title": "T1-8: \"Turn on sounds\" breaks between words only and the page does not scroll sideways",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "label lines",
+                      "description": "T1-8 \"Turn on sounds\" at 1024 wide: [\"Turn on sounds\"]"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 997,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:43:30.092Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "label lines",
+                          "description": "T1-8 \"Turn on sounds\" at 1024 wide: [\"Turn on sounds\"]"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "51216f70f59f190e71ed-3316b6f94445c89dd1ae",
+              "file": "order-ahead-tablet/sound-banner.spec.ts",
+              "line": 25,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Tablet sound-off banner (app), 1194 wide, text at 200%",
+          "file": "order-ahead-tablet/sound-banner.spec.ts",
+          "line": 24,
+          "column": 8,
+          "specs": [
+            {
+              "title": "T1-8: \"Turn on sounds\" breaks between words only and the page does not scroll sideways",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "label lines",
+                      "description": "T1-8 \"Turn on sounds\" at 1194 wide: [\"Turn on sounds\"]"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1109,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:43:31.093Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "label lines",
+                          "description": "T1-8 \"Turn on sounds\" at 1194 wide: [\"Turn on sounds\"]"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "51216f70f59f190e71ed-ca995c6e4f15dc9d16e4",
+              "file": "order-ahead-tablet/sound-banner.spec.ts",
+              "line": 25,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead-tablet/states.spec.ts",
+      "file": "order-ahead-tablet/states.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Tablet states (app)",
+          "file": "order-ahead-tablet/states.spec.ts",
+          "line": 42,
+          "column": 6,
+          "specs": [
+            {
+              "title": "T1-3 empty board is accessible and says what to expect",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1197,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:43:32.211Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b8060500374ccd0e7bc-7a2bde1530808c1cbec3",
+              "file": "order-ahead-tablet/states.spec.ts",
+              "line": 43,
+              "column": 3
+            },
+            {
+              "title": "OC-1, OC-7, OC-11, OC-17: Just in, Start making with Undo, Mark ready, Mark picked up; names follow \"{label}, {target}\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2523,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:43:33.412Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b8060500374ccd0e7bc-7cc1c083e6b74c935985",
+              "file": "order-ahead-tablet/states.spec.ts",
+              "line": 53,
+              "column": 3
+            },
+            {
+              "title": "OC-19 customer cancels: Check this order, 1 order to check, Got it moves it on; Canceled by customer",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2102,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:43:35.940Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b8060500374ccd0e7bc-3394e3e31146b70847c9",
+              "file": "order-ahead-tablet/states.spec.ts",
+              "line": 84,
+              "column": 3
+            },
+            {
+              "title": "T1d-1 and T1d-2 offline: banner is a status, actions are aria-disabled with the visible reason, then back online",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4372,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:43:38.046Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b8060500374ccd0e7bc-f0a1afa210b2670f2979",
+              "file": "order-ahead-tablet/states.spec.ts",
+              "line": 106,
+              "column": 3
+            },
+            {
+              "title": "OC-25 Running late and OC-28 Pickup overdue: tags, Add 5 min, accessible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2417,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:43:42.422Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b8060500374ccd0e7bc-9b01f63606f1d3d9fef5",
+              "file": "order-ahead-tablet/states.spec.ts",
+              "line": 138,
+              "column": 3
+            },
+            {
+              "title": "OC-29 closing sweep: orders leave the board and Finished today shows the reasons",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1730,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:43:44.843Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b8060500374ccd0e7bc-976984ffddaeee2e9dc9",
+              "file": "order-ahead-tablet/states.spec.ts",
+              "line": 162,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T11:37:59.665Z",
+    "duration": 346947.69,
+    "expected": 42,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

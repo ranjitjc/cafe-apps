@@ -309,6 +309,12 @@ test.describe('Ordering paused and resumed (app)', () => {
     test.setTimeout(240_000);
     const { tablet } = pair;
     await openTablet(tablet, stack);
+    // Re-check 2026-12-10: wait until the tablet has its first snapshot before dropping. The "Orders" heading
+    // shows before that; a tablet with no stored token connects only after the "Show orders" tap (passcode.md
+    // T0-2, T0-3), so a drop that lands first shows the first-load banner (contract 5.5), not "Tablet offline".
+    // Run 2026-12-10_062755 failed that way. The requirement checked below did not change.
+    await expect(tablet.getByText("Can't load orders. The tablet is offline.")).toHaveCount(0);
+    await expect(tablet.getByText('No orders right now')).toBeVisible();
     await stack.dropConnections('baristas', 170_000);
     await expect(tablet.getByRole('status').filter({ hasText: /Tablet offline/ })).toBeVisible();
     await expect(tablet.getByText("Customers can't order ahead until the tablet is back online.").first()).toBeVisible({ timeout: 150_000 });
