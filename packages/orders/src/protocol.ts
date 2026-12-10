@@ -25,6 +25,25 @@ export const SYNC_PATH = '/ws';
 
 const iso = z.iso.datetime({ offset: true });
 
+/* Barista passcode (docs/ux/order-ahead-tablet/passcode.md): shared limits. */
+/** The cafe passcode is 6 to 8 digits (UX passcode.md, decision 2). */
+export const PASSCODE_MIN_LENGTH = 6;
+export const PASSCODE_MAX_LENGTH = 8;
+/** Wrong tries before a lockout, and how long it lasts (per cafe, decision 4). */
+export const PASSCODE_MAX_TRIES = 5;
+export const PASSCODE_LOCKOUT_MS = 60_000;
+/** The longest device token or passcode entry the schemas accept (a longer one is `bad_message`). */
+export const PASSCODE_TOKEN_MAX_LENGTH = 200;
+const PASSCODE_ENTRY_MAX_LENGTH = 100;
+
+/** The digits of an entry with spaces removed (a paste may carry them), or null when it isn't 6 to 8 digits. */
+export function normalizePasscode(entry: string): string | null {
+  const digits = entry.replace(/\s+/g, '');
+  return new RegExp(`^[0-9]{${PASSCODE_MIN_LENGTH},${PASSCODE_MAX_LENGTH}}$`).test(digits)
+    ? digits
+    : null;
+}
+
 /** True for a time zone `Intl` knows (IANA names such as "America/New_York", or "UTC"). */
 export function isTimeZone(value: string): boolean {
   try {
@@ -368,6 +387,12 @@ export const helloSchema = z.object({
   clientId: id,
   /** Phone: the guest orders saved on this phone (today only). */
   orders: z.array(orderAccessSchema).max(50).optional(),
+  /**
+   * Barista only: the device token the tablet got from `passcode_check` (passcode feature, added
+   * 2026-12-10, optional so protocol 1 stays compatible). Needed when the server has a passcode;
+   * ignored otherwise. Never logged.
+   */
+  deviceToken: z.string().min(1).max(PASSCODE_TOKEN_MAX_LENGTH).optional(),
 });
 
 export const watchOrderSchema = z.object({
@@ -496,6 +521,22 @@ export const devSchema = z.object({
 
 export const pingSchema = z.object({ type: z.literal('ping'), at: z.number() });
 
+/**
+ * Before `hello`, from any connection: "does this server need a passcode, and is the cafe locked
+ * out?" The answer reveals only those two facts (`passcode_state`).
+ */
+export const passcodeStatusSchema = z.object({ type: z.literal('passcode_status'), requestId });
+
+/**
+ * Before `hello`: the barista passcode as typed (spaces are ignored by the server). The answer is
+ * `passcode_result`. Never logged.
+ */
+export const passcodeCheckSchema = z.object({
+  type: z.literal('passcode_check'),
+  requestId,
+  passcode: z.string().max(PASSCODE_ENTRY_MAX_LENGTH),
+});
+
 export const clientMessageSchema = z.discriminatedUnion('type', [
   helloSchema,
   watchOrderSchema,
@@ -510,6 +551,8 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   makeAvailableSchema,
   devSchema,
   pingSchema,
+  passcodeStatusSchema,
+  passcodeCheckSchema,
 ]);
 
 export type ClientMessage = z.infer<typeof clientMessageSchema>;
@@ -616,6 +659,50 @@ export const errorSchema = z.object({
 
 export const pongSchema = z.object({ type: z.literal('pong'), at: z.number(), serverTime: iso });
 
+/** Answer to `passcode_status`: whether a passcode is needed, and how long the lockout has left (ms, 0 = none). */
+export const passcodeStateSchema = z.object({
+  type: z.literal('passcode_state'),
+  requestId,
+  required: z.boolean(),
+  lockedForMs: z.number().int().nonnegative(),
+});
+
+/**
+ * Answer to `passcode_check`.
+ *  - accepted: `token` is the device token to keep and send in `hello` (long-lived, no expiry).
+ *  - wrong: not the passcode; `triesLeft` (0 to 4) of the 5 are left before a lockout.
+ *  - locked: the cafe is locked out (this entry was not looked at); `lockedForMs` left.
+ *  - invalid: not 6 to 8 digits; not counted as a try.
+ *  - not_required: the server has no passcode (loopback only); there is no token.
+ */
+export const passcodeResultSchema = z.object({
+  type: z.literal('passcode_result'),
+  requestId,
+  outcome: z.discriminatedUnion('kind', [
+    z.object({
+      kind: z.literal('accepted'),
+      token: z.string().min(1).max(PASSCODE_TOKEN_MAX_LENGTH),
+    }),
+    z.object({
+      kind: z.literal('wrong'),
+      triesLeft: z.number().int().min(0).max(PASSCODE_MAX_TRIES),
+    }),
+    z.object({ kind: z.literal('locked'), lockedForMs: z.number().int().nonnegative() }),
+    z.object({ kind: z.literal('invalid') }),
+    z.object({ kind: z.literal('not_required') }),
+  ]),
+});
+
+/**
+ * Sent instead of a snapshot when a barista `hello` has no valid device token (passcode on), just
+ * before the server closes the socket. `token_rejected`: a token was sent and doesn't work any more
+ * (the passcode changed). `passcode_required`: none was sent.
+ */
+export const authRequiredSchema = z.object({
+  type: z.literal('auth_required'),
+  reason: z.enum(['token_rejected', 'passcode_required']),
+});
+
 export const serverMessageSchema = z.discriminatedUnion('type', [
   snapshotSchema,
   orderUpdatedSchema,
@@ -625,6 +712,9 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
   checkoutResultSchema,
   errorSchema,
   pongSchema,
+  passcodeStateSchema,
+  passcodeResultSchema,
+  authRequiredSchema,
 ]);
 
 export type ServerMessage = z.infer<typeof serverMessageSchema>;

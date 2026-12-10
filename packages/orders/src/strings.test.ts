@@ -30,6 +30,10 @@ const repo = resolve(import.meta.dirname, '../../..');
 const phoneFlow = readFileSync(resolve(repo, 'docs/ux/order-ahead-phone/flow.md'), 'utf8');
 const tabletFlow = readFileSync(resolve(repo, 'docs/ux/order-ahead-tablet/flow.md'), 'utf8');
 const contract = readFileSync(resolve(repo, 'docs/ux/order-ahead/order-contract.md'), 'utf8');
+const passcodeDoc = readFileSync(resolve(repo, 'docs/ux/order-ahead-tablet/passcode.md'), 'utf8');
+
+/** Passcode step copy: its source of truth is passcode.md section 4.1, not flow.md. */
+const isPasscodeKey = (k: string) => k.startsWith('passcode.') || k === 'title.passcode';
 
 /** Keys built from the deck's examples or notes rather than quoted as one string (documented in strings.ts). */
 const derivedPhoneKeys = new Set([
@@ -50,12 +54,26 @@ describe('copy is word for word from the UX copy decks', () => {
     },
   );
 
-  it.each(Object.entries(tabletCopy).filter(([k]) => !derivedTabletKeys.has(k)))(
-    'tablet %s',
-    (_key, text) => {
-      expect(tabletFlow).toContain(text);
+  it.each(
+    Object.entries(tabletCopy).filter(([k]) => !derivedTabletKeys.has(k) && !isPasscodeKey(k)),
+  )('tablet %s', (_key, text) => {
+    expect(tabletFlow).toContain(text);
+  });
+
+  it.each(Object.entries(tabletCopy).filter(([k]) => isPasscodeKey(k)))(
+    'tablet passcode %s is a row of passcode.md section 4.1, word for word',
+    (key, text) => {
+      expect(passcodeDoc).toContain(`| ${key} | ${text} |`);
     },
   );
+
+  it('every passcode.md 4.1 key is in code (none forgotten): 21 keys, passcode.checking to title.passcode', () => {
+    const rows = [...passcodeDoc.matchAll(/^\| (passcode\.[a-z_.]+|title\.passcode) \|/gm)];
+    const keys = rows.map((r) => r[1]!);
+    expect(keys).toHaveLength(21);
+    for (const key of keys) expect(tabletCopy, key).toHaveProperty([key]);
+    expect(Object.keys(tabletCopy).filter(isPasscodeKey).sort()).toEqual([...keys].sort());
+  });
 
   it('derived keys are assembled only from deck wording', () => {
     expect(phoneFlow).toContain('"Quantity {quantity}"');
@@ -105,14 +123,20 @@ describe('copy is word for word from the UX copy decks', () => {
     // Every deck key is in code (none forgotten, e.g. the five 2026-12-07c keys).
     for (const key of phoneRows.keys())
       expect(phoneCopy, `phone deck key ${key}`).toHaveProperty([key]);
+    // flow.md has pointer rows (`passcode.*`, `(passcode step)`) to passcode.md (checked by its own tests above).
     for (const key of tabletRows.keys())
-      expect(tabletCopy, `tablet deck key ${key}`).toHaveProperty([key]);
+      if (key !== 'passcode.*' && key !== '(passcode step)')
+        expect(tabletCopy, `tablet deck key ${key}`).toHaveProperty([key]);
   });
 
   it('US English (contract revision 5): no old spellings in shown text', () => {
     for (const text of [...Object.values(phoneCopy), ...Object.values(tabletCopy)]) {
-      expect(text).not.toMatch(/Cancell|cancell|[Bb]asket|any more|carry on|£/);
+      expect(text).not.toMatch(/Cancell|cancell|[Bb]asket|any more|£/);
     }
+    // "carry on" stays out of the order copy; the passcode deck's `passcode.signed_out.body` uses it
+    // (UX wording, used word for word).
+    for (const [key, text] of [...Object.entries(phoneCopy), ...Object.entries(tabletCopy)])
+      if (key !== 'passcode.signed_out.body') expect(text, key).not.toMatch(/carry on/);
   });
 
   it('tablet page titles are the deck rows word for word (tablet §4.5, rev 2026-12-05c)', () => {

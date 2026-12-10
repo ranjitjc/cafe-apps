@@ -419,6 +419,34 @@ export const tabletCopy = {
   'title.order': 'Order {n}, {first name}',
   'title.finished': 'Finished today',
   'title.menu': 'Menu',
+  // Passcode step (docs/ux/order-ahead-tablet/passcode.md section 4.1 and 4.3, rev 2026-12-10c).
+  'title.passcode': 'Barista passcode',
+
+  // Passcode step, section 4.1 (source of truth: passcode.md, not flow.md)
+  'passcode.checking': 'Getting ready…',
+  'passcode.heading': 'Barista passcode',
+  'passcode.body':
+    'Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.',
+  'passcode.label': 'Passcode',
+  'passcode.hint': "6 to 8 digits. Ask the cafe owner or manager if you don't have it.",
+  'passcode.show': 'Show passcode',
+  'passcode.hide': 'Hide passcode',
+  'passcode.checking_busy': 'Checking…',
+  'passcode.invalid': 'Enter 6 to 8 digits, numbers only.',
+  'passcode.wrong': "That passcode isn't right. {n} tries left.",
+  'passcode.wrong_last': "That passcode isn't right. 1 try left before a 1-minute wait.",
+  'passcode.locked': 'Too many wrong tries. Wait 1 minute, then try again.',
+  'passcode.locked_count': 'Try again in {s} s.',
+  'passcode.unlocked': 'You can try again now.',
+  'passcode.offline':
+    "Couldn't check the passcode. The tablet is offline. Check its Wi-Fi, then tap Show orders to try again.",
+  'passcode.failed': "Couldn't check the passcode. Tap Show orders to try again.",
+  'passcode.signed_out.title': "You've been signed out.",
+  'passcode.signed_out.body': 'This tablet needs the passcode again. Enter it to carry on.',
+  'passcode.signed_out.check':
+    "Anything you tapped just before this may not have gone through. Check the list once you're back in.",
+  'passcode.signed_out.paused':
+    "If this tablet isn't back within 2 minutes, customers can't order ahead.",
 
   // §4.3 Screen-reader announcements
   'a11y.arrived': 'Order {n} for {first name}, Received. {pickup time}.',

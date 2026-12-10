@@ -7,6 +7,7 @@ import {
   isCustomerActionRefusal,
   isCustomerChangeNotApplied,
   isTimeZone,
+  normalizePasscode,
   PROTOCOL_VERSION,
   isAllowedPushEndpoint,
   parseClientMessage,
@@ -371,5 +372,77 @@ describe('sync protocol schemas', () => {
     expect(reconnectDelay(3, () => 1)).toBe(4000);
     expect(reconnectDelay(10, () => 1)).toBe(10_000);
     expect(reconnectDelay(10, () => 0)).toBe(0);
+  });
+});
+
+describe('barista passcode messages (additive, protocol 1)', () => {
+  const hello = {
+    type: 'hello',
+    protocol: PROTOCOL_VERSION,
+    role: 'barista',
+    clientId: 'tablet-1',
+  };
+
+  it('hello takes an optional deviceToken; a hello without one is still valid', () => {
+    expect(parseClientMessage(hello).ok).toBe(true);
+    expect(parseClientMessage({ ...hello, deviceToken: 'v1.a.b' }).ok).toBe(true);
+    expect(parseClientMessage({ ...hello, deviceToken: '' }).ok).toBe(false);
+    expect(parseClientMessage({ ...hello, deviceToken: 'x'.repeat(201) }).ok).toBe(false);
+  });
+
+  it('passcode_status and passcode_check are client messages with a requestId', () => {
+    expect(parseClientMessage({ type: 'passcode_status', requestId: 'r1' }).ok).toBe(true);
+    expect(parseClientMessage({ type: 'passcode_status' }).ok).toBe(false);
+    expect(
+      parseClientMessage({ type: 'passcode_check', requestId: 'r1', passcode: '482915' }).ok,
+    ).toBe(true);
+    expect(parseClientMessage({ type: 'passcode_check', requestId: 'r1' }).ok).toBe(false);
+    expect(
+      parseClientMessage({ type: 'passcode_check', requestId: 'r1', passcode: '1'.repeat(101) }).ok,
+    ).toBe(false);
+  });
+
+  it('the three server messages parse; nothing else about the cafe fits in passcode_state', () => {
+    expect(
+      parseServerMessage({ type: 'passcode_state', requestId: 'r', required: true, lockedForMs: 0 })
+        .ok,
+    ).toBe(true);
+    expect(
+      parseServerMessage({
+        type: 'passcode_state',
+        requestId: 'r',
+        required: true,
+        lockedForMs: -1,
+      }).ok,
+    ).toBe(false);
+    for (const outcome of [
+      { kind: 'accepted', token: 'v1.a.b' },
+      { kind: 'wrong', triesLeft: 4 },
+      { kind: 'locked', lockedForMs: 60000 },
+      { kind: 'invalid' },
+      { kind: 'not_required' },
+    ])
+      expect(parseServerMessage({ type: 'passcode_result', requestId: 'r', outcome }).ok).toBe(
+        true,
+      );
+    expect(
+      parseServerMessage({
+        type: 'passcode_result',
+        requestId: 'r',
+        outcome: { kind: 'wrong', triesLeft: 6 },
+      }).ok,
+    ).toBe(false);
+    expect(parseServerMessage({ type: 'auth_required', reason: 'token_rejected' }).ok).toBe(true);
+    expect(parseServerMessage({ type: 'auth_required', reason: 'passcode_required' }).ok).toBe(
+      true,
+    );
+    expect(parseServerMessage({ type: 'auth_required', reason: 'other' }).ok).toBe(false);
+  });
+
+  it('normalizePasscode: 6 to 8 digits after removing spaces, nothing else', () => {
+    expect(normalizePasscode('482915')).toBe('482915');
+    expect(normalizePasscode(' 4829 1501 ')).toBe('48291501');
+    for (const bad of ['', '12345', '123456789', '12a456', '12-3456', '１２３４５６'])
+      expect(normalizePasscode(bad)).toBeNull();
   });
 });

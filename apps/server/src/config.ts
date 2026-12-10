@@ -6,6 +6,7 @@
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defaultConfig, makeConfig, parsePushHostSuffixes, type OrdersConfig } from '@kirks/orders';
+import { parseBaristaPasscode, requirePasscodeForHost } from './passcode.ts';
 
 export interface ServerConfig {
   /** HTTP and WebSocket port (ws://HOST:PORT/ws). */
@@ -28,6 +29,12 @@ export interface ServerConfig {
    * known push services in `KNOWN_PUSH_HOST_SUFFIXES`. Normally empty; tests list their own hosts.
    */
   pushAllowedHostSuffixes: string[];
+  /**
+   * The cafe's barista passcode, 6 to 8 digits (BARISTA_PASSCODE), or null for none. With none the
+   * server only starts on a loopback HOST and behaves as it did before the passcode existed. With
+   * one, the barista role needs a device token in every mode, DEV_TOOLS=1 included.
+   */
+  baristaPasscode: string | null;
   orders: OrdersConfig;
 }
 
@@ -83,9 +90,12 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
           subject: env.VAPID_SUBJECT,
         }
       : null;
+  const host = env.HOST ?? '127.0.0.1';
+  const baristaPasscode = parseBaristaPasscode(env.BARISTA_PASSCODE);
+  requirePasscodeForHost(host, baristaPasscode);
   return {
     port,
-    host: env.HOST ?? '127.0.0.1',
+    host,
     databasePath: env.DATABASE_PATH
       ? env.DATABASE_PATH === ':memory:'
         ? ':memory:'
@@ -95,6 +105,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     devTools: env.DEV_TOOLS === '1',
     allowedOrigins: parseAllowedOrigins(env.ALLOWED_ORIGINS),
     pushAllowedHostSuffixes: parsePushHostSuffixes(env.PUSH_ALLOWED_HOST_SUFFIXES),
+    baristaPasscode,
     orders: makeConfig({
       timeZone: env.CAFE_TIME_ZONE ?? defaultConfig.timeZone,
       openingHours: {

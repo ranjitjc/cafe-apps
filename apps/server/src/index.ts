@@ -7,7 +7,15 @@ import { loadConfig } from './config.ts';
 import { consoleLogger } from './logger.ts';
 import { startServer } from './server.ts';
 
-const config = loadConfig();
+let config;
+try {
+  config = loadConfig();
+} catch (e) {
+  // A setting the server can't work with (for example no passcode on a network address): say so
+  // plainly, with no stack trace, and stop.
+  consoleLogger.error(e instanceof Error ? e.message : String(e));
+  process.exit(1);
+}
 const server = await startServer(config);
 
 if (config.host === '0.0.0.0') {
