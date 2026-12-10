@@ -115,6 +115,66 @@ describe('T0-2, T0-3 and the way into the step', () => {
     expect(hello).not.toHaveProperty('deviceToken');
   });
 
+  it('under React StrictMode (every pnpm dev page) the answer to the second question still ends T0-2', async () => {
+    // The bug that left "Getting ready…" up for ever: StrictMode mounts, cleans up and mounts again,
+    // and the cleanup used to leave the controller dead, so the real answer was dropped.
+    const h = renderApp({ tokens: memoryTokenStore(), strict: true });
+    expect(h.sockets).toHaveLength(2);
+    answer(statusSocket(h, 0), notNeeded); // the first question's answer is ignored
+    answer(statusSocket(h, 1), notNeeded);
+    expect(await screen.findByRole('button', { name: 'Show orders' })).toBeVisible();
+    expect(screen.queryByText('Getting ready…')).toBeNull();
+  });
+
+  it('under StrictMode the passcode step shows when one is needed', async () => {
+    const h = renderApp({ tokens: memoryTokenStore(), strict: true });
+    answer(statusSocket(h, 1), needed());
+    await screen.findByRole('heading', { level: 1, name: 'Barista passcode' });
+  });
+
+  it('T0-2 never waits for ever: with no reply the server is treated as unreachable (T0-3), and a later reply recovers', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    // A server that accepts the connection and never answers (no passcode_status support).
+    const h = renderApp({ tokens: memoryTokenStore() });
+    act(() => h.sockets[0]!.open());
+    expect(screen.queryByText("Can't load orders. The tablet is offline.")).toBeNull();
+    await act(async () => void (await vi.advanceTimersByTimeAsync(9_000)));
+    await screen.findByText("Can't load orders. The tablet is offline.");
+    await act(async () => void (await vi.advanceTimersByTimeAsync(11_000)));
+    expect(h.sockets.length).toBeGreaterThan(1); // asked again
+    answer(statusSocket(h), notNeeded);
+    expect(await screen.findByRole('button', { name: 'Show orders' })).toBeVisible();
+  });
+
+  it('T0-2 deadline: an API that never settles still ends in T0-3 after the controller deadline', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const passcodeApi = {
+      status: () => new Promise<never>(() => {}),
+      check: () => new Promise<never>(() => {}),
+    };
+    renderApp({ tokens: memoryTokenStore(), passcodeApi });
+    await act(async () => void (await vi.advanceTimersByTimeAsync(9_000)));
+    expect(screen.queryByText("Can't load orders. The tablet is offline.")).toBeNull();
+    await act(async () => void (await vi.advanceTimersByTimeAsync(1_500)));
+    await screen.findByText("Can't load orders. The tablet is offline.");
+  });
+
+  it('an old server that answers the question with an error is T0-3 too, not "Getting ready…"', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const h = renderApp({ tokens: memoryTokenStore() });
+    act(() => h.sockets[0]!.open());
+    const asked = h.sockets[0]!.last('passcode_status')!;
+    act(() =>
+      h.sockets[0]!.receive({
+        type: 'error',
+        requestId: asked.requestId,
+        code: 'bad_message',
+        message: 'unknown message',
+      }),
+    );
+    await screen.findByText("Can't load orders. The tablet is offline.");
+  });
+
   it('T0-3: when the server cannot be reached the offline banner shows, retries by itself, and the step follows', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     const h = renderApp({ tokens: memoryTokenStore() });

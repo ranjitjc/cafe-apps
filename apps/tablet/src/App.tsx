@@ -116,6 +116,7 @@ function TabletRoot({
       services.passcode.retryNow();
     };
     window.addEventListener('online', online);
+    services.focus.attach(); // again after StrictMode's cleanup
     // No stored token: ask the server whether a passcode is needed (T0-2).
     services.passcode.begin();
     return () => {

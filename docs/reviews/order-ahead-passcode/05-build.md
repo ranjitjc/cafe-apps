@@ -112,3 +112,39 @@ Gap 6 (tablet `?dev` side channel) and gap 7 are now closed or note-only. Result
 | 4 Minor: unlimited unauthenticated sockets | No idle close or rate cap | Idle close after 30 s with no accepted `hello` (code 4004); 20 messages per 10 s while not in a role, then close (1008). Both injectable through `startServer(config, { preHello })`. Documented in `docs/build/order-ahead.md` §9.3a | `passcode.test.ts` (idle close, kept after hello, burst closed, window restarts, no limit once in a role) |
 
 Results (Node 22.23.5): `pnpm test` green (DS 229, server 132, and the other packages unchanged), typecheck clean, lint 0 errors (19 warnings, as before), build and `tokens:check` green, `pnpm test:e2e` 19 of 19, `pnpm test:e2e:passcode` 5 of 5. I ran `npm --prefix tests/qa run qa -- order-ahead-tablet`: 39 of 39 (the 7 failing checks now pass); `order-ahead` (cross-device): 66 of 67 on the first run, the one failure ("S5 (tablet side)", the "Tablet offline" status not found within 5 s of the drop) passed when run alone (2.1 min); I think it is timing, not these changes, but QA should say. The QA run folders are QA's and are not committed.
+
+## Bug: stuck on "Getting ready…" (2026-12-10)
+
+Reported by the user: the tablet app stays on T0-2 ("Getting ready…") when run with `pnpm dev`.
+
+### Cause (reproduced, with evidence)
+
+React StrictMode, which `apps/tablet/src/main.tsx` turns on, mounts every component, cleans up, and mounts again, but only in the Vite dev server. In `App.tsx` the cleanup effect calls `services.passcode.dispose()`. That set `PasscodeController.disposed = true` for good, and the controller object is kept (`useState`), so the second mount's `begin()` asked the server, the server answered, and `ask()` threw the answer away because `disposed` was true. The face stayed `checking` for ever.
+
+Evidence: a Playwright script against the unmodified tablet on `pnpm dev` with the repo's `.env` (no `BARISTA_PASSCODE`, no `ALLOWED_ORIGINS`, `HOST=127.0.0.1`) showed two sockets, each sending `passcode_status` and receiving `passcode_state required:false`, both closing normally, and the page text still "Getting ready…". The server was fine. The production build (`vite preview`, used by `pnpm test:e2e`, the QA harness and `pnpm test:e2e:passcode`) does not run StrictMode's double mount, and the unit tests did not use StrictMode, so no automated run saw it. Server setup (passcode or not, ports, origins, HOST) is not a factor.
+
+The same cleanup also removed `FocusTracker`'s document listeners for good (a smaller dev-only effect on focus tracking); fixed the same way.
+
+Things I checked and ruled out: stale server (nothing old is on port 8787; PID 51391, a `tsx src/index.ts` started at 05:36 without `--env-file`, listens on a random port 50154 and is not in the way; I did not touch it), `ALLOWED_ORIGINS` (localhost is always allowed; the phone and tablet origins in `pnpm dev` are localhost), LAN/`HOST=0.0.0.0` (the passcode is then required and the same question is asked), and the pre-hello limits (one message per socket, far below them).
+
+### Fix
+
+- `apps/tablet/src/passcode/controller.ts`: `begin()` re-arms the controller (`disposed = false`). Answers to the first question are still dropped by the epoch, so only the second question's answer counts.
+- `apps/tablet/src/app/focus.ts`: new `attach()` (safe to repeat), called from the same effect in `App.tsx`.
+- T0-2 can no longer wait for ever, whatever the cause: the controller has its own deadline, `STATUS_DEADLINE_MS` = 10 s (the API already times out at 8 s). When it passes, the face becomes `unreachable` (T0-3, the existing offline banner) and the tablet asks again by itself with backoff; a later reply recovers to T0-1 or the step. No new states or copy, so no UX change is needed. Recommended default if UX wants a different time: say so and it is a one-constant change.
+- An old server that does not know `passcode_status` answers with an `error` (`bad_message`) or nothing: both end in T0-3, not in T0-1. I did not fall back to "no passcode" for an old server: the tablet cannot tell an old server from a new one that failed, and skipping the step against a server that needs it would be unsafe. The cost is that a tablet pointed at an old server shows T0-3 until the server is restarted on the current code.
+
+### Tests
+
+- `passcode.test.tsx` (RTL, tablet): under StrictMode the answer to the second question ends T0-2 (no passcode needed, and passcode needed); no reply from an open socket gives T0-3 after the API's 8 s and then recovers when a later question is answered; an API that never settles gives T0-3 at the controller's 10 s deadline; an `error`/`bad_message` reply gives T0-3. `test/harness.tsx` `renderApp({ strict: true })` wraps the app in StrictMode.
+- `e2e/tests-passcode/dev-server.spec.ts` (real Chromium, the Vite dev server like `pnpm dev`, a real server): no passcode leaves T0-2 for "Show orders", and with a passcode the step shows. Both fail without the fix (stay on "Getting ready…") and pass with it; the two StrictMode RTL tests fail without it too.
+- No server test: the server was correct.
+- Results (Node 22.23.5): `pnpm test` green (tablet 162 + 6 new), `pnpm typecheck` clean, `pnpm lint` 0 errors (19 warnings, as before), `pnpm build` and `pnpm tokens:check` green, `pnpm test:e2e` 19 of 19, `pnpm test:e2e:passcode` 7 of 7. I also ran the dev tablet and a server with the repo's `.env` (on other ports, 5199 and 8791): "Show orders" with no passcode, "Barista passcode" with one.
+
+### How to verify by hand
+
+`pnpm dev`, open http://localhost:5174. Expected: "Show orders" (or "Barista passcode" if `BARISTA_PASSCODE` is set), never a permanent "Getting ready…". To see T0-3: stop the server and reload; the offline banner shows and the tablet recovers by itself when the server is back (within about 10 s of the server returning).
+
+### What the user should do
+
+Pull or switch to this branch's fix, stop `pnpm dev` and start it again (Vite hot-reload also picks up the change; a reload of the page is enough). Nothing in `.env` needs to change. No server restart is needed for this bug.

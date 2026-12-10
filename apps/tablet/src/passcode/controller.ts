@@ -49,6 +49,9 @@ export interface PasscodeDeps {
   random?: () => number;
 }
 
+/** The longest T0-2 waits for the server's answer before showing T0-3 (the API's own limit is 8 s). */
+export const STATUS_DEADLINE_MS = 10_000;
+
 const initial: PasscodeState = {
   face: 'ready',
   signedOut: false,
@@ -103,6 +106,10 @@ export class PasscodeController {
 
   /** The app opened. With a stored token T0-1 shows at once; without one, ask the server. */
   begin(): void {
+    // React StrictMode (every `pnpm dev` page) mounts, cleans up, and mounts again with the same
+    // controller: the cleanup's dispose() must not leave it dead, or the answer to the second
+    // question is dropped and T0-2 never ends. Answers to the first question stay dropped (epoch).
+    this.disposed = false;
     if (this.state.face === 'checking') void this.ask();
   }
 
@@ -116,14 +123,23 @@ export class PasscodeController {
 
   private async ask() {
     const epoch = this.epoch;
+    // T0-2 never waits forever: the API times out by itself, and this deadline covers an API that
+    // never answers at all. Either way the tablet shows T0-3 and asks again.
+    let giveUp: () => void = () => {};
+    const deadline = new Promise<never>((_, reject) => {
+      giveUp = () => reject(new PasscodeError('offline'));
+    });
+    const timer = setTimeout(() => giveUp(), STATUS_DEADLINE_MS);
     try {
-      const s = await this.deps.api.status();
+      const s = await Promise.race([this.deps.api.status(), deadline]);
+      clearTimeout(timer);
       if (this.disposed || epoch !== this.epoch) return;
       this.attempt = 0;
       if (!s.required) return this.set({ face: 'ready' });
       this.set({ face: 'step', signedOut: false });
       if (s.lockedForMs > 0) this.lock(s.lockedForMs, 'banner');
     } catch {
+      clearTimeout(timer);
       if (this.disposed || epoch !== this.epoch) return;
       this.set({ face: 'unreachable' });
       this.retryTimer = setTimeout(
