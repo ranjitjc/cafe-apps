@@ -1,6 +1,6 @@
 # Components
 
-Version 0.6.11. Every value is a token from [`tokens.css`](./tokens.css); rules for type, color, spacing, focus, motion and icons are in [`README.md`](./README.md). Components are identical on the phone and the tablet; the tablet only gets the larger size tokens through `data-device="tablet"`.
+Version 0.7.0. Every value is a token from [`tokens.css`](./tokens.css); rules for type, color, spacing, focus, motion and icons are in [`README.md`](./README.md). Components are identical on the phone and the tablet; the tablet only gets the larger size tokens through `data-device="tablet"`.
 
 Words: labels for statuses, flags, item states, cancellation reasons and order-ahead buttons are fixed by the order contract (`docs/ux/order-ahead/order-contract.md`, revision 5, sections 2.3, 2.4, 3, 4 and 6) and the glossary. Screen copy comes from the UX copy decks (`docs/ux/order-ahead-phone/flow.md` section 5, `docs/ux/order-ahead-tablet/flow.md` section 4). Where this file quotes copy, it is quoted exactly and the UX docs win if they ever differ. Copy keys (for example `notice.time_left`) are the UX copy-deck keys.
 
@@ -100,12 +100,18 @@ Size: one size, scaled by device tokens: height `--control-height`, min width `-
 
 ## 2. Text input
 
-**For:** short free text: the customer's first name (guest ordering, P5).
+**For:** short free text: the customer's first name (guest ordering, P5); and, as the **secret entry** option (0.7.0), the tablet's barista passcode (T0).
 **Not for:** choosing from known values (use the [option chooser](#3-option-chooser)); numbers of items (use the [quantity stepper](#4-quantity-stepper)).
 
-**Anatomy:** label (always visible, above); optional hint (below label); field; error message (below field, with `circle-x` icon).
+**Anatomy:** label (always visible, above); optional hint (below label); field; error message (below field, with `circle-x` icon). Secret entry adds a **show/hide button** beside the field (a secondary [button](#1-button); see below).
 
-**Variants:** one. Optional full width (default on phone).
+**Variants:** one. Options: full width (default on phone); **secret entry** (0.7.0, tablet passcode only so far: patterns.md [§20](./patterns.md#20-passcode-step-tablet)).
+
+**Secret entry (0.7.0).** The same input and tokens, used for something that must not be readable over a shoulder. It is a *composition* of this input and a secondary button, not a new component (reuse ladder, rung 3; the two additions below are rung 4 and use no new token).
+- **Masked by default, every time the field appears.** The field is `type="password"`; the secondary button beside it reads "Show passcode" and, once digits are shown, "Hide passcode" (words from UX: `passcode.show`, `passcode.hide`). Tapping it switches the **same** element between `password` and `text` (don't replace the element: the keyboard and focus must stay). Focus stays on the button after the tap, and it never moves or clears the field.
+- **The button's name is its visible text, and it has no `aria-pressed`.** The text already says the action; both together would be read twice.
+- **Layout:** field and button share a wrapping row (gap `--space-target-gap`); the field grows (`flex: 1 1` with a floor of `calc(var(--type-body-size) * 8)`, `min-inline-size: 0`) and the button keeps its natural width (`flex: 0 1 auto`, the [Label wrapping](#1-button) rule). When they don't fit side by side, the button drops **under the field at the inline start**; it is never cut off, shrunk below `--target-min`, or hidden.
+- **Digits:** `--font-numeric` so dots and digits keep one width. No `maxlength` (a long paste must be told it is wrong, not silently cut), no paste blocking, no drag blocking, no custom key handling (WCAG 3.3.8).
 
 **States**
 
@@ -115,9 +121,10 @@ Size: one size, scaled by device tokens: height `--control-height`, min width `-
 | Hover | no change (avoid hover-only cues) |
 | Focus | focus ring outside the edge |
 | Filled | as default |
-| Error | edge `--color-error-strong`; error message in `--color-error-text` with icon in `--color-error-strong`, `--type-caption-size` |
+| Error | edge `--color-error-strong`; error message in `--color-error-text` with icon in `--color-error-strong`, `--type-caption-size`. `aria-invalid="true"` |
+| Message, entry not at fault (0.7.0) | For a message about the *attempt*, not the value (passcode check lost its connection or the server failed, T0-13, T0-14): the message looks like the error message (same icon, `--color-error-text`, `--type-caption-size`) but the **edge stays default** and there is **no `aria-invalid`**, so nothing says the typed value was wrong. The entry is kept |
 | At length limit | as default; the limit message (P5-2 "Use up to 20 characters.") shows as the error message while the person is at the limit |
-| Can't be used | fill `--color-surface-disabled`, text `--color-text-disabled` (with blocked reason) |
+| Can't be used | fill `--color-surface-disabled`, text `--color-text-disabled` (with blocked reason). For a field this is `aria-disabled="true"` **plus** `readonly` (still focusable, still described by the reason; not native `disabled`), per the shared rule above. While a submit is checking (a momentary wait) the field is just `readonly` and keeps its default look; it takes the grey look only after `--loading-show-delay` (patterns.md §15, "another action in progress") |
 
 **Tokens:** `--color-surface`, `--color-border-control`, `--color-text`, `--color-text-muted` (hint), `--color-error-strong`, `--color-error-text`, `--color-surface-disabled`, `--color-text-disabled`, `--control-height`, `--radius-md`, `--border-width-control`, `--space-2`, `--space-3`, `--type-body-size`, `--type-label-size`, `--type-caption-size`.
 
@@ -125,15 +132,20 @@ Size: one size, scaled by device tokens: height `--control-height`, min width `-
 - `<label for>` tied to `<input>`. Hint and error linked with `aria-describedby`; `aria-invalid="true"` when in error.
 - First name: `autocomplete="given-name"`, `autocapitalize="words"`, `maxlength="20"` (contract §3).
 - Text at least 16 px (`--type-body-size` on phone) so phones don't zoom in on focus.
-- Edge 4.83 against surface; error edge 6.47; error text 6.47.
+- Edge 4.83 against surface; error edge 6.47; error text 6.47 on surface, 5.88 on `--color-bg-page` (the tablet start screen sits on the page color); hint (`--color-text-muted`) 7.72 on surface, 7.03 on page.
 - Never use the placeholder as the label.
+- **Message and double reading (0.7.0).** A field message that announces itself (`role="alert"`, tablet passcode) lives in a **fixed slot** under the field that is in the page, empty, from load; the text is set after. The field's `aria-describedby` lists the hint, then the message. Rules that keep it from being read twice: (1) the message is announced by its slot **only**; never add `aria-live`, `aria-errormessage` or a second copy of the text; (2) when the submit came from the Enter key, focus is already in the field and **stays**: don't re-focus it; (3) when the tap was on the button, move focus to the field **after** the slot's text is set (patterns.md §20); (4) if QA finds a screen reader still reads the message twice (alert, then the field's description) or cuts the alert off, the **pre-approved fallback** is for Build to leave the message id out of `aria-describedby` until the field's next blur and then add it back (hint stays). Roles are never added or removed on the live element. Report it to Design Systems (read twice) or UX (cut off) either way.
+- **Same text twice.** A live slot doesn't announce text it already holds. When a new result has the same words as the one showing (`passcode.invalid` twice), clear the slot and set the text again in the next frame.
 
 **Content rules:** label is a noun phrase in sentence case using glossary terms ("Your first name"); hint and error text come from the UX copy deck. Error says what to do.
 
+**Keep what was typed, with one exception (0.7.0).** A value that fails validation, or is lost to a connection or server failure, stays in the field. **The only exception is a secret entry the server says is wrong** (tablet passcode, T0-9): it is cleared, because a masked value can't be corrected by eye and clearing is what people expect for a passcode; focus returns to the empty field. Validation errors (T0-7) and failures (T0-13, T0-14) still keep the entry. No other field clears.
+
 | Do | Don't |
 | --- | --- |
-| Show the error under the field and keep what was typed. | Clear the field on error. |
+| Show the error under the field and keep what was typed. | Clear the field on error (except a wrong secret, above). |
 | Validate when the person leaves the field or submits. | Show an error while they're still typing the first letter. |
+| Keep a secret field masked by default and give it a visible Show/Hide button. | Block paste, cut the entry with `maxlength`, or use `aria-pressed` on the Show button. |
 
 ---
 
@@ -671,7 +683,7 @@ Message text is always `--color-text` (16.11 to 17.08 on every fill); the 1-minu
 
 | Mode | When | Markup | How it's read |
 | --- | --- | --- | --- |
-| **Focused** | The flow moves focus to the message (phone flow §6 item 6 and §5.4.2 "focus"; tablet flow §2.15 focus rule 3). Phone (the "Urgent (focus)" keys of phone flow §5.4.2, 2026-12-07d): P3-7 (also reached from P5-15), P3-8 to P3-11a, P4-6, P5-12, P6-C4 to P6-C6, P6-C9, P6-18 (however it's reached: from "Refund this item" or a closing picker or swap mode), P6-26 to P6-28, P6-N4 (P2-12 and P2-13 land on these), P6-14 and P6-16 **on every route** (0.6.5, phone flow 2026-12-07e §6 item 6: P2-9 → P6-14 as swap mode closes, P6-15 → P6-16 as the item's notice and its "Refunding…" button go, including results that arrive after P6-28 (a) or after reconnecting, P6-N3; each route removes the control that had focus), and P6-17 **only** when it closes the swap picker or swap mode (P2-10, P6-S4). P6-29 is the same idea on a heading (`<h1 tabindex="-1">`, not a banner). Tablet: **only** the page-level refusal (the card has left the board): OC-31 always, and OC-34 when focus rule 3 moves focus to it (0.6.4; patterns.md §18) | The banner container with `tabindex="-1"` and a focus ring. **No `role`**, no `aria-live`, **no accessible name** (no `aria-label` or `aria-labelledby`: the container is a plain `<div>`, ARIA `generic`, which may not be named). Icon `aria-hidden="true"` as always | Focus reads its text: the screen reader speaks the focused element's content (message lines, then any buttons inside it). Nothing is sent to any live region for it (phone flow §5.4 rule 3) |
+| **Focused** | The flow moves focus to the message (phone flow §6 item 6 and §5.4.2 "focus"; tablet flow §2.15 focus rule 3). Phone (the "Urgent (focus)" keys of phone flow §5.4.2, 2026-12-07d): P3-7 (also reached from P5-15), P3-8 to P3-11a, P4-6, P5-12, P6-C4 to P6-C6, P6-C9, P6-18 (however it's reached: from "Refund this item" or a closing picker or swap mode), P6-26 to P6-28, P6-N4 (P2-12 and P2-13 land on these), P6-14 and P6-16 **on every route** (0.6.5, phone flow 2026-12-07e §6 item 6: P2-9 → P6-14 as swap mode closes, P6-15 → P6-16 as the item's notice and its "Refunding…" button go, including results that arrive after P6-28 (a) or after reconnecting, P6-N3; each route removes the control that had focus), and P6-17 **only** when it closes the swap picker or swap mode (P2-10, P6-S4). P6-29 is the same idea on a heading (`<h1 tabindex="-1">`, not a banner). Tablet: the page-level refusal (the card has left the board): OC-31 always, and OC-34 when focus rule 3 moves focus to it (0.6.4; patterns.md §18); and, **new in 0.7.0**, the two page-level messages on the passcode step: **T0-5** ("You've been signed out.", Warning tone) and **T0-11** (locked out on arrival, Error tone), each the first thing on the step, so focus reads it once and the next Tab reaches the field (patterns.md §20). **Never two focused banners:** when signed out and locked out together (T0-17), only T0-5 is a banner and the lockout is the inline message under the field | The banner container with `tabindex="-1"` and a focus ring. **No `role`**, no `aria-live`, **no accessible name** (no `aria-label` or `aria-labelledby`: the container is a plain `<div>`, ARIA `generic`, which may not be named). Icon `aria-hidden="true"` as always | Focus reads its text: the screen reader speaks the focused element's content (message lines, then any buttons inside it). Nothing is sent to any live region for it (phone flow §5.4 rule 3) |
 | **Urgent live** | An error or refusal after the person's own action that does **not** take focus: tablet inline order messages (patterns.md §18), the page-level refusal on OC-34 when focus is **not** moved to it (a late result while the barista is elsewhere; 0.6.4), the dialog error banners (T3-5, T6-5), the menu failure on T5. Phone: none (every phone message about the customer's own action takes focus; the phone's other urgent announcements have no banner of their own and go through the assertive [live region](#12-live-region)) | `role="alert"`; no `tabindex`; never focused | The alert announces itself; focus stays where it was |
 | **Polite live** | Info, closed, success, offline, paused, sound off and can't-load banners that don't take focus, **except** a banner that is part of a screen's first load and that the flow says is not announced (phone P6-N9; see "First-load banners that aren't announced" below) | `role="status"`; no `tabindex`; never focused | The status region announces itself |
 | **Silent** | The per-item notices inside order status; any banner whose words the app's own [live region](#12-live-region) announces instead (for example the phone's P6-17 when no swap picker or swap mode was open) | No `role`, no `tabindex` | The app live region announces it (once, with UX's priority); the banner itself says nothing |
@@ -681,7 +693,8 @@ Message text is always `--color-text` (16.11 to 17.08 on every fill); the 1-minu
 Rules:
 - **Role by cause, for the live modes.** `role="alert"` only for an error or refusal caused by the person's own action just now; everything else that announces itself is `role="status"`. A screen that can't load (phone P6-0b, tablet T5-2) is **not** an action result: `role="status"` on both apps, even when the person opened the screen themselves (0.3.0).
 - **Live banners are in the page before their content.** Put the `role="alert"` or `role="status"` element in the page empty (or as the screen's fixed slot) and then set its content, so the insertion is announced.
-- **Focused banners: insert, then focus.** Render the banner, then move focus to it in the next frame (after any dialog, picker or swap mode has closed and the screen beneath is shown). Its `tabindex="-1"` keeps it out of the tab order; leave it in place after blur. A focused banner's text doesn't change in place; a new outcome replaces the whole banner and takes focus again.
+- **Focused banners: insert, then focus.** Render the banner, then move focus to it in the next frame (after any dialog, picker or swap mode has closed and the screen beneath is shown). Its `tabindex="-1"` keeps it out of the tab order; leave it in place after blur. A focused banner's text doesn't change in place; a new outcome replaces the whole banner and takes focus again. **One exception (0.7.0): a [countdown](#13-countdown) line** (T0-11's "Try again in {s} s.") ticks inside the focused banner. It is a `role="timer"` element, so it is not announced on each tick, and nothing else in the banner changes. Never put a countdown inside a `role="alert"` or `role="status"` element: the tick would be announced. In the passcode step's live lockout message (T0-10) the countdown is a sibling of the alert slot, not a child.
+- **Banner removed while it has focus (0.7.0).** When a focused banner goes away on its own (T0-11 when its countdown ends), move focus to the control the banner was holding back (the passcode field) in the same step, so focus is never left on a removed element. The polite message that follows (T0-12, `role="status"`) never moves focus itself.
 - **Never switch modes on the same element.** Don't add or remove `role` on a banner that is already in the page; a banner that could be either focused or live is rendered in the mode that applies at the moment it appears. Phone P6-17: focused when it closes the swap picker or swap mode (P6-S4, P2-10), otherwise silent with the polite live region announcing it (phone flow §5.4.2, 2026-12-07d). Tablet OC-34 page-level message: focused when focus rule 3 moves focus to it, otherwise urgent live (0.6.4; patterns.md §18). P6-18 is always focused since phone flow 2026-12-07d.
 - **Follow-on announcements are polite and wait for focus** (phone flow §5.4 rule 5, 2026-12-07d). Where an announcement follows a focused message (phone `a11y.cancelled` after P6-26, including when reached from P6-C6 or P2-12), send it only **after** focus has moved to the message, and through the **polite** live region, so it queues behind the message. Never send a follow-on to the assertive region: it can cut off the focused message (TalkBack, JAWS). See [live region](#12-live-region).
 - **Why no `role="group"` or `role="region"` with a name** (checked in 0.6.2): a name made from the message is read, and then the content is read too, which brings back the double reading this rule removes; `region` also adds a landmark for every message. A focused plain `<div>` is read the same way the system's focusable headings are (`<h1 tabindex="-1">` on P6, P6-29 and T2).
@@ -812,6 +825,7 @@ Rules:
 | Minutes, customer per item | "Choose within {m} min or we'll refund it." | once a minute | Phone swap-or-refund notice (that item's window); swap picker P6-S1 |
 | Minutes, customer summary | "Choose within {m} min" | once a minute | Phone "Your orders" (P7-3), window ending soonest |
 | Seconds | "{s} s left" | once a second | Undo on the tablet order card, beside the Undo button |
+| Seconds, wait (0.7.0) | "Try again in {s} s." (`passcode.locked_count`) | once a second, from the time the server reports, not the tablet's clock | Tablet passcode lockout (T0-10, T0-11, T0-17), under the lockout message. Text only, no bar. Not a time limit on the person: it is a security delay (WCAG 2.2.1 doesn't apply) |
 
 {m} is whole minutes, **rounded up, never 0** (contract §5.1). While offline, the countdown keeps counting locally to the end time the server sent.
 
@@ -821,7 +835,7 @@ Rules:
 | --- | --- |
 | Running | text; Undo bar fill `--color-countdown-fill` |
 | Final stretch | Undo bar fill `--color-countdown-fill-low` from `--countdown-low-threshold-undo` seconds. Customer per-item: the 1-minute warning line appears at `--countdown-warning-threshold-choice` ([order status](#8-order-status) slot 7) |
-| Ended, online | the countdown is removed and replaced by the server's result (Undo gone; the item shows "Item refunded") |
+| Ended, online | the countdown is removed and replaced by the server's result (Undo gone; the item shows "Item refunded"). The wait countdown (0.7.0) is removed with its lockout message at 0 and replaced by an info banner "You can try again now." (patterns.md §20) |
 | Ended, offline | minutes stop. Phone: "Time's up. We'll show what happened when you're back online." replaces the time-left line and the 1-minute warning. Tablet: the flag detail drops its minutes ("Swap or refund needed. Waiting for {first name}") and "Time's up. Waiting to reconnect." follows as the next line (OC-38). Kept until reconnect, then the server's result |
 
 Reduced motion: the bar jumps once per update instead of sliding, and nothing pulses (no opacity or size change). Any spinner shown with it follows the [loading indicator](#14-loading-indicator) rule: a static ring.
