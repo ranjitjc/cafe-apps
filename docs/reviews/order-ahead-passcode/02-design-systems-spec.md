@@ -114,3 +114,16 @@ Nothing new: T0-17 is rung 3, a composition of two existing states (T0-5 and T0-
 - **Build:** also carry the T0-17 static lockout element and focus to the field when T0-11 ends. Package bump to 0.7.0 still pending, as above.
 - **QA:** check the already-locked T0-17 is read once (T0-5, then the field's description) with VoiceOver on iPadOS Safari.
 - **Not touched:** UX docs, `docs/ui/`, code, `tokens.css`. Still uncommitted (no shell).
+
+---
+
+## Follow-up 2026-12-10d: aligned with UX revision 2026-12-10d
+
+UX changed one string and added one rule. Version stays **0.7.0**; no token, component, variant or format changes.
+
+- **Copy:** `passcode.signed_out.body` is now "...Enter it to continue." (was "...carry on."). The design-system docs never quoted the string (copy is cited by key), so there was nothing to fix; no "carry on" remains in `docs/design-system/`.
+- **Rule:** the cafe-wide wrong-try count resets after 15 minutes with no wrong try (UX passcode.md section 3.1 rule 7, 4.1). No new copy, T0-9 unchanged. Added a one-line pointer to UX in the T0-12 row (where the spec mentions try counting).
+- **Revision references moved from 2026-12-10c to 2026-12-10d:** the header line 3 of `features/order-ahead-tablet-passcode.md` and "Built against" in `README.md`.
+- **Left alone as history:** the "Closed in UX revision 2026-12-10c" paragraph and the UX hand-off line in "Decided conflicts", the README changelog rows, and `features/order-ahead-tablet.md` ("aligned with 10b").
+
+Files changed: `docs/design-system/features/order-ahead-tablet-passcode.md`, `docs/design-system/README.md`, this file. Not touched: `components.md`, `patterns.md` (no revision reference to update), UX docs, `docs/ui/`, code, `tokens.css`. Uncommitted (no shell).
