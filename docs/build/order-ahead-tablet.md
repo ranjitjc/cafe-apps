@@ -265,7 +265,7 @@ None known after the stage B comparison with the previews, including M7: frame T
 
 ## 9. Barista passcode (2026-12-10)
 
-Built from `docs/ux/order-ahead-tablet/passcode.md` (revision 2026-12-10c) and design system 0.7.0 (`PasscodeStep`, `PasscodeWaiting`, the secret-entry `TextInput`, `WaitCountdown`). The state map is in §3.1 (T0-2 to T0-17). Server rules and the protocol: `docs/build/order-ahead.md` §4 and §9.3a. All wording is `tabletCopy['passcode.*']` and `['title.passcode']` in `@kirks/orders`, checked word for word against `passcode.md` section 4.1 by `strings.test.ts`.
+Built from `docs/ux/order-ahead-tablet/passcode.md` (revision 2026-12-10d) and design system 0.7.0 (`PasscodeStep`, `PasscodeWaiting`, the secret-entry `TextInput`, `WaitCountdown`). The state map is in §3.1 (T0-2 to T0-17). Server rules and the protocol: `docs/build/order-ahead.md` §4 and §9.3a. All wording is `tabletCopy['passcode.*']` and `['title.passcode']` in `@kirks/orders`, checked word for word against `passcode.md` section 4.1 by `strings.test.ts`.
 
 - **Where the token lives.** `localStorage` key `kirks.tablet.deviceToken` (`passcode/tokens.ts`); never shown or logged. Clearing the browser's data signs the tablet out. A dead token is removed when the server refuses it.
 - **How the tablet asks.** Each question uses a short-lived socket of its own with no `hello` (`passcode/api.ts`), so nothing about the passcode shares the order connection. A reply that doesn't come in 8 s (`REQUEST_TIMEOUT_MS`), a refused or dropped socket, counts as offline (T0-3, T0-13); an `error` reply counts as a server failure (T0-14).

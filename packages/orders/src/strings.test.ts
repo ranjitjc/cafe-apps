@@ -133,10 +133,8 @@ describe('copy is word for word from the UX copy decks', () => {
     for (const text of [...Object.values(phoneCopy), ...Object.values(tabletCopy)]) {
       expect(text).not.toMatch(/Cancell|cancell|[Bb]asket|any more|£/);
     }
-    // "carry on" stays out of the order copy; the passcode deck's `passcode.signed_out.body` uses it
-    // (UX wording, used word for word).
-    for (const [key, text] of [...Object.entries(phoneCopy), ...Object.entries(tabletCopy)])
-      if (key !== 'passcode.signed_out.body') expect(text, key).not.toMatch(/carry on/);
+    for (const text of [...Object.values(phoneCopy), ...Object.values(tabletCopy)])
+      expect(text).not.toMatch(/carry on/);
   });
 
   it('tablet page titles are the deck rows word for word (tablet §4.5, rev 2026-12-05c)', () => {

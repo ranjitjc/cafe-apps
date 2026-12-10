@@ -442,7 +442,7 @@ export const tabletCopy = {
     "Couldn't check the passcode. The tablet is offline. Check its Wi-Fi, then tap Show orders to try again.",
   'passcode.failed': "Couldn't check the passcode. Tap Show orders to try again.",
   'passcode.signed_out.title': "You've been signed out.",
-  'passcode.signed_out.body': 'This tablet needs the passcode again. Enter it to carry on.',
+  'passcode.signed_out.body': 'This tablet needs the passcode again. Enter it to continue.',
   'passcode.signed_out.check':
     "Anything you tapped just before this may not have gone through. Check the list once you're back in.",
   'passcode.signed_out.paused':

@@ -113,6 +113,30 @@ describe('PasscodeGate: lockout and tokens', () => {
     expect(gate.check(WRONG)).toEqual({ kind: 'wrong', triesLeft: 4 });
   });
 
+  it('the count goes back to zero after 15 minutes with no wrong try, not earlier', () => {
+    const { gate, advance } = make();
+    for (let i = 0; i < 4; i++) gate.check(WRONG);
+    advance(15 * 60_000 - 1);
+    // One millisecond short: still the same count, so this is the fifth and locks out.
+    expect(gate.check(WRONG)).toEqual({ kind: 'locked', lockedForMs: 60_000 });
+
+    const later = make();
+    for (let i = 0; i < 4; i++) later.gate.check(WRONG);
+    later.advance(15 * 60_000);
+    // 15 minutes later: counts as the first wrong try, not the fifth.
+    expect(later.gate.check(WRONG)).toEqual({ kind: 'wrong', triesLeft: 4 });
+  });
+
+  it('the 15 minutes run from the latest wrong try', () => {
+    const { gate, advance } = make();
+    gate.check(WRONG);
+    gate.check(WRONG);
+    advance(10 * 60_000);
+    expect(gate.check(WRONG)).toEqual({ kind: 'wrong', triesLeft: 2 }); // third
+    advance(10 * 60_000); // 20 min since the first, 10 since the last
+    expect(gate.check(WRONG)).toEqual({ kind: 'wrong', triesLeft: 1 }); // fourth
+  });
+
   it('a malformed entry (not 6 to 8 digits) is invalid and is not a try; spaces are ignored', () => {
     const { gate } = make();
     for (const bad of ['', '12345', '123456789', '12345a', '٣٤٥٦٧٨'])

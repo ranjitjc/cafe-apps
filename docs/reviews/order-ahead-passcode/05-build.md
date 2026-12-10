@@ -88,3 +88,16 @@ I built the tablet into a scratch folder with a passcode server and took screens
 - An empty file `/tmp/dbg.test.tsx` was created by a shell slip of mine. It is outside the repo and I did not delete it; remove it if you like.
 - No secrets in the repo; the only new variable is `BARISTA_PASSCODE` (placeholder, empty, in `.env.example`).
 - Commits on the branch (not pushed), after `83d0909`: `b39277a` protocol, copy and server; `ee68981` design system 0.7.0; `43af27b` tablet; `4bb1cbe` e2e passcode run; `f27ce14` docs; then the spec fix, this report and the e2e run records.
+
+## Follow-up (2026-12-10, after the decisions on the gaps above)
+
+| # | Decision | What changed |
+| --- | --- | --- |
+| 1 | T0-4 vs T0-5 for a tablet that never had a token | Accepted as built; recorded in `docs/build/order-ahead.md` section 4 |
+| 2 | `passcode.signed_out.body` is now "This tablet needs the passcode again. Enter it to continue." | `packages/orders/src/strings.ts`; the exemption in `strings.test.ts` is removed, so the US-English test now covers every key. No other test or snapshot quoted the words |
+| 3 | The wrong-try count resets after 15 minutes with no wrong try | `PasscodeGate` in `apps/server/src/passcode.ts` (time from the injected `now`, which is the server's wall clock, so tests move it); two new tests in `passcode.test.ts` (4 wrong tries then 15 minutes counts as the first try; 1 ms short of 15 minutes is still the fifth; the 15 minutes run from the latest wrong try). Documented in `docs/build/order-ahead.md` section 4 and the README |
+| 4 | Server restart clears the count and lockout; the phone `?dev` panel doesn't work with a passcode | Documented in `docs/build/order-ahead.md` and the README |
+| 5 | QA stack could become a passcode run from a shell value | `tests/qa/lib/stack.ts` sets `BARISTA_PASSCODE: ''`; one clause added to `tests/qa/README.md`. `e2e/support/server.ts` already cleared it |
+| 6 | UX revision reference | `docs/build/order-ahead-tablet.md` section 9 now says 2026-12-10d |
+
+Gap 6 (tablet `?dev` side channel) and gap 7 are now closed or note-only. Results: `pnpm test` all green (per package: 591, 127, 227, 184, 154 tests, 1283 in total), typecheck clean, lint 0 errors (19 warnings, as before), build and `tokens:check` green, `pnpm test:e2e` 19 of 19, `pnpm test:e2e:passcode` 4 of 4. The repo needs Node 22 (`nvm use 22`); Node 20 fails the server tests on `Map.groupBy`.

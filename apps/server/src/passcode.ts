@@ -16,8 +16,10 @@
  *    time. Tokens and passcodes are never logged.
  *
  * Lockout (per cafe): 5 wrong tries, then 1 minute in which every entry is refused without being
- * looked at, so a lockout is no oracle. After it ends there are 5 tries again. The lockout is kept
- * in memory (a restart clears it; restarting needs access to the server anyway).
+ * looked at, so a lockout is no oracle. After it ends there are 5 tries again. The count of wrong
+ * tries also goes back to zero after 15 minutes with no wrong try, as well as after a lockout ends
+ * or a correct passcode. Count and lockout are kept in memory (a restart clears them; restarting
+ * needs access to the server anyway). Time comes from the injected `now` (the server's wall clock).
  */
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import {
@@ -75,6 +77,8 @@ export interface PasscodeGateOptions {
   log: Logger;
   maxTries?: number;
   lockoutMs?: number;
+  /** Quiet time after which the wrong-try count goes back to zero (default 15 minutes). */
+  forgetAfterMs?: number;
 }
 
 const b64 = (b: Buffer) => b.toString('base64url');
@@ -92,6 +96,8 @@ export class PasscodeGate {
   private readonly log: Logger;
   private readonly maxTries: number;
   private readonly lockoutMs: number;
+  private readonly forgetAfterMs: number;
+  private lastWrongAt = 0;
   /** Digest of the passcode (compared, never the passcode itself). */
   private readonly passcodeDigest: Buffer | null;
   private readonly tokenKey: Buffer | null;
@@ -105,6 +111,7 @@ export class PasscodeGate {
     this.log = o.log;
     this.maxTries = o.maxTries ?? PASSCODE_MAX_TRIES;
     this.lockoutMs = o.lockoutMs ?? PASSCODE_LOCKOUT_MS;
+    this.forgetAfterMs = o.forgetAfterMs ?? 15 * 60_000;
     this.passcodeDigest = o.passcode === null ? null : hmac(o.secret, `entry:${o.passcode}`);
     this.tokenKey = o.passcode === null ? null : hmac(o.secret, `key:${o.passcode}`);
   }
@@ -145,6 +152,9 @@ export class PasscodeGate {
       this.log.info('barista passcode accepted; a device token was issued');
       return { kind: 'accepted', token: this.issueToken() };
     }
+    // 15 minutes with no wrong try: start counting again.
+    if (this.wrong > 0 && this.now() - this.lastWrongAt >= this.forgetAfterMs) this.wrong = 0;
+    this.lastWrongAt = this.now();
     this.wrong++;
     if (this.wrong >= this.maxTries) {
       this.wrong = 0;

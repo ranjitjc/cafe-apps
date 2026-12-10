@@ -31,7 +31,7 @@ These three run with one worker, because every test gets its own server on one p
 A spec that imports `test` from `../lib/stack` gets the whole real stack, with nothing to start by hand. It works with the plain command `npm --prefix tests/qa run qa -- <feature>`, with no `QA_BASE_URL`. Use Node 22 or later (the server needs `node:sqlite`) and run `pnpm install` at the repo root first.
 
 - **Apps.** The first time a spec asks for `stack` in a run, the phone and tablet apps are built into a temporary folder (never the apps' own `dist/`) and served. This takes a few seconds to half a minute. Specs that only read the HTML designs build nothing.
-- **Server.** Every test gets a fresh real server (run from source, a new SQLite file, `DEV_TOOLS=1`, `America/New_York`, push off), with its clock moved to 10:00 cafe time, so a check gives the same result at any time of day.
+- **Server.** Every test gets a fresh real server (run from source, a new SQLite file, `DEV_TOOLS=1`, no barista passcode even if your shell sets `BARISTA_PASSCODE`, `America/New_York`, push off), with its clock moved to 10:00 cafe time, so a check gives the same result at any time of day.
 - **Clean up.** After each test the server stops and its database is removed; after the run the apps stop and the temporary folder is removed. Free ports are picked at start, and other servers on your machine (for example a Vite on 5183) are not touched. The repo's `.env` is not read or changed.
 
 ```ts
