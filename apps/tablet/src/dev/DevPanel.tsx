@@ -31,7 +31,7 @@ export function DevPanelGate() {
 }
 
 export function DevPanel() {
-  const { conn, deps } = useServices();
+  const { conn, deps, tokens } = useServices();
   const state = useTabletState();
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
@@ -41,7 +41,14 @@ export function DevPanel() {
     if (busy) return;
     setBusy(true);
     setNote(`${label}…`);
-    const outcome = await sendDevAction(deps.syncUrl, deps.clientId, action, deps.createSocket);
+    const outcome = await sendDevAction(
+      deps.syncUrl,
+      deps.clientId,
+      action,
+      deps.createSocket,
+      undefined,
+      tokens.get(),
+    );
     setBusy(false);
     setNote(`${label}: ${OUTCOME_TEXT[outcome]}`);
   };

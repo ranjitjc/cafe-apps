@@ -1,5 +1,5 @@
 /**
- * @kirks/design-system: Kirk's Cafe design system 0.6.10 in code.
+ * @kirks/design-system: Kirk's Cafe design system 0.7.0 in code.
  * See docs/build/order-ahead.md, "Package API: @kirks/design-system".
  * Stylesheet: import '@kirks/design-system/styles.css' once in each app's CSS entry.
  */
@@ -45,3 +45,4 @@ export * from './patterns/EmptyState.tsx';
 export * from './patterns/PageLayout.tsx';
 export * from './patterns/CollapsibleGroup.tsx';
 export * from './patterns/StartScreen.tsx';
+export * from './patterns/PasscodeStep.tsx';

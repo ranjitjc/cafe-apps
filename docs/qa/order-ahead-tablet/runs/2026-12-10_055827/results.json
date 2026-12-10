@@ -1,0 +1,854 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead-tablet/",
+      "--grep",
+      "Passcode step"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_055827/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_055827/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_055827/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_055827",
+          "feature": "order-ahead-tablet",
+          "runId": "2026-12-10_055827"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "order-ahead-tablet/passcode-design.spec.ts",
+      "file": "order-ahead-tablet/passcode-design.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Passcode step (design)",
+          "file": "order-ahead-tablet/passcode-design.spec.ts",
+          "line": 143,
+          "column": 6,
+          "specs": [
+            {
+              "title": "every frame T0-2 to T0-14 and T0-17, the 390 px / 200% variants and the keyboard frames are present",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 259,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:58:29.379Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-038d15e95b291397ab06",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 144,
+              "column": 3
+            },
+            {
+              "title": "page basics: lang, title, header (feature, source, design system version, assumptions) and no copy placeholders",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 171,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:58:29.742Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-fbe92e82e3320e5ae430",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 159,
+              "column": 3
+            },
+            {
+              "title": "index.html links the passcode screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 138,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:58:29.918Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-41cb2758476b88b7a4b7",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 174,
+              "column": 3
+            },
+            {
+              "title": "copy deck text is shown word for word in each frame (passcode.md 4.1)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 30391,
+                      "error": {
+                        "message": "Error: T0-6: \"Hide passcode\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeAttached\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#T0-6 .screen').first().getByText('Hide passcode', { exact: true }).first()\nExpected: attached\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - T0-6: \"Hide passcode\" locator('#T0-6 .screen').first().getByText('Hide passcode', { exact: true }).first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('#T0-6 .screen').first().getByText('Hide passcode', { exact: true }).first()\u001b[22m\n",
+                        "stack": "Error: T0-6: \"Hide passcode\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeAttached\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#T0-6 .screen').first().getByText('Hide passcode', { exact: true }).first()\nExpected: attached\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - T0-6: \"Hide passcode\" locator('#T0-6 .screen').first().getByText('Hide passcode', { exact: true }).first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('#T0-6 .screen').first().getByText('Hide passcode', { exact: true }).first()\u001b[22m\n\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-design.spec.ts:183:109",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-design.spec.ts",
+                          "column": 109,
+                          "line": 183
+                        },
+                        "snippet": " \u001b[90m 181 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m [id\u001b[33m,\u001b[39m strings] \u001b[36mof\u001b[39m \u001b[33mObject\u001b[39m\u001b[33m.\u001b[39mentries(\u001b[33mFRAMES\u001b[39m)) {\n \u001b[90m 182 |\u001b[39m       \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m s \u001b[36mof\u001b[39m strings) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 183 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(screens(page\u001b[33m,\u001b[39m id)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mgetByText(s\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mfirst()\u001b[33m,\u001b[39m \u001b[32m`${id}: \"${s}\"`\u001b[39m)\u001b[33m.\u001b[39mtoBeAttached()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 184 |\u001b[39m       }\n \u001b[90m 185 |\u001b[39m     }\n \u001b[90m 186 |\u001b[39m     \u001b[90m// Variants repeat the same words.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-design.spec.ts",
+                            "column": 109,
+                            "line": 183
+                          },
+                          "message": "Error: T0-6: \"Hide passcode\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeAttached\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#T0-6 .screen').first().getByText('Hide passcode', { exact: true }).first()\nExpected: attached\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - T0-6: \"Hide passcode\" locator('#T0-6 .screen').first().getByText('Hide passcode', { exact: true }).first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('#T0-6 .screen').first().getByText('Hide passcode', { exact: true }).first()\u001b[22m\n\n\n  181 |     for (const [id, strings] of Object.entries(FRAMES)) {\n  182 |       for (const s of strings) {\n> 183 |         await expect.soft(screens(page, id).first().getByText(s, { exact: true }).first(), `${id}: \"${s}\"`).toBeAttached();\n      |                                                                                                             ^\n  184 |       }\n  185 |     }\n  186 |     // Variants repeat the same words.\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-design.spec.ts:183:109"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-design.spec.ts",
+                            "column": 109,
+                            "line": 183
+                          },
+                          "message": "Error: T0-8: \"Show orders\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeAttached\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#T0-8 .screen').first().getByText('Show orders', { exact: true }).first()\nExpected: attached\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - T0-8: \"Show orders\" locator('#T0-8 .screen').first().getByText('Show orders', { exact: true }).first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('#T0-8 .screen').first().getByText('Show orders', { exact: true }).first()\u001b[22m\n\n\n  181 |     for (const [id, strings] of Object.entries(FRAMES)) {\n  182 |       for (const s of strings) {\n> 183 |         await expect.soft(screens(page, id).first().getByText(s, { exact: true }).first(), `${id}: \"${s}\"`).toBeAttached();\n      |                                                                                                             ^\n  184 |       }\n  185 |     }\n  186 |     // Variants repeat the same words.\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-design.spec.ts:183:109"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-design.spec.ts",
+                            "column": 109,
+                            "line": 183
+                          },
+                          "message": "Error: T0-9: \"That passcode isn't right. 1 try left before a 1-minute wait.\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeAttached\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#T0-9 .screen').first().getByText('That passcode isn\\'t right. 1 try left before a 1-minute wait.', { exact: true }).first()\nExpected: attached\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - T0-9: \"That passcode isn't right. 1 try left before a 1-minute wait.\" locator('#T0-9 .screen').first().getByText('That passcode isn\\'t right. 1 try left before a 1-minute wait.', { exact: true }).first() with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('#T0-9 .screen').first().getByText('That passcode isn\\'t right. 1 try left before a 1-minute wait.', { exact: true }).first()\u001b[22m\n\n\n  181 |     for (const [id, strings] of Object.entries(FRAMES)) {\n  182 |       for (const s of strings) {\n> 183 |         await expect.soft(screens(page, id).first().getByText(s, { exact: true }).first(), `${id}: \"${s}\"`).toBeAttached();\n      |                                                                                                             ^\n  184 |       }\n  185 |     }\n  186 |     // Variants repeat the same words.\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-design.spec.ts:183:109"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:58:30.061Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_055827/artifacts/order-ahead-tablet-passcod-11314-each-frame-passcode-md-4-1--chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_055827/artifacts/order-ahead-tablet-passcod-11314-each-frame-passcode-md-4-1--chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-design.spec.ts",
+                        "column": 109,
+                        "line": 183
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-befe86975aebf46153d4",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 179,
+              "column": 3
+            },
+            {
+              "title": "field, labels, hints and attributes follow accessibility notes 1 to 6 on every frame with a field",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 357,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:59:00.857Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-43972b77b4a77bdfb593",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 202,
+              "column": 3
+            },
+            {
+              "title": "state facts: invalid, busy, wrong, lockouts, success of lockout, offline, failure (passcode.md section 3 and 5)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 203,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:59:01.317Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-398da2de6a073bdef0d2",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 232,
+              "column": 3
+            },
+            {
+              "title": "axe (WCAG 2.2 AA) on every frame",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6124,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:59:01.526Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-48e527af1caacf03b1fc",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 352,
+              "column": 3
+            },
+            {
+              "title": "targets are at least 24 px (WCAG 2.5.8) and 44 px (design system) in every frame",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 156,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:59:07.655Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-78700a8cc9cca9ad378c",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 360,
+              "column": 3
+            },
+            {
+              "title": "focus is visible: every control shows a ring on keyboard focus, and the drawn focus frames match UX",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 538,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:59:07.817Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-04537a31daa68bc0eaba",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 380,
+              "column": 3
+            },
+            {
+              "title": "no horizontal scroll inside the 390 px frames (also at 200% text) and nothing cut off in any frame",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 209,
+                      "error": {
+                        "message": "Error: content wider than its frame (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 88\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: the screen scrolls sideways (410 > 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: the scroll area scrolls sideways\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <div.pc__intro> \\\"Barista passcodeEnter the pass\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <h1.start__title> \\\"Barista passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <p> \\\"Enter the passcode to use this\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <div.pc__group> \\\"Passcode\u001b[39m\n\u001b[31m+           6 to 8 digi\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <label.pc__label> \\\"Passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <p.pc__hint> \\\"6 to 8 digits. Ask the cafe ow\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <div.pc__row> \\\"Show passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <input.pc__input> \\\"\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <button.btn> \\\"Show orders\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: the screen scrolls sideways (410 > 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: the scroll area scrolls sideways\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <div.banner> \\\"You've been signed out.\u001b[39m\n\u001b[31m+       \\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <div.banner__body> \\\"You've been signed out.\u001b[39m\n\u001b[31m+       \\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p> \\\"You've been signed out.\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p> \\\"This tablet needs the passcode\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p> \\\"Anything you tapped just befor\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p> \\\"If this tablet isn't back with\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <div.pc__intro> \\\"Barista passcodeEnter the pass\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <h1.start__title> \\\"Barista passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p> \\\"Enter the passcode to use this\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <div.pc__group> \\\"Passcode\u001b[39m\n\u001b[31m+           6 to 8 digi\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <label.pc__label> \\\"Passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p.pc__hint> \\\"6 to 8 digits. Ask the cafe ow\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <div.pc__row> \\\"Show passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <input.pc__input> \\\"\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <button.btn> \\\"Show orders\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: the screen scrolls sideways (410 > 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: the scroll area scrolls sideways\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <div.banner> \\\"Too many wrong tries. Wait 1 m\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <div.banner__body> \\\"Too many wrong tries. Wait 1 m\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <p> \\\"Too many wrong tries. Wait 1 m\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <p.num> \\\"Try again in 38 s.\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <div.pc__intro> \\\"Barista passcodeEnter the pass\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <h1.start__title> \\\"Barista passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <p> \\\"Enter the passcode to use this\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <div.pc__group> \\\"Passcode\u001b[39m\n\u001b[31m+           6 to 8 digi\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <label.pc__label> \\\"Passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <p.pc__hint> \\\"6 to 8 digits. Ask the cafe ow\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <div.pc__row> \\\"Show passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <input.pc__input> \\\"\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <button.btn> \\\"Show orders\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: the screen scrolls sideways (410 > 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: the scroll area scrolls sideways\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <div.pc__intro> \\\"Barista passcodeEnter the pass\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <h1.start__title> \\\"Barista passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <p> \\\"Enter the passcode to use this\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <div.pc__group> \\\"Passcode\u001b[39m\n\u001b[31m+           6 to 8 digi\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <label.pc__label> \\\"Passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <p.pc__hint> \\\"6 to 8 digits. Ask the cafe ow\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <div.pc__row> \\\"Show passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <input.pc__input> \\\"\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <div.pc__slot> \\\"Couldn't check the passcode. T\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <p.pc__msg> \\\"Couldn't check the passcode. T\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <span> \\\"Couldn't check the passcode. T\\\" sticks out (56..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <button.btn> \\\"Show orders\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: the screen scrolls sideways (410 > 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: the scroll area scrolls sideways\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <div.banner> \\\"You've been signed out.\u001b[39m\n\u001b[31m+       \\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <div.banner__body> \\\"You've been signed out.\u001b[39m\n\u001b[31m+       \\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p> \\\"You've been signed out.\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p> \\\"This tablet needs the passcode\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p> \\\"Anything you tapped just befor\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p> \\\"If this tablet isn't back with\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <div.pc__intro> \\\"Barista passcodeEnter the pass\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <h1.start__title> \\\"Barista passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p> \\\"Enter the passcode to use this\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <div.pc__group> \\\"Passcode\u001b[39m\n\u001b[31m+           6 to 8 digi\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <label.pc__label> \\\"Passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p.pc__hint> \\\"6 to 8 digits. Ask the cafe ow\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <div.pc__row> \\\"Show passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <input.pc__input> \\\"\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p.pc__msg> \\\"Too many wrong tries. Wait 1 m\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <span> \\\"Too many wrong tries. Wait 1 m\\\" sticks out (56..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p.pc__count> \\\"Try again in 57 s.\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <button.btn> \\\"Show orders\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: content wider than its frame (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 88\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: the screen scrolls sideways (410 > 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: the scroll area scrolls sideways\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <div.pc__intro> \\\"Barista passcodeEnter the pass\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <h1.start__title> \\\"Barista passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <p> \\\"Enter the passcode to use this\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <div.pc__group> \\\"Passcode\u001b[39m\n\u001b[31m+           6 to 8 digi\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <label.pc__label> \\\"Passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <p.pc__hint> \\\"6 to 8 digits. Ask the cafe ow\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <div.pc__row> \\\"Show passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <input.pc__input> \\\"\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <button.btn> \\\"Show orders\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: the screen scrolls sideways (410 > 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: the scroll area scrolls sideways\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <div.banner> \\\"You've been signed out.\u001b[39m\n\u001b[31m+       \\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <div.banner__body> \\\"You've been signed out.\u001b[39m\n\u001b[31m+       \\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p> \\\"You've been signed out.\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p> \\\"This tablet needs the passcode\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p> \\\"Anything you tapped just befor\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p> \\\"If this tablet isn't back with\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <div.pc__intro> \\\"Barista passcodeEnter the pass\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <h1.start__title> \\\"Barista passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p> \\\"Enter the passcode to use this\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <div.pc__group> \\\"Passcode\u001b[39m\n\u001b[31m+           6 to 8 digi\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <label.pc__label> \\\"Passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p.pc__hint> \\\"6 to 8 digits. Ask the cafe ow\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <div.pc__row> \\\"Show passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <input.pc__input> \\\"\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <button.btn> \\\"Show orders\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: the screen scrolls sideways (410 > 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: the scroll area scrolls sideways\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <div.banner> \\\"Too many wrong tries. Wait 1 m\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <div.banner__body> \\\"Too many wrong tries. Wait 1 m\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <p> \\\"Too many wrong tries. Wait 1 m\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <p.num> \\\"Try again in 38 s.\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <div.pc__intro> \\\"Barista passcodeEnter the pass\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <h1.start__title> \\\"Barista passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <p> \\\"Enter the passcode to use this\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <div.pc__group> \\\"Passcode\u001b[39m\n\u001b[31m+           6 to 8 digi\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <label.pc__label> \\\"Passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <p.pc__hint> \\\"6 to 8 digits. Ask the cafe ow\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <div.pc__row> \\\"Show passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <input.pc__input> \\\"\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <button.btn> \\\"Show orders\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: the screen scrolls sideways (410 > 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: the scroll area scrolls sideways\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <div.pc__intro> \\\"Barista passcodeEnter the pass\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <h1.start__title> \\\"Barista passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <p> \\\"Enter the passcode to use this\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <div.pc__group> \\\"Passcode\u001b[39m\n\u001b[31m+           6 to 8 digi\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <label.pc__label> \\\"Passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <p.pc__hint> \\\"6 to 8 digits. Ask the cafe ow\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <div.pc__row> \\\"Show passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <input.pc__input> \\\"\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <div.pc__slot> \\\"Couldn't check the passcode. T\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <p.pc__msg> \\\"Couldn't check the passcode. T\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <span> \\\"Couldn't check the passcode. T\\\" sticks out (56..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <button.btn> \\\"Show orders\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: the screen scrolls sideways (410 > 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: the scroll area scrolls sideways\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <div.banner> \\\"You've been signed out.\u001b[39m\n\u001b[31m+       \\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <div.banner__body> \\\"You've been signed out.\u001b[39m\n\u001b[31m+       \\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p> \\\"You've been signed out.\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p> \\\"This tablet needs the passcode\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p> \\\"Anything you tapped just befor\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p> \\\"If this tablet isn't back with\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <div.pc__intro> \\\"Barista passcodeEnter the pass\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <h1.start__title> \\\"Barista passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p> \\\"Enter the passcode to use this\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <div.pc__group> \\\"Passcode\u001b[39m\n\u001b[31m+           6 to 8 digi\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <label.pc__label> \\\"Passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p.pc__hint> \\\"6 to 8 digits. Ask the cafe ow\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <div.pc__row> \\\"Show passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <input.pc__input> \\\"\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p.pc__msg> \\\"Too many wrong tries. Wait 1 m\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <span> \\\"Too many wrong tries. Wait 1 m\\\" sticks out (56..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p.pc__count> \\\"Try again in 57 s.\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <button.btn> \\\"Show orders\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-design.spec.ts:450:73",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-design.spec.ts",
+                          "column": 73,
+                          "line": 450
+                        },
+                        "snippet": " \u001b[90m 448 |\u001b[39m       \u001b[36mreturn\u001b[39m out\u001b[33m;\u001b[39m\n \u001b[90m 449 |\u001b[39m     }\u001b[33m,\u001b[39m \u001b[33mALL_FRAMES\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 450 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(problems\u001b[33m,\u001b[39m \u001b[32m'content wider than its frame (WCAG 1.4.10)'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 451 |\u001b[39m     \u001b[90m// The phone frames really are 390 wide, and the 200% frames really scale text.\u001b[39m\n \u001b[90m 452 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m id \u001b[36mof\u001b[39m \u001b[33mVARIANTS\u001b[39m) {\n \u001b[90m 453 |\u001b[39m       \u001b[36mconst\u001b[39m w \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m screens(page\u001b[33m,\u001b[39m id)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mevaluate((el) \u001b[33m=>\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mround(el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m.\u001b[39mwidth))\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-design.spec.ts",
+                            "column": 73,
+                            "line": 450
+                          },
+                          "message": "Error: content wider than its frame (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 88\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: the screen scrolls sideways (410 > 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: the scroll area scrolls sideways\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <div.pc__intro> \\\"Barista passcodeEnter the pass\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <h1.start__title> \\\"Barista passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <p> \\\"Enter the passcode to use this\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <div.pc__group> \\\"Passcode\u001b[39m\n\u001b[31m+           6 to 8 digi\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <label.pc__label> \\\"Passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <p.pc__hint> \\\"6 to 8 digits. Ask the cafe ow\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <div.pc__row> \\\"Show passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <input.pc__input> \\\"\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-4-390-200: <button.btn> \\\"Show orders\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: the screen scrolls sideways (410 > 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: the scroll area scrolls sideways\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <div.banner> \\\"You've been signed out.\u001b[39m\n\u001b[31m+       \\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <div.banner__body> \\\"You've been signed out.\u001b[39m\n\u001b[31m+       \\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p> \\\"You've been signed out.\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p> \\\"This tablet needs the passcode\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p> \\\"Anything you tapped just befor\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p> \\\"If this tablet isn't back with\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <div.pc__intro> \\\"Barista passcodeEnter the pass\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <h1.start__title> \\\"Barista passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p> \\\"Enter the passcode to use this\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <div.pc__group> \\\"Passcode\u001b[39m\n\u001b[31m+           6 to 8 digi\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <label.pc__label> \\\"Passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <p.pc__hint> \\\"6 to 8 digits. Ask the cafe ow\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <div.pc__row> \\\"Show passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <input.pc__input> \\\"\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-5-390-200: <button.btn> \\\"Show orders\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: the screen scrolls sideways (410 > 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: the scroll area scrolls sideways\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <div.banner> \\\"Too many wrong tries. Wait 1 m\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <div.banner__body> \\\"Too many wrong tries. Wait 1 m\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <p> \\\"Too many wrong tries. Wait 1 m\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <p.num> \\\"Try again in 38 s.\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <div.pc__intro> \\\"Barista passcodeEnter the pass\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <h1.start__title> \\\"Barista passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <p> \\\"Enter the passcode to use this\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <div.pc__group> \\\"Passcode\u001b[39m\n\u001b[31m+           6 to 8 digi\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <label.pc__label> \\\"Passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <p.pc__hint> \\\"6 to 8 digits. Ask the cafe ow\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <div.pc__row> \\\"Show passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <input.pc__input> \\\"\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-11-390-200: <button.btn> \\\"Show orders\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: the screen scrolls sideways (410 > 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: the scroll area scrolls sideways\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <div.pc__intro> \\\"Barista passcodeEnter the pass\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <h1.start__title> \\\"Barista passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <p> \\\"Enter the passcode to use this\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <div.pc__group> \\\"Passcode\u001b[39m\n\u001b[31m+           6 to 8 digi\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <label.pc__label> \\\"Passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <p.pc__hint> \\\"6 to 8 digits. Ask the cafe ow\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <div.pc__row> \\\"Show passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <input.pc__input> \\\"\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <div.pc__slot> \\\"Couldn't check the passcode. T\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <p.pc__msg> \\\"Couldn't check the passcode. T\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <span> \\\"Couldn't check the passcode. T\\\" sticks out (56..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-13-390-200: <button.btn> \\\"Show orders\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: the screen scrolls sideways (410 > 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: the scroll area scrolls sideways\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <div.banner> \\\"You've been signed out.\u001b[39m\n\u001b[31m+       \\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <div.banner__body> \\\"You've been signed out.\u001b[39m\n\u001b[31m+       \\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p> \\\"You've been signed out.\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p> \\\"This tablet needs the passcode\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p> \\\"Anything you tapped just befor\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p> \\\"If this tablet isn't back with\\\" sticks out (80..394 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <div.pc__intro> \\\"Barista passcodeEnter the pass\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <h1.start__title> \\\"Barista passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p> \\\"Enter the passcode to use this\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <div.pc__group> \\\"Passcode\u001b[39m\n\u001b[31m+           6 to 8 digi\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <label.pc__label> \\\"Passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p.pc__hint> \\\"6 to 8 digits. Ask the cafe ow\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <div.pc__row> \\\"Show passcode\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <input.pc__input> \\\"\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p.pc__msg> \\\"Too many wrong tries. Wait 1 m\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <span> \\\"Too many wrong tries. Wait 1 m\\\" sticks out (56..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <p.pc__count> \\\"Try again in 57 s.\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+   \"V-T0-17-390-200: <button.btn> \\\"Show orders\\\" sticks out (24..410 of 390)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  448 |       return out;\n  449 |     }, ALL_FRAMES);\n> 450 |     expect.soft(problems, 'content wider than its frame (WCAG 1.4.10)').toEqual([]);\n      |                                                                         ^\n  451 |     // The phone frames really are 390 wide, and the 200% frames really scale text.\n  452 |     for (const id of VARIANTS) {\n  453 |       const w = await screens(page, id).first().evaluate((el) => Math.round(el.getBoundingClientRect().width));\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-design.spec.ts:450:73"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:59:08.361Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_055827/artifacts/order-ahead-tablet-passcod-1a325-othing-cut-off-in-any-frame-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_055827/artifacts/order-ahead-tablet-passcod-1a325-othing-cut-off-in-any-frame-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode-design.spec.ts",
+                        "column": 73,
+                        "line": 450
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-7ebb845559b7a71eef0e",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 423,
+              "column": 3
+            },
+            {
+              "title": "the tries-left and keyboard frames keep field, message and button visible together",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 197,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:59:08.959Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0655a124e43eb396ef5b-198bc4f7c649a22831f6",
+              "file": "order-ahead-tablet/passcode-design.spec.ts",
+              "line": 463,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "order-ahead-tablet/passcode.spec.ts",
+      "file": "order-ahead-tablet/passcode.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Barista passcode, tablet screens (app)",
+          "file": "order-ahead-tablet/passcode.spec.ts",
+          "line": 105,
+          "column": 6,
+          "specs": [
+            {
+              "title": "T0-3 then T0-4: the tablet with no token and no server says it is offline, then shows the passcode step by itself; the step is accessible at 1194 px, 390 px and 200% text",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2546,
+                      "error": {
+                        "message": "Error: T0-4 390 at 200% text: page is wider than the viewport (WCAG 1.4.10): div.grid.grid-cols-layout-tablet-columns.gap-x-layout-grid-gap right=576 \"Barista passcodeEnter the pass\" | form.col-span-full.tablet-min:col-span-4.tablet-min:col-start-5 right=576 \"Barista passcodeEnter the pass\" | div.mb-5.grid.gap-2 right=576 \"Barista passcodeEnter the pass\" | h1#passcode-_r_0_-heading.text-heading.font-bold.text-text right=576 \"Barista passcode\" | p.text-body.text-text right=576 \"Enter the passcode to use this\" | div.mb-5 right=576 \"Passcode6 to 8 digits. Ask the\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m186\u001b[39m",
+                        "stack": "Error: T0-4 390 at 200% text: page is wider than the viewport (WCAG 1.4.10): div.grid.grid-cols-layout-tablet-columns.gap-x-layout-grid-gap right=576 \"Barista passcodeEnter the pass\" | form.col-span-full.tablet-min:col-span-4.tablet-min:col-start-5 right=576 \"Barista passcodeEnter the pass\" | div.mb-5.grid.gap-2 right=576 \"Barista passcodeEnter the pass\" | h1#passcode-_r_0_-heading.text-heading.font-bold.text-text right=576 \"Barista passcode\" | p.text-body.text-text right=576 \"Enter the passcode to use this\" | div.mb-5 right=576 \"Passcode6 to 8 digits. Ask the\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m186\u001b[39m\n    at expectNoOverflowNamed (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:210:6)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts:182:5",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                          "column": 6,
+                          "line": 210
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39morder-ahead-phone/helpers.ts:210\n\n \u001b[90m 208 |\u001b[39m   expect\n \u001b[90m 209 |\u001b[39m     \u001b[33m.\u001b[39msoft(r\u001b[33m.\u001b[39moverflow\u001b[33m,\u001b[39m \u001b[32m`${where}: page is wider than the viewport (WCAG 1.4.10): ${r.culprits.join(' | ')}`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 210 |\u001b[39m     \u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 211 |\u001b[39m }\n \u001b[90m 212 |\u001b[39m\n \u001b[90m 213 |\u001b[39m \u001b[90m/** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 6,
+                            "line": 210
+                          },
+                          "message": "Error: T0-4 390 at 200% text: page is wider than the viewport (WCAG 1.4.10): div.grid.grid-cols-layout-tablet-columns.gap-x-layout-grid-gap right=576 \"Barista passcodeEnter the pass\" | form.col-span-full.tablet-min:col-span-4.tablet-min:col-start-5 right=576 \"Barista passcodeEnter the pass\" | div.mb-5.grid.gap-2 right=576 \"Barista passcodeEnter the pass\" | h1#passcode-_r_0_-heading.text-heading.font-bold.text-text right=576 \"Barista passcode\" | p.text-body.text-text right=576 \"Enter the passcode to use this\" | div.mb-5 right=576 \"Passcode6 to 8 digits. Ask the\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m186\u001b[39m\n\n   at order-ahead-phone/helpers.ts:210\n\n  208 |   expect\n  209 |     .soft(r.overflow, `${where}: page is wider than the viewport (WCAG 1.4.10): ${r.culprits.join(' | ')}`)\n> 210 |     .toBeLessThanOrEqual(0);\n      |      ^\n  211 | }\n  212 |\n  213 | /** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\n    at expectNoOverflowNamed (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:210:6)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts:182:5"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts",
+                            "column": 112,
+                            "line": 187
+                          },
+                          "message": "Error: \"Show orders\" stays inside 390 px at 200% text\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  185 |     for (const name of ['Show passcode', 'Show orders']) {\n  186 |       const box = await page.getByRole('button', { name }).boundingBox();\n> 187 |       expect.soft(box && box.x >= 0 && box.x + box.width <= 390, `\"${name}\" stays inside 390 px at 200% text`).toBe(true);\n      |                                                                                                                ^\n  188 |     }\n  189 |     expect(t.errors, 'uncaught page errors').toEqual([]);\n  190 |     expect(t.external, 'requests that left the machine').toEqual([]);\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts:187:112"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T10:59:09.672Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIHBhc3Njb2RlIHNlcnZlciBzdGFydCwgYXR0ZW1wdCAxIC0tLQoobm9kZTo3MDUyOSkgRXhwZXJpbWVudGFsV2FybmluZzogU1FMaXRlIGlzIGFuIGV4cGVyaW1lbnRhbCBmZWF0dXJlIGFuZCBtaWdodCBjaGFuZ2UgYXQgYW55IHRpbWUKKFVzZSBgbm9kZSAtLXRyYWNlLXdhcm5pbmdzIC4uLmAgdG8gc2hvdyB3aGVyZSB0aGUgd2FybmluZyB3YXMgY3JlYXRlZCkKW3NlcnZlcl0gS2lyaydzIENhZmUgb3JkZXIgc2VydmVyLCBwcm90b2NvbCB2MQpbc2VydmVyXSBkYXRhYmFzZSAvdmFyL2ZvbGRlcnMvYjgveG42dmZkNDkydGczcWRxNDJ6eWZ2bXBoMDAwMGduL1Qva2lya3MtcWEtd01ncHVPL3BjLXQzLWZjMmJkYTE4MzNiZjZiZWYxMjMzLWFlOWViNjM4NmU3ODc0ZmVhMzZkL29yZGVycy5kYiAoc2NoZW1hIHYxLCAwIG9yZGVyKHMpLCBtZW51IDEwIGl0ZW1zKQpbc2VydmVyXSBwdXNoOiBvZmYgKHNldCBWQVBJRF9QVUJMSUNfS0VZLCBWQVBJRF9QUklWQVRFX0tFWSBhbmQgVkFQSURfU1VCSkVDVCB0byB0dXJuIGl0IG9uKQpbc2VydmVyXSBiYXJpc3RhIHBhc3Njb2RlOiBvbiAodGFibGV0cyBlbnRlciBpdCBvbmNlOyBhIGNoYW5nZWQgcGFzc2NvZGUgc2lnbnMgZXZlcnkgdGFibGV0IG91dCkKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0xMFQxMDo1OToxMi42MzRaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6MjMwMDAvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjIzMDAwL2hlYWx0aCkK"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_055827/artifacts/order-ahead-tablet-passcod-e8206-1194-px-390-px-and-200-text-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_055827/artifacts/order-ahead-tablet-passcod-e8206-1194-px-390-px-and-200-text-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                        "column": 6,
+                        "line": 210
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-ae9eb6386e7874fea36d",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 106,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T10:58:28.670Z",
+    "duration": 45383.076,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

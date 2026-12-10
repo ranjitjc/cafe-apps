@@ -44,6 +44,7 @@
       <thead><tr><th scope="col">File</th><th scope="col">Screen or component</th><th scope="col">States</th></tr></thead>
       <tbody>
         <tr><td><a href="start.html">start.html</a></td><td>T0 Start screen</td><td>T0-1</td></tr>
+        <tr><td><a href="passcode.html">passcode.html</a></td><td>T0 Barista passcode step (tablet flow and <code>passcode.md</code> revision 2026-12-10d; design system 0.7.0), with 390 px, 200% text and on-screen keyboard variants. T0-15 and T0-16 reuse T1 frames (linked from that file).</td><td>T0-2 to T0-14, T0-17</td></tr>
         <tr><td><a href="order-list.html">order-list.html</a></td><td>T1 Order list, T1b Changes summary, T1c Later today</td><td>T1-1 to T1-9, T1b-1, T1b-2, T1c-1 to T1c-3</td></tr>
         <tr><td><a href="order-list-connection.html">order-list-connection.html</a></td><td>T1d Connection banner</td><td>T1d-1 to T1d-5</td></tr>
         <tr><td><a href="order-list-messages.html">order-list-messages.html</a></td><td>T1f Message strip</td><td>T1f-1 to T1f-3</td></tr>
@@ -64,6 +65,7 @@
       <thead><tr><th scope="col">IDs</th><th scope="col">File</th></tr></thead>
       <tbody>
         <tr><td><a href="start.html#T0-1">T0-1</a></td><td>start.html</td></tr>
+        <tr><td><a href="passcode.html#T0-2">T0-2</a>, <a href="passcode.html#T0-3">T0-3</a>, <a href="passcode.html#T0-4">T0-4</a>, <a href="passcode.html#T0-5">T0-5</a>, <a href="passcode.html#T0-6">T0-6</a>, <a href="passcode.html#T0-7">T0-7</a>, <a href="passcode.html#T0-8">T0-8</a>, <a href="passcode.html#T0-9">T0-9</a>, <a href="passcode.html#T0-10">T0-10</a>, <a href="passcode.html#T0-11">T0-11</a>, <a href="passcode.html#T0-12">T0-12</a>, <a href="passcode.html#T0-13">T0-13</a>, <a href="passcode.html#T0-14">T0-14</a>, <a href="passcode.html#T0-17">T0-17</a> (passcode step, added 2026-12-10; each has its own frame and anchor <code>#T0-n</code>; variants at <a href="passcode.html#variants">#variants</a>). T0-15 and T0-16 reuse <a href="order-list.html#T1-1">T1-1</a>, <a href="order-list.html#T1-6">T1-6</a>, <a href="order-list-connection.html#T1d-4">T1d-4</a>, <a href="order-list-connection.html#T1d-5">T1d-5</a> (see <a href="passcode.html#reused">passcode.html</a>)</td><td>passcode.html</td></tr>
         <tr><td><a href="order-list.html#T1-1">T1-1</a>, <a href="order-list.html#T1-2">T1-2</a>, <a href="order-list.html#T1-3">T1-3</a>, <a href="order-list.html#T1-4">T1-4</a>, <a href="order-list.html#T1-5">T1-5</a>, <a href="order-list.html#T1-6">T1-6</a>, <a href="order-list.html#T1-7">T1-7</a>, <a href="order-list.html#T1-8">T1-8</a>, <a href="order-list.html#T1-9">T1-9</a> (shares a frame with T1b-1, labeled "T1b-1 + T1-9")</td><td>order-list.html</td></tr>
         <tr><td><a href="order-list.html#T1b-1">T1b-1</a>, <a href="order-list.html#T1b-2">T1b-2</a></td><td>order-list.html</td></tr>
         <tr><td><a href="order-list.html#T1c-1">T1c-1</a>, <a href="order-list.html#T1c-2">T1c-2</a>, <a href="order-list.html#T1c-3">T1c-3</a></td><td>order-list.html</td></tr>
@@ -79,7 +81,8 @@
         <tr><td><a href="order-card-unavailable.html#OC-36">OC-36</a> to <a href="order-card-unavailable.html#OC-47">OC-47</a> (anchors <code>#OC-n</code>), and <a href="order-card-unavailable.html#OC-48">OC-48</a> (Mark ready lost to Mark unavailable; flow 2026-12-05a)</td><td>order-card-unavailable.html</td></tr>
       </tbody>
     </table>
-    <p>Total: 47 screen and component IDs + 48 order card IDs = 95. States where the flow says nothing is shown (T1-7, T1b-1 hidden, T1c-3, T1f-2, OC-5, OC-6, OC-21, OC-35) have a labeled frame saying so.</p>
+    <p>The passcode step (T0-2 to T0-17, 2026-12-10) is additional: 14 frames in passcode.html plus T0-15 and T0-16, which reuse T1 frames.</p>
+    <p>Total before the passcode step: 47 screen and component IDs + 48 order card IDs = 95. States where the flow says nothing is shown (T1-7, T1b-1 hidden, T1c-3, T1f-2, OC-5, OC-6, OC-21, OC-35) have a labeled frame saying so.</p>
   </section>
 
   <section aria-labelledby="proposed" id="proposed-section">

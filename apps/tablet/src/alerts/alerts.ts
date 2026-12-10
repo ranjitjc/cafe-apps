@@ -95,6 +95,16 @@ export class AlertsController {
     this.reminder = null;
   }
 
+  /**
+   * Signed out (passcode.md 2.3 C.3): the tablet is no longer receiving orders, so the "Check this
+   * order" reminder sound stops. The cue record stays (order IDs only, 2.3 C.4); the next snapshot
+   * after signing in works out what is waiting again.
+   */
+  pause(): void {
+    this.dispose();
+    this.waiting = false;
+  }
+
   private day(serverNow: number) {
     return businessDay(serverNow, this.opts.timeZone());
   }

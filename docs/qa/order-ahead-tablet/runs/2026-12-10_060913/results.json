@@ -1,0 +1,319 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "order-ahead-tablet/",
+      "--grep",
+      "T0-10"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_060913/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_060913/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_060913/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_060913",
+          "feature": "order-ahead-tablet",
+          "runId": "2026-12-10_060913"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "order-ahead-tablet/passcode.spec.ts",
+      "file": "order-ahead-tablet/passcode.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Barista passcode, tablet screens (app)",
+          "file": "order-ahead-tablet/passcode.spec.ts",
+          "line": 105,
+          "column": 6,
+          "specs": [
+            {
+              "title": "T0-10 and T0-11: a tap (or Enter) on the blocked \"Show orders\" changes nothing; the lockout message, countdown and blocked controls stay until the countdown ends (passcode.md 3.1 rule 2, accessibility note 7)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 60068,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:09:15.292Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_060913/artifacts/order-ahead-tablet-passcod-5c780-ule-2-accessibility-note-7--chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIHBhc3Njb2RlIHNlcnZlciBzdGFydCwgYXR0ZW1wdCAxIC0tLQoobm9kZTo3NjI3MykgRXhwZXJpbWVudGFsV2FybmluZzogU1FMaXRlIGlzIGFuIGV4cGVyaW1lbnRhbCBmZWF0dXJlIGFuZCBtaWdodCBjaGFuZ2UgYXQgYW55IHRpbWUKKFVzZSBgbm9kZSAtLXRyYWNlLXdhcm5pbmdzIC4uLmAgdG8gc2hvdyB3aGVyZSB0aGUgd2FybmluZyB3YXMgY3JlYXRlZCkKW3NlcnZlcl0gS2lyaydzIENhZmUgb3JkZXIgc2VydmVyLCBwcm90b2NvbCB2MQpbc2VydmVyXSBkYXRhYmFzZSAvdmFyL2ZvbGRlcnMvYjgveG42dmZkNDkydGczcWRxNDJ6eWZ2bXBoMDAwMGduL1Qva2lya3MtcWEtS0RFV3VmL3BjLXQwLWZjMmJkYTE4MzNiZjZiZWYxMjMzLTMwYmJmOGE1Y2FjNWM4MzIyMjM0L29yZGVycy5kYiAoc2NoZW1hIHYxLCAwIG9yZGVyKHMpLCBtZW51IDEwIGl0ZW1zKQpbc2VydmVyXSBwdXNoOiBvZmYgKHNldCBWQVBJRF9QVUJMSUNfS0VZLCBWQVBJRF9QUklWQVRFX0tFWSBhbmQgVkFQSURfU1VCSkVDVCB0byB0dXJuIGl0IG9uKQpbc2VydmVyXSBiYXJpc3RhIHBhc3Njb2RlOiBvbiAodGFibGV0cyBlbnRlciBpdCBvbmNlOyBhIGNoYW5nZWQgcGFzc2NvZGUgc2lnbnMgZXZlcnkgdGFibGV0IG91dCkKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0xMFQxMTowOToxNy41NzFaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6Mjc2NjEvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjI3NjYxL2hlYWx0aCkKW3NlcnZlcl0gYmFyaXN0YSBwYXNzY29kZTogd3JvbmcgdHJ5ICg0IGxlZnQpCltzZXJ2ZXJdIGJhcmlzdGEgcGFzc2NvZGU6IHdyb25nIHRyeSAoMyBsZWZ0KQpbc2VydmVyXSBiYXJpc3RhIHBhc3Njb2RlOiB3cm9uZyB0cnkgKDIgbGVmdCkKW3NlcnZlcl0gYmFyaXN0YSBwYXNzY29kZTogd3JvbmcgdHJ5ICgxIGxlZnQpCltzZXJ2ZXJdIGJhcmlzdGEgcGFzc2NvZGU6IDUgd3JvbmcgdHJpZXMsIGxvY2tlZCBmb3IgNjAgcwo="
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_060913/artifacts/order-ahead-tablet-passcod-5c780-ule-2-accessibility-note-7--chromium/error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-30bbf8a5cac5c8322234",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 299,
+              "column": 3
+            },
+            {
+              "title": "T0-10, T0-11, T0-12: the fifth wrong try locks the step; a reload stays locked with the banner focused; at the end focus moves to the field, the count is back at 5, and the passcode (with spaces) works (about 75 s)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack (server started with a barista passcode)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 61570,
+                      "error": {
+                        "message": "Error: T0-10 at 390 px, 200% text: page is wider than the viewport (WCAG 1.4.10): div.grid.grid-cols-layout-tablet-columns.gap-x-layout-grid-gap right=576 \"Barista passcodeEnter the pass\" | form.col-span-full.tablet-min:col-span-4.tablet-min:col-start-5 right=576 \"Barista passcodeEnter the pass\" | div.mb-5.grid.gap-2 right=576 \"Barista passcodeEnter the pass\" | h1#passcode-_r_0_-heading.text-heading.font-bold.text-text right=576 \"Barista passcode\" | p.text-body.text-text right=576 \"Enter the passcode to use this\" | div.mb-5 right=576 \"Passcode6 to 8 digits. Ask the\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m186\u001b[39m",
+                        "stack": "Error: T0-10 at 390 px, 200% text: page is wider than the viewport (WCAG 1.4.10): div.grid.grid-cols-layout-tablet-columns.gap-x-layout-grid-gap right=576 \"Barista passcodeEnter the pass\" | form.col-span-full.tablet-min:col-span-4.tablet-min:col-start-5 right=576 \"Barista passcodeEnter the pass\" | div.mb-5.grid.gap-2 right=576 \"Barista passcodeEnter the pass\" | h1#passcode-_r_0_-heading.text-heading.font-bold.text-text right=576 \"Barista passcode\" | p.text-body.text-text right=576 \"Enter the passcode to use this\" | div.mb-5 right=576 \"Passcode6 to 8 digits. Ask the\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m186\u001b[39m\n    at expectNoOverflowNamed (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:210:6)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts:396:5",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                          "column": 6,
+                          "line": 210
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39morder-ahead-phone/helpers.ts:210\n\n \u001b[90m 208 |\u001b[39m   expect\n \u001b[90m 209 |\u001b[39m     \u001b[33m.\u001b[39msoft(r\u001b[33m.\u001b[39moverflow\u001b[33m,\u001b[39m \u001b[32m`${where}: page is wider than the viewport (WCAG 1.4.10): ${r.culprits.join(' | ')}`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 210 |\u001b[39m     \u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 211 |\u001b[39m }\n \u001b[90m 212 |\u001b[39m\n \u001b[90m 213 |\u001b[39m \u001b[90m/** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 6,
+                            "line": 210
+                          },
+                          "message": "Error: T0-10 at 390 px, 200% text: page is wider than the viewport (WCAG 1.4.10): div.grid.grid-cols-layout-tablet-columns.gap-x-layout-grid-gap right=576 \"Barista passcodeEnter the pass\" | form.col-span-full.tablet-min:col-span-4.tablet-min:col-start-5 right=576 \"Barista passcodeEnter the pass\" | div.mb-5.grid.gap-2 right=576 \"Barista passcodeEnter the pass\" | h1#passcode-_r_0_-heading.text-heading.font-bold.text-text right=576 \"Barista passcode\" | p.text-body.text-text right=576 \"Enter the passcode to use this\" | div.mb-5 right=576 \"Passcode6 to 8 digits. Ask the\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m186\u001b[39m\n\n   at order-ahead-phone/helpers.ts:210\n\n  208 |   expect\n  209 |     .soft(r.overflow, `${where}: page is wider than the viewport (WCAG 1.4.10): ${r.culprits.join(' | ')}`)\n> 210 |     .toBeLessThanOrEqual(0);\n      |      ^\n  211 | }\n  212 |\n  213 | /** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\n    at expectNoOverflowNamed (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:210:6)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts:396:5"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 6,
+                            "line": 210
+                          },
+                          "message": "Error: T0-11 at 390 px, 200% text: page is wider than the viewport (WCAG 1.4.10): div.grid.grid-cols-layout-tablet-columns.gap-x-layout-grid-gap right=576 \"Too many wrong tries. Wait 1 m\" | form.col-span-full.tablet-min:col-span-4.tablet-min:col-start-5 right=576 \"Too many wrong tries. Wait 1 m\" | div.flex.flex-wrap.items-start right=576 \"Too many wrong tries. Wait 1 m\" | div.row-leading.flex.items-start right=544 \"Too many wrong tries. Wait 1 m\" | div.flex.min-w-0.flex-1 right=544 \"Too many wrong tries. Wait 1 m\" | div.flex.flex-col.gap-1 right=544 \"Too many wrong tries. Wait 1 m\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m186\u001b[39m\n\n   at order-ahead-phone/helpers.ts:210\n\n  208 |   expect\n  209 |     .soft(r.overflow, `${where}: page is wider than the viewport (WCAG 1.4.10): ${r.culprits.join(' | ')}`)\n> 210 |     .toBeLessThanOrEqual(0);\n      |      ^\n  211 | }\n  212 |\n  213 | /** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\n    at expectNoOverflowNamed (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:210:6)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-tablet/passcode.spec.ts:432:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-10T11:10:17.618Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack (server started with a barista passcode)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIHBhc3Njb2RlIHNlcnZlciBzdGFydCwgYXR0ZW1wdCAxIC0tLQoobm9kZTo3NjYwNSkgRXhwZXJpbWVudGFsV2FybmluZzogU1FMaXRlIGlzIGFuIGV4cGVyaW1lbnRhbCBmZWF0dXJlIGFuZCBtaWdodCBjaGFuZ2UgYXQgYW55IHRpbWUKKFVzZSBgbm9kZSAtLXRyYWNlLXdhcm5pbmdzIC4uLmAgdG8gc2hvdyB3aGVyZSB0aGUgd2FybmluZyB3YXMgY3JlYXRlZCkKW3NlcnZlcl0gS2lyaydzIENhZmUgb3JkZXIgc2VydmVyLCBwcm90b2NvbCB2MQpbc2VydmVyXSBkYXRhYmFzZSAvdmFyL2ZvbGRlcnMvYjgveG42dmZkNDkydGczcWRxNDJ6eWZ2bXBoMDAwMGduL1Qva2lya3MtcWEtb0hHaml3L3BjLXQxLWZjMmJkYTE4MzNiZjZiZWYxMjMzLTlkNzhhNDA0YmVjNmI1OGYwN2E3L29yZGVycy5kYiAoc2NoZW1hIHYxLCAwIG9yZGVyKHMpLCBtZW51IDEwIGl0ZW1zKQpbc2VydmVyXSBwdXNoOiBvZmYgKHNldCBWQVBJRF9QVUJMSUNfS0VZLCBWQVBJRF9QUklWQVRFX0tFWSBhbmQgVkFQSURfU1VCSkVDVCB0byB0dXJuIGl0IG9uKQpbc2VydmVyXSBiYXJpc3RhIHBhc3Njb2RlOiBvbiAodGFibGV0cyBlbnRlciBpdCBvbmNlOyBhIGNoYW5nZWQgcGFzc2NvZGUgc2lnbnMgZXZlcnkgdGFibGV0IG91dCkKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0xMFQxMToxMDoxOS44ODRaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgY2xvc2VkIG5vdwpbc2VydmVyXSBsaXN0ZW5pbmcgb24gd3M6Ly8xMjcuMC4wLjE6MjAyODMvd3MgKGhlYWx0aCBodHRwOi8vMTI3LjAuMC4xOjIwMjgzL2hlYWx0aCkKW3NlcnZlcl0gYmFyaXN0YSBwYXNzY29kZTogd3JvbmcgdHJ5ICg0IGxlZnQpCltzZXJ2ZXJdIGJhcmlzdGEgcGFzc2NvZGU6IHdyb25nIHRyeSAoMyBsZWZ0KQpbc2VydmVyXSBiYXJpc3RhIHBhc3Njb2RlOiB3cm9uZyB0cnkgKDIgbGVmdCkKW3NlcnZlcl0gYmFyaXN0YSBwYXNzY29kZTogd3JvbmcgdHJ5ICgxIGxlZnQpCltzZXJ2ZXJdIGJhcmlzdGEgcGFzc2NvZGU6IDUgd3JvbmcgdHJpZXMsIGxvY2tlZCBmb3IgNjAgcwpbc2VydmVyXSBiYXJpc3RhIHBhc3Njb2RlOiB3cm9uZyB0cnkgKDQgbGVmdCkKW3NlcnZlcl0gYmFyaXN0YSBwYXNzY29kZSBhY2NlcHRlZDsgYSBkZXZpY2UgdG9rZW4gd2FzIGlzc3VlZApbc2VydmVyXSB0YWJsZXQgY29ubmVjdGVkIChjbGllbnQgdGFibGV0LWYsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gdGFibGV0IGRpc2Nvbm5lY3RlZAo="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_060913/artifacts/order-ahead-tablet-passcod-00165-th-spaces-works-about-75-s--chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/order-ahead-tablet/runs/2026-12-10_060913/artifacts/order-ahead-tablet-passcod-00165-th-spaces-works-about-75-s--chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                        "column": 6,
+                        "line": 210
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "fc2bda1833bf6bef1233-9d78a404bec6b58f07a7",
+              "file": "order-ahead-tablet/passcode.spec.ts",
+              "line": 329,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T11:09:14.650Z",
+    "duration": 126397.552,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

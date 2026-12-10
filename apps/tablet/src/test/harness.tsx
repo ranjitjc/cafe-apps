@@ -20,10 +20,12 @@ import {
 import { ctxAt, receivedOrder, T0, testMenu } from '@kirks/orders/test-fixtures';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Fragment, StrictMode } from 'react';
 import { vi } from 'vitest';
 import { App, type AppProps } from '../App.tsx';
 import type { Services } from '../app/services.ts';
 import type { SoundKind, SoundPlayer, SoundState } from '../device/sound.ts';
+import { memoryTokenStore } from '../passcode/tokens.ts';
 import type { WebSocketLike } from '../sync/connection.ts';
 
 /* ---------------------------------------------------------------------------------------- */
@@ -321,6 +323,13 @@ export function renderApp(
     sound?: FakeSound;
     /** A real player instead of the FakeSound (e.g. WebAudioSoundPlayer on a FakeAudioContext). */
     player?: SoundPlayer;
+    /**
+     * The stored device token. By default the tablet already has one ('test-token'), so T0 is
+     * T0-1 ("Show orders") at once, as the order tests expect; pass `tokens: memoryTokenStore()`
+     * for a tablet with none (T0-2 and the passcode step).
+     */
+    /** Wrap in React.StrictMode like main.tsx does (mount, clean up, mount again). */
+    strict?: boolean;
   } & Partial<AppProps> = {},
 ): Harness {
   window.history.replaceState(null, '', opts.url ?? '/');
@@ -330,23 +339,28 @@ export function renderApp(
   const screenControl = { enter: vi.fn() };
   let services: Services | null = null;
   const user = userEvent.setup();
+  const Wrap = opts.strict ? StrictMode : Fragment;
   const r = render(
-    <App
-      syncUrl="ws://test.invalid/ws"
-      clientId="tablet-test"
-      createSocket={(url) => {
-        const s = new FakeSocket(url);
-        sockets.push(s);
-        return s;
-      }}
-      cueStorage={storage}
-      sound={opts.player ?? sound}
-      screen={screenControl}
-      requestTimeoutMs={opts.requestTimeoutMs ?? 3000}
-      onServices={(s) => {
-        services = s;
-      }}
-    />,
+    <Wrap>
+      <App
+        syncUrl="ws://test.invalid/ws"
+        clientId="tablet-test"
+        createSocket={(url) => {
+          const s = new FakeSocket(url);
+          sockets.push(s);
+          return s;
+        }}
+        cueStorage={storage}
+        sound={opts.player ?? sound}
+        screen={screenControl}
+        requestTimeoutMs={opts.requestTimeoutMs ?? 3000}
+        tokens={opts.tokens ?? memoryTokenStore('test-token')}
+        {...(opts.passcodeApi ? { passcodeApi: opts.passcodeApi } : {})}
+        onServices={(s) => {
+          services = s;
+        }}
+      />
+    </Wrap>,
   );
   return {
     sockets,

@@ -50,6 +50,8 @@ export interface TestServerOptions {
   /** Test push hosts only; production gets none unless PUSH_ALLOWED_HOST_SUFFIXES says so. */
   pushAllowedHostSuffixes?: string[];
   vapid?: ServerConfig['vapid'];
+  /** The barista passcode (6 to 8 digits); none by default, as on a loopback `.env`-less run. */
+  baristaPasscode?: string | null;
   orders?: Partial<OrdersConfig>;
   databasePath?: string;
   wallClock?: () => number;
@@ -66,6 +68,7 @@ export async function startTestServer(opts: TestServerOptions = {}): Promise<Run
       devTools: opts.devTools ?? true,
       allowedOrigins: opts.allowedOrigins ?? [],
       pushAllowedHostSuffixes: opts.pushAllowedHostSuffixes ?? ['example.com', 'example.invalid'],
+      baristaPasscode: opts.baristaPasscode ?? null,
       orders: { ...testOrdersConfig, ...opts.orders },
     },
     { logger: silentLogger, wallClock: opts.wallClock ?? clockFrom(T0), ...opts.deps },

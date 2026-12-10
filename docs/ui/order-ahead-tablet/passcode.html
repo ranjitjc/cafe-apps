@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en-US" data-device="tablet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T0 Passcode step · Counter tablet · Order-ahead UI preview</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="preview.css">
+<style>
+/* ======================================================================
+   Passcode step (patterns.md §20, components.md §2 "Secret entry", §13).
+   App styles use role tokens only; no new token, no new value.
+   Section "Preview chrome" is not part of the design.
+   ====================================================================== */
+
+/* Text scale: 1 normally, 2 in the 200% text frames (preview chrome multiplies the token sizes) */
+.frame { --ts: 1; }
+.text-200 { --ts: 2; }
+.screen .btn { font-size: calc(var(--type-label-size) * var(--ts)); overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.screen .banner { font-size: calc(var(--type-body-size) * var(--ts)); }
+.screen .start__title { font-size: calc(var(--type-heading-size) * var(--ts)); }
+.screen .loading-block { font-size: calc(var(--type-body-size) * var(--ts)); }
+
+/* The step */
+/* QA fix: grid items default to min-width:auto, so the input's intrinsic width (about 20 characters, larger at 200% text) pushed the form past its column. The form and its single track may shrink to the column. */
+.cols > .pc, .cols > * { min-inline-size: 0; }
+.pc { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-inline-size: 0; font-size: calc(var(--type-body-size) * var(--ts)); }
+.pc__row > * { min-inline-size: 0; max-inline-size: 100%; }
+.pc__banner { margin-bottom: var(--space-3); }
+.pc__intro { margin-bottom: var(--space-5); }
+.pc__intro p { margin-top: var(--space-2); }
+.pc__group { margin-bottom: var(--space-5); }
+.pc__label { display: block; font-size: calc(var(--type-label-size) * var(--ts)); font-weight: var(--font-weight-semibold); line-height: var(--line-height-body); }
+.pc__hint { margin-top: var(--space-2); font-size: calc(var(--type-caption-size) * var(--ts)); color: var(--color-text-muted); line-height: var(--line-height-body); }
+.pc__row { margin-top: var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-target-gap); }
+.pc__row .btn { flex: 0 1 auto; }
+.pc__input {
+  /* Flex-basis floor: 8 body-size units (enough for a 6-digit passcode). No size token covers this; the 8 is a count of body-size units, not a pixel value. */
+  flex: 1 1 calc(var(--type-body-size) * 8 * var(--ts)); min-width: 0; min-inline-size: 0; inline-size: 0;
+  min-height: var(--control-height); padding: var(--space-2) var(--space-3);
+  background: var(--color-surface); color: var(--color-text);
+  border: var(--border-width-control) solid var(--color-border-control); border-radius: var(--radius-md);
+  font-family: inherit; font-size: calc(var(--type-body-size) * var(--ts)); font-variant-numeric: var(--font-numeric);
+}
+.pc__input:focus-visible, .is-focus { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.pc__input[aria-invalid="true"] { border-color: var(--color-error-strong); }
+.pc__input[aria-disabled="true"] { background: var(--color-surface-disabled); color: var(--color-text-disabled); cursor: not-allowed; }
+.pc__msg {
+  display: flex; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-2);
+  font-size: calc(var(--type-caption-size) * var(--ts)); line-height: var(--line-height-body); color: var(--color-error-text);
+}
+.pc__msg .icon { color: var(--color-error-strong); }
+.pc__count { margin-top: var(--space-2); font-size: calc(var(--type-caption-size) * var(--ts)); line-height: var(--line-height-body); color: var(--color-text); font-variant-numeric: var(--font-numeric); }
+.pc__status:not(:empty) { margin-top: var(--space-3); }
+.pc .banner__body p + p { margin-top: 0; }
+.t0-2, .t0-3 { display: grid; gap: var(--space-4); align-content: start; }
+.t0-2 .loading-block { padding-top: 0; align-items: flex-start; }
+
+/* ======================================================================
+   Preview chrome (not part of the design)
+   ====================================================================== */
+.screen--tall { height: auto; min-height: 834px; }
+.screen--tall .screen__scroll { height: auto; overflow: visible; }
+.screen--tall .app-main.start { min-height: 834px; }
+.screen--phone { width: 390px; height: auto; min-height: 780px; }
+.screen--phone .screen__scroll { height: auto; overflow: visible; }
+.screen--phone .app-main.start { min-height: 780px; align-content: start; padding-top: var(--space-6); }
+.screen--phone .cols > * { grid-column: 1 / -1; }
+.frames--phones { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6); }
+.frames--phones .frame > figcaption { max-width: 390px; }
+.frame--note > .anno { max-width: 1194px; }
+
+/* Keyboard frame: 1194 x 834, keyboard takes the lower half; the page has scrolled so the field group sits at the bottom of the upper half */
+.screen--kb { height: 834px; display: grid; grid-template-rows: 1fr 1fr; }
+.kb-view { overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; }
+.kb-view .app-main.start { min-height: 0; flex: none; display: block; }
+.kb { background: var(--color-surface-disabled); border-top: var(--border-width) solid var(--color-border-control); padding: var(--space-4); display: grid; place-items: center; }
+.kb__pad { width: 100%; max-width: 420px; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: var(--space-2); }
+.kb__key { display: grid; place-items: center; background: var(--color-surface); border-radius: var(--radius-md); font-size: var(--type-title-size); font-weight: var(--font-weight-semibold); }
+.kb__key--go { background: var(--color-action-primary); color: var(--color-text-on-fill); font-size: var(--type-label-size); }
+.kb__cap { grid-column: 1 / -1; font-size: var(--type-caption-size); text-align: center; color: var(--color-text-muted); }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+</svg>
+<div class="doc">
+
+<div class="doc-head">
+  <p class="doc-title">T0 Barista passcode step</p>
+  <dl class="doc-meta">
+    <dt>Feature</dt><dd>order-ahead-tablet (counter tablet, landscape, browser full screen). <a href="index.html">All screens</a>. Start screen: <a href="start.html">start.html</a>.</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/passcode.md</code> and <code>flow.md</code>, revision 2026-12-10d (states T0-2 to T0-14 and T0-17; copy section 4.1 word for word; announcement modes, focus targets and accessibility notes).</dd>
+    <dt>Design system</dt><dd>0.7.0 (2026-12-10). Spec <code>docs/design-system/features/order-ahead-tablet-passcode.md</code>; patterns.md §20 "Passcode step (tablet)"; components.md §1, §2 (secret entry, "message, entry not at fault"), §9, §13 ("Seconds, wait"), §14; <code>data-device="tablet"</code>. <code>tokens.css</code> and <code>preview.css</code> are the existing copies in this folder (no value changes in 0.7.0).</dd>
+    <dt>Preview size</dt><dd>1194 × 834 px landscape (the page grows taller where the content needs it, so nothing is clipped). Variants at 390 px, at 390 px with 200% text, and with the on-screen keyboard.</dd>
+    <dt>States</dt><dd>T0-2, T0-3, T0-4, T0-5, T0-6, T0-7, T0-8, T0-9, T0-10, T0-11, T0-12, T0-13, T0-14, T0-17. T0-15 and T0-16 are T1's states (see "Reused T1 states" at the end).</dd>
+    <dt>Proposed additions</dt><dd>None. Every part is in design system 0.7.0.</dd>
+    <dt>Assumptions</dt><dd><ul>
+      <li>Sample digits are invented ("482915"). The countdown values (57 s, 38 s) are samples between 60 and 0.</li>
+      <li>"200% text" frames multiply the token type sizes by 2 in preview CSS (<code>--ts</code>); button height, icons and spacing keep their token values, as with real browser text zoom. Browser zoom would give the same wrapping.</li>
+      <li>Every frame shows its own message slot (<code>role="alert"</code>) and status slot (<code>role="status"</code>) so Build sees them; on a static page a screen reader may read them at load. Real announcements follow the "Announces" notes.</li>
+      <li>The focus ring is drawn with the class <code>is-focus</code> where UX says focus goes (same ring as <code>:focus-visible</code>). T0-2 and T0-3 set no focus.</li>
+      <li>T0-5 line 4 ("If this tablet isn't back within 2 minutes…") is shown because UX keeps it until Build confirms question 5; drop it if Build says no.</li>
+    </ul></dd>
+    <dt>Not shown by a static page</dt><dd>The countdown ticking once a second from the server's time; the 300 ms delay before T0-2 and before the busy field turns gray; focus moves and title changes; the same-text-twice rule (clear the slot, set it again next frame). Notes on each frame say which apply.</dd>
+  </dl>
+  <nav class="doc-toc" aria-label="States in this file">
+    <a href="#T0-2">T0-2</a><a href="#T0-3">T0-3</a><a href="#T0-4">T0-4</a><a href="#T0-5">T0-5</a><a href="#T0-6">T0-6</a><a href="#T0-7">T0-7</a><a href="#T0-8">T0-8</a><a href="#T0-9">T0-9</a><a href="#T0-10">T0-10</a><a href="#T0-11">T0-11</a><a href="#T0-12">T0-12</a><a href="#T0-13">T0-13</a><a href="#T0-14">T0-14</a><a href="#T0-17">T0-17</a><a href="#variants">Variants</a><a href="#reused">T0-15, T0-16</a>
+  </nav>
+</div>
+
+<div class="frames">
+
+<!-- ============================== T0-2 ============================== -->
+<figure class="frame" id="T0-2">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-2</span> T0 Passcode: Getting ready</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> app opens with no stored token; the tablet asks the server whether a passcode is needed. <b>Shows:</b> "Orders" heading and the block loading indicator with "Getting ready…". No field, no button. The whole block appears only after <code>--loading-show-delay</code>; before that the page is empty.</p>
+      <p><b>Parts:</b> start block, loading indicator (block). <b>Announces:</b> nothing (mode None; spinner <code>aria-hidden</code>). <b>Focus:</b> none set. <b>Title:</b> "Orders · Kirk's Cafe counter". <b>Next:</b> T0-1, T0-3, T0-4 or T0-11.</p>
+    </div>
+  </figcaption>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start"><div class="t0-2">
+      <h1 class="start__title">Orders</h1>
+      <div class="loading-block"><span class="spinner" aria-hidden="true"></span><p>Getting ready…</p></div>
+    </div></div></main>
+  </div></div>
+</figure>
+
+<!-- ============================== T0-3 ============================== -->
+<figure class="frame" id="T0-3">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-3</span> T0 Passcode: Can't reach the server</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> T0-2 and the server can't be reached. <b>Shows:</b> the T1-2 Offline banner (cloud-off icon, inline loading indicator, no button), replacing T0-2's block; the tablet retries automatically.</p>
+      <p><b>Parts:</b> Banner Offline with <code>--border-width</code> <code>--color-border-subtle</code> edges (it sits on the page color). <b>Announces:</b> polite, <code>role="status"</code>, as T1-2. <b>Focus:</b> none set. <b>Title:</b> "Orders · Kirk's Cafe counter".</p>
+    </div>
+  </figcaption>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start"><div class="t0-3">
+      <h1 class="start__title">Orders</h1>
+      <div class="banner banner--offline" role="status">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud-off"/></svg>
+        <div class="banner__body">
+          <p><strong>Can't load orders. The tablet is offline.</strong></p>
+          <p class="banner__line"><span class="spinner" aria-hidden="true"></span><span>Trying again automatically. If this keeps happening, check the tablet's Wi-Fi.</span></p>
+        </div>
+      </div>
+    </div></div></main>
+  </div></div>
+</figure>
+
+<!-- ============================== T0-4 ============================== -->
+<figure class="frame" id="T0-4">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-4</span> T0 Passcode: First use, idle</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> no stored token and the server needs a passcode. <b>Shows:</b> heading, body, label, hint, empty masked field with "Show passcode" beside it, "Show orders". Message slot and status slot are in the page, empty.</p>
+      <p><b>Parts:</b> start block, text input (secret entry), secondary button, primary button. <b>Field:</b> <code>type="password"</code>, <code>inputmode="numeric"</code>, <code>pattern="[0-9]*"</code>, <code>enterkeyhint="go"</code>, <code>autocapitalize="off"</code>, <code>spellcheck="false"</code>, <code>autocomplete="current-password"</code>, no <code>maxlength</code>, no paste blocking; hint linked with <code>aria-describedby</code>. <b>Announces:</b> nothing (focus reads the field). <b>Focus:</b> the passcode field (ring drawn). <b>Title:</b> "Barista passcode · Kirk's Cafe counter".</p>
+    </div>
+  </figcaption>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="a4-h">
+        <div class="pc__intro"><h1 class="start__title" id="a4-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="a4-in">Passcode</label>
+          <p class="pc__hint" id="a4-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input is-focus" id="a4-in" name="passcode" type="password" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="a4-hint a4-msg">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" id="a4-msg" role="alert"></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<!-- ============================== T0-5 ============================== -->
+<figure class="frame" id="T0-5">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-5</span> T0 Passcode: Signed out</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> a stored token was rejected (at load after "Show orders", or on reconnect mid-session; the order list and everything else is gone). <b>Shows:</b> a Warning banner above the heading with four lines, then the step as T0-4.</p>
+      <p><b>Parts:</b> Banner Warning (<code>triangle-alert</code> icon, first line bold), inline, no actions, no Close. <b>Mode:</b> Focused: the banner is a plain container, <code>tabindex="-1"</code>, no <code>role</code>, no name; the icon is <code>aria-hidden</code>. <b>Focus:</b> the banner (ring drawn); next Tab reaches the field. <b>Clears:</b> stays until a correct passcode, through wrong entries and lockouts. <b>Title:</b> "Barista passcode · Kirk's Cafe counter", set in the same step as focus.</p>
+    </div>
+  </figcaption>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="a5-h">
+        <div class="banner banner--warning pc__banner is-focus" tabindex="-1">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+          <div class="banner__body">
+            <p><strong>You've been signed out.</strong></p>
+            <p>This tablet needs the passcode again. Enter it to continue.</p>
+            <p>Anything you tapped just before this may not have gone through. Check the list once you're back in.</p>
+            <p>If this tablet isn't back within 2 minutes, customers can't order ahead.</p>
+          </div>
+        </div>
+        <div class="pc__intro"><h1 class="start__title" id="a5-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="a5-in">Passcode</label>
+          <p class="pc__hint" id="a5-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input" id="a5-in" name="passcode" type="password" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="a5-hint a5-msg">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" id="a5-msg" role="alert"></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<!-- ============================== T0-6 ============================== -->
+<figure class="frame" id="T0-6">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-6</span> T0 Passcode: Entering (masked, then shown)</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> the barista types, pastes, or taps "Show passcode" / "Hide passcode". Nothing else changes while typing; no validation or error appears. Typing clears only T0-12's banner and the field's <code>aria-invalid</code>; any message in the slot stays.</p>
+      <p><b>Parts:</b> same field and secondary button; the toggle text switches between "Show passcode" and "Hide passcode" and the <b>same</b> input element switches <code>type</code> between <code>password</code> and <code>text</code>. No <code>aria-pressed</code>. <b>Announces:</b> nothing. <b>Title:</b> unchanged. Masked is the default every time the step appears.</p>
+    </div>
+  </figcaption>
+  <p class="frame-sub">T0-6a: digits masked, focus in the field</p>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="a6a-h">
+        <div class="pc__intro"><h1 class="start__title" id="a6a-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="a6a-in">Passcode</label>
+          <p class="pc__hint" id="a6a-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input is-focus" id="a6a-in" name="passcode" type="password" value="482915" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="a6a-hint a6a-msg">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" id="a6a-msg" role="alert"></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+  <p class="frame-sub">T0-6b: digits shown after tapping the toggle; focus stays on the toggle, now "Hide passcode"</p>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="a6b-h">
+        <div class="pc__intro"><h1 class="start__title" id="a6b-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="a6b-in">Passcode</label>
+          <p class="pc__hint" id="a6b-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input" id="a6b-in" name="passcode" type="text" value="482915" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="a6b-hint a6b-msg">
+            <button type="button" class="btn btn--secondary is-focus">Hide passcode</button>
+          </div>
+          <div class="pc__slot" id="a6b-msg" role="alert"></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<!-- ============================== T0-7 ============================== -->
+<figure class="frame" id="T0-7">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-7</span> T0 Passcode: Not a valid entry</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> submit with fewer than 6 or more than 8 characters, or a character that isn't a digit (spaces ignored). Nothing is sent; not counted as a try. <b>Shows:</b> the error message under the field; the field keeps what was typed (5 digits here), red edge, <code>aria-invalid="true"</code>.</p>
+      <p><b>Parts:</b> text input error state, message with <code>circle-x</code> (<code>--color-error-text</code>, icon <code>--color-error-strong</code>, <code>--type-caption-size</code>). <b>Announces:</b> urgent live (<code>role="alert"</code> slot already in the page, text set after; same text twice in a row: clear the slot, set it again next frame). <b>Focus:</b> the field (ring drawn; moved there once the text is set if the tap was on the button). <b>Clears:</b> the next submit. <b>Title:</b> unchanged.</p>
+    </div>
+  </figcaption>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="a7-h">
+        <div class="pc__intro"><h1 class="start__title" id="a7-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="a7-in">Passcode</label>
+          <p class="pc__hint" id="a7-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input is-focus" id="a7-in" name="passcode" type="password" value="48291" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-invalid="true" aria-describedby="a7-hint a7-msg">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" id="a7-msg" role="alert"><p class="pc__msg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span>Enter 6 to 8 digits, numbers only.</span></p></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<!-- ============================== T0-8 ============================== -->
+<figure class="frame" id="T0-8">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-8</span> T0 Passcode: Checking</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> a valid entry is submitted. <b>Shows:</b> "Show orders" in its loading state (spinner, label kept, same width, <code>aria-disabled="true"</code>, <code>aria-busy="true"</code>, repeat taps ignored; hidden text "Checking…"). The field is <code>readonly</code>, digits stay, and it keeps its default look (it turns gray only after <code>--loading-show-delay</code>; patterns.md §15). Any messages already showing stay until the answer. <b>"Show passcode" stays usable.</b></p>
+      <p><b>Parts:</b> primary button loading state, secondary button, text input. <b>Announces:</b> nothing (mode None; the button name is "Show orders" plus the hidden busy text). <b>Focus:</b> stays where it was. <b>Title:</b> unchanged.</p>
+    </div>
+  </figcaption>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="a8-h">
+        <div class="pc__intro"><h1 class="start__title" id="a8-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="a8-in">Passcode</label>
+          <p class="pc__hint" id="a8-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input" id="a8-in" name="passcode" type="password" value="482915" readonly inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="a8-hint a8-msg">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" id="a8-msg" role="alert"></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block is-loading" aria-disabled="true" aria-busy="true"><span class="spinner" aria-hidden="true"></span>Show orders<span class="sr-only">Checking…</span></button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<!-- ============================== T0-9 ============================== -->
+<figure class="frame" id="T0-9">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-9</span> T0 Passcode: Wrong passcode (tries left, then last try)</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> the server says the entry is wrong and tries remain. <b>Shows:</b> the error message under the field; the field is <b>cleared</b> (the one exception, components.md §2), red edge, <code>aria-invalid="true"</code>, still masked; "Show orders" usable again. With 2 to 4 left: "That passcode isn't right. {n} tries left." (3 shown); with 1 left, the last-try wording (second picture). The count stays through typing until the next result.</p>
+      <p><b>Announces:</b> urgent live, once. <b>Focus:</b> the empty field (ring drawn). <b>Under T0-5:</b> the signed-out banner stays above; this message stays below the field. <b>Title:</b> unchanged.</p>
+    </div>
+  </figcaption>
+  <p class="frame-sub">T0-9a: 3 tries left</p>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="a9a-h">
+        <div class="pc__intro"><h1 class="start__title" id="a9a-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="a9a-in">Passcode</label>
+          <p class="pc__hint" id="a9a-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input is-focus" id="a9a-in" name="passcode" type="password" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-invalid="true" aria-describedby="a9a-hint a9a-msg">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" id="a9a-msg" role="alert"><p class="pc__msg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span>That passcode isn't right. 3 tries left.</span></p></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+  <p class="frame-sub">T0-9b: 1 try left</p>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="a9b-h">
+        <div class="pc__intro"><h1 class="start__title" id="a9b-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="a9b-in">Passcode</label>
+          <p class="pc__hint" id="a9b-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input is-focus" id="a9b-in" name="passcode" type="password" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-invalid="true" aria-describedby="a9b-hint a9b-msg">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" id="a9b-msg" role="alert"><p class="pc__msg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span>That passcode isn't right. 1 try left before a 1-minute wait.</span></p></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<!-- ============================== T0-10 ============================== -->
+<figure class="frame" id="T0-10">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-10</span> T0 Passcode: Locked out (started now)</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> the fifth wrong try. <b>Shows:</b> inline message under the field (not a banner) and, below it, the countdown line. The field is emptied and blocked (<code>aria-disabled="true"</code> plus <code>readonly</code>, gray fill, still focusable); "Show orders" is blocked (<code>aria-disabled="true"</code>). Both are described by the <code>passcode.locked</code> element (own id); the field also keeps the hint. <b>"Show passcode" stays usable.</b> The edge is not red and there is no <code>aria-invalid</code>.</p>
+      <p><b>Parts:</b> text input "can't be used", error message, countdown "Seconds, wait" (<code>role="timer"</code>, <code>--type-caption-size</code>, <code>--font-numeric</code>, <code>--color-text</code>) as a <b>sibling</b> of the alert slot, never inside it or in any description, never announced per second. <b>Announces:</b> the locked message once, urgent live. <b>Focus:</b> the blocked field (ring drawn). <b>Clears:</b> when the countdown reaches 0 (T0-12). A reload doesn't clear it. <b>Title:</b> unchanged.</p>
+    </div>
+  </figcaption>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="a10-h">
+        <div class="pc__intro"><h1 class="start__title" id="a10-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="a10-in">Passcode</label>
+          <p class="pc__hint" id="a10-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input is-focus" id="a10-in" name="passcode" type="password" readonly aria-disabled="true" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="a10-hint a10-locked">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" role="alert"><p class="pc__msg" id="a10-locked"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span>Too many wrong tries. Wait 1 minute, then try again.</span></p></div>
+          <p class="pc__count"><span role="timer">Try again in 57 s.</span></p>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block" aria-disabled="true" aria-describedby="a10-locked">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<!-- ============================== T0-11 ============================== -->
+<figure class="frame" id="T0-11">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-11</span> T0 Passcode: Locked out on arrival</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> the app opens or reloads and the server says this tablet is locked out. <b>Shows:</b> an Error banner above the heading with the locked message and, as its extra line, the countdown with the time left. Field and "Show orders" blocked as T0-10; "Show passcode" usable. The slot below the field stays empty.</p>
+      <p><b>Parts:</b> Banner Error (<code>circle-x</code>), inline, no actions. <b>Mode:</b> Focused: <code>tabindex="-1"</code>, no <code>role</code>, no name; the countdown is a <code>role="timer"</code> line inside it. The <code>passcode.locked</code> text has its own element and id, which the field and button list in <code>aria-describedby</code>; the countdown is not in it. <b>Focus:</b> the banner (ring drawn); next Tab reaches the blocked field. <b>Ends:</b> at 0 the banner is removed and <b>focus moves to the now-usable field</b> (see T0-12). <b>Title:</b> "Barista passcode · Kirk's Cafe counter".</p>
+    </div>
+  </figcaption>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="a11-h">
+        <div class="banner banner--error pc__banner is-focus" tabindex="-1">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
+          <div class="banner__body">
+            <p id="a11-locked">Too many wrong tries. Wait 1 minute, then try again.</p>
+            <p class="num"><span role="timer">Try again in 38 s.</span></p>
+          </div>
+        </div>
+        <div class="pc__intro"><h1 class="start__title" id="a11-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="a11-in">Passcode</label>
+          <p class="pc__hint" id="a11-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input" id="a11-in" name="passcode" type="password" readonly aria-disabled="true" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="a11-hint a11-locked">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" role="alert"></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block" aria-disabled="true" aria-describedby="a11-locked">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<!-- ============================== T0-12 ============================== -->
+<figure class="frame" id="T0-12">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-12</span> T0 Passcode: Lockout ended</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> the countdown reaches 0. <b>Shows:</b> the locked message, countdown and (after T0-11) the Error banner are gone; field and "Show orders" usable (no <code>aria-disabled</code>, no <code>readonly</code>); the status slot holds one Info banner line. Tries start again from 5. The picture is the same after T0-10, T0-11 and T0-17 (after T0-17 the signed-out banner of T0-5 stays above).</p>
+      <p><b>Parts:</b> Banner Info (<code>info</code>), one line, no Close, no auto-clear. <b>Announces:</b> polite live, once (<code>role="status"</code> slot), <b>without moving focus away from the field</b>. <b>Focus:</b> the passcode field (ring drawn). After T0-11 the removed banner's focus moves to the field in the same step; after T0-10 or T0-17 nothing was removed, so focus stays where it is. <b>Clears:</b> the first keystroke or the next submit; never on a timer. <b>Title:</b> unchanged.</p>
+    </div>
+  </figcaption>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="a12-h">
+        <div class="pc__intro"><h1 class="start__title" id="a12-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="a12-in">Passcode</label>
+          <p class="pc__hint" id="a12-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input is-focus" id="a12-in" name="passcode" type="password" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="a12-hint a12-msg">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" id="a12-msg" role="alert"></div>
+          <div class="pc__status" role="status"><div class="banner banner--info"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><div class="banner__body"><p>You can try again now.</p></div></div></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<!-- ============================== T0-13 ============================== -->
+<figure class="frame" id="T0-13">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-13</span> T0 Passcode: Connection lost during the check</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> the connection drops, or no reply arrives, after the entry was sent. <b>Shows:</b> the message under the field in the error look, but the <b>edge stays default and there is no <code>aria-invalid</code></b> (the entry isn't wrong). The entry is kept; "Show orders" is usable again. This is the longest line on the step.</p>
+      <p><b>Parts:</b> text input "message, entry not at fault" (<code>circle-x</code>, <code>--color-error-text</code>). <b>Announces:</b> urgent live. <b>Focus:</b> the field (ring drawn). <b>Clears:</b> the next submit's result. <b>Title:</b> unchanged.</p>
+    </div>
+  </figcaption>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="a13-h">
+        <div class="pc__intro"><h1 class="start__title" id="a13-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="a13-in">Passcode</label>
+          <p class="pc__hint" id="a13-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input is-focus" id="a13-in" name="passcode" type="password" value="482915" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="a13-hint a13-msg">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" id="a13-msg" role="alert"><p class="pc__msg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span>Couldn't check the passcode. The tablet is offline. Check its Wi-Fi, then tap Show orders to try again.</span></p></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<!-- ============================== T0-14 ============================== -->
+<figure class="frame" id="T0-14">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-14</span> T0 Passcode: Server failure during the check</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> the server answers with an error while connected. <b>Shows:</b> as T0-13 with the other words: default edge, no <code>aria-invalid</code>, entry kept, "Show orders" usable.</p>
+      <p><b>Parts:</b> text input "message, entry not at fault". <b>Announces:</b> urgent live. <b>Focus:</b> the field (ring drawn). <b>Clears:</b> the next submit's result. <b>Title:</b> unchanged.</p>
+    </div>
+  </figcaption>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="a14-h">
+        <div class="pc__intro"><h1 class="start__title" id="a14-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="a14-in">Passcode</label>
+          <p class="pc__hint" id="a14-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input is-focus" id="a14-in" name="passcode" type="password" value="482915" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="a14-hint a14-msg">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" id="a14-msg" role="alert"><p class="pc__msg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span>Couldn't check the passcode. Tap Show orders to try again.</span></p></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<!-- ============================== T0-17 ============================== -->
+<figure class="frame" id="T0-17">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-17</span> T0 Passcode: Signed out and locked out together</p>
+    <div class="frame-notes">
+      <p><b>Trigger:</b> a stored token was rejected (T0-5) and a lockout applies: the fifth wrong try while T0-5 shows, or the step opens signed out while the cafe is locked out. <b>Shows:</b> T0-5's banner at the top, the T0-10 inline message and countdown under the field, field and "Show orders" blocked, "Show passcode" usable. There is <b>no Error banner</b>: only one focused banner on the step. "Arrived locked" and "lockout starts now" are the same picture.</p>
+      <p><b>Mode:</b> T0-5 Focused. <b>Opened already locked (drawn here):</b> the locked text is static page content in its own element with an id (the <code>role="alert"</code> slot stays empty), described to the field and button; not announced live. <b>Lockout starts on screen (fifth wrong try):</b> the same text goes into the alert slot once, urgent live, focus in the field. <b>Focus on arrival:</b> the T0-5 banner (ring drawn); next Tab reaches the blocked field. <b>Ends:</b> at 0 the lockout text and countdown go, T0-12 appears in the status slot, focus does not move; T0-5 stays until a correct passcode. <b>Title:</b> "Barista passcode · Kirk's Cafe counter".</p>
+    </div>
+  </figcaption>
+  <div class="screen screen--tall"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="a17-h">
+        <div class="banner banner--warning pc__banner is-focus" tabindex="-1">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+          <div class="banner__body">
+            <p><strong>You've been signed out.</strong></p>
+            <p>This tablet needs the passcode again. Enter it to continue.</p>
+            <p>Anything you tapped just before this may not have gone through. Check the list once you're back in.</p>
+            <p>If this tablet isn't back within 2 minutes, customers can't order ahead.</p>
+          </div>
+        </div>
+        <div class="pc__intro"><h1 class="start__title" id="a17-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="a17-in">Passcode</label>
+          <p class="pc__hint" id="a17-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input" id="a17-in" name="passcode" type="password" readonly aria-disabled="true" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="a17-hint a17-locked">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" role="alert"></div>
+          <p class="pc__msg" id="a17-locked"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span>Too many wrong tries. Wait 1 minute, then try again.</span></p>
+          <p class="pc__count"><span role="timer">Try again in 57 s.</span></p>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block" aria-disabled="true" aria-describedby="a17-locked">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+</div>
+
+<!-- ============================== VARIANTS ============================== -->
+<h2 class="doc-section-title" id="variants">Variants: 390 px wide, 200% text, on-screen keyboard</h2>
+<p class="doc-meta" style="max-width:1194px;display:block;margin-bottom:var(--space-4);font-size:var(--type-caption-size);">Same states, same copy. At 390 px the block takes the width between the page margins (patterns.md §20). "200% text" frames multiply the token type sizes by 2 (see assumptions). Heading, body, hint, field, toggle, button and every message wrap between words and stay whole; the toggle drops under the field at the inline start before its label breaks; the longest lines (T0-5 line 3, T0-13) fit. Targets stay at least <code>--target-min</code>.</p>
+
+<div class="frames frames--phones">
+
+<figure class="frame" id="V-T0-5-390">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-5</span> Signed out, 390 px</p>
+    <div class="frame-notes"><p>100% text. The field and "Show passcode" share a wrapping row; when they don't fit side by side the toggle drops under the field at the inline start.</p></div>
+  </figcaption>
+  <div class="screen screen--phone"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="v1-h">
+        <div class="banner banner--warning pc__banner is-focus" tabindex="-1">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+          <div class="banner__body">
+            <p><strong>You've been signed out.</strong></p>
+            <p>This tablet needs the passcode again. Enter it to continue.</p>
+            <p>Anything you tapped just before this may not have gone through. Check the list once you're back in.</p>
+            <p>If this tablet isn't back within 2 minutes, customers can't order ahead.</p>
+          </div>
+        </div>
+        <div class="pc__intro"><h1 class="start__title" id="v1-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="v1-in">Passcode</label>
+          <p class="pc__hint" id="v1-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input" id="v1-in" name="passcode" type="password" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="v1-hint v1-msg">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" id="v1-msg" role="alert"></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<figure class="frame" id="V-T0-9-390">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-9</span> Wrong passcode (last try), 390 px</p>
+    <div class="frame-notes"><p>100% text. Focus in the empty field.</p></div>
+  </figcaption>
+  <div class="screen screen--phone"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="v2-h">
+        <div class="pc__intro"><h1 class="start__title" id="v2-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="v2-in">Passcode</label>
+          <p class="pc__hint" id="v2-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input is-focus" id="v2-in" name="passcode" type="password" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-invalid="true" aria-describedby="v2-hint v2-msg">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" id="v2-msg" role="alert"><p class="pc__msg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span>That passcode isn't right. 1 try left before a 1-minute wait.</span></p></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<figure class="frame" id="V-T0-4-390-200">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-4</span> First use, 390 px, 200% text</p>
+    <div class="frame-notes"><p>The toggle sits under the field at the inline start; nothing is cut off; the field, toggle and "Show orders" stay at least <code>--target-min</code> tall.</p></div>
+  </figcaption>
+  <div class="screen screen--phone text-200"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="v3-h">
+        <div class="pc__intro"><h1 class="start__title" id="v3-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="v3-in">Passcode</label>
+          <p class="pc__hint" id="v3-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input is-focus" id="v3-in" name="passcode" type="password" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="v3-hint v3-msg">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" id="v3-msg" role="alert"></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<figure class="frame" id="V-T0-5-390-200">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-5</span> Signed out, 390 px, 200% text</p>
+    <div class="frame-notes"><p>All four lines of the banner, including the longest (line 3), wrap and stay whole.</p></div>
+  </figcaption>
+  <div class="screen screen--phone text-200"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="v4-h">
+        <div class="banner banner--warning pc__banner is-focus" tabindex="-1">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+          <div class="banner__body">
+            <p><strong>You've been signed out.</strong></p>
+            <p>This tablet needs the passcode again. Enter it to continue.</p>
+            <p>Anything you tapped just before this may not have gone through. Check the list once you're back in.</p>
+            <p>If this tablet isn't back within 2 minutes, customers can't order ahead.</p>
+          </div>
+        </div>
+        <div class="pc__intro"><h1 class="start__title" id="v4-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="v4-in">Passcode</label>
+          <p class="pc__hint" id="v4-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input" id="v4-in" name="passcode" type="password" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="v4-hint v4-msg">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" id="v4-msg" role="alert"></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<figure class="frame" id="V-T0-11-390-200">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-11</span> Locked out on arrival, 390 px, 200% text</p>
+    <div class="frame-notes"><p>Error banner with the locked message and the countdown line.</p></div>
+  </figcaption>
+  <div class="screen screen--phone text-200"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="v5-h">
+        <div class="banner banner--error pc__banner is-focus" tabindex="-1">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg>
+          <div class="banner__body">
+            <p id="v5-locked">Too many wrong tries. Wait 1 minute, then try again.</p>
+            <p class="num"><span role="timer">Try again in 38 s.</span></p>
+          </div>
+        </div>
+        <div class="pc__intro"><h1 class="start__title" id="v5-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="v5-in">Passcode</label>
+          <p class="pc__hint" id="v5-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input" id="v5-in" name="passcode" type="password" readonly aria-disabled="true" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="v5-hint v5-locked">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" role="alert"></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block" aria-disabled="true" aria-describedby="v5-locked">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<figure class="frame" id="V-T0-13-390-200">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-13</span> Connection lost, 390 px, 200% text</p>
+    <div class="frame-notes"><p>The longest message on the step wraps between words and stays whole; the entry is kept.</p></div>
+  </figcaption>
+  <div class="screen screen--phone text-200"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="v6-h">
+        <div class="pc__intro"><h1 class="start__title" id="v6-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="v6-in">Passcode</label>
+          <p class="pc__hint" id="v6-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input is-focus" id="v6-in" name="passcode" type="password" value="482915" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="v6-hint v6-msg">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" id="v6-msg" role="alert"><p class="pc__msg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span>Couldn't check the passcode. The tablet is offline. Check its Wi-Fi, then tap Show orders to try again.</span></p></div>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+<figure class="frame" id="V-T0-17-390-200">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-17</span> Signed out and locked out, 390 px, 200% text</p>
+    <div class="frame-notes"><p>Worst case for height: banner, field, lockout message, countdown, blocked button. The page scrolls; nothing is cut off.</p></div>
+  </figcaption>
+  <div class="screen screen--phone text-200"><div class="screen__scroll">
+    <main class="app-main start"><div class="cols cols--start">
+      <form class="pc" onsubmit="return false" aria-labelledby="v7-h">
+        <div class="banner banner--warning pc__banner is-focus" tabindex="-1">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg>
+          <div class="banner__body">
+            <p><strong>You've been signed out.</strong></p>
+            <p>This tablet needs the passcode again. Enter it to continue.</p>
+            <p>Anything you tapped just before this may not have gone through. Check the list once you're back in.</p>
+            <p>If this tablet isn't back within 2 minutes, customers can't order ahead.</p>
+          </div>
+        </div>
+        <div class="pc__intro"><h1 class="start__title" id="v7-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+        <div class="pc__group">
+          <label class="pc__label" for="v7-in">Passcode</label>
+          <p class="pc__hint" id="v7-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+          <div class="pc__row">
+            <input class="pc__input" id="v7-in" name="passcode" type="password" readonly aria-disabled="true" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="v7-hint v7-locked">
+            <button type="button" class="btn btn--secondary">Show passcode</button>
+          </div>
+          <div class="pc__slot" role="alert"></div>
+          <p class="pc__msg" id="v7-locked"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span>Too many wrong tries. Wait 1 minute, then try again.</span></p>
+          <p class="pc__count"><span role="timer">Try again in 57 s.</span></p>
+          <div class="pc__status" role="status"></div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block" aria-disabled="true" aria-describedby="v7-locked">Show orders</button>
+      </form>
+    </div></main>
+  </div></div>
+</figure>
+
+</div>
+
+<h2 class="doc-section-title">With the on-screen keyboard (tablet landscape, 1194 × 834)</h2>
+<p class="doc-meta" style="max-width:1194px;display:block;margin-bottom:var(--space-4);font-size:var(--type-caption-size);">The keyboard takes the lower half (417 px; a numeric pad is drawn as an illustration, not part of the design). Focusing the field has scrolled the page so the whole field group down to "Show orders" is visible together: label, hint, field with its toggle, message and button. The heading and body have scrolled out above, as patterns.md §20 allows. Check on the real tablet and keyboard (UX a11y note 13).</p>
+
+<div class="frames">
+
+<figure class="frame" id="V-KB-T0-9">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-9</span> Wrong passcode, keyboard up</p>
+    <div class="frame-notes"><p>Three digits typed again after the wrong try; the tries-left message stays. Field, hint, message and button all visible with room to spare in the upper half.</p></div>
+  </figcaption>
+  <div class="screen screen--kb">
+    <div class="kb-view">
+      <main class="app-main start"><div class="cols cols--start">
+        <form class="pc" onsubmit="return false" aria-labelledby="k1-h">
+          <div class="pc__intro"><h1 class="start__title" id="k1-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+          <div class="pc__group">
+            <label class="pc__label" for="k1-in">Passcode</label>
+            <p class="pc__hint" id="k1-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+            <div class="pc__row">
+              <input class="pc__input is-focus" id="k1-in" name="passcode" type="password" value="482" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="k1-hint k1-msg">
+              <button type="button" class="btn btn--secondary">Show passcode</button>
+            </div>
+            <div class="pc__slot" id="k1-msg" role="alert"><p class="pc__msg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span>That passcode isn't right. 3 tries left.</span></p></div>
+            <div class="pc__status" role="status"></div>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+        </form>
+      </div></main>
+    </div>
+    <div class="kb" role="img" aria-label="On-screen numeric keyboard (illustration)">
+      <div class="kb__pad" aria-hidden="true">
+        <span class="kb__key">1</span><span class="kb__key">2</span><span class="kb__key">3</span>
+        <span class="kb__key">4</span><span class="kb__key">5</span><span class="kb__key">6</span>
+        <span class="kb__key">7</span><span class="kb__key">8</span><span class="kb__key">9</span>
+        <span class="kb__key kb__key--go">Go</span><span class="kb__key">0</span><span class="kb__key">⌫</span>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<figure class="frame" id="V-KB-T0-13">
+  <figcaption>
+    <p class="frame-label"><span class="frame-id">T0-13</span> Connection lost, keyboard up</p>
+    <div class="frame-notes"><p>Longest message (three lines at this width) with the entry kept and the keyboard up: field, message and "Show orders" still all visible.</p></div>
+  </figcaption>
+  <div class="screen screen--kb">
+    <div class="kb-view">
+      <main class="app-main start"><div class="cols cols--start">
+        <form class="pc" onsubmit="return false" aria-labelledby="k2-h">
+          <div class="pc__intro"><h1 class="start__title" id="k2-h">Barista passcode</h1><p>Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.</p></div>
+          <div class="pc__group">
+            <label class="pc__label" for="k2-in">Passcode</label>
+            <p class="pc__hint" id="k2-hint">6 to 8 digits. Ask the cafe owner or manager if you don't have it.</p>
+            <div class="pc__row">
+              <input class="pc__input is-focus" id="k2-in" name="passcode" type="password" value="482915" inputmode="numeric" pattern="[0-9]*" enterkeyhint="go" autocapitalize="off" spellcheck="false" autocomplete="current-password" aria-describedby="k2-hint k2-msg">
+              <button type="button" class="btn btn--secondary">Show passcode</button>
+            </div>
+            <div class="pc__slot" id="k2-msg" role="alert"><p class="pc__msg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle-x"/></svg><span>Couldn't check the passcode. The tablet is offline. Check its Wi-Fi, then tap Show orders to try again.</span></p></div>
+            <div class="pc__status" role="status"></div>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">Show orders</button>
+        </form>
+      </div></main>
+    </div>
+    <div class="kb" role="img" aria-label="On-screen numeric keyboard (illustration)">
+      <div class="kb__pad" aria-hidden="true">
+        <span class="kb__key">1</span><span class="kb__key">2</span><span class="kb__key">3</span>
+        <span class="kb__key">4</span><span class="kb__key">5</span><span class="kb__key">6</span>
+        <span class="kb__key">7</span><span class="kb__key">8</span><span class="kb__key">9</span>
+        <span class="kb__key kb__key--go">Go</span><span class="kb__key">0</span><span class="kb__key">⌫</span>
+      </div>
+    </div>
+  </div>
+</figure>
+
+</div>
+
+<h2 class="doc-section-title" id="reused">Reused T1 states: T0-15 and T0-16 (no new frames)</h2>
+<div class="anno" style="max-width:1194px;">
+  <p><b>T0-15, Success.</b> No part of the passcode step is kept and there is no success message. T1's loading state shows: <a href="order-list.html#T1-1">T1-1, "Loading orders…"</a>. Focus follows the existing T0 to T1 rule (patterns.md §17); title "Orders · Kirk's Cafe counter". The tap on "Show orders" is the sound-unlock gesture; <a href="order-list.html#T1-8">T1-8</a> is the fallback.</p>
+  <p><b>T0-16, Sign-in after a mid-session sign-out.</b> Handled as a reconnect: <a href="order-list.html#T1-6">T1-6</a> (refreshing after reconnect), then <a href="order-list-connection.html#T1d-5">T1d-5</a> ("Back online.") or <a href="order-list-connection.html#T1d-4">T1d-4</a> ("Back online. Customers can order again."), as in flow 2.14 step 5.</p>
+</div>
+
+</div>
+</body>
+</html>

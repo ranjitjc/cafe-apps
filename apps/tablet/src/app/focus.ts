@@ -86,8 +86,13 @@ export class FocusTracker {
 
   constructor(doc: Document | null = typeof document === 'undefined' ? null : document) {
     this.doc = doc;
-    doc?.addEventListener('focusin', this.onFocusIn);
-    doc?.addEventListener('focusout', this.onFocusOut);
+    this.attach();
+  }
+
+  /** Starts listening; safe to call again (React StrictMode runs dispose() and then mounts again). */
+  attach(): void {
+    this.doc?.addEventListener('focusin', this.onFocusIn);
+    this.doc?.addEventListener('focusout', this.onFocusOut);
   }
 
   dispose(): void {

@@ -13,6 +13,7 @@ describe('server shell', () => {
     const d = loadConfig({
       PORT: '9000',
       HOST: '0.0.0.0',
+      BARISTA_PASSCODE: '482915', // a network address needs a passcode (see the passcode tests)
       DEV_TOOLS: '1',
       VAPID_PUBLIC_KEY: 'pub',
       VAPID_PRIVATE_KEY: 'priv',
@@ -22,6 +23,7 @@ describe('server shell', () => {
     expect(d).toMatchObject({
       port: 9000,
       host: '0.0.0.0',
+      baristaPasscode: '482915',
       devTools: true,
       vapid: { publicKey: 'pub' },
     });

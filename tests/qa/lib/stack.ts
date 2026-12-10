@@ -357,6 +357,8 @@ export class Stack {
         HOST: '127.0.0.1',
         DATABASE_PATH: join(this.dbDir, 'orders.db'),
         DEV_TOOLS: '1',
+        // No barista passcode, whatever the shell has set, so the QA stack is never a passcode run.
+        BARISTA_PASSCODE: '',
         TZ: TIME_ZONE,
         CAFE_TIME_ZONE: TIME_ZONE,
         VAPID_PUBLIC_KEY: '',

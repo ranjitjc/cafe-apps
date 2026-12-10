@@ -59,7 +59,7 @@ describe('token pipeline (docs/design-system/tokens.css is the source)', () => {
   });
 });
 
-describe('design-system version (0.6.10)', () => {
+describe('design-system version (0.7.0)', () => {
   const semver = (v: string) => v.split('.').map(Number) as [number, number, number];
   const atLeast = (a: string, b: string) => {
     const [x, y] = [semver(a), semver(b)];
@@ -73,7 +73,7 @@ describe('design-system version (0.6.10)', () => {
       version: string;
     };
     expect(pkg.version).toBe(DESIGN_SYSTEM_VERSION);
-    expect(DESIGN_SYSTEM_VERSION).toBe('0.6.10');
+    expect(DESIGN_SYSTEM_VERSION).toBe('0.7.0');
     // The changelog has a row for the version built from.
     expect(readme).toContain(`| ${DESIGN_SYSTEM_VERSION} |`);
     // The docs may move ahead of the code (a later version not built yet), never the reverse.

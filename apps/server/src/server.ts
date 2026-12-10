@@ -7,7 +7,9 @@
  * - Changes go to every barista connection (the tablet sees everything) and to the customer
  *   connections watching that order (a phone sees only its own orders).
  * - Repeated requestIds get the stored reply; checkout keys make payment happen at most once.
- * - `dev` messages only when DEV_TOOLS=1.
+ * - `dev` messages only when DEV_TOOLS=1 (and, with a barista passcode, only from a signed-in tablet).
+ * - With a barista passcode (passcode.ts) the barista role needs a device token in `hello`; the
+ *   passcode is checked before `hello` with `passcode_status` and `passcode_check`.
  */
 import { createServer as createHttpServer, type IncomingMessage, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -26,20 +28,47 @@ import {
 } from '@kirks/orders';
 import { createClock, type Clock } from './clock.ts';
 import { isLocalOrigin, type ServerConfig } from './config.ts';
-import { consoleLogger, type Logger } from './logger.ts';
+import { consoleLogger, logSafe, type Logger } from './logger.ts';
 import { loadMenuSeed } from './menu-seed.ts';
+import { PasscodeGate } from './passcode.ts';
 import { PaymentStub } from './payment.ts';
 import { PushService, type WebPushLike } from './push.ts';
 import { Scheduler } from './scheduler.ts';
 import { OrderService, type Effects, type Outcome, type Role } from './service.ts';
 import { SCHEMA_VERSION, Store } from './store.ts';
 
+const META_PASSCODE_SECRET = 'barista_token_secret';
+
 /** How often the server pings sockets; a socket that misses one ping is closed. */
 export const HEARTBEAT_MS = 30_000;
 /** Close codes the apps can show as a dropped connection. */
 export const CLOSE_DEV_DROPPED = 4000;
 export const CLOSE_DEV_REFUSED = 4001;
+/** A barista `hello` without a valid device token: `auth_required` is sent, then this close. */
+export const CLOSE_AUTH_REQUIRED = 4003;
 export const MAX_MESSAGE_BYTES = 64 * 1024;
+/** Closes a socket that sent too much before its `hello` (policy violation). */
+export const CLOSE_TOO_MANY_MESSAGES = 1008;
+/** Closes a socket that never sent a `hello`. */
+export const CLOSE_NO_HELLO = 4004;
+
+/**
+ * Limits on a socket that is not in a role yet (no accepted `hello`), docs/build/order-ahead.md
+ * §9.3a. Normal use is one `hello`, or on the tablet's passcode step one `passcode_status` or
+ * `passcode_check` on a socket of its own, so these are far above anything an app does.
+ */
+export interface PreHelloLimits {
+  /** A socket with no accepted `hello` after this long is closed. */
+  helloTimeoutMs: number;
+  /** More than this many messages in `windowMs` from a socket not in a role closes it. */
+  maxMessages: number;
+  windowMs: number;
+}
+export const DEFAULT_PRE_HELLO_LIMITS: PreHelloLimits = {
+  helloTimeoutMs: 30_000,
+  maxMessages: 20,
+  windowMs: 10_000,
+};
 
 const CUSTOMER_TYPES = new Set<ClientMessage['type']>([
   'watch_order',
@@ -67,6 +96,10 @@ interface Conn {
   /** Has had its snapshot. */
   ready: boolean;
   alive: boolean;
+  /** Messages received while not in a role, in the current window. */
+  preHelloCount: number;
+  preHelloWindowStart: number;
+  helloTimer: ReturnType<typeof setTimeout> | null;
 }
 
 interface Refusal {
@@ -82,6 +115,8 @@ export interface ServerDeps {
   logger?: Logger;
   /** Replace the web-push library (normally tests mock the module instead). */
   webPush?: WebPushLike;
+  /** Replace the limits on sockets with no role yet (tests make them short). */
+  preHello?: Partial<PreHelloLimits>;
 }
 
 export interface RunningServer {
@@ -122,6 +157,20 @@ export async function startServer(
   const push = new PushService(config.vapid, store, log, deps.webPush, (endpoint) =>
     isAllowedPushEndpoint(endpoint, config.pushAllowedHostSuffixes),
   );
+
+  // The secret that signs device tokens is made once and kept, so a restart with the same
+  // passcode keeps every tablet signed in (passcode.ts). Only needed when there is a passcode.
+  let secretHex = store.getMeta(META_PASSCODE_SECRET);
+  if (config.baristaPasscode !== null && !secretHex) {
+    secretHex = PasscodeGate.newSecret().toString('hex');
+    store.setMeta(META_PASSCODE_SECRET, secretHex);
+  }
+  const gate = new PasscodeGate({
+    passcode: config.baristaPasscode,
+    secret: Buffer.from(secretHex ?? '', 'hex'),
+    now: clock.wall,
+    log,
+  });
 
   const conns = new Set<Conn>();
   let nextConnId = 1;
@@ -207,7 +256,8 @@ export async function startServer(
     menu: service.menu,
     ordering: service.ordering(),
     pushPublicKey: push.publicKey,
-    devTools: config.devTools,
+    // With a passcode, dev messages are for the signed-in tablet only, so the phone isn't offered them.
+    devTools: config.devTools && (!gate.required || conn.role === 'barista'),
     timeZone: config.orders.timeZone,
   });
 
@@ -230,6 +280,28 @@ export async function startServer(
       conn.ws.close(CLOSE_DEV_REFUSED, 'dev: reconnect refused');
       return;
     }
+    if (msg.role === 'barista' && !gate.verifyToken(msg.deviceToken)) {
+      // Not signed in (no token, or the passcode changed since it was issued). Never become a
+      // barista: the tablet shows the passcode step (T0-5) and does not retry.
+      const hadToken = msg.deviceToken !== undefined;
+      log.warn(
+        `refused a tablet connection: ${hadToken ? 'its device token is no longer valid' : 'it sent no device token'} (client ${logSafe(msg.clientId, 8)})`,
+      );
+      if (conn.ready && conn.role === 'barista') {
+        // A second hello on a live barista connection (a re-check) that fails: it is a barista no more.
+        service.baristaLeft();
+        scheduler.run();
+      }
+      conn.role = null;
+      conn.ready = false;
+      conn.watched = new Set();
+      send(conn, {
+        type: 'auth_required',
+        reason: hadToken ? 'token_rejected' : 'passcode_required',
+      });
+      conn.ws.close(CLOSE_AUTH_REQUIRED, 'barista passcode needed');
+      return;
+    }
     const wasBarista = conn.ready && conn.role === 'barista';
     conn.role = msg.role;
     conn.clientId = msg.clientId;
@@ -242,7 +314,7 @@ export async function startServer(
     send(conn, snapshot(conn));
     conn.ready = true;
     log.info(
-      `${msg.role === 'barista' ? 'tablet' : 'phone'} connected (client ${msg.clientId.slice(0, 8)}, ${conn.watched.size} watched)`,
+      `${msg.role === 'barista' ? 'tablet' : 'phone'} connected (client ${logSafe(msg.clientId, 8)}, ${conn.watched.size} watched)`,
     );
     if (msg.role === 'barista' && !wasBarista) {
       if (service.baristaJoined()) broadcastOrdering();
@@ -307,10 +379,21 @@ export async function startServer(
       return;
     }
     if (msg.type === 'hello') return handleHello(conn, msg);
+    // The passcode questions come before hello: the tablet asks them while it has no token.
+    if (msg.type === 'passcode_status')
+      return send(conn, { type: 'passcode_state', requestId: msg.requestId, ...gate.status() });
+    if (msg.type === 'passcode_check')
+      return send(conn, {
+        type: 'passcode_result',
+        requestId: msg.requestId,
+        outcome: gate.check(msg.passcode),
+      });
     const requestId = 'requestId' in msg ? msg.requestId : undefined;
     if (!conn.ready || !conn.role) return error(conn, 'bad_message', 'Send hello first', requestId);
     if (msg.type === 'dev' && !config.devTools)
       return error(conn, 'not_allowed', 'Dev tools are off (DEV_TOOLS=1 turns them on)', requestId);
+    if (msg.type === 'dev' && gate.required && conn.role !== 'barista')
+      return error(conn, 'not_allowed', 'Dev tools need a signed-in tablet', requestId);
     if (
       (CUSTOMER_TYPES.has(msg.type) && conn.role !== 'customer') ||
       (BARISTA_TYPES.has(msg.type) && conn.role !== 'barista')
@@ -360,8 +443,24 @@ export async function startServer(
     }
   };
 
+  const preHello = { ...DEFAULT_PRE_HELLO_LIMITS, ...deps.preHello };
+
   const onMessage = (conn: Conn, data: RawData, isBinary: boolean) => {
     conn.alive = true;
+    if (conn.role === null) {
+      // Not signed in as anything yet: a modest message-rate cap (§9.3a).
+      const t = Date.now();
+      if (t - conn.preHelloWindowStart >= preHello.windowMs) {
+        conn.preHelloWindowStart = t;
+        conn.preHelloCount = 0;
+      }
+      if (++conn.preHelloCount > preHello.maxMessages) {
+        if (conn.preHelloCount === preHello.maxMessages + 1)
+          log.warn(`closed socket ${conn.id}: too many messages before hello`);
+        conn.ws.close(CLOSE_TOO_MANY_MESSAGES, 'too many messages');
+        return;
+      }
+    }
     let raw: unknown;
     try {
       if (isBinary) throw new Error('binary');
@@ -446,7 +545,7 @@ export async function startServer(
     // are not browsers send no Origin and are not constrained by it.
     const origin = req.headers.origin;
     if (origin !== undefined && !originAllowed(origin)) {
-      log.warn(`refused a WebSocket from origin ${origin.slice(0, 100)}`);
+      log.warn(`refused a WebSocket from origin ${logSafe(origin, 100)}`);
       socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');
       return;
     }
@@ -466,12 +565,23 @@ export async function startServer(
       watched: new Set(),
       ready: false,
       alive: true,
+      preHelloCount: 0,
+      preHelloWindowStart: Date.now(),
+      helloTimer: null,
     };
     conns.add(conn);
+    conn.helloTimer = setTimeout(() => {
+      conn.helloTimer = null;
+      if (conn.role !== null) return;
+      log.info(`closed socket ${conn.id}: no hello`);
+      conn.ws.close(CLOSE_NO_HELLO, 'no hello');
+    }, preHello.helloTimeoutMs);
+    conn.helloTimer.unref();
     ws.on('message', (data, isBinary) => onMessage(conn, data, isBinary));
     ws.on('pong', () => (conn.alive = true));
     ws.on('error', (e) => log.warn(`socket ${conn.id}: ${e.message}`));
     ws.on('close', () => {
+      if (conn.helloTimer) clearTimeout(conn.helloTimer);
       conns.delete(conn);
       if (conn.ready && conn.role === 'barista') {
         service.baristaLeft();
@@ -512,6 +622,11 @@ export async function startServer(
     push.enabled
       ? 'push: on'
       : 'push: off (set VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY and VAPID_SUBJECT to turn it on)',
+  );
+  log.info(
+    gate.required
+      ? 'barista passcode: on (tablets enter it once; a changed passcode signs every tablet out)'
+      : `barista passcode: off (BARISTA_PASSCODE is not set; this server is reachable only from this computer, HOST=${config.host})`,
   );
   log.info(
     config.devTools

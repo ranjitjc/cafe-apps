@@ -207,8 +207,11 @@ test.describe('Offline and reconnect (app)', () => {
     await stack.dropConnections('all', 15_000);
     await phone.reload();
     await tablet.reload();
-    await tablet.getByRole('button', { name: 'Show orders' }).click();
-    // Tablet (T1-2): "Can't load orders. The tablet is offline."
+    // QA fix 2026-12-10 (barista passcode): a tablet with no stored token now asks the server first
+    // (passcode.md T0-2, T0-3), so while the server refuses connections it shows T0-3 with the same
+    // banner words and no "Show orders" button yet. Waiting to click that button waited out the
+    // refusal and the list loaded. The banner is checked before any tap.
+    // Tablet (T0-3 / T1-2): "Can't load orders. The tablet is offline."
     await expect(tablet.getByText("Can't load orders. The tablet is offline.").first()).toBeVisible();
     // Phone, order page (contract 5.5 first row, phone flow P6-0a / P6-0b): the browser is online but the server
     // does not answer, so P6-0b applies; "Can't load your order. You're offline." (P6-0a) is also acceptable.

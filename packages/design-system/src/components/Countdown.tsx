@@ -79,3 +79,26 @@ export function SecondsCountdown({ endsAt, now, totalSeconds }: SecondsCountdown
     </span>
   );
 }
+
+export interface WaitCountdownProps {
+  /** When the wait ends, on the same clock as `now` (the server's lockout time left, from the moment it was reported). */
+  endsAt: number;
+  now: number;
+  className?: string;
+}
+
+/**
+ * Seconds, wait (components.md §13, 0.7.0): "Try again in {s} s." (`passcode.locked_count`), whole
+ * seconds rounded up, once a second. A security delay, not a time limit on the person. Text only,
+ * no bar; never announced per tick (`role="timer"`, never inside an alert or status element).
+ */
+export function WaitCountdown({ endsAt, now, className = '' }: WaitCountdownProps) {
+  const s = Math.max(0, Math.ceil((endsAt - now) / 1000));
+  return (
+    <p className={`text-caption font-numeric text-text ${className}`} data-part="wait-countdown">
+      <span role="timer" aria-live="off">
+        {fill(tabletCopy['passcode.locked_count'], { s })}
+      </span>
+    </p>
+  );
+}

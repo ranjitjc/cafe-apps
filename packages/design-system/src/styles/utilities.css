@@ -287,3 +287,22 @@
     opacity: 0;
   }
 }
+
+/*
+ * Secret entry field (components.md §2, 0.7.0): grows beside its button, with a floor of 8
+ * body-size units (enough for a 6-digit passcode; the 8 counts type units, it is not a size) and
+ * `min-inline-size: 0` so it can shrink. The button drops under it before this gets narrower.
+ */
+@utility secret-field {
+  flex: 1 1 calc(var(--type-body-size) * 8);
+  min-inline-size: 0;
+}
+
+/*
+ * One column that can shrink below its content (`minmax(0, 1fr)`; plain `grid` makes an `auto`
+ * column whose minimum is the widest word or control, which at large text pushes the page
+ * sideways). The passcode step uses it up to `tablet-min`, where the 12 columns start.
+ */
+@utility grid-single-column {
+  grid-template-columns: minmax(0, 1fr);
+}

@@ -6,7 +6,7 @@
  */
 import { type ChildProcess, spawn } from 'node:child_process';
 import { mkdirSync, rmSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '../..');
 
@@ -45,7 +45,14 @@ export class TestServer {
     return `ws://127.0.0.1:${env.serverPort}/ws`;
   }
 
-  static async start(name: string): Promise<TestServer> {
+  /**
+   * `options.env` adds settings for one run (the passcode specs set BARISTA_PASSCODE); the default
+   * runs set none, and `BARISTA_PASSCODE` is cleared so a value in the shell can't leak into them.
+   */
+  static async start(
+    name: string,
+    options: { env?: Record<string, string> } = {},
+  ): Promise<TestServer> {
     const dbDir = join(env.dir, `db-${name}`);
     mkdirSync(dbDir, { recursive: true });
     const log: string[] = [];
@@ -57,11 +64,13 @@ export class TestServer {
         HOST: '127.0.0.1',
         DATABASE_PATH: join(dbDir, 'orders.db'),
         DEV_TOOLS: '1',
+        BARISTA_PASSCODE: '',
         TZ: 'America/New_York',
         CAFE_TIME_ZONE: 'America/New_York',
         VAPID_PUBLIC_KEY: '',
         VAPID_PRIVATE_KEY: '',
         VAPID_SUBJECT: '',
+        ...options.env,
       },
       stdio: ['ignore', 'pipe', 'pipe'],
     });
@@ -85,7 +94,8 @@ export class TestServer {
     throw new Error(`The server did not start:\n${log.join('')}`);
   }
 
-  async stop(): Promise<void> {
+  /** `keepData`: leave the database folder, so a new server can start on the same data. */
+  async stop(keepData = false): Promise<void> {
     if (this.child.exitCode === null) {
       const exited = new Promise((r) => this.child.once('exit', r));
       this.child.kill('SIGTERM');
@@ -93,6 +103,12 @@ export class TestServer {
       await exited;
       clearTimeout(killer);
     }
-    rmSync(this.dbDir, { recursive: true, force: true });
+    if (!keepData) rmSync(this.dbDir, { recursive: true, force: true });
+  }
+
+  /** Stop the process and start a new one on the same database with other settings. */
+  async restart(options: { env?: Record<string, string> } = {}): Promise<TestServer> {
+    await this.stop(true);
+    return TestServer.start(basename(this.dbDir).replace(/^db-/, ''), options);
   }
 }
