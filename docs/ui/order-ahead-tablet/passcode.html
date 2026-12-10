@@ -22,7 +22,10 @@
 .screen .loading-block { font-size: calc(var(--type-body-size) * var(--ts)); }
 
 /* The step */
-.pc { display: grid; align-content: start; font-size: calc(var(--type-body-size) * var(--ts)); }
+/* QA fix: grid items default to min-width:auto, so the input's intrinsic width (about 20 characters, larger at 200% text) pushed the form past its column. The form and its single track may shrink to the column. */
+.cols > .pc, .cols > * { min-inline-size: 0; }
+.pc { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-inline-size: 0; font-size: calc(var(--type-body-size) * var(--ts)); }
+.pc__row > * { min-inline-size: 0; max-inline-size: 100%; }
 .pc__banner { margin-bottom: var(--space-3); }
 .pc__intro { margin-bottom: var(--space-5); }
 .pc__intro p { margin-top: var(--space-2); }
@@ -33,7 +36,7 @@
 .pc__row .btn { flex: 0 1 auto; }
 .pc__input {
   /* Flex-basis floor: 8 body-size units (enough for a 6-digit passcode). No size token covers this; the 8 is a count of body-size units, not a pixel value. */
-  flex: 1 1 calc(var(--type-body-size) * 8 * var(--ts)); min-width: 0; min-inline-size: 0;
+  flex: 1 1 calc(var(--type-body-size) * 8 * var(--ts)); min-width: 0; min-inline-size: 0; inline-size: 0;
   min-height: var(--control-height); padding: var(--space-2) var(--space-3);
   background: var(--color-surface); color: var(--color-text);
   border: var(--border-width-control) solid var(--color-border-control); border-radius: var(--radius-md);
