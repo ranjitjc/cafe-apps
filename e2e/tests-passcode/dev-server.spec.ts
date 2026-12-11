@@ -27,7 +27,8 @@ async function startDevTablet(wsUrl: string): Promise<{ url: string; stop: () =>
   const port = await freePort();
   const child: ChildProcess = spawn(
     join(tabletDir, 'node_modules/.bin/vite'),
-    ['--host', '127.0.0.1', '--port', String(port), '--strictPort'],
+    // --bypass-lock: Vite 8 refuses a second dev server per project, e.g. next to the developer's own `pnpm dev`.
+    ['--host', '127.0.0.1', '--port', String(port), '--strictPort', '--bypass-lock'],
     { cwd: tabletDir, env: { ...process.env, VITE_SYNC_URL: wsUrl }, stdio: 'ignore' },
   );
   const url = `http://127.0.0.1:${port}`;

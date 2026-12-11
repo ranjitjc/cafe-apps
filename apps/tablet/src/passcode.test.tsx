@@ -597,6 +597,37 @@ describe('T0-13 and T0-14: the check did not reach a verdict', () => {
   });
 });
 
+describe('T0-13 and T0-14: what counts as "offline" (passcode check fails over LAN, 2026-12-10)', () => {
+  it('an unexpected throw in the check is T0-14, never blamed on the Wi-Fi, and the reason goes to the console', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const passcodeApi = {
+      status: () => Promise.resolve({ required: true, lockedForMs: 0 }),
+      check: () => {
+        throw new TypeError('x is not a function');
+      },
+    };
+    const h = renderApp({ tokens: memoryTokenStore(), passcodeApi });
+    await screen.findByRole('heading', { level: 1, name: 'Barista passcode' });
+    await enter(h, PASSCODE);
+    expect(await screen.findByText(c['passcode.failed'])).toBeVisible();
+    expect(screen.queryByText(c['passcode.offline'])).toBeNull();
+    expect(field()).toHaveValue(PASSCODE);
+    const logged = warn.mock.calls.flat().join(' ');
+    expect(logged).toContain('x is not a function');
+    expect(logged).not.toContain(PASSCODE);
+    warn.mockRestore();
+  });
+
+  it('a server error with no requestId (it could not read the message) is T0-14 at once, not an 8 s wait for "offline"', async () => {
+    const { h } = await openStep();
+    await enter(h, PASSCODE);
+    const socket = await checkSocket(h, 1);
+    act(() => socket.open());
+    act(() => socket.receive({ type: 'error', code: 'bad_message', message: 'x' }));
+    expect(await screen.findByText(c['passcode.failed'])).toBeVisible();
+  });
+});
+
 describe('T0-5 signed out (a stored token stops working)', () => {
   it('at load: the tap on "Show orders" sends the token; a rejected token shows the step with the four lines, focused, no offline banner, no retry', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });

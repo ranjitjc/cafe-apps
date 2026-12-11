@@ -15,8 +15,15 @@ import type { WebSocketLike } from '../sync/connection.ts';
 export type PasscodeApiError = 'offline' | 'failed';
 
 export class PasscodeError extends Error {
-  constructor(readonly kind: PasscodeApiError) {
-    super(kind);
+  /**
+   * `detail` says why, in words for a developer (never the passcode or a token): it goes to the
+   * browser console (Web Inspector on an iPad) so a "tablet is offline" that is not Wi-Fi can be told apart.
+   */
+  constructor(
+    readonly kind: PasscodeApiError,
+    readonly detail: string = kind,
+  ) {
+    super(detail);
   }
 }
 
@@ -26,6 +33,10 @@ export type PasscodeOutcome = Extract<ServerMessage, { type: 'passcode_result' }
 export interface PasscodeApi {
   status(): Promise<{ required: boolean; lockedForMs: number }>;
   check(passcode: string): Promise<PasscodeOutcome>;
+}
+
+function describe(e: unknown): string {
+  return e instanceof Error ? `${e.name}: ${e.message}` : String(e);
 }
 
 export function createPasscodeApi(
@@ -55,38 +66,55 @@ export function createPasscodeApi(
         }
         fn();
       };
-      const timer = setTimeout(() => finish(() => reject(new PasscodeError('offline'))), timeoutMs);
+      const fail = (kind: PasscodeApiError, detail: string) =>
+        finish(() => reject(new PasscodeError(kind, `${message.type}: ${detail}`)));
+      const timer = setTimeout(() => fail('offline', `no reply in ${timeoutMs} ms`), timeoutMs);
       try {
         socket = createSocket(url);
-      } catch {
-        finish(() => reject(new PasscodeError('offline')));
+      } catch (e) {
+        fail('offline', `could not open ${url}: ${describe(e)}`);
         return;
       }
       socket.onopen = () => {
         try {
           socket?.send(JSON.stringify(message));
-        } catch {
-          finish(() => reject(new PasscodeError('offline')));
+        } catch (e) {
+          fail('offline', `send failed: ${describe(e)}`);
         }
       };
       socket.onmessage = (ev) => {
-        let data: unknown;
+        // A throw here would leave the promise waiting for the 8 s timeout and read as "offline".
         try {
-          data = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data;
-        } catch {
-          return;
+          const raw = ev.data;
+          let data: unknown;
+          try {
+            data = typeof raw === 'string' ? JSON.parse(raw) : raw;
+          } catch {
+            return;
+          }
+          const parsed = parseServerMessage(data);
+          if (!parsed.ok) return fail('failed', 'the reply was not understood');
+          const m = parsed.message;
+          if (
+            m.type === 'error' &&
+            (m.requestId === message.requestId || m.requestId === undefined)
+          )
+            return fail('failed', `the server answered ${m.code}`);
+          if ('requestId' in m && m.requestId !== message.requestId) return;
+          const picked = pick(m);
+          if (picked !== undefined) finish(() => resolve(picked));
+        } catch (e) {
+          fail('failed', `reading the reply threw: ${describe(e)}`);
         }
-        const parsed = parseServerMessage(data);
-        if (!parsed.ok) return finish(() => reject(new PasscodeError('failed')));
-        const m = parsed.message;
-        if (m.type === 'error' && m.requestId === message.requestId)
-          return finish(() => reject(new PasscodeError('failed')));
-        if ('requestId' in m && m.requestId !== message.requestId) return;
-        const picked = pick(m);
-        if (picked !== undefined) finish(() => resolve(picked));
       };
       socket.onerror = () => {};
-      socket.onclose = () => finish(() => reject(new PasscodeError('offline')));
+      socket.onclose = (ev) => {
+        const e = ev as { code?: number; reason?: string } | undefined;
+        fail(
+          'offline',
+          `the connection closed before a reply (code ${e?.code ?? '?'} ${e?.reason ?? ''})`.trim(),
+        );
+      };
     });
   }
 

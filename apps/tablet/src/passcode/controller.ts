@@ -209,12 +209,17 @@ export class PasscodeController {
       if (this.disposed || epoch !== this.epoch) return;
       this.set({ checking: false });
       // T0-13 (no connection, or no reply) and T0-14 (the server failed): the entry is not at fault.
-      return this.say(
-        tabletCopy[
-          e instanceof PasscodeError && e.kind === 'failed' ? 'passcode.failed' : 'passcode.offline'
-        ],
-        { invalid: false },
+      // Only a lost connection or no reply is "offline"; anything else (an error the server sent,
+      // or an unexpected throw in this app) is T0-14, so a bug here is not blamed on the Wi-Fi.
+      const offline = e instanceof PasscodeError && e.kind === 'offline';
+      // For a developer (Web Inspector on an iPad): why. Never the passcode or a token.
+      console.warn(
+        `[passcode] the check did not reach a verdict (${offline ? 'offline' : 'failed'}):`,
+        e instanceof Error ? e.message : e,
       );
+      return this.say(tabletCopy[offline ? 'passcode.offline' : 'passcode.failed'], {
+        invalid: false,
+      });
     }
     if (this.disposed || epoch !== this.epoch) return;
     this.set({ checking: false });

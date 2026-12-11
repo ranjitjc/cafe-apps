@@ -163,3 +163,35 @@ Pull or switch to this branch's fix, stop `pnpm dev` and start it again (Vite ho
 **Other checks:** no `crypto.subtle`, `structuredClone`, `AbortSignal.timeout`, `.at()`, lookbehind or top-level await in the tablet. The design system CSS uses `@layer` (Safari 15.4+), `:has()` (15.4+) and `dvh` (15.4+), so an iPad older than iPadOS 15.4 would still show unstyled or broken layout; unverified, we need the iPadOS version. `requestFullscreen` is guarded (iPad Safari lacks it for elements) and wake lock is guarded. WebKit is not installed here, so iPad Safari itself was not run.
 
 **Results (Node 22.23.5):** `pnpm test` green (tablet 166), typecheck clean, lint 0 errors, build and `tokens:check` green, `pnpm test:e2e` 19 of 19.
+
+
+## Passcode check fails over LAN (2026-12-10)
+
+**Report:** iPad (iPadOS 26.2, Safari) at `http://192.168.68.56:5174`: the passcode step shows, but the correct passcode gives "Couldn't check the passcode. The tablet is offline. ..." (T0-13).
+
+**Not reproduced.** Everything below passed, so the cause is not in the code paths I could run:
+
+- Own server (`HOST=0.0.0.0`, test passcode, `ALLOWED_ORIGINS=http://192.168.68.56:<port>`) and own tablet Vite (`--host`), page opened at the LAN IP (`isSecureContext` is false, so `crypto.randomUUID` is missing). Chromium, WebKit 27 (installed with `playwright install webkit`), and WebKit with the iPad Pro 11 profile (touch, taps, typed digits, the "Show orders" button) all end on the orders list. Also with a 35 s wait on the step, and with a wrong passcode ("That passcode isn't right. 4 tries left.").
+- The same with a copy of the user's database and the user's `.env` (DEV_TOOLS=1, the real passcode, never printed): accepted, list shown.
+- The user's own running server on `:8787` (not touched, only connected to with `ws` and the allowed origin): `passcode_status` answers `passcode_state` in 5 ms and `passcode_check` with the right passcode answers `passcode_result` / `accepted` in 5 ms; the socket stays open, no close.
+- Server frames seen in the browser repro, in order: `passcode_state` (x2, StrictMode), then for the check `passcode_result {kind:'accepted'}`, then a new socket with `hello` (role barista, deviceToken) answered by `snapshot`. No `error`, no close code from the server.
+- Checked and ruled out: the fallback id (`newId()`: 32 hex, or time-and-random) passes the server schema (`requestId` is 1 to 100 chars, no format); both calls use the same URL resolver (`SYNC_URL` through `createSocket(url)`); no other `randomUUID`, `crypto.subtle`, `structuredClone` or `AbortSignal.timeout` in `apps/tablet` or `packages/*`; the token store and `localStorage` access are guarded; pre-hello caps (20 per 10 s, 30 s to hello) are far above one message per socket; the origin check is the same one the status question already passes.
+- `netstat` on the Mac showed the iPad (192.168.68.60) opening several connections to `:8787` (TIME_WAIT), so its checks do reach the server.
+
+**What I found that is wrong and changed (it hides the real reason, it is not proven to be this bug):**
+
+1. `controller.submit` showed "offline" (T0-13) for ANY exception, including a plain `TypeError` thrown inside the app. Only a lost connection or no reply is offline now; an error the server sent or an unexpected throw is T0-14 (`passcode.failed`). Copy unchanged.
+2. A throw inside the socket `onmessage` handler left the promise open until the 8 s timeout, then "offline". It now fails at once as T0-14.
+3. A server `error` without a `requestId` was ignored (8 s wait, then "offline"). It is now T0-14 at once.
+4. `PasscodeError` carries a `detail` (for example `passcode_check: the connection closed before a reply (code 1006 )`, or `no reply in 8000 ms`, or `send failed: ...`), and the controller writes it to `console.warn` as `[passcode] the check did not reach a verdict (...)`. No passcode or token is ever in it. On the iPad this shows in Web Inspector (Mac Safari, Develop menu, the iPad).
+
+**Tests (fail without the change, pass with it; 4 new):** `unit.test.ts` (close code in the detail, a throwing reply reader fails at once, request ids of every `newId()` shape pass the server schema for `passcode_check` and `passcode_status`); `passcode.test.tsx` (an unexpected throw is T0-14 and logged without the passcode; a server error with no requestId is T0-14 at once).
+
+**Results (Node 22.23.5):** `pnpm test` green (tablet 171), typecheck clean, lint 0 errors, build and `tokens:check` green, `pnpm test:e2e` 19 of 19, `pnpm test:e2e:passcode` 7 of 7. Note: while the developer's own `pnpm dev` ran, `dev-server.spec.ts` failed with "vite dev exited early" (Vite 8 allows one dev server per project) and the leaked test server broke the next three specs; the spec now starts Vite with `--bypass-lock`.
+
+**Open question for UX:** T0-13/T0-14 cannot tell "the server refused the socket (403 origin, 503)" from a lost connection; both close with no reply and read as offline. If that matters, UX could add a state ("The tablet can't reach the cafe server"), but I did not change copy.
+
+**What to ask the user (needed to find the cause):**
+1. The terminal output of the server process right after one failed try. Expected lines for a correct entry: `barista passcode accepted; a device token was issued`. `barista passcode: wrong try` means the typed digits differ from `BARISTA_PASSCODE`. `refused a WebSocket from origin ...` means the iPad's origin is not in `ALLOWED_ORIGINS`. Nothing at all means the iPad's request never arrived.
+2. Whether the message appears instantly or after about 8 seconds.
+3. After a hard reload of the iPad page (so it runs the new code), the iPad Web Inspector console line `[passcode] the check did not reach a verdict ...`.

@@ -16,6 +16,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applied } from './actions/actions.ts';
 import { AlertsController } from './alerts/alerts.ts';
 import { stabilise } from './board/stable.ts';
+import { createPasscodeApi, PasscodeError } from './passcode/api.ts';
 import { newId, resolveSyncUrl, stableClientId } from './config.ts';
 import {
   ATTACK_S,
@@ -448,5 +449,64 @@ describe('ids on plain http (insecure context, an iPad on pnpm dev:lan)', () => 
     } as unknown as Storage;
     const id = stableClientId(storage);
     expect(stableClientId(storage)).toBe(id);
+  });
+});
+
+describe('passcode api: why a check failed (the reason goes to the console, never the passcode)', () => {
+  function fakeSocket() {
+    const s = {
+      readyState: 0,
+      sent: [] as string[],
+      send(d: string) {
+        s.sent.push(d);
+      },
+      close() {},
+      onopen: null as ((e: unknown) => void) | null,
+      onclose: null as ((e: unknown) => void) | null,
+      onerror: null as ((e: unknown) => void) | null,
+      onmessage: null as ((e: { data: unknown }) => void) | null,
+    };
+    return s;
+  }
+
+  it('a close before the reply is offline and says the close code', async () => {
+    const s = fakeSocket();
+    const api = createPasscodeApi('ws://x/ws', () => s);
+    const p = api.check('482915');
+    s.onopen?.({});
+    s.onclose?.({ code: 1006, reason: '' });
+    const e = (await p.catch((x: unknown) => x)) as PasscodeError;
+    expect(e).toBeInstanceOf(PasscodeError);
+    expect(e.kind).toBe('offline');
+    expect(e.detail).toContain('1006');
+    expect(e.detail).not.toContain('482915');
+  });
+
+  it("the request id the tablet sends passes the server's schema with every fallback id", async () => {
+    const { parseClientMessage } = await import('@kirks/orders');
+    for (const id of [
+      '3f2c9a4e-0b6a-4b9e-8d1a-5c7e2a9b1d34',
+      'a'.repeat(32),
+      `${Date.now().toString(36)}-abcdefghij`,
+    ]) {
+      expect(
+        parseClientMessage({ type: 'passcode_check', requestId: id, passcode: '482915' }).ok,
+      ).toBe(true);
+      expect(parseClientMessage({ type: 'passcode_status', requestId: id }).ok).toBe(true);
+    }
+  });
+
+  it('a throw while reading the reply fails at once (T0-14), not after the timeout', async () => {
+    const s = fakeSocket();
+    const api = createPasscodeApi('ws://x/ws', () => s);
+    const p = api.check('482915');
+    s.onopen?.({});
+    s.onmessage?.({
+      get data(): unknown {
+        throw new Error('boom');
+      },
+    });
+    const e = (await p.catch((x: unknown) => x)) as PasscodeError;
+    expect(e.kind).toBe('failed');
   });
 });
