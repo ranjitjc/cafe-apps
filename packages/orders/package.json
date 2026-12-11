@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "The one orders package: types, the order state machine, wording and the sync protocol. Imported by both apps and the server.",
+  "license": "Apache-2.0",
   "type": "module",
   "sideEffects": false,
   "exports": {

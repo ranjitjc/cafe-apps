@@ -2,6 +2,7 @@
   "name": "cafe-apps",
   "private": true,
   "description": "Kirk's Cafe order-ahead: customer phone app, counter tablet app, sync server and shared packages.",
+  "license": "Apache-2.0",
   "type": "module",
   "packageManager": "pnpm@12.26.0",
   "engines": {

@@ -2,6 +2,7 @@
   "name": "cafe-apps-qa",
   "private": true,
   "description": "Playwright checks written and kept by the QA agent. See tests/qa/README.md.",
+  "license": "Apache-2.0",
   "scripts": {
     "setup": "playwright install chromium",
     "qa": "node run.mjs",

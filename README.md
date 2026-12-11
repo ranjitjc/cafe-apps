@@ -182,3 +182,9 @@ No change to the Chief of Staff is needed. It picks up new agents from their des
 ## Contributing
 
 Every change goes through a pull request. Never commit or push directly to `main`: create a branch, push it, and open a PR for review.
+
+## License
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+The sample menu, the "Kirk's Cafe" name and any logo are not licensed for use as trademarks or branding. The license grants no trademark rights (Apache-2.0 section 6).
