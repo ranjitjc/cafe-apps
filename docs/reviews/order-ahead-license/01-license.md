@@ -13,7 +13,7 @@ Not legal advice. This is a practical check by an agent, not a legal opinion.
 
 The copyright holder is "Ranjit J", taken from `docs/briefs/order-ahead.md`. The owner should confirm whether the holder should be a person or a business name. It appears only in `NOTICE`.
 
-## Dependency license audit (all installed packages, 264)
+## Dependency license audit (all installed packages, 265)
 
 | License | Count |
 | --- | --- |
