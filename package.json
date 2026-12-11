@@ -9,7 +9,9 @@
   },
   "scripts": {
     "dev": "pnpm --parallel --filter \"./apps/*\" dev",
-    "test": "pnpm -r --workspace-concurrency=1 test",
+    "test": "pnpm -r --workspace-concurrency=1 test && pnpm test:scripts",
+    "test:scripts": "tsx --test scripts/*.test.ts",
+    "dev:lan": "tsx scripts/dev-lan.ts",
     "build": "pnpm -r build",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
