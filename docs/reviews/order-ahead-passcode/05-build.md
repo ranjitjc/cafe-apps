@@ -148,3 +148,18 @@ Things I checked and ruled out: stale server (nothing old is on port 8787; PID 5
 ### What the user should do
 
 Pull or switch to this branch's fix, stop `pnpm dev` and start it again (Vite hot-reload also picks up the change; a reload of the page is enough). Nothing in `.env` needs to change. No server restart is needed for this bug.
+
+
+## iPad over LAN (2026-12-10)
+
+**Report:** the tablet opened from an iPad at `http://192.168.68.56:5174` showed a blank page.
+
+**Setup was correct.** Tablet Vite listened on `*:5174`, the server on `*:8787`, `.env` had `HOST=0.0.0.0` and `ALLOWED_ORIGINS` set, and `curl` from the Mac to both LAN addresses worked (`/health` ok).
+
+**Root cause (reproduced in Chromium against the live LAN URL):** `http://<LAN IP>` is not a secure context, so `crypto.randomUUID` is undefined (Safari gates it the same way). `stableClientId` in `apps/tablet/src/config.ts` called `crypto.randomUUID()` while the app was first rendering, so React threw `crypto.randomUUID is not a function` and the page stayed blank (empty `#root`). The same call was also used for request ids in the passcode API, connection, actions, dev channel and the two Mark unavailable dialogs. The phone already had a fallback (`newId`); the tablet did not.
+
+**Fix:** `newId()` in `apps/tablet/src/config.ts` (randomUUID, else `getRandomValues` hex, else time plus `Math.random`); all seven `crypto.randomUUID()` uses in the tablet now call it. Tests: three unit tests (`unit.test.ts`: no randomUUID, no crypto, `stableClientId`) and an App test (`App.test.tsx`: start screen shows, not a blank page, with randomUUID removed).
+
+**Other checks:** no `crypto.subtle`, `structuredClone`, `AbortSignal.timeout`, `.at()`, lookbehind or top-level await in the tablet. The design system CSS uses `@layer` (Safari 15.4+), `:has()` (15.4+) and `dvh` (15.4+), so an iPad older than iPadOS 15.4 would still show unstyled or broken layout; unverified, we need the iPadOS version. `requestFullscreen` is guarded (iPad Safari lacks it for elements) and wake lock is guarded. WebKit is not installed here, so iPad Safari itself was not run.
+
+**Results (Node 22.23.5):** `pnpm test` green (tablet 166), typecheck clean, lint 0 errors, build and `tokens:check` green, `pnpm test:e2e` 19 of 19.

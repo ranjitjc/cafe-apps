@@ -16,7 +16,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applied } from './actions/actions.ts';
 import { AlertsController } from './alerts/alerts.ts';
 import { stabilise } from './board/stable.ts';
-import { resolveSyncUrl } from './config.ts';
+import { newId, resolveSyncUrl, stableClientId } from './config.ts';
 import {
   ATTACK_S,
   BETWEEN_SOUNDS_S,
@@ -420,5 +420,33 @@ describe('US English formats (contract revision 5; the shared defaults, no app o
   it('times: 12-hour en-US, no leading zero, U+202F before AM/PM', () => {
     expect(formatTime('2026-12-05T14:30:00.000Z', { timeZone: 'UTC' })).toBe(`2:30${TIME_SPACE}PM`);
     expect(formatTime('2026-12-05T07:05:00.000Z', { timeZone: 'UTC' })).toBe(`7:05${TIME_SPACE}AM`);
+  });
+});
+
+describe('ids on plain http (insecure context, an iPad on pnpm dev:lan)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('newId works when crypto.randomUUID is missing, and ids differ', () => {
+    vi.stubGlobal('crypto', { getRandomValues: crypto.getRandomValues.bind(crypto) });
+    const a = newId();
+    expect(a).toMatch(/^[0-9a-f]{32}$/);
+    expect(newId()).not.toBe(a);
+  });
+
+  it('newId works with no crypto at all, and is long enough for a request id', () => {
+    vi.stubGlobal('crypto', undefined);
+    expect(newId().length).toBeGreaterThanOrEqual(8);
+  });
+
+  it('stableClientId does not throw without crypto.randomUUID, with or without storage', () => {
+    vi.stubGlobal('crypto', { getRandomValues: crypto.getRandomValues.bind(crypto) });
+    expect(stableClientId(undefined)).toMatch(/^tablet-/);
+    const store = new Map<string, string>();
+    const storage = {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+    } as unknown as Storage;
+    const id = stableClientId(storage);
+    expect(stableClientId(storage)).toBe(id);
   });
 });

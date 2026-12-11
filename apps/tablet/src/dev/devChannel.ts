@@ -7,6 +7,7 @@
  * Accepted by the server only with DEV_TOOLS=1 (build notes §9.7).
  */
 import { PROTOCOL_VERSION, parseServerMessage, type ClientMessage } from '@kirks/orders';
+import { newId } from '../config.ts';
 import type { WebSocketLike } from '../sync/connection.ts';
 
 export type DevAction = Extract<ClientMessage, { type: 'dev' }>['action'];
@@ -35,7 +36,7 @@ export function sendDevAction(
       resolve(outcome);
     };
     const timer = setTimeout(() => finish('unreachable'), timeoutMs);
-    const requestId = crypto.randomUUID();
+    const requestId = newId();
     try {
       socket = createSocket(url);
     } catch {

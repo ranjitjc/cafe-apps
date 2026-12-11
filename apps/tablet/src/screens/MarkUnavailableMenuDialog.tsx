@@ -8,6 +8,7 @@
 import { Banner, Button, Dialog, useToast } from '@kirks/design-system';
 import { affectedByUnavailable, fill, tabletCopy, type UnavailableTarget } from '@kirks/orders';
 import { useState } from 'react';
+import { newId } from '../config.ts';
 import { useBlockedReason, useServices, useTabletState } from '../app/services.ts';
 import { orderList } from './affected.ts';
 
@@ -26,7 +27,7 @@ export function MarkUnavailableMenuDialog({
   const offlineReason = useBlockedReason();
   const [busy, setBusy] = useState<'confirm' | 'banner' | null>(null);
   const [failed, setFailed] = useState(false);
-  const [requestId] = useState(() => crypto.randomUUID());
+  const [requestId] = useState(() => newId());
   const isItem = target.kind === 'menu_item';
   const values: Record<string, string> = isItem ? { 'menu item': name } : { option: name };
   const affected = affectedByUnavailable(Object.values(state.orders), target);

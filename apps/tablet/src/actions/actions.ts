@@ -41,6 +41,7 @@ import {
   type UnavailableTarget,
 } from '@kirks/orders';
 import type { BaristaActionName } from '@kirks/design-system';
+import { newId } from '../config.ts';
 import type { OrderEvent, Reply, SnapshotEvent, TabletConnection } from '../sync/connection.ts';
 
 /** "Try again" for an inline failure message. */
@@ -226,7 +227,7 @@ export class ActionsController {
     if (retry && retry.action === name) return retry.run();
     this.clearPage();
     this.ui.touch(order.id);
-    const requestId = crypto.randomUUID();
+    const requestId = newId();
     void this.send(order, name, requestId);
   }
 
@@ -422,7 +423,7 @@ export class ActionsController {
   }
 
   /** Make available (T5, or the T1f-4 toast shortcut): one tap, no dialog (§2.11 step 4). */
-  async makeAvailable(target: UnavailableTarget, name: string, requestId = crypto.randomUUID()) {
+  async makeAvailable(target: UnavailableTarget, name: string, requestId = newId()) {
     const key = targetKey(target);
     if (this.state.menuPending[key]) return;
     this.clearPage();

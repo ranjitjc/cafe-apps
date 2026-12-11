@@ -9,7 +9,7 @@
  *  - `failed`: connected, but the server answered with an error or something unreadable.
  */
 import { parseServerMessage, type ClientMessage, type ServerMessage } from '@kirks/orders';
-import { REQUEST_TIMEOUT_MS } from '../config.ts';
+import { REQUEST_TIMEOUT_MS, newId } from '../config.ts';
 import type { WebSocketLike } from '../sync/connection.ts';
 
 export type PasscodeApiError = 'offline' | 'failed';
@@ -92,7 +92,7 @@ export function createPasscodeApi(
 
   return {
     status: () => {
-      const requestId = crypto.randomUUID();
+      const requestId = newId();
       return ask({ type: 'passcode_status', requestId }, (m) =>
         m.type === 'passcode_state'
           ? { required: m.required, lockedForMs: m.lockedForMs }
@@ -100,7 +100,7 @@ export function createPasscodeApi(
       );
     },
     check: (passcode) => {
-      const requestId = crypto.randomUUID();
+      const requestId = newId();
       return ask({ type: 'passcode_check', requestId, passcode }, (m) =>
         m.type === 'passcode_result' ? m.outcome : undefined,
       );
