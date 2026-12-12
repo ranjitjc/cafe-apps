@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Local order server: WebSocket sync, SQLite storage, stubbed payment, scheduler and web push.",
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=../../.env src/index.ts",

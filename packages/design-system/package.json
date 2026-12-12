@@ -3,6 +3,7 @@
   "version": "0.7.0",
   "private": true,
   "description": "Kirk's Cafe design system 0.7.0 in code: generated tokens, the Tailwind theme mapping, React components and patterns.",
+  "license": "Apache-2.0",
   "type": "module",
   "sideEffects": [
     "*.css"
