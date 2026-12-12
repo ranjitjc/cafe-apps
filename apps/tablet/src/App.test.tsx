@@ -5,11 +5,16 @@
 import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
 import { min, T0 } from '@kirks/orders/test-fixtures';
 import { act, screen, waitFor, within } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { App } from './App.tsx';
+import { memoryTokenStore } from './passcode/tokens.ts';
 import {
   barista,
   customer,
+  FakeSocket,
   FakeSound,
+  memoryCueStorage,
   newOrder,
   ordering,
   renderApp,
@@ -294,5 +299,24 @@ describe('dev panel', () => {
     // ?dev survives navigation.
     await h.user.click(screen.getByRole('link', { name: 'Menu' }));
     expect(window.location.search).toBe('?dev');
+  });
+});
+
+describe('plain http on the LAN (an iPad on pnpm dev:lan)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('shows the start screen, not a blank page, when crypto.randomUUID is missing', () => {
+    vi.stubGlobal('crypto', { getRandomValues: crypto.getRandomValues.bind(crypto) });
+    render(
+      <App
+        syncUrl="ws://test.invalid/ws"
+        tokens={memoryTokenStore('test-token')}
+        cueStorage={memoryCueStorage()}
+        sound={new FakeSound()}
+        screen={{ enter: vi.fn() }}
+        createSocket={(url) => new FakeSocket(url)}
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Show orders' })).toBeInTheDocument();
   });
 });

@@ -545,7 +545,9 @@ export async function startServer(
     // are not browsers send no Origin and are not constrained by it.
     const origin = req.headers.origin;
     if (origin !== undefined && !originAllowed(origin)) {
-      log.warn(`refused a WebSocket from origin ${logSafe(origin, 100)}`);
+      log.warn(
+        `refused a WebSocket from origin ${logSafe(origin, 100)} (to allow this page, add its full address to ALLOWED_ORIGINS and restart the server)`,
+      );
       socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');
       return;
     }

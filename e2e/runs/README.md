@@ -4,6 +4,8 @@ One line per `pnpm test:e2e` run, newest first. Each folder holds `summary.md`, 
 
 | Date | Commit | Result | Passed | Failed | Flaky | Skipped | Duration | Run |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-10 21:45 | e1b5e74 (dirty) | passed | 19 | 0 | 0 | 0 | 35.0 s | [2026-12-10_2145_e1b5e74](2026-12-10_2145_e1b5e74/summary.md) |
+| 2026-12-10 21:31 | 6d25a6b (dirty) | passed | 19 | 0 | 0 | 0 | 35.1 s | [2026-12-10_2131_6d25a6b](2026-12-10_2131_6d25a6b/summary.md) |
 | 2026-12-10 15:15 | e3a8ce1 (dirty) | passed | 19 | 0 | 0 | 0 | 29.4 s | [2026-12-10_1515_e3a8ce1](2026-12-10_1515_e3a8ce1/summary.md) |
 | 2026-12-10 06:24 | 3a8980f (dirty) | passed | 19 | 0 | 0 | 0 | 30.1 s | [2026-12-10_0624_3a8980f](2026-12-10_0624_3a8980f/summary.md) |
 | 2026-12-10 05:48 | 4c06d20 (dirty) | passed | 19 | 0 | 0 | 0 | 36.5 s | [2026-12-10_0548_4c06d20](2026-12-10_0548_4c06d20/summary.md) |

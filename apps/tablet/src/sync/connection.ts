@@ -38,7 +38,7 @@ import {
   type SnapshotMessage,
 } from '@kirks/orders';
 import { timing } from '@kirks/design-system';
-import { REQUEST_TIMEOUT_MS } from '../config.ts';
+import { REQUEST_TIMEOUT_MS, newId } from '../config.ts';
 
 export type Phase = 'idle' | 'loading' | 'first_load_offline' | 'online' | 'offline' | 'refreshing';
 
@@ -571,7 +571,7 @@ export class TabletConnection {
    * Send a request and wait for its one reply. Reuse `requestId` only to retry the same action
    * ("Try again"): the server answers a repeat with the stored reply and never applies it twice.
    */
-  request(message: RequestMessage, requestId: string = crypto.randomUUID()): Promise<Reply> {
+  request(message: RequestMessage, requestId: string = newId()): Promise<Reply> {
     const ready = this.socket && this.socketOpen && this.state.phase === 'online';
     if (!ready) return Promise.resolve({ kind: 'offline' });
     return new Promise<Reply>((resolve) => {

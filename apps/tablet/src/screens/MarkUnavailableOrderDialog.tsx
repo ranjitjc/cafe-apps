@@ -15,6 +15,7 @@ import {
 import { effectLines } from './affected.ts';
 import { useMemo, useRef, useState } from 'react';
 import type { MenuOutcome } from '../actions/actions.ts';
+import { newId } from '../config.ts';
 import { useBlockedReason, useServices, useTabletState } from '../app/services.ts';
 
 export interface T3Result {
@@ -54,7 +55,7 @@ export function MarkUnavailableOrderDialog({
     choice === 'item' ? item.name : (item.options.find((o) => o.optionId === choice)?.name ?? '');
   // One requestId per choice, so "Try again" repeats the same request (never applied twice).
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const requestId = useMemo(() => crypto.randomUUID(), [choice]);
+  const requestId = useMemo(() => newId(), [choice]);
 
   const effect = target ? effectLines(order, target, Object.values(state.orders)) : null;
 
