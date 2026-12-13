@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEVEL Brew brand directions: overview and comparison</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+.dir { display: grid; gap: 12px; }
+.strip { display: flex; height: 40px; border-radius: 8px; overflow: hidden; border: 1px solid #a1a1aa; }
+.strip span { flex: 1; }
+.card-link { display: block; text-decoration: none; color: inherit; border: 1px solid #d4d4d8; border-radius: 12px; padding: 16px; background: #fff; }
+.card-link:hover { border-color: #18181b; }
+.card-link h3 a { color: #18181b; }
+.rec { border: 2px solid #18181b; }
+</style>
+</head>
+<body class="chrome">
+<div class="page">
+<main>
+<header class="hdr">
+  <h1>LEVEL Brew: three brand directions</h1>
+  <p>The cafe is moving from "Kirk's Cafe" to <strong>LEVEL Brew</strong> (LEVEL in capitals). These three boards propose a color, logo and type look for the customer phone app and the barista tablet. <strong>Nothing is applied to the apps yet.</strong> Pick one (or mix) and the Design Systems agent changes token VALUES, not role names.</p>
+  <dl>
+    <dt>Feature</dt><dd>LEVEL Brew rebrand (brand look)</dd>
+    <dt>Built from</dt><dd>The brief; design system 0.7.0 (2026-12-10) <code>docs/design-system/</code>; UI frames in <code>docs/ui/order-ahead-phone/</code> and <code>docs/ui/order-ahead-tablet/</code>; glossary <code>docs/ux/order-ahead/glossary.md</code></dd>
+    <dt>Open offline</dt><dd>Every file opens by double-click: no scripts, no network. Shared styles are in <code>brand.css</code> next to the files. Fonts are named, not embedded; pages render the fallback stack.</dd>
+    <dt>Accessibility</dt><dd>WCAG 2.2 AA. Every text and UI pair on every board has a computed ratio that passes. Status colors are always paired with an icon and a label.</dd>
+  </dl>
+</header>
+
+<section class="panel" aria-labelledby="dirs-h">
+  <h2 id="dirs-h">The three directions</h2>
+  <div class="grid-3">
+    <a class="card-link" href="direction-a-roast.html">
+      <div class="dir">
+        <h3><span class="pill-label">A</span> Roast</h3>
+        <div class="strip" aria-hidden="true"><span style="background:#F8F0E0"></span><span style="background:#281810"></span><span style="background:#784018"></span><span style="background:#E8A838"></span><span style="background:#0868A0"></span></div>
+        <p><strong>Warm and craft.</strong> Oat and espresso, a roast-brown button, crema gold, soft corners, a serif (Fraunces) with a plain sans (Public Sans). Cup-and-level-line logo and a round stamp.</p>
+        <p class="note">Open board A</p>
+      </div>
+    </a>
+    <a class="card-link rec" href="direction-b-graphite.html">
+      <div class="dir">
+        <h3><span class="pill-label">B</span> Graphite <span class="pill-label">Recommended</span></h3>
+        <div class="strip" aria-hidden="true"><span style="background:#F0F0F8"></span><span style="background:#101018"></span><span style="background:#2840D8"></span><span style="background:#C8F038"></span><span style="background:#7830C8"></span></div>
+        <p><strong>Modern and clean.</strong> Fog and Ink, a near-black button, cobalt for links and focus, a volt accent on dark surfaces, geometric type (Space Grotesk with Inter). Heavy square wordmark with a spirit-level bubble.</p>
+        <p class="note">Open board B</p>
+      </div>
+    </a>
+    <a class="card-link" href="direction-c-sunshine.html">
+      <div class="dir">
+        <h3><span class="pill-label">C</span> Sunshine</h3>
+        <div class="strip" aria-hidden="true"><span style="background:#E8F8F0"></span><span style="background:#082830"></span><span style="background:#006880"></span><span style="background:#FFC830"></span><span style="background:#F86048"></span></div>
+        <p><strong>Bright and energetic.</strong> Seafoam page, peacock teal button, sunshine and coral accents, rounded type (Fredoka with Nunito). A "step up" wordmark and a rising-sun mark.</p>
+        <p class="note">Open board C</p>
+      </div>
+    </a>
+  </div>
+  <p class="note" style="margin-top:12px">Each board has: 3 logo concepts (full color, one color, reversed, minimum size), app icon (180 px and favicon), named palette with roles, computed contrast tables, type pairing, a 390 px phone mockup, a 1194 x 834 tablet mockup, sample voice, and dos and don'ts.</p>
+</section>
+
+<section class="panel" aria-labelledby="cmp-h">
+  <h2 id="cmp-h">Comparison</h2>
+  <div class="tbl-wrap"><table class="cmp">
+    <thead><tr><th>Criterion</th><th>A. Roast</th><th>B. Graphite</th><th>C. Sunshine</th></tr></thead>
+    <tbody>
+      <tr><td>Fit with a specialty cafe</td>
+        <td>Strongest craft cues: roasted tones, serif, stamp. Risk: the "artisan brown" look is common, and the name's steady, precise idea is carried by the line motif only.</td>
+        <td>Fits the modern, precise end of specialty coffee (lab, level, measured). Cooler and less cozy; warmth has to come from photos, cups and copy.</td>
+        <td>Friendly and approachable, good for walk-up and younger customers. Reads less "serious craft" and more "neighborhood fun".</td></tr>
+      <tr><td>Legibility and accessibility risk</td>
+        <td>Low. Text 4.81 to 16.23; the only close call is Mocha on Dust at 4.81. Gold must stay decorative (1.97 on white). Serif headings are fine at 20 px and up.</td>
+        <td>Lowest. Text 4.97 to 18.93, strongest on the tablet at arm's length. Watch: primary button equals text color, so hierarchy rests on the fill, and Volt must stay on dark.</td>
+        <td>Medium. Text 4.89 to 15.48, but more saturated hues to keep apart (teal primary, green Ready, orange Being made) and yellow/coral only with dark text. Rounded display font is less crisp small and may lack tabular figures.</td></tr>
+      <tr><td>Distinctiveness</td>
+        <td>Medium. Well executed it is memorable, but sits among many warm cafe brands.</td>
+        <td>High in a street of beige cafes. The drawn bubble and level rule are ownable.</td>
+        <td>High and very recognizable (yellow + teal), the most "brandable" at a distance; the most risk of looking dated or playful-for-its-own-sake.</td></tr>
+      <tr><td>Effort to apply</td>
+        <td>Tokens (about 45 values) + 1 display font + logo, stamp and icon assets + rounder radii.</td>
+        <td>Tokens (about 45 values) + 2 fonts (or Inter only, cheaper) + logo and icon assets; sharper radii. Lowest asset effort: strokes and rectangles only.</td>
+        <td>Tokens (about 45 values) + 2 fonts + the most assets (stepped wordmark, sun mark, sticker, a second accent) + rounder radii.</td></tr>
+      <tr><td>All three also need</td>
+        <td colspan="3">A new accent role and a display-font role (Proposed additions in the report); a re-copy of <code>tokens.css</code> into the UI previews; new manifest, app icon, favicon and push-notification icon files; replacing "Kirk's Cafe" in <code>app.name</code> and <code>app.short_name</code> (UX copy); a re-run of the contrast table by script.</td></tr>
+      <tr><td>Print and signage</td>
+        <td>Excellent one-color stamp for kraft cups, bags and chalk; works in two inks (brown + gold).</td>
+        <td>Excellent: Ink plus one spot color; every letter is a straight stroke, so it screen-prints, stencils and vinyl-cuts cleanly.</td>
+        <td>Good in full color, weakest in one color (the sticker needs its fill); yellow and coral need a dark ground or a dark outline.</td></tr>
+      <tr><td>Recommendation</td>
+        <td>Runner-up. Choose it if warmth matters more than precision.</td>
+        <td><strong>Recommended.</strong> See below.</td>
+        <td>Choose it only if a playful, high-energy brand is the goal.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel" aria-labelledby="rec-h">
+  <h2 id="rec-h">Recommendation: B. Graphite, with four tweaks</h2>
+  <p><strong>Why.</strong> (1) "LEVEL" is literally a flat line: B turns that into the identity (the drawn wordmark, the vial and the bubble) instead of decorating around it. (2) It has the most contrast headroom, which matters most on the counter tablet: big, glanceable, possibly wet-handed, under bright cafe light. (3) It is the cheapest to produce and print: one ink plus one spot color, straight strokes, no font needed for the LEVEL part. (4) It stands out from the warm-brown cafes nearby and still sits easily next to real coffee, wood and ceramics in photos.</p>
+  <p><strong>Tweaks.</strong> (a) Warm the page slightly (Fog toward a neutral off-white such as #F4F2F0; its contrast pairs must be re-checked) so the app is not cold. (b) Soften corners a step (8 px buttons, 12 px cards) for a friendlier feel. (c) Keep Volt on dark surfaces and the icon only; on light surfaces use Ink. (d) Borrow A's italic "Brew" idea only if the owner wants more warmth in the wordmark.</p>
+  <p class="note">Decision needed from the owner: which direction (or mix), and whether the tweaks above are wanted. Nothing in the apps or the design system changes until then.</p>
+</section>
+
+<section class="panel" aria-labelledby="notes-h">
+  <h2 id="notes-h">Notes for reviewers</h2>
+  <ul>
+    <li>The report is in <code>docs/reviews/level-brew-brand/01-ui-brand-directions.md</code>.</li>
+    <li>Sample copy on the boards is made up for the preview; UX owns the final wording. Button and status words come from the glossary.</li>
+    <li>Contrast values were calculated by hand with the WCAG formula and truncated; a scripted re-check is recommended before any value is committed to <code>tokens.css</code>.</li>
+    <li>Wordmark "Brew" is live text in a fallback font in these previews; real artwork needs outlined type in the chosen font.</li>
+  </ul>
+</section>
+</main>
+</div>
+</body>
+</html>
