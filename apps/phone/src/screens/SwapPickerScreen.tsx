@@ -19,8 +19,8 @@ import {
   NavigationRow,
   PhonePage,
   useFormat,
-} from '@kirks/design-system';
-import { fromPrice, hasPriceOptions, phoneCopy, phoneText } from '@kirks/orders';
+} from '@levelbrew/design-system';
+import { fromPrice, hasPriceOptions, phoneCopy, phoneText } from '@levelbrew/orders';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { usePhone, useSavedOrders, useSyncState } from '../app/PhoneProvider.tsx';

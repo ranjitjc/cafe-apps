@@ -5,7 +5,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { phoneCopy } from '@kirks/orders';
+import { phoneCopy } from '@levelbrew/orders';
 import { act, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { order42, setup, user, view } from '../test/harness.tsx';

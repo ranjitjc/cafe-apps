@@ -65,15 +65,15 @@ const appEnv: Record<string, string> =
 
 const lock = args.includes('--bypass-lock') ? ['--bypass-lock'] : [];
 const jobs = [
-  { name: 'server', cmd: ['--filter', '@kirks/server', 'dev'], env: serverEnv },
+  { name: 'server', cmd: ['--filter', '@levelbrew/server', 'dev'], env: serverEnv },
   {
     name: 'phone',
-    cmd: ['--filter', '@kirks/phone', 'dev:lan', '--port', String(phonePort), ...lock],
+    cmd: ['--filter', '@levelbrew/phone', 'dev:lan', '--port', String(phonePort), ...lock],
     env: appEnv,
   },
   {
     name: 'tablet',
-    cmd: ['--filter', '@kirks/tablet', 'dev:lan', '--port', String(tabletPort), ...lock],
+    cmd: ['--filter', '@levelbrew/tablet', 'dev:lan', '--port', String(tabletPort), ...lock],
     env: appEnv,
   },
 ];

@@ -19,7 +19,7 @@ import {
   type OrdersConfig,
   type OrderView,
   type ServerMessage,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import type { ServerConfig } from '../config.ts';
 import { silentLogger } from '../logger.ts';
 import { startServer, type RunningServer, type ServerDeps } from '../server.ts';
@@ -41,7 +41,7 @@ export function clockFrom(start: number): () => number {
 }
 
 export function tempDbPath(): string {
-  return join(mkdtempSync(join(tmpdir(), 'kirks-server-')), 'orders.db');
+  return join(mkdtempSync(join(tmpdir(), 'levelbrew-server-')), 'orders.db');
 }
 
 export interface TestServerOptions {

@@ -22,14 +22,14 @@ import {
   PhonePage,
   useAnnounce,
   useFormat,
-} from '@kirks/design-system';
+} from '@levelbrew/design-system';
 import {
   cartLineProblems,
   checkoutInvalidKey,
   phoneCopy,
   phoneText,
   type PhoneCopyKey,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import type { CheckoutNotice } from '../app/checkout.ts';

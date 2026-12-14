@@ -2,9 +2,9 @@
  * T2 order detail, T3 mark unavailable from an order, T4 Finished today, T5 Menu screen and T6
  * mark unavailable from the menu: states, actions, focus, titles, accessibility.
  */
-import { setTargetAvailability } from '@kirks/orders';
-import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
-import { testMenu } from '@kirks/orders/test-fixtures';
+import { setTargetAvailability } from '@levelbrew/orders';
+import { expectNoAxeViolations } from '@levelbrew/design-system/test-utils';
+import { testMenu } from '@levelbrew/orders/test-fixtures';
 import { act, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {

@@ -32,8 +32,8 @@ import {
   PhonePage,
   useAnnounce,
   useFormat,
-} from '@kirks/design-system';
-import { minutesLeft, phoneCopy, phoneText, type OrderView } from '@kirks/orders';
+} from '@levelbrew/design-system';
+import { minutesLeft, phoneCopy, phoneText, type OrderView } from '@levelbrew/orders';
 import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { usePhone, useSavedOrders, useServerNow, useSyncState } from '../app/PhoneProvider.tsx';

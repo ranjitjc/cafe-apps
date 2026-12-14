@@ -17,8 +17,8 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { rootValues } from '@kirks/design-system/tokens';
-import { phoneCopy } from '@kirks/orders';
+import { rootValues } from '@levelbrew/design-system/tokens';
+import { phoneCopy } from '@levelbrew/orders';
 import { chromium } from '@playwright/test';
 import { decodePng, encodeIco, encodePng, hexToRgb } from './raster.ts';
 
@@ -62,7 +62,7 @@ export const MANIFEST_ICONS = [
 ];
 
 const HEAD_START =
-  '<!-- generated:head (pnpm --filter @kirks/phone icons; do not edit by hand) -->';
+  '<!-- generated:head (pnpm --filter @levelbrew/phone icons; do not edit by hand) -->';
 const HEAD_END = '<!-- /generated:head -->';
 
 const escapeHtml = (s: string) =>

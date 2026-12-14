@@ -1,11 +1,11 @@
 /**
  * P6 Order page and P6-C cancel confirmation (phone flow §4.7 to §4.12), driven by orders from the
- * real @kirks/orders state machine. Covers each status, the announcements and their priorities
+ * real @levelbrew/orders state machine. Covers each status, the announcements and their priorities
  * (§5.4), focus (§6 item 6) and the title (§5.5).
  */
-import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
-import { applyCustomer, confirmRefund, phoneCopy, phoneText } from '@kirks/orders';
-import { T0, ctxAt, min, sec, testMenu } from '@kirks/orders/test-fixtures';
+import { expectNoAxeViolations } from '@levelbrew/design-system/test-utils';
+import { applyCustomer, confirmRefund, phoneCopy, phoneText } from '@levelbrew/orders';
+import { T0, ctxAt, min, sec, testMenu } from '@levelbrew/orders/test-fixtures';
 import { act, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import {
@@ -25,7 +25,7 @@ import {
   view,
   type Harness,
 } from '../test/harness.tsx';
-import type { Order } from '@kirks/orders';
+import type { Order } from '@levelbrew/orders';
 
 const PATH = '/order/order-1';
 

@@ -4,7 +4,7 @@
  * wraps under it), lists inside a card (`inCard`), item row actions placement (`below` or
  * `trailing`).
  */
-import { fill, phoneCopy, tabletCopy, type ItemState } from '@kirks/orders';
+import { fill, phoneCopy, tabletCopy, type ItemState } from '@levelbrew/orders';
 import { createContext, useContext, type MouseEventHandler, type ReactNode } from 'react';
 import { Icon } from '../icons.tsx';
 import { Button } from './Button.tsx';

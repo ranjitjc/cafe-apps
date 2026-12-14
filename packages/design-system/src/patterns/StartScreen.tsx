@@ -6,7 +6,7 @@
  * between columns, --space-page-margin outside), the block in columns 5 to 8, centered vertically
  * in the full-height page. Not --layout-content-max-width (phone only).
  */
-import { tabletCopy } from '@kirks/orders';
+import { tabletCopy } from '@levelbrew/orders';
 import { useEffect, useRef } from 'react';
 import { Button } from '../components/Button.tsx';
 

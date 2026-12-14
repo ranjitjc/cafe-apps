@@ -4,7 +4,7 @@
  * tap anywhere selects. "Can't be chosen": input disabled AND the reason in its name or
  * description ("{option}, unavailable"; "Costs more than your original item").
  */
-import { phoneCopy, fill } from '@kirks/orders';
+import { phoneCopy, fill } from '@levelbrew/orders';
 import type { ReactNode, Ref, SelectHTMLAttributes } from 'react';
 import { useStableId } from '../hooks/useStableId.ts';
 import { Icon } from '../icons.tsx';

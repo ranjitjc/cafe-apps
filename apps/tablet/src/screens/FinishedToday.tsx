@@ -6,8 +6,8 @@
  * time, a trailing chevron), one link to a read-only T2.
  * Design: docs/ui/order-ahead-tablet/finished-today.html.
  */
-import { ButtonLink, EmptyState, OrderCard, TabletPage } from '@kirks/design-system';
-import { groupBoard, tabletCopy, type OrderView } from '@kirks/orders';
+import { ButtonLink, EmptyState, OrderCard, TabletPage } from '@levelbrew/design-system';
+import { groupBoard, tabletCopy, type OrderView } from '@levelbrew/orders';
 import { useLayoutEffect, useRef } from 'react';
 import { focusElement } from '../app/focus.ts';
 import { paths, useLinkProps } from '../app/navigation.ts';

@@ -8,9 +8,9 @@
  * total; never "Your cart is empty." with saved lines; focus on the heading and it never moves;
  * the failure message announced once, politely; the menu arriving shows P3-1 (or P3-4).
  */
-import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
-import { orderingState, phoneCopy, phoneText } from '@kirks/orders';
-import { testConfig } from '@kirks/orders/test-fixtures';
+import { expectNoAxeViolations } from '@levelbrew/design-system/test-utils';
+import { orderingState, phoneCopy, phoneText } from '@levelbrew/orders';
+import { testConfig } from '@levelbrew/orders/test-fixtures';
 import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {

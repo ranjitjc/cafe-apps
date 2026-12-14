@@ -8,7 +8,7 @@
  *  - `offline`: no connection, the connection dropped, or no reply in time;
  *  - `failed`: connected, but the server answered with an error or something unreadable.
  */
-import { parseServerMessage, type ClientMessage, type ServerMessage } from '@kirks/orders';
+import { parseServerMessage, type ClientMessage, type ServerMessage } from '@levelbrew/orders';
 import { REQUEST_TIMEOUT_MS, newId } from '../config.ts';
 import type { WebSocketLike } from '../sync/connection.ts';
 

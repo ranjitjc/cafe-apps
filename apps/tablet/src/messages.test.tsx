@@ -4,8 +4,8 @@
  * §9), and order sounds through a reload on a fake Web Audio context (patterns.md §12.1, flow
  * §2.5 rule 8), through the app against a fake server.
  */
-import { closingSweep } from '@kirks/orders';
-import { ctxAt, min, sec, T0 } from '@kirks/orders/test-fixtures';
+import { closingSweep } from '@levelbrew/orders';
+import { ctxAt, min, sec, T0 } from '@levelbrew/orders/test-fixtures';
 import { act, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { WebAudioSoundPlayer, type AudioContextLike } from './device/sound.ts';

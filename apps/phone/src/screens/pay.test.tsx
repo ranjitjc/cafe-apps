@@ -3,9 +3,9 @@
  * §5.7): Paying, Payment failed, Checking payment (drop and reopen, E2), R1 to R4, G1, the blocked
  * states, and the created order landing on P6.
  */
-import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
-import { orderingState, phoneCopy, phoneText, type ServerMessage } from '@kirks/orders';
-import { T0, testConfig } from '@kirks/orders/test-fixtures';
+import { expectNoAxeViolations } from '@levelbrew/design-system/test-utils';
+import { orderingState, phoneCopy, phoneText, type ServerMessage } from '@levelbrew/orders';
+import { T0, testConfig } from '@levelbrew/orders/test-fixtures';
 import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {

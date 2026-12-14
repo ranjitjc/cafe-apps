@@ -25,8 +25,8 @@
  *  - OC-5, OC-6, OC-21, OC-35  no tablet code by design: the server sends the tablet nothing
  *    (tests: apps/server/src/sync.test.ts)
  */
-import { BaristaActions, OrderCard, type BaristaActionName } from '@kirks/design-system';
-import { defaultConfig, type OrderItem, type OrderView } from '@kirks/orders';
+import { BaristaActions, OrderCard, type BaristaActionName } from '@levelbrew/design-system';
+import { defaultConfig, type OrderItem, type OrderView } from '@levelbrew/orders';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { useActionsState, useConnectionMode, useCues, useServices } from '../app/services.ts';
 import { InlineOrderMessage } from './Banners.tsx';

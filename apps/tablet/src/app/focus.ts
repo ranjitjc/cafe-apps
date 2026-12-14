@@ -5,7 +5,7 @@
  *  - Rule 1: an inline message never takes focus; focus stays on the tapped control while it is
  *    still on screen (React keeps the same element, so nothing to do).
  *  - Rule 2: the tapped control is gone: the order's main action (`mainAction` from
- *    @kirks/orders, read from the rendered buttons), else the "Order {n}" link (T1) or T2 `<h1>`.
+ *    @levelbrew/orders, read from the rendered buttons), else the "Order {n}" link (T1) or T2 `<h1>`.
  *  - Rule 3: the page-level message (OC-31; OC-34 in focus mode) focuses itself (Banners.tsx).
  *  - Rule 4: a message clearing never moves focus (nothing here reacts to messages clearing).
  *  - Rule 5: a card left T1 with focus in it: `focusAfterCardLeaves` (OrderList.tsx).
@@ -15,7 +15,7 @@
  * no longer in the page and focus fell to <body>) from "the barista moved focus elsewhere".
  * Late results (OC-34) move focus only while focus is still on that order (`isOn`).
  */
-import { mainAction, tabletCopy, type FocusableAction } from '@kirks/orders';
+import { mainAction, tabletCopy, type FocusableAction } from '@levelbrew/orders';
 
 export function focusElement(el: HTMLElement | null | undefined): boolean {
   if (!el) return false;

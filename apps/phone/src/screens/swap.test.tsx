@@ -2,9 +2,9 @@
  * P6-S Swap picker and P2 in swap mode (phone flow §4.8 P6-S1 to P6-S5, §4.3 P2-8 to P2-12),
  * and the swap result on P6 (P6-14).
  */
-import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
-import { phoneCopy, phoneText } from '@kirks/orders';
-import { min, sec } from '@kirks/orders/test-fixtures';
+import { expectNoAxeViolations } from '@levelbrew/design-system/test-utils';
+import { phoneCopy, phoneText } from '@levelbrew/orders';
+import { min, sec } from '@levelbrew/orders/test-fixtures';
 import { act, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {

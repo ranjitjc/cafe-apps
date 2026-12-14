@@ -3,8 +3,8 @@
  * screen heading, and the ordering banners P0-1 to P0-6 (one at a time: offline / reconnecting /
  * server unreachable, then closed, then paused; P0-3 replaces P0-2 for customers who saw it).
  */
-import { Banner, ButtonLink, fillTime, useFormat } from '@kirks/design-system';
-import { phoneCopy } from '@kirks/orders';
+import { Banner, ButtonLink, fillTime, useFormat } from '@levelbrew/design-system';
+import { phoneCopy } from '@levelbrew/orders';
 import { forwardRef, useEffect, type ReactNode } from 'react';
 import { usePhone, useSyncState, useUi } from '../app/PhoneProvider.tsx';
 import type { SyncState } from '../sync/SyncClient.ts';

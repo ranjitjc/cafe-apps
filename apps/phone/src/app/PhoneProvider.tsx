@@ -3,7 +3,7 @@
  * this phone's saved data, and the app-level announcements (connection and ordering banners,
  * phone flow §5.4.2). Screens read everything through the hooks below.
  */
-import { useAnnounce, useFormat, useNow } from '@kirks/design-system';
+import { useAnnounce, useFormat, useNow } from '@levelbrew/design-system';
 import {
   announcementDelivery,
   businessDay,
@@ -11,7 +11,7 @@ import {
   phoneText,
   zonedParts,
   type OrdersConfig,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import {
   createContext,
   useCallback,

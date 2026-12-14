@@ -3,7 +3,7 @@
  * "Increase quantity") and an <output>, grouped and labelled "Quantity". At a limit the button
  * stays focusable (aria-disabled) with its blocked reason. Announces "Quantity {quantity}".
  */
-import { fill, phoneCopy } from '@kirks/orders';
+import { fill, phoneCopy } from '@levelbrew/orders';
 import { useStableId } from '../hooks/useStableId.ts';
 import { Icon } from '../icons.tsx';
 import { useAnnounce } from './LiveRegion.tsx';

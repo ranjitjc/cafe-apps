@@ -4,7 +4,7 @@
  * server runs with DEV_TOOLS=1, and can also take this phone offline on its own side.
  * Its wording is developer-only text, not product copy.
  */
-import { Button, Card, TextInput } from '@kirks/design-system';
+import { Button, Card, TextInput } from '@levelbrew/design-system';
 import { useState } from 'react';
 import { usePhone, useSyncState } from '../app/PhoneProvider.tsx';
 import { newId } from '../lib/storage.ts';

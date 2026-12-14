@@ -2,8 +2,8 @@
  * The barista passcode on the tablet: T0-2 to T0-17 (docs/ux/order-ahead-tablet/passcode.md),
  * sign-out mid-session and the sign-in that follows (T0-16). The server is a fake socket.
  */
-import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
-import { tabletCopy } from '@kirks/orders';
+import { expectNoAxeViolations } from '@levelbrew/design-system/test-utils';
+import { tabletCopy } from '@levelbrew/orders';
 import { act, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { memoryTokenStore } from './passcode/tokens.ts';

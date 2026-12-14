@@ -1,4 +1,4 @@
-import { formatMoney, formatTime, type Iso, type Cents } from '@kirks/orders';
+import { formatMoney, formatTime, type Iso, type Cents } from '@levelbrew/orders';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { LiveRegionProvider } from './components/LiveRegion.tsx';
 import { ToastProvider, type ToastPlacement } from './components/Toast.tsx';

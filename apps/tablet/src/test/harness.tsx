@@ -1,6 +1,6 @@
 /**
  * Test harness: a fake WebSocket the tests drive as the server, message builders, order
- * builders on top of the real state machine (@kirks/orders), and a render helper for the app.
+ * builders on top of the real state machine (@levelbrew/orders), and a render helper for the app.
  */
 import {
   applyBarista,
@@ -16,8 +16,8 @@ import {
   type Order,
   type OrderView,
   type UnavailableTarget,
-} from '@kirks/orders';
-import { ctxAt, receivedOrder, T0, testMenu } from '@kirks/orders/test-fixtures';
+} from '@levelbrew/orders';
+import { ctxAt, receivedOrder, T0, testMenu } from '@levelbrew/orders/test-fixtures';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Fragment, StrictMode } from 'react';

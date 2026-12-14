@@ -1,6 +1,6 @@
 /**
  * Test harness: the real app and the real SyncClient on a fake WebSocket, with a scripted
- * server. Orders are produced by the real @kirks/orders state machine, so events and order
+ * server. Orders are produced by the real @levelbrew/orders state machine, so events and order
  * shapes are what the server sends. Time: fake timers that advance with real time, starting at
  * T0 (10:00 UTC), so the device clock and the server clock agree.
  */
@@ -21,8 +21,8 @@ import {
   type OrderView,
   type ServerMessage,
   type UnavailableTarget,
-} from '@kirks/orders';
-import { T0, ctxAt, receivedOrder, testConfig, testMenu } from '@kirks/orders/test-fixtures';
+} from '@levelbrew/orders';
+import { T0, ctxAt, receivedOrder, testConfig, testMenu } from '@levelbrew/orders/test-fixtures';
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';

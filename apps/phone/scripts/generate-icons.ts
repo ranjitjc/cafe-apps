@@ -1,7 +1,7 @@
 /**
- * `pnpm --filter @kirks/phone icons`        export the Home Screen files from docs/brand/level-brew/icon/
+ * `pnpm --filter @levelbrew/phone icons`        export the Home Screen files from docs/brand/level-brew/icon/
  *                                           (needs Chromium once: `pnpm test:e2e:install`)
- * `pnpm --filter @kirks/phone icons:check`  exit 1 if a file is out of date or no longer matches the tokens
+ * `pnpm --filter @levelbrew/phone icons:check`  exit 1 if a file is out of date or no longer matches the tokens
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -14,7 +14,7 @@ if (check) {
   if (drift.length) {
     console.error('Icon drift (files differ from the tokens, copy or SVG sources):');
     for (const d of drift) console.error(`  ${d}`);
-    console.error('Run: pnpm --filter @kirks/phone icons');
+    console.error('Run: pnpm --filter @levelbrew/phone icons');
     process.exit(1);
   }
   console.log('Phone icons, manifest and head tags match the tokens, copy and SVG sources.');

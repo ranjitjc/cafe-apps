@@ -9,7 +9,7 @@
  *    PN landing, E1): to the target the screen chooses (a message, a row) or its <h1>.
  *  - A title change is never announced and never moves focus (rule 5).
  */
-import { phoneCopy, phoneText } from '@kirks/orders';
+import { phoneCopy, phoneText } from '@levelbrew/orders';
 import {
   createContext,
   useContext,

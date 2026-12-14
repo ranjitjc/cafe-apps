@@ -16,7 +16,7 @@ import {
   type Audience,
   type OrderItem,
   type OrderView,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { useStableId } from '../hooks/useStableId.ts';
 import { Icon } from '../icons.tsx';

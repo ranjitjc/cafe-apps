@@ -7,8 +7,8 @@ import {
   toBaristaView,
   toCustomerView,
   type Order,
-} from '@kirks/orders';
-import { at, ctxAt, min, receivedOrder, sec, T0, testMenu } from '@kirks/orders/test-fixtures';
+} from '@levelbrew/orders';
+import { at, ctxAt, min, receivedOrder, sec, T0, testMenu } from '@levelbrew/orders/test-fixtures';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';

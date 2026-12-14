@@ -5,9 +5,9 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
-import { defaultConfig, formatMoney, formatTime, phoneCopy } from '@kirks/orders';
-import { T0, min, sec } from '@kirks/orders/test-fixtures';
+import { expectNoAxeViolations } from '@levelbrew/design-system/test-utils';
+import { defaultConfig, formatMoney, formatTime, phoneCopy } from '@levelbrew/orders';
+import { T0, min, sec } from '@levelbrew/orders/test-fixtures';
 import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { hexOf, iconDrift, svgColourProblems } from '../scripts/icons.ts';

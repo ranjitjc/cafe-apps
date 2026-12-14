@@ -1,7 +1,7 @@
 /**
- * @kirks/design-system: LEVEL Brew design system 0.8.0 in code.
- * See docs/build/order-ahead.md, "Package API: @kirks/design-system".
- * Stylesheet: import '@kirks/design-system/styles.css' once in each app's CSS entry.
+ * @levelbrew/design-system: LEVEL Brew design system 0.8.0 in code.
+ * See docs/build/order-ahead.md, "Package API: @levelbrew/design-system".
+ * Stylesheet: import '@levelbrew/design-system/styles.css' once in each app's CSS entry.
  */
 export { DESIGN_SYSTEM_VERSION } from './version.ts';
 export {

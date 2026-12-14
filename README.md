@@ -102,9 +102,9 @@ ALLOWED_ORIGINS=http://192.168.1.20:5173,http://192.168.1.20:5174
 Then run these three, each in its own terminal:
 
 ```sh
-pnpm --filter @kirks/server dev
-pnpm --filter @kirks/phone dev:lan
-pnpm --filter @kirks/tablet dev:lan
+pnpm --filter @levelbrew/server dev
+pnpm --filter @levelbrew/phone dev:lan
+pnpm --filter @levelbrew/tablet dev:lan
 ```
 
 `ALLOWED_ORIGINS` takes full addresses (with `http://` and the port), separated by commas, no wildcards. Leave `VITE_SYNC_URL` as it is: an address with `localhost` is switched to the address of the page that is open.
@@ -127,7 +127,7 @@ Plain HTTP on a local network sends the passcode and the tablet's sign-in token 
 
 **Barista passcode.** `BARISTA_PASSCODE` is one cafe passcode of 6 to 8 digits. With it set, the server accepts the barista role only from a tablet that has entered it: the tablet shows a passcode step on its start screen the first time, the server then gives that browser a long-lived device token (kept in its localStorage, never expiring), and phones never need it. Five wrong tries lock the whole cafe out of the passcode step for one minute (a line in the server log, never the digits); the count of wrong tries also starts again after 15 minutes with no wrong try, and a server restart clears the count and any lockout. It applies in every mode, `DEV_TOOLS=1` included. With no passcode and `HOST=127.0.0.1`, nothing changes and the passcode step never shows. **To sign every tablet out** (a lost tablet, a former employee), change `BARISTA_PASSCODE` in `.env` and restart the server; restarting with the same passcode signs nobody out, and one tablet cannot be revoked on its own. **Use HTTPS if the network isn't yours alone:** on plain HTTP (`ws://`), the passcode and the device token cross the network unencrypted, so someone on the same network who can capture traffic can read them. The passcode keeps a customer on the cafe Wi-Fi from using the tablet's role; it is not strong protection on an untrusted network. Keep `.env` out of source control and shared folders, as it holds the passcode in plain text.
 
-The server keeps orders in SQLite at `apps/server/data/orders.db` (gitignored; delete the file to start empty). Web push is off until you run `pnpm --filter @kirks/server vapid` and paste the printed lines into `.env`. `DEV_TOOLS=1` (off by default; `.env.example` ships `DEV_TOOLS=0`) is needed for the apps' `?dev` panel: with it, the panel can fail the next payment, move the server clock and drop connections; without it, `?dev` shows nothing in a built app. With a barista passcode set, only a signed-in tablet's `?dev` panel works; the phone's `?dev` panel does not. Server details, env vars and the protocol: [`docs/build/order-ahead.md`](docs/build/order-ahead.md) §4 and §9.
+The server keeps orders in SQLite at `apps/server/data/orders.db` (gitignored; delete the file to start empty). Web push is off until you run `pnpm --filter @levelbrew/server vapid` and paste the printed lines into `.env`. `DEV_TOOLS=1` (off by default; `.env.example` ships `DEV_TOOLS=0`) is needed for the apps' `?dev` panel: with it, the panel can fail the next payment, move the server clock and drop connections; without it, `?dev` shows nothing in a built app. With a barista passcode set, only a signed-in tablet's `?dev` panel works; the phone's `?dev` panel does not. Server details, env vars and the protocol: [`docs/build/order-ahead.md`](docs/build/order-ahead.md) §4 and §9.
 
 | Folder | What it is |
 | --- | --- |
@@ -149,9 +149,9 @@ From the repo root, after `nvm use` and `pnpm install`:
 | `pnpm build` | Builds every package and app |
 | `pnpm tokens:check` | Fails if the generated tokens differ from `docs/design-system/tokens.css` (`pnpm tokens` regenerates them); also runs `fonts:check` and the phone's `icons:check` (below) |
 | `pnpm fonts:check` | Fails if a font copy in `apps/*/public/fonts/` differs from `packages/design-system/src/fonts/` (`pnpm fonts` copies them; `pnpm dev` and `pnpm build` do it first) |
-| `pnpm --filter @kirks/phone icons:check` | The icon drift check: fails if the icon SVG sources, manifest, `<meta name="theme-color">`, favicon files or exported PNG pixels no longer match the role colors in `docs/design-system/tokens.css` or the copy deck. `pnpm --filter @kirks/phone icons` re-exports them from `docs/brand/level-brew/icon/` (needs Chromium once: `pnpm test:e2e:install`) |
+| `pnpm --filter @levelbrew/phone icons:check` | The icon drift check: fails if the icon SVG sources, manifest, `<meta name="theme-color">`, favicon files or exported PNG pixels no longer match the role colors in `docs/design-system/tokens.css` or the copy deck. `pnpm --filter @levelbrew/phone icons` re-exports them from `docs/brand/level-brew/icon/` (needs Chromium once: `pnpm test:e2e:install`) |
 
-To run one package, filter by name: `pnpm --filter @kirks/phone test` (also `typecheck` and `build`). The names are `@kirks/phone`, `@kirks/tablet`, `@kirks/server`, `@kirks/orders` and `@kirks/design-system`.
+To run one package, filter by name: `pnpm --filter @levelbrew/phone test` (also `typecheck` and `build`). The names are `@levelbrew/phone`, `@levelbrew/tablet`, `@levelbrew/server`, `@levelbrew/orders` and `@levelbrew/design-system`.
 
 ## Running the end-to-end tests
 

@@ -3,8 +3,8 @@
  * a simulated reload (same browser storage, new app), sounds, announcements, and the closing
  * sweep (§2.13, OC-29, OC-30).
  */
-import { CUE_STORAGE_KEY, type DomainEvent } from '@kirks/orders';
-import { min, sec, T0 } from '@kirks/orders/test-fixtures';
+import { CUE_STORAGE_KEY, type DomainEvent } from '@levelbrew/orders';
+import { min, sec, T0 } from '@levelbrew/orders/test-fixtures';
 import { act, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {

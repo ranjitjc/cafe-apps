@@ -8,7 +8,7 @@
  *  - `pending`     the action whose request is running (its button loads, the card's others wait)
  *  - `inline`      one inline order message per order (T1f-1, T1f-3, OC-15, OC-16, OC-20, OC-24,
  *                  OC-34, OC-48, T3-6), shown on its card and in T2 while open. The rules are the
- *                  shared `nextInlineMessages` (@kirks/orders, flow §2.15 "what clears them"):
+ *                  shared `nextInlineMessages` (@levelbrew/orders, flow §2.15 "what clears them"):
  *                  cleared when the next action on that order succeeds (or is a quiet duplicate),
  *                  replaced when it is refused or fails, kept while it runs; cleared by an order
  *                  change only when the message is no longer true; never by a timer. Opening T2,
@@ -39,8 +39,8 @@ import {
   type InlineMessages,
   type OrderView,
   type UnavailableTarget,
-} from '@kirks/orders';
-import type { BaristaActionName } from '@kirks/design-system';
+} from '@levelbrew/orders';
+import type { BaristaActionName } from '@levelbrew/design-system';
 import { newId } from '../config.ts';
 import type { OrderEvent, Reply, SnapshotEvent, TabletConnection } from '../sync/connection.ts';
 

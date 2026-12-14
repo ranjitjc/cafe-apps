@@ -1,5 +1,5 @@
 {
-  "name": "@kirks/design-system",
+  "name": "@levelbrew/design-system",
   "version": "0.8.0",
   "private": true,
   "description": "LEVEL Brew design system 0.8.0 in code: generated tokens, the Tailwind theme mapping, React components and patterns.",
@@ -24,7 +24,7 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@kirks/orders": "workspace:*",
+    "@levelbrew/orders": "workspace:*",
     "lucide-react": "1.88.0"
   },
   "peerDependencies": {

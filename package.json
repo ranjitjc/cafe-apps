@@ -21,10 +21,10 @@
     "test:e2e:latest": "tsx e2e/latest.ts",
     "test:e2e:passcode": "playwright test --config e2e/playwright.passcode.config.ts",
     "test:e2e:install": "pnpm exec playwright install chromium",
-    "tokens": "pnpm --filter @kirks/design-system tokens",
-    "tokens:check": "pnpm --filter @kirks/design-system tokens:check && pnpm fonts:check && pnpm --filter @kirks/phone icons:check",
-    "fonts": "pnpm --filter @kirks/design-system fonts",
-    "fonts:check": "pnpm --filter @kirks/design-system fonts:check"
+    "tokens": "pnpm --filter @levelbrew/design-system tokens",
+    "tokens:check": "pnpm --filter @levelbrew/design-system tokens:check && pnpm fonts:check && pnpm --filter @levelbrew/phone icons:check",
+    "fonts": "pnpm --filter @levelbrew/design-system fonts",
+    "fonts:check": "pnpm --filter @levelbrew/design-system fonts:check"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",

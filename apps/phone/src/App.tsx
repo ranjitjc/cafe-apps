@@ -13,7 +13,7 @@
  *   /order/:orderId/swap/:itemId         P6-S
  *   /order/:orderId/swap/:itemId/:menuItemId   P2 swap mode
  */
-import { DesignSystemProvider } from '@kirks/design-system';
+import { DesignSystemProvider } from '@levelbrew/design-system';
 import { useState, useSyncExternalStore } from 'react';
 import { BrowserRouter, MemoryRouter, Navigate, Route, Routes } from 'react-router';
 import { PhoneProvider } from './app/PhoneProvider.tsx';

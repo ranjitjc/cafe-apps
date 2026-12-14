@@ -2,8 +2,8 @@
  * T0 and T1: start, first load, empty and populated board, Later today, changes summary,
  * page titles, live region, sound off, dev panel.
  */
-import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
-import { min, T0 } from '@kirks/orders/test-fixtures';
+import { expectNoAxeViolations } from '@levelbrew/design-system/test-utils';
+import { min, T0 } from '@levelbrew/orders/test-fixtures';
 import { act, screen, waitFor, within } from '@testing-library/react';
 import { render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';

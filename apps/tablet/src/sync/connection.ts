@@ -36,8 +36,8 @@ import {
   type OrderView,
   type ResultMessage,
   type SnapshotMessage,
-} from '@kirks/orders';
-import { timing } from '@kirks/design-system';
+} from '@levelbrew/orders';
+import { timing } from '@levelbrew/design-system';
 import { REQUEST_TIMEOUT_MS, newId } from '../config.ts';
 
 export type Phase = 'idle' | 'loading' | 'first_load_offline' | 'online' | 'offline' | 'refreshing';

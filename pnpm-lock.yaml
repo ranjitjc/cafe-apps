@@ -224,10 +224,10 @@ importers:
 
   apps/phone:
     dependencies:
-      '@kirks/design-system':
+      '@levelbrew/design-system':
         specifier: workspace:*
         version: link:../../packages/design-system
-      '@kirks/orders':
+      '@levelbrew/orders':
         specifier: workspace:*
         version: link:../../packages/orders
       react:
@@ -282,7 +282,7 @@ importers:
 
   apps/server:
     dependencies:
-      '@kirks/orders':
+      '@levelbrew/orders':
         specifier: workspace:*
         version: link:../../packages/orders
       web-push:
@@ -310,10 +310,10 @@ importers:
 
   apps/tablet:
     dependencies:
-      '@kirks/design-system':
+      '@levelbrew/design-system':
         specifier: workspace:*
         version: link:../../packages/design-system
-      '@kirks/orders':
+      '@levelbrew/orders':
         specifier: workspace:*
         version: link:../../packages/orders
       react:
@@ -368,7 +368,7 @@ importers:
 
   packages/design-system:
     dependencies:
-      '@kirks/orders':
+      '@levelbrew/orders':
         specifier: workspace:*
         version: link:../orders
       lucide-react:

@@ -22,8 +22,8 @@ import {
   TabletPage,
   useStableId,
   useToast,
-} from '@kirks/design-system';
-import { fill, isMaking, tabletCopy, type OrderItem, type OrderView } from '@kirks/orders';
+} from '@levelbrew/design-system';
+import { fill, isMaking, tabletCopy, type OrderItem, type OrderView } from '@levelbrew/orders';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Navigate, useParams } from 'react-router';
 import { focusElement, focusMainAction, orderContainer } from '../app/focus.ts';

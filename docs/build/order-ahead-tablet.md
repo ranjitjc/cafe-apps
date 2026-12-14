@@ -1,7 +1,7 @@
-# Build notes: counter tablet (`apps/tablet`, `@kirks/tablet`)
+# Build notes: counter tablet (`apps/tablet`, `@levelbrew/tablet`)
 
 **Status:** Phase 5 stage B, tablet app brought in line with the US conventions and the latest design decisions: every state in the tablet inventory is built and wired to its real trigger against the order server, or listed below as a gap with its owner.
-**Built from:** tablet flow rev **2026-12-07e** (US dollars and 12-hour `en-US` clock, "Canceled", §2.5 cues and sounds, §2.15 inline order messages and focus rules 1 to 5, §4.5 page titles); order contract **revision 5**; design system **0.6.10** in code (docs at 0.6.11 or later; the tablet's rules date from 0.6.6, and 0.6.7 to 0.6.10 did not change tablet screens) (`@kirks/design-system`; patterns.md §1, §12.1, §16, §18, components.md §7 and §9, `features/order-ahead-tablet.md`); UI designs in `docs/ui/order-ahead-tablet/`; shared packages as of stage A (`docs/build/order-ahead.md` §11).
+**Built from:** tablet flow rev **2026-12-07e** (US dollars and 12-hour `en-US` clock, "Canceled", §2.5 cues and sounds, §2.15 inline order messages and focus rules 1 to 5, §4.5 page titles); order contract **revision 5**; design system **0.6.10** in code (docs at 0.6.11 or later; the tablet's rules date from 0.6.6, and 0.6.7 to 0.6.10 did not change tablet screens) (`@levelbrew/design-system`; patterns.md §1, §12.1, §16, §18, components.md §7 and §9, `features/order-ahead-tablet.md`); UI designs in `docs/ui/order-ahead-tablet/`; shared packages as of stage A (`docs/build/order-ahead.md` §11).
 **Shared notes:** `docs/build/order-ahead.md` (workspace, protocol §4, server §9, gap decisions §10).
 
 ---
@@ -14,12 +14,12 @@ Node 22 (`nvm use`; the default shell Node 20 has no `node:sqlite` for the serve
 pnpm install
 cp .env.example .env            # once; placeholders only, never commit .env
 pnpm dev                        # repo root: phone 5173, tablet 5174, server 8787
-pnpm --filter @kirks/tablet dev # the tablet alone (needs the server running)
+pnpm --filter @levelbrew/tablet dev # the tablet alone (needs the server running)
 ```
 
 Open `http://localhost:5174/`, tap **Show orders**. Add `?dev` for the dev panel (section 6).
 
-| Command (`pnpm --filter @kirks/tablet …`) | What it does |
+| Command (`pnpm --filter @levelbrew/tablet …`) | What it does |
 | --- | --- |
 | `dev` | Vite on port 5174 (this computer only). |
 | `dev:lan` | Vite on port 5174 on every network address (`--host`), for a real tablet. |
@@ -39,7 +39,7 @@ Open `http://localhost:5174/`, tap **Show orders**. Add `?dev` for the dev panel
 ### 1.1 On a real tablet over the local network
 
 1. On the computer: in `.env` set `HOST=0.0.0.0` (server on the LAN) and keep `VITE_SYNC_URL=ws://localhost:8787/ws` (the app rewrites `localhost` to the page's host), or set it to `ws://<computer's IP>:8787/ws`.
-2. `pnpm --filter @kirks/server dev` and `pnpm --filter @kirks/tablet dev:lan`. The server prints `on the local network: ws://<ip>:8787/ws`; Vite prints `Network: http://<ip>:5174/`.
+2. `pnpm --filter @levelbrew/server dev` and `pnpm --filter @levelbrew/tablet dev:lan`. The server prints `on the local network: ws://<ip>:8787/ws`; Vite prints `Network: http://<ip>:5174/`.
 3. On the tablet (same Wi-Fi), open `http://<ip>:5174/` in the browser, landscape, and tap **Show orders**. That tap unlocks sound, asks for full screen and asks to keep the screen awake.
 4. If the computer's firewall asks, allow incoming connections for Node.
 
@@ -53,7 +53,7 @@ Open `http://localhost:5174/`, tap **Show orders**. Add `?dev` for the dev panel
 | --- | --- |
 | `App.tsx` | Providers (design system with `toastPlacement="end"`, router), T0, routes. The T0 tap calls `sound.unlock()`, `screen.enter()` and `conn.start()`; a reload on any route starts on T0 and then goes to T1. |
 | `app/services.ts` | Long-lived services (connection, alerts, actions, holds, sound, screen) and hooks; `usePageTitle` (§4.5). |
-| `app/format.ts` | Deleted (phase 5 follow-up). The US money and clock defaults are in `@kirks/orders`. |
+| `app/format.ts` | Deleted (phase 5 follow-up). The US money and clock defaults are in `@levelbrew/orders`. |
 | `app/navigation.ts`, `app/focus.ts`, `app/session.ts` | Paths and links (keeps `?dev`), focus helpers, the session-only Later today state (TA8). |
 | `passcode/` | `api.ts` (the one-shot socket for `passcode_status` / `passcode_check`; `offline` vs `failed`), `controller.ts` (`PasscodeController`: the faces of T0, submit rules, lockout timers, sign-out), `tokens.ts` (device token in localStorage; a memory fallback). |
 | `screens/PasscodeScreen.tsx` | `PasscodeChecking` (T0-2, T0-3) and `PasscodeScreen` (T0-4 to T0-14, T0-17) around the design system's `PasscodeStep`. |
@@ -69,7 +69,7 @@ Open `http://localhost:5174/`, tap **Show orders**. Add `?dev` for the dev panel
 | `test/harness.tsx` | Fake server socket, message builders, orders built with the real state machine, `renderApp`, `startWith`, `reply`. `renderApp` gives the tablet a stored device token by default (so T0 is T0-1 at once, as the order tests expect); pass `tokens: memoryTokenStore()` for a tablet with none. |
 | `*.test.ts(x)` | `App` (T0, T1, dev panel), `actions`, `alerts`, `screens` (T2 to T6), `states` (card states), `unit` (connection, reminder, stability, config, money). |
 
-Copy: every visible and announced string comes from `tabletCopy` / `tabletText` / `baristaRefusalLines` in `@kirks/orders` (or from design-system components that read the same keys). The only tablet strings added in this step are the §4.5 page titles (`app.title`, `title.format`, `title.orders`, `title.order`, `title.finished`, `title.menu`), word for word from the deck, with a test in `packages/orders/src/strings.test.ts` that reads the flow file. The dev panel's own words are developer text, shown only with `?dev`.
+Copy: every visible and announced string comes from `tabletCopy` / `tabletText` / `baristaRefusalLines` in `@levelbrew/orders` (or from design-system components that read the same keys). The only tablet strings added in this step are the §4.5 page titles (`app.title`, `title.format`, `title.orders`, `title.order`, `title.finished`, `title.menu`), word for word from the deck, with a test in `packages/orders/src/strings.test.ts` that reads the flow file. The dev panel's own words are developer text, shown only with `?dev`.
 
 ---
 
@@ -198,10 +198,10 @@ Shown only with `?dev` in the URL (kept across in-app links) **and** the server'
 
 | Check | Result |
 | --- | --- |
-| `pnpm --filter @kirks/tablet typecheck` | pass |
-| `pnpm --filter @kirks/tablet lint` | pass (ESLint 0 problems, Prettier clean) |
-| `pnpm --filter @kirks/tablet test` | **118 passed** in 7 files (state-ID audit additions: OC-1 to OC-4 arrivals, OC-10, OC-16, OC-45, OC-47, T1-7, T5-1, T5-2; OC-17, OC-22, OC-25, OC-26 gained assertions) |
-| `pnpm --filter @kirks/tablet build` | pass |
+| `pnpm --filter @levelbrew/tablet typecheck` | pass |
+| `pnpm --filter @levelbrew/tablet lint` | pass (ESLint 0 problems, Prettier clean) |
+| `pnpm --filter @levelbrew/tablet test` | **118 passed** in 7 files (state-ID audit additions: OC-1 to OC-4 arrivals, OC-10, OC-16, OC-45, OC-47, T1-7, T5-1, T5-2; OC-17, OC-22, OC-25, OC-26 gained assertions) |
+| `pnpm --filter @levelbrew/tablet build` | pass |
 | `pnpm tokens:check` (root) | pass: "Tokens are in sync with docs/design-system/tokens.css." |
 
 ### 7.1 Browser runs against the real server
@@ -236,7 +236,7 @@ Production build in headless Chromium (browser time zone Europe/London, cafe zon
 | #3, #4 | US money, `formatTime`, "Canceled" | Chief of Staff | **Resolved** by stage A. |
 | DS-T2-cue | Cue tag position in T2 | Design Systems | **Resolved** (0.6.6) and built: the cue tag is first in the main column on T2, on its own line above the order status, filled from the order's current cue (nothing when none); the attention edge and fill follow the cue level. The `TODO(design-gap DS-T2-cue)` marker was still in `OrderCard.tsx` and was removed in the Checkpoint 6 fixes (QA review 1 issue 12). |
 | Q1 (time zone) | Zone from `.env` | Chief of Staff | **Resolved**: read from the snapshot's `timeZone`. |
-| New-1 | `mark_unavailable` with `fromOrder` on an order that is already canceled or picked up gets `refusal: invalid` ("unknown order") from the shared machine (it only searches open orders), while the build notes (`order-ahead.md` §4) expect `conflict`. | Chief of Staff (shared `@kirks/orders` `markUnavailable`) | Tablet reads `invalid` plus an order that is canceled or picked up as a conflict (`actions.ts`, test in `screens.test.tsx`), so T3-6 works now. If the shared machine returns `conflict`, the tablet code is simply not reached. |
+| New-1 | `mark_unavailable` with `fromOrder` on an order that is already canceled or picked up gets `refusal: invalid` ("unknown order") from the shared machine (it only searches open orders), while the build notes (`order-ahead.md` §4) expect `conflict`. | Chief of Staff (shared `@levelbrew/orders` `markUnavailable`) | Tablet reads `invalid` plus an order that is canceled or picked up as a conflict (`actions.ts`, test in `screens.test.tsx`), so T3-6 works now. If the shared machine returns `conflict`, the tablet code is simply not reached. |
 | New-2 | `app/format.ts` and `components/SubPage.tsx` are unused. | Chief of Staff | Deleted (approved, phase 5 follow-up). |
 
 ### 8.2 Mismatches with the designs
@@ -265,7 +265,7 @@ None known after the stage B comparison with the previews, including M7: frame T
 
 ## 9. Barista passcode (2026-12-10)
 
-Built from `docs/ux/order-ahead-tablet/passcode.md` (revision 2026-12-10d) and design system 0.7.0 (`PasscodeStep`, `PasscodeWaiting`, the secret-entry `TextInput`, `WaitCountdown`). The state map is in §3.1 (T0-2 to T0-17). Server rules and the protocol: `docs/build/order-ahead.md` §4 and §9.3a. All wording is `tabletCopy['passcode.*']` and `['title.passcode']` in `@kirks/orders`, checked word for word against `passcode.md` section 4.1 by `strings.test.ts`.
+Built from `docs/ux/order-ahead-tablet/passcode.md` (revision 2026-12-10d) and design system 0.7.0 (`PasscodeStep`, `PasscodeWaiting`, the secret-entry `TextInput`, `WaitCountdown`). The state map is in §3.1 (T0-2 to T0-17). Server rules and the protocol: `docs/build/order-ahead.md` §4 and §9.3a. All wording is `tabletCopy['passcode.*']` and `['title.passcode']` in `@levelbrew/orders`, checked word for word against `passcode.md` section 4.1 by `strings.test.ts`.
 
 - **Where the token lives.** `localStorage` key `kirks.tablet.deviceToken` (`passcode/tokens.ts`); never shown or logged. Clearing the browser's data signs the tablet out. A dead token is removed when the server refuses it.
 - **How the tablet asks.** Each question uses a short-lived socket of its own with no `hello` (`passcode/api.ts`), so nothing about the passcode shares the order connection. A reply that doesn't come in 8 s (`REQUEST_TIMEOUT_MS`), a refused or dropped socket, counts as offline (T0-3, T0-13); an `error` reply counts as a server failure (T0-14).
