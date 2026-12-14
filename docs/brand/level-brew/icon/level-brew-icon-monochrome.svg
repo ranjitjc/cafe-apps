@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="t d">
+  <title id="t">LEVEL Brew notification badge</title>
+  <desc id="d">A coffee cup with two wisps of steam and a level line, in one color on a transparent background.</desc>
+  <!--
+    LEVEL Brew notification badge, MONOCHROME. 96 x 96, single color on a transparent background.
+    Source for: badge-96.png (export with the transparency kept; Android uses only the alpha channel and
+    tints the shape, so the color does not matter; it is black here so it shows on a light page).
+    Bolder strokes than the app icon so it holds at 24 dp (96 px at xxxhdpi): cup and handle stroke 15,
+    steam stroke 12 (design units), scaled 0.62. Bounding box about 77 x 82 px, centered, 7 px or more
+    clear on every side. The level line is a plain inner stroke (no second color in a monochrome badge).
+  -->
+  <g transform="translate(48 48) scale(0.62) translate(-91 -79.75)" fill="none" stroke="#000000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 62H112V104A34 34 0 0 1 78 138H70A34 34 0 0 1 36 104Z"/>
+    <path d="M112 76H126A20 20 0 0 1 126 116H112"/>
+    <path d="M50 88H98"/>
+    <path d="M62 40c-6-6 6-12 0-20M86 40c-6-6 6-12 0-20" stroke-width="12"/>
+  </g>
+</svg>

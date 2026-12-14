@@ -99,3 +99,14 @@ Not verified (no browser here; QA please re-run `boards.spec.ts` and `contrast.s
 - Nothing sideways at 320 px on all four pages (the 109 px is consistent with the phone frame plus 37 px padding, and the 17 px with the grid minimum, so these are the expected causes).
 - The Ready badge icon at 3:1 or better (it is now the badge text colour on the badge fill, the same pair as the label).
 - Screenshots in `docs/qa/level-brew-brand/shots/` are of the old version.
+
+## Direction A: final values (2026-12-14)
+
+The owner chose Direction A "Roast" as drawn. Full report: `docs/reviews/level-brew-brand/05-ui-direction-a-final.md`.
+
+- **Values:** `docs/brand/level-brew/direction-a-final-values.md` and `.json`: 29 palette entries (suggested names), every color role A changes (including the roles the board did not draw: countdown, flag, swapped, refunded, destructive-active, scrim), radius 6 / 12 / 20, type roles and scale (unchanged sizes), shadow tint, `theme_color` and `background_color` (#F8F0E0), and about 125 contrast pairs. **0 failing pairs.**
+- **Issue 6 (link on the selected row, 4.35) fixed by color, not by rule:** `--color-text-link` is now #086090 (4.93 on the selected row; lowest anywhere 4.80). Links stay underlined (link vs body text is 2.51:1). `--color-focus` follows to #086090 (one blue instead of two).
+- **Fonts:** both SIL OFL 1.1. Public Sans has tabular figures (confirmed). Fraunces tabular figures are **not confirmed** (the source feature file has no `tnum`); fallback F1 proposed: set the order number and clock in Public Sans. Delivery: self-hosted `woff2`, no runtime third-party request.
+- **App icon:** `docs/brand/level-brew/icon/`: master 1024 SVG, maskable, monochrome badge, favicon, and a preview page with the PNG export list.
+- **Board mockups:** the wordmark and app bars are removed from the phone and tablet mockups in `direction-a-roast.html` (owner: wordmark only on the icon and Home Screen); the voice section no longer carries a tagline.
+- **Still open:** Fraunces `tnum` check; outlining "Brew" in the logo files (Fraunces SemiBold Italic 600); QA to re-run the contrast pairs by script (hand-computed here, no shell).

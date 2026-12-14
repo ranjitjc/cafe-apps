@@ -142,6 +142,7 @@
     <dt>Built from</dt><dd>The brief; <code>docs/design-system/README.md</code> and <code>tokens.css</code> (roles); <code>docs/ux/order-ahead/glossary.md</code> (button and status words); <code>docs/ui/order-ahead-phone/</code> and <code>order-ahead-tablet/</code> (where color and type show up). No UX doc exists for the rebrand.</dd>
     <dt>Design system</dt><dd>0.7.0 (2026-12-10); <code>tokens.css</code> 0.3.1. Role names unchanged: this board only proposes new VALUES.</dd>
     <dt>Assumptions</dt><dd>Sample copy (voice section, order names, "7:45 AM") is made up for the preview and is not UX-approved. Fonts are named but not embedded (offline); the pages render the fallback stack. Ratios were calculated by hand with the WCAG formula (see Contrast).</dd>
+    <dt>Update 2026-12-14</dt><dd><strong>Direction A was chosen.</strong> Final values (with two small changes to the link and focus blue, see the file) are in <a href="direction-a-final-values.md">direction-a-final-values.md</a>; app icon files are in <a href="icon/index.html">icon/</a>. The mockups below no longer draw a wordmark or an app bar: the wordmark appears in the apps only on the app icon and the Home Screen. The palette and role table on this page are the board as drawn, so two values here (link and focus, #0868A0) differ from the final values (#086090).</dd>
     <dt>Proposed additions</dt><dd><code>--color-accent</code> (Crema gold, decorative only) and <code>--font-family-display</code> (heading font). Shape values for the existing <code>--radius-*</code> roles are rounder than today.</dd>
   </dl>
 </header>
@@ -346,8 +347,7 @@
   <div class="stage">
     <figure>
       <div class="frame"><div class="device device-phone" style="width:390px">
-        <header class="app-bar">
-          <svg class="wm" viewBox="0 0 304 104" role="img" aria-label="LEVEL Brew"><use href="#a2"/></svg>
+        <header class="app-bar" style="justify-content:flex-end">
           <button class="icon-btn" type="button" aria-label="Cart, 2 items"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bag"/></svg><span class="count">2</span></button>
         </header>
         <div class="main">
@@ -375,7 +375,6 @@
     </figure>
     <figure>
       <div class="frame"><div class="device device-phone" style="width:390px">
-        <header class="app-bar"><svg class="wm" viewBox="0 0 304 104" role="img" aria-label="LEVEL Brew"><use href="#a2"/></svg></header>
         <div class="main">
           <h4 class="t-display">Order 42</h4>
           <div class="banner banner-success" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell-ring"/></svg><div class="banner-body stack"><span class="badge st-ready"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell-ring"/></svg>Ready</span><p><b>Your order is ready.</b> Pick it up at the counter.</p><p class="t-caption muted">Marked ready at 7:41 AM</p></div></div>
@@ -397,7 +396,7 @@
   <h3 style="margin-top:24px">Barista counter tablet, 1194 x 834 landscape</h3>
   <div class="scroll-x" tabindex="0" role="region" aria-label="Tablet mockup, scrolls sideways on small screens">
     <div class="frame frame-tablet" style="width:1194px;height:834px"><div class="device device-tablet" style="width:1194px;height:834px;overflow:hidden">
-      <header class="t-bar"><svg class="wm" viewBox="0 0 304 104" role="img" aria-label="LEVEL Brew"><use href="#a2"/></svg><span class="t-clock">7:42 AM</span></header>
+      <header class="t-bar" style="justify-content:flex-end"><span class="t-clock">7:42 AM</span></header>
       <div class="t-main">
         <div class="banner" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><div class="banner-body"><p><b>Back online.</b></p></div></div>
         <div class="t-cols">
@@ -452,7 +451,7 @@
 <!-- ================= VOICE ================= -->
 <section class="panel" aria-labelledby="voice-h">
   <h2 id="voice-h">7. Voice and tone (sample copy, US English; UX owns final wording)</h2>
-  <p><strong>Warm, plain and unhurried.</strong> Short sentences, first person plural ("we"), no exclamation marks, no jargon. Tagline idea: "Brewed steady."</p>
+  <p><strong>Warm, plain and unhurried.</strong> Short sentences, first person plural ("we"), no exclamation marks, no jargon. No tagline (owner decision, 2026-12-14).</p>
   <div class="voice">
     <blockquote><b>Ready push, title</b>Order 42 is ready</blockquote>
     <blockquote><b>Ready push, body</b>Come on by. We've set it on the counter for you.</blockquote>

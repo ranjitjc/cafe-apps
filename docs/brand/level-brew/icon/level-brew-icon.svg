@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="t d">
+  <title id="t">LEVEL Brew app icon</title>
+  <desc id="d">A cream coffee cup with two wisps of steam and a gold level line, on Espresso brown.</desc>
+  <!--
+    LEVEL Brew app icon, MASTER (purpose "any"). Direction A "Roast". 1024 x 1024.
+    Full-bleed square, no transparency, no rounded corners (the phone applies its own mask).
+    Source for: apple-touch-icon.png (180), icon-192.png, icon-512.png.
+    Colors (resolved from tokens; update by hand if the palette changes):
+      background  #281810  --palette-espresso-900  (--color-surface-inverse)
+      cup, steam  #F8F0E0  --palette-cream-100     (--color-text-inverse)
+      level line  #E8A838  --palette-crema-500     (--color-brand-accent)
+    Art is drawn on a 180-unit grid and scaled 6.4x about the canvas center.
+    Farthest point of any stroke from the center: about 379 px = 37% of the canvas,
+    inside the maskable safe circle (radius 40% = 409.6 px).
+    No text, so no font dependency.
+  -->
+  <rect width="1024" height="1024" fill="#281810"/>
+  <g transform="translate(512 512) scale(6.4) translate(-91 -92.5)" fill="none" stroke="#F8F0E0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 80H116V112A26 26 0 0 1 90 138H70A26 26 0 0 1 44 112Z"/>
+    <path d="M116 92H124A14 14 0 0 1 124 120H116"/>
+    <path d="M70 66c-6-6 6-12 0-20M90 66c-6-6 6-12 0-20" stroke-width="7"/>
+    <path d="M54 98H106" stroke="#E8A838"/>
+  </g>
+</svg>
