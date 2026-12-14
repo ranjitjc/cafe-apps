@@ -25,3 +25,9 @@ Files changed: docs/ux/order-ahead-phone/flow.md, docs/ux/order-ahead-tablet/flo
 1. README line 237 and NOTICE: extend the trademark sentence to "LEVEL Brew"? Default: yes, owner confirms.
 2. Rename `@kirks/*` package names? Default: no, not in this change.
 3. Keep "LEVEL Brew" exactly as written on the Home Screen (no all-caps)? Default: yes.
+
+## Package scope (2026-12-14)
+
+Code packages were renamed from the old kirks scope to `@levelbrew/*`. Package scope renamed to @levelbrew/*; stored-data keys keep the kirks.* prefix on purpose so devices stay signed in and keep their data. Open question 2 above is therefore answered: yes, renamed.
+
+UX docs updated: `docs/ux/order-ahead-phone/flow.md` (section 10 `resolveOptions` import, and a "since renamed" note on the 2026-12-12 history row), `docs/ux/order-ahead/rename-to-level-brew.md` (filter command, section 3 and 4 package mentions, open question 3, explanatory line). The briefs and ideas docs had no package mentions. The order contract was not touched, so no revision bump.

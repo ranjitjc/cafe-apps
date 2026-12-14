@@ -46,7 +46,7 @@ Real keys from `packages/orders/src/strings.ts` (read-only for UX):
 | same | 257 | `app.title` (phone) | "Kirk's Cafe" | "LEVEL Brew" |
 | same | 416 | `app.title` (tablet) | "Kirk's Cafe counter" | "LEVEL Brew counter" |
 | apps/phone/public/manifest.webmanifest | 3, 4 | `name`, `short_name` | "Kirk's Cafe" | "LEVEL Brew" (or regenerate via the icons script) |
-| apps/phone/index.html | 7, 9 | `<title>`, `apple-mobile-web-app-title` (generated block) | "Kirk's Cafe" | "LEVEL Brew" (run `pnpm --filter @kirks/phone icons`, then `icons:check`) |
+| apps/phone/index.html | 7, 9 | `<title>`, `apple-mobile-web-app-title` (generated block) | "Kirk's Cafe" | "LEVEL Brew" (run `pnpm --filter @levelbrew/phone icons`, then `icons:check`) |
 | apps/tablet/index.html | 6 | `<title>` | "Kirk's Cafe counter" | "LEVEL Brew counter" |
 | apps/phone/public/sw.js | 1 | comment | Kirk's Cafe phone | LEVEL Brew phone (comment only) |
 
@@ -64,8 +64,8 @@ Tests that will fail until updated (they pin the old name; `strings.test.ts` als
 | `docs/reviews/**`, `docs/qa/**` run records, `e2e/runs/**` | History. Not rewritten. |
 | Change-log rows in the phone and tablet flows dated before 2026-12-12 (for example 2026-12-05c, 2026-12-05d, 2026-12-07a rows that quote "Kirk's Cafe", "Kirk's Ca…" or "Kirk's Cafe orders") | They record what the text said at the time. A history note in each flow says so. |
 | Phone flow 2026-12-05c/05d rows: `app.title` "Kirk's Cafe" quotes | Same reason. |
-| `@kirks/orders`, `@kirks/phone`, `@kirks/tablet`, `@kirks/server`, `@kirks/design-system` (phone flow section 10, build docs) | Code identifiers. Build decides if and when to rename packages. |
-| Stored-data keys such as `kirks.tablet.cues.v1`, `kirks.tablet.clientId` | Renaming would lose data in existing browsers. |
+| Package names `@levelbrew/orders`, `@levelbrew/phone`, `@levelbrew/tablet`, `@levelbrew/server`, `@levelbrew/design-system` (phone flow section 10, build docs) | Code identifiers, not copy. Package scope renamed to @levelbrew/*; stored-data keys keep the kirks.* prefix on purpose so devices stay signed in and keep their data. |
+| Stored-data keys such as `kirks.tablet.cues.v1`, `kirks.tablet.clientId` | Package scope renamed to @levelbrew/*; stored-data keys keep the kirks.* prefix on purpose so devices stay signed in and keep their data. |
 | Glossary avoid-list entries "Kirk's", "Kirk's Cafe" | They name what not to write. |
 | Contract locked wording | Never named the cafe. |
 | `{cafe site}` placeholder in `order.saved_here` | Means the site address, not the name. |
@@ -73,7 +73,7 @@ Tests that will fail until updated (they pin the old name; `strings.test.ts` als
 
 ## 4. Files outside UX that still say "Kirk" (read-only audit; counts are matches)
 
-Many matches are `@kirks/...` package names, which are code identifiers (see section 3). Files whose count is only package names need no copy change.
+Many matches were package names (now `@levelbrew/...`), which are code identifiers (see section 3). Files whose count is only package names need no copy change.
 
 **UI (frames in `docs/ui/`):**
 docs/ui/order-ahead-phone/index.html (1), p2-item-options.html (1), p3-basket.html (1), p6-order-page.html (2), p6c-cancel-confirmation.html (1), tokens.css (1); docs/ui/order-ahead-tablet/passcode.html (7), preview.css (1), tokens.css (1). The visible frame copy (headers, titles) needs the new name; CSS matches are likely comments or package paths.
@@ -83,7 +83,7 @@ docs/design-system/patterns.md (3, including §19.1 app name), README.md (5), to
 
 **Build (code, manifest, tests, README, NOTICE, package names):**
 - Copy and metadata to change: packages/orders/src/strings.ts, apps/phone/public/manifest.webmanifest, apps/phone/index.html, apps/tablet/index.html, apps/phone/public/sw.js, README.md (lines 64 and 237), NOTICE (line 1), packages/orders/src/money.ts (comment).
-- Tests and QA specs asserting the name: packages/orders/src/strings.test.ts, apps/phone/src/App.test.tsx, screens/*.test.tsx, apps/tablet/src/*.test.tsx, tests/qa/order-ahead-phone/*.spec.ts, tests/qa/order-ahead-tablet/*.spec.ts, e2e/tests-passcode/passcode.spec.ts, e2e/global-setup.ts (check each match: most are `@kirks/` imports).
+- Tests and QA specs asserting the name: packages/orders/src/strings.test.ts, apps/phone/src/App.test.tsx, screens/*.test.tsx, apps/tablet/src/*.test.tsx, tests/qa/order-ahead-phone/*.spec.ts, tests/qa/order-ahead-tablet/*.spec.ts, e2e/tests-passcode/passcode.spec.ts, e2e/global-setup.ts (check each match: most are `@levelbrew/` imports).
 - Package names and storage keys (identifiers; Build's call): every `package.json` (root, apps/*, packages/*), pnpm-lock.yaml, `scripts/lan.ts`, `scripts/dev-lan.ts`, `.env.example`, `apps/server/tsup.config.ts`, `apps/phone/src/lib/storage.ts`, `packages/orders/src/cues.ts`, `apps/tablet/src/config.ts`.
 - Build docs: docs/build/order-ahead.md (47), order-ahead-phone.md (13), order-ahead-tablet.md (18), docs/plan/order-ahead-work-plan.md (2). These are mostly package names; the product-name mentions should be updated by the Build owner.
 
@@ -96,5 +96,5 @@ docs/design-system/patterns.md (3, including §19.1 app name), README.md (5), to
 
 1. **Should "LEVEL Brew" be in a visually different form on the Home Screen, for example all capitals?** Why: manifest names are plain text; we only set the characters. Recommended: keep "LEVEL Brew" exactly as written.
 2. **README line 237 and NOTICE say the "Kirk's Cafe" name is not licensed as a trademark.** Should the same sentence cover "LEVEL Brew"? Why: legal wording is not UX. Recommended: yes, same sentence with the new name; owner confirms.
-3. **Are package names (`@kirks/*`) renamed?** Why: affects imports everywhere and the UX docs that mention them. Recommended: no, not in this change.
+3. **Are the code package names renamed?** Why: affects imports everywhere and the UX docs that mention them. Answered later: yes, renamed to `@levelbrew/*` (see section 3).
 4. **Should the tablet title stay "LEVEL Brew counter"?** Recommended: yes; it is already the wording in the flow.
