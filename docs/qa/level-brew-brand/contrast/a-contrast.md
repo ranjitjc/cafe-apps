@@ -219,7 +219,7 @@ Rows the script could not resolve to two or more colours: none
 | warning-strong | #985000 | warning-subtle | #F8E8B8 | warning icon/edge | 4.946 | 3 | ok |
 | accent | #E8A838 | surface-inverse | #281810 | accent on dark (logo, icon) | 8.214 | 3 | ok |
 
-## 3. Computed text colour vs effective background (503 text elements, 55 unique combinations; 0 below need)
+## 3. Computed text colour vs effective background (508 text elements, 56 unique combinations; 0 below need)
 
 Large text (>= 24 px, or >= 18.66 px and bold) needs 3, other text 4.5. Disabled controls, svg text (logos) and the grayscale duplicate are skipped.
 
@@ -239,6 +239,7 @@ Large text (>= 24 px, or >= 18.66 px and bold) needs 3, other text 4.5. Disabled
 | board chrome | #685848 | #FFF8F0 | 16 / 700 | 6.477 | 4.5 | 1 | "Aa" (ul.sw-list > li.sw > span.chip) | ok |
 | mockup/sample | #685848 | #FFF8F0 | 14 / 400 | 6.477 | 4.5 | 6 | "Double shot, steamed milk." (article.card.item > div > p.t-caption.muted) | ok |
 | board chrome | #804000 | #F8E8B8 | 16 / 700 | 6.497 | 4.5 | 1 | "Warning" (ul.sw-list > li.sw > span.chip) | ok |
+| board chrome | #1D4ED8 | #FFFFFF | 15 / 400 | 6.702 | 4.5 | 2 | "direction-a-final-values.md" (dl > dd > a) | ok |
 | mockup/sample | #FFFFFF | #685848 | 16 / 700 | 6.822 | 4.5 | 1 | "Picked up" (div.sw-group > div.device.device-phone.states > span.badge.st-picked-up) | ok |
 | board chrome | #FFFFFF | #685848 | 16 / 700 | 6.822 | 4.5 | 1 | "Picked up" (ul.sw-list > li.sw > span.chip) | ok |
 | mockup/sample | #FFFFFF | #305890 | 16 / 700 | 7.181 | 4.5 | 3 | "Received" (div.sw-group > div.device.device-phone.states > span.badge.st-received) | ok |
@@ -254,7 +255,7 @@ Large text (>= 24 px, or >= 18.66 px and bold) needs 3, other text 4.5. Disabled
 | mockup/sample | #FFFFFF | #784018 | 16 / 700 | 8.251 | 4.5 | 8 | "Default" (div.sw-group > div.device.device-phone.states > button.btn.btn-primary) | ok |
 | board chrome | #88C8E8 | #281810 | 16 / 700 | 9.341 | 4.5 | 1 | "Focus" (ul.sw-list > li.sw > span.chip) | ok |
 | board chrome | #3F3F46 | #F4F4F5 | 13 / 700 | 9.501 | 4.5 | 4 | "Ready push, title" (div.voice > blockquote > b) | ok |
-| board chrome | #3F3F46 | #FFFFFF | 15 / 700 | 10.444 | 4.5 | 68 | "Feature" (header.hdr > dl > dt) | ok |
+| board chrome | #3F3F46 | #FFFFFF | 15 / 700 | 10.444 | 4.5 | 69 | "Feature" (header.hdr > dl > dt) | ok |
 | board chrome | #FFFFFF | #603010 | 16 / 700 | 10.894 | 4.5 | 1 | "Aa" (ul.sw-list > li.sw > span.chip) | ok |
 | mockup/sample | #FFFFFF | #603010 | 16 / 700 | 10.894 | 4.5 | 1 | "Hover" (div.sw-group > div.device.device-phone.states > button.btn.btn-primary.is-hover) | ok |
 | board chrome | #281810 | #E0D8C8 | 16 / 700 | 12.070 | 4.5 | 1 | "Aa" (ul.sw-list > li.sw > span.chip) | ok |
@@ -279,15 +280,17 @@ Large text (>= 24 px, or >= 18.66 px and bold) needs 3, other text 4.5. Disabled
 | mockup/sample | #281810 | #FFF8F0 | 28 / 700 | 16.231 | 3 | 6 | "Order 42" (article.card.o-card > div.top > span.t-display) | ok |
 | board chrome | #281810 | #FFFFFF | 13 / 700 | 17.096 | 4.5 | 3 | "One color" (div.lv-row > div.lv.one > span.lv-name) | ok |
 | board chrome | #18181B | #FFFFFF | 28 / 700 | 17.717 | 3 | 9 | "Direction A: Roast" (main > header.hdr > h1) | ok |
-| board chrome | #18181B | #FFFFFF | 16 / 400 | 17.717 | 4.5 | 257 | "Warm and craft. Earthy roasted tones, so" (main > header.hdr > p) | ok |
+| board chrome | #18181B | #FFFFFF | 16 / 400 | 17.717 | 4.5 | 259 | "Warm and craft. Earthy roasted tones, so" (main > header.hdr > p) | ok |
 
-## 4. Focus ring as drawn when tabbing (19 stops; 0 fail)
+## 4. Focus ring as drawn when tabbing (21 stops; 0 fail)
 
 Ring colour vs the background of the element's parent (the ring sits outside the control). Needs 3 and a width of at least 2 px.
 
 | element | ring | width / offset | parent bg | exact | result |
 | --- | --- | --- | --- | ---: | --- |
 | a "LEVEL Brew brand directi" | #1D4ED8 | 3 / 2 | #F4F4F5 | 6.097 | ok |
+| a "direction-a-final-values" | #1D4ED8 | 3 / 2 | #FFFFFF | 6.702 | ok |
+| a "icon/" | #1D4ED8 | 3 / 2 | #FFFFFF | 6.702 | ok |
 | button.btn.btn-primary "Default" | #0868A0 | 3 / 2 | #F8F0E0 | 5.298 | ok |
 | button.btn.btn-primary.is-hover "Hover" | #0868A0 | 3 / 2 | #F8F0E0 | 5.298 | ok |
 | button.btn.btn-primary.is-active "Pressed" | #0868A0 | 3 / 2 | #F8F0E0 | 5.298 | ok |

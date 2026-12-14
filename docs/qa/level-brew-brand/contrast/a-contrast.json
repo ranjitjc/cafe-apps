@@ -2030,6 +2030,29 @@
    "bgHex": "#F8E8B8"
   },
   {
+   "text": "direction-a-final-values.md",
+   "fg": [
+    29,
+    78,
+    216,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 15,
+   "weight": 400,
+   "inDevice": false,
+   "path": "dl > dd > a",
+   "ratio": 6.701618401398807,
+   "need": 4.5,
+   "n": 2,
+   "fgHex": "#1D4ED8",
+   "bgHex": "#FFFFFF"
+  },
+  {
    "text": "Picked up",
    "fg": [
     255,
@@ -2393,7 +2416,7 @@
    "path": "header.hdr > dl > dt",
    "ratio": 10.443633928552316,
    "need": 4.5,
-   "n": 68,
+   "n": 69,
    "fgHex": "#3F3F46",
    "bgHex": "#FFFFFF"
   },
@@ -2968,7 +2991,7 @@
    "path": "main > header.hdr > p",
    "ratio": 17.71676507806213,
    "need": 4.5,
-   "n": 257,
+   "n": 259,
    "fgHex": "#18181B",
    "bgHex": "#FFFFFF"
   }
@@ -2981,6 +3004,24 @@
    "offset": 2,
    "bgHex": "#F4F4F5",
    "ratio": 6.097007071072913,
+   "ok": true
+  },
+  {
+   "el": "a \"direction-a-final-values\"",
+   "ring": "#1D4ED8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFFFFF",
+   "ratio": 6.701618401398807,
+   "ok": true
+  },
+  {
+   "el": "a \"icon/\"",
+   "ring": "#1D4ED8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFFFFF",
+   "ratio": 6.701618401398807,
    "ok": true
   },
   {
