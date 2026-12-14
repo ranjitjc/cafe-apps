@@ -1,11 +1,11 @@
-# Brief: Kirk's Cafe order-ahead
+# Brief: LEVEL Brew order-ahead
 
 Approved by Ranjit J on 2026-12-03 (all defaults in the work plan accepted).
 Work plan: https://claude.ai/artifact/96SiwVCoNbvFNjwMD6s887
 
 ## Goal
 
-Customers order ahead on their phone and pick up at Kirk's Cafe. Baristas see and work the orders on a counter tablet. The two apps are designed and built in parallel and must always agree about every order.
+Customers order ahead on their phone and pick up at LEVEL Brew. Baristas see and work the orders on a counter tablet. The two apps are designed and built in parallel and must always agree about every order.
 
 ## Decisions (answers to the upfront questions)
 
