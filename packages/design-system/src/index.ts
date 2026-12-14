@@ -40,6 +40,7 @@ export * from './components/LiveRegion.tsx';
 export * from './components/Countdown.tsx';
 export * from './components/LoadingIndicator.tsx';
 export * from './components/TimeText.tsx';
+export * from './components/Numeral.tsx';
 
 export * from './patterns/EmptyState.tsx';
 export * from './patterns/PageLayout.tsx';

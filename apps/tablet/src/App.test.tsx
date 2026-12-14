@@ -190,6 +190,12 @@ describe('T1 order list', () => {
     const summary = screen.getByRole('button', { name: '2 orders to check' });
     await h.user.click(summary);
     expect(screen.getByRole('heading', { level: 1, name: 'Order 5, Kofi' })).toHaveFocus();
+    // 0.8.0 numerals rule: the number is in its own span, base family, tabular figures.
+    const num = screen
+      .getByRole('heading', { level: 1, name: 'Order 5, Kofi' })
+      .querySelector('[data-part="numeral"]');
+    expect(num).toHaveTextContent('5');
+    expect(num).toHaveClass('font-base', 'font-numeric');
     expect(document.title).toBe('Order 5, Kofi · LEVEL Brew counter');
   });
 

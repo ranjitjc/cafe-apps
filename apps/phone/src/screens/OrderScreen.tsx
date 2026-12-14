@@ -27,6 +27,7 @@ import {
   ButtonLink,
   Dialog,
   fillTime,
+  fillWithNumerals,
   LoadingBlock,
   OrderCard,
   PhonePage,
@@ -254,7 +255,9 @@ export function OrderScreen() {
 
   if (!order) {
     const numberHeading = n ? (
-      <ScreenHeading ref={heading}>{phoneText('detail.order_number', { n })}</ScreenHeading>
+      <ScreenHeading ref={heading}>
+        {fillWithNumerals(phoneCopy['detail.order_number'], { n }, ['n'])}
+      </ScreenHeading>
     ) : null;
     let body;
     if (!s.loaded && s.firstLoadError === 'offline')

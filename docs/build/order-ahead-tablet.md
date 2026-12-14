@@ -278,3 +278,7 @@ Built from `docs/ux/order-ahead-tablet/passcode.md` (revision 2026-12-10d) and d
 - **Tests.** `passcode.test.tsx` (36), design system `PasscodeStep.test.tsx`, server `passcode.test.ts`, and `pnpm test:e2e:passcode` (5, a real server with a passcode: first visit, wrong try, lockout and reload, revoke by restart, phone untouched, a token-less script refused).
 - **For QA on a device.** VoiceOver on iPadOS Safari (double reading of the alert plus the field's description; the pre-approved fallback in components.md §2 is not built because nothing was observed), TalkBack, NVDA; the on-screen keyboard with the field, message and "Show orders" visible together; whether the browser's save-password prompt appears and how intrusive it is; fullscreen and sound after a correct passcode.
 
+
+## QA fixes 2026-12-14
+
+- T2 heading "Order {n}, {first name}": the number is a `Numeral` span (`font-base font-numeric`) inside the Fraunces `h1` (0.8.0 numerals rule); accessible name unchanged. Test: `App.test.tsx`.

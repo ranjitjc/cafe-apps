@@ -201,7 +201,29 @@ describe('Option chooser (components.md §3)', () => {
     expect(row.className).toContain('w-full');
     expect(screen.getByText('Oat milk').className).toContain('min-w-0');
     expect(screen.getByText('Oat milk').className).toContain('wrap-anywhere');
-    expect(row.querySelector('[id$="-secondary"]')!.className).toContain('shrink-0');
+    expect(row.querySelector('[id$="-secondary"]')!.className).toContain('flex-none');
+  });
+
+  it('row is a wrapping flex row: the price drops under the label instead of overflowing (QA 2026-12-14, 320 px at 200% text)', () => {
+    render(<Milk />);
+    const row = screen.getByText('Oat milk').closest('[data-part="option-row"]')!;
+    expect(row.className).toContain('flex-wrap');
+    expect(row.className).toContain('max-w-full');
+    expect(row.className).toContain('min-w-0');
+    expect(row.className).not.toMatch(/nowrap/);
+    const text = screen.getByText('Oat milk').parentElement!;
+    // grows and shrinks with a floor (6 body-size units), so the price wraps before the label squeezes
+    expect(text.className).toContain('option-text');
+    expect(row.querySelector('[id$="-secondary"]')!.className).toContain('ms-auto');
+  });
+
+  it('a blocked option: name in --color-text, reason muted, only the control and price use disabled colors', () => {
+    render(<Milk />);
+    const row = screen.getByText('Soy milk').closest('[data-part="option-row"]')!;
+    expect(row.className).toContain('bg-surface-disabled');
+    expect(row.className).toMatch(/(^|\s)text-text(\s|$)/);
+    expect(row.className).not.toContain('text-text-disabled');
+    expect(row.querySelector('[id$="-secondary"]')!.className).toContain('text-text-disabled');
   });
 
   it('has no axe violations', async () => {

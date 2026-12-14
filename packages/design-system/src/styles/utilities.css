@@ -186,6 +186,16 @@
 }
 
 /*
+ * Option row text (components.md §3 "Option row layout and large text"): grows and shrinks with a
+ * floor of six body-size units, so the price wraps under it (QA 2026-12-14: 320 px, 200% text)
+ * before the label is squeezed. Built from --type-body-size, no raw value.
+ */
+@utility option-text {
+  flex: 1 1 calc(var(--type-body-size) * 6);
+  min-width: 0;
+}
+
+/*
  * Button box (components.md §1 "Label wrapping: between words only", 0.6.10): at least the control
  * height (grows with the label's lines), never narrower than the target minimum or the longest
  * word, never wider than its container. `min-content` is only the longest word because the label

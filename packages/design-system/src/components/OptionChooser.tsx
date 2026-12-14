@@ -43,11 +43,11 @@ interface GroupProps {
 }
 
 const rowBase =
-  'group relative scroll-margin-ring flex min-h-control-height w-full items-center gap-3 rounded-md border-control px-4 focus-ring-within transition-colors-fast';
+  'group relative scroll-margin-ring flex min-h-control-height w-full max-w-full min-w-0 flex-wrap items-center gap-x-3 rounded-md border-control px-4 focus-ring-within transition-colors-fast';
 
 function rowClasses(disabled: boolean) {
   return disabled
-    ? `${rowBase} bg-surface-disabled border-border-control text-text-disabled`
+    ? `${rowBase} bg-surface-disabled border-border-control text-text`
     : `${rowBase} bg-surface border-border-control text-text has-checked:border-selected-border has-checked:bg-selected-bg cursor-pointer`;
 }
 
@@ -180,7 +180,7 @@ function OptionRow({
         className="sr-only top-0 start-4"
       />
       {indicator}
-      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2 py-2">
+      <span className="flex option-text flex-wrap items-center gap-2 py-2">
         <span id={`${inputId}-label`} className="min-w-0 text-body wrap-anywhere">
           {option.label}
         </span>
@@ -194,7 +194,7 @@ function OptionRow({
       {option.secondary ? (
         <span
           id={secondaryId}
-          className={`shrink-0 text-body font-numeric ${disabled ? 'text-text-disabled' : 'text-text-muted'}`}
+          className={`flex-none ms-auto py-2 text-body font-numeric ${disabled ? 'text-text-disabled' : 'text-text-muted'}`}
         >
           {option.secondary}
         </span>

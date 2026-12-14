@@ -18,6 +18,7 @@ import {
   BlockedReason,
   Button,
   ButtonLink,
+  fillWithNumerals,
   LoadingBlock,
   TabletPage,
   useStableId,
@@ -187,10 +188,11 @@ function Detail({ order }: { order: OrderView }) {
           {tabletCopy['nav.close']}
         </ButtonLink>
       }
-      heading={fill(tabletCopy['detail.heading'], {
-        n: order.orderNumber,
-        'first name': order.customerFirstName,
-      })}
+      heading={fillWithNumerals(
+        tabletCopy['detail.heading'],
+        { n: order.orderNumber, 'first name': order.customerFirstName },
+        ['n'],
+      )}
       headingId={HEADING_ID}
       headingRef={headingRef}
       headingFocusable
