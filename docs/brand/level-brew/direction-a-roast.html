@@ -23,11 +23,11 @@
   --color-text-disabled: #887058;      /* Cocoa (exempt: disabled) */
   --color-text-on-fill: #FFFFFF;
   --color-text-inverse: #F8F0E0;       /* Oat */
-  --color-text-link: #0868A0;          /* Steam blue */
+  --color-text-link: #086090;          /* Steam blue (matches shipped 0.8.0) */
   /* Borders and focus */
   --color-border-subtle: #E8D8C0;      /* Biscuit (decorative only) */
   --color-border-control: #887058;     /* Cocoa */
-  --color-focus: #0868A0;              /* Steam blue */
+  --color-focus: #086090;              /* Steam blue (matches shipped 0.8.0) */
   --color-focus-inverse: #88C8E8;      /* Steam light */
   /* Primary action */
   --color-action-primary: #784018;         /* Roast */
@@ -142,7 +142,7 @@
     <dt>Built from</dt><dd>The brief; <code>docs/design-system/README.md</code> and <code>tokens.css</code> (roles); <code>docs/ux/order-ahead/glossary.md</code> (button and status words); <code>docs/ui/order-ahead-phone/</code> and <code>order-ahead-tablet/</code> (where color and type show up). No UX doc exists for the rebrand.</dd>
     <dt>Design system</dt><dd>0.7.0 (2026-12-10); <code>tokens.css</code> 0.3.1. Role names unchanged: this board only proposes new VALUES.</dd>
     <dt>Assumptions</dt><dd>Sample copy (voice section, order names, "7:45 AM") is made up for the preview and is not UX-approved. Fonts are named but not embedded (offline); the pages render the fallback stack. Ratios were calculated by hand with the WCAG formula (see Contrast).</dd>
-    <dt>Update 2026-12-14</dt><dd><strong>Direction A was chosen.</strong> Final values (with two small changes to the link and focus blue, see the file) are in <a href="direction-a-final-values.md">direction-a-final-values.md</a>; app icon files are in <a href="icon/index.html">icon/</a>. The mockups below no longer draw a wordmark or an app bar: the wordmark appears in the apps only on the app icon and the Home Screen. The palette and role table on this page are the board as drawn, so two values here (link and focus, #0868A0) differ from the final values (#086090).</dd>
+    <dt>Update 2026-12-14</dt><dd><strong>Direction A was chosen.</strong> Final values (with two small changes to the link and focus blue, see the file) are in <a href="direction-a-final-values.md">direction-a-final-values.md</a>; app icon files are in <a href="icon/index.html">icon/</a>. The mockups below no longer draw a wordmark or an app bar: the wordmark appears in the apps only on the app icon and the Home Screen. The palette and role table on this page are the board as drawn. Link and focus are now #086090 (was #0868A0, 4.35 on the selected row), which matches the shipped 0.8.0 value; the rest of the board is unchanged.</dd>
     <dt>Proposed additions</dt><dd><code>--color-accent</code> (Crema gold, decorative only) and <code>--font-family-display</code> (heading font). Shape values for the existing <code>--radius-*</code> roles are rounder than today.</dd>
   </dl>
 </header>
@@ -218,7 +218,7 @@
     <li class="sw"><span class="chip" style="background:#603010;color:#fff">Aa</span><span class="meta"><b>Dark roast</b><span>#603010</span><span>--color-action-primary-hover</span></span></li>
     <li class="sw"><span class="chip" style="background:#482008;color:#fff">Aa</span><span class="meta"><b>Char</b><span>#482008</span><span>--color-action-primary-active</span></span></li>
     <li class="sw"><span class="chip" style="background:#F0D8B8;color:#281810">Aa</span><span class="meta"><b>Toffee tint</b><span>#F0D8B8</span><span>--color-action-primary-subtle; --color-selected-bg</span></span></li>
-    <li class="sw"><span class="chip" style="background:#FFF8F0;color:#0868A0">Link</span><span class="meta"><b>Steam blue</b><span>#0868A0</span><span>--color-focus; --color-text-link</span></span></li>
+    <li class="sw"><span class="chip" style="background:#FFF8F0;color:#086090">Link</span><span class="meta"><b>Steam blue</b><span>#086090</span><span>--color-focus; --color-text-link</span></span></li>
     <li class="sw"><span class="chip" style="background:#281810;color:#88C8E8">Focus</span><span class="meta"><b>Steam light</b><span>#88C8E8</span><span>--color-focus-inverse</span></span></li>
     <li class="sw"><span class="chip" style="background:#B00030;color:#fff">Aa</span><span class="meta"><b>Cherry</b><span>#B00030</span><span>--color-action-destructive; error; Canceled status</span></span></li>
     <li class="sw"><span class="chip" style="background:#E8A838;color:#281810">Aa</span><span class="meta"><b>Crema gold (Proposed)</b><span>#E8A838</span><span>--color-accent (new role). Decorative only; text on it is Espresso</span></span></li>
@@ -287,15 +287,15 @@
       <tr><td>White on Roast #784018 / hover #603010 / pressed #482008</td><td>Primary button label</td><td class="num">8.25 / 10.89 / 14.13</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
       <tr><td>White on Cherry #B00030 / hover #880028</td><td>Destructive button label</td><td class="num">7.26 / 10.10</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
       <tr><td>Roast on Steamed milk / Toffee tint</td><td>Secondary button label, links in action color</td><td class="num">7.83 / 5.97</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
-      <tr><td>Steam blue #0868A0 on Steamed milk / Oat</td><td>Inline links</td><td class="num">5.70 / 5.29</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Steam blue #086090 on Steamed milk / Oat</td><td>Inline links</td><td class="num">6.45 / 6.00</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
       <tr><td>Oat #F8F0E0 on Espresso #281810</td><td>Toast, tablet top bar, reversed logo</td><td class="num">15.09</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
       <tr><td>Espresso on Crema gold #E8A838</td><td>Text on an accent chip</td><td class="num">8.21</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
       <tr><td>Slate #305890 / Moss #307028 on their tints</td><td>Info text on #E0E8F0 / success text on #E8F0E0</td><td class="num">5.80 / 5.17</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
       <tr><td>Warning text #804000 on #F8E8B8 / Cherry on #F8E0D8</td><td>Warning text / error text</td><td class="num">6.49 / 5.76</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
       <tr><th colspan="5">UI parts (borders, rings, edges, fills)</th></tr>
       <tr><td>Cocoa #887058 vs Steamed milk / Oat / Parchment</td><td>Input, stepper and option edges</td><td class="num">4.42 / 4.11 / 3.82</td><td class="num">3</td><td class="pass">Pass</td></tr>
-      <tr><td>Steam blue ring vs Oat / Steamed milk / Parchment</td><td>Focus ring</td><td class="num">5.29 / 5.70 / 4.92</td><td class="num">3</td><td class="pass">Pass</td></tr>
-      <tr><td>Steam blue ring vs Toffee tint / warning tint</td><td>Focus ring on a selected row / attention card</td><td class="num">4.35 / 4.92</td><td class="num">3</td><td class="pass">Pass</td></tr>
+      <tr><td>Steam blue ring vs Oat / Steamed milk / Parchment</td><td>Focus ring</td><td class="num">6.00 / 6.45 / 5.58</td><td class="num">3</td><td class="pass">Pass</td></tr>
+      <tr><td>Steam blue ring vs Toffee tint / warning tint</td><td>Focus ring on a selected row / attention card</td><td class="num">4.93 / 5.58</td><td class="num">3</td><td class="pass">Pass</td></tr>
       <tr><td>Steam light #88C8E8 ring vs Espresso</td><td>Focus ring on dark surfaces</td><td class="num">9.34</td><td class="num">3</td><td class="pass">Pass</td></tr>
       <tr><td>Roast fill vs Oat / Steamed milk / Toffee tint</td><td>Primary button, secondary edge, selected border</td><td class="num">7.28 / 7.83 / 5.97</td><td class="num">3</td><td class="pass">Pass</td></tr>
       <tr><td>Warning #985000 vs warning tint / Steamed milk / Oat</td><td>Attention card edge, flag icon</td><td class="num">4.94 / 5.72 / 5.32</td><td class="num">3</td><td class="pass">Pass</td></tr>

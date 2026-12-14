@@ -110,3 +110,7 @@ The owner chose Direction A "Roast" as drawn. Full report: `docs/reviews/level-b
 - **App icon:** `docs/brand/level-brew/icon/`: master 1024 SVG, maskable, monochrome badge, favicon, and a preview page with the PNG export list.
 - **Board mockups:** the wordmark and app bars are removed from the phone and tablet mockups in `direction-a-roast.html` (owner: wordmark only on the icon and Home Screen); the voice section no longer carries a tagline.
 - **Still open:** Fraunces `tnum` check; outlining "Brew" in the logo files (Fraunces SemiBold Italic 600); QA to re-run the contrast pairs by script (hand-computed here, no shell).
+
+## QA fixes 2026-12-14
+
+QA issue 4: `docs/brand/level-brew/direction-a-roast.html` still drew link and focus as #0868A0 (4.35 on the selected row). Now `--color-text-link` and `--color-focus` are #086090 (matches the shipped 0.8.0 value), in the `:root`, the Link swatch, and the board's notes. Figures recomputed by hand (truncated): inline links 6.45 on Steamed milk / 6.00 on Oat; focus ring 6.00 / 6.45 / 5.58 on Oat / Steamed milk / Parchment; on Toffee tint / warning tint 4.93 / 5.58. The rest of the board is unchanged. Hand-computed: QA's `contrast.spec.ts` should confirm.

@@ -31,9 +31,9 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P6 Order page: the live order. Order card <code>full</code> (money shown) holding the shared order-status component <code>full</code>, <code>audience="customer"</code>. Cancel confirmation and swap picker are separate files: <a href="p6c-cancel-confirmation.html">P6-C</a>, <a href="p6s-swap-picker.html">P6-S</a>.</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07e; 07e focuses P6-14 and P6-16 and leaves P6-N9 unannounced; P6-27 to P6-29 are the 07c additions, §4.9a) §4.7 to §4.12, §5.4, §6; contract rev 5 §3 and §6; spec <code>features/order-ahead-phone.md</code> "P6"; components.md §7, §8</dd>
-    <dt>Design system</dt><dd>0.3.1 (2026-12-04); the 2026-12-07c frames were checked against 0.6.0 (2026-12-07) and use only existing parts (Error banner, order card, P6-0c empty state).</dd>
-    <dt>Banner announcements</dt><dd>Banner announcements follow design system 0.6.2 (components.md §9)</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07e; 07e focuses P6-14 and P6-16 and leaves P6-N9 unannounced; P6-27 to P6-29 are the 07c additions, §4.9a) §4.7 to §4.12, §5.4, §6; contract rev 6 §3 and §6; spec <code>features/order-ahead-phone.md</code> "P6"; components.md §7, §8</dd>
+    <dt>Design system</dt><dd>0.8.0 (2026-12-14); first built on 0.3.1 (2026-12-04); the 2026-12-07c frames were checked against 0.6.0 (2026-12-07) and use only existing parts (Error banner, order card, P6-0c empty state).</dd>
+    <dt>Banner announcements</dt><dd>Banner announcements follow design system 0.8.0 (rule from 0.6.2;components.md §9)</dd>
     <dt>Order-status slots</dt><dd>Every order-status block is marked up with <code>data-slot</code> 1 to 8 exactly as components.md §8 (1 badge, 2 reason, 3 description, 4 pickup, 5 ready-by, 6 flags, 7 notices, 8 timestamps), in that reading order. <b>Slot 5</b> (ready-by line) shows only while the status is Received or Being made: it is absent on Ready, Picked up and Canceled, and comes back after Undo of Mark ready (P6-5). Slot 4 (pickup line) shows in every status. <b>Slot 8</b> holds every timestamp the order has ("Placed", "Ready", "Picked up", "Canceled"), in time order, on one line that wraps, <code>--space-3</code> apart; no timestamp appears anywhere else on the card. Tick <label class="pv-toggle"><input type="checkbox" id="pv-slots"> Show order-status slots</label> to outline them for the cross-device check with the tablet designs.</dd>
     <dt>Page order</dt><dd>Page-level outcome banners (one at a time) → order card (header, order status, items, money, actions) → notifications card (P6-N5 to N8) → one-time "saved on this phone" note (P6-N9). To keep frames short, the notifications card is drawn only in P6-1 and the P6-N frames; in a live page it is always present below the order card.</dd>
     <dt>Deviations from the spec</dt><dd>None.</dd>
@@ -996,7 +996,7 @@
 <section class="pv-section" aria-labelledby="s-not-applied">
   <h2 id="s-not-applied">A change that didn't go through (flow §4.9a, 2026-12-07c)</h2>
   <ul class="pv-notes">
-    <li><b>Common to P6-27, P6-28 and P6-29:</b> any open cancel dialog (P6-C), swap picker (P6-S) or swap mode (P2-8 / P2-9) closes back to P6; the page title is <code>title.order</code> ("Order 42 · Kirk's Cafe"). The message sits in the same place as the other outcome messages (page-level, above the order card, as <a href="#f-p6-18">P6-18</a> and <a href="#f-p6-26">P6-26</a>), replaces any earlier outcome message there, and has the same lifetime.</li>
+    <li><b>Common to P6-27, P6-28 and P6-29:</b> any open cancel dialog (P6-C), swap picker (P6-S) or swap mode (P2-8 / P2-9) closes back to P6; the page title is <code>title.order</code> ("Order 42 · LEVEL Brew"). The message sits in the same place as the other outcome messages (page-level, above the order card, as <a href="#f-p6-18">P6-18</a> and <a href="#f-p6-26">P6-26</a>), replaces any earlier outcome message there, and has the same lifetime.</li>
     <li><b>Focus</b> moves to the message (<code>tabindex="-1"</code>, focus ring), <b>not</b> back to the button that sent the request; the focus reads it. Urgent (focus), flow §5.4.2 and §6 item 6. It isn't also sent to the app live regions (§5.4 rule 3).</li>
     <li>No new component: Error banner (an action refused or failed, components.md banner tones) for P6-27 and P6-28; the <a href="#f-p6-0c">P6-0c</a> empty-state layout for P6-29.</li>
   </ul>
@@ -1126,7 +1126,7 @@
       <ul class="pv-notes">
         <li><b>When:</b> a cancel, swap or refund refused as <code>not_found</code> (the server has no order for this phone's private link). The order details are replaced by the <a href="#f-p6-0c">P6-0c</a> layout: empty state, no status, the message as the page heading (<code>action.order_not_found</code> in place of <code>order.not_found</code>), secondary as link "Back to menu".</li>
         <li><b>Focus</b> to the message: it is the page's main message, focusable from script (<code>tabindex="-1"</code>, focus ring); the focus reads it (urgent, focus).</li>
-        <li>The title stays <code>title.order</code> ("Order 42 · Kirk's Cafe"), since {n} is known. The order is removed from this phone's "Your orders" panel (<a href="p7-your-orders.html#f-p7-7">P7-7</a>); opening its link later shows plain P6-0c.</li>
+        <li>The title stays <code>title.order</code> ("Order 42 · LEVEL Brew"), since {n} is known. The order is removed from this phone's "Your orders" panel (<a href="p7-your-orders.html#f-p7-7">P7-7</a>); opening its link later shows plain P6-0c.</li>
         <li>Reached from P6 directly, from the cancel dialog (<a href="p6c-cancel-confirmation.html#f-p6-c9">P6-C9</a>) or from swap mode (<a href="p2-item-options.html#f-p2-13">P2-13</a>).</li>
       </ul>
     </article>

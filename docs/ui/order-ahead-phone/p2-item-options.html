@@ -24,9 +24,9 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P2 Item options. A sub-page with a back action (not a dialog). Swap mode is opened from <a href="p6s-swap-picker.html">P6-S Swap picker</a>.</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07e; P2-13 added from 2026-12-07c; P2-9 focus note from 2026-12-07e) §2.1 Sample menu, §4.3, F1, copy deck §5.2; contract rev 5; spec <code>features/order-ahead-phone.md</code> "P2"</dd>
-    <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
-    <dt>Banner announcements</dt><dd>Banner markup per 0.6.5 (components.md §9, patterns.md)</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07e; P2-13 added from 2026-12-07c; P2-9 focus note from 2026-12-07e) §2.1 Sample menu, §4.3, F1, copy deck §5.2; contract rev 6; spec <code>features/order-ahead-phone.md</code> "P2"</dd>
+    <dt>Design system</dt><dd>0.8.0 (2026-12-14); first built on 0.3.1 (2026-12-04)</dd>
+    <dt>Banner announcements</dt><dd>Banner markup per 0.8.0 (rule from 0.6.5;components.md §9, patterns.md)</dd>
     <dt>Back action</dt><dd>App header, quiet button as link, visible text "Back" (<code>common.back</code>). Accessible name by mode: add mode "Back to menu" (P2-1 to P2-5, P2-7); edit mode "Back to cart" (P2-6); swap mode "Back to swaps" (P2-8, P2-9, P2-11). P2-11 Back goes to the swap picker (P6-S, "Back to swaps"), as F1 says; the phone flow (2026-12-07b) P2-11 row says the same ("Back: P6-S"), so the flow and this design agree, with no correction pending (Phase 4 decision).</dd>
     <dt>Frames</dt><dd>390 × 844 px phone. Option chooser rows are the whole tap target (48 px tall).</dd>
     <dt>Assumptions</dt>
@@ -108,7 +108,7 @@
         </div>
       </div>
       <ul class="pv-notes">
-        <li><b>Component:</b> option row "can't be chosen": <code>--color-surface-disabled</code> fill, name in <code>--color-text-disabled</code>, item-state tag <code>unavailable</code>. Input <code>disabled</code> with accessible name "Soy milk, unavailable".</li>
+        <li><b>Component:</b> option row "can't be chosen": <code>--color-surface-disabled</code> fill, name in <code>--color-text</code> (12.06:1 on the fill), reason line in <code>--color-text-muted</code>; only the control and the price use <code>--color-text-disabled</code>; item-state tag <code>unavailable</code>. Input <code>disabled</code> with accessible name "Soy milk, unavailable".</li>
         <li>Shown, not hidden (contract §2.5). Updates live while the screen is open.</li>
       </ul>
     </article>
@@ -405,7 +405,7 @@
         <p><b>No screen of its own.</b> On <code>failed</code>, "Swapping…" stays exactly as in <a href="#f-p2-9">P2-9</a> while the order is fetched again. Then swap mode closes back to the order page (<b>not</b> to the swap picker), which shows:</p>
         <p><code>invalid</code> (for example this menu item or option was marked unavailable just before) → <a href="p6-order-page.html#f-p6-27">P6-27</a> · <code>failed</code> → <a href="p6-order-page.html#f-p6-28">P6-28</a> ((a) swapped after all: <a href="p6-order-page.html#f-p6-14">P6-14</a>; (b) or (c): the message) · <code>not_found</code> → <a href="p6-order-page.html#f-p6-29">P6-29</a>.</p>
         <p>To try a different swap, the customer uses "Choose a swap" again; the picker lists only what can be chosen now.</p>
-        <p><b>Focus:</b> to the message on P6, not back to "Swap for {menu item}"; the focus reads it (urgent, focus). The title becomes "Order 42 · Kirk's Cafe" (a screen change).</p>
+        <p><b>Focus:</b> to the message on P6, not back to "Swap for {menu item}"; the focus reads it (urgent, focus). The title becomes "Order 42 · LEVEL Brew" (a screen change).</p>
       </div>
     </article>
 
