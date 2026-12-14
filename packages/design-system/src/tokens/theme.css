@@ -1,6 +1,6 @@
 /*
  * GENERATED FILE. Do not edit by hand: run `pnpm tokens` (packages/design-system/scripts/generate-tokens.ts).
- * Source: docs/design-system/tokens.css (its header reads version 0.3.1).
+ * Source: docs/design-system/tokens.css (its header reads version 0.8.0).
  * Drift check: `pnpm tokens:check` and the design-system test suite.
  */
 
@@ -29,6 +29,7 @@
   --color-border-control: var(--color-border-control); /* bg-border-control / text-border-control / border-border-control */
   --color-focus: var(--color-focus); /* bg-focus / text-focus / border-focus */
   --color-focus-inverse: var(--color-focus-inverse); /* bg-focus-inverse / text-focus-inverse / border-focus-inverse */
+  --color-brand-accent: var(--color-brand-accent); /* bg-brand-accent / text-brand-accent / border-brand-accent */
   --color-action-primary: var(--color-action-primary); /* bg-action-primary / text-action-primary / border-action-primary */
   --color-action-primary-hover: var(--color-action-primary-hover); /* bg-action-primary-hover / text-action-primary-hover / border-action-primary-hover */
   --color-action-primary-active: var(--color-action-primary-active); /* bg-action-primary-active / text-action-primary-active / border-action-primary-active */
@@ -73,6 +74,7 @@
   --color-countdown-fill: var(--color-countdown-fill); /* bg-countdown-fill / text-countdown-fill / border-countdown-fill */
   --color-countdown-fill-low: var(--color-countdown-fill-low); /* bg-countdown-fill-low / text-countdown-fill-low / border-countdown-fill-low */
   --font-base: var(--font-family-base); /* font-base */
+  --font-heading: var(--font-family-display); /* font-heading */
   --font-weight-regular: var(--font-weight-regular); /* font-regular */
   --font-weight-semibold: var(--font-weight-semibold); /* font-semibold */
   --font-weight-bold: var(--font-weight-bold); /* font-bold */

@@ -1,19 +1,21 @@
 /*
  * GENERATED FILE. Do not edit by hand: run `pnpm tokens` (packages/design-system/scripts/generate-tokens.ts).
- * Source: docs/design-system/tokens.css (its header reads version 0.3.1).
+ * Source: docs/design-system/tokens.css (its header reads version 0.8.0).
  * Drift check: `pnpm tokens:check` and the design-system test suite.
  */
 
 /*
- * Kirk's Cafe design system: tokens
- * Version 0.3.1 (2026-12-04). Changes are listed in README.md, "Changelog".
- * Values unchanged since 0.2.0; 0.3.1 changed comments only (reduced-motion spinner rule).
+ * LEVEL Brew design system: tokens
+ * Version 0.8.0 (2026-12-14). Changes are listed in README.md, "Changelog".
+ * 0.8.0 applies brand direction A "Roast": new palette, roles re-pointed, radius 6/12/20,
+ * shadow tint, font stacks, and two new roles (--color-brand-accent, --font-family-display).
+ * No role was removed or renamed.
  *
  * The ONLY place raw values live. Everything else (README.md, components.md,
  * patterns.md, features/*.md, UI designs and code) names the role tokens below.
  *
  * Two layers:
- *   1. Palette (--palette-*): raw colours, each defined once. PRIVATE.
+ *   1. Palette (--palette-*): raw colors, each defined once. PRIVATE.
  *      Never use a palette token directly in a design or in code; use a role.
  *   2. Roles (everything else): what a value is FOR. Designs and code use these.
  *
@@ -21,151 +23,183 @@
  *   :root                    = customer phone (375 px reference). Default.
  *   :root[data-device="tablet"] = counter tablet (landscape, 1024-1366 px).
  *   The tablet app sets data-device="tablet" on <html>. Only size tokens change;
- *   colours, shapes and motion are identical on both devices.
+ *   colors, shapes and motion are identical on both devices.
  *
- * Brand: none yet (brief decision 10). This is a neutral, accessible starting
- * point to be restyled later by changing palette values, not role names.
+ * Brand: LEVEL Brew, direction A "Roast" (owner decision, 2026-12-14). Restyling again
+ * means changing palette values, not role names.
  *
  * Contrast ratios quoted below are WCAG 2.x relative-luminance ratios, rounded
- * down to two decimals. Full pair table: README.md, "Colour".
+ * down to two decimals, from QA's script (docs/qa/level-brew-brand/contrast/a-final-values.md).
+ * Full pair table: README.md, "Color".
+ *
+ * Fonts: Public Sans (body, labels, numbers) and Fraunces (Heading and Title words only),
+ * self-hosted woff2. The @font-face rules and the "... Fallback" faces named in the stacks
+ * below live in the design-system package's fonts.css, not here (README "Typography").
+ * A preview that has no font files falls through to the next name in the stack.
  */
 
 :root {
   /* ------------------------------------------------------------------ */
   /* 1. PALETTE (private: do not use outside this file)                  */
+  /* Names are hue + lightness step (50 lightest, 900 darkest).           */
   /* ------------------------------------------------------------------ */
   --palette-white: #ffffff;
-  --palette-neutral-50: #f4f4f5;
-  --palette-neutral-200: #e4e4e7;
-  --palette-neutral-500: #71717a;
-  --palette-neutral-600: #52525b;
-  --palette-neutral-900: #18181b;
+  --palette-cream-50: #fff8f0;        /* steamed milk */
+  --palette-cream-100: #f8f0e0;       /* oat */
+  --palette-cream-200: #f0e8d8;       /* parchment */
+  --palette-cream-300: #e8d8c0;       /* biscuit */
+  --palette-cream-400: #e0d8c8;       /* dust */
+  --palette-toffee-100: #f0d8b8;      /* toffee tint */
+  --palette-espresso-900: #281810;
+  --palette-mocha-600: #685848;
+  --palette-cocoa-500: #887058;
+  --palette-roast-600: #784018;
+  --palette-roast-700: #603010;       /* dark roast */
+  --palette-roast-800: #482008;       /* char */
 
-  --palette-blue-50: #eff6ff;
-  --palette-blue-300: #93c5fd;
-  --palette-blue-700: #1d4ed8;
-  --palette-blue-800: #1e40af;
-  --palette-blue-900: #1e3a8a;
+  --palette-steam-700: #086090;       /* the one blue: links and focus */
+  --palette-steam-300: #88c8e8;
 
-  --palette-green-50: #f0fdf4;
-  --palette-green-700: #15803d;
+  --palette-cherry-700: #b00030;
+  --palette-cherry-800: #880028;
+  --palette-cherry-900: #680020;
+  --palette-cherry-50: #f8e0d8;
 
-  --palette-amber-50: #fffbeb;
-  --palette-amber-700: #b45309;
-  --palette-amber-800: #92400e;
+  --palette-slate-700: #305890;
+  --palette-slate-50: #e0e8f0;
 
-  --palette-red-50: #fef2f2;
-  --palette-red-700: #b91c1c;
-  --palette-red-800: #991b1b;
+  --palette-moss-700: #307028;
+  --palette-moss-50: #e8f0e0;
 
-  --palette-violet-50: #f5f3ff;
-  --palette-violet-700: #6d28d9;
+  --palette-amber-700: #985000;
+  --palette-amber-800: #804000;
+  --palette-amber-100: #f8e8b8;
 
-  --palette-scrim: rgb(24 24 27 / 0.6);
+  --palette-plum-700: #883878;
+
+  --palette-crema-500: #e8a838;       /* crema gold: brand accent, decoration only */
+
+  --palette-scrim: rgb(40 24 16 / 0.6);
 
   /* ------------------------------------------------------------------ */
-  /* 2. COLOUR ROLES                                                     */
+  /* 2. COLOR ROLES                                                      */
   /* ------------------------------------------------------------------ */
 
   /* Backgrounds and surfaces */
-  --color-bg-page: var(--palette-neutral-50);          /* app background behind cards */
-  --color-surface: var(--palette-white);               /* cards, dialogs, inputs, rows */
-  --color-surface-sunken: var(--palette-neutral-50);   /* quiet areas inside a surface; neutral tags */
-  --color-surface-disabled: var(--palette-neutral-200);/* disabled control fill */
-  --color-surface-inverse: var(--palette-neutral-900); /* toast */
+  --color-bg-page: var(--palette-cream-100);           /* app background behind cards */
+  --color-surface: var(--palette-cream-50);            /* cards, dialogs, inputs, rows */
+  --color-surface-sunken: var(--palette-cream-200);    /* quiet areas inside a surface; neutral tags */
+  --color-surface-disabled: var(--palette-cream-400);  /* disabled control fill */
+  --color-surface-inverse: var(--palette-espresso-900);/* toast, tablet dark bar */
   --color-scrim: var(--palette-scrim);                 /* behind dialogs (decorative) */
 
   /* Text */
-  --color-text: var(--palette-neutral-900);            /* body and headings. 17.71 on surface, 16.11 on page */
-  --color-text-muted: var(--palette-neutral-600);      /* hints, meta, timestamps. 7.72 on surface, 7.03 on page */
-  --color-text-disabled: var(--palette-neutral-500);   /* disabled labels. 3.80 on surface-disabled (exempt, 1.4.3) */
+  --color-text: var(--palette-espresso-900);           /* body and headings. 16.23 on surface, 15.08 on page, 14.03 on sunken */
+  --color-text-muted: var(--palette-mocha-600);        /* hints, meta, timestamps. 6.47 on surface, 6.02 on page, 4.81 on surface-disabled */
+  --color-text-disabled: var(--palette-cocoa-500);     /* disabled labels. 3.29 on surface-disabled (exempt, 1.4.3) */
   --color-text-on-fill: var(--palette-white);          /* text/icons on any solid action or status fill */
-  --color-text-inverse: var(--palette-white);          /* text on surface-inverse. 17.71 */
-  --color-text-link: var(--palette-blue-700);          /* inline links. 6.70 on surface, 6.09 on page */
+  --color-text-inverse: var(--palette-cream-100);      /* text on surface-inverse. 15.08 */
+  --color-text-link: var(--palette-steam-700);         /* inline links, ALWAYS underlined. 6.46 on surface, 6.00 on page;
+                                                          lowest 4.80 (on surface-disabled), 4.93 on selected-bg */
 
   /* Borders */
-  --color-border-subtle: var(--palette-neutral-200);   /* decorative dividers and card edges ONLY; never the only edge of a control */
-  --color-border-control: var(--palette-neutral-500);  /* input, stepper, unselected option edges. 4.83 on surface, 4.39 on page */
+  --color-border-subtle: var(--palette-cream-300);     /* decorative dividers and card edges ONLY; never the only edge of a control (1.32 on surface) */
+  --color-border-control: var(--palette-cocoa-500);    /* input, stepper, unselected option edges. 4.42 on surface, 4.11 on page, 3.37 on selected-bg */
 
   /* Focus */
-  --color-focus: var(--palette-blue-700);              /* focus ring on light backgrounds. 6.70 on surface, 6.09 on page;
-                                                          6.40 success / 6.12 error / 6.46 warning / 6.09 neutral / 6.15 info subtle; 5.28 on surface-disabled */
-  --color-focus-inverse: var(--palette-blue-300);      /* focus ring on surface-inverse (toast). 9.82 */
+  --color-focus: var(--palette-steam-700);             /* focus ring on light backgrounds (the same blue as links). 6.46 on surface, 6.00 on page;
+                                                          5.82 success / 5.39 error / 5.58 warning and neutral / 5.49 info subtle; 4.93 on selected-bg; 4.80 on surface-disabled */
+  --color-focus-inverse: var(--palette-steam-300);     /* focus ring on surface-inverse (toast, dark bar). 9.34 */
+
+  /* Brand accent (NEW in 0.8.0). Decoration only: the gold level line in the logo, app icon
+   * and favicon. NEVER text, never a control edge, never meaning (1.97 on surface, 1.83 on page).
+   * It may sit on --color-surface-inverse (8.21). Not used in the apps' screens. */
+  --color-brand-accent: var(--palette-crema-500);
 
   /* Primary action */
-  --color-action-primary: var(--palette-blue-700);         /* fill. text-on-fill 6.70 */
-  --color-action-primary-hover: var(--palette-blue-800);   /* text-on-fill 8.72 */
-  --color-action-primary-active: var(--palette-blue-900);  /* text-on-fill 10.35 */
-  --color-action-primary-subtle: var(--palette-blue-50);   /* secondary/quiet hover, selected option fill. action-primary on it 6.15 */
+  --color-action-primary: var(--palette-roast-600);        /* fill. text-on-fill 8.25 */
+  --color-action-primary-hover: var(--palette-roast-700);  /* darker on hover. text-on-fill 10.89 */
+  --color-action-primary-active: var(--palette-roast-800); /* darker again when pressed. text-on-fill 14.13 */
+  --color-action-primary-subtle: var(--palette-toffee-100);/* secondary/quiet hover, selected option fill. action-primary on it 5.97 */
 
   /* Destructive action */
-  --color-action-destructive: var(--palette-red-700);       /* fill. text-on-fill 6.47 */
-  --color-action-destructive-hover: var(--palette-red-800); /* text-on-fill 8.31 */
-  --color-action-destructive-active: var(--palette-red-800);
+  --color-action-destructive: var(--palette-cherry-700);       /* fill. text-on-fill 7.26 */
+  --color-action-destructive-hover: var(--palette-cherry-800); /* text-on-fill 10.10 */
+  --color-action-destructive-active: var(--palette-cherry-900);/* pressed (one step darker than hover since 0.8.0). text-on-fill 13.04 */
 
   /* Selected (option chooser) */
-  --color-selected-border: var(--palette-blue-700);    /* 6.15 on selected-bg, 6.70 on surface */
-  --color-selected-bg: var(--palette-blue-50);         /* color-text-muted on it 7.10 (option price on a selected row) */
+  --color-selected-border: var(--palette-roast-600);   /* 5.97 on selected-bg, 7.83 on surface */
+  --color-selected-bg: var(--palette-toffee-100);      /* color-text on it 12.39; color-text-muted 4.94 (option price on a selected row); link 4.93 */
 
   /* Feedback tones: -strong = icon, border, tone text; -subtle = tinted fill; -text = tone text on subtle */
-  --color-info-strong: var(--palette-blue-700);        /* 6.15 on info-subtle */
-  --color-info-subtle: var(--palette-blue-50);         /* color-text on it 16.27 */
-  --color-info-text: var(--palette-blue-800);          /* 8.01 on info-subtle */
+  --color-info-strong: var(--palette-slate-700);       /* 5.80 on info-subtle */
+  --color-info-subtle: var(--palette-slate-50);        /* color-text on it 13.81; muted 5.51 */
+  --color-info-text: var(--palette-slate-700);         /* 5.80 on info-subtle, 6.81 on surface */
 
-  --color-success-strong: var(--palette-green-700);    /* 4.79 on success-subtle, 5.01 on surface */
-  --color-success-subtle: var(--palette-green-50);     /* color-text on it 16.92, color-text-muted 7.38, action-primary text 6.40 */
-  --color-success-text: var(--palette-green-700);      /* 4.79 on success-subtle */
+  --color-success-strong: var(--palette-moss-700);     /* 5.17 on success-subtle, 5.73 on surface */
+  --color-success-subtle: var(--palette-moss-50);      /* color-text on it 14.63, color-text-muted 5.83, action-primary text 7.06 */
+  --color-success-text: var(--palette-moss-700);       /* 5.17 on success-subtle. ONLY on success-subtle, surface, page, sunken
+                                                          (4.96 on sunken). NOT on selected-bg or surface-disabled (4.38 / 4.27: fail 4.5) */
 
-  --color-warning-strong: var(--palette-amber-700);    /* 4.84 on warning-subtle, 5.02 on surface */
-  --color-warning-subtle: var(--palette-amber-50);     /* color-text on it 17.08 */
-  --color-warning-text: var(--palette-amber-800);      /* 6.83 on warning-subtle, 7.09 on surface */
+  --color-warning-strong: var(--palette-amber-700);    /* 4.94 on warning-subtle, 5.72 on surface */
+  --color-warning-subtle: var(--palette-amber-100);    /* color-text on it 14.02 */
+  --color-warning-text: var(--palette-amber-800);      /* 6.49 on warning-subtle, 7.52 on surface */
 
-  --color-error-strong: var(--palette-red-700);        /* 5.91 on error-subtle, 6.47 on surface */
-  --color-error-subtle: var(--palette-red-50);         /* color-text on it 16.19 */
-  --color-error-text: var(--palette-red-700);          /* 5.91 on error-subtle, 6.47 on surface */
+  --color-error-strong: var(--palette-cherry-700);     /* 5.76 on error-subtle, 6.90 on surface */
+  --color-error-subtle: var(--palette-cherry-50);      /* color-text on it 13.55 */
+  --color-error-text: var(--palette-cherry-700);       /* 5.76 on error-subtle, 6.90 on surface */
 
-  --color-neutral-strong: var(--palette-neutral-600);  /* offline banner, neutral tags. 7.03 on neutral-subtle */
-  --color-neutral-subtle: var(--palette-neutral-50);   /* color-text on it 16.11 */
-  --color-neutral-text: var(--palette-neutral-600);    /* 7.03 on neutral-subtle */
+  --color-neutral-strong: var(--palette-mocha-600);    /* offline banner, neutral tags. 5.60 on neutral-subtle */
+  --color-neutral-subtle: var(--palette-cream-200);    /* color-text on it 14.03 */
+  --color-neutral-text: var(--palette-mocha-600);      /* 5.60 on neutral-subtle */
 
   /* Attention (tablet). Two levels, see components.md "Order card":
    *   change = "Check this order": a change the barista must acknowledge with "Got it".
    *            Uses the two tokens below (card edge + card fill).
    *   new    = "Just in" / "Time to start": clears on first touch. Uses the info tone
    *            (--color-info-strong edge, --color-info-subtle cue tag); no card fill.
-   * On attention-bg: color-text 17.08, color-text-muted 7.45, status fills 4.83 to 7.45. */
-  --color-attention-border: var(--palette-amber-700);  /* 5.02 on surface, 4.84 on attention-bg, 4.56 on page */
-  --color-attention-bg: var(--palette-amber-50);
+   * On attention-bg: color-text 14.02, color-text-muted 5.59, status fills 4.95 to 5.97. */
+  --color-attention-border: var(--palette-amber-700);  /* 5.72 on surface, 4.94 on attention-bg, 5.32 on page */
+  --color-attention-bg: var(--palette-amber-100);
 
-  /* Order status fills (solid badge; label + icon in --color-text-on-fill) */
-  --color-status-received: var(--palette-blue-700);    /* text-on-fill 6.70; fill vs surface 6.70, vs page 6.09 */
-  --color-status-being-made: var(--palette-violet-700);/* text-on-fill 7.10; fill vs surface 7.10, vs page 6.46 */
-  --color-status-ready: var(--palette-green-700);      /* text-on-fill 5.01; fill vs surface 5.01, vs page 4.56, vs success-subtle 4.79 */
-  --color-status-picked-up: var(--palette-neutral-600);/* text-on-fill 7.72; fill vs surface 7.72, vs page 7.03 */
-  --color-status-cancelled: var(--palette-red-700);    /* text-on-fill 6.47; fill vs surface 6.47, vs page 5.88 */
+  /* Order status fills (solid badge; label + icon in --color-text-on-fill).
+   * Received (slate blue) and Being made (plum) have near-equal lightness: the label and
+   * the icon carry the difference, never the color. Never shrink or drop them. */
+  --color-status-received: var(--palette-slate-700);   /* text-on-fill 7.18; fill vs surface 6.81, vs page 6.33 */
+  --color-status-being-made: var(--palette-plum-700);  /* text-on-fill 7.28; fill vs surface 6.91, vs page 6.42 (was violet before 0.8.0) */
+  --color-status-ready: var(--palette-moss-700);       /* text-on-fill 6.04; fill vs surface 5.73, vs page 5.33, vs success-subtle 5.17 */
+  --color-status-picked-up: var(--palette-mocha-600);  /* text-on-fill 6.82; fill vs surface 6.47, vs page 6.02 (was gray before 0.8.0, now brown) */
+  --color-status-cancelled: var(--palette-cherry-700); /* text-on-fill 7.26; fill vs surface 6.90, vs page 6.41 */
 
   /* Flag indicator (all three flags share one look; icon + label tell them apart) */
-  --color-flag-bg: var(--palette-amber-50);            /* color-text on it 17.08 */
-  --color-flag-border: var(--palette-amber-700);       /* 4.84 on flag-bg, 5.02 on surface */
-  --color-flag-icon: var(--palette-amber-700);         /* 4.84 on flag-bg */
+  --color-flag-bg: var(--palette-amber-100);           /* color-text on it 14.02 */
+  --color-flag-border: var(--palette-amber-700);       /* 4.94 on flag-bg, 5.72 on surface */
+  --color-flag-icon: var(--palette-amber-700);         /* 4.94 on flag-bg */
 
   /* Item-state tags (label text in the -text colour on the -bg colour) */
-  --color-item-unavailable-bg: var(--palette-red-50);
-  --color-item-unavailable-text: var(--palette-red-700);    /* 5.91 */
-  --color-item-swapped-bg: var(--palette-blue-50);
-  --color-item-swapped-text: var(--palette-blue-800);       /* 8.01 */
-  --color-item-refunded-bg: var(--palette-neutral-50);
-  --color-item-refunded-text: var(--palette-neutral-600);   /* 7.03 */
+  --color-item-unavailable-bg: var(--palette-cherry-50);
+  --color-item-unavailable-text: var(--palette-cherry-700); /* 5.76 */
+  --color-item-swapped-bg: var(--palette-slate-50);
+  --color-item-swapped-text: var(--palette-slate-700);      /* 5.80 */
+  --color-item-refunded-bg: var(--palette-cream-200);
+  --color-item-refunded-text: var(--palette-mocha-600);     /* 5.60 */
 
   /* Countdown bar (decorative; the time left is always also text) */
-  --color-countdown-track: var(--palette-neutral-200);
-  --color-countdown-fill: var(--palette-blue-700);     /* 5.28 on track */
-  --color-countdown-fill-low: var(--palette-amber-700);/* final stretch; 3.95 on track */
+  --color-countdown-track: var(--palette-cream-300);
+  --color-countdown-fill: var(--palette-roast-600);    /* 5.89 on track */
+  --color-countdown-fill-low: var(--palette-amber-700);/* final stretch; 4.31 on track */
 
   /* ------------------------------------------------------------------ */
   /* 3. TYPOGRAPHY                                                       */
   /* ------------------------------------------------------------------ */
-  --font-family-base: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Body, labels, buttons, badges, prices, times, countdowns, the ORDER NUMBER (Display
+   * role) and the tablet clock. Public Sans has tabular figures (tnum); Fraunces has none. */
+  --font-family-base: "Public Sans", "Public Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* NEW in 0.8.0. Heading and Title words ONLY (page heading, card and dialog titles,
+   * empty-state titles). Never below 20 px, never for buttons, prices, times or any number
+   * that changes or lines up (no tabular figures). Set with font-optical-sizing: auto and
+   * font-variation-settings: "SOFT" 100. Tailwind utility: font-heading. */
+  --font-family-display: "Fraunces", "Fraunces Fallback", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --font-numeric: tabular-nums;          /* times, prices, countdowns, order numbers: digits don't jump */
 
   --font-weight-regular: 400;
@@ -178,7 +212,7 @@
   --type-label-size: 1rem;         /* 16px: buttons, field labels, tags, badges */
   --type-title-size: 1.25rem;      /* 20px: card titles, dialog title, item names in order card */
   --type-heading-size: 1.5rem;     /* 24px: page heading */
-  --type-display-size: 2rem;       /* 32px: order number on the order page */
+  --type-display-size: 2rem;       /* 32px: order number on the order page (Public Sans bold, tabular) */
 
   --line-height-tight: 1.15;       /* display */
   --line-height-heading: 1.25;     /* title, heading */
@@ -222,7 +256,7 @@
   /* ------------------------------------------------------------------ */
   --breakpoint-phone-max: 599px;       /* phone layout up to here */
   --breakpoint-tablet-min: 1024px;     /* counter tablet landscape from here */
-  --layout-content-max-width: 30rem;   /* 480px: phone app content column, centred on wider screens */
+  --layout-content-max-width: 30rem;   /* 480px: phone app content column, centered on wider screens */
   --layout-tablet-columns: 12;
   --layout-grid-gap: var(--space-4);   /* gap between cards/columns */
   --layout-order-card-min-width: 18rem;/* 288px: narrowest an order card may get on the tablet */
@@ -230,9 +264,9 @@
   /* ------------------------------------------------------------------ */
   /* 7. SHAPE AND DEPTH                                                  */
   /* ------------------------------------------------------------------ */
-  --radius-sm: 4px;       /* tags, inputs' inner parts */
-  --radius-md: 8px;       /* buttons, inputs, option rows, banners */
-  --radius-lg: 12px;      /* cards, dialogs, toasts */
+  --radius-sm: 6px;       /* tags, inputs' inner parts (4px before 0.8.0) */
+  --radius-md: 12px;      /* buttons, inputs, option rows, banners (8px before 0.8.0) */
+  --radius-lg: 20px;      /* cards, dialogs, toasts (12px before 0.8.0) */
   --radius-pill: 999px;   /* status badge */
 
   --border-width: 1px;          /* decorative dividers, card edges */
@@ -243,8 +277,8 @@
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;
 
-  --shadow-raised: 0 1px 2px rgb(24 24 27 / 0.08), 0 1px 3px rgb(24 24 27 / 0.06);  /* cards */
-  --shadow-overlay: 0 8px 24px rgb(24 24 27 / 0.18);                               /* dialogs, toasts */
+  --shadow-raised: 0 1px 2px rgb(40 24 16 / 0.08), 0 1px 3px rgb(40 24 16 / 0.06);  /* cards (espresso tint) */
+  --shadow-overlay: 0 8px 24px rgb(40 24 16 / 0.18);                               /* dialogs, toasts */
 
   /* Layering */
   --z-banner: 10;
@@ -254,7 +288,7 @@
   /* ------------------------------------------------------------------ */
   /* 8. MOTION                                                           */
   /* ------------------------------------------------------------------ */
-  --duration-fast: 120ms;    /* hover, press colour changes */
+  --duration-fast: 120ms;    /* hover, press color changes */
   --duration-base: 200ms;    /* toast/banner enter, dialog open */
   --duration-slow: 320ms;    /* attention highlight fade-in */
   --easing-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -262,7 +296,7 @@
   --spinner-duration: 900ms; /* one spinner rotation */
 
   /* ------------------------------------------------------------------ */
-  /* 9. TIMING (product values from the order contract, for UI behaviour) */
+  /* 9. TIMING (product values from the order contract, for UI behavior) */
   /* ------------------------------------------------------------------ */
   --toast-duration: 6000ms;          /* plain confirmation toast stays at least this long */
   --loading-show-delay: 300ms;       /* a loading indicator appears only if the wait lasts longer than this
@@ -284,7 +318,7 @@
   --type-label-size: 1.125rem;     /* 18px */
   --type-title-size: 1.5rem;       /* 24px: first name, card title */
   --type-heading-size: 1.75rem;    /* 28px */
-  --type-display-size: 2.5rem;     /* 40px: order number on an order card */
+  --type-display-size: 2.5rem;     /* 40px: order number on an order card (Public Sans bold, tabular) */
 
   --space-page-margin: var(--space-5);
   --space-card-padding: var(--space-5);
@@ -302,7 +336,7 @@
 }
 
 /* ==================================================================== */
-/* REDUCED MOTION: no movement, colour changes are instant, spinners    */
+/* REDUCED MOTION: no movement, color changes are instant, spinners     */
 /* stop rotating and show a static ring; nothing pulses or changes      */
 /* opacity (components.md section 14, Loading indicator).               */
 /* ==================================================================== */

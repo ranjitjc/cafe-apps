@@ -1,5 +1,5 @@
 /**
- * @kirks/design-system: Kirk's Cafe design system 0.7.0 in code.
+ * @kirks/design-system: LEVEL Brew design system 0.8.0 in code.
  * See docs/build/order-ahead.md, "Package API: @kirks/design-system".
  * Stylesheet: import '@kirks/design-system/styles.css' once in each app's CSS entry.
  */

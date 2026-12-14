@@ -176,10 +176,15 @@ export function OrderCard(props: OrderCardProps) {
           className="flex min-h-target-min flex-col gap-3 rounded-lg bg-surface p-card-padding text-text shadow-raised hover:bg-surface-sunken focus-ring transition-colors-fast"
         >
           <span className="flex flex-wrap items-baseline gap-3" data-part="summary-header">
-            <span id={headingId} className="text-display font-bold font-numeric text-text">
+            <span
+              id={headingId}
+              className="text-display font-base font-bold font-numeric text-text"
+            >
               {number}
             </span>
-            <span className="text-title font-semibold text-text">{order.customerFirstName}</span>
+            <span className="font-heading text-title font-semibold text-text">
+              {order.customerFirstName}
+            </span>
           </span>
           <OrderStatus {...statusProps} variant="compact" />
           {endText ? (
@@ -304,7 +309,7 @@ export function OrderCard(props: OrderCardProps) {
           <h1
             id={headingId}
             tabIndex={-1}
-            className="text-display font-bold font-numeric text-text focus-ring-programmatic"
+            className="text-display font-base font-bold font-numeric text-text focus-ring-programmatic"
           >
             {headingInner}
           </h1>
@@ -319,11 +324,13 @@ export function OrderCard(props: OrderCardProps) {
         >
           <HeadingTag
             id={headingId}
-            className="text-display font-bold font-numeric text-text focus-ring-programmatic"
+            className="text-display font-base font-bold font-numeric text-text focus-ring-programmatic"
           >
             {headingInner}
           </HeadingTag>
-          <span className="text-title font-semibold text-text">{order.customerFirstName}</span>
+          <span className="font-heading text-title font-semibold text-text">
+            {order.customerFirstName}
+          </span>
           {cueTag}
         </header>
       )}
