@@ -5,11 +5,13 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "dev:lan": "vite --host",
-    "build": "tsc -p tsconfig.json && vite build",
+    "dev": "pnpm fonts && vite",
+    "dev:lan": "pnpm fonts && vite --host",
+    "build": "pnpm fonts && tsc -p tsconfig.json && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "fonts": "tsx ../../packages/design-system/scripts/copy-fonts.ts",
+    "fonts:check": "tsx ../../packages/design-system/scripts/copy-fonts.ts --check",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint src vite.config.ts && prettier --check src index.html vite.config.ts package.json"
   },
