@@ -6,9 +6,9 @@
     Full-bleed square, no transparency, no rounded corners (the phone applies its own mask).
     Source for: apple-touch-icon.png (180), icon-192.png, icon-512.png.
     Colors (resolved from tokens; update by hand if the palette changes):
-      background  #281810  --palette-espresso-900  (--color-surface-inverse)
-      cup, steam  #F8F0E0  --palette-cream-100     (--color-text-inverse)
-      level line  #E8A838  --palette-crema-500     (--color-brand-accent)
+      background  #281810  palette-espresso-900  (token color-surface-inverse)
+      cup, steam  #F8F0E0  palette-cream-100     (token color-text-inverse)
+      level line  #E8A838  palette-crema-500     (token color-brand-accent)
     Art is drawn on a 180-unit grid and scaled 6.4x about the canvas center.
     Farthest point of any stroke from the center: about 379 px = 37% of the canvas,
     inside the maskable safe circle (radius 40% = 409.6 px).

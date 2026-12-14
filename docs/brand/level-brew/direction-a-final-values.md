@@ -7,7 +7,7 @@
 **Only two values differ from the board as drawn** (both required to fix QA/DS issue 6, and both are explained in section 3):
 
 1. `--color-text-link` is **#086090** (board: #0868A0).
-2. `--color-focus` follows it, **#086090** (board: #0868A0), so the palette keeps one blue for link and ring instead of two nearly identical ones. If Design Systems prefers the board's #0868A0 for the ring, every focus pair in section 7 still passes (lowest 4.35); the link value must stay #086090.
+2. `--color-focus` follows it, **#086090** (board: #0868A0), so the palette keeps one blue for link and ring instead of two nearly identical ones. If Design Systems prefers the board's #0868A0 for the ring, every focus pair in section 7 still passes (lowest 4.23; 4.35 is the selected-background figure only); the link value must stay #086090.
 
 Everything else, including the missing roles, is the board's value or the rule DS accepted ("follows the tone").
 
@@ -251,7 +251,7 @@ Method and caveats: section 1. "QA" in the last column means QA's script already
 | T6 | text on success-subtle #E8F0E0 | success banner | 14.63 | 4.5 | Pass | QA |
 | T7 | text on warning-subtle #F8E8B8 / attention-bg / flag-bg | warning, attention card, "Check this order" tag, flag tags | 14.02 | 4.5 | Pass | QA |
 | T8 | text on error-subtle #F8E0D8 / unavailable-bg | error banner | 13.55 | 4.5 | Pass | QA |
-| T9 | text on surface-disabled #E0D8C8 | blocked option name | 12.07 | 4.5 | Pass | QA |
+| T9 | text on surface-disabled #E0D8C8 | blocked option name | 12.06 | 4.5 | Pass | QA |
 | T10 | text-muted #685848 on surface | hints, meta | 6.47 | 4.5 | Pass | QA |
 | T11 | text-muted on bg-page | timestamps on page | 6.02 | 4.5 | Pass | QA |
 | T12 | text-muted on surface-sunken / refunded-bg / neutral-subtle | thumb icon, neutral tag | 5.60 | 4.5 | Pass | QA |
@@ -264,19 +264,19 @@ Method and caveats: section 1. "QA" in the last column means QA's script already
 | T19 | text-on-fill #FFFFFF on action-primary #784018 | primary button | 8.25 | 4.5 | Pass | QA |
 | T20 | white on action-primary-hover #603010 | hover | 10.89 | 4.5 | Pass | QA |
 | T21 | white on action-primary-active #482008 | pressed | 14.13 | 4.5 | Pass | QA |
-| T22 | white on action-destructive #B00030 | destructive button | 7.27 | 4.5 | Pass | QA |
+| T22 | white on action-destructive #B00030 | destructive button | 7.26 | 4.5 | Pass | QA |
 | T23 | white on destructive-hover #880028 | hover | 10.10 | 4.5 | Pass | QA |
 | T24 | white on destructive-active #680020 | pressed (new role) | 13.04 | 4.5 | Pass | new |
 | T25 | white on status-received #305890 | badge label and icon | 7.18 | 4.5 | Pass | QA |
 | T26 | white on status-being-made #883878 | badge | 7.28 | 4.5 | Pass | QA |
 | T27 | white on status-ready #307028 | badge | 6.04 | 4.5 | Pass | QA |
 | T28 | white on status-picked-up #685848 | badge | 6.82 | 4.5 | Pass | QA |
-| T29 | white on status-cancelled #B00030 | badge | 7.27 | 4.5 | Pass | QA |
+| T29 | white on status-cancelled #B00030 | badge | 7.26 | 4.5 | Pass | QA |
 | T30 | action-primary #784018 on surface | secondary button label | 7.83 | 4.5 | Pass | QA |
 | T31 | action-primary on bg-page | secondary button label on page | 7.28 | 4.5 | Pass | QA |
-| T32 | action-primary on primary-subtle #F0D8B8 | secondary hover | 5.98 | 4.5 | Pass | QA |
+| T32 | action-primary on primary-subtle #F0D8B8 | secondary hover | 5.97 | 4.5 | Pass | QA |
 | T33 | action-primary on surface-sunken | secondary on sunken | 6.77 | 4.5 | Pass | new |
-| T34 | action-primary on info-subtle / success-subtle / error-subtle | secondary button on a banner | 6.66 / 7.06 / 6.54 | 4.5 | Pass | new |
+| T34 | action-primary on info-subtle / success-subtle / error-subtle | secondary button on a banner | 6.66 / 7.06 / 6.53 | 4.5 | Pass | new |
 | T35 | action-primary on warning-subtle (attention card) | "Got it" button | 6.76 | 4.5 | Pass | new |
 | T36 | **text-link #086090 on surface** | inline link | 6.46 | 4.5 | Pass | new |
 | T37 | text-link on bg-page | link on page | 6.00 | 4.5 | Pass | new |
@@ -314,9 +314,9 @@ Method and caveats: section 1. "QA" in the last column means QA's script already
 | U7 | focus vs warning-subtle / info-subtle / success-subtle / error-subtle | ring on attention card and banners | 5.58 / 5.49 / 5.82 / 5.39 | 3 | Pass | new |
 | U8 | focus vs surface-disabled | ring on a blocked option | 4.80 | 3 | Pass | new |
 | U9 | focus-inverse #88C8E8 vs surface-inverse #281810 | ring on dark bar, toast | 9.34 | 3 | Pass | QA |
-| U10 | action-primary #784018 vs bg-page / surface / selected-bg | button fill, secondary edge, selected border | 7.28 / 7.83 / 5.98 | 3 | Pass | QA |
+| U10 | action-primary #784018 vs bg-page / surface / selected-bg | button fill, secondary edge, selected border | 7.28 / 7.83 / 5.97 | 3 | Pass | QA |
 | U11 | action-primary vs surface-sunken / warning-subtle | button on sunken, on attention card | 6.77 / 6.76 | 3 | Pass | new |
-| U12 | selected-border #784018 vs selected-bg / surface | selected option edge | 5.98 / 7.83 | 3 | Pass | QA |
+| U12 | selected-border #784018 vs selected-bg / surface | selected option edge | 5.97 / 7.83 | 3 | Pass | QA |
 | U13 | attention-border #985000 (also warning-strong, flag-border, flag-icon) vs warning-subtle | card edge, flag icon | 4.94 | 3 | Pass | QA |
 | U14 | amber-700 #985000 vs surface / bg-page / surface-sunken | edge and icon on card, page, sunken | 5.72 / 5.32 / 4.95 | 3 | Pass | QA, new |
 | U15 | info-strong #305890 vs info-subtle | icon, banner edge | 5.80 | 3 | Pass | QA |
@@ -348,6 +348,8 @@ Method and caveats: section 1. "QA" in the last column means QA's script already
 **0 failing pairs.** Closest text pairs: text-muted on surface-disabled 4.81 (+0.31), text-link on surface-disabled 4.80 (+0.30), text-muted on selected-bg 4.94 (+0.44), text-link on selected-bg 4.93 (+0.43), success-text on surface-sunken 4.96 (+0.46). Closest UI-part pair: countdown-fill-low on the track 4.31 (+1.31 over 3). Large-text relaxations are not used anywhere; Title (600) is treated as normal text.
 
 **Link rule (issue 6 decision):** links use the deeper blue **#086090** and are **always underlined** (link vs body text is 2.51:1, below the 3:1 needed to tell a link from body text without an underline, WCAG 1.4.1). With #086090 a link passes on every surface, tint and selected row (lowest 4.80), so **no "never on selected rows" placement rule is needed**. DS may still choose to keep one as a belt-and-braces rule; it is no longer required for AA.
+
+**Usage rule for success text (QA finding, 2026-12-14):** `--color-success-text` (#307028) is 4.38 on `--color-selected-bg` and 4.27 on `--color-surface-disabled`, both below 4.5. Do not place success text on those two surfaces. It passes on surface, bg-page, surface-sunken and success-subtle (sections 7.1, T46 and T47). No such placement exists in the current screens; the rule keeps it that way.
 
 ## 8. What stays unchanged
 

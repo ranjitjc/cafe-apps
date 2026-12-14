@@ -7,7 +7,7 @@
   "baseline": "tokens.css 0.3.1 / design system 0.7.0",
   "differencesFromBoard": [
     { "role": "--color-text-link", "board": "#0868A0", "final": "#086090", "why": "issue 6: link on selected-bg was 4.35, now 4.93" },
-    { "role": "--color-focus", "board": "#0868A0", "final": "#086090", "why": "one blue for link and ring; optional, board value also passes (lowest 4.35)" }
+    { "role": "--color-focus", "board": "#0868A0", "final": "#086090", "why": "one blue for link and ring; optional, board value also passes (lowest 4.23 over the listed focus backgrounds; 4.35 is the selected-background figure only)" }
   ],
   "contrastMethod": "WCAG 2.x relative luminance; ratio = (L1+0.05)/(L2+0.05); rounded down to 2 decimals; hand-computed to 6 decimals of luminance (no shell available); last digit may differ by 0.01 from a script; QA to re-run on this file",
   "palette": [
@@ -163,7 +163,7 @@
     ["T6", "#281810", "#E8F0E0", 4.5, 14.63, "text on success-subtle"],
     ["T7", "#281810", "#F8E8B8", 4.5, 14.02, "text on warning-subtle, attention-bg, flag-bg"],
     ["T8", "#281810", "#F8E0D8", 4.5, 13.55, "text on error-subtle, unavailable-bg"],
-    ["T9", "#281810", "#E0D8C8", 4.5, 12.07, "text on surface-disabled"],
+    ["T9", "#281810", "#E0D8C8", 4.5, 12.06, "text on surface-disabled"],
     ["T10", "#685848", "#FFF8F0", 4.5, 6.47, "muted on surface"],
     ["T11", "#685848", "#F8F0E0", 4.5, 6.02, "muted on page"],
     ["T12", "#685848", "#F0E8D8", 4.5, 5.60, "muted on sunken"],
@@ -176,21 +176,21 @@
     ["T19", "#FFFFFF", "#784018", 4.5, 8.25, "primary label"],
     ["T20", "#FFFFFF", "#603010", 4.5, 10.89, "primary hover label"],
     ["T21", "#FFFFFF", "#482008", 4.5, 14.13, "primary pressed label"],
-    ["T22", "#FFFFFF", "#B00030", 4.5, 7.27, "destructive label"],
+    ["T22", "#FFFFFF", "#B00030", 4.5, 7.26, "destructive label"],
     ["T23", "#FFFFFF", "#880028", 4.5, 10.10, "destructive hover label"],
     ["T24", "#FFFFFF", "#680020", 4.5, 13.04, "destructive pressed label"],
     ["T25", "#FFFFFF", "#305890", 4.5, 7.18, "status received"],
     ["T26", "#FFFFFF", "#883878", 4.5, 7.28, "status being made"],
     ["T27", "#FFFFFF", "#307028", 4.5, 6.04, "status ready"],
     ["T28", "#FFFFFF", "#685848", 4.5, 6.82, "status picked up"],
-    ["T29", "#FFFFFF", "#B00030", 4.5, 7.27, "status canceled"],
+    ["T29", "#FFFFFF", "#B00030", 4.5, 7.26, "status canceled"],
     ["T30", "#784018", "#FFF8F0", 4.5, 7.83, "secondary label on surface"],
     ["T31", "#784018", "#F8F0E0", 4.5, 7.28, "secondary label on page"],
-    ["T32", "#784018", "#F0D8B8", 4.5, 5.98, "secondary hover"],
+    ["T32", "#784018", "#F0D8B8", 4.5, 5.97, "secondary hover"],
     ["T33", "#784018", "#F0E8D8", 4.5, 6.77, "secondary on sunken"],
     ["T34a", "#784018", "#E0E8F0", 4.5, 6.66, "secondary on info banner"],
     ["T34b", "#784018", "#E8F0E0", 4.5, 7.06, "secondary on success banner"],
-    ["T34c", "#784018", "#F8E0D8", 4.5, 6.54, "secondary on error banner"],
+    ["T34c", "#784018", "#F8E0D8", 4.5, 6.53, "secondary on error banner"],
     ["T35", "#784018", "#F8E8B8", 4.5, 6.76, "secondary on attention card"],
     ["T36", "#086090", "#FFF8F0", 4.5, 6.46, "link on surface"],
     ["T37", "#086090", "#F8F0E0", 4.5, 6.00, "link on page"],
@@ -241,7 +241,7 @@
     ["U9", "#88C8E8", "#281810", 3, 9.34, "focus-inverse on surface-inverse"],
     ["U10a", "#784018", "#F8F0E0", 3, 7.28, "primary fill on page"],
     ["U10b", "#784018", "#FFF8F0", 3, 7.83, "primary fill on surface"],
-    ["U10c", "#784018", "#F0D8B8", 3, 5.98, "primary fill, selected border on selected-bg"],
+    ["U10c", "#784018", "#F0D8B8", 3, 5.97, "primary fill, selected border on selected-bg"],
     ["U11a", "#784018", "#F0E8D8", 3, 6.77, "primary fill on sunken"],
     ["U11b", "#784018", "#F8E8B8", 3, 6.76, "primary fill on attention card"],
     ["U13", "#985000", "#F8E8B8", 3, 4.94, "attention edge, flag icon on warning-subtle"],
@@ -286,5 +286,8 @@
     { "foreground": "#E8D8C0", "background": "#FFF8F0", "ratio": 1.32, "why": "decorative dividers only; countdown time also text" }
   ],
   "linkVsBodyText": { "link": "#086090", "text": "#281810", "ratio": 2.51, "rule": "always underline links (needs 3:1 or a non-color cue, WCAG 1.4.1)" },
+  "usageRules": [
+    { "role": "--color-success-text", "rule": "do not place on --color-selected-bg (4.38) or --color-surface-disabled (4.27); both below 4.5. Passes on surface, bg-page, surface-sunken, success-subtle.", "source": "QA 2026-12-14" }
+  ],
   "failingPairs": 0
 }

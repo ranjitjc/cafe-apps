@@ -80,3 +80,17 @@ Created:
 Changed:
 - `/Users/ranjit/dev/git/cafe-apps/docs/brand/level-brew/direction-a-roast.html`
 - `/Users/ranjit/dev/git/cafe-apps/docs/reviews/level-brew-brand/01-ui-brand-directions.md`
+
+## QA fixes 2026-12-14
+
+From `docs/qa/level-brew-brand/reviews/2026-12-14-direction-a-final-values.md`. No color or role value changed.
+
+1. **Blocker, fixed.** `level-brew-icon.svg` had `--palette-...` and `--color-...` inside its XML comment, which is not well-formed XML (a browser `<img>` would not decode it). The comment now reads "palette-espresso-900 (token color-surface-inverse)" and so on, with no double hyphens. The other three SVGs had none inside their comments; all four were checked: the only `--` left are the comment delimiters, and tags are closed and there are no unescaped ampersands.
+2. **Focus ratio note, fixed** in the values `.md` (intro item 2) and `differencesFromBoard[1].why` in the JSON: lowest is 4.23 over the listed focus backgrounds; 4.35 is the selected-background figure only. Still passes 3:1.
+3. **Floored ratios, fixed** (kept the "rounded down" method line): T9 12.06, T22 and T29 7.26, T32 and U10c 5.97, T34c 6.53 in `.md` and `.json`. In the `.md` only, U10 and U12 also showed 5.98 for the same pair as T32 (#784018 on #F0D8B8), so I changed them to 5.97 to stay consistent.
+4. **Usage rule added** (section 7.4 of the `.md`, and `usageRules` in the JSON): `--color-success-text` must not be placed on `--color-selected-bg` (4.38) or `--color-surface-disabled` (4.27).
+5. **QA's questions.** The maskable limit is "about 32%" (met; the real safe zone is 40%). The monochrome badge stays 96 by 96.
+
+Not changed: `direction-a-roast.html` still shows a 4.35 focus-ring-on-selected figure (that is the correct selected-background number for the board's #0868A0).
+
+Changed files: the four SVGs' master only (`icon/level-brew-icon.svg`), `direction-a-final-values.md`, `direction-a-final-values.json`, and this file.
