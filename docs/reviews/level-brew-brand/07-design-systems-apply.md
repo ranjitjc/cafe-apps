@@ -89,3 +89,63 @@ UI owns these; none is edited by me.
 - `/Users/ranjit/dev/git/cafe-apps/docs/ui/order-ahead-phone/tokens.css`
 - `/Users/ranjit/dev/git/cafe-apps/docs/ui/order-ahead-tablet/tokens.css`
 - `/Users/ranjit/dev/git/cafe-apps/docs/reviews/level-brew-brand/07-design-systems-apply.md`
+
+## Follow-up 2026-12-14 (apply review)
+
+**Author:** Design Systems. Rewritten after the original section was lost in an overwrite; reconstructed from a summary, so wording differs from the first version. Version stays **0.8.0**. Nothing rendered, no git, nothing deleted.
+
+| # | What | Decision | Where it went |
+| --- | --- | --- | --- |
+| 1 | Underline rule | Every `<a class="btn">` is underlined. Whole-row and whole-card links (`a.row`, `a.ocard--summary`) are exempt, because the row or card is the link; they keep the focus ring and the chevron. | README Color rules; `components.md` header note, §1 "Option: as link", §6 navigation row, §7 summary variant |
+| 2 | Numerals | Numbers always use the base family with tabular figures, including inside Fraunces headings, with the number wrapped in its own element. The tablet order-detail `h1` "Order 42, Sam" was a known gap (Build has since fixed it with `Numeral`). | README Typography; `components.md` header note; `patterns.md` §21.3 do and don't table |
+| 3 | Fonts cache | A fonts-only service-worker cache `level-brew-fonts-v1`. Bump the number when the font files change. Old `level-brew-fonts-*` caches are deleted on activate. Other requests are untouched. The HTTP cache and preload also cover the fonts. The tablet has no service worker. | `patterns.md` §21.1 "Offline"; README font-delivery section |
+| 4 | Package scope | Code packages are `@levelbrew/*`. Only history rows mention `@kirks` (the 0.6.0 row is annotated "package is `@levelbrew/design-system` since 2026-12-14"). Storage keys keep the `kirks.*` prefix on purpose, so devices stay signed in. | README 0.8.0 follow-up row |
+| 5 | Fraunces copyright year | `NOTICE` says 2020; the Google Fonts `OFL.txt` says 2018. Not resolved by Design Systems; open item for the owner. | README "Font delivery"; `patterns.md` §21.1 "License" |
+| 6 | Icons (§19) | The export tool is Chromium via Playwright (not resvg or sharp). Command: `pnpm --filter @levelbrew/phone icons`. It is a developer step, needs `pnpm test:e2e:install`, and is not part of `pnpm build`. File names as specified; the tablet also gets the two favicon files. `icons:check` replaces the old "Action for Build" text. It runs inside `pnpm tokens:check` and is tested in `App.test.tsx`. It covers the generated text files, SVG hex colours against token roles, source hashes in `icons.lock.json`, and the committed PNG and ICO pixels. | `patterns.md` §19 |
+| 7 | This report | Section rewritten (this one). | This file |
+
+**Owners and open items**
+- Build: wrap the number in the tablet order-detail `h1`. Since done.
+- Owner or legal: Fraunces copyright year (2020 vs 2018).
+- UI: `docs/ui/order-ahead-phone/preview.css` header said 0.3.1. Since fixed.
+- Cleanup: QA specs asserting the old name have since been updated. The untracked failed e2e run folder `e2e/runs/2026-12-14_0656_56a7102/` is still there; delete only with the Chief of Staff's go-ahead.
+- Not verified: nothing was rendered.
+
+**Files changed:** `docs/design-system/README.md`, `docs/design-system/components.md`, `docs/design-system/patterns.md`, and this report.
+
+## Follow-up 2 2026-12-14 (QA rebrand checkpoint)
+
+**Author:** Design Systems. Source: `docs/qa/level-brew-brand/reviews/2026-12-14-rebrand.md`, issues 2, 3 and 5. Version stays **0.8.0**: wording only. `tokens.css` not touched. No git, nothing deleted.
+
+| QA issue | Decision or fix | Where recorded |
+| --- | --- | --- |
+| 2 (stale version) | README header now says code is at 0.8.0 (Build bumped it), docs and code at the same version; the old "when Build carries it" text is gone. Other "built against" lines name specs, not code versions, so they are unchanged. Every remaining `@kirks` in `docs/design-system/**` is a history row with a note (0.6.0 row; the 0.8.0 row's "was `@kirks/*`"). The header names `@levelbrew/*`. | README header (line 3) |
+| 3 (blocked option name colour; Chief of Staff's decision) | A blocked option's **name is `--color-text` on `--color-surface-disabled`** (12.06, T9); the **reason is `--color-text-muted`** (4.81, T15); **only the control and the price use `--color-text-disabled`** (exempt, they carry no reason). T9 and T57 rows and the "Disabled text" rule say so. | README Color rules, table rows T9 and T57; components.md §3 "Can't be chosen" and Accessibility; README 0.8.0 changelog row |
+| 5 (underline) | Checked, no change in meaning: README Color rules (first bullet), components.md header note, §1, §6, §7 and the tablet spec's open link all agree: every `<a class="btn">` underlined; `a.row` and `a.ocard--summary` exempt (focus ring and chevron carry the affordance); a link inside a row or card still underlined. | README Color rules (first bullet); components.md header, §1, §6, §7 |
+
+**Checked against the preview rules (read only):** `docs/ui/order-ahead-phone/preview.css` line 106 and `docs/ui/order-ahead-tablet/preview.css` line 29 underline `a.btn`; `a.row` (phone, line 164, `text-decoration: none`) and `a.ocard--summary` (tablet, line 298, `text-decoration: none`) are exempt. **They match the rules; no change to `preview.css` or code for issue 5.**
+
+**For Build (issue 3):** `OptionChooser.tsx` `rowClasses(disabled)`: name `text-text`, reason `text-text-muted`, control and price `text-text-disabled`. Keep the reason in the accessible name or description. Update the test that asserts the name colour.
+
+**For UI (issue 3):** `docs/ui/order-ahead-phone/p2-item-options.html`, blocked rows: `.option__name` uses `--color-text` (not `--color-text-disabled`); reason `--color-text-muted`; control and price stay disabled. Also not mine: QA issue 6 (frame headers still cite 0.3.x).
+
+## Follow-up 3 2026-12-14 (option row large-text fix)
+
+**Author:** Design Systems. Source: Build's "QA fixes 2026-12-14" in `docs/reviews/level-brew-brand/08-build-rebrand.md` (item 1), read with `packages/design-system/src/components/OptionChooser.tsx` and `packages/design-system/src/styles/utilities.css` (`option-text`), read only. Version stays **0.8.0**: wording only. `tokens.css`, UX docs, UI frames and code not touched. No git, nothing deleted.
+
+**Decisions (Chief of Staff), as recorded in components.md §3 "Option row layout and large text":**
+1. **Wrapped price position.** The row wraps. The price stays on the label's line when it fits (pushed to the inline end); when it doesn't, it wraps **beneath the label at the inline end** of the row, not under the label's start. The old wording ("at the label's inline start") is replaced. This matches the built code: price `flex-none ms-auto`, text span `option-text`.
+2. **Last-resort break kept.** Labels wrap between words first. Only a single word longer than the row may break inside the word (`overflow-wrap: anywhere`, built as `wrap-anywhere` on the label), because it would otherwise overflow.
+
+**Utility documented:** README, in the same sentence as `grid-single-column` (Layout, 0.7.0 rule): `option-text` = `flex: 1 1 calc(var(--type-body-size) * 6)` and `min-width: 0`, built from the token.
+
+**Note on "the 0.7.0 large-text option-row sentence":** no option-row sentence exists in the 0.7.0 changelog row. The only option-row large-text wording is components.md §3 (from 0.6.7), which is the text updated. The README 0.6.7 row still says "at the label's inline start"; it is a history row and was left as written.
+
+**For UI:** `docs/ui/order-ahead-phone/p2-item-options.html` has **no large-text or 200% frame**, so no frame draws the price at the label's start. Its `.option` rule in `preview.css` is a non-wrapping row with a `white-space: nowrap` price (`.option__price`), unlike §3 (wrapping row, no nowrap anywhere). Only matters if UI adds a large-text frame (the 0.6.7 changelog row asked for one "if they have a large-text frame"): then the preview rule must wrap and draw the price beneath the label at the inline end.
+
+**For Build:** code already matches; nothing to change.
+
+**Files changed in this follow-up**
+- `/Users/ranjit/dev/git/cafe-apps/docs/design-system/components.md` (§3 option row layout, two bullets)
+- `/Users/ranjit/dev/git/cafe-apps/docs/design-system/README.md` (line 74, `option-text` sentence)
+- `/Users/ranjit/dev/git/cafe-apps/docs/reviews/level-brew-brand/07-design-systems-apply.md` (see the restore note at the top)
