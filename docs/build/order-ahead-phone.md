@@ -2,7 +2,7 @@
 
 The customer phone app: every screen and state of the phone flow, on the real sync server (build notes `order-ahead.md` §4 and §9). Read with `docs/build/order-ahead.md` (workspace, protocol, server, dev tools).
 
-**Built from:** phone flow `docs/ux/order-ahead-phone/flow.md` rev **2026-12-09a** (the cart before the first snapshot, P3-12 to P3-12b; before that 2026-12-07e); order contract **revision 5**; designs `docs/ui/order-ahead-phone/`; design system **0.6.10** in code (docs at 0.6.11 or later; the code can trail the docs for wording-only changes), first built on 0.6.6 docs, on `@levelbrew/design-system` and `@levelbrew/orders` as updated by stage A (`docs/build/order-ahead.md` §11, commit `4747288`). US conventions throughout (`lang="en-US"`, dollars, 12-hour `en-US` time through `formatTime`, "cart", "Canceled"); the cafe time zone comes from the snapshot's `timeZone`.
+**Rebrand (2026-12-14):** design system 0.8.0, name "LEVEL Brew", real app icon, self-hosted fonts: see `docs/build/order-ahead.md` §13 and the Home Screen section below. **Built from:** phone flow `docs/ux/order-ahead-phone/flow.md` rev **2026-12-09a** (the cart before the first snapshot, P3-12 to P3-12b; before that 2026-12-07e); order contract **revision 5**; designs `docs/ui/order-ahead-phone/`; design system **0.6.10** in code (docs at 0.6.11 or later; the code can trail the docs for wording-only changes), first built on 0.6.6 docs, on `@levelbrew/design-system` and `@levelbrew/orders` as updated by stage A (`docs/build/order-ahead.md` §11, commit `4747288`). US conventions throughout (`lang="en-US"`, dollars, 12-hour `en-US` time through `formatTime`, "cart", "Canceled"); the cafe time zone comes from the snapshot's `timeZone`.
 
 ## 1. Run it
 
