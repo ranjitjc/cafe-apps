@@ -175,7 +175,9 @@ function OptionRow({
         }
         aria-labelledby={option.unavailable ? undefined : `${inputId}-label`}
         aria-describedby={describedBy}
-        className="sr-only top-0 start-0"
+        // start-4: clear of the rounded corner (radius-md is 12px since 0.8.0), so a scripted
+        // click on the hidden input lands on the row and not on the page behind its corner.
+        className="sr-only top-0 start-4"
       />
       {indicator}
       <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2 py-2">

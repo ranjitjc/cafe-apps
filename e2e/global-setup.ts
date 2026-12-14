@@ -40,7 +40,7 @@ async function waitFor(url: string, child: ChildProcess, what: string): Promise<
 }
 
 export default async function globalSetup(): Promise<() => Promise<void>> {
-  const dir = mkdtempSync(join(tmpdir(), 'kirks-e2e-'));
+  const dir = mkdtempSync(join(tmpdir(), 'levelbrew-e2e-'));
   const [serverPort, phonePort, tabletPort] = [
     await freePort(),
     await freePort(),

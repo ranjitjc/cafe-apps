@@ -37,6 +37,15 @@ describe('Option chooser (components.md §3)', () => {
     expect(whole).toBeChecked();
   });
 
+  it('the hidden input sits clear of the row corner (start-4), so a scripted click on it lands on the row (radius-md is 12px since 0.8.0)', () => {
+    render(<Milk />);
+    for (const radio of screen.getAllByRole('radio')) {
+      expect(radio.className).toContain('sr-only');
+      expect(radio.className).toContain('start-4');
+      expect(radio.className).not.toContain('start-0');
+    }
+  });
+
   it('keyboard focus on a hidden input scrolls the whole row into view (0.6.8, N2)', async () => {
     const scroll = vi.fn();
     const original = Element.prototype.scrollIntoView;
