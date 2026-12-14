@@ -176,3 +176,4 @@ Design system **0.6.9** when this section was written; the package is now **0.6.
 ## QA fixes 2026-12-14
 
 - Option rows (P2) now wrap: the price drops under the label at 320 px and 200% text instead of overflowing; a blocked option's name is drawn in `--color-text` on `--color-surface-disabled`, the reason muted, only the control and price disabled-colored. The order number heading ("Order 42") puts the number in a base-family tabular `Numeral` span. Details: `docs/reviews/level-brew-brand/08-build-rebrand.md`.
+- Issue 8 (2026-12-14): the `Unavailable` tag in an option row may shrink and break its word as a last resort (`option-tag` utility), so a blocked option group no longer exceeds the screen at 320 px and 200% text. See `docs/reviews/level-brew-brand/08-build-rebrand.md`.

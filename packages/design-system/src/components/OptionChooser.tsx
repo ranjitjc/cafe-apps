@@ -184,7 +184,15 @@ function OptionRow({
         <span id={`${inputId}-label`} className="min-w-0 text-body wrap-anywhere">
           {option.label}
         </span>
-        {option.unavailable ? <ItemStateTag state="unavailable" /> : null}
+        {option.unavailable ? (
+          // The tag's longest word plus its padding can be wider than the row's text area at 320 px /
+          // 200% text (QA 2026-12-14 issue 8), and `badge-text` (break-word) keeps that word whole in
+          // the row's minimum width. So here the word may break as a last resort (components.md §3:
+          // a word longer than the row), and the tag may shrink to the row instead of widening it.
+          <span data-part="option-tag" className="option-tag">
+            <ItemStateTag state="unavailable" />
+          </span>
+        ) : null}
         {option.blockedReason ? (
           <span id={reasonId} className="w-full text-caption text-text-muted">
             {option.blockedReason}

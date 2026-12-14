@@ -196,6 +196,24 @@
 }
 
 /*
+ * Tag inside an option row (components.md §3, QA 2026-12-14 issue 8: 320 px, 200% text). The tag's
+ * longest word plus its padding can be wider than the row's text area; `badge-text` keeps that word
+ * whole in the row's minimum width, so here the tag may shrink to the row and the word may break as
+ * a last resort (a word longer than the row). Elsewhere tags are unchanged.
+ */
+@utility option-tag {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  & [data-part='item-state-tag'] {
+    min-width: 0;
+  }
+  & .badge-text {
+    overflow-wrap: anywhere;
+  }
+}
+
+/*
  * Button box (components.md §1 "Label wrapping: between words only", 0.6.10): at least the control
  * height (grows with the label's lines), never narrower than the target minimum or the longest
  * word, never wider than its container. `min-content` is only the longest word because the label

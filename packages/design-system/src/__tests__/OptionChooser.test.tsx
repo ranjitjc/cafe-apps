@@ -217,6 +217,19 @@ describe('Option chooser (components.md §3)', () => {
     expect(row.querySelector('[id$="-secondary"]')!.className).toContain('ms-auto');
   });
 
+  it('the Unavailable tag may shrink and break its word as a last resort, so it never widens the row (QA 2026-12-14 issue 8, 320 px at 200% text)', () => {
+    render(<Milk />);
+    const row = screen.getByText('Soy milk').closest('[data-part="option-row"]')!;
+    const wrap = row.querySelector('[data-part="option-tag"]')!;
+    expect(wrap).not.toBeNull();
+    // `option-tag` (utilities.css): min-width 0, max-width 100%, tag may shrink, word may break last
+    expect(wrap.className).toContain('option-tag');
+    expect(wrap.className).not.toMatch(/nowrap/);
+    expect(wrap.querySelector('[data-part="item-state-tag"]')).not.toBeNull();
+    // the tag stays in the text span, next to the label (blocked-name rule unchanged)
+    expect(wrap.parentElement).toBe(screen.getByText('Soy milk').parentElement);
+  });
+
   it('a blocked option: name in --color-text, reason muted, only the control and price use disabled colors', () => {
     render(<Milk />);
     const row = screen.getByText('Soy milk').closest('[data-part="option-row"]')!;
