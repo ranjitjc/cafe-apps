@@ -30,14 +30,35 @@ function loadWorker(windows: { url: string; focus: () => Promise<unknown> }[] = 
       openWindow: vi.fn(async () => null),
     },
   };
+  // A tiny in-memory Cache Storage, for the font cache (design system 0.8.0 patterns.md §21).
+  const stores = new Map<string, Map<string, unknown>>();
+  const caches = {
+    stores,
+    open: async (name: string) => {
+      if (!stores.has(name)) stores.set(name, new Map());
+      const store = stores.get(name)!;
+      return {
+        addAll: async (urls: string[]) => {
+          for (const u of urls) store.set(new URL(u, 'https://cafe.example').href, `body:${u}`);
+        },
+      };
+    },
+    keys: async () => [...stores.keys()],
+    delete: async (name: string) => stores.delete(name),
+    match: async (req: { url: string }) => {
+      for (const store of stores.values()) if (store.has(req.url)) return store.get(req.url);
+      return undefined;
+    },
+  };
+  const fetchMock = vi.fn(async (req: { url: string }) => `network:${req.url}`);
   const code = readFileSync(resolve(import.meta.dirname, '../../public/sw.js'), 'utf8');
-  new Function('self', 'URL', code)(self, URL);
+  new Function('self', 'URL', 'caches', 'fetch', code)(self, URL, caches, fetchMock);
   const fire = async (type: string, event: Record<string, unknown>) => {
     let wait: Promise<unknown> = Promise.resolve();
     handlers[type]!({ ...event, waitUntil: (p: Promise<unknown>) => (wait = p) });
     await wait;
   };
-  return { self, handlers, fire };
+  return { self, handlers, fire, caches, fetchMock };
 }
 
 const payload = {
@@ -110,12 +131,41 @@ describe('sw.js', () => {
     expect(other).not.toHaveBeenCalled();
   });
 
-  it('install skips waiting and activate claims the clients', async () => {
+  it('install caches the two font files and skips waiting; activate drops older font caches and claims the clients', async () => {
     const w = loadWorker();
-    w.handlers.install!({});
+    await w.caches.open('level-brew-fonts-v0');
+    await w.caches.open('something-else');
+    await w.fire('install', {});
     expect(w.self.skipWaiting).toHaveBeenCalled();
+    const cached = [...(w.caches.stores.get('level-brew-fonts-v1')?.keys() ?? [])];
+    expect(cached).toEqual([
+      'https://cafe.example/fonts/PublicSans-latin-wght.woff2',
+      'https://cafe.example/fonts/Fraunces-latin-600-700.woff2',
+    ]);
     await w.fire('activate', {});
     expect(w.self.clients.claim).toHaveBeenCalled();
+    expect([...w.caches.stores.keys()].sort()).toEqual(['level-brew-fonts-v1', 'something-else']);
+  });
+
+  it('fetch: only the two font files are answered from the cache; every other request is left alone', async () => {
+    const w = loadWorker();
+    await w.fire('install', {});
+    const respond = async (url: string, method = 'GET') => {
+      const respondWith = vi.fn();
+      w.handlers.fetch!({ request: { url, method }, respondWith });
+      return respondWith.mock.calls[0]?.[0] as Promise<unknown> | undefined;
+    };
+    expect(await respond('https://cafe.example/fonts/PublicSans-latin-wght.woff2')).toBe(
+      'body:/fonts/PublicSans-latin-wght.woff2',
+    );
+    expect(await respond('https://cafe.example/api/menu')).toBeUndefined();
+    expect(await respond('https://cafe.example/')).toBeUndefined();
+    expect(
+      await respond('https://other.example/fonts/PublicSans-latin-wght.woff2'),
+    ).toBeUndefined();
+    expect(
+      await respond('https://cafe.example/fonts/PublicSans-latin-wght.woff2', 'POST'),
+    ).toBeUndefined();
   });
 });
 

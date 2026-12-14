@@ -192,7 +192,7 @@ export function useBlockedReason(): string | null {
 }
 
 /**
- * Page title (copy deck §4.5): "{screen title} · Kirk's Cafe counter", set on every screen
+ * Page title (copy deck §4.5): "{screen title} · LEVEL Brew counter", set on every screen
  * change and only then. Dialogs and states never change it; it is never announced. A layout
  * effect, so it is set in the same step as the screen's focus handling (§4.5.3 rule 1).
  */

@@ -95,9 +95,9 @@ Also tested: announcements (§5.4; every status, flag, outcome and connection ke
 
 ## 6. Home Screen (design system 0.4.0 patterns.md §19)
 
-- `public/manifest.webmanifest`: `name` and `short_name` "Kirk's Cafe" (`app.name`, `app.short_name`), `theme_color` and `background_color` from `--color-bg-page`, `display: standalone`, icons 192, 512 and maskable 512.
-- Icons, Apple touch icon, favicons (`.ico` and `.svg`) and the notification badge are drawn from the tokens (`--color-action-primary`, `--color-text-on-fill`, `--color-bg-page`, `--icon-stroke-width`) and Lucide `coffee` (from the design system's pinned lucide-react) by `scripts/icons.ts`, with a small built-in rasteriser and PNG/ICO encoder (`scripts/raster.ts`). **No new dependency was added.** The head tags in `index.html` sit between `generated:head` markers.
-- Drift: `icons:check` and a test fail when any generated file differs from what the tokens and copy produce. Licence notices (Lucide ISC, Feather MIT): `public/ICONS-LICENSE.md`.
+- `public/manifest.webmanifest`: `name` and `short_name` "LEVEL Brew" (`app.name`, `app.short_name`), `theme_color` and `background_color` `#F8F0E0` (`--color-bg-page`), `display: standalone`, icons 192, 512 and maskable 512 (design system 0.8.0).
+- Icons (0.8.0, replaces the 0.4.0 Lucide placeholder): the Apple touch icon, the three manifest icons, the notification badge and both favicons are exported by `scripts/icons.ts` from the four SVG sources in `docs/brand/level-brew/icon/` (rendered by Chromium through Playwright, already a dev dependency; **no new dependency**; fixed PNG container and ICO writer in `scripts/raster.ts`). The head tags in `index.html` sit between `generated:head` markers; the two font preload links sit after them.
+- Drift: `icons:check` (part of `pnpm tokens:check`, and a test in `App.test.tsx`) fails when a generated text file differs from a fresh generation, when the hex colors in the SVG sources, the manifest or the meta `theme-color` stop equalling the role tokens (`--color-surface-inverse`, `--color-text-inverse`, `--color-brand-accent`, `--color-bg-page`), when a source SVG changed since export (hashes in `scripts/icons.lock.json`), or when the exported PNG and ICO pixels (size, background, cup, level line, badge transparency and margin) no longer match. Notices (own artwork; Lucide ISC and Feather MIT for the in-app icons; fonts OFL): `public/ICONS-LICENSE.md`.
 
 ## 7. Real-server check (2026-12-07)
 

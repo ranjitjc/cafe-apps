@@ -45,7 +45,7 @@ describe('P1 Menu', () => {
     expect(
       screen.getByRole('link', { name: phoneCopy['menu.basket_button.empty'] }),
     ).toHaveAttribute('href', '/basket');
-    expect(document.title).toBe("Menu · Kirk's Cafe");
+    expect(document.title).toBe('Menu · LEVEL Brew');
     await expectNoAxeViolations(document.body);
   });
 
@@ -53,7 +53,7 @@ describe('P1 Menu', () => {
     const h = setup({ online: false });
     await h.tick(0);
     expect(screen.getByText(phoneCopy['menu.first_load_offline'])).toBeInTheDocument();
-    expect(document.title).toBe("Menu · Kirk's Cafe");
+    expect(document.title).toBe('Menu · LEVEL Brew');
     h.setOnline(true);
     await user().click(screen.getByRole('button', { name: phoneCopy['common.try_again'] }));
     await h.connect();
@@ -125,7 +125,7 @@ describe('P1 Menu', () => {
     expect(basket).toHaveTextContent(phoneText('menu.basket_button', { count: 1 }));
     await h.tick(50);
     expect(document.activeElement).toHaveAccessibleName(/Latte/);
-    expect(document.title).toBe("Menu · Kirk's Cafe");
+    expect(document.title).toBe('Menu · LEVEL Brew');
   });
 });
 

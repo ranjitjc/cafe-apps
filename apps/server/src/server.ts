@@ -616,7 +616,7 @@ export async function startServer(
   const shownHost = config.host === '0.0.0.0' ? 'localhost' : config.host;
   scheduler.start();
 
-  log.info(`Kirk's Cafe order server, protocol v${PROTOCOL_VERSION}`);
+  log.info(`LEVEL Brew order server, protocol v${PROTOCOL_VERSION}`);
   log.info(
     `database ${config.databasePath} (schema v${SCHEMA_VERSION}, ${service.orderCount} order(s), menu ${service.menu.items.length} items)`,
   );

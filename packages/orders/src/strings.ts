@@ -252,9 +252,9 @@ export const phoneCopy = {
   // is the locked push.* text. The server sends it filled in the payload (apps/server push.ts).
   'push.title': 'Order {n}',
   // §5.2 app name (rev 2026-12-05c): manifest name / short_name, apple-mobile-web-app-title, <title>.
-  'app.name': "Kirk's Cafe",
-  'app.short_name': "Kirk's Cafe",
-  'app.title': "Kirk's Cafe",
+  'app.name': 'LEVEL Brew',
+  'app.short_name': 'LEVEL Brew',
+  'app.title': 'LEVEL Brew',
   // §5.5 Page titles (rev 2026-12-05d): "{screen title} · {app title}", set on every screen change.
   'title.format': '{screen title} · {app title}',
   'title.menu': 'Menu',
@@ -413,7 +413,7 @@ export const tabletCopy = {
   'detail.heading': 'Order {n}, {first name}',
 
   // §4.5 Page titles (rev 2026-12-05c): "{screen title} · {app title}"
-  'app.title': "Kirk's Cafe counter",
+  'app.title': 'LEVEL Brew counter',
   'title.format': '{screen title} · {app title}',
   'title.orders': 'Orders',
   'title.order': 'Order {n}, {first name}',

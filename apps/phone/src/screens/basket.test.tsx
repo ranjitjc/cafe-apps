@@ -36,11 +36,11 @@ const basketLines = () =>
   ).lines;
 
 describe('P2 Item options', () => {
-  it('P2-1: heading, defaults chosen, quantity 1, price updates; title "{menu item} · Kirk\'s Cafe"; back names its target', async () => {
+  it('P2-1: heading, defaults chosen, quantity 1, price updates; title "{menu item} · LEVEL Brew"; back names its target', async () => {
     const h = setup({ path: '/item/latte' });
     await h.connect();
     expect(screen.getByRole('heading', { level: 1, name: 'Latte' })).toBeInTheDocument();
-    expect(document.title).toBe("Latte · Kirk's Cafe");
+    expect(document.title).toBe('Latte · LEVEL Brew');
     expect(screen.getByRole('radio', { name: /Regular/ })).toBeChecked();
     expect(screen.getByRole('radio', { name: /Whole milk/ })).toBeChecked();
     expect(screen.getByRole('checkbox', { name: /Extra shot/ })).not.toBeChecked();
@@ -185,7 +185,7 @@ describe('P3 Your cart', () => {
     seedBasket([LATTE_OAT, CROISSANT]);
     const h = setup({ path: '/basket' });
     await h.connect();
-    expect(document.title).toBe("Your cart · Kirk's Cafe");
+    expect(document.title).toBe('Your cart · LEVEL Brew');
     expect(h.page.getByText('2 x Latte')).toBeInTheDocument();
     expect(h.page.getByText('Regular, Oat milk')).toBeInTheDocument();
     expect(h.page.getByText('$7.60')).toBeInTheDocument();
@@ -490,7 +490,7 @@ describe('P4 Pickup time', () => {
     seedBasket([CROISSANT]);
     const h = setup({ path: '/pickup' });
     await h.connect();
-    expect(document.title).toBe("Pickup time · Kirk's Cafe");
+    expect(document.title).toBe('Pickup time · LEVEL Brew');
     expect(
       screen.getByRole('heading', { level: 1, name: phoneCopy['pickup.heading'] }),
     ).toBeInTheDocument();
@@ -500,7 +500,7 @@ describe('P4 Pickup time', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: phoneCopy['pay.heading'] }),
     ).toBeInTheDocument();
-    expect(document.title).toBe("Check and pay · Kirk's Cafe");
+    expect(document.title).toBe('Check and pay · LEVEL Brew');
   });
 
   it('P4-2 times in 15-minute steps; P4-3 "Choose a pickup time." with focus on the list', async () => {

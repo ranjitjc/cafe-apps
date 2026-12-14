@@ -89,7 +89,7 @@ describe('copy is word for word from the UX copy decks', () => {
     );
   });
 
-  it('flows include rev 2026-12-07c and the contract is revision 5 (the revisions this copy follows)', () => {
+  it('flows include rev 2026-12-07c and the contract is revision 6 (the revisions this copy follows)', () => {
     // Later behavior-only revisions (no copy change) may follow; the copy is from 2026-12-07c.
     expect(phoneFlow).toContain('| Phase 5, 2026-12-07c |');
     expect(tabletFlow).toContain('| Phase 5, 2026-12-07c |');
@@ -97,7 +97,9 @@ describe('copy is word for word from the UX copy decks', () => {
     // focus) and tablet focus rules 2 and 5.
     expect(phoneFlow).toContain('| Phase 5, 2026-12-07e |');
     expect(tabletFlow).toContain('| Phase 5, 2026-12-07e |');
-    expect(contract).toMatch(/^\*\*Status:\*\* Revision 5 /m);
+    // Revision 6 (2026-12-12) is the brand name only (LEVEL Brew); the wording follows revision 5.
+    expect(contract).toMatch(/^\*\*Status:\*\* Revision 6 /m);
+    expect(contract).toContain('Revision 5 (2026-12-07');
   });
 
   it("every key with its own deck row has that row's Text word for word (strict, not just 'somewhere in the file')", () => {
@@ -149,7 +151,7 @@ describe('copy is word for word from the UX copy decks', () => {
         'screen title': tabletText('title.order', { n: 42, 'first name': 'Sam' }),
         'app title': tabletCopy['app.title'],
       }),
-    ).toBe("Order 42, Sam · Kirk's Cafe counter");
+    ).toBe('Order 42, Sam · LEVEL Brew counter');
   });
 
   it('push.title is the deck row word for word (phone §5.2, §4.15)', () => {
@@ -162,9 +164,9 @@ describe('copy is word for word from the UX copy decks', () => {
   it('phone app name and page titles are the deck rows word for word (phone §5.2, §5.5, rev 2026-12-05d)', () => {
     expect(phoneFlow).toContain('| Phase 5, 2026-12-05d |');
     expect(phoneFlow).toContain(`| app.name | Web app manifest \`name\``);
-    expect(phoneFlow).toMatch(/\| app\.name \| [^|]+\| Kirk's Cafe \|/);
-    expect(phoneFlow).toMatch(/\| app\.short_name \| [^|]+\| Kirk's Cafe \|/);
-    expect(phoneFlow).toMatch(/\| app\.title \| [^|]+\| Kirk's Cafe \|/);
+    expect(phoneFlow).toMatch(/\| app\.name \| [^|]+\| LEVEL Brew \|/);
+    expect(phoneFlow).toMatch(/\| app\.short_name \| [^|]+\| LEVEL Brew \|/);
+    expect(phoneFlow).toMatch(/\| app\.title \| [^|]+\| LEVEL Brew \|/);
     expect(phoneFlow).toContain(`| title.format | ${phoneCopy['title.format']} |`);
     const rows: [string, string][] = [
       ['title.menu', 'Menu'],
@@ -188,7 +190,7 @@ describe('copy is word for word from the UX copy decks', () => {
         'screen title': phoneText('title.order', { n: 42 }),
         'app title': phoneCopy['app.title'],
       }),
-    ).toBe("Order 42 · Kirk's Cafe");
+    ).toBe('Order 42 · LEVEL Brew');
   });
 
   it('the shared labels match the contract (§6)', () => {

@@ -1,5 +1,5 @@
 /**
- * Kirk's Cafe customer phone app (order ahead): routes for P1 to P7, the design-system provider
+ * LEVEL Brew customer phone app (order ahead): routes for P1 to P7, the design-system provider
  * (assertive live region on the phone), the sync client and the app-wide controllers.
  *
  * Routes (the order page path is also the push tap target, phone flow §4.15):

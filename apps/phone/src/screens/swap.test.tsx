@@ -44,7 +44,7 @@ describe('P6-S Swap picker', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Choose a swap for Latte' }),
     ).toBeInTheDocument();
-    expect(document.title).toBe("Choose a swap for Latte · Kirk's Cafe");
+    expect(document.title).toBe('Choose a swap for Latte · LEVEL Brew');
     expect(h.page.getByText(phoneCopy['swap.picker_hint'])).toBeInTheDocument();
     expect(h.page.getByText(phoneText('notice.time_left', { m: 5 }))).toBeInTheDocument();
     const names = screen
@@ -72,7 +72,7 @@ describe('P6-S Swap picker', () => {
     await user().click(screen.getByRole('button', { name: 'Refund this item, Latte' }));
     await h.tick(10);
     expect(screen.getByRole('heading', { level: 1, name: 'Order 42' })).toBeInTheDocument();
-    expect(document.title).toBe("Order 42 · Kirk's Cafe");
+    expect(document.title).toBe('Order 42 · LEVEL Brew');
     expect(h.last('customer_action').action).toEqual({ type: 'refund_item', itemId: 'item-1' });
     // Focus on that item's "Refunding…" button on P6, the same place as a tap on P6.
     expect(document.activeElement).toHaveAccessibleName('Refund this item, Latte');
@@ -178,7 +178,7 @@ describe('P2 swap mode', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Swap for Flat white' }),
     ).toBeInTheDocument();
-    expect(document.title).toBe("Swap for Flat white · Kirk's Cafe");
+    expect(document.title).toBe('Swap for Flat white · LEVEL Brew');
     expect(h.page.getByText(phoneText('swap.quantity', { quantity: 2 }))).toBeInTheDocument();
     expect(h.page.getByText(phoneText('swap.difference', { amount: '$1.00' }))).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: phoneCopy['item.increase'] })).toBeNull();
@@ -283,7 +283,7 @@ describe('P2 swap mode', () => {
     await replyAction(h, { refusal: { kind: 'invalid', detail: 'price rule' }, order });
     await h.tick(50);
     expect(screen.getByRole('heading', { level: 1, name: 'Order 42' })).toBeInTheDocument();
-    expect(document.title).toBe("Order 42 · Kirk's Cafe");
+    expect(document.title).toBe('Order 42 · LEVEL Brew');
     expect(document.activeElement?.textContent).toBe(phoneCopy['action.not_applied']);
     expect(document.activeElement).not.toHaveAttribute('role');
     // The notice is still there: "Choose a swap" again opens the picker.
@@ -331,7 +331,7 @@ describe('P2 swap mode', () => {
     expect(document.activeElement).toBe(
       screen.getByRole('heading', { level: 1, name: phoneCopy['action.order_not_found'] }),
     );
-    expect(document.title).toBe("Order 42 · Kirk's Cafe");
+    expect(document.title).toBe('Order 42 · LEVEL Brew');
   });
 
   it('P6-N4 then P6-N3: the swap reply is lost in a drop; the snapshot shows it went through: P6-14 focused', async () => {

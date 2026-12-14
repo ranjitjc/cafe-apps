@@ -97,7 +97,7 @@ describe('T0-2, T0-3 and the way into the step', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Orders' })).toBeInTheDocument();
     expect(screen.queryByRole('button')).toBeNull();
     expect(screen.queryByRole('textbox')).toBeNull();
-    expect(document.title).toBe("Orders · Kirk's Cafe counter");
+    expect(document.title).toBe('Orders · LEVEL Brew counter');
     await expectNoAxeViolations(document.body);
   });
 
@@ -187,7 +187,7 @@ describe('T0-2, T0-3 and the way into the step', () => {
       ),
     ).toBeVisible();
     expect(screen.queryByRole('button')).toBeNull();
-    expect(document.title).toBe("Orders · Kirk's Cafe counter");
+    expect(document.title).toBe('Orders · LEVEL Brew counter');
     await act(async () => void (await vi.advanceTimersByTimeAsync(11_000)));
     expect(h.sockets.length).toBeGreaterThan(1); // asked again, no tap needed
     answer(statusSocket(h), needed());
@@ -217,7 +217,7 @@ describe('T0-4 the passcode step, T0-6 entering', () => {
     expect(field()).not.toHaveAttribute('maxlength');
     expect(field()).toHaveAccessibleDescription(c['passcode.hint']);
     expect(screen.getByRole('button', { name: 'Show passcode' })).toBeVisible();
-    expect(document.title).toBe("Barista passcode · Kirk's Cafe counter");
+    expect(document.title).toBe('Barista passcode · LEVEL Brew counter');
     expect(slot()).toBeEmptyDOMElement();
     expect(statusSlot()).toBeEmptyDOMElement();
     expect(banner()).toBeNull();
@@ -407,7 +407,7 @@ describe('T0-8 checking, T0-9 wrong, T0-15 success', () => {
     expect(tokens.value).toBe('v1.nonce.mac');
     expect(screen.queryByLabelText('Passcode')).toBeNull();
     expect(screen.queryByRole('heading', { name: 'Barista passcode' })).toBeNull();
-    expect(document.title).toBe("Orders · Kirk's Cafe counter");
+    expect(document.title).toBe('Orders · LEVEL Brew counter');
     expect(h.screenControl.enter).toHaveBeenCalledOnce();
     const conn = h.server();
     act(() => conn.open());
@@ -517,7 +517,7 @@ describe('T0-11 locked out on arrival (also after a reload during a lockout)', (
     expect(slot()).toBeEmptyDOMElement();
     expect(field()).toHaveAttribute('aria-disabled', 'true');
     expect(submitButton()).toHaveAttribute('aria-disabled', 'true');
-    expect(document.title).toBe("Barista passcode · Kirk's Cafe counter");
+    expect(document.title).toBe('Barista passcode · LEVEL Brew counter');
     await expectNoAxeViolations(document.body);
   });
 
@@ -649,7 +649,7 @@ describe('T0-5 signed out (a stored token stops working)', () => {
       'passcode.signed_out.paused',
     ] as const)
       expect(b).toHaveTextContent(c[key]);
-    expect(document.title).toBe("Barista passcode · Kirk's Cafe counter");
+    expect(document.title).toBe('Barista passcode · LEVEL Brew counter');
     expect(tokens.value).toBeNull(); // the dead token is dropped
     expect(screen.queryByText(/Reconnecting/)).toBeNull();
     expect(screen.queryByText(/offline/i)).toBeNull();
@@ -706,7 +706,7 @@ describe('T0-5 signed out (a stored token stops working)', () => {
     expect(screen.queryByText(/Reconnecting|offline|Last updated/i)).toBeNull();
     expect(banner()).toHaveFocus();
     expect(banner()).toHaveTextContent("You've been signed out.");
-    expect(document.title).toBe("Barista passcode · Kirk's Cafe counter");
+    expect(document.title).toBe('Barista passcode · LEVEL Brew counter');
     answer(statusSocket(h), needed(0));
     // No second barista_action is ever sent, and the old order's name is nowhere on the page.
     await act(async () => void (await vi.advanceTimersByTimeAsync(90_000)));

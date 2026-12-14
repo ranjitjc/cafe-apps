@@ -1,4 +1,4 @@
-# Kirk's Cafe order-ahead: work plan
+# LEVEL Brew order-ahead: work plan
 
 Dec 3, 2026 · @Ranjit J.
 

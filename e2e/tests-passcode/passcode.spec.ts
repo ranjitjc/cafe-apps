@@ -56,7 +56,7 @@ test('first visit: the passcode step, a wrong try, then the right one; the order
   await tablet.goto(env.tabletUrl);
   await expect(tablet.getByRole('heading', { name: 'Barista passcode', level: 1 })).toBeVisible();
   await expect(passcodeField(tablet)).toBeFocused();
-  await expect(tablet).toHaveTitle("Barista passcode · Kirk's Cafe counter");
+  await expect(tablet).toHaveTitle('Barista passcode · LEVEL Brew counter');
 
   await enter(tablet, WRONG);
   await expect(tablet.getByText("That passcode isn't right. 4 tries left.")).toBeVisible();

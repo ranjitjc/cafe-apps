@@ -39,7 +39,7 @@ describe('T0 start screen', () => {
     expect(button).toHaveFocus();
     expect(screen.getByRole('heading', { level: 1, name: 'Orders' })).toBeInTheDocument();
     expect(screen.getByText('Tap Show orders so the tablet can play order sounds.')).toBeVisible();
-    expect(document.title).toBe("Orders · Kirk's Cafe counter");
+    expect(document.title).toBe('Orders · LEVEL Brew counter');
     expect(h.sockets).toHaveLength(0);
     await expectNoAxeViolations(document.body);
 
@@ -57,7 +57,7 @@ describe('T0 start screen', () => {
     // T1-1: loading, no actions, title unchanged.
     expect(screen.getByText('Loading orders…').closest('[role="status"]')).not.toBeNull();
     expect(screen.queryByRole('link', { name: 'Finished today' })).toBeNull();
-    expect(document.title).toBe("Orders · Kirk's Cafe counter");
+    expect(document.title).toBe('Orders · LEVEL Brew counter');
   });
 
   it('a reload on another screen still starts on T0, then goes to the order list', async () => {
@@ -190,7 +190,7 @@ describe('T1 order list', () => {
     const summary = screen.getByRole('button', { name: '2 orders to check' });
     await h.user.click(summary);
     expect(screen.getByRole('heading', { level: 1, name: 'Order 5, Kofi' })).toHaveFocus();
-    expect(document.title).toBe("Order 5, Kofi · Kirk's Cafe counter");
+    expect(document.title).toBe('Order 5, Kofi · LEVEL Brew counter');
   });
 
   it('T1-7 ordering hours end, then start: nothing extra on the order list (no message, no sound, no announcement)', async () => {

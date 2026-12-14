@@ -61,9 +61,9 @@ You can still call a specialist on its own from a normal `claude` session in thi
 
 ## Running the apps
 
-Kirk's Cafe order-ahead: a customer phone app, a counter tablet app and a small sync server, all TypeScript, in one pnpm workspace. Build notes, package APIs and the sync protocol: [`docs/build/order-ahead.md`](docs/build/order-ahead.md).
+LEVEL Brew order-ahead: a customer phone app, a counter tablet app and a small sync server, all TypeScript, in one pnpm workspace. Build notes, package APIs and the sync protocol: [`docs/build/order-ahead.md`](docs/build/order-ahead.md).
 
-Needs Node.js 22 (`.nvmrc`; `nvm use`) and pnpm 12 (`corepack enable`).
+Needs Node.js 22 (`.nvmrc`; `nvm use`) and pnpm 12 (`corepack enable`). Fonts (Public Sans and Fraunces) and icons are in the repo; the apps request no third-party fonts.
 
 ```sh
 pnpm install          # once
@@ -147,7 +147,9 @@ From the repo root, after `nvm use` and `pnpm install`:
 | `pnpm lint` | ESLint, then Prettier (`--check`). It reports 19 known `react-refresh/only-export-components` warnings in `apps/phone/src` and no errors. |
 | `pnpm test` | Unit and component tests in every package (Vitest, Testing Library, axe), one package at a time |
 | `pnpm build` | Builds every package and app |
-| `pnpm tokens:check` | Fails if the generated tokens differ from `docs/design-system/tokens.css` (`pnpm tokens` regenerates them) |
+| `pnpm tokens:check` | Fails if the generated tokens differ from `docs/design-system/tokens.css` (`pnpm tokens` regenerates them); also runs `fonts:check` and the phone's `icons:check` (below) |
+| `pnpm fonts:check` | Fails if a font copy in `apps/*/public/fonts/` differs from `packages/design-system/src/fonts/` (`pnpm fonts` copies them; `pnpm dev` and `pnpm build` do it first) |
+| `pnpm --filter @kirks/phone icons:check` | The icon drift check: fails if the icon SVG sources, manifest, `<meta name="theme-color">`, favicon files or exported PNG pixels no longer match the role colors in `docs/design-system/tokens.css` or the copy deck. `pnpm --filter @kirks/phone icons` re-exports them from `docs/brand/level-brew/icon/` (needs Chromium once: `pnpm test:e2e:install`) |
 
 To run one package, filter by name: `pnpm --filter @kirks/phone test` (also `typecheck` and `build`). The names are `@kirks/phone`, `@kirks/tablet`, `@kirks/server`, `@kirks/orders` and `@kirks/design-system`.
 
@@ -234,4 +236,4 @@ Every change goes through a pull request. Never commit or push directly to `main
 
 Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-The sample menu, the "Kirk's Cafe" name and any logo are not licensed for use as trademarks or branding. The license grants no trademark rights (Apache-2.0 section 6).
+The sample menu, the "LEVEL Brew" name and any logo are not licensed for use as trademarks or branding. The license grants no trademark rights (Apache-2.0 section 6).

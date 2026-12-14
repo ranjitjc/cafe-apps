@@ -10,7 +10,7 @@ import { defaultConfig, formatMoney, formatTime, phoneCopy } from '@kirks/orders
 import { T0, min, sec } from '@kirks/orders/test-fixtures';
 import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { iconDrift, tokenValue } from '../scripts/icons.ts';
+import { hexOf, iconDrift, svgColourProblems } from '../scripts/icons.ts';
 import {
   cancelledAnnouncement,
   outcomeTakesFocus,
@@ -52,7 +52,7 @@ describe('phone app', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Coffee' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Latte/ })).toHaveAttribute('href', '/item/latte');
     expect(screen.getByTestId('live-assertive')).toBeInTheDocument();
-    expect(document.title).toBe("Menu · Kirk's Cafe");
+    expect(document.title).toBe('Menu · LEVEL Brew');
     await expectNoAxeViolations(document.body);
   });
 });
@@ -140,8 +140,8 @@ describe('dev panel', () => {
 
 describe('page titles (§5.5)', () => {
   it('title.format with the app title; app.title alone is the fallback', () => {
-    expect(documentTitle('Your basket')).toBe("Your basket · Kirk's Cafe");
-    expect(documentTitle(null)).toBe("Kirk's Cafe");
+    expect(documentTitle('Your basket')).toBe('Your basket · LEVEL Brew');
+    expect(documentTitle(null)).toBe('LEVEL Brew');
   });
 
   it('index.html keeps the static fallback title and the Home Screen tags', () => {
@@ -159,10 +159,10 @@ describe('page titles (§5.5)', () => {
     await h.connect();
     const u = user();
     await u.click(screen.getByRole('link', { name: /Flat white/ }));
-    expect(document.title).toBe("Flat white · Kirk's Cafe");
+    expect(document.title).toBe('Flat white · LEVEL Brew');
     expect(document.activeElement).toHaveAccessibleName('Flat white');
     await u.click(screen.getByRole('link', { name: phoneCopy['common.back.to_menu'] }));
-    expect(document.title).toBe("Menu · Kirk's Cafe");
+    expect(document.title).toBe('Menu · LEVEL Brew');
   });
 });
 
@@ -174,22 +174,49 @@ describe('Home Screen files (patterns.md §19)', () => {
     expect(m.name).toBe(phoneCopy['app.name']);
     expect(m.short_name).toBe(phoneCopy['app.short_name']);
     expect((m.short_name as string).length).toBeLessThanOrEqual(12);
-    expect(m.theme_color).toBe(tokenValue('--color-bg-page'));
-    expect(m.background_color).toBe(tokenValue('--color-bg-page'));
+    // Resolved hex of --color-bg-page (cream-100), written uppercase as in patterns.md §19.1.
+    expect(m.theme_color).toBe('#F8F0E0');
+    expect(m.background_color).toBe('#F8F0E0');
+    expect(m.theme_color).toBe(hexOf('--color-bg-page'));
     expect(m.display).toBe('standalone');
     expect(
       (m.icons as { src: string; purpose: string }[]).map((i) => `${i.src} ${i.purpose}`),
     ).toEqual(['/icon-192.png any', '/icon-512.png any', '/icon-maskable-512.png maskable']);
   });
 
+  it('the page meta theme-color equals the manifest theme_color and --color-bg-page', () => {
+    const html = readFileSync(resolve(import.meta.dirname, '../index.html'), 'utf8');
+    expect(html).toContain(`<meta name="theme-color" content="${hexOf('--color-bg-page')}" />`);
+    expect(html).toContain('<link rel="icon" href="/favicon.ico" sizes="32x32" />');
+    expect(html).toContain('<link rel="icon" href="/favicon.svg" type="image/svg+xml" />');
+  });
+
+  it('the icon SVG sources carry exactly the role colours (surface-inverse, text-inverse, brand-accent)', () => {
+    expect(svgColourProblems()).toEqual([]);
+    expect(hexOf('--color-surface-inverse')).toBe('#281810');
+    expect(hexOf('--color-text-inverse')).toBe('#F8F0E0');
+    expect(hexOf('--color-brand-accent')).toBe('#E8A838');
+  });
+
+  it('the drift check catches a stale SVG colour', () => {
+    const wrong = (name: string) =>
+      readFileSync(
+        resolve(import.meta.dirname, '../../../docs/brand/level-brew/icon', name),
+        'utf8',
+      ).replace(/#E8A838/gi, '#E8A839');
+    expect(svgColourProblems(wrong).length).toBeGreaterThan(0);
+  });
+
   it('drift check: every generated icon, the manifest and the head tags match the tokens and copy', async () => {
     expect(await iconDrift()).toEqual([]);
   }, 30_000);
 
-  it('the licence notices sit next to the icons', () => {
+  it('the notices next to the icons: own artwork, Lucide for the in-app icons, fonts under OFL', () => {
     const lic = readFileSync(resolve(import.meta.dirname, '../public/ICONS-LICENSE.md'), 'utf8');
+    expect(lic).toContain("LEVEL Brew's own artwork");
     expect(lic).toContain('ISC License');
     expect(lic).toContain('Feather');
+    expect(lic).toContain('SIL Open Font License');
   });
 });
 
