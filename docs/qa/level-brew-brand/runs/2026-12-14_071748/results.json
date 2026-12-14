@@ -1,0 +1,3797 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "level-brew-brand/"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 7
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_071748/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 7
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_071748/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 7
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_071748/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_071748",
+          "feature": "level-brew-brand",
+          "runId": "2026-12-14_071748"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 7,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "level-brew-brand/assets.spec.ts",
+      "file": "level-brew-brand/assets.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "PWA assets, files (design)",
+          "file": "level-brew-brand/assets.spec.ts",
+          "line": 46,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the three colour roles the icons use exist in tokens.css and are the brand values",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.393Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8848dbf062893fdc628d-a7827f7cd97f5f25925e",
+              "file": "level-brew-brand/assets.spec.ts",
+              "line": 47,
+              "column": 3
+            },
+            {
+              "title": "icon-192.png: 192x192, opaque, Espresso corners, cup and level line in token colours, drawn inside the safe circle",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "icon",
+                      "description": "icon-192.png: max radius 37.2%, cream 10.52%, gold 1.89%, chunks IHDR,sRGB,IDAT,IEND"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 49,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.392Z",
+                      "annotations": [
+                        {
+                          "type": "icon",
+                          "description": "icon-192.png: max radius 37.2%, cream 10.52%, gold 1.89%, chunks IHDR,sRGB,IDAT,IEND"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8848dbf062893fdc628d-ad5063f7b0d3b1a4e64b",
+              "file": "level-brew-brand/assets.spec.ts",
+              "line": 55,
+              "column": 5
+            },
+            {
+              "title": "icon-512.png: 512x512, opaque, Espresso corners, cup and level line in token colours, drawn inside the safe circle",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "icon",
+                      "description": "icon-512.png: max radius 37.0%, cream 11.21%, gold 2.01%, chunks IHDR,sRGB,IDAT,IEND"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 172,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.390Z",
+                      "annotations": [
+                        {
+                          "type": "icon",
+                          "description": "icon-512.png: max radius 37.0%, cream 11.21%, gold 2.01%, chunks IHDR,sRGB,IDAT,IEND"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8848dbf062893fdc628d-ac58a15659d1927707e8",
+              "file": "level-brew-brand/assets.spec.ts",
+              "line": 55,
+              "column": 5
+            },
+            {
+              "title": "icon-maskable-512.png: 512x512, opaque, Espresso corners, cup and level line in token colours, drawn inside the safe circle",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "icon",
+                      "description": "icon-maskable-512.png: max radius 32.4%, cream 8.51%, gold 1.56%, chunks IHDR,sRGB,IDAT,IEND"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 174,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.398Z",
+                      "annotations": [
+                        {
+                          "type": "icon",
+                          "description": "icon-maskable-512.png: max radius 32.4%, cream 8.51%, gold 1.56%, chunks IHDR,sRGB,IDAT,IEND"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8848dbf062893fdc628d-e000947ea9b2d9661cbd",
+              "file": "level-brew-brand/assets.spec.ts",
+              "line": 55,
+              "column": 5
+            },
+            {
+              "title": "apple-touch-icon.png: 180x180, opaque, Espresso corners, cup and level line in token colours, drawn inside the safe circle",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "icon",
+                      "description": "apple-touch-icon.png: max radius 37.2%, cream 10.56%, gold 1.81%, chunks IHDR,sRGB,IDAT,IEND"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 42,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.394Z",
+                      "annotations": [
+                        {
+                          "type": "icon",
+                          "description": "apple-touch-icon.png: max radius 37.2%, cream 10.56%, gold 1.81%, chunks IHDR,sRGB,IDAT,IEND"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8848dbf062893fdc628d-8c0760031c73b2b88577",
+              "file": "level-brew-brand/assets.spec.ts",
+              "line": 55,
+              "column": 5
+            },
+            {
+              "title": "badge-96.png: 96x96 with an alpha channel, transparent corners, one colour",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 18,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.397Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8848dbf062893fdc628d-23df5dfba38e5c45e0f1",
+              "file": "level-brew-brand/assets.spec.ts",
+              "line": 70,
+              "column": 3
+            },
+            {
+              "title": "favicon.ico holds 32 and 16 px images (PNG), each with the brand colours; the tablet copy is the same file",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 17,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.401Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8848dbf062893fdc628d-a9460e6a240fb67c5fc8",
+              "file": "level-brew-brand/assets.spec.ts",
+              "line": 86,
+              "column": 3
+            },
+            {
+              "title": "favicon.svg: resolved colours from the tokens, nothing external",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.430Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8848dbf062893fdc628d-b48690867ea433077d1a",
+              "file": "level-brew-brand/assets.spec.ts",
+              "line": 102,
+              "column": 3
+            },
+            {
+              "title": "contrast of the icon parts on Espresso (WCAG 1.4.11 as a guide: 3:1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 2,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.449Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8848dbf062893fdc628d-3710ed80da455fd2ee7e",
+              "file": "level-brew-brand/assets.spec.ts",
+              "line": 109,
+              "column": 3
+            },
+            {
+              "title": "manifest on disk: names, colours, three icons whose files exist at the declared sizes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 38,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.450Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8848dbf062893fdc628d-f4fe3e0cc7780037259b",
+              "file": "level-brew-brand/assets.spec.ts",
+              "line": 114,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "level-brew-brand/boards.spec.ts",
+      "file": "level-brew-brand/boards.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Index (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 38,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads offline: no network, no console or page errors, files only from the brand folder",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 441,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.461Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-89ac916e5e365542dc4d",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 39,
+              "column": 5
+            },
+            {
+              "title": "page basics, headings and landmarks",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "landmarks",
+                      "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand directions: overview and comparison\",\"h1\":1,\"skips\":[],\"main\":1,\"nav\":0,\"header\":1,\"footer\":0,\"unlabelledSections\":0}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 444,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.472Z",
+                      "annotations": [
+                        {
+                          "type": "landmarks",
+                          "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand directions: overview and comparison\",\"h1\":1,\"skips\":[],\"main\":1,\"nav\":0,\"header\":1,\"footer\":0,\"unlabelledSections\":0}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-00164ac249bf745e6f54",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 53,
+              "column": 5
+            },
+            {
+              "title": "no horizontal overflow at 1280 px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 445,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.476Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-f8bdb0b58c0a900445ce",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 87,
+              "column": 5
+            },
+            {
+              "title": "axe WCAG 2.2 AA scan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1161,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.481Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-35c733711d3d3c0b5328",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 92,
+              "column": 5
+            },
+            {
+              "title": "target sizes (24 px WCAG, 44 px design system)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 443,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.503Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-a758afb94988fdf8ac14",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 97,
+              "column": 5
+            },
+            {
+              "title": "keyboard focus is visible on every stop",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 466,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.595Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-00f2e02db3c932d87407",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 102,
+              "column": 5
+            },
+            {
+              "title": "reflow at 320 px (informational: boards are desktop documents)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 415,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:49.604Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-1fa48e41f7ad7d369b2e",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 107,
+              "column": 5
+            },
+            {
+              "title": "full-page screenshot is saved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 354,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:50.243Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-5641a40fa8360051a1cf",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 113,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Direction A Roast (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 38,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads offline: no network, no console or page errors, files only from the brand folder",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 309,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:50.276Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-7652789e0c457c12f9fb",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 39,
+              "column": 5
+            },
+            {
+              "title": "page basics, headings and landmarks",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "landmarks",
+                      "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand, Direction A: Roast\",\"h1\":1,\"skips\":[],\"main\":1,\"nav\":0,\"header\":3,\"footer\":0,\"unlabelledSections\":0}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 271,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:50.273Z",
+                      "annotations": [
+                        {
+                          "type": "landmarks",
+                          "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand, Direction A: Roast\",\"h1\":1,\"skips\":[],\"main\":1,\"nav\":0,\"header\":3,\"footer\":0,\"unlabelledSections\":0}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-89460186c8d25cd15730",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 53,
+              "column": 5
+            },
+            {
+              "title": "no horizontal overflow at 1280 px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 295,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:50.274Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-ae0b7d2edf95ea5a2796",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 87,
+              "column": 5
+            },
+            {
+              "title": "axe WCAG 2.2 AA scan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 1496,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:50.275Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-8ef6aedfc59eebb139f1",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 92,
+              "column": 5
+            },
+            {
+              "title": "target sizes (24 px WCAG, 44 px design system)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 261,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:50.295Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-a24c20546a995a66cb41",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 97,
+              "column": 5
+            },
+            {
+              "title": "keyboard focus is visible on every stop",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 439,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:50.557Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-1196edca0820806f0f9c",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 102,
+              "column": 5
+            },
+            {
+              "title": "reflow at 320 px (informational: boards are desktop documents)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 264,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:50.571Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-2ee8ac42a0dd6ad73760",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 107,
+              "column": 5
+            },
+            {
+              "title": "full-page screenshot is saved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 511,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:50.584Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-8d4ee72e486d644eea0b",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 113,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Direction B Graphite (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 38,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads offline: no network, no console or page errors, files only from the brand folder",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 276,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:50.596Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-aae166d2f35ff19e48db",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 39,
+              "column": 5
+            },
+            {
+              "title": "page basics, headings and landmarks",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "landmarks",
+                      "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand, Direction B: Graphite\",\"h1\":1,\"skips\":[],\"main\":1,\"nav\":0,\"header\":4,\"footer\":0,\"unlabelledSections\":0}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 301,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:50.610Z",
+                      "annotations": [
+                        {
+                          "type": "landmarks",
+                          "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand, Direction B: Graphite\",\"h1\":1,\"skips\":[],\"main\":1,\"nav\":0,\"header\":4,\"footer\":0,\"unlabelledSections\":0}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-59a412956b4042ba8b1a",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 53,
+              "column": 5
+            },
+            {
+              "title": "no horizontal overflow at 1280 px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 246,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:50.854Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-fc4effab777f48a1a4ef",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 87,
+              "column": 5
+            },
+            {
+              "title": "axe WCAG 2.2 AA scan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1414,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:50.894Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-6185e1803546dd2ea3c1",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 92,
+              "column": 5
+            },
+            {
+              "title": "target sizes (24 px WCAG, 44 px design system)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 247,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:50.927Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-6d68aa1848e1c2d88f5c",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 97,
+              "column": 5
+            },
+            {
+              "title": "keyboard focus is visible on every stop",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 336,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:50.998Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-67e196b5b9f1f22b08e2",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 102,
+              "column": 5
+            },
+            {
+              "title": "reflow at 320 px (informational: boards are desktop documents)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 175,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:51.009Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-df3aa9202390e8ada706",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 107,
+              "column": 5
+            },
+            {
+              "title": "full-page screenshot is saved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 440,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:51.110Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-c5d272868aa5f16a794c",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 113,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Direction C Sunshine (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 38,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads offline: no network, no console or page errors, files only from the brand folder",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 235,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:51.114Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-75e6b412ae08f90e34ae",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 39,
+              "column": 5
+            },
+            {
+              "title": "page basics, headings and landmarks",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "landmarks",
+                      "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand, Direction C: Sunshine\",\"h1\":1,\"skips\":[],\"main\":1,\"nav\":0,\"header\":4,\"footer\":0,\"unlabelledSections\":0}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 204,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:51.192Z",
+                      "annotations": [
+                        {
+                          "type": "landmarks",
+                          "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand, Direction C: Sunshine\",\"h1\":1,\"skips\":[],\"main\":1,\"nav\":0,\"header\":4,\"footer\":0,\"unlabelledSections\":0}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-01e17bd33c199de27f39",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 53,
+              "column": 5
+            },
+            {
+              "title": "no horizontal overflow at 1280 px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 206,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:51.198Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-a4e98547439711eb7d9c",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 87,
+              "column": 5
+            },
+            {
+              "title": "axe WCAG 2.2 AA scan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1384,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:51.346Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-388e4c2f72aa3309f2fa",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 92,
+              "column": 5
+            },
+            {
+              "title": "target sizes (24 px WCAG, 44 px design system)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 236,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:51.360Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-ce66c0accf175438bc56",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 97,
+              "column": 5
+            },
+            {
+              "title": "keyboard focus is visible on every stop",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 326,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:51.412Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-bacf146029f2ea9bf574",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 102,
+              "column": 5
+            },
+            {
+              "title": "reflow at 320 px (informational: boards are desktop documents)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 181,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:51.421Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-b7aa2364fc29521f66b3",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 107,
+              "column": 5
+            },
+            {
+              "title": "full-page screenshot is saved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 474,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:51.569Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-254c2b02271b44e752ae",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 113,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Index links (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 126,
+          "column": 6,
+          "specs": [
+            {
+              "title": "index links the three boards, the targets exist, and each board links back",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 690,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:51.607Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-f64a17b5d7d5316991f7",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 127,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Direction A Roast mockups, logos and icons (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 153,
+          "column": 8,
+          "specs": [
+            {
+              "title": "phone frames are 390 px wide, the tablet frame is 1194 x 834, nothing is clipped",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "frames",
+                      "description": "[{\"kind\":\"phone\",\"w\":390,\"h\":685,\"scrollW\":390,\"clientW\":390,\"scrollH\":685,\"clientH\":685},{\"kind\":\"phone\",\"w\":390,\"h\":570.8,\"scrollW\":390,\"clientW\":390,\"scrollH\":571,\"clientH\":571},{\"kind\":\"tablet\",\"w\":1194,\"h\":834,\"scrollW\":1194,\"clientW\":1194,\"scrollH\":834,\"clientH\":834}]"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 230,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:51.615Z",
+                      "annotations": [
+                        {
+                          "type": "frames",
+                          "description": "[{\"kind\":\"phone\",\"w\":390,\"h\":685,\"scrollW\":390,\"clientW\":390,\"scrollH\":685,\"clientH\":685},{\"kind\":\"phone\",\"w\":390,\"h\":570.8,\"scrollW\":390,\"clientW\":390,\"scrollH\":571,\"clientH\":571},{\"kind\":\"tablet\",\"w\":1194,\"h\":834,\"scrollW\":1194,\"clientW\":1194,\"scrollH\":834,\"clientH\":834}]"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-f0e07f5cd0f8cee8be03",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 154,
+              "column": 5
+            },
+            {
+              "title": "logos and icons render with size, and are screenshotted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1845,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:51.749Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-de571e110beeec80cadd",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 188,
+              "column": 5
+            },
+            {
+              "title": "logos and icons have accessible names (or are hidden)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 265,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:51.785Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-f42f5594a8daeedafe68",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 247,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Direction B Graphite mockups, logos and icons (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 153,
+          "column": 8,
+          "specs": [
+            {
+              "title": "phone frames are 390 px wide, the tablet frame is 1194 x 834, nothing is clipped",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "frames",
+                      "description": "[{\"kind\":\"phone\",\"w\":390,\"h\":685,\"scrollW\":390,\"clientW\":390,\"scrollH\":685,\"clientH\":685},{\"kind\":\"phone\",\"w\":390,\"h\":626.8,\"scrollW\":390,\"clientW\":390,\"scrollH\":627,\"clientH\":627},{\"kind\":\"tablet\",\"w\":1194,\"h\":834,\"scrollW\":1194,\"clientW\":1194,\"scrollH\":834,\"clientH\":834}]"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 272,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:51.863Z",
+                      "annotations": [
+                        {
+                          "type": "frames",
+                          "description": "[{\"kind\":\"phone\",\"w\":390,\"h\":685,\"scrollW\":390,\"clientW\":390,\"scrollH\":685,\"clientH\":685},{\"kind\":\"phone\",\"w\":390,\"h\":626.8,\"scrollW\":390,\"clientW\":390,\"scrollH\":627,\"clientH\":627},{\"kind\":\"tablet\",\"w\":1194,\"h\":834,\"scrollW\":1194,\"clientW\":1194,\"scrollH\":834,\"clientH\":834}]"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-11900235049517cd2517",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 154,
+              "column": 5
+            },
+            {
+              "title": "logos and icons render with size, and are screenshotted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 1821,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:52.054Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-3cda7830a9820fdb52b3",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 188,
+              "column": 5
+            },
+            {
+              "title": "logos and icons have accessible names (or are hidden)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 234,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:52.065Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-6a6b83e4bf42c7f7d342",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 247,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Direction C Sunshine mockups, logos and icons (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 153,
+          "column": 8,
+          "specs": [
+            {
+              "title": "phone frames are 390 px wide, the tablet frame is 1194 x 834, nothing is clipped",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "frames",
+                      "description": "[{\"kind\":\"phone\",\"w\":390,\"h\":685,\"scrollW\":390,\"clientW\":390,\"scrollH\":685,\"clientH\":685},{\"kind\":\"phone\",\"w\":390,\"h\":626.8,\"scrollW\":390,\"clientW\":390,\"scrollH\":627,\"clientH\":627},{\"kind\":\"tablet\",\"w\":1194,\"h\":834,\"scrollW\":1194,\"clientW\":1194,\"scrollH\":834,\"clientH\":834}]"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 243,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:52.147Z",
+                      "annotations": [
+                        {
+                          "type": "frames",
+                          "description": "[{\"kind\":\"phone\",\"w\":390,\"h\":685,\"scrollW\":390,\"clientW\":390,\"scrollH\":685,\"clientH\":685},{\"kind\":\"phone\",\"w\":390,\"h\":626.8,\"scrollW\":390,\"clientW\":390,\"scrollH\":627,\"clientH\":627},{\"kind\":\"tablet\",\"w\":1194,\"h\":834,\"scrollW\":1194,\"clientW\":1194,\"scrollH\":834,\"clientH\":834}]"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-d023b025396b4f771114",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 154,
+              "column": 5
+            },
+            {
+              "title": "logos and icons render with size, and are screenshotted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 1858,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:52.309Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-4d6eaef7e5cb10261ef0",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 188,
+              "column": 5
+            },
+            {
+              "title": "logos and icons have accessible names (or are hidden)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 211,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:52.311Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-7681eef1f2a4fc931131",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 247,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "level-brew-brand/contrast.spec.ts",
+      "file": "level-brew-brand/contrast.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Contrast by script (design)",
+          "file": "level-brew-brand/contrast.spec.ts",
+          "line": 279,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Direction A Roast: recompute every ratio",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 537,
+                      "error": {
+                        "message": "Error: role pairs below AA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"text-link on selected-bg (link on selected row): 4.351 < 4.5\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: role pairs below AA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"text-link on selected-bg (link on selected row): 4.351 < 4.5\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts:404:132",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                          "column": 132,
+                          "line": 404
+                        },
+                        "snippet": " \u001b[90m 402 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(claimFlags\u001b[33m.\u001b[39mmap((c) \u001b[33m=>\u001b[39m \u001b[32m`${c.verdict}: ${c.row} printed ${c.printed} exact ${c.exact.toFixed(3)} (${c.best})`\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'printed numbers that differ by > 0.02 or fail AA'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 403 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(unparsed\u001b[33m,\u001b[39m \u001b[32m'table rows the script could not resolve'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 404 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(roleFails\u001b[33m.\u001b[39mmap((r) \u001b[33m=>\u001b[39m \u001b[32m`${r.fg} on ${r.bg} (${r.use}): ${r.ratio.toFixed(3)} < ${r.need}`\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'role pairs below AA'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 405 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(textFails\u001b[33m.\u001b[39mmap((r) \u001b[33m=>\u001b[39m \u001b[32m`${r.fgHex} on ${r.bgHex} ${r.s.size}px \"${r.s.text}\" ${r.ratio.toFixed(2)} < ${r.need} (${r.s.path})`\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'rendered text below AA'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 406 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(iconFails\u001b[33m.\u001b[39mmap((i) \u001b[33m=>\u001b[39m \u001b[32m`${i.where}: icon ${i.fgHex} on ${i.bgHex} = ${i.ratio.toFixed(2)}`\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'icons below 3:1 against their background (WCAG 1.4.11)'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 407 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(focusFails\u001b[33m.\u001b[39mmap((f) \u001b[33m=>\u001b[39m \u001b[32m`${f.el} ring ${f.ring} ${f.width}px on ${f.bgHex}: ${f.ratio.toFixed(2)}`\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'focus rings below 3:1 or missing'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                            "column": 132,
+                            "line": 404
+                          },
+                          "message": "Error: role pairs below AA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"text-link on selected-bg (link on selected row): 4.351 < 4.5\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  402 |       expect.soft(claimFlags.map((c) => `${c.verdict}: ${c.row} printed ${c.printed} exact ${c.exact.toFixed(3)} (${c.best})`), 'printed numbers that differ by > 0.02 or fail AA').toEqual([]);\n  403 |       expect.soft(unparsed, 'table rows the script could not resolve').toEqual([]);\n> 404 |       expect.soft(roleFails.map((r) => `${r.fg} on ${r.bg} (${r.use}): ${r.ratio.toFixed(3)} < ${r.need}`), 'role pairs below AA').toEqual([]);\n      |                                                                                                                                    ^\n  405 |       expect.soft(textFails.map((r) => `${r.fgHex} on ${r.bgHex} ${r.s.size}px \"${r.s.text}\" ${r.ratio.toFixed(2)} < ${r.need} (${r.s.path})`), 'rendered text below AA').toEqual([]);\n  406 |       expect.soft(iconFails.map((i) => `${i.where}: icon ${i.fgHex} on ${i.bgHex} = ${i.ratio.toFixed(2)}`), 'icons below 3:1 against their background (WCAG 1.4.11)').toEqual([]);\n  407 |       expect.soft(focusFails.map((f) => `${f.el} ring ${f.ring} ${f.width}px on ${f.bgHex}: ${f.ratio.toFixed(2)}`), 'focus rings below 3:1 or missing').toEqual([]);\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts:404:132"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:52.329Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_071748/artifacts/level-brew-brand-contrast--84fbc-Roast-recompute-every-ratio-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_071748/artifacts/level-brew-brand-contrast--84fbc-Roast-recompute-every-ratio-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                        "column": 132,
+                        "line": 404
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4f57e4ff64c8d1402696-771814e07bc35d1253e9",
+              "file": "level-brew-brand/contrast.spec.ts",
+              "line": 281,
+              "column": 5
+            },
+            {
+              "title": "Direction B Graphite: recompute every ratio",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 447,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:52.413Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4f57e4ff64c8d1402696-1b95b4e43ad57f08c340",
+              "file": "level-brew-brand/contrast.spec.ts",
+              "line": 281,
+              "column": 5
+            },
+            {
+              "title": "Direction C Sunshine: recompute every ratio",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 430,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:52.542Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4f57e4ff64c8d1402696-e01e2671bb0e4b97a56f",
+              "file": "level-brew-brand/contrast.spec.ts",
+              "line": 281,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "level-brew-brand/final-values.spec.ts",
+      "file": "level-brew-brand/final-values.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Direction A final values (data)",
+          "file": "level-brew-brand/final-values.spec.ts",
+          "line": 30,
+          "column": 6,
+          "specs": [
+            {
+              "title": "every pair recomputed: UI number vs exact, threshold, pass/fail",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "pairs",
+                      "description": "121 pairs, 0 mismatches, 0 failing, max diff 0.0099"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 224,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:52.749Z",
+                      "annotations": [
+                        {
+                          "type": "pairs",
+                          "description": "121 pairs, 0 mismatches, 0 failing, max diff 0.0099"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7fd95713a91f73d06143-976908a657c94c0dfae8",
+              "file": "level-brew-brand/final-values.spec.ts",
+              "line": 31,
+              "column": 3
+            },
+            {
+              "title": "the claims UI made",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "claims",
+                      "description": "T39 4.9315, lowest link 4.8039 / 4.8039, #680020 13.0478, T15 4.8166, focus 086090 low 4.8039, board 0868A0 low 4.2383"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "failed",
+                      "duration": 7,
+                      "error": {
+                        "message": "Error: board value #0868A0 lowest is 4.35\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m4.35\u001b[39m\nReceived: \u001b[31m4.23\u001b[39m",
+                        "stack": "Error: board value #0868A0 lowest is 4.35\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m4.35\u001b[39m\nReceived: \u001b[31m4.23\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-values.spec.ts:154:73",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-values.spec.ts",
+                          "column": 73,
+                          "line": 154
+                        },
+                        "snippet": " \u001b[90m 152 |\u001b[39m     \u001b[36mconst\u001b[39m lowBoard \u001b[33m=\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mmin(\u001b[33m...\u001b[39mfocusBgs\u001b[33m.\u001b[39mmap((b) \u001b[33m=>\u001b[39m ratioHex(\u001b[32m'#0868A0'\u001b[39m\u001b[33m,\u001b[39m b)))\u001b[33m;\u001b[39m\n \u001b[90m 153 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(lowFocus\u001b[33m,\u001b[39m \u001b[32m'focus #086090 lowest is at least 4.35'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m4.35\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 154 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(trunc2(lowBoard)\u001b[33m,\u001b[39m \u001b[32m'board value #0868A0 lowest is 4.35'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m4.35\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 155 |\u001b[39m     test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'claims'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m \u001b[32m`T39 ${r('T39').toFixed(4)}, lowest link ${lowestLink.toFixed(4)} / ${lowestAny.toFixed(4)}, #680020 ${ratioHex('#680020', '#FFFFFF').toFixed(4)}, T15 ${r('T15').toFixed(4)}, focus 086090 low ${lowFocus.toFixed(4)}, board 0868A0 low ${lowBoard.toFixed(4)}`\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 156 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 157 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-values.spec.ts",
+                            "column": 73,
+                            "line": 154
+                          },
+                          "message": "Error: board value #0868A0 lowest is 4.35\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m4.35\u001b[39m\nReceived: \u001b[31m4.23\u001b[39m\n\n  152 |     const lowBoard = Math.min(...focusBgs.map((b) => ratioHex('#0868A0', b)));\n  153 |     expect.soft(lowFocus, 'focus #086090 lowest is at least 4.35').toBeGreaterThanOrEqual(4.35);\n> 154 |     expect.soft(trunc2(lowBoard), 'board value #0868A0 lowest is 4.35').toBe(4.35);\n      |                                                                         ^\n  155 |     test.info().annotations.push({ type: 'claims', description: `T39 ${r('T39').toFixed(4)}, lowest link ${lowestLink.toFixed(4)} / ${lowestAny.toFixed(4)}, #680020 ${ratioHex('#680020', '#FFFFFF').toFixed(4)}, T15 ${r('T15').toFixed(4)}, focus 086090 low ${lowFocus.toFixed(4)}, board 0868A0 low ${lowBoard.toFixed(4)}` });\n  156 |   });\n  157 |\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-values.spec.ts:154:73"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:52.880Z",
+                      "annotations": [
+                        {
+                          "type": "claims",
+                          "description": "T39 4.9315, lowest link 4.8039 / 4.8039, #680020 13.0478, T15 4.8166, focus 086090 low 4.8039, board 0868A0 low 4.2383"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_071748/artifacts/level-brew-brand-final-val-1cdaa-ues-data-the-claims-UI-made-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-values.spec.ts",
+                        "column": 73,
+                        "line": 154
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "7fd95713a91f73d06143-a0519101dd9eabb37624",
+              "file": "level-brew-brand/final-values.spec.ts",
+              "line": 131,
+              "column": 3
+            },
+            {
+              "title": "palette: names unique, hex format, every role names a palette entry, luminance matches",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "palette",
+                      "description": "29 entries; unused by any role: none"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 116,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:53.543Z",
+                      "annotations": [
+                        {
+                          "type": "palette",
+                          "description": "29 entries; unused by any role: none"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7fd95713a91f73d06143-df484db257ec41d4a1e1",
+              "file": "level-brew-brand/final-values.spec.ts",
+              "line": 158,
+              "column": 3
+            },
+            {
+              "title": "roles: compare with tokens.css colour roles",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "roles",
+                      "description": "missing: none; extra: --color-bg-page, --color-surface, --color-surface-sunken, --color-surface-disabled, --color-surface-inverse, --color-scrim, --color-text, --color-text-muted, --color-text-disabled, --color-text-on-fill, --color-text-inverse, --color-text-link, --color-border-subtle, --color-border-control, --color-focus, --color-focus-inverse, --color-brand-accent, --color-action-primary, --color-action-primary-hover, --color-action-primary-active, --color-action-primary-subtle, --color-action-destructive, --color-action-destructive-hover, --color-action-destructive-active, --color-selected-border, --color-selected-bg, --color-info-strong, --color-info-subtle, --color-info-text, --color-success-strong, --color-success-subtle, --color-success-text, --color-warning-strong, --color-warning-subtle, --color-warning-text, --color-error-strong, --color-error-subtle, --color-error-text, --color-neutral-strong, --color-neutral-subtle, --color-neutral-text, --color-attention-border, --color-attention-bg, --color-status-received, --color-status-being-made, --color-status-ready, --color-status-picked-up, --color-status-cancelled, --color-flag-bg, --color-flag-border, --color-flag-icon, --color-item-unavailable-bg, --color-item-unavailable-text, --color-item-swapped-bg, --color-item-swapped-text, --color-item-refunded-bg, --color-item-refunded-text, --color-countdown-track, --color-countdown-fill, --color-countdown-fill-low"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 5,
+                      "status": "failed",
+                      "duration": 13,
+                      "error": {
+                        "message": "Error: roles in the values file not in tokens.css\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 62\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"--color-bg-page\",\u001b[39m\n\u001b[31m+   \"--color-surface\",\u001b[39m\n\u001b[31m+   \"--color-surface-sunken\",\u001b[39m\n\u001b[31m+   \"--color-surface-disabled\",\u001b[39m\n\u001b[31m+   \"--color-surface-inverse\",\u001b[39m\n\u001b[31m+   \"--color-scrim\",\u001b[39m\n\u001b[31m+   \"--color-text\",\u001b[39m\n\u001b[31m+   \"--color-text-muted\",\u001b[39m\n\u001b[31m+   \"--color-text-disabled\",\u001b[39m\n\u001b[31m+   \"--color-text-on-fill\",\u001b[39m\n\u001b[31m+   \"--color-text-inverse\",\u001b[39m\n\u001b[31m+   \"--color-text-link\",\u001b[39m\n\u001b[31m+   \"--color-border-subtle\",\u001b[39m\n\u001b[31m+   \"--color-border-control\",\u001b[39m\n\u001b[31m+   \"--color-focus\",\u001b[39m\n\u001b[31m+   \"--color-focus-inverse\",\u001b[39m\n\u001b[31m+   \"--color-brand-accent\",\u001b[39m\n\u001b[31m+   \"--color-action-primary\",\u001b[39m\n\u001b[31m+   \"--color-action-primary-hover\",\u001b[39m\n\u001b[31m+   \"--color-action-primary-active\",\u001b[39m\n\u001b[31m+   \"--color-action-primary-subtle\",\u001b[39m\n\u001b[31m+   \"--color-action-destructive\",\u001b[39m\n\u001b[31m+   \"--color-action-destructive-hover\",\u001b[39m\n\u001b[31m+   \"--color-action-destructive-active\",\u001b[39m\n\u001b[31m+   \"--color-selected-border\",\u001b[39m\n\u001b[31m+   \"--color-selected-bg\",\u001b[39m\n\u001b[31m+   \"--color-info-strong\",\u001b[39m\n\u001b[31m+   \"--color-info-subtle\",\u001b[39m\n\u001b[31m+   \"--color-info-text\",\u001b[39m\n\u001b[31m+   \"--color-success-strong\",\u001b[39m\n\u001b[31m+   \"--color-success-subtle\",\u001b[39m\n\u001b[31m+   \"--color-success-text\",\u001b[39m\n\u001b[31m+   \"--color-warning-strong\",\u001b[39m\n\u001b[31m+   \"--color-warning-subtle\",\u001b[39m\n\u001b[31m+   \"--color-warning-text\",\u001b[39m\n\u001b[31m+   \"--color-error-strong\",\u001b[39m\n\u001b[31m+   \"--color-error-subtle\",\u001b[39m\n\u001b[31m+   \"--color-error-text\",\u001b[39m\n\u001b[31m+   \"--color-neutral-strong\",\u001b[39m\n\u001b[31m+   \"--color-neutral-subtle\",\u001b[39m\n\u001b[31m+   \"--color-neutral-text\",\u001b[39m\n\u001b[31m+   \"--color-attention-border\",\u001b[39m\n\u001b[31m+   \"--color-attention-bg\",\u001b[39m\n\u001b[31m+   \"--color-status-received\",\u001b[39m\n\u001b[31m+   \"--color-status-being-made\",\u001b[39m\n\u001b[31m+   \"--color-status-ready\",\u001b[39m\n\u001b[31m+   \"--color-status-picked-up\",\u001b[39m\n\u001b[31m+   \"--color-status-cancelled\",\u001b[39m\n\u001b[31m+   \"--color-flag-bg\",\u001b[39m\n\u001b[31m+   \"--color-flag-border\",\u001b[39m\n\u001b[31m+   \"--color-flag-icon\",\u001b[39m\n\u001b[31m+   \"--color-item-unavailable-bg\",\u001b[39m\n\u001b[31m+   \"--color-item-unavailable-text\",\u001b[39m\n\u001b[31m+   \"--color-item-swapped-bg\",\u001b[39m\n\u001b[31m+   \"--color-item-swapped-text\",\u001b[39m\n\u001b[31m+   \"--color-item-refunded-bg\",\u001b[39m\n\u001b[31m+   \"--color-item-refunded-text\",\u001b[39m\n\u001b[31m+   \"--color-countdown-track\",\u001b[39m\n\u001b[31m+   \"--color-countdown-fill\",\u001b[39m\n\u001b[31m+   \"--color-countdown-fill-low\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: roles in the values file not in tokens.css\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 62\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"--color-bg-page\",\u001b[39m\n\u001b[31m+   \"--color-surface\",\u001b[39m\n\u001b[31m+   \"--color-surface-sunken\",\u001b[39m\n\u001b[31m+   \"--color-surface-disabled\",\u001b[39m\n\u001b[31m+   \"--color-surface-inverse\",\u001b[39m\n\u001b[31m+   \"--color-scrim\",\u001b[39m\n\u001b[31m+   \"--color-text\",\u001b[39m\n\u001b[31m+   \"--color-text-muted\",\u001b[39m\n\u001b[31m+   \"--color-text-disabled\",\u001b[39m\n\u001b[31m+   \"--color-text-on-fill\",\u001b[39m\n\u001b[31m+   \"--color-text-inverse\",\u001b[39m\n\u001b[31m+   \"--color-text-link\",\u001b[39m\n\u001b[31m+   \"--color-border-subtle\",\u001b[39m\n\u001b[31m+   \"--color-border-control\",\u001b[39m\n\u001b[31m+   \"--color-focus\",\u001b[39m\n\u001b[31m+   \"--color-focus-inverse\",\u001b[39m\n\u001b[31m+   \"--color-brand-accent\",\u001b[39m\n\u001b[31m+   \"--color-action-primary\",\u001b[39m\n\u001b[31m+   \"--color-action-primary-hover\",\u001b[39m\n\u001b[31m+   \"--color-action-primary-active\",\u001b[39m\n\u001b[31m+   \"--color-action-primary-subtle\",\u001b[39m\n\u001b[31m+   \"--color-action-destructive\",\u001b[39m\n\u001b[31m+   \"--color-action-destructive-hover\",\u001b[39m\n\u001b[31m+   \"--color-action-destructive-active\",\u001b[39m\n\u001b[31m+   \"--color-selected-border\",\u001b[39m\n\u001b[31m+   \"--color-selected-bg\",\u001b[39m\n\u001b[31m+   \"--color-info-strong\",\u001b[39m\n\u001b[31m+   \"--color-info-subtle\",\u001b[39m\n\u001b[31m+   \"--color-info-text\",\u001b[39m\n\u001b[31m+   \"--color-success-strong\",\u001b[39m\n\u001b[31m+   \"--color-success-subtle\",\u001b[39m\n\u001b[31m+   \"--color-success-text\",\u001b[39m\n\u001b[31m+   \"--color-warning-strong\",\u001b[39m\n\u001b[31m+   \"--color-warning-subtle\",\u001b[39m\n\u001b[31m+   \"--color-warning-text\",\u001b[39m\n\u001b[31m+   \"--color-error-strong\",\u001b[39m\n\u001b[31m+   \"--color-error-subtle\",\u001b[39m\n\u001b[31m+   \"--color-error-text\",\u001b[39m\n\u001b[31m+   \"--color-neutral-strong\",\u001b[39m\n\u001b[31m+   \"--color-neutral-subtle\",\u001b[39m\n\u001b[31m+   \"--color-neutral-text\",\u001b[39m\n\u001b[31m+   \"--color-attention-border\",\u001b[39m\n\u001b[31m+   \"--color-attention-bg\",\u001b[39m\n\u001b[31m+   \"--color-status-received\",\u001b[39m\n\u001b[31m+   \"--color-status-being-made\",\u001b[39m\n\u001b[31m+   \"--color-status-ready\",\u001b[39m\n\u001b[31m+   \"--color-status-picked-up\",\u001b[39m\n\u001b[31m+   \"--color-status-cancelled\",\u001b[39m\n\u001b[31m+   \"--color-flag-bg\",\u001b[39m\n\u001b[31m+   \"--color-flag-border\",\u001b[39m\n\u001b[31m+   \"--color-flag-icon\",\u001b[39m\n\u001b[31m+   \"--color-item-unavailable-bg\",\u001b[39m\n\u001b[31m+   \"--color-item-unavailable-text\",\u001b[39m\n\u001b[31m+   \"--color-item-swapped-bg\",\u001b[39m\n\u001b[31m+   \"--color-item-swapped-text\",\u001b[39m\n\u001b[31m+   \"--color-item-refunded-bg\",\u001b[39m\n\u001b[31m+   \"--color-item-refunded-text\",\u001b[39m\n\u001b[31m+   \"--color-countdown-track\",\u001b[39m\n\u001b[31m+   \"--color-countdown-fill\",\u001b[39m\n\u001b[31m+   \"--color-countdown-fill-low\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-values.spec.ts:202:70",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-values.spec.ts",
+                          "column": 70,
+                          "line": 202
+                        },
+                        "snippet": " \u001b[90m 200 |\u001b[39m     writeFileSync(join(out\u001b[33m,\u001b[39m \u001b[32m'a-final-values-roles.md'\u001b[39m)\u001b[33m,\u001b[39m md)\u001b[33m;\u001b[39m\n \u001b[90m 201 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(missing\u001b[33m,\u001b[39m \u001b[32m`roles in tokens.css missing from the values file`\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 202 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(extra\u001b[33m,\u001b[39m \u001b[32m`roles in the values file not in tokens.css`\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 203 |\u001b[39m     test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'roles'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m \u001b[32m`missing: ${missing.join(', ') || 'none'}; extra: ${extra.join(', ') || 'none'}`\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 204 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 205 |\u001b[39m })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-values.spec.ts",
+                            "column": 70,
+                            "line": 202
+                          },
+                          "message": "Error: roles in the values file not in tokens.css\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 62\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"--color-bg-page\",\u001b[39m\n\u001b[31m+   \"--color-surface\",\u001b[39m\n\u001b[31m+   \"--color-surface-sunken\",\u001b[39m\n\u001b[31m+   \"--color-surface-disabled\",\u001b[39m\n\u001b[31m+   \"--color-surface-inverse\",\u001b[39m\n\u001b[31m+   \"--color-scrim\",\u001b[39m\n\u001b[31m+   \"--color-text\",\u001b[39m\n\u001b[31m+   \"--color-text-muted\",\u001b[39m\n\u001b[31m+   \"--color-text-disabled\",\u001b[39m\n\u001b[31m+   \"--color-text-on-fill\",\u001b[39m\n\u001b[31m+   \"--color-text-inverse\",\u001b[39m\n\u001b[31m+   \"--color-text-link\",\u001b[39m\n\u001b[31m+   \"--color-border-subtle\",\u001b[39m\n\u001b[31m+   \"--color-border-control\",\u001b[39m\n\u001b[31m+   \"--color-focus\",\u001b[39m\n\u001b[31m+   \"--color-focus-inverse\",\u001b[39m\n\u001b[31m+   \"--color-brand-accent\",\u001b[39m\n\u001b[31m+   \"--color-action-primary\",\u001b[39m\n\u001b[31m+   \"--color-action-primary-hover\",\u001b[39m\n\u001b[31m+   \"--color-action-primary-active\",\u001b[39m\n\u001b[31m+   \"--color-action-primary-subtle\",\u001b[39m\n\u001b[31m+   \"--color-action-destructive\",\u001b[39m\n\u001b[31m+   \"--color-action-destructive-hover\",\u001b[39m\n\u001b[31m+   \"--color-action-destructive-active\",\u001b[39m\n\u001b[31m+   \"--color-selected-border\",\u001b[39m\n\u001b[31m+   \"--color-selected-bg\",\u001b[39m\n\u001b[31m+   \"--color-info-strong\",\u001b[39m\n\u001b[31m+   \"--color-info-subtle\",\u001b[39m\n\u001b[31m+   \"--color-info-text\",\u001b[39m\n\u001b[31m+   \"--color-success-strong\",\u001b[39m\n\u001b[31m+   \"--color-success-subtle\",\u001b[39m\n\u001b[31m+   \"--color-success-text\",\u001b[39m\n\u001b[31m+   \"--color-warning-strong\",\u001b[39m\n\u001b[31m+   \"--color-warning-subtle\",\u001b[39m\n\u001b[31m+   \"--color-warning-text\",\u001b[39m\n\u001b[31m+   \"--color-error-strong\",\u001b[39m\n\u001b[31m+   \"--color-error-subtle\",\u001b[39m\n\u001b[31m+   \"--color-error-text\",\u001b[39m\n\u001b[31m+   \"--color-neutral-strong\",\u001b[39m\n\u001b[31m+   \"--color-neutral-subtle\",\u001b[39m\n\u001b[31m+   \"--color-neutral-text\",\u001b[39m\n\u001b[31m+   \"--color-attention-border\",\u001b[39m\n\u001b[31m+   \"--color-attention-bg\",\u001b[39m\n\u001b[31m+   \"--color-status-received\",\u001b[39m\n\u001b[31m+   \"--color-status-being-made\",\u001b[39m\n\u001b[31m+   \"--color-status-ready\",\u001b[39m\n\u001b[31m+   \"--color-status-picked-up\",\u001b[39m\n\u001b[31m+   \"--color-status-cancelled\",\u001b[39m\n\u001b[31m+   \"--color-flag-bg\",\u001b[39m\n\u001b[31m+   \"--color-flag-border\",\u001b[39m\n\u001b[31m+   \"--color-flag-icon\",\u001b[39m\n\u001b[31m+   \"--color-item-unavailable-bg\",\u001b[39m\n\u001b[31m+   \"--color-item-unavailable-text\",\u001b[39m\n\u001b[31m+   \"--color-item-swapped-bg\",\u001b[39m\n\u001b[31m+   \"--color-item-swapped-text\",\u001b[39m\n\u001b[31m+   \"--color-item-refunded-bg\",\u001b[39m\n\u001b[31m+   \"--color-item-refunded-text\",\u001b[39m\n\u001b[31m+   \"--color-countdown-track\",\u001b[39m\n\u001b[31m+   \"--color-countdown-fill\",\u001b[39m\n\u001b[31m+   \"--color-countdown-fill-low\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  200 |     writeFileSync(join(out, 'a-final-values-roles.md'), md);\n  201 |     expect.soft(missing, `roles in tokens.css missing from the values file`).toEqual([]);\n> 202 |     expect.soft(extra, `roles in the values file not in tokens.css`).toEqual([]);\n      |                                                                      ^\n  203 |     test.info().annotations.push({ type: 'roles', description: `missing: ${missing.join(', ') || 'none'}; extra: ${extra.join(', ') || 'none'}` });\n  204 |   });\n  205 | });\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-values.spec.ts:202:70"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:53.553Z",
+                      "annotations": [
+                        {
+                          "type": "roles",
+                          "description": "missing: none; extra: --color-bg-page, --color-surface, --color-surface-sunken, --color-surface-disabled, --color-surface-inverse, --color-scrim, --color-text, --color-text-muted, --color-text-disabled, --color-text-on-fill, --color-text-inverse, --color-text-link, --color-border-subtle, --color-border-control, --color-focus, --color-focus-inverse, --color-brand-accent, --color-action-primary, --color-action-primary-hover, --color-action-primary-active, --color-action-primary-subtle, --color-action-destructive, --color-action-destructive-hover, --color-action-destructive-active, --color-selected-border, --color-selected-bg, --color-info-strong, --color-info-subtle, --color-info-text, --color-success-strong, --color-success-subtle, --color-success-text, --color-warning-strong, --color-warning-subtle, --color-warning-text, --color-error-strong, --color-error-subtle, --color-error-text, --color-neutral-strong, --color-neutral-subtle, --color-neutral-text, --color-attention-border, --color-attention-bg, --color-status-received, --color-status-being-made, --color-status-ready, --color-status-picked-up, --color-status-cancelled, --color-flag-bg, --color-flag-border, --color-flag-icon, --color-item-unavailable-bg, --color-item-unavailable-text, --color-item-swapped-bg, --color-item-swapped-text, --color-item-refunded-bg, --color-item-refunded-text, --color-countdown-track, --color-countdown-fill, --color-countdown-fill-low"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_071748/artifacts/level-brew-brand-final-val-ee966-ith-tokens-css-colour-roles-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-values.spec.ts",
+                        "column": 70,
+                        "line": 202
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "7fd95713a91f73d06143-a1a0b293bd9c18e721a5",
+              "file": "level-brew-brand/final-values.spec.ts",
+              "line": 184,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "level-brew-brand/icon.spec.ts",
+      "file": "level-brew-brand/icon.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Icons (design)",
+          "file": "level-brew-brand/icon.spec.ts",
+          "line": 62,
+          "column": 6,
+          "specs": [
+            {
+              "title": "files present",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:52.990Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b52100ddc325acb1ec8-e42864807e15e093f3a3",
+              "file": "level-brew-brand/icon.spec.ts",
+              "line": 63,
+              "column": 3
+            },
+            {
+              "title": "favicon.svg (favicon): markup, geometry, colours",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "icon",
+                      "description": "favicon.svg favicon: max radius 49.7% bbox 21,50,234,205; colours in markup #281810 #F8F0E0 #E8A838"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 124,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:52.992Z",
+                      "annotations": [
+                        {
+                          "type": "icon",
+                          "description": "favicon.svg favicon: max radius 49.7% bbox 21,50,234,205; colours in markup #281810 #F8F0E0 #E8A838"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b52100ddc325acb1ec8-9f9f449b51c2fbeae1aa",
+              "file": "level-brew-brand/icon.spec.ts",
+              "line": 71,
+              "column": 5
+            },
+            {
+              "title": "level-brew-icon-maskable.svg (maskable): markup, geometry, colours",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "icon",
+                      "description": "level-brew-icon-maskable.svg maskable: max radius 32.4% bbox 223,232,800,791; colours in markup #281810 #F8F0E0 #E8A838"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 283,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:53.000Z",
+                      "annotations": [
+                        {
+                          "type": "icon",
+                          "description": "level-brew-icon-maskable.svg maskable: max radius 32.4% bbox 223,232,800,791; colours in markup #281810 #F8F0E0 #E8A838"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b52100ddc325acb1ec8-b5e353115b4dcc77dad1",
+              "file": "level-brew-brand/icon.spec.ts",
+              "line": 71,
+              "column": 5
+            },
+            {
+              "title": "level-brew-icon-monochrome.svg (monochrome): markup, geometry, colours",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "icon",
+                      "description": "level-brew-icon-monochrome.svg monochrome: max radius 47.6% bbox 37,29,346,354; colours in markup #000000"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 144,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:53.125Z",
+                      "annotations": [
+                        {
+                          "type": "icon",
+                          "description": "level-brew-icon-monochrome.svg monochrome: max radius 47.6% bbox 37,29,346,354; colours in markup #000000"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b52100ddc325acb1ec8-430949ab2647fd1f6e09",
+              "file": "level-brew-brand/icon.spec.ts",
+              "line": 71,
+              "column": 5
+            },
+            {
+              "title": "level-brew-icon.svg (master): markup, geometry, colours",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "icon",
+                      "description": "level-brew-icon.svg master: max radius 37.0% bbox 182,192,841,831; colours in markup #281810 #F8F0E0 #E8A838"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 279,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:53.281Z",
+                      "annotations": [
+                        {
+                          "type": "icon",
+                          "description": "level-brew-icon.svg master: max radius 37.0% bbox 182,192,841,831; colours in markup #281810 #F8F0E0 #E8A838"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b52100ddc325acb1ec8-243c2fee9afe90b9082b",
+              "file": "level-brew-brand/icon.spec.ts",
+              "line": 71,
+              "column": 5
+            },
+            {
+              "title": "favicon.svg renders at 16 px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 265,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:53.291Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b52100ddc325acb1ec8-37069e828a79646951ec",
+              "file": "level-brew-brand/icon.spec.ts",
+              "line": 135,
+              "column": 7
+            },
+            {
+              "title": "favicon.svg renders at 32 px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 245,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:53.566Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5b52100ddc325acb1ec8-64db7e3b6d63fdea0bcf",
+              "file": "level-brew-brand/icon.spec.ts",
+              "line": 135,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "level-brew-brand/rebrand-app.spec.ts",
+      "file": "level-brew-brand/rebrand-app.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Rebrand: head, manifest, icons (app)",
+          "file": "level-brew-brand/rebrand-app.spec.ts",
+          "line": 95,
+          "column": 6,
+          "specs": [
+            {
+              "title": "phone: title, theme-color, manifest, icons (any and maskable), apple-touch-icon and favicons answer with the declared sizes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1543,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:54.127Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cab498368eb90dba5034-4af39ce0985728454517",
+              "file": "level-brew-brand/rebrand-app.spec.ts",
+              "line": 96,
+              "column": 3
+            },
+            {
+              "title": "tablet: title and favicon links answer; no manifest or Home Screen name is promised",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 1815,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:54.130Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cab498368eb90dba5034-d63686cbd58a0c9972ef",
+              "file": "level-brew-brand/rebrand-app.spec.ts",
+              "line": 173,
+              "column": 3
+            },
+            {
+              "title": "order-number page title: \"Order {n} · LEVEL Brew\"; cart title; no old name anywhere on the phone pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1963,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:54.154Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cab498368eb90dba5034-96621523cb7139f08ef0",
+              "file": "level-brew-brand/rebrand-app.spec.ts",
+              "line": 193,
+              "column": 3
+            },
+            {
+              "title": "push notification text from the server code: title \"Order {n}\", locked bodies, no brand name or old name (strings.ts)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:54.203Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cab498368eb90dba5034-4d97b3b2a6471e191edb",
+              "file": "level-brew-brand/rebrand-app.spec.ts",
+              "line": 205,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Rebrand: fonts and no outside requests (app)",
+          "file": "level-brew-brand/rebrand-app.spec.ts",
+          "line": 218,
+          "column": 6,
+          "specs": [
+            {
+              "title": "phone: both woff2 files load from the app origin with the right type, document.fonts has them loaded, and nothing leaves the machine",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1644,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:54.343Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cab498368eb90dba5034-47ecc9eaa7f4a3b1bc76",
+              "file": "level-brew-brand/rebrand-app.spec.ts",
+              "line": 222,
+              "column": 5
+            },
+            {
+              "title": "tablet: both woff2 files load from the app origin with the right type, document.fonts has them loaded, and nothing leaves the machine",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 1900,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:54.406Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cab498368eb90dba5034-b40dcf11cfd6f698c99e",
+              "file": "level-brew-brand/rebrand-app.spec.ts",
+              "line": 222,
+              "column": 5
+            },
+            {
+              "title": "phone: headings are Fraunces (soft), body and badges Public Sans, order number, prices and times Public Sans with tabular figures",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 15,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 2176,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:54.708Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cab498368eb90dba5034-037e488cd722c6caf977",
+              "file": "level-brew-brand/rebrand-app.spec.ts",
+              "line": 260,
+              "column": 3
+            },
+            {
+              "title": "tablet: \"Orders\" and group headings Fraunces; the clock, order numbers and times Public Sans with tabular figures; first name is a Title word",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2523,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:54.243Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cab498368eb90dba5034-210f666b42de1ddba825",
+              "file": "level-brew-brand/rebrand-app.spec.ts",
+              "line": 305,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Rebrand: phone screens at 390 px with the new radius and fonts (app)",
+          "file": "level-brew-brand/rebrand-app.spec.ts",
+          "line": 348,
+          "column": 6,
+          "specs": [
+            {
+              "title": "menu, item, cart, pickup, pay: axe 2.2 AA, targets, focus, computed contrast, links; screenshots of menu and cart",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "contrast",
+                      "description": "menu: 25 text items, 10 icons/borders; lowest span.text-caption.text-text-muted \"from $3.40\" #685848 on #FFF8F0 = 6.48 (needs 4.5)"
+                    },
+                    {
+                      "type": "contrast",
+                      "description": "item options (Oat milk selected: selected-bg row): 23 text items, 2 icons/borders; lowest span#milk-_r_1_-oat-secondary.shrink-0.text-body.font-numeric \"+$0.40\" #685848 on #F0D8B8 = 4.94 (needs 4.5)"
+                    },
+                    {
+                      "type": "contrast",
+                      "description": "cart: 9 text items, 0 icons/borders; lowest span.button-label \"Back\" #784018 on #F8F0E0 = 7.28 (needs 4.5)"
+                    },
+                    {
+                      "type": "contrast",
+                      "description": "pickup (ASAP selected): 5 text items, 0 icons/borders; lowest span.button-label \"Back\" #784018 on #F8F0E0 = 7.28 (needs 4.5)"
+                    },
+                    {
+                      "type": "contrast",
+                      "description": "check and pay: 13 text items, 1 icons/borders; lowest p#input-_r_5_-hint.mt-2.text-caption.text-text-muted \"We'll call this name at the co\" #685848 on #F8F0E0 = 6.02 (needs 4.5)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 4470,
+                      "error": {
+                        "message": "Error: axe-core WCAG 2.2 AA violations\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"target-size (serious): All touch targets must be 24px large, or leave sufficient space [wcag22aa, wcag258] at a[href$=\\\"toastie\\\"]\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: axe-core WCAG 2.2 AA violations\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"target-size (serious): All touch targets must be 24px large, or leave sufficient space [wcag22aa, wcag258] at a[href$=\\\"toastie\\\"]\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at expectNoAxeViolations (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:73:59)\n    at auditScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/app-helpers.ts:175:5)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/rebrand-app.spec.ts:353:5",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                          "column": 59,
+                          "line": 73
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/checks.ts:73\n\n \u001b[90m 71 |\u001b[39m \u001b[32m        .join('; ')}`\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 72 |\u001b[39m   )\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 73 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(summary\u001b[33m,\u001b[39m \u001b[32m'axe-core WCAG 2.2 AA violations'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 74 |\u001b[39m }\n \u001b[90m 75 |\u001b[39m\n \u001b[90m 76 |\u001b[39m \u001b[90m/** WCAG 1.4.10: no sideways scrolling. Set the 320 px viewport first. */\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                            "column": 59,
+                            "line": 73
+                          },
+                          "message": "Error: axe-core WCAG 2.2 AA violations\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"target-size (serious): All touch targets must be 24px large, or leave sufficient space [wcag22aa, wcag258] at a[href$=\\\"toastie\\\"]\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at lib/checks.ts:73\n\n  71 |         .join('; ')}`,\n  72 |   );\n> 73 |   expect.soft(summary, 'axe-core WCAG 2.2 AA violations').toEqual([]);\n     |                                                           ^\n  74 | }\n  75 |\n  76 | /** WCAG 1.4.10: no sideways scrolling. Set the 320 px viewport first. */\n    at expectNoAxeViolations (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:73:59)\n    at auditScreen (/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/app-helpers.ts:175:5)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/rebrand-app.spec.ts:353:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:58.675Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "contrast",
+                          "description": "menu: 25 text items, 10 icons/borders; lowest span.text-caption.text-text-muted \"from $3.40\" #685848 on #FFF8F0 = 6.48 (needs 4.5)"
+                        },
+                        {
+                          "type": "contrast",
+                          "description": "item options (Oat milk selected: selected-bg row): 23 text items, 2 icons/borders; lowest span#milk-_r_1_-oat-secondary.shrink-0.text-body.font-numeric \"+$0.40\" #685848 on #F0D8B8 = 4.94 (needs 4.5)"
+                        },
+                        {
+                          "type": "contrast",
+                          "description": "cart: 9 text items, 0 icons/borders; lowest span.button-label \"Back\" #784018 on #F8F0E0 = 7.28 (needs 4.5)"
+                        },
+                        {
+                          "type": "contrast",
+                          "description": "pickup (ASAP selected): 5 text items, 0 icons/borders; lowest span.button-label \"Back\" #784018 on #F8F0E0 = 7.28 (needs 4.5)"
+                        },
+                        {
+                          "type": "contrast",
+                          "description": "check and pay: 13 text items, 1 icons/borders; lowest p#input-_r_5_-hint.mt-2.text-caption.text-text-muted \"We'll call this name at the co\" #685848 on #F8F0E0 = 6.02 (needs 4.5)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "WwogIHsKICAgICJpZCI6ICJ0YXJnZXQtc2l6ZSIsCiAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgInRhZ3MiOiBbCiAgICAgICJjYXQuc2Vuc29yeS1hbmQtdmlzdWFsLWN1ZXMiLAogICAgICAid2NhZzIyYWEiLAogICAgICAid2NhZzI1OCIsCiAgICAgICJFTi0zMDEtNTQ5djQiLAogICAgICAiRU4tOS4yLjUuOCIKICAgIF0sCiAgICAiZGVzY3JpcHRpb24iOiAiRW5zdXJlIHRvdWNoIHRhcmdldHMgaGF2ZSBzdWZmaWNpZW50IHNpemUgYW5kIHNwYWNlIiwKICAgICJoZWxwIjogIkFsbCB0b3VjaCB0YXJnZXRzIG11c3QgYmUgMjRweCBsYXJnZSwgb3IgbGVhdmUgc3VmZmljaWVudCBzcGFjZSIsCiAgICAiaGVscFVybCI6ICJodHRwczovL2RlcXVldW5pdmVyc2l0eS5jb20vcnVsZXMvYXhlLzQuMTQvdGFyZ2V0LXNpemU/YXBwbGljYXRpb249cGxheXdyaWdodCIsCiAgICAibm9kZXMiOiBbCiAgICAgIHsKICAgICAgICAiYW55IjogWwogICAgICAgICAgewogICAgICAgICAgICAiaWQiOiAidGFyZ2V0LXNpemUiLAogICAgICAgICAgICAiZGF0YSI6IHsKICAgICAgICAgICAgICAibWVzc2FnZUtleSI6ICJwYXJ0aWFsbHlPYnNjdXJlZCIsCiAgICAgICAgICAgICAgIm1pblNpemUiOiAyNCwKICAgICAgICAgICAgICAid2lkdGgiOiAzNTYsCiAgICAgICAgICAgICAgImhlaWdodCI6IDE4CiAgICAgICAgICAgIH0sCiAgICAgICAgICAgICJyZWxhdGVkTm9kZXMiOiBbCiAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgImh0bWwiOiAiPGEgaHJlZj1cIi9iYXNrZXRcIiBkYXRhLXZhcmlhbnQ9XCJzZWNvbmRhcnlcIiBjbGFzcz1cImlubGluZS1mbGV4IGl0ZW1zLWNlLi4uXCI+IiwKICAgICAgICAgICAgICAgICJ0YXJnZXQiOiBbCiAgICAgICAgICAgICAgICAgICIuYnV0dG9uLWJveCIKICAgICAgICAgICAgICAgIF0KICAgICAgICAgICAgICB9CiAgICAgICAgICAgIF0sCiAgICAgICAgICAgICJpbXBhY3QiOiAic2VyaW91cyIsCiAgICAgICAgICAgICJtZXNzYWdlIjogIlRhcmdldCBoYXMgaW5zdWZmaWNpZW50IHNpemUgYmVjYXVzZSBpdCBpcyBwYXJ0aWFsbHkgb2JzY3VyZWQgKHNtYWxsZXN0IHNwYWNlIGlzIDM1NnB4IGJ5IDE4cHgsIHNob3VsZCBiZSBhdCBsZWFzdCAyNHB4IGJ5IDI0cHgpIgogICAgICAgICAgfSwKICAgICAgICAgIHsKICAgICAgICAgICAgImlkIjogInRhcmdldC1vZmZzZXQiLAogICAgICAgICAgICAiZGF0YSI6IHsKICAgICAgICAgICAgICAiY2xvc2VzdE9mZnNldCI6IDQsCiAgICAgICAgICAgICAgIm1pbk9mZnNldCI6IDI0CiAgICAgICAgICAgIH0sCiAgICAgICAgICAgICJyZWxhdGVkTm9kZXMiOiBbCiAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgImh0bWwiOiAiPGEgaHJlZj1cIi9pdGVtL2JhbmFuYV9icmVhZFwiIGNsYXNzPVwiZmxleCBtaW4taC1jb250cm9sLWhlaWdodCB3LWZ1bGwgZmxleC13cmFwIGl0ZW1zLWNlbnRlciBnYXAtMyBweS0zIHB4LTQgYmctc3VyZmFjZSBob3ZlcjpiZy1zdXJmYWNlLXN1bmtlbiBmb2N1cy1yaW5nIHRyYW5zaXRpb24tY29sb3JzLWZhc3RcIj4iLAogICAgICAgICAgICAgICAgInRhcmdldCI6IFsKICAgICAgICAgICAgICAgICAgImFbaHJlZiQ9XCJiYW5hbmFfYnJlYWRcIl0iCiAgICAgICAgICAgICAgICBdCiAgICAgICAgICAgICAgfQogICAgICAgICAgICBdLAogICAgICAgICAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgICAgICAgICAibWVzc2FnZSI6ICJUYXJnZXQgaGFzIGluc3VmZmljaWVudCBzcGFjZSB0byBpdHMgY2xvc2VzdCBuZWlnaGJvcnMuIFNhZmUgY2xpY2thYmxlIHNwYWNlIGhhcyBhIGRpYW1ldGVyIG9mIDRweCBpbnN0ZWFkIG9mIGF0IGxlYXN0IDI0cHguIgogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgImFsbCI6IFtdLAogICAgICAgICJub25lIjogW10sCiAgICAgICAgImltcGFjdCI6ICJzZXJpb3VzIiwKICAgICAgICAiaHRtbCI6ICI8YSBocmVmPVwiL2l0ZW0vdG9hc3RpZVwiIGNsYXNzPVwiZmxleCBtaW4taC1jb250cm9sLWhlaWdodCB3LWZ1bGwgZmxleC13cmFwIGl0ZW1zLWNlbnRlciBnYXAtMyBweS0zIHB4LTQgYmctc3VyZmFjZSBob3ZlcjpiZy1zdXJmYWNlLXN1bmtlbiBmb2N1cy1yaW5nIHRyYW5zaXRpb24tY29sb3JzLWZhc3RcIj4iLAogICAgICAgICJ0YXJnZXQiOiBbCiAgICAgICAgICAiYVtocmVmJD1cInRvYXN0aWVcIl0iCiAgICAgICAgXSwKICAgICAgICAiZmFpbHVyZVN1bW1hcnkiOiAiRml4IGFueSBvZiB0aGUgZm9sbG93aW5nOlxuICBUYXJnZXQgaGFzIGluc3VmZmljaWVudCBzaXplIGJlY2F1c2UgaXQgaXMgcGFydGlhbGx5IG9ic2N1cmVkIChzbWFsbGVzdCBzcGFjZSBpcyAzNTZweCBieSAxOHB4LCBzaG91bGQgYmUgYXQgbGVhc3QgMjRweCBieSAyNHB4KVxuICBUYXJnZXQgaGFzIGluc3VmZmljaWVudCBzcGFjZSB0byBpdHMgY2xvc2VzdCBuZWlnaGJvcnMuIFNhZmUgY2xpY2thYmxlIHNwYWNlIGhhcyBhIGRpYW1ldGVyIG9mIDRweCBpbnN0ZWFkIG9mIGF0IGxlYXN0IDI0cHguIgogICAgICB9CiAgICBdCiAgfQpd"
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_071748/artifacts/level-brew-brand-rebrand-a-2ef53-creenshots-of-menu-and-cart-chromium/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_071748/artifacts/level-brew-brand-rebrand-a-2ef53-creenshots-of-menu-and-cart-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIGFwcHMgc3RhcnQsIGF0dGVtcHQgMTogc2VydmVyIDIxMzU3LCBwaG9uZSAyMzA4MCwgdGFibGV0IDIwNTUxLCBmb2xkZXIgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLTVBQThvRCAtLS0KW3Bob25lIGJ1aWxkXSBleGl0IDAKG1szM21bcGx1Z2luIGJ1aWx0aW46dml0ZS1yZXBvcnRlcl0gG1szMzsxbQooISkgU29tZSBjaHVua3MgYXJlIGxhcmdlciB0aGFuIDUwMCBrQiBhZnRlciBtaW5pZmljYXRpb24uIENvbnNpZGVyOgotIFVzaW5nIGR5bmFtaWMgaW1wb3J0KCkgdG8gY29kZS1zcGxpdCB0aGUgYXBwbGljYXRpb24KLSBVc2UgYnVpbGQucm9sbGRvd25PcHRpb25zLm91dHB1dC5jb2RlU3BsaXR0aW5nIHRvIGltcHJvdmUgY2h1bmtpbmc6IGh0dHBzOi8vcm9sbGRvd24ucnMvcmVmZXJlbmNlL091dHB1dE9wdGlvbnMuY29kZVNwbGl0dGluZwotIEFkanVzdCBjaHVuayBzaXplIGxpbWl0IGZvciB0aGlzIHdhcm5pbmcgdmlhIGJ1aWxkLmNodW5rU2l6ZVdhcm5pbmdMaW1pdC4bWzBtG1szOW0KW3RhYmxldCBidWlsZF0gZXhpdCAwChtbMzNtW3BsdWdpbiBidWlsdGluOnZpdGUtcmVwb3J0ZXJdIBtbMzM7MW0KKCEpIFNvbWUgY2h1bmtzIGFyZSBsYXJnZXIgdGhhbiA1MDAga0IgYWZ0ZXIgbWluaWZpY2F0aW9uLiBDb25zaWRlcjoKLSBVc2luZyBkeW5hbWljIGltcG9ydCgpIHRvIGNvZGUtc3BsaXQgdGhlIGFwcGxpY2F0aW9uCi0gVXNlIGJ1aWxkLnJvbGxkb3duT3B0aW9ucy5vdXRwdXQuY29kZVNwbGl0dGluZyB0byBpbXByb3ZlIGNodW5raW5nOiBodHRwczovL3JvbGxkb3duLnJzL3JlZmVyZW5jZS9PdXRwdXRPcHRpb25zLmNvZGVTcGxpdHRpbmcKLSBBZGp1c3QgY2h1bmsgc2l6ZSBsaW1pdCBmb3IgdGhpcyB3YXJuaW5nIHZpYSBidWlsZC5jaHVua1NpemVXYXJuaW5nTGltaXQuG1swbRtbMzltCltwaG9uZSBwcmV2aWV3XSAgIBtbMzJt4p6cG1szOW0gIBtbMW1Mb2NhbBtbMjJtOiAgIBtbMzZtaHR0cDovLzEyNy4wLjAuMTobWzFtMjMwODAbWzIybS8bWzM5bQpbdGFibGV0IHByZXZpZXddICAgG1szMm3inpwbWzM5bSAgG1sxbUxvY2FsG1syMm06ICAgG1szNm1odHRwOi8vMTI3LjAuMC4xOhtbMW0yMDU1MRtbMjJtLxtbMzltCi0tLSBzZXJ2ZXIgc3RhcnQsIGF0dGVtcHQgMSAocG9ydCAyMTM1NykgLS0tCihub2RlOjgyMjg2KSBFeHBlcmltZW50YWxXYXJuaW5nOiBTUUxpdGUgaXMgYW4gZXhwZXJpbWVudGFsIGZlYXR1cmUgYW5kIG1pZ2h0IGNoYW5nZSBhdCBhbnkgdGltZQooVXNlIGBub2RlIC0tdHJhY2Utd2FybmluZ3MgLi4uYCB0byBzaG93IHdoZXJlIHRoZSB3YXJuaW5nIHdhcyBjcmVhdGVkKQpbc2VydmVyXSBMRVZFTCBCcmV3IG9yZGVyIHNlcnZlciwgcHJvdG9jb2wgdjEKW3NlcnZlcl0gZGF0YWJhc2UgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLTVBQThvRC9kYi10OS1jYWI0OTgzNjhlYjkwZGJhNTAzNC01ZDdkYWQyZGM3NzczY2YxMmU0OC9vcmRlcnMuZGIgKHNjaGVtYSB2MSwgMCBvcmRlcihzKSwgbWVudSAxMCBpdGVtcykKW3NlcnZlcl0gcHVzaDogb2ZmIChzZXQgVkFQSURfUFVCTElDX0tFWSwgVkFQSURfUFJJVkFURV9LRVkgYW5kIFZBUElEX1NVQkpFQ1QgdG8gdHVybiBpdCBvbikKW3NlcnZlcl0gYmFyaXN0YSBwYXNzY29kZTogb2ZmIChCQVJJU1RBX1BBU1NDT0RFIGlzIG5vdCBzZXQ7IHRoaXMgc2VydmVyIGlzIHJlYWNoYWJsZSBvbmx5IGZyb20gdGhpcyBjb21wdXRlciwgSE9TVD0xMjcuMC4wLjEpCltzZXJ2ZXJdIGRldiB0b29sczogb24gKERFVl9UT09MUz0xKSwgc2VydmVyIGNsb2NrIDIwMjYtMTItMTRUMTI6MTc6NTkuMzczWiwgb2Zmc2V0IDAgbXMKW3NlcnZlcl0gYnJvd3NlciBvcmlnaW5zOiBsb2NhbGhvc3QgYW5kIDEyNy4wLjAuMSBvbmx5IChBTExPV0VEX09SSUdJTlMgYWRkcyBtb3JlKQpbc2VydmVyXSBjYWZlIGhvdXJzIDA3OjMwLTE3OjAwIEFtZXJpY2EvTmV3X1lvcms7IG9yZGVyaW5nIGNsb3NlZCBub3cKW3NlcnZlcl0gbGlzdGVuaW5nIG9uIHdzOi8vMTI3LjAuMC4xOjIxMzU3L3dzIChoZWFsdGggaHR0cDovLzEyNy4wLjAuMToyMTM1Ny9oZWFsdGgpCltzZXJ2ZXJdIHRhYmxldCBjb25uZWN0ZWQgKGNsaWVudCBxYS1kZXYtMSwgMCB3YXRjaGVkKQpbc2VydmVyXSBkZXY6IHNlcnZlciBjbG9jayBub3cgMjAyNi0xMi0xNFQxNTowMDowMC43OTVaIChvZmZzZXQgOTcyMTAwMCBtcykKW3NlcnZlcl0gdGFibGV0IGRpc2Nvbm5lY3RlZApbc2VydmVyXSBwaG9uZSBjb25uZWN0ZWQgKGNsaWVudCA2MWQ1NDM0MCwgMCB3YXRjaGVkKQo="
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_071748/artifacts/level-brew-brand-rebrand-a-2ef53-creenshots-of-menu-and-cart-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                        "column": 59,
+                        "line": 73
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "cab498368eb90dba5034-5d7dad2dc7773cf12e48",
+              "file": "level-brew-brand/rebrand-app.spec.ts",
+              "line": 349,
+              "column": 3
+            },
+            {
+              "title": "reflow at 320 px wide (menu, item, cart, order page): no sideways scroll, nothing cut off",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 1815,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:59.059Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cab498368eb90dba5034-96d4d706fe0fb22edbdf",
+              "file": "level-brew-brand/rebrand-app.spec.ts",
+              "line": 380,
+              "column": 3
+            },
+            {
+              "title": "order page through all five statuses: badge fill = token, label + icon, contrast; axe, targets, focus on each; screenshots of Received, Being made, Ready, Picked up",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "contrast",
+                      "description": "order page, Received: 19 text items, 3 icons/borders; lowest span \"Placed\" #685848 on #FFF8F0 = 6.48 (needs 4.5)"
+                    },
+                    {
+                      "type": "contrast",
+                      "description": "order page, Being made: 18 text items, 3 icons/borders; lowest span \"Placed\" #685848 on #FFF8F0 = 6.48 (needs 4.5)"
+                    },
+                    {
+                      "type": "contrast",
+                      "description": "order page, Ready (with the Ready alert): 18 text items, 3 icons/borders; lowest span \"Placed\" #685848 on #E8F0E0 = 5.84 (needs 4.5)"
+                    },
+                    {
+                      "type": "contrast",
+                      "description": "order page, Picked up: 21 text items, 3 icons/borders; lowest span \"Placed\" #685848 on #FFF8F0 = 6.48 (needs 4.5)"
+                    },
+                    {
+                      "type": "contrast",
+                      "description": "order page, Canceled: 19 text items, 3 icons/borders; lowest span \"Placed\" #685848 on #FFF8F0 = 6.48 (needs 4.5)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 6119,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:59.075Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "contrast",
+                          "description": "order page, Received: 19 text items, 3 icons/borders; lowest span \"Placed\" #685848 on #FFF8F0 = 6.48 (needs 4.5)"
+                        },
+                        {
+                          "type": "contrast",
+                          "description": "order page, Being made: 18 text items, 3 icons/borders; lowest span \"Placed\" #685848 on #FFF8F0 = 6.48 (needs 4.5)"
+                        },
+                        {
+                          "type": "contrast",
+                          "description": "order page, Ready (with the Ready alert): 18 text items, 3 icons/borders; lowest span \"Placed\" #685848 on #E8F0E0 = 5.84 (needs 4.5)"
+                        },
+                        {
+                          "type": "contrast",
+                          "description": "order page, Picked up: 21 text items, 3 icons/borders; lowest span \"Placed\" #685848 on #FFF8F0 = 6.48 (needs 4.5)"
+                        },
+                        {
+                          "type": "contrast",
+                          "description": "order page, Canceled: 19 text items, 3 icons/borders; lowest span \"Placed\" #685848 on #FFF8F0 = 6.48 (needs 4.5)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cab498368eb90dba5034-d008d8c452dc47e6aee8",
+              "file": "level-brew-brand/rebrand-app.spec.ts",
+              "line": 406,
+              "column": 3
+            },
+            {
+              "title": "the hidden radio and checkbox of the option rows (Build moved them to start-4): real taps, forced checks and the keyboard all work; the input is the element at its own centre",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1773,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:59.095Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cab498368eb90dba5034-1a0fe701d4957a54472b",
+              "file": "level-brew-brand/rebrand-app.spec.ts",
+              "line": 446,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Rebrand: tablet screens at 1194 x 834 (app)",
+          "file": "level-brew-brand/rebrand-app.spec.ts",
+          "line": 522,
+          "column": 6,
+          "specs": [
+            {
+              "title": "start, board (Received, Being made, Ready), order detail, Finished today: axe 2.2 AA, targets, focus, computed contrast, badges; screenshots of start and board",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "contrast",
+                      "description": "tablet start (T0): 3 text items, 0 icons/borders; lowest span.button-label \"Show orders\" #FFFFFF on #784018 = 8.25 (needs 4.5)"
+                    },
+                    {
+                      "type": "contrast",
+                      "description": "tablet orders board (three groups): 50 text items, 7 icons/borders; lowest span.badge-text \"Ready\" #FFFFFF on #307028 = 6.04 (needs 4.5)"
+                    },
+                    {
+                      "type": "contrast",
+                      "description": "tablet order detail (T2): 18 text items, 1 icons/borders; lowest span \"Placed\" #685848 on #FFF8F0 = 6.48 (needs 4.5)"
+                    },
+                    {
+                      "type": "contrast",
+                      "description": "tablet Finished today (T4): 8 text items, 2 icons/borders; lowest span.text-caption.text-text-muted.font-numeric \"Picked up\" #685848 on #FFF8F0 = 6.48 (needs 4.5)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 5627,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:59.373Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "contrast",
+                          "description": "tablet start (T0): 3 text items, 0 icons/borders; lowest span.button-label \"Show orders\" #FFFFFF on #784018 = 8.25 (needs 4.5)"
+                        },
+                        {
+                          "type": "contrast",
+                          "description": "tablet orders board (three groups): 50 text items, 7 icons/borders; lowest span.badge-text \"Ready\" #FFFFFF on #307028 = 6.04 (needs 4.5)"
+                        },
+                        {
+                          "type": "contrast",
+                          "description": "tablet order detail (T2): 18 text items, 1 icons/borders; lowest span \"Placed\" #685848 on #FFF8F0 = 6.48 (needs 4.5)"
+                        },
+                        {
+                          "type": "contrast",
+                          "description": "tablet Finished today (T4): 8 text items, 2 icons/borders; lowest span.text-caption.text-text-muted.font-numeric \"Picked up\" #685848 on #FFF8F0 = 6.48 (needs 4.5)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cab498368eb90dba5034-bc04cb2257e883909dd9",
+              "file": "level-brew-brand/rebrand-app.spec.ts",
+              "line": 523,
+              "column": 3
+            },
+            {
+              "title": "tablet at 200% text and the 390 px width (the start of the supported range): no cut-off on the start screen and the board",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 15,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 1305,
+                      "error": {
+                        "message": "Error: tablet start at 390, text 200%: page is wider than the viewport (WCAG 1.4.10): div.grid.grid-cols-layout-tablet-columns.gap-x-layout-grid-gap right=576 \"OrdersTap Show orders so the t\" | h1.text-heading.font-bold.text-text right=429 \"Orders\" | p.text-body.text-text right=429 \"Tap Show orders so the tablet \" | p.mt-4.w-full right=429 \"Show orders\" | button.inline-flex.items-center.justify-center right=429 \"Show orders\" | span.inline-flex.min-w-0.max-w-full right=397 \"Show orders\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m186\u001b[39m",
+                        "stack": "Error: tablet start at 390, text 200%: page is wider than the viewport (WCAG 1.4.10): div.grid.grid-cols-layout-tablet-columns.gap-x-layout-grid-gap right=576 \"OrdersTap Show orders so the t\" | h1.text-heading.font-bold.text-text right=429 \"Orders\" | p.text-body.text-text right=429 \"Tap Show orders so the tablet \" | p.mt-4.w-full right=429 \"Show orders\" | button.inline-flex.items-center.justify-center right=429 \"Show orders\" | span.inline-flex.min-w-0.max-w-full right=397 \"Show orders\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m186\u001b[39m\n    at expectNoOverflowNamed (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:210:6)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/rebrand-app.spec.ts:576:5",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                          "column": 6,
+                          "line": 210
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39morder-ahead-phone/helpers.ts:210\n\n \u001b[90m 208 |\u001b[39m   expect\n \u001b[90m 209 |\u001b[39m     \u001b[33m.\u001b[39msoft(r\u001b[33m.\u001b[39moverflow\u001b[33m,\u001b[39m \u001b[32m`${where}: page is wider than the viewport (WCAG 1.4.10): ${r.culprits.join(' | ')}`\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 210 |\u001b[39m     \u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 211 |\u001b[39m }\n \u001b[90m 212 |\u001b[39m\n \u001b[90m 213 |\u001b[39m \u001b[90m/** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                            "column": 6,
+                            "line": 210
+                          },
+                          "message": "Error: tablet start at 390, text 200%: page is wider than the viewport (WCAG 1.4.10): div.grid.grid-cols-layout-tablet-columns.gap-x-layout-grid-gap right=576 \"OrdersTap Show orders so the t\" | h1.text-heading.font-bold.text-text right=429 \"Orders\" | p.text-body.text-text right=429 \"Tap Show orders so the tablet \" | p.mt-4.w-full right=429 \"Show orders\" | button.inline-flex.items-center.justify-center right=429 \"Show orders\" | span.inline-flex.min-w-0.max-w-full right=397 \"Show orders\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m186\u001b[39m\n\n   at order-ahead-phone/helpers.ts:210\n\n  208 |   expect\n  209 |     .soft(r.overflow, `${where}: page is wider than the viewport (WCAG 1.4.10): ${r.culprits.join(' | ')}`)\n> 210 |     .toBeLessThanOrEqual(0);\n      |      ^\n  211 | }\n  212 |\n  213 | /** Roughly what a person gets with the browser's text size at 200%: the root font size doubled. */\n    at expectNoOverflowNamed (/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts:210:6)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/rebrand-app.spec.ts:576:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:59.669Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_071748/artifacts/level-brew-brand-rebrand-a-8451e--start-screen-and-the-board-chromium/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_071748/artifacts/level-brew-brand-rebrand-a-8451e--start-screen-and-the-board-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIGFwcHMgc3RhcnQsIGF0dGVtcHQgMTogc2VydmVyIDIxNjc1LCBwaG9uZSAyMzQ4OSwgdGFibGV0IDIxODYxLCBmb2xkZXIgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLU1VaHdvaSAtLS0KW3Bob25lIGJ1aWxkXSBleGl0IDAKG1szM21bcGx1Z2luIGJ1aWx0aW46dml0ZS1yZXBvcnRlcl0gG1szMzsxbQooISkgU29tZSBjaHVua3MgYXJlIGxhcmdlciB0aGFuIDUwMCBrQiBhZnRlciBtaW5pZmljYXRpb24uIENvbnNpZGVyOgotIFVzaW5nIGR5bmFtaWMgaW1wb3J0KCkgdG8gY29kZS1zcGxpdCB0aGUgYXBwbGljYXRpb24KLSBVc2UgYnVpbGQucm9sbGRvd25PcHRpb25zLm91dHB1dC5jb2RlU3BsaXR0aW5nIHRvIGltcHJvdmUgY2h1bmtpbmc6IGh0dHBzOi8vcm9sbGRvd24ucnMvcmVmZXJlbmNlL091dHB1dE9wdGlvbnMuY29kZVNwbGl0dGluZwotIEFkanVzdCBjaHVuayBzaXplIGxpbWl0IGZvciB0aGlzIHdhcm5pbmcgdmlhIGJ1aWxkLmNodW5rU2l6ZVdhcm5pbmdMaW1pdC4bWzBtG1szOW0KW3RhYmxldCBidWlsZF0gZXhpdCAwChtbMzNtW3BsdWdpbiBidWlsdGluOnZpdGUtcmVwb3J0ZXJdIBtbMzM7MW0KKCEpIFNvbWUgY2h1bmtzIGFyZSBsYXJnZXIgdGhhbiA1MDAga0IgYWZ0ZXIgbWluaWZpY2F0aW9uLiBDb25zaWRlcjoKLSBVc2luZyBkeW5hbWljIGltcG9ydCgpIHRvIGNvZGUtc3BsaXQgdGhlIGFwcGxpY2F0aW9uCi0gVXNlIGJ1aWxkLnJvbGxkb3duT3B0aW9ucy5vdXRwdXQuY29kZVNwbGl0dGluZyB0byBpbXByb3ZlIGNodW5raW5nOiBodHRwczovL3JvbGxkb3duLnJzL3JlZmVyZW5jZS9PdXRwdXRPcHRpb25zLmNvZGVTcGxpdHRpbmcKLSBBZGp1c3QgY2h1bmsgc2l6ZSBsaW1pdCBmb3IgdGhpcyB3YXJuaW5nIHZpYSBidWlsZC5jaHVua1NpemVXYXJuaW5nTGltaXQuG1swbRtbMzltCltwaG9uZSBwcmV2aWV3XSAgIBtbMzJt4p6cG1szOW0gIBtbMW1Mb2NhbBtbMjJtOiAgIBtbMzZtaHR0cDovLzEyNy4wLjAuMTobWzFtMjM0ODkbWzIybS8bWzM5bQpbdGFibGV0IHByZXZpZXddICAgG1szMm3inpwbWzM5bSAgG1sxbUxvY2FsG1syMm06ICAgG1szNm1odHRwOi8vMTI3LjAuMC4xOhtbMW0yMTg2MRtbMjJtLxtbMzltCi0tLSBzZXJ2ZXIgc3RhcnQsIGF0dGVtcHQgMSAocG9ydCAyMTY3NSkgLS0tCihub2RlOjgyMzUzKSBFeHBlcmltZW50YWxXYXJuaW5nOiBTUUxpdGUgaXMgYW4gZXhwZXJpbWVudGFsIGZlYXR1cmUgYW5kIG1pZ2h0IGNoYW5nZSBhdCBhbnkgdGltZQooVXNlIGBub2RlIC0tdHJhY2Utd2FybmluZ3MgLi4uYCB0byBzaG93IHdoZXJlIHRoZSB3YXJuaW5nIHdhcyBjcmVhdGVkKQpbc2VydmVyXSBMRVZFTCBCcmV3IG9yZGVyIHNlcnZlciwgcHJvdG9jb2wgdjEKW3NlcnZlcl0gZGF0YWJhc2UgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLU1VaHdvaS9kYi10MTUtY2FiNDk4MzY4ZWI5MGRiYTUwMzQtOTk2OTdkZTgwNzk0M2FmNmJiYWYvb3JkZXJzLmRiIChzY2hlbWEgdjEsIDAgb3JkZXIocyksIG1lbnUgMTAgaXRlbXMpCltzZXJ2ZXJdIHB1c2g6IG9mZiAoc2V0IFZBUElEX1BVQkxJQ19LRVksIFZBUElEX1BSSVZBVEVfS0VZIGFuZCBWQVBJRF9TVUJKRUNUIHRvIHR1cm4gaXQgb24pCltzZXJ2ZXJdIGJhcmlzdGEgcGFzc2NvZGU6IG9mZiAoQkFSSVNUQV9QQVNTQ09ERSBpcyBub3Qgc2V0OyB0aGlzIHNlcnZlciBpcyByZWFjaGFibGUgb25seSBmcm9tIHRoaXMgY29tcHV0ZXIsIEhPU1Q9MTI3LjAuMC4xKQpbc2VydmVyXSBkZXYgdG9vbHM6IG9uIChERVZfVE9PTFM9MSksIHNlcnZlciBjbG9jayAyMDI2LTEyLTE0VDEyOjE4OjAwLjE5M1osIG9mZnNldCAwIG1zCltzZXJ2ZXJdIGJyb3dzZXIgb3JpZ2luczogbG9jYWxob3N0IGFuZCAxMjcuMC4wLjEgb25seSAoQUxMT1dFRF9PUklHSU5TIGFkZHMgbW9yZSkKW3NlcnZlcl0gY2FmZSBob3VycyAwNzozMC0xNzowMCBBbWVyaWNhL05ld19Zb3JrOyBvcmRlcmluZyBjbG9zZWQgbm93CltzZXJ2ZXJdIGxpc3RlbmluZyBvbiB3czovLzEyNy4wLjAuMToyMTY3NS93cyAoaGVhbHRoIGh0dHA6Ly8xMjcuMC4wLjE6MjE2NzUvaGVhbHRoKQpbc2VydmVyXSB0YWJsZXQgY29ubmVjdGVkIChjbGllbnQgcWEtZGV2LTIsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gZGV2OiBzZXJ2ZXIgY2xvY2sgbm93IDIwMjYtMTItMTRUMTU6MDA6MDAuNjE2WiAob2Zmc2V0IDk3MjAwMDAgbXMpCltzZXJ2ZXJdIHRhYmxldCBkaXNjb25uZWN0ZWQK"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_071748/artifacts/level-brew-brand-rebrand-a-8451e--start-screen-and-the-board-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/order-ahead-phone/helpers.ts",
+                        "column": 6,
+                        "line": 210
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "cab498368eb90dba5034-99697de807943af6bbaf",
+              "file": "level-brew-brand/rebrand-app.spec.ts",
+              "line": 569,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Rebrand: contrast of Ready, Being made and Picked up by pixels (app)",
+          "file": "level-brew-brand/rebrand-app.spec.ts",
+          "line": 581,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the fill really painted on screen has the contrast the README states (read from a screenshot, not the CSS)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2635,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:17:59.863Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cab498368eb90dba5034-e37e4f8c13decebcb081",
+              "file": "level-brew-brand/rebrand-app.spec.ts",
+              "line": 582,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T12:17:48.673Z",
+    "duration": 16579.545000000002,
+    "expected": 76,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

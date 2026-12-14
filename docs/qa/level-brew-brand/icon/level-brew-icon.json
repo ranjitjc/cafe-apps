@@ -4,10 +4,7 @@
   "width": "1024",
   "height": "1024",
   "viewBox": "0 0 1024 1024",
-  "xmlProblems": [
-    "\"--\" inside a comment: ackground #281810 --palette-espresso-900"
-  ],
-  "asShippedAsImage": "does NOT decode: EncodingError",
+  "xmlProblems": [],
   "hasTitle": false,
   "hexInMarkup": [
     "#281810",

@@ -1,0 +1,98 @@
+# QA run 2026-12-14_072412: level-brew-brand
+
+- **Overall:** failed
+- **Passed:** 86, **failed:** 1, **skipped:** 0
+- **Target:** running apps (real stack: phone app, tablet app and order server, started by the run) for 14 checks; HTML designs in docs/ui/ (opened from disk) for 73 checks
+- **Full results:** [results.json](results.json)
+
+## Checks
+
+| Check | Result | Error | Evidence |
+| --- | --- | --- | --- |
+| assets.spec.ts › PWA assets, files (design) › the three colour roles the icons use exist in tokens.css and are the brand values | passed |  |  |
+| assets.spec.ts › PWA assets, files (design) › badge-96.png: 96x96 with an alpha channel, transparent corners, one colour | passed |  |  |
+| assets.spec.ts › PWA assets, files (design) › favicon.ico holds 32 and 16 px images (PNG), each with the brand colours; the tablet copy is the same file | passed |  |  |
+| assets.spec.ts › PWA assets, files (design) › favicon.svg: resolved colours from the tokens, nothing external | passed |  |  |
+| assets.spec.ts › PWA assets, files (design) › contrast of the icon parts on Espresso (WCAG 1.4.11 as a guide: 3:1) | passed |  |  |
+| assets.spec.ts › PWA assets, files (design) › icon-192.png: 192x192, opaque, Espresso corners, cup and level line in token colours, drawn inside the safe circle | passed |  |  |
+| assets.spec.ts › PWA assets, files (design) › apple-touch-icon.png: 180x180, opaque, Espresso corners, cup and level line in token colours, drawn inside the safe circle | passed |  |  |
+| assets.spec.ts › PWA assets, files (design) › manifest on disk: names, colours, three icons whose files exist at the declared sizes | passed |  |  |
+| assets.spec.ts › PWA assets, files (design) › icon-maskable-512.png: 512x512, opaque, Espresso corners, cup and level line in token colours, drawn inside the safe circle | passed |  |  |
+| assets.spec.ts › PWA assets, files (design) › icon-512.png: 512x512, opaque, Espresso corners, cup and level line in token colours, drawn inside the safe circle | passed |  |  |
+| boards.spec.ts › Index (design) › loads offline: no network, no console or page errors, files only from the brand folder | passed |  |  |
+| boards.spec.ts › Index (design) › page basics, headings and landmarks | passed |  |  |
+| boards.spec.ts › Index (design) › no horizontal overflow at 1280 px | passed |  |  |
+| boards.spec.ts › Index (design) › target sizes (24 px WCAG, 44 px design system) | passed |  |  |
+| boards.spec.ts › Index (design) › reflow at 320 px (informational: boards are desktop documents) | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › loads offline: no network, no console or page errors, files only from the brand folder | passed |  |  |
+| boards.spec.ts › Index (design) › keyboard focus is visible on every stop | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › page basics, headings and landmarks | passed |  |  |
+| boards.spec.ts › Index (design) › full-page screenshot is saved | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › no horizontal overflow at 1280 px | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › reflow at 320 px (informational: boards are desktop documents) | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › target sizes (24 px WCAG, 44 px design system) | passed |  |  |
+| boards.spec.ts › Index (design) › axe WCAG 2.2 AA scan | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › keyboard focus is visible on every stop | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › loads offline: no network, no console or page errors, files only from the brand folder | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › page basics, headings and landmarks | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › full-page screenshot is saved | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › no horizontal overflow at 1280 px | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › target sizes (24 px WCAG, 44 px design system) | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › reflow at 320 px (informational: boards are desktop documents) | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › loads offline: no network, no console or page errors, files only from the brand folder | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › keyboard focus is visible on every stop | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › page basics, headings and landmarks | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › full-page screenshot is saved | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › no horizontal overflow at 1280 px | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › target sizes (24 px WCAG, 44 px design system) | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › reflow at 320 px (informational: boards are desktop documents) | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › keyboard focus is visible on every stop | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › axe WCAG 2.2 AA scan | passed |  |  |
+| boards.spec.ts › Direction A Roast mockups, logos and icons (design) › phone frames are 390 px wide, the tablet frame is 1194 x 834, nothing is clipped | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › full-page screenshot is saved | passed |  |  |
+| boards.spec.ts › Direction A Roast mockups, logos and icons (design) › logos and icons have accessible names (or are hidden) | passed |  |  |
+| boards.spec.ts › Direction B Graphite mockups, logos and icons (design) › phone frames are 390 px wide, the tablet frame is 1194 x 834, nothing is clipped | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › axe WCAG 2.2 AA scan | passed |  |  |
+| boards.spec.ts › Index links (design) › index links the three boards, the targets exist, and each board links back | passed |  |  |
+| boards.spec.ts › Direction B Graphite mockups, logos and icons (design) › logos and icons have accessible names (or are hidden) | passed |  |  |
+| boards.spec.ts › Direction C Sunshine mockups, logos and icons (design) › phone frames are 390 px wide, the tablet frame is 1194 x 834, nothing is clipped | passed |  |  |
+| boards.spec.ts › Direction C Sunshine mockups, logos and icons (design) › logos and icons have accessible names (or are hidden) | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › axe WCAG 2.2 AA scan | passed |  |  |
+| contrast.spec.ts › Contrast by script (design) › Direction B Graphite: recompute every ratio | passed |  |  |
+| final-values.spec.ts › Direction A final values (data) › the claims UI made | passed |  |  |
+| contrast.spec.ts › Contrast by script (design) › Direction C Sunshine: recompute every ratio | passed |  |  |
+| final-values.spec.ts › Direction A final values (data) › every pair recomputed: UI number vs exact, threshold, pass/fail | passed |  |  |
+| final-values.spec.ts › Direction A final values (data) › roles: compare with tokens.css colour roles | passed |  |  |
+| contrast.spec.ts › Contrast by script (design) › Direction A Roast: recompute every ratio | failed | Error: role pairs below AA<br>- text-link on selected-bg (link on selected row): 4.351 < 4.5 | [test-failed-1.png](artifacts/level-brew-brand-contrast--84fbc-Roast-recompute-every-ratio-chromium/test-failed-1.png), [error-context.md](artifacts/level-brew-brand-contrast--84fbc-Roast-recompute-every-ratio-chromium/error-context.md) |
+| final-values.spec.ts › Direction A final values (data) › palette: names unique, hex format, every role names a palette entry, luminance matches | passed |  |  |
+| boards.spec.ts › Direction A Roast mockups, logos and icons (design) › logos and icons render with size, and are screenshotted | passed |  |  |
+| boards.spec.ts › Direction B Graphite mockups, logos and icons (design) › logos and icons render with size, and are screenshotted | passed |  |  |
+| frames.spec.ts › Rebranded frames (design) › order-ahead-phone/index: new name in the frame, no old name, self-contained, axe, computed contrast, links, a heading in the display stack | passed |  |  |
+| icon.spec.ts › Icons (design) › files present | passed |  |  |
+| boards.spec.ts › Direction C Sunshine mockups, logos and icons (design) › logos and icons render with size, and are screenshotted | passed |  |  |
+| icon.spec.ts › Icons (design) › favicon.svg (favicon): markup, geometry, colours | passed |  |  |
+| icon.spec.ts › Icons (design) › level-brew-icon-monochrome.svg (monochrome): markup, geometry, colours | passed |  |  |
+| icon.spec.ts › Icons (design) › level-brew-icon-maskable.svg (maskable): markup, geometry, colours | passed |  |  |
+| frames.spec.ts › Rebranded frames (design) › order-ahead-phone/p2-item-options: new name in the frame, no old name, self-contained, axe, computed contrast, links, a heading in the display stack | passed |  |  |
+| icon.spec.ts › Icons (design) › level-brew-icon.svg (master): markup, geometry, colours | passed |  |  |
+| icon.spec.ts › Icons (design) › favicon.svg renders at 16 px | passed |  |  |
+| icon.spec.ts › Icons (design) › favicon.svg renders at 32 px | passed |  |  |
+| frames.spec.ts › Rebranded frames (design) › order-ahead-phone/p6c-cancel-confirmation: new name in the frame, no old name, self-contained, axe, computed contrast, links, a heading in the display stack | passed |  |  |
+| frames.spec.ts › Rebranded frames (design) › order-ahead-phone/p6-order-page: new name in the frame, no old name, self-contained, axe, computed contrast, links, a heading in the display stack | passed |  |  |
+| frames.spec.ts › Rebranded frames (design) › order-ahead-tablet/passcode: new name in the frame, no old name, self-contained, axe, computed contrast, links, a heading in the display stack | passed |  |  |
+| rebrand-app.spec.ts › Rebrand: head, manifest, icons (app) › push notification text from the server code: title "Order {n}", locked bodies, no brand name or old name (strings.ts) | passed |  |  |
+| frames.spec.ts › Rebranded frames (design) › order-ahead-phone/p3-basket: new name in the frame, no old name, self-contained, axe, computed contrast, links, a heading in the display stack | passed |  |  |
+| rebrand-app.spec.ts › Rebrand: head, manifest, icons (app) › phone: title, theme-color, manifest, icons (any and maskable), apple-touch-icon and favicons answer with the declared sizes | passed |  |  |
+| rebrand-app.spec.ts › Rebrand: head, manifest, icons (app) › tablet: title and favicon links answer; no manifest or Home Screen name is promised | passed |  |  |
+| rebrand-app.spec.ts › Rebrand: head, manifest, icons (app) › order-number page title: "Order {n} · LEVEL Brew"; cart title; no old name anywhere on the phone pages | passed |  |  |
+| rebrand-app.spec.ts › Rebrand: fonts and no outside requests (app) › phone: headings are Fraunces (soft), body and badges Public Sans, order number, prices and times Public Sans with tabular figures | passed |  |  |
+| rebrand-app.spec.ts › Rebrand: fonts and no outside requests (app) › phone: both woff2 files load from the app origin with the right type, document.fonts has them loaded, and nothing leaves the machine | passed |  |  |
+| rebrand-app.spec.ts › Rebrand: fonts and no outside requests (app) › tablet: both woff2 files load from the app origin with the right type, document.fonts has them loaded, and nothing leaves the machine | passed |  |  |
+| rebrand-app.spec.ts › Rebrand: fonts and no outside requests (app) › tablet: "Orders" and group headings Fraunces; the clock, order numbers and times Public Sans with tabular figures; first name is a Title word | passed |  |  |
+| rebrand-app.spec.ts › Rebrand: phone screens at 390 px with the new radius and fonts (app) › reflow at 320 px wide (menu, item, cart, order page): no sideways scroll, nothing cut off | passed |  |  |
+| rebrand-app.spec.ts › Rebrand: phone screens at 390 px with the new radius and fonts (app) › the hidden radio and checkbox of the option rows (Build moved them to start-4): real taps, forced checks and the keyboard all work; the input is the element at its own centre | passed |  |  |
+| rebrand-app.spec.ts › Rebrand: tablet screens at 1194 x 834 (app) › tablet at 1194 with text at 200%: no cut-off on the start screen and the board | passed |  |  |
+| rebrand-app.spec.ts › Rebrand: contrast of Ready, Being made and Picked up by pixels (app) › the fill really painted on screen has the contrast the README states (read from a screenshot, not the CSS) | passed |  |  |
+| rebrand-app.spec.ts › Rebrand: phone screens at 390 px with the new radius and fonts (app) › menu, item, cart, pickup, pay: axe 2.2 AA, targets, focus, computed contrast, links; screenshots of menu and cart | passed |  |  |
+| rebrand-app.spec.ts › Rebrand: tablet screens at 1194 x 834 (app) › start, board (Received, Being made, Ready), order detail, Finished today: axe 2.2 AA, targets, focus, computed contrast, badges; screenshots of start and board | passed |  |  |
+| rebrand-app.spec.ts › Rebrand: phone screens at 390 px with the new radius and fonts (app) › order page through all five statuses: badge fill = token, label + icon, contrast; axe, targets, focus on each; screenshots of Received, Being made, Ready, Picked up | passed |  |  |

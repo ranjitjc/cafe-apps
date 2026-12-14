@@ -21,7 +21,7 @@ import {
 // Running tablet app, screens T0 start, T1 orders, T2 order detail, T3 mark-unavailable dialog,
 // T4 Finished today, T5 Menu, T6 Menu dialog.
 // Sources:
-//  - docs/ux/order-ahead-tablet/flow.md section 4.5 (page titles "{screen title} · Kirk's Cafe
+//  - docs/ux/order-ahead-tablet/flow.md section 4.5 (page titles "{screen title} · LEVEL Brew
 //    counter"), section 2.15 (focus rules 1 to 5), state inventory T0 to T6
 //  - docs/ux/order-ahead/order-contract.md rev 5 (US English, 12-hour times, "Canceled")
 //  - docs/design-system/README.md (targets 44 px), patterns.md section 1 (TabletPage, sticky header)
@@ -30,7 +30,7 @@ import {
 // Viewports from the tablet flow: 1194x834 (design size), 1024 and 1366 wide (breakpoint and
 // large tablet), and text at 200% (WCAG 1.4.4).
 
-export const APP = "Kirk's Cafe counter";
+export const APP = 'LEVEL Brew counter';
 export const tabletTitle = (screen: string) => `${screen}${SEP}${APP}`;
 
 const CONFIGS = [

@@ -21,7 +21,8 @@ const out = ensureDir(contrastDir);
 function tokensCssRoles(): string[] {
   const css = readFileSync(join(repoRoot, 'docs', 'design-system', 'tokens.css'), 'utf8');
   // only the "2. COLOUR ROLES" section
-  const start = css.indexOf('2. COLOUR ROLES');
+  // QA fix 2026-12-14: tokens.css 0.8.0 heads the section "2. COLOR ROLES" (US spelling); accept both.
+  const start = css.search(/2\. COLOU?R ROLES/);
   const end = css.indexOf('3. TYPOGRAPHY');
   const sec = css.slice(start, end);
   return [...sec.matchAll(/^\s*(--color-[a-z0-9-]+)\s*:/gm)].map((m) => m[1]);
@@ -151,7 +152,10 @@ test.describe('Direction A final values (data)', () => {
     const lowFocus = Math.min(...focusBgs.map((b) => ratioHex('#086090', b)));
     const lowBoard = Math.min(...focusBgs.map((b) => ratioHex('#0868A0', b)));
     expect.soft(lowFocus, 'focus #086090 lowest is at least 4.35').toBeGreaterThanOrEqual(4.35);
-    expect.soft(trunc2(lowBoard), 'board value #0868A0 lowest is 4.35').toBe(4.35);
+    // QA fix 2026-12-14: UI corrected its own claim in direction-a-final-values.md (top note): the board value
+    // #0868A0 is lowest 4.23 over every focus pair; 4.35 is the selected-background figure only.
+    expect.soft(trunc2(lowBoard), 'board value #0868A0 lowest over every focus pair is 4.23 (UI corrected note)').toBe(4.23);
+    expect.soft(trunc2(ratioHex('#0868A0', '#F0D8B8')), 'board value #0868A0 on selected-bg is 4.35').toBe(4.35);
     test.info().annotations.push({ type: 'claims', description: `T39 ${r('T39').toFixed(4)}, lowest link ${lowestLink.toFixed(4)} / ${lowestAny.toFixed(4)}, #680020 ${ratioHex('#680020', '#FFFFFF').toFixed(4)}, T15 ${r('T15').toFixed(4)}, focus 086090 low ${lowFocus.toFixed(4)}, board 0868A0 low ${lowBoard.toFixed(4)}` });
   });
 

@@ -8,13 +8,8 @@ None.
 ## Failing pairs (exact < need) (0)
 None.
 
-## Pairs where UI's number is not the round-down (floor, 2 dp) of the exact ratio (6)
-- T9 printed 12.07, floor(exact) 12.06 (exact 12.0696)
-- T22 printed 7.27, floor(exact) 7.26 (exact 7.2697)
-- T29 printed 7.27, floor(exact) 7.26 (exact 7.2697)
-- T32 printed 5.98, floor(exact) 5.97 (exact 5.9798)
-- T34c printed 6.54, floor(exact) 6.53 (exact 6.5399)
-- U10c printed 5.98, floor(exact) 5.97 (exact 5.9798)
+## Pairs where UI's number is not the round-down (floor, 2 dp) of the exact ratio (0)
+None.
 
 ## Exempt, not relied on, link vs body
 - exempt T57 #887058 on #E0D8C8: printed 3.29, exact 3.2907
@@ -41,7 +36,7 @@ None.
 | T6 | #281810 | #E8F0E0 | 4.5 | 14.63 | 14.6305 | 0.0005 | pass | text on success-subtle |
 | T7 | #281810 | #F8E8B8 | 4.5 | 14.02 | 14.0236 | 0.0036 | pass | text on warning-subtle, attention-bg, flag-bg |
 | T8 | #281810 | #F8E0D8 | 4.5 | 13.55 | 13.5507 | 0.0007 | pass | text on error-subtle, unavailable-bg |
-| T9 | #281810 | #E0D8C8 | 4.5 | 12.07 | 12.0696 | 0.0004 | pass | text on surface-disabled |
+| T9 | #281810 | #E0D8C8 | 4.5 | 12.06 | 12.0696 | 0.0096 | pass | text on surface-disabled |
 | T10 | #685848 | #FFF8F0 | 4.5 | 6.47 | 6.4772 | 0.0072 | pass | muted on surface |
 | T11 | #685848 | #F8F0E0 | 4.5 | 6.02 | 6.0205 | 0.0005 | pass | muted on page |
 | T12 | #685848 | #F0E8D8 | 4.5 | 5.60 | 5.6007 | 0.0007 | pass | muted on sunken |
@@ -54,21 +49,21 @@ None.
 | T19 | #FFFFFF | #784018 | 4.5 | 8.25 | 8.2509 | 0.0009 | pass | primary label |
 | T20 | #FFFFFF | #603010 | 4.5 | 10.89 | 10.8943 | 0.0043 | pass | primary hover label |
 | T21 | #FFFFFF | #482008 | 4.5 | 14.13 | 14.1352 | 0.0052 | pass | primary pressed label |
-| T22 | #FFFFFF | #B00030 | 4.5 | 7.27 | 7.2697 | 0.0003 | pass | destructive label |
+| T22 | #FFFFFF | #B00030 | 4.5 | 7.26 | 7.2697 | 0.0097 | pass | destructive label |
 | T23 | #FFFFFF | #880028 | 4.5 | 10.10 | 10.1084 | 0.0084 | pass | destructive hover label |
 | T24 | #FFFFFF | #680020 | 4.5 | 13.04 | 13.0478 | 0.0078 | pass | destructive pressed label |
 | T25 | #FFFFFF | #305890 | 4.5 | 7.18 | 7.1812 | 0.0012 | pass | status received |
 | T26 | #FFFFFF | #883878 | 4.5 | 7.28 | 7.2822 | 0.0022 | pass | status being made |
 | T27 | #FFFFFF | #307028 | 4.5 | 6.04 | 6.0449 | 0.0049 | pass | status ready |
 | T28 | #FFFFFF | #685848 | 4.5 | 6.82 | 6.8224 | 0.0024 | pass | status picked up |
-| T29 | #FFFFFF | #B00030 | 4.5 | 7.27 | 7.2697 | 0.0003 | pass | status canceled |
+| T29 | #FFFFFF | #B00030 | 4.5 | 7.26 | 7.2697 | 0.0097 | pass | status canceled |
 | T30 | #784018 | #FFF8F0 | 4.5 | 7.83 | 7.8334 | 0.0034 | pass | secondary label on surface |
 | T31 | #784018 | #F8F0E0 | 4.5 | 7.28 | 7.2811 | 0.0011 | pass | secondary label on page |
-| T32 | #784018 | #F0D8B8 | 4.5 | 5.98 | 5.9798 | 0.0002 | pass | secondary hover |
+| T32 | #784018 | #F0D8B8 | 4.5 | 5.97 | 5.9798 | 0.0098 | pass | secondary hover |
 | T33 | #784018 | #F0E8D8 | 4.5 | 6.77 | 6.7733 | 0.0033 | pass | secondary on sunken |
 | T34a | #784018 | #E0E8F0 | 4.5 | 6.66 | 6.6677 | 0.0077 | pass | secondary on info banner |
 | T34b | #784018 | #E8F0E0 | 4.5 | 7.06 | 7.0611 | 0.0011 | pass | secondary on success banner |
-| T34c | #784018 | #F8E0D8 | 4.5 | 6.54 | 6.5399 | 0.0001 | pass | secondary on error banner |
+| T34c | #784018 | #F8E0D8 | 4.5 | 6.53 | 6.5399 | 0.0099 | pass | secondary on error banner |
 | T35 | #784018 | #F8E8B8 | 4.5 | 6.76 | 6.7682 | 0.0082 | pass | secondary on attention card |
 | T36 | #086090 | #FFF8F0 | 4.5 | 6.46 | 6.4601 | 0.0001 | pass | link on surface |
 | T37 | #086090 | #F8F0E0 | 4.5 | 6.00 | 6.0047 | 0.0047 | pass | link on page |
@@ -119,7 +114,7 @@ None.
 | U9 | #88C8E8 | #281810 | 3 | 9.34 | 9.3408 | 0.0008 | pass | focus-inverse on surface-inverse |
 | U10a | #784018 | #F8F0E0 | 3 | 7.28 | 7.2811 | 0.0011 | pass | primary fill on page |
 | U10b | #784018 | #FFF8F0 | 3 | 7.83 | 7.8334 | 0.0034 | pass | primary fill on surface |
-| U10c | #784018 | #F0D8B8 | 3 | 5.98 | 5.9798 | 0.0002 | pass | primary fill, selected border on selected-bg |
+| U10c | #784018 | #F0D8B8 | 3 | 5.97 | 5.9798 | 0.0098 | pass | primary fill, selected border on selected-bg |
 | U11a | #784018 | #F0E8D8 | 3 | 6.77 | 6.7733 | 0.0033 | pass | primary fill on sunken |
 | U11b | #784018 | #F8E8B8 | 3 | 6.76 | 6.7682 | 0.0082 | pass | primary fill on attention card |
 | U13 | #985000 | #F8E8B8 | 3 | 4.94 | 4.9464 | 0.0064 | pass | attention edge, flag icon on warning-subtle |
