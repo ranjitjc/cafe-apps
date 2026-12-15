@@ -97,3 +97,11 @@ Verified (spec `rebrand-app.spec.ts`, "the hidden radio and checkbox of the opti
 1. **Issue 3: which colour for a blocked option's name?** Matters because README, code and frame disagree. Recommended: name in `text`, reason in `text-muted`, only the control disabled-coloured.
 2. **Issue 4: update the A board or mark it superseded?** Recommended: update the two values; it is a historical board, so either is fine, but the check should not stay red.
 3. **Build question 1 (service worker font cache).** Not mine to decide; recommended default is Build's: keep it.
+
+## Final re-check (2026-12-14): Pass with fixes
+
+Runs: phone `2026-12-14_074255` 63/63; tablet `2026-12-14_074706` 43 passed plus the 4 KNOWN FAILING rows (unchanged, pre-existing); cross-device `2026-12-14_075127` 67/67; level-brew-brand `2026-12-14_075701` 99/101 (the 2 failures were issue 8, fixed afterwards in commit c9fdbc2: `final-recheck` 14/14, phone suite 63/63).
+
+Issue status: 1 fixed (option rows inside the screen at 320 px and 200% text; prices at the inline end; cart rows fine). 2 fixed (README header 0.8.0). 3 fixed (blocked option name is `text` on `surface-disabled`, at least 4.5:1, in code, frame and running app). 4 fixed (A board link `#086090`; contrast check passes). 5 fixed (`a.btn` underlined; `a.row` and `a.ocard--summary` exempt). 6 fixed (frame headers 0.8.0). 7 open, with the owner (untracked `e2e/runs/2026-12-14_0656_56a7102/`). Numerals fix works (digits Public Sans with tabular figures; text and accessible names unchanged). 8 fixed by Build (Unavailable tag may shrink to the row; `option-tag` utility).
+
+Not checked: real devices, real iPad fonts and Home Screen icon, VoiceOver and TalkBack, real browser zoom, color-vision simulation, push text from a live server, the service-worker font cache offline.
