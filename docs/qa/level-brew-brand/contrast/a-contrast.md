@@ -16,10 +16,10 @@ Source file: docs/brand/level-brew/direction-a-roast.html. Formula: WCAG 2.x rel
 | --color-text-disabled | #887058 |
 | --color-text-on-fill | #FFFFFF |
 | --color-text-inverse | #F8F0E0 |
-| --color-text-link | #0868A0 |
+| --color-text-link | #086090 |
 | --color-border-subtle | #E8D8C0 |
 | --color-border-control | #887058 |
-| --color-focus | #0868A0 |
+| --color-focus | #086090 |
 | --color-focus-inverse | #88C8E8 |
 | --color-action-primary | #784018 |
 | --color-action-primary-hover | #603010 |
@@ -80,8 +80,8 @@ Source file: docs/brand/level-brew/direction-a-roast.html. Formula: WCAG 2.x rel
 | main | White on Cherry #B00030 / hover #880028 | 10.10 | White #FFFFFF / #880028 #880028 | 10.108 | 0.008 | 4.5 | Pass | ok |
 | main | Roast on Steamed milk / Toffee tint | 7.83 | Roast #784018 / Steamed milk #FFF8F0 | 7.833 | 0.003 | 4.5 | Pass | ok |
 | main | Roast on Steamed milk / Toffee tint | 5.97 | Roast #784018 / Toffee tint #F0D8B8 | 5.980 | 0.010 | 4.5 | Pass | ok |
-| main | Steam blue #0868A0 on Steamed milk / Oat | 5.70 | #0868A0 #0868A0 / Steamed milk #FFF8F0 | 5.700 | -0.000 | 4.5 | Pass | ok |
-| main | Steam blue #0868A0 on Steamed milk / Oat | 5.29 | #0868A0 #0868A0 / Oat #F8F0E0 | 5.298 | 0.008 | 4.5 | Pass | ok |
+| main | Steam blue #086090 on Steamed milk / Oat | 6.45 | #086090 #086090 / Steamed milk #FFF8F0 | 6.460 | 0.010 | 4.5 | Pass | ok |
+| main | Steam blue #086090 on Steamed milk / Oat | 6.00 | #086090 #086090 / Oat #F8F0E0 | 6.005 | 0.005 | 4.5 | Pass | ok |
 | main | Oat #F8F0E0 on Espresso #281810 | 15.09 | #F8F0E0 #F8F0E0 / #281810 #281810 | 15.087 | -0.003 | 4.5 | Pass | ok |
 | main | Espresso on Crema gold #E8A838 | 8.21 | Espresso #281810 / #E8A838 #E8A838 | 8.214 | 0.004 | 4.5 | Pass | ok |
 | main | Slate #305890 / Moss #307028 on their tints | 5.80 | #305890 #305890 / #E0E8F0 #E0E8F0 | 5.803 | 0.003 | 4.5 | Pass | ok |
@@ -91,11 +91,11 @@ Source file: docs/brand/level-brew/direction-a-roast.html. Formula: WCAG 2.x rel
 | main | Cocoa #887058 vs Steamed milk / Oat / Parchment | 4.42 | #887058 #887058 / Steamed milk #FFF8F0 | 4.425 | 0.005 | 3 | Pass | ok |
 | main | Cocoa #887058 vs Steamed milk / Oat / Parchment | 4.11 | #887058 #887058 / Oat #F8F0E0 | 4.113 | 0.003 | 3 | Pass | ok |
 | main | Cocoa #887058 vs Steamed milk / Oat / Parchment | 3.82 | #887058 #887058 / Parchment #F0E8D8 | 3.826 | 0.006 | 3 | Pass | ok |
-| main | Steam blue ring vs Oat / Steamed milk / Parchment | 5.29 | Steam blue #0868A0 / Oat #F8F0E0 | 5.298 | 0.008 | 3 | Pass | ok |
-| main | Steam blue ring vs Oat / Steamed milk / Parchment | 5.70 | Steam blue #0868A0 / Steamed milk #FFF8F0 | 5.700 | -0.000 | 3 | Pass | ok |
-| main | Steam blue ring vs Oat / Steamed milk / Parchment | 4.92 | Steam blue #0868A0 / Parchment #F0E8D8 | 4.928 | 0.008 | 3 | Pass | ok |
-| main | Steam blue ring vs Toffee tint / warning tint | 4.35 | Steam blue #0868A0 / Toffee tint #F0D8B8 | 4.351 | 0.001 | 3 | Pass | ok |
-| main | Steam blue ring vs Toffee tint / warning tint | 4.92 | Steam blue #0868A0 / warning tint #F8E8B8 | 4.924 | 0.004 | 3 | Pass | ok |
+| main | Steam blue ring vs Oat / Steamed milk / Parchment | 6.00 | Steam blue #086090 / Oat #F8F0E0 | 6.005 | 0.005 | 3 | Pass | ok |
+| main | Steam blue ring vs Oat / Steamed milk / Parchment | 6.45 | Steam blue #086090 / Steamed milk #FFF8F0 | 6.460 | 0.010 | 3 | Pass | ok |
+| main | Steam blue ring vs Oat / Steamed milk / Parchment | 5.58 | Steam blue #086090 / Parchment #F0E8D8 | 5.586 | 0.006 | 3 | Pass | ok |
+| main | Steam blue ring vs Toffee tint / warning tint | 4.93 | Steam blue #086090 / Toffee tint #F0D8B8 | 4.931 | 0.001 | 3 | Pass | ok |
+| main | Steam blue ring vs Toffee tint / warning tint | 5.58 | Steam blue #086090 / warning tint #F8E8B8 | 5.582 | 0.002 | 3 | Pass | ok |
 | main | Steam light #88C8E8 ring vs Espresso | 9.34 | #88C8E8 #88C8E8 / Espresso #281810 | 9.341 | 0.001 | 3 | Pass | ok |
 | main | Roast fill vs Oat / Steamed milk / Toffee tint | 7.28 | Roast #784018 / Oat #F8F0E0 | 7.281 | 0.001 | 3 | Pass | ok |
 | main | Roast fill vs Oat / Steamed milk / Toffee tint | 7.83 | Roast #784018 / Steamed milk #FFF8F0 | 7.833 | 0.003 | 3 | Pass | ok |
@@ -128,7 +128,7 @@ Source file: docs/brand/level-brew/direction-a-roast.html. Formula: WCAG 2.x rel
 
 Rows the script could not resolve to two or more colours: none
 
-## 2. Role audit from :root (86 pairs; 1 below need)
+## 2. Role audit from :root (86 pairs; 0 below need)
 
 | foreground | fg hex | background | bg hex | use | exact | needs | result |
 | --- | --- | --- | --- | --- | ---: | ---: | --- |
@@ -163,10 +163,10 @@ Rows the script could not resolve to two or more colours: none
 | text-on-fill | #FFFFFF | status-cancelled | #B00030 | status Canceled label | 7.270 | 4.5 | ok |
 | action-primary | #784018 | surface | #FFF8F0 | secondary button label on card | 7.833 | 4.5 | ok |
 | action-primary | #784018 | action-primary-subtle | #F0D8B8 | secondary label on hover tint | 5.980 | 4.5 | ok |
-| text-link | #0868A0 | surface | #FFF8F0 | link on card | 5.700 | 4.5 | ok |
-| text-link | #0868A0 | bg-page | #F8F0E0 | link on page | 5.298 | 4.5 | ok |
-| text-link | #0868A0 | selected-bg | #F0D8B8 | link on selected row | 4.351 | 4.5 | BELOW NEED |
-| text-link | #0868A0 | info-subtle | #E0E8F0 | link on info banner | 4.851 | 4.5 | ok |
+| text-link | #086090 | surface | #FFF8F0 | link on card | 6.460 | 4.5 | ok |
+| text-link | #086090 | bg-page | #F8F0E0 | link on page | 6.005 | 4.5 | ok |
+| text-link | #086090 | selected-bg | #F0D8B8 | link on selected row | 4.931 | 4.5 | ok |
+| text-link | #086090 | info-subtle | #E0E8F0 | link on info banner | 5.499 | 4.5 | ok |
 | text-inverse | #F8F0E0 | surface-inverse | #281810 | tablet top bar text | 15.087 | 4.5 | ok |
 | info-text | #305890 | info-subtle | #E0E8F0 | info text | 5.803 | 4.5 | ok |
 | success-text | #307028 | success-subtle | #E8F0E0 | success text | 5.173 | 4.5 | ok |
@@ -181,14 +181,14 @@ Rows the script could not resolve to two or more colours: none
 | border-control | #887058 | surface | #FFF8F0 | input edge on card | 4.425 | 3 | ok |
 | border-control | #887058 | bg-page | #F8F0E0 | input edge on page | 4.113 | 3 | ok |
 | border-control | #887058 | surface-sunken | #F0E8D8 | input edge on sunken | 3.826 | 3 | ok |
-| focus | #0868A0 | surface | #FFF8F0 | focus ring on card | 5.700 | 3 | ok |
-| focus | #0868A0 | bg-page | #F8F0E0 | focus ring on page | 5.298 | 3 | ok |
-| focus | #0868A0 | surface-sunken | #F0E8D8 | focus ring on sunken | 4.928 | 3 | ok |
-| focus | #0868A0 | selected-bg | #F0D8B8 | focus ring on selected row | 4.351 | 3 | ok |
-| focus | #0868A0 | attention-bg | #F8E8B8 | focus ring on attention card | 4.924 | 3 | ok |
-| focus | #0868A0 | info-subtle | #E0E8F0 | focus ring on info banner | 4.851 | 3 | ok |
-| focus | #0868A0 | success-subtle | #E8F0E0 | focus ring on success banner | 5.138 | 3 | ok |
-| focus | #0868A0 | action-primary-subtle | #F0D8B8 | focus ring on tinted hover | 4.351 | 3 | ok |
+| focus | #086090 | surface | #FFF8F0 | focus ring on card | 6.460 | 3 | ok |
+| focus | #086090 | bg-page | #F8F0E0 | focus ring on page | 6.005 | 3 | ok |
+| focus | #086090 | surface-sunken | #F0E8D8 | focus ring on sunken | 5.586 | 3 | ok |
+| focus | #086090 | selected-bg | #F0D8B8 | focus ring on selected row | 4.931 | 3 | ok |
+| focus | #086090 | attention-bg | #F8E8B8 | focus ring on attention card | 5.582 | 3 | ok |
+| focus | #086090 | info-subtle | #E0E8F0 | focus ring on info banner | 5.499 | 3 | ok |
+| focus | #086090 | success-subtle | #E8F0E0 | focus ring on success banner | 5.823 | 3 | ok |
+| focus | #086090 | action-primary-subtle | #F0D8B8 | focus ring on tinted hover | 4.931 | 3 | ok |
 | focus-inverse | #88C8E8 | surface-inverse | #281810 | focus ring on dark bar | 9.341 | 3 | ok |
 | action-primary | #784018 | bg-page | #F8F0E0 | primary fill vs page | 7.281 | 3 | ok |
 | action-primary | #784018 | surface | #FFF8F0 | primary fill vs card | 7.833 | 3 | ok |
@@ -227,7 +227,6 @@ Large text (>= 24 px, or >= 18.66 px and bold) needs 3, other text 4.5. Disabled
 | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |
 | mockup/sample | #685848 | #F0D8B8 | 14 / 400 | 4.944 | 4.5 | 2 | "Selected option row (shows the selected " (div.main > div.selected > p.t-caption.muted) | ok |
 | board chrome | #307028 | #E8F0E0 | 16 / 700 | 5.173 | 4.5 | 1 | "Success" (ul.sw-list > li.sw > span.chip) | ok |
-| board chrome | #0868A0 | #FFF8F0 | 16 / 700 | 5.700 | 4.5 | 1 | "Link" (ul.sw-list > li.sw > span.chip) | ok |
 | board chrome | #B00030 | #F8E0D8 | 16 / 700 | 5.762 | 4.5 | 1 | "Error" (ul.sw-list > li.sw > span.chip) | ok |
 | mockup/sample | #B00030 | #F8E0D8 | 14 / 600 | 5.762 | 4.5 | 1 | "Unavailable" (article.card.item > div.stack > span.tag.tag-unavailable) | ok |
 | board chrome | #305890 | #E0E8F0 | 16 / 700 | 5.803 | 4.5 | 1 | "Info" (ul.sw-list > li.sw > span.chip) | ok |
@@ -236,6 +235,7 @@ Large text (>= 24 px, or >= 18.66 px and bold) needs 3, other text 4.5. Disabled
 | mockup/sample | #FFFFFF | #307028 | 16 / 700 | 6.045 | 4.5 | 3 | "Ready" (div.sw-group > div.device.device-phone.states > span.badge.st-ready) | ok |
 | board chrome | #FFFFFF | #307028 | 16 / 700 | 6.045 | 4.5 | 1 | "Ready" (ul.sw-list > li.sw > span.chip) | ok |
 | board chrome | #1D4ED8 | #F4F4F5 | 15 / 400 | 6.097 | 4.5 | 2 | "LEVEL Brew brand directions" (div.page > p.crumbs > a) | ok |
+| board chrome | #086090 | #FFF8F0 | 16 / 700 | 6.460 | 4.5 | 1 | "Link" (ul.sw-list > li.sw > span.chip) | ok |
 | board chrome | #685848 | #FFF8F0 | 16 / 700 | 6.477 | 4.5 | 1 | "Aa" (ul.sw-list > li.sw > span.chip) | ok |
 | mockup/sample | #685848 | #FFF8F0 | 14 / 400 | 6.477 | 4.5 | 6 | "Double shot, steamed milk." (article.card.item > div > p.t-caption.muted) | ok |
 | board chrome | #804000 | #F8E8B8 | 16 / 700 | 6.497 | 4.5 | 1 | "Warning" (ul.sw-list > li.sw > span.chip) | ok |
@@ -291,23 +291,23 @@ Ring colour vs the background of the element's parent (the ring sits outside the
 | a "LEVEL Brew brand directi" | #1D4ED8 | 3 / 2 | #F4F4F5 | 6.097 | ok |
 | a "direction-a-final-values" | #1D4ED8 | 3 / 2 | #FFFFFF | 6.702 | ok |
 | a "icon/" | #1D4ED8 | 3 / 2 | #FFFFFF | 6.702 | ok |
-| button.btn.btn-primary "Default" | #0868A0 | 3 / 2 | #F8F0E0 | 5.298 | ok |
-| button.btn.btn-primary.is-hover "Hover" | #0868A0 | 3 / 2 | #F8F0E0 | 5.298 | ok |
-| button.btn.btn-primary.is-active "Pressed" | #0868A0 | 3 / 2 | #F8F0E0 | 5.298 | ok |
-| button.btn.btn-primary.is-focus "Focus" | #0868A0 | 3 / 2 | #F8F0E0 | 5.298 | ok |
-| button.btn.btn-secondary "Secondary" | #0868A0 | 3 / 2 | #F8F0E0 | 5.298 | ok |
-| button.btn.btn-primary "Label: Pay and place ord" | #0868A0 | 3 / 2 | #F8F0E0 | 5.298 | ok |
-| button.btn.btn-primary "Start making" | #0868A0 | 3 / 2 | #F8F0E0 | 5.298 | ok |
+| button.btn.btn-primary "Default" | #086090 | 3 / 2 | #F8F0E0 | 6.005 | ok |
+| button.btn.btn-primary.is-hover "Hover" | #086090 | 3 / 2 | #F8F0E0 | 6.005 | ok |
+| button.btn.btn-primary.is-active "Pressed" | #086090 | 3 / 2 | #F8F0E0 | 6.005 | ok |
+| button.btn.btn-primary.is-focus "Focus" | #086090 | 3 / 2 | #F8F0E0 | 6.005 | ok |
+| button.btn.btn-secondary "Secondary" | #086090 | 3 / 2 | #F8F0E0 | 6.005 | ok |
+| button.btn.btn-primary "Label: Pay and place ord" | #086090 | 3 / 2 | #F8F0E0 | 6.005 | ok |
+| button.btn.btn-primary "Start making" | #086090 | 3 / 2 | #F8F0E0 | 6.005 | ok |
 | div.scroll-x "Phone mockups, scroll si" | #1D4ED8 | 3 / 2 | #FFFFFF | 6.702 | ok |
-| button.icon-btn "Cart, 2 items" | #0868A0 | 3 / 2 | #FFF8F0 | 5.700 | ok |
-| button.btn.btn-secondary "Add" | #0868A0 | 3 / 2 | #FFF8F0 | 5.700 | ok |
-| button.btn.btn-primary.btn-block "Pay and place order" | #0868A0 | 3 / 2 | #FFF8F0 | 5.700 | ok |
-| button.btn.btn-secondary.btn-block "Back to menu" | #0868A0 | 3 / 2 | #F8F0E0 | 5.298 | ok |
+| button.icon-btn "Cart, 2 items" | #086090 | 3 / 2 | #FFF8F0 | 6.460 | ok |
+| button.btn.btn-secondary "Add" | #086090 | 3 / 2 | #FFF8F0 | 6.460 | ok |
+| button.btn.btn-primary.btn-block "Pay and place order" | #086090 | 3 / 2 | #FFF8F0 | 6.460 | ok |
+| button.btn.btn-secondary.btn-block "Back to menu" | #086090 | 3 / 2 | #F8F0E0 | 6.005 | ok |
 | div.scroll-x "Tablet mockup, scrolls s" | #1D4ED8 | 3 / 2 | #FFFFFF | 6.702 | ok |
-| button.btn.btn-primary.btn-block.act "Start making" | #0868A0 | 3 / 2 | #FFF8F0 | 5.700 | ok |
-| button.btn.btn-secondary.btn-block.act "Got it" | #0868A0 | 3 / 2 | #F8E8B8 | 4.924 | ok |
-| button.btn.btn-primary.btn-block.act "Mark ready" | #0868A0 | 3 / 2 | #FFF8F0 | 5.700 | ok |
-| button.btn.btn-secondary.btn-block.act "Mark picked up" | #0868A0 | 3 / 2 | #FFF8F0 | 5.700 | ok |
+| button.btn.btn-primary.btn-block.act "Start making" | #086090 | 3 / 2 | #FFF8F0 | 6.460 | ok |
+| button.btn.btn-secondary.btn-block.act "Got it" | #086090 | 3 / 2 | #F8E8B8 | 5.582 | ok |
+| button.btn.btn-primary.btn-block.act "Mark ready" | #086090 | 3 / 2 | #FFF8F0 | 6.460 | ok |
+| button.btn.btn-secondary.btn-block.act "Mark picked up" | #086090 | 3 / 2 | #FFF8F0 | 6.460 | ok |
 | a "Back to the overview and" | #1D4ED8 | 3 / 2 | #F4F4F5 | 6.097 | ok |
 
 ## 5. Icons (svg.ic) stroke colour vs the background behind them (17 icons; 0 below 3:1)
