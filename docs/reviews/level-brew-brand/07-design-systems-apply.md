@@ -149,3 +149,24 @@ UI owns these; none is edited by me.
 - `/Users/ranjit/dev/git/cafe-apps/docs/design-system/components.md` (§3 option row layout, two bullets)
 - `/Users/ranjit/dev/git/cafe-apps/docs/design-system/README.md` (line 74, `option-text` sentence)
 - `/Users/ranjit/dev/git/cafe-apps/docs/reviews/level-brew-brand/07-design-systems-apply.md` (see the restore note at the top)
+
+## Follow-up 4 2026-12-14 (issue 8)
+
+**Author:** Design Systems. Source: Build's "Issue 8 fix" in `docs/reviews/level-brew-brand/08-build-rebrand.md` (commit c9fdbc2; QA final re-check, Major, WCAG 1.4.10). Version stays **0.8.0**: wording only. `tokens.css`, UX docs, UI frames and code not touched. No git, nothing deleted.
+
+**The built behavior.** At 320 px wide and 200% text a blocked option row's inner width is 188 px, and the "Unavailable" tag (longest word plus padding) needs 224 px. The tag set the row's smallest width, so the rows and the fieldset grew 4 px past the screen. Build wrapped the tag in `<span data-part="option-tag" class="option-tag">` inside the row's text span, and added the `option-tag` utility (`display: flex; min-width: 0; max-width: 100%; overflow-wrap: anywhere`, no raw values). Where the word fits, it stays whole (188 px at that size).
+
+**Decision (wording only).** A tag in an option row may shrink to the row and may break inside its word only as a last resort, so a tag never makes a row wider than its container. It extends the existing last-resort rule for labels; no color, token or blocked-name rule changes.
+
+| Where | Change |
+| --- | --- |
+| `docs/design-system/components.md` §3, "Option row layout and large text" | Added the tag rule after the "Labels wrap between words first" bullet, with the Build markup and utility. |
+| `docs/design-system/README.md`, Layout (tablet guidance, utilities sentence) | `option-tag` named next to `option-text`. |
+
+**For UI:** `docs/ui/order-ahead-phone/p2-item-options.html` has no large-text frame (see follow-up 3), so no frame shows the tag shrinking. A 320 px, 200% text frame of a blocked option group (P2-2 or P2-8) would show it; optional, and the preview `.option` rule would first need to wrap (follow-up 3).
+**For Build:** code already matches; nothing to change.
+
+**Files changed in this follow-up**
+- `/Users/ranjit/dev/git/cafe-apps/docs/design-system/components.md`
+- `/Users/ranjit/dev/git/cafe-apps/docs/design-system/README.md`
+- `/Users/ranjit/dev/git/cafe-apps/docs/reviews/level-brew-brand/07-design-systems-apply.md`
