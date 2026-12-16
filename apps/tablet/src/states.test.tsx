@@ -4,9 +4,9 @@
  * refund flag and its outcomes (OC-36, OC-37, OC-40 to OC-46, OC-32), the sweep of a Ready order
  * (OC-30), the paused line while offline (T1d-3) and the "{s} s left" countdown on the card.
  */
-import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
-import { closingSweep, confirmRefund } from '@kirks/orders';
-import { ctxAt, min, sec, T0, testMenu } from '@kirks/orders/test-fixtures';
+import { expectNoAxeViolations } from '@levelbrew/design-system/test-utils';
+import { closingSweep, confirmRefund } from '@levelbrew/orders';
+import { ctxAt, min, sec, T0, testMenu } from '@levelbrew/orders/test-fixtures';
 import { act, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {

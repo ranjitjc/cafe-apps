@@ -1,5 +1,5 @@
 /**
- * Prints a new VAPID key pair as .env lines: `pnpm --filter @kirks/server vapid`.
+ * Prints a new VAPID key pair as .env lines: `pnpm --filter @levelbrew/server vapid`.
  * Paste them into the root .env (gitignored). Never commit them.
  */
 import * as webpush from 'web-push';

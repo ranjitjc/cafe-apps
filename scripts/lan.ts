@@ -89,7 +89,7 @@ export interface BannerInput {
 export function buildBanner(b: BannerInput): string {
   return [
     '',
-    'Kirk’s Cafe on your local network',
+    'LEVEL Brew on your local network',
     '',
     `  Phone app:   http://${b.ip}:${b.phonePort}`,
     `  Tablet app:  http://${b.ip}:${b.tabletPort}`,

@@ -4,7 +4,7 @@
  * announcements (with their priority) and the outcome message to show, so the rules can be
  * tested on their own.
  *
- * The five §5.4 rules (ANNOUNCEMENT_RULES in @kirks/orders, flow 2026-12-07e) as applied here:
+ * The five §5.4 rules (ANNOUNCEMENT_RULES in @levelbrew/orders, flow 2026-12-07e) as applied here:
  *  1. Only changes: callers use these only while the order's screen is open; a first load or a
  *     reconnect with nothing changed announces nothing (snapshotEffects returns nothing).
  *  2. One announcement per change: a status change that starts Running late uses only
@@ -30,7 +30,7 @@ import {
   type AnnouncementPriority,
   type OrderView,
   type PhoneCopyKey,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import type { DomainEventLike } from '../sync/SyncClient.ts';
 
 export interface Announcement {

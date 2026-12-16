@@ -10,6 +10,7 @@ import {
   placeLatteOrder,
   zoomText200,
 } from '../order-ahead-phone/helpers';
+import { shot } from '../level-brew-brand/app-helpers';
 import { OTHER_PASSCODE, PASSCODE, PasscodeServer, runRaw } from './passcode-server';
 
 // The barista passcode in the running tablet app and server (the real server, started WITH a passcode
@@ -43,8 +44,8 @@ const test = base.extend<{ pc: PasscodeServer }>({
   },
 });
 
-const TITLE = "Barista passcode · Kirk's Cafe counter";
-const ORDERS_TITLE = "Orders · Kirk's Cafe counter";
+const TITLE = 'Barista passcode · LEVEL Brew counter';
+const ORDERS_TITLE = 'Orders · LEVEL Brew counter';
 const LOCKED = 'Too many wrong tries. Wait 1 minute, then try again.';
 const TOKEN_KEY = 'kirks.tablet.deviceToken';
 const TABLET = { width: 1194, height: 834 };
@@ -129,6 +130,7 @@ test.describe('Barista passcode, tablet screens (app)', () => {
     await expect(page, 'T0-4 title').toHaveTitle(TITLE);
     expect.soft(await page.evaluate(() => document.documentElement.lang), '<html lang>').toBe('en-US');
     await expect(field(page), 'T0-4: focus is on the passcode field').toBeFocused();
+    await shot(page, 'tablet-passcode-step'); // rebrand screenshot for the owner (docs/qa/level-brew-brand/shots/rebrand/)
     await expect(page.getByText('Enter the passcode to use this tablet. Tap Show orders so it can play order sounds.')).toBeVisible();
     await expect(page.getByText("6 to 8 digits. Ask the cafe owner or manager if you don't have it.")).toBeVisible();
     const attrs = await field(page).evaluate((el: HTMLInputElement) => ({

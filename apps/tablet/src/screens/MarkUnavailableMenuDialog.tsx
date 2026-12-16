@@ -5,8 +5,8 @@
  * dialog closes, the toast shows the result (message only: the row's own "Make available" is
  * on screen and gets focus back from the dialog).
  */
-import { Banner, Button, Dialog, useToast } from '@kirks/design-system';
-import { affectedByUnavailable, fill, tabletCopy, type UnavailableTarget } from '@kirks/orders';
+import { Banner, Button, Dialog, useToast } from '@levelbrew/design-system';
+import { affectedByUnavailable, fill, tabletCopy, type UnavailableTarget } from '@levelbrew/orders';
 import { useState } from 'react';
 import { newId } from '../config.ts';
 import { useBlockedReason, useServices, useTabletState } from '../app/services.ts';

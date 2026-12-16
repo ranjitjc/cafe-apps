@@ -95,10 +95,10 @@
   <dl class="doc-meta">
     <dt>Feature</dt><dd>order-ahead-tablet (counter tablet, landscape, browser full screen). <a href="index.html">All screens</a>. Start screen: <a href="start.html">start.html</a>.</dd>
     <dt>Built from</dt><dd><code>docs/ux/order-ahead-tablet/passcode.md</code> and <code>flow.md</code>, revision 2026-12-10d (states T0-2 to T0-14 and T0-17; copy section 4.1 word for word; announcement modes, focus targets and accessibility notes).</dd>
-    <dt>Design system</dt><dd>0.7.0 (2026-12-10). Spec <code>docs/design-system/features/order-ahead-tablet-passcode.md</code>; patterns.md §20 "Passcode step (tablet)"; components.md §1, §2 (secret entry, "message, entry not at fault"), §9, §13 ("Seconds, wait"), §14; <code>data-device="tablet"</code>. <code>tokens.css</code> and <code>preview.css</code> are the existing copies in this folder (no value changes in 0.7.0).</dd>
+    <dt>Design system</dt><dd>0.8.0 (2026-12-14); first built on 0.7.0 (2026-12-10). Spec <code>docs/design-system/features/order-ahead-tablet-passcode.md</code>; patterns.md §20 "Passcode step (tablet)"; components.md §1, §2 (secret entry, "message, entry not at fault"), §9, §13 ("Seconds, wait"), §14; <code>data-device="tablet"</code>. <code>tokens.css</code> and <code>preview.css</code> are the existing copies in this folder (no value changes in 0.7.0).</dd>
     <dt>Preview size</dt><dd>1194 × 834 px landscape (the page grows taller where the content needs it, so nothing is clipped). Variants at 390 px, at 390 px with 200% text, and with the on-screen keyboard.</dd>
     <dt>States</dt><dd>T0-2, T0-3, T0-4, T0-5, T0-6, T0-7, T0-8, T0-9, T0-10, T0-11, T0-12, T0-13, T0-14, T0-17. T0-15 and T0-16 are T1's states (see "Reused T1 states" at the end).</dd>
-    <dt>Proposed additions</dt><dd>None. Every part is in design system 0.7.0.</dd>
+    <dt>Proposed additions</dt><dd>None. Every part is in design system 0.8.0 (as it was in 0.7.0).</dd>
     <dt>Assumptions</dt><dd><ul>
       <li>Sample digits are invented ("482915"). The countdown values (57 s, 38 s) are samples between 60 and 0.</li>
       <li>"200% text" frames multiply the token type sizes by 2 in preview CSS (<code>--ts</code>); button height, icons and spacing keep their token values, as with real browser text zoom. Browser zoom would give the same wrapping.</li>
@@ -121,7 +121,7 @@
     <p class="frame-label"><span class="frame-id">T0-2</span> T0 Passcode: Getting ready</p>
     <div class="frame-notes">
       <p><b>Trigger:</b> app opens with no stored token; the tablet asks the server whether a passcode is needed. <b>Shows:</b> "Orders" heading and the block loading indicator with "Getting ready…". No field, no button. The whole block appears only after <code>--loading-show-delay</code>; before that the page is empty.</p>
-      <p><b>Parts:</b> start block, loading indicator (block). <b>Announces:</b> nothing (mode None; spinner <code>aria-hidden</code>). <b>Focus:</b> none set. <b>Title:</b> "Orders · Kirk's Cafe counter". <b>Next:</b> T0-1, T0-3, T0-4 or T0-11.</p>
+      <p><b>Parts:</b> start block, loading indicator (block). <b>Announces:</b> nothing (mode None; spinner <code>aria-hidden</code>). <b>Focus:</b> none set. <b>Title:</b> "Orders · LEVEL Brew counter". <b>Next:</b> T0-1, T0-3, T0-4 or T0-11.</p>
     </div>
   </figcaption>
   <div class="screen screen--tall"><div class="screen__scroll">
@@ -138,7 +138,7 @@
     <p class="frame-label"><span class="frame-id">T0-3</span> T0 Passcode: Can't reach the server</p>
     <div class="frame-notes">
       <p><b>Trigger:</b> T0-2 and the server can't be reached. <b>Shows:</b> the T1-2 Offline banner (cloud-off icon, inline loading indicator, no button), replacing T0-2's block; the tablet retries automatically.</p>
-      <p><b>Parts:</b> Banner Offline with <code>--border-width</code> <code>--color-border-subtle</code> edges (it sits on the page color). <b>Announces:</b> polite, <code>role="status"</code>, as T1-2. <b>Focus:</b> none set. <b>Title:</b> "Orders · Kirk's Cafe counter".</p>
+      <p><b>Parts:</b> Banner Offline with <code>--border-width</code> <code>--color-border-subtle</code> edges (it sits on the page color). <b>Announces:</b> polite, <code>role="status"</code>, as T1-2. <b>Focus:</b> none set. <b>Title:</b> "Orders · LEVEL Brew counter".</p>
     </div>
   </figcaption>
   <div class="screen screen--tall"><div class="screen__scroll">
@@ -161,7 +161,7 @@
     <p class="frame-label"><span class="frame-id">T0-4</span> T0 Passcode: First use, idle</p>
     <div class="frame-notes">
       <p><b>Trigger:</b> no stored token and the server needs a passcode. <b>Shows:</b> heading, body, label, hint, empty masked field with "Show passcode" beside it, "Show orders". Message slot and status slot are in the page, empty.</p>
-      <p><b>Parts:</b> start block, text input (secret entry), secondary button, primary button. <b>Field:</b> <code>type="password"</code>, <code>inputmode="numeric"</code>, <code>pattern="[0-9]*"</code>, <code>enterkeyhint="go"</code>, <code>autocapitalize="off"</code>, <code>spellcheck="false"</code>, <code>autocomplete="current-password"</code>, no <code>maxlength</code>, no paste blocking; hint linked with <code>aria-describedby</code>. <b>Announces:</b> nothing (focus reads the field). <b>Focus:</b> the passcode field (ring drawn). <b>Title:</b> "Barista passcode · Kirk's Cafe counter".</p>
+      <p><b>Parts:</b> start block, text input (secret entry), secondary button, primary button. <b>Field:</b> <code>type="password"</code>, <code>inputmode="numeric"</code>, <code>pattern="[0-9]*"</code>, <code>enterkeyhint="go"</code>, <code>autocapitalize="off"</code>, <code>spellcheck="false"</code>, <code>autocomplete="current-password"</code>, no <code>maxlength</code>, no paste blocking; hint linked with <code>aria-describedby</code>. <b>Announces:</b> nothing (focus reads the field). <b>Focus:</b> the passcode field (ring drawn). <b>Title:</b> "Barista passcode · LEVEL Brew counter".</p>
     </div>
   </figcaption>
   <div class="screen screen--tall"><div class="screen__scroll">
@@ -190,7 +190,7 @@
     <p class="frame-label"><span class="frame-id">T0-5</span> T0 Passcode: Signed out</p>
     <div class="frame-notes">
       <p><b>Trigger:</b> a stored token was rejected (at load after "Show orders", or on reconnect mid-session; the order list and everything else is gone). <b>Shows:</b> a Warning banner above the heading with four lines, then the step as T0-4.</p>
-      <p><b>Parts:</b> Banner Warning (<code>triangle-alert</code> icon, first line bold), inline, no actions, no Close. <b>Mode:</b> Focused: the banner is a plain container, <code>tabindex="-1"</code>, no <code>role</code>, no name; the icon is <code>aria-hidden</code>. <b>Focus:</b> the banner (ring drawn); next Tab reaches the field. <b>Clears:</b> stays until a correct passcode, through wrong entries and lockouts. <b>Title:</b> "Barista passcode · Kirk's Cafe counter", set in the same step as focus.</p>
+      <p><b>Parts:</b> Banner Warning (<code>triangle-alert</code> icon, first line bold), inline, no actions, no Close. <b>Mode:</b> Focused: the banner is a plain container, <code>tabindex="-1"</code>, no <code>role</code>, no name; the icon is <code>aria-hidden</code>. <b>Focus:</b> the banner (ring drawn); next Tab reaches the field. <b>Clears:</b> stays until a correct passcode, through wrong entries and lockouts. <b>Title:</b> "Barista passcode · LEVEL Brew counter", set in the same step as focus.</p>
     </div>
   </figcaption>
   <div class="screen screen--tall"><div class="screen__scroll">
@@ -414,7 +414,7 @@
     <p class="frame-label"><span class="frame-id">T0-11</span> T0 Passcode: Locked out on arrival</p>
     <div class="frame-notes">
       <p><b>Trigger:</b> the app opens or reloads and the server says this tablet is locked out. <b>Shows:</b> an Error banner above the heading with the locked message and, as its extra line, the countdown with the time left. Field and "Show orders" blocked as T0-10; "Show passcode" usable. The slot below the field stays empty.</p>
-      <p><b>Parts:</b> Banner Error (<code>circle-x</code>), inline, no actions. <b>Mode:</b> Focused: <code>tabindex="-1"</code>, no <code>role</code>, no name; the countdown is a <code>role="timer"</code> line inside it. The <code>passcode.locked</code> text has its own element and id, which the field and button list in <code>aria-describedby</code>; the countdown is not in it. <b>Focus:</b> the banner (ring drawn); next Tab reaches the blocked field. <b>Ends:</b> at 0 the banner is removed and <b>focus moves to the now-usable field</b> (see T0-12). <b>Title:</b> "Barista passcode · Kirk's Cafe counter".</p>
+      <p><b>Parts:</b> Banner Error (<code>circle-x</code>), inline, no actions. <b>Mode:</b> Focused: <code>tabindex="-1"</code>, no <code>role</code>, no name; the countdown is a <code>role="timer"</code> line inside it. The <code>passcode.locked</code> text has its own element and id, which the field and button list in <code>aria-describedby</code>; the countdown is not in it. <b>Focus:</b> the banner (ring drawn); next Tab reaches the blocked field. <b>Ends:</b> at 0 the banner is removed and <b>focus moves to the now-usable field</b> (see T0-12). <b>Title:</b> "Barista passcode · LEVEL Brew counter".</p>
     </div>
   </figcaption>
   <div class="screen screen--tall"><div class="screen__scroll">
@@ -537,7 +537,7 @@
     <p class="frame-label"><span class="frame-id">T0-17</span> T0 Passcode: Signed out and locked out together</p>
     <div class="frame-notes">
       <p><b>Trigger:</b> a stored token was rejected (T0-5) and a lockout applies: the fifth wrong try while T0-5 shows, or the step opens signed out while the cafe is locked out. <b>Shows:</b> T0-5's banner at the top, the T0-10 inline message and countdown under the field, field and "Show orders" blocked, "Show passcode" usable. There is <b>no Error banner</b>: only one focused banner on the step. "Arrived locked" and "lockout starts now" are the same picture.</p>
-      <p><b>Mode:</b> T0-5 Focused. <b>Opened already locked (drawn here):</b> the locked text is static page content in its own element with an id (the <code>role="alert"</code> slot stays empty), described to the field and button; not announced live. <b>Lockout starts on screen (fifth wrong try):</b> the same text goes into the alert slot once, urgent live, focus in the field. <b>Focus on arrival:</b> the T0-5 banner (ring drawn); next Tab reaches the blocked field. <b>Ends:</b> at 0 the lockout text and countdown go, T0-12 appears in the status slot, focus does not move; T0-5 stays until a correct passcode. <b>Title:</b> "Barista passcode · Kirk's Cafe counter".</p>
+      <p><b>Mode:</b> T0-5 Focused. <b>Opened already locked (drawn here):</b> the locked text is static page content in its own element with an id (the <code>role="alert"</code> slot stays empty), described to the field and button; not announced live. <b>Lockout starts on screen (fifth wrong try):</b> the same text goes into the alert slot once, urgent live, focus in the field. <b>Focus on arrival:</b> the T0-5 banner (ring drawn); next Tab reaches the blocked field. <b>Ends:</b> at 0 the lockout text and countdown go, T0-12 appears in the status slot, focus does not move; T0-5 stays until a correct passcode. <b>Title:</b> "Barista passcode · LEVEL Brew counter".</p>
     </div>
   </figcaption>
   <div class="screen screen--tall"><div class="screen__scroll">
@@ -871,7 +871,7 @@
 
 <h2 class="doc-section-title" id="reused">Reused T1 states: T0-15 and T0-16 (no new frames)</h2>
 <div class="anno" style="max-width:1194px;">
-  <p><b>T0-15, Success.</b> No part of the passcode step is kept and there is no success message. T1's loading state shows: <a href="order-list.html#T1-1">T1-1, "Loading orders…"</a>. Focus follows the existing T0 to T1 rule (patterns.md §17); title "Orders · Kirk's Cafe counter". The tap on "Show orders" is the sound-unlock gesture; <a href="order-list.html#T1-8">T1-8</a> is the fallback.</p>
+  <p><b>T0-15, Success.</b> No part of the passcode step is kept and there is no success message. T1's loading state shows: <a href="order-list.html#T1-1">T1-1, "Loading orders…"</a>. Focus follows the existing T0 to T1 rule (patterns.md §17); title "Orders · LEVEL Brew counter". The tap on "Show orders" is the sound-unlock gesture; <a href="order-list.html#T1-8">T1-8</a> is the fallback.</p>
   <p><b>T0-16, Sign-in after a mid-session sign-out.</b> Handled as a reconnect: <a href="order-list.html#T1-6">T1-6</a> (refreshing after reconnect), then <a href="order-list-connection.html#T1d-5">T1d-5</a> ("Back online.") or <a href="order-list-connection.html#T1d-4">T1d-4</a> ("Back online. Customers can order again."), as in flow 2.14 step 5.</p>
 </div>
 

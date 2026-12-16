@@ -14,6 +14,7 @@ export default tseslint.config(
       'docs/**',
       '.claude/**',
       'tests/qa/**',
+      'e2e/runs/**',
       'packages/design-system/src/tokens/**',
     ],
   },

@@ -2,8 +2,8 @@
  * Barista actions (contract B rows) and their refusals (tablet flow §2.12, §2.15; OC-7 to
  * OC-34, OC-48, T1f-1 to T1f-3), through the app against a fake server.
  */
-import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
-import { min, sec, T0 } from '@kirks/orders/test-fixtures';
+import { expectNoAxeViolations } from '@levelbrew/design-system/test-utils';
+import { min, sec, T0 } from '@levelbrew/orders/test-fixtures';
 import { act, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {

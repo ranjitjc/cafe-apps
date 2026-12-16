@@ -2,9 +2,9 @@
  * T2 order detail, T3 mark unavailable from an order, T4 Finished today, T5 Menu screen and T6
  * mark unavailable from the menu: states, actions, focus, titles, accessibility.
  */
-import { setTargetAvailability } from '@kirks/orders';
-import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
-import { testMenu } from '@kirks/orders/test-fixtures';
+import { setTargetAvailability } from '@levelbrew/orders';
+import { expectNoAxeViolations } from '@levelbrew/design-system/test-utils';
+import { testMenu } from '@levelbrew/orders/test-fixtures';
 import { act, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {
@@ -31,7 +31,7 @@ describe('T2 order detail', () => {
     await h.user.click(screen.getByRole('link', { name: 'Order 40' }));
     const heading = screen.getByRole('heading', { level: 1, name: 'Order 40, Priya' });
     expect(heading).toHaveFocus();
-    expect(document.title).toBe("Order 40, Priya · Kirk's Cafe counter");
+    expect(document.title).toBe('Order 40, Priya · LEVEL Brew counter');
     expect(screen.getByText('Paid')).toBeVisible();
     expect(screen.getByText('Total $10.80')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Mark unavailable, Latte' })).toBeVisible();
@@ -43,7 +43,7 @@ describe('T2 order detail', () => {
     // Close returns to T1 with focus on this order's open link.
     await h.user.click(screen.getByRole('link', { name: 'Close' }));
     expect(screen.getByRole('link', { name: 'Order 40' })).toHaveFocus();
-    expect(document.title).toBe("Orders · Kirk's Cafe counter");
+    expect(document.title).toBe('Orders · LEVEL Brew counter');
   });
 
   it('T2-2: no Mark unavailable on Unavailable items, or on a Ready or Canceled order', async () => {
@@ -103,7 +103,7 @@ describe('T3 mark unavailable from an order', () => {
   it('T3-1 to T3-3: choices, blocked confirm until a choice, then the effect; title unchanged', async () => {
     const { h } = await openT3();
     const dialog = screen.getByRole('dialog', { name: "What can't you make?" });
-    expect(document.title).toBe("Order 40, Priya · Kirk's Cafe counter");
+    expect(document.title).toBe('Order 40, Priya · LEVEL Brew counter');
     expect(within(dialog).getByRole('radio', { name: 'Latte, whole item' })).toHaveFocus();
     expect(within(dialog).getByRole('radio', { name: 'Regular only' })).toBeInTheDocument();
     expect(within(dialog).getByRole('radio', { name: 'Oat milk only' })).toBeInTheDocument();
@@ -300,7 +300,7 @@ describe('T4 Finished today', () => {
     await startWith(h, []);
     await h.user.click(screen.getByRole('link', { name: 'Finished today' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Finished today' })).toHaveFocus();
-    expect(document.title).toBe("Finished today · Kirk's Cafe counter");
+    expect(document.title).toBe('Finished today · LEVEL Brew counter');
     expect(screen.getByText('No finished orders yet today.')).toBeVisible();
     await expectNoAxeViolations(document.body);
   });
@@ -366,7 +366,7 @@ describe('T5 Menu screen and T6', () => {
     await startWith(h, []);
     await h.user.click(screen.getByRole('link', { name: 'Menu' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Menu' })).toHaveFocus();
-    expect(document.title).toBe("Menu · Kirk's Cafe counter");
+    expect(document.title).toBe('Menu · LEVEL Brew counter');
     expect(
       screen.getByText(
         "Mark anything you can't make right now. Customers can't order it until you make it available again.",
@@ -450,7 +450,7 @@ describe('T5 Menu screen and T6', () => {
       within(dialog).getByText("Customers can't order it until you make it available again."),
     ).toBeVisible();
     expect(within(dialog).getByRole('button', { name: 'Mark unavailable' })).toHaveFocus();
-    expect(document.title).toBe("Menu · Kirk's Cafe counter");
+    expect(document.title).toBe('Menu · LEVEL Brew counter');
     await expectNoAxeViolations(document.body);
     await h.user.click(within(dialog).getByRole('button', { name: 'Mark unavailable' }));
     expect(h.server().last('mark_unavailable')).not.toHaveProperty('fromOrder');

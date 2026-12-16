@@ -4,14 +4,14 @@
  * item, or one option on this item. Shows what it affects before anything happens (OQ 3, TA6:
  * a preview from the tablet's current data); the server applies it exactly as B8.
  */
-import { Banner, Button, Dialog, RadioGroup } from '@kirks/design-system';
+import { Banner, Button, Dialog, RadioGroup } from '@levelbrew/design-system';
 import {
   fill,
   tabletCopy,
   type OrderItem,
   type OrderView,
   type UnavailableTarget,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import { effectLines } from './affected.ts';
 import { useMemo, useRef, useState } from 'react';
 import type { MenuOutcome } from '../actions/actions.ts';

@@ -10,8 +10,8 @@ import {
   PING_INTERVAL_MS,
   PONG_TIMEOUT_MS,
   TIME_SPACE,
-} from '@kirks/orders';
-import { min, T0 } from '@kirks/orders/test-fixtures';
+} from '@levelbrew/orders';
+import { min, T0 } from '@levelbrew/orders/test-fixtures';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applied } from './actions/actions.ts';
 import { AlertsController } from './alerts/alerts.ts';
@@ -483,7 +483,7 @@ describe('passcode api: why a check failed (the reason goes to the console, neve
   });
 
   it("the request id the tablet sends passes the server's schema with every fallback id", async () => {
-    const { parseClientMessage } = await import('@kirks/orders');
+    const { parseClientMessage } = await import('@levelbrew/orders');
     for (const id of [
       '3f2c9a4e-0b6a-4b9e-8d1a-5c7e2a9b1d34',
       'a'.repeat(32),

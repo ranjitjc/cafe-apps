@@ -7,8 +7,8 @@
  * Formats are the shared defaults: `en-US`, 12-hour times, US dollars (contract revision 5).
  * The cafe's time zone comes from the server's snapshot (`TabletState.timeZone`).
  */
-import { DesignSystemProvider, StartScreen, useAnnounce, useToast } from '@kirks/design-system';
-import { tabletCopy, type CueStorage } from '@kirks/orders';
+import { DesignSystemProvider, StartScreen, useAnnounce, useToast } from '@levelbrew/design-system';
+import { tabletCopy, type CueStorage } from '@levelbrew/orders';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { paths } from './app/navigation.ts';

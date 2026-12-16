@@ -4,8 +4,8 @@
  * `PasscodeController`. T0-15 and T0-16 are T1's own states (the connection starts and the list
  * loads or reconnects).
  */
-import { PasscodeStep, PasscodeWaiting } from '@kirks/design-system';
-import { tabletCopy } from '@kirks/orders';
+import { PasscodeStep, PasscodeWaiting } from '@levelbrew/design-system';
+import { tabletCopy } from '@levelbrew/orders';
 import { usePageTitle, usePasscodeState, useServices } from '../app/services.ts';
 
 /** T0-2 and T0-3: the title stays "Orders" (the T0 title). */

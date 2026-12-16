@@ -3,9 +3,9 @@
  * §5.7): Paying, Payment failed, Checking payment (drop and reopen, E2), R1 to R4, G1, the blocked
  * states, and the created order landing on P6.
  */
-import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
-import { orderingState, phoneCopy, phoneText, type ServerMessage } from '@kirks/orders';
-import { T0, testConfig } from '@kirks/orders/test-fixtures';
+import { expectNoAxeViolations } from '@levelbrew/design-system/test-utils';
+import { orderingState, phoneCopy, phoneText, type ServerMessage } from '@levelbrew/orders';
+import { T0, testConfig } from '@levelbrew/orders/test-fixtures';
 import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {
@@ -67,7 +67,7 @@ async function typeAndPay(name = 'Sam') {
 describe('P5 Check and pay', () => {
   it('P5-1: the name with its hint, the summary, the two "Change" links, test payment, total; title', async () => {
     const h = await onPay({ name: 'Sam' });
-    expect(document.title).toBe("Check and pay · Kirk's Cafe");
+    expect(document.title).toBe('Check and pay · LEVEL Brew');
     const field = screen.getByRole('textbox', { name: phoneCopy['pay.name_label'] });
     expect(field).toHaveValue('Sam'); // remembered on this phone (CoS Q4)
     expect(field).toHaveAccessibleDescription(phoneCopy['pay.name_hint']);
@@ -155,7 +155,7 @@ describe('P5 Check and pay', () => {
     await h.tick(50);
     expect(screen.getByRole('heading', { level: 1, name: 'Order 42' })).toBeInTheDocument();
     expect(document.activeElement).toHaveAccessibleName('Order 42');
-    expect(document.title).toBe("Order 42 · Kirk's Cafe");
+    expect(document.title).toBe('Order 42 · LEVEL Brew');
     expect(localStorage.getItem('kirks.phone.basket.v1')).toBeNull();
     expect(localStorage.getItem(PENDING)).toBeNull();
     expect(localStorage.getItem('kirks.phone.first-name.v1')).toBe('Sam');
@@ -214,7 +214,7 @@ describe('P5 Check and pay', () => {
     expect(h.page.getByText(phoneCopy['checkout.checking'])).toBeInTheDocument();
     expect(h.container).toHaveTextContent(phoneText('conn.offline', { time: clockText('10:00') }));
     expect(rec.texts().join(' ')).toContain(phoneCopy['checkout.checking']);
-    expect(document.title).toBe("Check and pay · Kirk's Cafe");
+    expect(document.title).toBe('Check and pay · LEVEL Brew');
     expect(
       screen.queryByRole('link', { name: phoneCopy['common.back.to_pickup_time'] }),
     ).toBeNull();

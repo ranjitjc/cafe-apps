@@ -4,7 +4,7 @@
  * has no menu yet; after that the stored menu (with its availability) is the truth.
  */
 import { readFileSync } from 'node:fs';
-import { menuSchema, type Menu } from '@kirks/orders';
+import { menuSchema, type Menu } from '@levelbrew/orders';
 
 export const MENU_SEED_URL = new URL('../seed/menu.json', import.meta.url);
 

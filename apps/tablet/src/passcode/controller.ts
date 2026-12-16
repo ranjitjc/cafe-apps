@@ -10,8 +10,8 @@
  *  - `ready` (T0-1): a stored token, or the server needs no passcode: "Show orders" as before;
  *  - `step` (T0-4 to T0-14, T0-17): the passcode step.
  */
-import { fill, normalizePasscode, reconnectDelay, tabletCopy } from '@kirks/orders';
-import type { LockoutPresentation } from '@kirks/design-system';
+import { fill, normalizePasscode, reconnectDelay, tabletCopy } from '@levelbrew/orders';
+import type { LockoutPresentation } from '@levelbrew/design-system';
 import { PasscodeError, type PasscodeApi, type PasscodeOutcome } from './api.ts';
 import type { TokenStore } from './tokens.ts';
 

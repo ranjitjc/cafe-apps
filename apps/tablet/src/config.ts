@@ -6,7 +6,7 @@
  * The cafe's time zone is not configured here: it arrives in the server's snapshot
  * (`TabletState.timeZone`, build notes §11.1, answering tablet Q1).
  */
-import { SYNC_PATH } from '@kirks/orders';
+import { SYNC_PATH } from '@levelbrew/orders';
 
 export function resolveSyncUrl(
   configured: string | undefined,

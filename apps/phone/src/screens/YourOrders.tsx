@@ -6,8 +6,15 @@
  * with the soonest time left (P6-11b); P7-6 offline keeps the last known statuses with
  * "Last updated {time}"; P7-5 no panel; P7-7 forgotten orders disappear quietly.
  */
-import { Card, fillTime, List, NavigationRow, OrderStatus, useFormat } from '@kirks/design-system';
-import { phoneCopy, phoneText, type OrderView } from '@kirks/orders';
+import {
+  Card,
+  fillTime,
+  List,
+  NavigationRow,
+  OrderStatus,
+  useFormat,
+} from '@levelbrew/design-system';
+import { phoneCopy, phoneText, type OrderView } from '@levelbrew/orders';
 import { useServerNow, useSavedOrders, useSyncState } from '../app/PhoneProvider.tsx';
 import { connectionBanner } from '../ui/parts.tsx';
 import { useLink } from '../ui/screen.tsx';

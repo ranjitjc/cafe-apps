@@ -18,12 +18,13 @@ import {
   BlockedReason,
   Button,
   ButtonLink,
+  fillWithNumerals,
   LoadingBlock,
   TabletPage,
   useStableId,
   useToast,
-} from '@kirks/design-system';
-import { fill, isMaking, tabletCopy, type OrderItem, type OrderView } from '@kirks/orders';
+} from '@levelbrew/design-system';
+import { fill, isMaking, tabletCopy, type OrderItem, type OrderView } from '@levelbrew/orders';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Navigate, useParams } from 'react-router';
 import { focusElement, focusMainAction, orderContainer } from '../app/focus.ts';
@@ -187,10 +188,11 @@ function Detail({ order }: { order: OrderView }) {
           {tabletCopy['nav.close']}
         </ButtonLink>
       }
-      heading={fill(tabletCopy['detail.heading'], {
-        n: order.orderNumber,
-        'first name': order.customerFirstName,
-      })}
+      heading={fillWithNumerals(
+        tabletCopy['detail.heading'],
+        { n: order.orderNumber, 'first name': order.customerFirstName },
+        ['n'],
+      )}
       headingId={HEADING_ID}
       headingRef={headingRef}
       headingFocusable

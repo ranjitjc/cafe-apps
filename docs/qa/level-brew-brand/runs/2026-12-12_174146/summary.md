@@ -1,0 +1,56 @@
+# QA run 2026-12-12_174146: level-brew-brand
+
+- **Overall:** failed
+- **Passed:** 44, **failed:** 1, **skipped:** 0
+- **Target:** HTML designs in docs/ui/ (opened from disk)
+- **Full results:** [results.json](results.json)
+
+## Checks
+
+| Check | Result | Error | Evidence |
+| --- | --- | --- | --- |
+| boards.spec.ts › Index (design) › reflow at 320 px (informational: boards are desktop documents) | passed |  |  |
+| boards.spec.ts › Index (design) › loads offline: no network, no console or page errors, files only from the brand folder | passed |  |  |
+| boards.spec.ts › Index (design) › no horizontal overflow at 1280 px | passed |  |  |
+| boards.spec.ts › Index (design) › page basics, headings and landmarks | passed |  |  |
+| boards.spec.ts › Index (design) › target sizes (24 px WCAG, 44 px design system) | passed |  |  |
+| boards.spec.ts › Index (design) › keyboard focus is visible on every stop | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › loads offline: no network, no console or page errors, files only from the brand folder | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › target sizes (24 px WCAG, 44 px design system) | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › no horizontal overflow at 1280 px | passed |  |  |
+| boards.spec.ts › Index (design) › full-page screenshot is saved | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › page basics, headings and landmarks | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › reflow at 320 px (informational: boards are desktop documents) | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › page basics, headings and landmarks | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › loads offline: no network, no console or page errors, files only from the brand folder | passed |  |  |
+| boards.spec.ts › Index (design) › axe WCAG 2.2 AA scan | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › keyboard focus is visible on every stop | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › full-page screenshot is saved | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › no horizontal overflow at 1280 px | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › target sizes (24 px WCAG, 44 px design system) | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › reflow at 320 px (informational: boards are desktop documents) | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › loads offline: no network, no console or page errors, files only from the brand folder | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › keyboard focus is visible on every stop | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › page basics, headings and landmarks | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › no horizontal overflow at 1280 px | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › full-page screenshot is saved | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › target sizes (24 px WCAG, 44 px design system) | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › keyboard focus is visible on every stop | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › reflow at 320 px (informational: boards are desktop documents) | passed |  |  |
+| boards.spec.ts › Direction A Roast (design) › axe WCAG 2.2 AA scan | passed |  |  |
+| boards.spec.ts › Direction A Roast mockups, logos and icons (design) › phone frames are 390 px wide, the tablet frame is 1194 x 834, nothing is clipped | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › full-page screenshot is saved | passed |  |  |
+| boards.spec.ts › Direction A Roast mockups, logos and icons (design) › logos and icons have accessible names (or are hidden) | passed |  |  |
+| boards.spec.ts › Direction B Graphite mockups, logos and icons (design) › phone frames are 390 px wide, the tablet frame is 1194 x 834, nothing is clipped | passed |  |  |
+| boards.spec.ts › Direction B Graphite (design) › axe WCAG 2.2 AA scan | passed |  |  |
+| boards.spec.ts › Direction B Graphite mockups, logos and icons (design) › logos and icons have accessible names (or are hidden) | passed |  |  |
+| boards.spec.ts › Index links (design) › index links the three boards, the targets exist, and each board links back | passed |  |  |
+| boards.spec.ts › Direction C Sunshine mockups, logos and icons (design) › phone frames are 390 px wide, the tablet frame is 1194 x 834, nothing is clipped | passed |  |  |
+| boards.spec.ts › Direction C Sunshine mockups, logos and icons (design) › logos and icons have accessible names (or are hidden) | passed |  |  |
+| boards.spec.ts › Direction C Sunshine (design) › axe WCAG 2.2 AA scan | passed |  |  |
+| contrast.spec.ts › Contrast by script (design) › Direction B Graphite: recompute every ratio | passed |  |  |
+| contrast.spec.ts › Contrast by script (design) › Direction A Roast: recompute every ratio | failed | Error: role pairs below AA<br>- text-link on selected-bg (link on selected row): 4.351 < 4.5 | [test-failed-1.png](artifacts/level-brew-brand-contrast--84fbc-Roast-recompute-every-ratio-chromium/test-failed-1.png), [error-context.md](artifacts/level-brew-brand-contrast--84fbc-Roast-recompute-every-ratio-chromium/error-context.md) |
+| contrast.spec.ts › Contrast by script (design) › Direction C Sunshine: recompute every ratio | passed |  |  |
+| boards.spec.ts › Direction A Roast mockups, logos and icons (design) › logos and icons render with size, and are screenshotted | passed |  |  |
+| boards.spec.ts › Direction B Graphite mockups, logos and icons (design) › logos and icons render with size, and are screenshotted | passed |  |  |
+| boards.spec.ts › Direction C Sunshine mockups, logos and icons (design) › logos and icons render with size, and are screenshotted | passed |  |  |

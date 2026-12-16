@@ -1,6 +1,7 @@
 /*
- * Kirk's Cafe order-ahead, counter tablet: UI preview styles.
- * Design system 0.3.1 (QA Checkpoint 4 fixes, 2026-12-04; checked against 0.3.1, no rule changes needed). Load after tokens.css, with data-device="tablet" on <html>.
+ * LEVEL Brew order-ahead, counter tablet: UI preview styles.
+ * Design system 0.8.0 (2026-12-14; UX contract revision 6). Originally built on 0.3.1 (QA Checkpoint 4 fixes, 2026-12-04). Load after tokens.css, with data-device="tablet" on <html>.
+ * 2026-12-14: updated for design system 0.8.0 (rename; F1 type faces; links underlined). Rules below marked "0.8.0" are the only style changes.
  *
  * Part B (the app) uses ROLE TOKENS ONLY: no raw values, no --palette-* tokens.
  * Part A (preview chrome: frame labels, notes, the 1194 x 834 viewport boxes)
@@ -19,6 +20,13 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 legend { padding: 0; }
 a { color: var(--color-text-link); }
 time, .num { font-variant-numeric: var(--font-numeric); }
+
+/* 0.8.0 decision F1: the order number (Display) and the clock are Public Sans (base), bold / semibold, tabular.
+   Fraunces (--font-family-display) is only for Heading and Title words; digits stay in the base family. */
+.ocard__num, .ocard__open, .app-header .clock, time, .num, .startby, .countdown, .item__price, .money, .os-line, .os-ts, [role="timer"] { font-family: var(--font-family-base); }
+.app-header h1, .start__title, .empty__title, .group__title, .later__head h2, .ocard__name, .panel__title, .dialog h2 { font-family: var(--font-family-display); }
+/* 0.8.0: "as link" buttons (<a class="btn">) are always underlined (README "Color rules") */
+a.btn { text-decoration: underline; text-decoration-thickness: var(--border-width-control); text-underline-offset: var(--space-1); }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;

@@ -37,6 +37,15 @@ describe('Option chooser (components.md §3)', () => {
     expect(whole).toBeChecked();
   });
 
+  it('the hidden input sits clear of the row corner (start-4), so a scripted click on it lands on the row (radius-md is 12px since 0.8.0)', () => {
+    render(<Milk />);
+    for (const radio of screen.getAllByRole('radio')) {
+      expect(radio.className).toContain('sr-only');
+      expect(radio.className).toContain('start-4');
+      expect(radio.className).not.toContain('start-0');
+    }
+  });
+
   it('keyboard focus on a hidden input scrolls the whole row into view (0.6.8, N2)', async () => {
     const scroll = vi.fn();
     const original = Element.prototype.scrollIntoView;
@@ -192,7 +201,42 @@ describe('Option chooser (components.md §3)', () => {
     expect(row.className).toContain('w-full');
     expect(screen.getByText('Oat milk').className).toContain('min-w-0');
     expect(screen.getByText('Oat milk').className).toContain('wrap-anywhere');
-    expect(row.querySelector('[id$="-secondary"]')!.className).toContain('shrink-0');
+    expect(row.querySelector('[id$="-secondary"]')!.className).toContain('flex-none');
+  });
+
+  it('row is a wrapping flex row: the price drops under the label instead of overflowing (QA 2026-12-14, 320 px at 200% text)', () => {
+    render(<Milk />);
+    const row = screen.getByText('Oat milk').closest('[data-part="option-row"]')!;
+    expect(row.className).toContain('flex-wrap');
+    expect(row.className).toContain('max-w-full');
+    expect(row.className).toContain('min-w-0');
+    expect(row.className).not.toMatch(/nowrap/);
+    const text = screen.getByText('Oat milk').parentElement!;
+    // grows and shrinks with a floor (6 body-size units), so the price wraps before the label squeezes
+    expect(text.className).toContain('option-text');
+    expect(row.querySelector('[id$="-secondary"]')!.className).toContain('ms-auto');
+  });
+
+  it('the Unavailable tag may shrink and break its word as a last resort, so it never widens the row (QA 2026-12-14 issue 8, 320 px at 200% text)', () => {
+    render(<Milk />);
+    const row = screen.getByText('Soy milk').closest('[data-part="option-row"]')!;
+    const wrap = row.querySelector('[data-part="option-tag"]')!;
+    expect(wrap).not.toBeNull();
+    // `option-tag` (utilities.css): min-width 0, max-width 100%, tag may shrink, word may break last
+    expect(wrap.className).toContain('option-tag');
+    expect(wrap.className).not.toMatch(/nowrap/);
+    expect(wrap.querySelector('[data-part="item-state-tag"]')).not.toBeNull();
+    // the tag stays in the text span, next to the label (blocked-name rule unchanged)
+    expect(wrap.parentElement).toBe(screen.getByText('Soy milk').parentElement);
+  });
+
+  it('a blocked option: name in --color-text, reason muted, only the control and price use disabled colors', () => {
+    render(<Milk />);
+    const row = screen.getByText('Soy milk').closest('[data-part="option-row"]')!;
+    expect(row.className).toContain('bg-surface-disabled');
+    expect(row.className).toMatch(/(^|\s)text-text(\s|$)/);
+    expect(row.className).not.toContain('text-text-disabled');
+    expect(row.querySelector('[id$="-secondary"]')!.className).toContain('text-text-disabled');
   });
 
   it('has no axe violations', async () => {

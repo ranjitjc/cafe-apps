@@ -1,0 +1,2471 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "level-brew-brand/"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 7
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 7
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 7
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604",
+          "feature": "level-brew-brand",
+          "runId": "2026-12-12_173604"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 7,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "level-brew-brand/boards.spec.ts",
+      "file": "level-brew-brand/boards.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Index (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 38,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads offline: no network, no console or page errors, files only from the brand folder",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 427,
+                      "error": {
+                        "message": "Error: stylesheets that did not load / are empty\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"file:///Users/ranjit/dev/git/cafe-apps/docs/brand/level-brew/brand.css\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: stylesheets that did not load / are empty\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"file:///Users/ranjit/dev/git/cafe-apps/docs/brand/level-brew/brand.css\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:50:78",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                          "column": 78,
+                          "line": 50
+                        },
+                        "snippet": " \u001b[90m 48 |\u001b[39m         [\u001b[33m...\u001b[39mdocument\u001b[33m.\u001b[39mstyleSheets]\u001b[33m.\u001b[39mfilter((s) \u001b[33m=>\u001b[39m { \u001b[36mtry\u001b[39m { \u001b[36mreturn\u001b[39m s\u001b[33m.\u001b[39mcssRules\u001b[33m.\u001b[39mlength \u001b[33m===\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m } \u001b[36mcatch\u001b[39m { \u001b[36mreturn\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39m } })\u001b[33m.\u001b[39mmap((s) \u001b[33m=>\u001b[39m s\u001b[33m.\u001b[39mhref)\u001b[33m,\u001b[39m\n \u001b[90m 49 |\u001b[39m       )\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 50 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(failedAssets\u001b[33m,\u001b[39m \u001b[32m'stylesheets that did not load / are empty'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 51 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 52 |\u001b[39m\n \u001b[90m 53 |\u001b[39m     test(\u001b[32m'page basics, headings and landmarks'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                            "column": 78,
+                            "line": 50
+                          },
+                          "message": "Error: stylesheets that did not load / are empty\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"file:///Users/ranjit/dev/git/cafe-apps/docs/brand/level-brew/brand.css\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  48 |         [...document.styleSheets].filter((s) => { try { return s.cssRules.length === 0; } catch { return true; } }).map((s) => s.href),\n  49 |       );\n> 50 |       expect.soft(failedAssets, 'stylesheets that did not load / are empty').toEqual([]);\n     |                                                                              ^\n  51 |     });\n  52 |\n  53 |     test('page basics, headings and landmarks', async ({ page }) => {\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:50:78"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:05.474Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-In-857fe--only-from-the-brand-folder-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-In-857fe--only-from-the-brand-folder-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                        "column": 78,
+                        "line": 50
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-89ac916e5e365542dc4d",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 39,
+              "column": 5
+            },
+            {
+              "title": "page basics, headings and landmarks",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "landmarks",
+                      "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand directions: overview and comparison\",\"h1\":1,\"skips\":[],\"main\":0,\"nav\":0,\"header\":1,\"footer\":0,\"unlabelledSections\":0}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 377,
+                      "error": {
+                        "message": "Error: page has one <main> landmark (WCAG 1.3.1 / 2.4.1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                        "stack": "Error: page has one <main> landmark (WCAG 1.3.1 / 2.4.1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:82:83",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                          "column": 83,
+                          "line": 82
+                        },
+                        "snippet": " \u001b[90m 80 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39mh1\u001b[33m,\u001b[39m \u001b[32m'exactly one h1'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 81 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39mskips\u001b[33m,\u001b[39m \u001b[32m'heading levels skipped (WCAG 1.3.1)'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 82 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39mmain\u001b[33m,\u001b[39m \u001b[32m'page has one <main> landmark (WCAG 1.3.1 / 2.4.1)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 83 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39munlabelledSections\u001b[33m,\u001b[39m \u001b[32m'sections without an accessible name'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 84 |\u001b[39m       test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'landmarks'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(info) })\u001b[33m;\u001b[39m\n \u001b[90m 85 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                            "column": 83,
+                            "line": 82
+                          },
+                          "message": "Error: page has one <main> landmark (WCAG 1.3.1 / 2.4.1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  80 |       expect.soft(info.h1, 'exactly one h1').toBe(1);\n  81 |       expect.soft(info.skips, 'heading levels skipped (WCAG 1.3.1)').toEqual([]);\n> 82 |       expect.soft(info.main, 'page has one <main> landmark (WCAG 1.3.1 / 2.4.1)').toBe(1);\n     |                                                                                   ^\n  83 |       expect.soft(info.unlabelledSections, 'sections without an accessible name').toBe(0);\n  84 |       test.info().annotations.push({ type: 'landmarks', description: JSON.stringify(info) });\n  85 |     });\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:82:83"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:05.486Z",
+                      "annotations": [
+                        {
+                          "type": "landmarks",
+                          "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand directions: overview and comparison\",\"h1\":1,\"skips\":[],\"main\":0,\"nav\":0,\"header\":1,\"footer\":0,\"unlabelledSections\":0}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-In-0b12e-sics-headings-and-landmarks-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-In-0b12e-sics-headings-and-landmarks-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                        "column": 83,
+                        "line": 82
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-00164ac249bf745e6f54",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 53,
+              "column": 5
+            },
+            {
+              "title": "no horizontal overflow at 1280 px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 346,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:05.482Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-f8bdb0b58c0a900445ce",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 87,
+              "column": 5
+            },
+            {
+              "title": "axe WCAG 2.2 AA scan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 659,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:05.480Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-35c733711d3d3c0b5328",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 92,
+              "column": 5
+            },
+            {
+              "title": "target sizes (24 px WCAG, 44 px design system)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 376,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:05.474Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-a758afb94988fdf8ac14",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 97,
+              "column": 5
+            },
+            {
+              "title": "keyboard focus is visible on every stop",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 416,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:05.480Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-00f2e02db3c932d87407",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 102,
+              "column": 5
+            },
+            {
+              "title": "reflow at 320 px (informational: boards are desktop documents)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 6,
+                      "status": "failed",
+                      "duration": 347,
+                      "error": {
+                        "message": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m17\u001b[39m",
+                        "stack": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m17\u001b[39m\n    at expectNoHorizontalScroll (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:81:74)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:110:7",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                          "column": 74,
+                          "line": 81
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/checks.ts:81\n\n \u001b[90m 79 |\u001b[39m     () \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m-\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mclientWidth\u001b[33m,\u001b[39m\n \u001b[90m 80 |\u001b[39m   )\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 81 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(overflow\u001b[33m,\u001b[39m \u001b[32m'page is wider than the viewport (WCAG 1.4.10)'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 82 |\u001b[39m }\n \u001b[90m 83 |\u001b[39m\n \u001b[90m 84 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mINTERACTIVE\u001b[39m \u001b[33m=\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                            "column": 74,
+                            "line": 81
+                          },
+                          "message": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m17\u001b[39m\n\n   at lib/checks.ts:81\n\n  79 |     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,\n  80 |   );\n> 81 |   expect.soft(overflow, 'page is wider than the viewport (WCAG 1.4.10)').toBeLessThanOrEqual(0);\n     |                                                                          ^\n  82 | }\n  83 |\n  84 | const INTERACTIVE =\n    at expectNoHorizontalScroll (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:81:74)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:110:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:05.480Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-In-41564-ards-are-desktop-documents--chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-In-41564-ards-are-desktop-documents--chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                        "column": 74,
+                        "line": 81
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-1fa48e41f7ad7d369b2e",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 107,
+              "column": 5
+            },
+            {
+              "title": "full-page screenshot is saved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 170,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:06.238Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-5641a40fa8360051a1cf",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 113,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Direction A Roast (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 38,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads offline: no network, no console or page errors, files only from the brand folder",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 201,
+                      "error": {
+                        "message": "Error: stylesheets that did not load / are empty\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"file:///Users/ranjit/dev/git/cafe-apps/docs/brand/level-brew/brand.css\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: stylesheets that did not load / are empty\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"file:///Users/ranjit/dev/git/cafe-apps/docs/brand/level-brew/brand.css\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:50:78",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                          "column": 78,
+                          "line": 50
+                        },
+                        "snippet": " \u001b[90m 48 |\u001b[39m         [\u001b[33m...\u001b[39mdocument\u001b[33m.\u001b[39mstyleSheets]\u001b[33m.\u001b[39mfilter((s) \u001b[33m=>\u001b[39m { \u001b[36mtry\u001b[39m { \u001b[36mreturn\u001b[39m s\u001b[33m.\u001b[39mcssRules\u001b[33m.\u001b[39mlength \u001b[33m===\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m } \u001b[36mcatch\u001b[39m { \u001b[36mreturn\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39m } })\u001b[33m.\u001b[39mmap((s) \u001b[33m=>\u001b[39m s\u001b[33m.\u001b[39mhref)\u001b[33m,\u001b[39m\n \u001b[90m 49 |\u001b[39m       )\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 50 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(failedAssets\u001b[33m,\u001b[39m \u001b[32m'stylesheets that did not load / are empty'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 51 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 52 |\u001b[39m\n \u001b[90m 53 |\u001b[39m     test(\u001b[32m'page basics, headings and landmarks'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                            "column": 78,
+                            "line": 50
+                          },
+                          "message": "Error: stylesheets that did not load / are empty\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"file:///Users/ranjit/dev/git/cafe-apps/docs/brand/level-brew/brand.css\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  48 |         [...document.styleSheets].filter((s) => { try { return s.cssRules.length === 0; } catch { return true; } }).map((s) => s.href),\n  49 |       );\n> 50 |       expect.soft(failedAssets, 'stylesheets that did not load / are empty').toEqual([]);\n     |                                                                              ^\n  51 |     });\n  52 |\n  53 |     test('page basics, headings and landmarks', async ({ page }) => {\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:50:78"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:06.248Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-5d5db--only-from-the-brand-folder-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-5d5db--only-from-the-brand-folder-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                        "column": 78,
+                        "line": 50
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-7652789e0c457c12f9fb",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 39,
+              "column": 5
+            },
+            {
+              "title": "page basics, headings and landmarks",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "landmarks",
+                      "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand, Direction A: Roast\",\"h1\":1,\"skips\":[],\"main\":0,\"nav\":0,\"header\":4,\"footer\":0,\"unlabelledSections\":0}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "failed",
+                      "duration": 152,
+                      "error": {
+                        "message": "Error: page has one <main> landmark (WCAG 1.3.1 / 2.4.1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                        "stack": "Error: page has one <main> landmark (WCAG 1.3.1 / 2.4.1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:82:83",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                          "column": 83,
+                          "line": 82
+                        },
+                        "snippet": " \u001b[90m 80 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39mh1\u001b[33m,\u001b[39m \u001b[32m'exactly one h1'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 81 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39mskips\u001b[33m,\u001b[39m \u001b[32m'heading levels skipped (WCAG 1.3.1)'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 82 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39mmain\u001b[33m,\u001b[39m \u001b[32m'page has one <main> landmark (WCAG 1.3.1 / 2.4.1)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 83 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39munlabelledSections\u001b[33m,\u001b[39m \u001b[32m'sections without an accessible name'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 84 |\u001b[39m       test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'landmarks'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(info) })\u001b[33m;\u001b[39m\n \u001b[90m 85 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                            "column": 83,
+                            "line": 82
+                          },
+                          "message": "Error: page has one <main> landmark (WCAG 1.3.1 / 2.4.1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  80 |       expect.soft(info.h1, 'exactly one h1').toBe(1);\n  81 |       expect.soft(info.skips, 'heading levels skipped (WCAG 1.3.1)').toEqual([]);\n> 82 |       expect.soft(info.main, 'page has one <main> landmark (WCAG 1.3.1 / 2.4.1)').toBe(1);\n     |                                                                                   ^\n  83 |       expect.soft(info.unlabelledSections, 'sections without an accessible name').toBe(0);\n  84 |       test.info().annotations.push({ type: 'landmarks', description: JSON.stringify(info) });\n  85 |     });\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:82:83"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:06.273Z",
+                      "annotations": [
+                        {
+                          "type": "landmarks",
+                          "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand, Direction A: Roast\",\"h1\":1,\"skips\":[],\"main\":0,\"nav\":0,\"header\":4,\"footer\":0,\"unlabelledSections\":0}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-88d56-sics-headings-and-landmarks-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-88d56-sics-headings-and-landmarks-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                        "column": 83,
+                        "line": 82
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-89460186c8d25cd15730",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 53,
+              "column": 5
+            },
+            {
+              "title": "no horizontal overflow at 1280 px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 160,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:06.581Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-ae0b7d2edf95ea5a2796",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 87,
+              "column": 5
+            },
+            {
+              "title": "axe WCAG 2.2 AA scan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 729,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:06.582Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-8ef6aedfc59eebb139f1",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 92,
+              "column": 5
+            },
+            {
+              "title": "target sizes (24 px WCAG, 44 px design system)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 156,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:06.590Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-a24c20546a995a66cb41",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 97,
+              "column": 5
+            },
+            {
+              "title": "keyboard focus is visible on every stop",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 168,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:06.415Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-1196edca0820806f0f9c",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 102,
+              "column": 5
+            },
+            {
+              "title": "reflow at 320 px (informational: boards are desktop documents)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 5,
+                      "status": "failed",
+                      "duration": 201,
+                      "error": {
+                        "message": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m109\u001b[39m",
+                        "stack": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m109\u001b[39m\n    at expectNoHorizontalScroll (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:81:74)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:110:7",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                          "column": 74,
+                          "line": 81
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/checks.ts:81\n\n \u001b[90m 79 |\u001b[39m     () \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m-\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mclientWidth\u001b[33m,\u001b[39m\n \u001b[90m 80 |\u001b[39m   )\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 81 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(overflow\u001b[33m,\u001b[39m \u001b[32m'page is wider than the viewport (WCAG 1.4.10)'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 82 |\u001b[39m }\n \u001b[90m 83 |\u001b[39m\n \u001b[90m 84 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mINTERACTIVE\u001b[39m \u001b[33m=\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                            "column": 74,
+                            "line": 81
+                          },
+                          "message": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m109\u001b[39m\n\n   at lib/checks.ts:81\n\n  79 |     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,\n  80 |   );\n> 81 |   expect.soft(overflow, 'page is wider than the viewport (WCAG 1.4.10)').toBeLessThanOrEqual(0);\n     |                                                                          ^\n  82 | }\n  83 |\n  84 | const INTERACTIVE =\n    at expectNoHorizontalScroll (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:81:74)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:110:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:06.762Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-9bd48-ards-are-desktop-documents--chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-9bd48-ards-are-desktop-documents--chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                        "column": 74,
+                        "line": 81
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-2ee8ac42a0dd6ad73760",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 107,
+              "column": 5
+            },
+            {
+              "title": "full-page screenshot is saved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 284,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:06.790Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-8d4ee72e486d644eea0b",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 113,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Direction B Graphite (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 38,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads offline: no network, no console or page errors, files only from the brand folder",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 171,
+                      "error": {
+                        "message": "Error: stylesheets that did not load / are empty\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"file:///Users/ranjit/dev/git/cafe-apps/docs/brand/level-brew/brand.css\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: stylesheets that did not load / are empty\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"file:///Users/ranjit/dev/git/cafe-apps/docs/brand/level-brew/brand.css\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:50:78",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                          "column": 78,
+                          "line": 50
+                        },
+                        "snippet": " \u001b[90m 48 |\u001b[39m         [\u001b[33m...\u001b[39mdocument\u001b[33m.\u001b[39mstyleSheets]\u001b[33m.\u001b[39mfilter((s) \u001b[33m=>\u001b[39m { \u001b[36mtry\u001b[39m { \u001b[36mreturn\u001b[39m s\u001b[33m.\u001b[39mcssRules\u001b[33m.\u001b[39mlength \u001b[33m===\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m } \u001b[36mcatch\u001b[39m { \u001b[36mreturn\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39m } })\u001b[33m.\u001b[39mmap((s) \u001b[33m=>\u001b[39m s\u001b[33m.\u001b[39mhref)\u001b[33m,\u001b[39m\n \u001b[90m 49 |\u001b[39m       )\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 50 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(failedAssets\u001b[33m,\u001b[39m \u001b[32m'stylesheets that did not load / are empty'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 51 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 52 |\u001b[39m\n \u001b[90m 53 |\u001b[39m     test(\u001b[32m'page basics, headings and landmarks'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                            "column": 78,
+                            "line": 50
+                          },
+                          "message": "Error: stylesheets that did not load / are empty\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"file:///Users/ranjit/dev/git/cafe-apps/docs/brand/level-brew/brand.css\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  48 |         [...document.styleSheets].filter((s) => { try { return s.cssRules.length === 0; } catch { return true; } }).map((s) => s.href),\n  49 |       );\n> 50 |       expect.soft(failedAssets, 'stylesheets that did not load / are empty').toEqual([]);\n     |                                                                              ^\n  51 |     });\n  52 |\n  53 |     test('page basics, headings and landmarks', async ({ page }) => {\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:50:78"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:06.545Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-f9a43--only-from-the-brand-folder-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-f9a43--only-from-the-brand-folder-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                        "column": 78,
+                        "line": 50
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-aae166d2f35ff19e48db",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 39,
+              "column": 5
+            },
+            {
+              "title": "page basics, headings and landmarks",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "landmarks",
+                      "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand, Direction B: Graphite\",\"h1\":1,\"skips\":[],\"main\":0,\"nav\":0,\"header\":4,\"footer\":0,\"unlabelledSections\":0}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 171,
+                      "error": {
+                        "message": "Error: page has one <main> landmark (WCAG 1.3.1 / 2.4.1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                        "stack": "Error: page has one <main> landmark (WCAG 1.3.1 / 2.4.1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:82:83",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                          "column": 83,
+                          "line": 82
+                        },
+                        "snippet": " \u001b[90m 80 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39mh1\u001b[33m,\u001b[39m \u001b[32m'exactly one h1'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 81 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39mskips\u001b[33m,\u001b[39m \u001b[32m'heading levels skipped (WCAG 1.3.1)'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 82 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39mmain\u001b[33m,\u001b[39m \u001b[32m'page has one <main> landmark (WCAG 1.3.1 / 2.4.1)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 83 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39munlabelledSections\u001b[33m,\u001b[39m \u001b[32m'sections without an accessible name'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 84 |\u001b[39m       test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'landmarks'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(info) })\u001b[33m;\u001b[39m\n \u001b[90m 85 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                            "column": 83,
+                            "line": 82
+                          },
+                          "message": "Error: page has one <main> landmark (WCAG 1.3.1 / 2.4.1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  80 |       expect.soft(info.h1, 'exactly one h1').toBe(1);\n  81 |       expect.soft(info.skips, 'heading levels skipped (WCAG 1.3.1)').toEqual([]);\n> 82 |       expect.soft(info.main, 'page has one <main> landmark (WCAG 1.3.1 / 2.4.1)').toBe(1);\n     |                                                                                   ^\n  83 |       expect.soft(info.unlabelledSections, 'sections without an accessible name').toBe(0);\n  84 |       test.info().annotations.push({ type: 'landmarks', description: JSON.stringify(info) });\n  85 |     });\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:82:83"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:06.588Z",
+                      "annotations": [
+                        {
+                          "type": "landmarks",
+                          "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand, Direction B: Graphite\",\"h1\":1,\"skips\":[],\"main\":0,\"nav\":0,\"header\":4,\"footer\":0,\"unlabelledSections\":0}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-9b8cd-sics-headings-and-landmarks-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-9b8cd-sics-headings-and-landmarks-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                        "column": 83,
+                        "line": 82
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-59a412956b4042ba8b1a",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 53,
+              "column": 5
+            },
+            {
+              "title": "no horizontal overflow at 1280 px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 149,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.129Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-fc4effab777f48a1a4ef",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 87,
+              "column": 5
+            },
+            {
+              "title": "axe WCAG 2.2 AA scan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 730,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.157Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-6185e1803546dd2ea3c1",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 92,
+              "column": 5
+            },
+            {
+              "title": "target sizes (24 px WCAG, 44 px design system)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 134,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:06.873Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-6d68aa1848e1c2d88f5c",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 97,
+              "column": 5
+            },
+            {
+              "title": "keyboard focus is visible on every stop",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 191,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:06.890Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-67e196b5b9f1f22b08e2",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 102,
+              "column": 5
+            },
+            {
+              "title": "reflow at 320 px (informational: boards are desktop documents)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 165,
+                      "error": {
+                        "message": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m109\u001b[39m",
+                        "stack": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m109\u001b[39m\n    at expectNoHorizontalScroll (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:81:74)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:110:7",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                          "column": 74,
+                          "line": 81
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/checks.ts:81\n\n \u001b[90m 79 |\u001b[39m     () \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m-\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mclientWidth\u001b[33m,\u001b[39m\n \u001b[90m 80 |\u001b[39m   )\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 81 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(overflow\u001b[33m,\u001b[39m \u001b[32m'page is wider than the viewport (WCAG 1.4.10)'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 82 |\u001b[39m }\n \u001b[90m 83 |\u001b[39m\n \u001b[90m 84 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mINTERACTIVE\u001b[39m \u001b[33m=\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                            "column": 74,
+                            "line": 81
+                          },
+                          "message": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m109\u001b[39m\n\n   at lib/checks.ts:81\n\n  79 |     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,\n  80 |   );\n> 81 |   expect.soft(overflow, 'page is wider than the viewport (WCAG 1.4.10)').toBeLessThanOrEqual(0);\n     |                                                                          ^\n  82 | }\n  83 |\n  84 | const INTERACTIVE =\n    at expectNoHorizontalScroll (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:81:74)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:110:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.014Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-ead96-ards-are-desktop-documents--chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-ead96-ards-are-desktop-documents--chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                        "column": 74,
+                        "line": 81
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-df3aa9202390e8ada706",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 107,
+              "column": 5
+            },
+            {
+              "title": "full-page screenshot is saved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 246,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.088Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-c5d272868aa5f16a794c",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 113,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Direction C Sunshine (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 38,
+          "column": 8,
+          "specs": [
+            {
+              "title": "loads offline: no network, no console or page errors, files only from the brand folder",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 5,
+                      "status": "failed",
+                      "duration": 194,
+                      "error": {
+                        "message": "Error: stylesheets that did not load / are empty\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"file:///Users/ranjit/dev/git/cafe-apps/docs/brand/level-brew/brand.css\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: stylesheets that did not load / are empty\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"file:///Users/ranjit/dev/git/cafe-apps/docs/brand/level-brew/brand.css\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:50:78",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                          "column": 78,
+                          "line": 50
+                        },
+                        "snippet": " \u001b[90m 48 |\u001b[39m         [\u001b[33m...\u001b[39mdocument\u001b[33m.\u001b[39mstyleSheets]\u001b[33m.\u001b[39mfilter((s) \u001b[33m=>\u001b[39m { \u001b[36mtry\u001b[39m { \u001b[36mreturn\u001b[39m s\u001b[33m.\u001b[39mcssRules\u001b[33m.\u001b[39mlength \u001b[33m===\u001b[39m \u001b[35m0\u001b[39m\u001b[33m;\u001b[39m } \u001b[36mcatch\u001b[39m { \u001b[36mreturn\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m;\u001b[39m } })\u001b[33m.\u001b[39mmap((s) \u001b[33m=>\u001b[39m s\u001b[33m.\u001b[39mhref)\u001b[33m,\u001b[39m\n \u001b[90m 49 |\u001b[39m       )\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 50 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(failedAssets\u001b[33m,\u001b[39m \u001b[32m'stylesheets that did not load / are empty'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 51 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 52 |\u001b[39m\n \u001b[90m 53 |\u001b[39m     test(\u001b[32m'page basics, headings and landmarks'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                            "column": 78,
+                            "line": 50
+                          },
+                          "message": "Error: stylesheets that did not load / are empty\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"file:///Users/ranjit/dev/git/cafe-apps/docs/brand/level-brew/brand.css\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  48 |         [...document.styleSheets].filter((s) => { try { return s.cssRules.length === 0; } catch { return true; } }).map((s) => s.href),\n  49 |       );\n> 50 |       expect.soft(failedAssets, 'stylesheets that did not load / are empty').toEqual([]);\n     |                                                                              ^\n  51 |     });\n  52 |\n  53 |     test('page basics, headings and landmarks', async ({ page }) => {\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:50:78"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.426Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-de828--only-from-the-brand-folder-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-de828--only-from-the-brand-folder-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                        "column": 78,
+                        "line": 50
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-75e6b412ae08f90e34ae",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 39,
+              "column": 5
+            },
+            {
+              "title": "page basics, headings and landmarks",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "landmarks",
+                      "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand, Direction C: Sunshine\",\"h1\":1,\"skips\":[],\"main\":0,\"nav\":0,\"header\":4,\"footer\":0,\"unlabelledSections\":0}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 165,
+                      "error": {
+                        "message": "Error: page has one <main> landmark (WCAG 1.3.1 / 2.4.1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                        "stack": "Error: page has one <main> landmark (WCAG 1.3.1 / 2.4.1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:82:83",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                          "column": 83,
+                          "line": 82
+                        },
+                        "snippet": " \u001b[90m 80 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39mh1\u001b[33m,\u001b[39m \u001b[32m'exactly one h1'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 81 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39mskips\u001b[33m,\u001b[39m \u001b[32m'heading levels skipped (WCAG 1.3.1)'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 82 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39mmain\u001b[33m,\u001b[39m \u001b[32m'page has one <main> landmark (WCAG 1.3.1 / 2.4.1)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 83 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(info\u001b[33m.\u001b[39munlabelledSections\u001b[33m,\u001b[39m \u001b[32m'sections without an accessible name'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 84 |\u001b[39m       test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'landmarks'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(info) })\u001b[33m;\u001b[39m\n \u001b[90m 85 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                            "column": 83,
+                            "line": 82
+                          },
+                          "message": "Error: page has one <main> landmark (WCAG 1.3.1 / 2.4.1)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  80 |       expect.soft(info.h1, 'exactly one h1').toBe(1);\n  81 |       expect.soft(info.skips, 'heading levels skipped (WCAG 1.3.1)').toEqual([]);\n> 82 |       expect.soft(info.main, 'page has one <main> landmark (WCAG 1.3.1 / 2.4.1)').toBe(1);\n     |                                                                                   ^\n  83 |       expect.soft(info.unlabelledSections, 'sections without an accessible name').toBe(0);\n  84 |       test.info().annotations.push({ type: 'landmarks', description: JSON.stringify(info) });\n  85 |     });\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:82:83"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.173Z",
+                      "annotations": [
+                        {
+                          "type": "landmarks",
+                          "description": "{\"lang\":\"en-US\",\"title\":\"LEVEL Brew brand, Direction C: Sunshine\",\"h1\":1,\"skips\":[],\"main\":0,\"nav\":0,\"header\":4,\"footer\":0,\"unlabelledSections\":0}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-fd46c-sics-headings-and-landmarks-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-fd46c-sics-headings-and-landmarks-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                        "column": 83,
+                        "line": 82
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-01e17bd33c199de27f39",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 53,
+              "column": 5
+            },
+            {
+              "title": "no horizontal overflow at 1280 px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 15,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 153,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.550Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-a4e98547439711eb7d9c",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 87,
+              "column": 5
+            },
+            {
+              "title": "axe WCAG 2.2 AA scan",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 703,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.342Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-results.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-388e4c2f72aa3309f2fa",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 92,
+              "column": 5
+            },
+            {
+              "title": "target sizes (24 px WCAG, 44 px design system)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 16,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 145,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.730Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-ce66c0accf175438bc56",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 97,
+              "column": 5
+            },
+            {
+              "title": "keyboard focus is visible on every stop",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 173,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.389Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-bacf146029f2ea9bf574",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 102,
+              "column": 5
+            },
+            {
+              "title": "reflow at 320 px (informational: boards are desktop documents)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 174,
+                      "error": {
+                        "message": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m109\u001b[39m",
+                        "stack": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m109\u001b[39m\n    at expectNoHorizontalScroll (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:81:74)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:110:7",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                          "column": 74,
+                          "line": 81
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mlib/checks.ts:81\n\n \u001b[90m 79 |\u001b[39m     () \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m-\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mclientWidth\u001b[33m,\u001b[39m\n \u001b[90m 80 |\u001b[39m   )\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 81 |\u001b[39m   expect\u001b[33m.\u001b[39msoft(overflow\u001b[33m,\u001b[39m \u001b[32m'page is wider than the viewport (WCAG 1.4.10)'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 82 |\u001b[39m }\n \u001b[90m 83 |\u001b[39m\n \u001b[90m 84 |\u001b[39m \u001b[36mconst\u001b[39m \u001b[33mINTERACTIVE\u001b[39m \u001b[33m=\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                            "column": 74,
+                            "line": 81
+                          },
+                          "message": "Error: page is wider than the viewport (WCAG 1.4.10)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m0\u001b[39m\nReceived:    \u001b[31m109\u001b[39m\n\n   at lib/checks.ts:81\n\n  79 |     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,\n  80 |   );\n> 81 |   expect.soft(overflow, 'page is wider than the viewport (WCAG 1.4.10)').toBeLessThanOrEqual(0);\n     |                                                                          ^\n  82 | }\n  83 |\n  84 | const INTERACTIVE =\n    at expectNoHorizontalScroll (/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts:81:74)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:110:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.474Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-72db1-ards-are-desktop-documents--chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-72db1-ards-are-desktop-documents--chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/checks.ts",
+                        "column": 74,
+                        "line": 81
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-b7aa2364fc29521f66b3",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 107,
+              "column": 5
+            },
+            {
+              "title": "full-page screenshot is saved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 238,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.575Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-254c2b02271b44e752ae",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 113,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Index links (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 126,
+          "column": 6,
+          "specs": [
+            {
+              "title": "index links the three boards, the targets exist, and each board links back",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 17,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 437,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:08.008Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-f64a17b5d7d5316991f7",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 127,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Direction A Roast mockups, logos and icons (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 153,
+          "column": 8,
+          "specs": [
+            {
+              "title": "phone frames are 390 px wide, the tablet frame is 1194 x 834, nothing is clipped",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "frames",
+                      "description": "[{\"kind\":\"phone\",\"w\":390,\"h\":685,\"scrollW\":390,\"clientW\":390,\"scrollH\":685,\"clientH\":685},{\"kind\":\"phone\",\"w\":390,\"h\":626.8,\"scrollW\":390,\"clientW\":390,\"scrollH\":627,\"clientH\":627},{\"kind\":\"tablet\",\"w\":1194,\"h\":834,\"scrollW\":1194,\"clientW\":1194,\"scrollH\":863,\"clientH\":834}]"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 18,
+                      "parallelIndex": 5,
+                      "status": "failed",
+                      "duration": 186,
+                      "error": {
+                        "message": "Error: tablet content taller than 834 px frame (clipped by overflow:hidden)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m834\u001b[39m\nReceived:    \u001b[31m863\u001b[39m",
+                        "stack": "Error: tablet content taller than 834 px frame (clipped by overflow:hidden)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m834\u001b[39m\nReceived:    \u001b[31m863\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:183:104",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                          "column": 104,
+                          "line": 183
+                        },
+                        "snippet": " \u001b[90m 181 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(f\u001b[33m.\u001b[39mh\u001b[33m,\u001b[39m \u001b[32m'tablet frame height'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m834\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 182 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(f\u001b[33m.\u001b[39mscrollW\u001b[33m,\u001b[39m \u001b[32m'tablet content wider than frame'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(f\u001b[33m.\u001b[39mclientW)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 183 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(f\u001b[33m.\u001b[39mscrollH\u001b[33m,\u001b[39m \u001b[32m'tablet content taller than 834 px frame (clipped by overflow:hidden)'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(f\u001b[33m.\u001b[39mclientH)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 184 |\u001b[39m       }\n \u001b[90m 185 |\u001b[39m       test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'frames'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(frames) })\u001b[33m;\u001b[39m\n \u001b[90m 186 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                            "column": 104,
+                            "line": 183
+                          },
+                          "message": "Error: tablet content taller than 834 px frame (clipped by overflow:hidden)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m834\u001b[39m\nReceived:    \u001b[31m863\u001b[39m\n\n  181 |         expect.soft(f.h, 'tablet frame height').toBe(834);\n  182 |         expect.soft(f.scrollW, 'tablet content wider than frame').toBeLessThanOrEqual(f.clientW);\n> 183 |         expect.soft(f.scrollH, 'tablet content taller than 834 px frame (clipped by overflow:hidden)').toBeLessThanOrEqual(f.clientH);\n      |                                                                                                        ^\n  184 |       }\n  185 |       test.info().annotations.push({ type: 'frames', description: JSON.stringify(frames) });\n  186 |     });\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:183:104"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:08.073Z",
+                      "annotations": [
+                        {
+                          "type": "frames",
+                          "description": "[{\"kind\":\"phone\",\"w\":390,\"h\":685,\"scrollW\":390,\"clientW\":390,\"scrollH\":685,\"clientH\":685},{\"kind\":\"phone\",\"w\":390,\"h\":626.8,\"scrollW\":390,\"clientW\":390,\"scrollH\":627,\"clientH\":627},{\"kind\":\"tablet\",\"w\":1194,\"h\":834,\"scrollW\":1194,\"clientW\":1194,\"scrollH\":863,\"clientH\":834}]"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-f44df-94-x-834-nothing-is-clipped-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-f44df-94-x-834-nothing-is-clipped-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                        "column": 104,
+                        "line": 183
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-f0e07f5cd0f8cee8be03",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 154,
+              "column": 5
+            },
+            {
+              "title": "logos and icons render with size, and are screenshotted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1462,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.821Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-de571e110beeec80cadd",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 188,
+              "column": 5
+            },
+            {
+              "title": "logos and icons have accessible names (or are hidden)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 15,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 107,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.823Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-f42f5594a8daeedafe68",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 247,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Direction B Graphite mockups, logos and icons (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 153,
+          "column": 8,
+          "specs": [
+            {
+              "title": "phone frames are 390 px wide, the tablet frame is 1194 x 834, nothing is clipped",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "frames",
+                      "description": "[{\"kind\":\"phone\",\"w\":390,\"h\":685,\"scrollW\":390,\"clientW\":390,\"scrollH\":685,\"clientH\":685},{\"kind\":\"phone\",\"w\":390,\"h\":626.8,\"scrollW\":390,\"clientW\":390,\"scrollH\":627,\"clientH\":627},{\"kind\":\"tablet\",\"w\":1194,\"h\":834,\"scrollW\":1194,\"clientW\":1194,\"scrollH\":834,\"clientH\":834}]"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 15,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 122,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.936Z",
+                      "annotations": [
+                        {
+                          "type": "frames",
+                          "description": "[{\"kind\":\"phone\",\"w\":390,\"h\":685,\"scrollW\":390,\"clientW\":390,\"scrollH\":685,\"clientH\":685},{\"kind\":\"phone\",\"w\":390,\"h\":626.8,\"scrollW\":390,\"clientW\":390,\"scrollH\":627,\"clientH\":627},{\"kind\":\"tablet\",\"w\":1194,\"h\":834,\"scrollW\":1194,\"clientW\":1194,\"scrollH\":834,\"clientH\":834}]"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-11900235049517cd2517",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 154,
+              "column": 5
+            },
+            {
+              "title": "logos and icons render with size, and are screenshotted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 16,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 1460,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.972Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-3cda7830a9820fdb52b3",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 188,
+              "column": 5
+            },
+            {
+              "title": "logos and icons have accessible names (or are hidden)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 114,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:07.997Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-6a6b83e4bf42c7f7d342",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 247,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Direction C Sunshine mockups, logos and icons (design)",
+          "file": "level-brew-brand/boards.spec.ts",
+          "line": 153,
+          "column": 8,
+          "specs": [
+            {
+              "title": "phone frames are 390 px wide, the tablet frame is 1194 x 834, nothing is clipped",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "frames",
+                      "description": "[{\"kind\":\"phone\",\"w\":390,\"h\":685,\"scrollW\":390,\"clientW\":390,\"scrollH\":685,\"clientH\":685},{\"kind\":\"phone\",\"w\":390,\"h\":626.8,\"scrollW\":390,\"clientW\":390,\"scrollH\":627,\"clientH\":627},{\"kind\":\"tablet\",\"w\":1194,\"h\":834,\"scrollW\":1194,\"clientW\":1194,\"scrollH\":863,\"clientH\":834}]"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 6,
+                      "status": "failed",
+                      "duration": 153,
+                      "error": {
+                        "message": "Error: tablet content taller than 834 px frame (clipped by overflow:hidden)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m834\u001b[39m\nReceived:    \u001b[31m863\u001b[39m",
+                        "stack": "Error: tablet content taller than 834 px frame (clipped by overflow:hidden)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m834\u001b[39m\nReceived:    \u001b[31m863\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:183:104",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                          "column": 104,
+                          "line": 183
+                        },
+                        "snippet": " \u001b[90m 181 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(f\u001b[33m.\u001b[39mh\u001b[33m,\u001b[39m \u001b[32m'tablet frame height'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m834\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 182 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(f\u001b[33m.\u001b[39mscrollW\u001b[33m,\u001b[39m \u001b[32m'tablet content wider than frame'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(f\u001b[33m.\u001b[39mclientW)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 183 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(f\u001b[33m.\u001b[39mscrollH\u001b[33m,\u001b[39m \u001b[32m'tablet content taller than 834 px frame (clipped by overflow:hidden)'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(f\u001b[33m.\u001b[39mclientH)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 184 |\u001b[39m       }\n \u001b[90m 185 |\u001b[39m       test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'frames'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(frames) })\u001b[33m;\u001b[39m\n \u001b[90m 186 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                            "column": 104,
+                            "line": 183
+                          },
+                          "message": "Error: tablet content taller than 834 px frame (clipped by overflow:hidden)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m834\u001b[39m\nReceived:    \u001b[31m863\u001b[39m\n\n  181 |         expect.soft(f.h, 'tablet frame height').toBe(834);\n  182 |         expect.soft(f.scrollW, 'tablet content wider than frame').toBeLessThanOrEqual(f.clientW);\n> 183 |         expect.soft(f.scrollH, 'tablet content taller than 834 px frame (clipped by overflow:hidden)').toBeLessThanOrEqual(f.clientH);\n      |                                                                                                        ^\n  184 |       }\n  185 |       test.info().annotations.push({ type: 'frames', description: JSON.stringify(frames) });\n  186 |     });\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts:183:104"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:08.051Z",
+                      "annotations": [
+                        {
+                          "type": "frames",
+                          "description": "[{\"kind\":\"phone\",\"w\":390,\"h\":685,\"scrollW\":390,\"clientW\":390,\"scrollH\":685,\"clientH\":685},{\"kind\":\"phone\",\"w\":390,\"h\":626.8,\"scrollW\":390,\"clientW\":390,\"scrollH\":627,\"clientH\":627},{\"kind\":\"tablet\",\"w\":1194,\"h\":834,\"scrollW\":1194,\"clientW\":1194,\"scrollH\":863,\"clientH\":834}]"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-89564-94-x-834-nothing-is-clipped-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-boards-Di-89564-94-x-834-nothing-is-clipped-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/boards.spec.ts",
+                        "column": 104,
+                        "line": 183
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-d023b025396b4f771114",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 154,
+              "column": 5
+            },
+            {
+              "title": "logos and icons render with size, and are screenshotted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 15,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1428,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:08.066Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-4d6eaef7e5cb10261ef0",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 188,
+              "column": 5
+            },
+            {
+              "title": "logos and icons have accessible names (or are hidden)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 126,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:08.121Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ab10bd7571f4045591c-7681eef1f2a4fc931131",
+              "file": "level-brew-brand/boards.spec.ts",
+              "line": 247,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "level-brew-brand/contrast.spec.ts",
+      "file": "level-brew-brand/contrast.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Contrast by script (design)",
+          "file": "level-brew-brand/contrast.spec.ts",
+          "line": 278,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Direction A Roast: recompute every ratio",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 19,
+                      "parallelIndex": 6,
+                      "status": "failed",
+                      "duration": 248,
+                      "error": {
+                        "message": "Error: printed numbers that differ by > 0.02 or fail AA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Roast #784018 / hover #603010 / pressed #482008 printed 8.25 exact 1.713 (#784018 #784018 / #482008 #482008)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Roast #784018 / hover #603010 / pressed #482008 printed 10.89 exact 1.713 (#784018 #784018 / #482008 #482008)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Roast #784018 / hover #603010 / pressed #482008 printed 14.13 exact 1.713 (#784018 #784018 / #482008 #482008)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Cherry #B00030 / hover #880028 printed 7.26 exact 1.390 (#B00030 #B00030 / #880028 #880028)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Cherry #B00030 / hover #880028 printed 10.1 exact 1.390 (#B00030 #B00030 / #880028 #880028)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Slate #305890 / Moss #307028 on their tints (lowest of info/success/error strong on tint) printed 5.8 exact 5.173 (computed 5.803 / 5.173 / 5.762)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Slate #305890 / Moss #307028 on their tints (highest of info/success/error strong on tint) printed 5.17 exact 5.803 (computed 5.803 / 5.173 / 5.762)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Warning text #804000 on #F8E8B8 / Cherry on #F8E0D8 printed 5.76 exact 6.278 (#804000 #804000 / #F8E0D8 #F8E0D8)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: printed numbers that differ by > 0.02 or fail AA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Roast #784018 / hover #603010 / pressed #482008 printed 8.25 exact 1.713 (#784018 #784018 / #482008 #482008)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Roast #784018 / hover #603010 / pressed #482008 printed 10.89 exact 1.713 (#784018 #784018 / #482008 #482008)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Roast #784018 / hover #603010 / pressed #482008 printed 14.13 exact 1.713 (#784018 #784018 / #482008 #482008)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Cherry #B00030 / hover #880028 printed 7.26 exact 1.390 (#B00030 #B00030 / #880028 #880028)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Cherry #B00030 / hover #880028 printed 10.1 exact 1.390 (#B00030 #B00030 / #880028 #880028)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Slate #305890 / Moss #307028 on their tints (lowest of info/success/error strong on tint) printed 5.8 exact 5.173 (computed 5.803 / 5.173 / 5.762)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Slate #305890 / Moss #307028 on their tints (highest of info/success/error strong on tint) printed 5.17 exact 5.803 (computed 5.803 / 5.173 / 5.762)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Warning text #804000 on #F8E8B8 / Cherry on #F8E0D8 printed 5.76 exact 6.278 (#804000 #804000 / #F8E0D8 #F8E0D8)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts:378:181",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                          "column": 181,
+                          "line": 378
+                        },
+                        "snippet": " \u001b[90m 376 |\u001b[39m\n \u001b[90m 377 |\u001b[39m       \u001b[90m// ---- assertions ----\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 378 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(claimFlags\u001b[33m.\u001b[39mmap((c) \u001b[33m=>\u001b[39m \u001b[32m`${c.verdict}: ${c.row} printed ${c.printed} exact ${c.exact.toFixed(3)} (${c.best})`\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'printed numbers that differ by > 0.02 or fail AA'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 379 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(unparsed\u001b[33m,\u001b[39m \u001b[32m'table rows the script could not resolve'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 380 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(roleFails\u001b[33m.\u001b[39mmap((r) \u001b[33m=>\u001b[39m \u001b[32m`${r.fg} on ${r.bg} (${r.use}): ${r.ratio.toFixed(3)} < ${r.need}`\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'role pairs below AA'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 381 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(textFails\u001b[33m.\u001b[39mmap((r) \u001b[33m=>\u001b[39m \u001b[32m`${r.fgHex} on ${r.bgHex} ${r.s.size}px \"${r.s.text}\" ${r.ratio.toFixed(2)} < ${r.need} (${r.s.path})`\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'rendered text below AA'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                            "column": 181,
+                            "line": 378
+                          },
+                          "message": "Error: printed numbers that differ by > 0.02 or fail AA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Roast #784018 / hover #603010 / pressed #482008 printed 8.25 exact 1.713 (#784018 #784018 / #482008 #482008)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Roast #784018 / hover #603010 / pressed #482008 printed 10.89 exact 1.713 (#784018 #784018 / #482008 #482008)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Roast #784018 / hover #603010 / pressed #482008 printed 14.13 exact 1.713 (#784018 #784018 / #482008 #482008)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Cherry #B00030 / hover #880028 printed 7.26 exact 1.390 (#B00030 #B00030 / #880028 #880028)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Cherry #B00030 / hover #880028 printed 10.1 exact 1.390 (#B00030 #B00030 / #880028 #880028)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Slate #305890 / Moss #307028 on their tints (lowest of info/success/error strong on tint) printed 5.8 exact 5.173 (computed 5.803 / 5.173 / 5.762)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Slate #305890 / Moss #307028 on their tints (highest of info/success/error strong on tint) printed 5.17 exact 5.803 (computed 5.803 / 5.173 / 5.762)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Warning text #804000 on #F8E8B8 / Cherry on #F8E0D8 printed 5.76 exact 6.278 (#804000 #804000 / #F8E0D8 #F8E0D8)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  376 |\n  377 |       // ---- assertions ----\n> 378 |       expect.soft(claimFlags.map((c) => `${c.verdict}: ${c.row} printed ${c.printed} exact ${c.exact.toFixed(3)} (${c.best})`), 'printed numbers that differ by > 0.02 or fail AA').toEqual([]);\n      |                                                                                                                                                                                     ^\n  379 |       expect.soft(unparsed, 'table rows the script could not resolve').toEqual([]);\n  380 |       expect.soft(roleFails.map((r) => `${r.fg} on ${r.bg} (${r.use}): ${r.ratio.toFixed(3)} < ${r.need}`), 'role pairs below AA').toEqual([]);\n  381 |       expect.soft(textFails.map((r) => `${r.fgHex} on ${r.bgHex} ${r.s.size}px \"${r.s.text}\" ${r.ratio.toFixed(2)} < ${r.need} (${r.s.path})`), 'rendered text below AA').toEqual([]);\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts:378:181"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                            "column": 72,
+                            "line": 379
+                          },
+                          "message": "Error: table rows the script could not resolve\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Espresso on Oat #F8F0E0 (colours found: #F8F0E0)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  377 |       // ---- assertions ----\n  378 |       expect.soft(claimFlags.map((c) => `${c.verdict}: ${c.row} printed ${c.printed} exact ${c.exact.toFixed(3)} (${c.best})`), 'printed numbers that differ by > 0.02 or fail AA').toEqual([]);\n> 379 |       expect.soft(unparsed, 'table rows the script could not resolve').toEqual([]);\n      |                                                                        ^\n  380 |       expect.soft(roleFails.map((r) => `${r.fg} on ${r.bg} (${r.use}): ${r.ratio.toFixed(3)} < ${r.need}`), 'role pairs below AA').toEqual([]);\n  381 |       expect.soft(textFails.map((r) => `${r.fgHex} on ${r.bgHex} ${r.s.size}px \"${r.s.text}\" ${r.ratio.toFixed(2)} < ${r.need} (${r.s.path})`), 'rendered text below AA').toEqual([]);\n  382 |       expect.soft(focusFails.map((f) => `${f.el} ring ${f.ring} ${f.width}px on ${f.bgHex}: ${f.ratio.toFixed(2)}`), 'focus rings below 3:1 or missing').toEqual([]);\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts:379:72"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                            "column": 132,
+                            "line": 380
+                          },
+                          "message": "Error: role pairs below AA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"text-link on selected-bg (link on selected row): 4.351 < 4.5\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  378 |       expect.soft(claimFlags.map((c) => `${c.verdict}: ${c.row} printed ${c.printed} exact ${c.exact.toFixed(3)} (${c.best})`), 'printed numbers that differ by > 0.02 or fail AA').toEqual([]);\n  379 |       expect.soft(unparsed, 'table rows the script could not resolve').toEqual([]);\n> 380 |       expect.soft(roleFails.map((r) => `${r.fg} on ${r.bg} (${r.use}): ${r.ratio.toFixed(3)} < ${r.need}`), 'role pairs below AA').toEqual([]);\n      |                                                                                                                                    ^\n  381 |       expect.soft(textFails.map((r) => `${r.fgHex} on ${r.bgHex} ${r.s.size}px \"${r.s.text}\" ${r.ratio.toFixed(2)} < ${r.need} (${r.s.path})`), 'rendered text below AA').toEqual([]);\n  382 |       expect.soft(focusFails.map((f) => `${f.el} ring ${f.ring} ${f.width}px on ${f.bgHex}: ${f.ratio.toFixed(2)}`), 'focus rings below 3:1 or missing').toEqual([]);\n  383 |     });\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts:380:132"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:08.525Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-contrast--84fbc-Roast-recompute-every-ratio-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-contrast--84fbc-Roast-recompute-every-ratio-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                        "column": 181,
+                        "line": 378
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4f57e4ff64c8d1402696-771814e07bc35d1253e9",
+              "file": "level-brew-brand/contrast.spec.ts",
+              "line": 280,
+              "column": 5
+            },
+            {
+              "title": "Direction B Graphite: recompute every ratio",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 235,
+                      "error": {
+                        "message": "Error: printed numbers that differ by > 0.02 or fail AA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Ink on Mist #E8E8F0 / Ice #E0E8F8 printed 15.53 exact 1.010 (#E8E8F0 #E8E8F0 / #E0E8F8 #E0E8F8)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Ink on Mist #E8E8F0 / Ice #E0E8F8 printed 15.38 exact 1.010 (#E8E8F0 #E8E8F0 / #E0E8F8 #E0E8F8)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Warning text #804000 on #F8F0C8 / Signal red on #F8E0E8 printed 5.35 exact 6.344 (#804000 #804000 / #F8E0E8 #F8E0E8)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Warning #985000 vs warning tint / Paper / Fog printed 5.72 exact 6.030 (#985000 #985000 / Paper #FFFFFF)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: printed numbers that differ by > 0.02 or fail AA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Ink on Mist #E8E8F0 / Ice #E0E8F8 printed 15.53 exact 1.010 (#E8E8F0 #E8E8F0 / #E0E8F8 #E0E8F8)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Ink on Mist #E8E8F0 / Ice #E0E8F8 printed 15.38 exact 1.010 (#E8E8F0 #E8E8F0 / #E0E8F8 #E0E8F8)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Warning text #804000 on #F8F0C8 / Signal red on #F8E0E8 printed 5.35 exact 6.344 (#804000 #804000 / #F8E0E8 #F8E0E8)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Warning #985000 vs warning tint / Paper / Fog printed 5.72 exact 6.030 (#985000 #985000 / Paper #FFFFFF)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts:378:181",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                          "column": 181,
+                          "line": 378
+                        },
+                        "snippet": " \u001b[90m 376 |\u001b[39m\n \u001b[90m 377 |\u001b[39m       \u001b[90m// ---- assertions ----\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 378 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(claimFlags\u001b[33m.\u001b[39mmap((c) \u001b[33m=>\u001b[39m \u001b[32m`${c.verdict}: ${c.row} printed ${c.printed} exact ${c.exact.toFixed(3)} (${c.best})`\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'printed numbers that differ by > 0.02 or fail AA'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 379 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(unparsed\u001b[33m,\u001b[39m \u001b[32m'table rows the script could not resolve'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 380 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(roleFails\u001b[33m.\u001b[39mmap((r) \u001b[33m=>\u001b[39m \u001b[32m`${r.fg} on ${r.bg} (${r.use}): ${r.ratio.toFixed(3)} < ${r.need}`\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'role pairs below AA'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 381 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(textFails\u001b[33m.\u001b[39mmap((r) \u001b[33m=>\u001b[39m \u001b[32m`${r.fgHex} on ${r.bgHex} ${r.s.size}px \"${r.s.text}\" ${r.ratio.toFixed(2)} < ${r.need} (${r.s.path})`\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'rendered text below AA'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                            "column": 181,
+                            "line": 378
+                          },
+                          "message": "Error: printed numbers that differ by > 0.02 or fail AA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Ink on Mist #E8E8F0 / Ice #E0E8F8 printed 15.53 exact 1.010 (#E8E8F0 #E8E8F0 / #E0E8F8 #E0E8F8)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Ink on Mist #E8E8F0 / Ice #E0E8F8 printed 15.38 exact 1.010 (#E8E8F0 #E8E8F0 / #E0E8F8 #E0E8F8)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Warning text #804000 on #F8F0C8 / Signal red on #F8E0E8 printed 5.35 exact 6.344 (#804000 #804000 / #F8E0E8 #F8E0E8)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Warning #985000 vs warning tint / Paper / Fog printed 5.72 exact 6.030 (#985000 #985000 / Paper #FFFFFF)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  376 |\n  377 |       // ---- assertions ----\n> 378 |       expect.soft(claimFlags.map((c) => `${c.verdict}: ${c.row} printed ${c.printed} exact ${c.exact.toFixed(3)} (${c.best})`), 'printed numbers that differ by > 0.02 or fail AA').toEqual([]);\n      |                                                                                                                                                                                     ^\n  379 |       expect.soft(unparsed, 'table rows the script could not resolve').toEqual([]);\n  380 |       expect.soft(roleFails.map((r) => `${r.fg} on ${r.bg} (${r.use}): ${r.ratio.toFixed(3)} < ${r.need}`), 'role pairs below AA').toEqual([]);\n  381 |       expect.soft(textFails.map((r) => `${r.fgHex} on ${r.bgHex} ${r.s.size}px \"${r.s.text}\" ${r.ratio.toFixed(2)} < ${r.need} (${r.s.path})`), 'rendered text below AA').toEqual([]);\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts:378:181"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                            "column": 72,
+                            "line": 379
+                          },
+                          "message": "Error: table rows the script could not resolve\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Ink on Fog #F0F0F8 (colours found: #F0F0F8)\",\u001b[39m\n\u001b[31m+   \"Ink on Volt #C8F038 (colours found: #C8F038)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  377 |       // ---- assertions ----\n  378 |       expect.soft(claimFlags.map((c) => `${c.verdict}: ${c.row} printed ${c.printed} exact ${c.exact.toFixed(3)} (${c.best})`), 'printed numbers that differ by > 0.02 or fail AA').toEqual([]);\n> 379 |       expect.soft(unparsed, 'table rows the script could not resolve').toEqual([]);\n      |                                                                        ^\n  380 |       expect.soft(roleFails.map((r) => `${r.fg} on ${r.bg} (${r.use}): ${r.ratio.toFixed(3)} < ${r.need}`), 'role pairs below AA').toEqual([]);\n  381 |       expect.soft(textFails.map((r) => `${r.fgHex} on ${r.bgHex} ${r.s.size}px \"${r.s.text}\" ${r.ratio.toFixed(2)} < ${r.need} (${r.s.path})`), 'rendered text below AA').toEqual([]);\n  382 |       expect.soft(focusFails.map((f) => `${f.el} ring ${f.ring} ${f.width}px on ${f.bgHex}: ${f.ratio.toFixed(2)}`), 'focus rings below 3:1 or missing').toEqual([]);\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts:379:72"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:08.256Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-contrast--ebb3d-phite-recompute-every-ratio-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-contrast--ebb3d-phite-recompute-every-ratio-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                        "column": 181,
+                        "line": 378
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4f57e4ff64c8d1402696-1b95b4e43ad57f08c340",
+              "file": "level-brew-brand/contrast.spec.ts",
+              "line": 280,
+              "column": 5
+            },
+            {
+              "title": "Direction C Sunshine: recompute every ratio",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 20,
+                      "parallelIndex": 5,
+                      "status": "failed",
+                      "duration": 224,
+                      "error": {
+                        "message": "Error: printed numbers that differ by > 0.02 or fail AA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 9\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Deep sea on Mint #D8F0E8 / Splash #D0F0F0 printed 12.93 exact 1.008 (#D8F0E8 #D8F0E8 / #D0F0F0 #D0F0F0)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Deep sea on Mint #D8F0E8 / Splash #D0F0F0 printed 12.82 exact 1.008 (#D8F0E8 #D8F0E8 / #D0F0F0 #D0F0F0)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Peacock #006880 / hover #005068 / pressed #003850 printed 6.38 exact 1.958 (#006880 #006880 / #003850 #003850)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Peacock #006880 / hover #005068 / pressed #003850 printed 8.94 exact 1.958 (#006880 #006880 / #003850 #003850)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Peacock #006880 / hover #005068 / pressed #003850 printed 12.48 exact 1.958 (#006880 #006880 / #003850 #003850)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Warning text #804000 on #FFF0C0 / Berry red on #F8E0E0 printed 5.32 exact 6.310 (#804000 #804000 / #F8E0E0 #F8E0E0)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Warning #985000 vs warning tint / Paper / Seafoam printed 5.72 exact 5.489 (#985000 #985000 / Seafoam #E8F8F0)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: printed numbers that differ by > 0.02 or fail AA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 9\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Deep sea on Mint #D8F0E8 / Splash #D0F0F0 printed 12.93 exact 1.008 (#D8F0E8 #D8F0E8 / #D0F0F0 #D0F0F0)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Deep sea on Mint #D8F0E8 / Splash #D0F0F0 printed 12.82 exact 1.008 (#D8F0E8 #D8F0E8 / #D0F0F0 #D0F0F0)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Peacock #006880 / hover #005068 / pressed #003850 printed 6.38 exact 1.958 (#006880 #006880 / #003850 #003850)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Peacock #006880 / hover #005068 / pressed #003850 printed 8.94 exact 1.958 (#006880 #006880 / #003850 #003850)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Peacock #006880 / hover #005068 / pressed #003850 printed 12.48 exact 1.958 (#006880 #006880 / #003850 #003850)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Warning text #804000 on #FFF0C0 / Berry red on #F8E0E0 printed 5.32 exact 6.310 (#804000 #804000 / #F8E0E0 #F8E0E0)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Warning #985000 vs warning tint / Paper / Seafoam printed 5.72 exact 5.489 (#985000 #985000 / Seafoam #E8F8F0)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts:378:181",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                          "column": 181,
+                          "line": 378
+                        },
+                        "snippet": " \u001b[90m 376 |\u001b[39m\n \u001b[90m 377 |\u001b[39m       \u001b[90m// ---- assertions ----\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 378 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(claimFlags\u001b[33m.\u001b[39mmap((c) \u001b[33m=>\u001b[39m \u001b[32m`${c.verdict}: ${c.row} printed ${c.printed} exact ${c.exact.toFixed(3)} (${c.best})`\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'printed numbers that differ by > 0.02 or fail AA'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 379 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(unparsed\u001b[33m,\u001b[39m \u001b[32m'table rows the script could not resolve'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 380 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(roleFails\u001b[33m.\u001b[39mmap((r) \u001b[33m=>\u001b[39m \u001b[32m`${r.fg} on ${r.bg} (${r.use}): ${r.ratio.toFixed(3)} < ${r.need}`\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'role pairs below AA'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 381 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(textFails\u001b[33m.\u001b[39mmap((r) \u001b[33m=>\u001b[39m \u001b[32m`${r.fgHex} on ${r.bgHex} ${r.s.size}px \"${r.s.text}\" ${r.ratio.toFixed(2)} < ${r.need} (${r.s.path})`\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'rendered text below AA'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                            "column": 181,
+                            "line": 378
+                          },
+                          "message": "Error: printed numbers that differ by > 0.02 or fail AA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 9\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Deep sea on Mint #D8F0E8 / Splash #D0F0F0 printed 12.93 exact 1.008 (#D8F0E8 #D8F0E8 / #D0F0F0 #D0F0F0)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Deep sea on Mint #D8F0E8 / Splash #D0F0F0 printed 12.82 exact 1.008 (#D8F0E8 #D8F0E8 / #D0F0F0 #D0F0F0)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Peacock #006880 / hover #005068 / pressed #003850 printed 6.38 exact 1.958 (#006880 #006880 / #003850 #003850)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Peacock #006880 / hover #005068 / pressed #003850 printed 8.94 exact 1.958 (#006880 #006880 / #003850 #003850)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: White on Peacock #006880 / hover #005068 / pressed #003850 printed 12.48 exact 1.958 (#006880 #006880 / #003850 #003850)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Warning text #804000 on #FFF0C0 / Berry red on #F8E0E0 printed 5.32 exact 6.310 (#804000 #804000 / #F8E0E0 #F8E0E0)\",\u001b[39m\n\u001b[31m+   \"DIFF>0.02: Warning #985000 vs warning tint / Paper / Seafoam printed 5.72 exact 5.489 (#985000 #985000 / Seafoam #E8F8F0)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  376 |\n  377 |       // ---- assertions ----\n> 378 |       expect.soft(claimFlags.map((c) => `${c.verdict}: ${c.row} printed ${c.printed} exact ${c.exact.toFixed(3)} (${c.best})`), 'printed numbers that differ by > 0.02 or fail AA').toEqual([]);\n      |                                                                                                                                                                                     ^\n  379 |       expect.soft(unparsed, 'table rows the script could not resolve').toEqual([]);\n  380 |       expect.soft(roleFails.map((r) => `${r.fg} on ${r.bg} (${r.use}): ${r.ratio.toFixed(3)} < ${r.need}`), 'role pairs below AA').toEqual([]);\n  381 |       expect.soft(textFails.map((r) => `${r.fgHex} on ${r.bgHex} ${r.s.size}px \"${r.s.text}\" ${r.ratio.toFixed(2)} < ${r.need} (${r.s.path})`), 'rendered text below AA').toEqual([]);\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts:378:181"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                            "column": 72,
+                            "line": 379
+                          },
+                          "message": "Error: table rows the script could not resolve\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Deep sea on Seafoam #E8F8F0 (colours found: #E8F8F0)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  377 |       // ---- assertions ----\n  378 |       expect.soft(claimFlags.map((c) => `${c.verdict}: ${c.row} printed ${c.printed} exact ${c.exact.toFixed(3)} (${c.best})`), 'printed numbers that differ by > 0.02 or fail AA').toEqual([]);\n> 379 |       expect.soft(unparsed, 'table rows the script could not resolve').toEqual([]);\n      |                                                                        ^\n  380 |       expect.soft(roleFails.map((r) => `${r.fg} on ${r.bg} (${r.use}): ${r.ratio.toFixed(3)} < ${r.need}`), 'role pairs below AA').toEqual([]);\n  381 |       expect.soft(textFails.map((r) => `${r.fgHex} on ${r.bgHex} ${r.s.size}px \"${r.s.text}\" ${r.ratio.toFixed(2)} < ${r.need} (${r.s.path})`), 'rendered text below AA').toEqual([]);\n  382 |       expect.soft(focusFails.map((f) => `${f.el} ring ${f.ring} ${f.width}px on ${f.bgHex}: ${f.ratio.toFixed(2)}`), 'focus rings below 3:1 or missing').toEqual([]);\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts:379:72"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T22:36:08.666Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-contrast--6bdec-shine-recompute-every-ratio-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-12_173604/artifacts/level-brew-brand-contrast--6bdec-shine-recompute-every-ratio-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/contrast.spec.ts",
+                        "column": 181,
+                        "line": 378
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4f57e4ff64c8d1402696-e01e2671bb0e4b97a56f",
+              "file": "level-brew-brand/contrast.spec.ts",
+              "line": 280,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T22:36:05.071Z",
+    "duration": 4449.485000000001,
+    "expected": 28,
+    "skipped": 0,
+    "unexpected": 17,
+    "flaky": 0
+  }
+}

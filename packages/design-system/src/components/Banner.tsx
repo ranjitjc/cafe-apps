@@ -3,7 +3,7 @@
  * paused. Leading accent edge, icon and text (never color alone). Optional title, extra lines,
  * actions and a "Close" dismiss button (accessible name "Close message").
  */
-import { phoneCopy } from '@kirks/orders';
+import { phoneCopy } from '@levelbrew/orders';
 import { forwardRef, type ReactNode } from 'react';
 import { Icon, type IconName } from '../icons.tsx';
 import { Button } from './Button.tsx';

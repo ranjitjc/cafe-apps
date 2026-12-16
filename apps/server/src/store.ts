@@ -9,7 +9,7 @@
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import type { Menu, Order } from '@kirks/orders';
+import type { Menu, Order } from '@levelbrew/orders';
 
 /** Each entry upgrades the schema by one version (PRAGMA user_version). Never edit a shipped one. */
 const MIGRATIONS: string[] = [

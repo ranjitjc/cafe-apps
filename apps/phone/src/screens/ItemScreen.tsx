@@ -22,7 +22,7 @@ import {
   RadioGroup,
   useFormat,
   type ChoiceOption,
-} from '@kirks/design-system';
+} from '@levelbrew/design-system';
 import {
   findMenuItem,
   minutesLeft,
@@ -32,7 +32,7 @@ import {
   type MenuItem,
   type OptionGroup,
   type OrderItem,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useStore } from '../lib/store.ts';

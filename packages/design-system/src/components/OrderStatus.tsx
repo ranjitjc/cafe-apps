@@ -25,7 +25,7 @@ import {
   type OrderStatus as Status,
   type Cents,
   type Pickup,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { useFormat } from '../provider.tsx';
 import { timing } from '../tokens/tokens.ts';

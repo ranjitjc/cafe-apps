@@ -27,13 +27,14 @@ import {
   ButtonLink,
   Dialog,
   fillTime,
+  fillWithNumerals,
   LoadingBlock,
   OrderCard,
   PhonePage,
   useAnnounce,
   useFormat,
-} from '@kirks/design-system';
-import { minutesLeft, phoneCopy, phoneText, type OrderView } from '@kirks/orders';
+} from '@levelbrew/design-system';
+import { minutesLeft, phoneCopy, phoneText, type OrderView } from '@levelbrew/orders';
 import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { usePhone, useSavedOrders, useServerNow, useSyncState } from '../app/PhoneProvider.tsx';
@@ -254,7 +255,9 @@ export function OrderScreen() {
 
   if (!order) {
     const numberHeading = n ? (
-      <ScreenHeading ref={heading}>{phoneText('detail.order_number', { n })}</ScreenHeading>
+      <ScreenHeading ref={heading}>
+        {fillWithNumerals(phoneCopy['detail.order_number'], { n }, ['n'])}
+      </ScreenHeading>
     ) : null;
     let body;
     if (!s.loaded && s.firstLoadError === 'offline')

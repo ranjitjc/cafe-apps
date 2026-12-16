@@ -1,0 +1,87 @@
+{
+  "file": "favicon.svg",
+  "kind": "favicon",
+  "width": "32",
+  "height": "32",
+  "viewBox": "0 0 180 180",
+  "xmlProblems": [],
+  "hasTitle": false,
+  "hexInMarkup": [
+    "#281810",
+    "#F8F0E0",
+    "#E8A838"
+  ],
+  "hasText": false,
+  "measured": {
+    "corner": [
+      40,
+      24,
+      16,
+      255
+    ],
+    "maxRadiusFrac": 0.49682371246703916,
+    "bbox": [
+      21,
+      50,
+      234,
+      205
+    ],
+    "nonBgShare": 0.2819671630859375,
+    "transparentShare": 0,
+    "opaqueShare": 1,
+    "topColors": [
+      {
+        "hex": "#281810",
+        "share": 0.7173
+      },
+      {
+        "hex": "#F8F0E0",
+        "share": 0.2244
+      },
+      {
+        "hex": "#E8A838",
+        "share": 0.0384
+      },
+      {
+        "hex": "#C4BAAC",
+        "share": 0.0026
+      },
+      {
+        "hex": "#583C1A",
+        "share": 0.0025
+      },
+      {
+        "hex": "#B3A89B",
+        "share": 0.0011
+      },
+      {
+        "hex": "#ACA194",
+        "share": 0.0007
+      },
+      {
+        "hex": "#E9E1D2",
+        "share": 0.0007
+      },
+      {
+        "hex": "#F0E7D8",
+        "share": 0.0006
+      }
+    ]
+  },
+  "contrastVsEspresso": [
+    {
+      "hex": "#281810",
+      "vsEspresso": 1
+    },
+    {
+      "hex": "#F8F0E0",
+      "vsEspresso": 15.0865
+    },
+    {
+      "hex": "#E8A838",
+      "vsEspresso": 8.2137
+    }
+  ],
+  "note_#F8F0E0": "meets 3:1 on Espresso",
+  "note_#E8A838": "meets 3:1 on Espresso"
+}

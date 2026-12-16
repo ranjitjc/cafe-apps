@@ -1,0 +1,3255 @@
+{
+ "tk": {
+  "bg-page": "#F8F0E0",
+  "surface": "#FFF8F0",
+  "surface-sunken": "#F0E8D8",
+  "surface-disabled": "#E0D8C8",
+  "surface-inverse": "#281810",
+  "text": "#281810",
+  "text-muted": "#685848",
+  "text-disabled": "#887058",
+  "text-on-fill": "#FFFFFF",
+  "text-inverse": "#F8F0E0",
+  "text-link": "#086090",
+  "border-subtle": "#E8D8C0",
+  "border-control": "#887058",
+  "focus": "#086090",
+  "focus-inverse": "#88C8E8",
+  "action-primary": "#784018",
+  "action-primary-hover": "#603010",
+  "action-primary-active": "#482008",
+  "action-primary-subtle": "#F0D8B8",
+  "action-destructive": "#B00030",
+  "action-destructive-hover": "#880028",
+  "selected-border": "#784018",
+  "selected-bg": "#F0D8B8",
+  "info-strong": "#305890",
+  "info-subtle": "#E0E8F0",
+  "info-text": "#305890",
+  "success-strong": "#307028",
+  "success-subtle": "#E8F0E0",
+  "success-text": "#307028",
+  "warning-strong": "#985000",
+  "warning-subtle": "#F8E8B8",
+  "warning-text": "#804000",
+  "error-strong": "#B00030",
+  "error-subtle": "#F8E0D8",
+  "error-text": "#B00030",
+  "neutral-strong": "#685848",
+  "neutral-subtle": "#F0E8D8",
+  "neutral-text": "#685848",
+  "attention-border": "#985000",
+  "attention-bg": "#F8E8B8",
+  "status-received": "#305890",
+  "status-being-made": "#883878",
+  "status-ready": "#307028",
+  "status-picked-up": "#685848",
+  "status-cancelled": "#B00030",
+  "item-unavailable-bg": "#F8E0D8",
+  "item-unavailable-text": "#B00030",
+  "accent": "#E8A838"
+ },
+ "claims": [
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Espresso #281810 on Steamed milk #FFF8F0",
+   "printed": 16.23,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#281810 #281810 / #FFF8F0 #FFF8F0",
+   "exact": 16.230773016937135,
+   "diff": 0.0007730169371349405,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Espresso on Oat #F8F0E0",
+   "printed": 15.09,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Espresso #281810 / #F8F0E0 #F8F0E0",
+   "exact": 15.086543842150617,
+   "diff": -0.0034561578493832457,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Espresso on Parchment #F0E8D8",
+   "printed": 14.03,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Espresso #281810 / #F0E8D8 #F0E8D8",
+   "exact": 14.034392899571632,
+   "diff": 0.004392899571632469,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Espresso on Toffee tint #F0D8B8",
+   "printed": 12.39,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Espresso #281810 / #F0D8B8 #F0D8B8",
+   "exact": 12.390139251935832,
+   "diff": 0.00013925193583119722,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Espresso on info tint #E0E8F0 / success tint #E8F0E0",
+   "printed": 13.81,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Espresso #281810 / info tint #E0E8F0",
+   "exact": 13.815471736563456,
+   "diff": 0.005471736563455565,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Espresso on info tint #E0E8F0 / success tint #E8F0E0",
+   "printed": 14.63,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Espresso #281810 / success tint #E8F0E0",
+   "exact": 14.630544614543167,
+   "diff": 0.000544614543166233,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Espresso on warning tint #F8E8B8 / error tint #F8E0D8",
+   "printed": 14.02,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Espresso #281810 / warning tint #F8E8B8",
+   "exact": 14.023649687635041,
+   "diff": 0.0036496876350415874,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Espresso on warning tint #F8E8B8 / error tint #F8E0D8",
+   "printed": 13.55,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Espresso #281810 / error tint #F8E0D8",
+   "exact": 13.550703201714562,
+   "diff": 0.0007032017145611746,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Mocha #685848 on Steamed milk / Oat",
+   "printed": 6.47,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#685848 #685848 / Steamed milk #FFF8F0",
+   "exact": 6.477166635070559,
+   "diff": 0.0071666350705594795,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Mocha #685848 on Steamed milk / Oat",
+   "printed": 6.02,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#685848 #685848 / Oat #F8F0E0",
+   "exact": 6.020542478841669,
+   "diff": 0.0005424788416696913,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Mocha on Parchment / Toffee tint",
+   "printed": 5.6,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Mocha #685848 / Parchment #F0E8D8",
+   "exact": 5.60066371070049,
+   "diff": 0.0006637107004907605,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Mocha on Parchment / Toffee tint",
+   "printed": 4.94,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Mocha #685848 / Toffee tint #F0D8B8",
+   "exact": 4.944496265382509,
+   "diff": 0.004496265382508469,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Mocha on warning tint / Dust #E0D8C8",
+   "printed": 5.59,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Mocha #685848 / warning tint #F8E8B8",
+   "exact": 5.5963764488531,
+   "diff": 0.006376448853099959,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Mocha on warning tint / Dust #E0D8C8",
+   "printed": 4.81,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Mocha #685848 / #E0D8C8 #E0D8C8",
+   "exact": 4.8165896090991325,
+   "diff": 0.006589609099132865,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "White on Roast #784018 / hover #603010 / pressed #482008",
+   "printed": 8.25,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "White #FFFFFF / #784018 #784018",
+   "exact": 8.250948797559984,
+   "diff": 0.0009487975599835607,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "White on Roast #784018 / hover #603010 / pressed #482008",
+   "printed": 10.89,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "White #FFFFFF / #603010 #603010",
+   "exact": 10.894250115140306,
+   "diff": 0.004250115140305155,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "White on Roast #784018 / hover #603010 / pressed #482008",
+   "printed": 14.13,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "White #FFFFFF / #482008 #482008",
+   "exact": 14.135183500154755,
+   "diff": 0.005183500154753773,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "White on Cherry #B00030 / hover #880028",
+   "printed": 7.26,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "White #FFFFFF / #B00030 #B00030",
+   "exact": 7.269702749232546,
+   "diff": 0.009702749232546104,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "White on Cherry #B00030 / hover #880028",
+   "printed": 10.1,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "White #FFFFFF / #880028 #880028",
+   "exact": 10.108360215267902,
+   "diff": 0.00836021526790276,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Roast on Steamed milk / Toffee tint",
+   "printed": 7.83,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Roast #784018 / Steamed milk #FFF8F0",
+   "exact": 7.83337801502904,
+   "diff": 0.0033780150290398936,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Roast on Steamed milk / Toffee tint",
+   "printed": 5.97,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Roast #784018 / Toffee tint #F0D8B8",
+   "exact": 5.979791863146749,
+   "diff": 0.009791863146749513,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Steam blue #086090 on Steamed milk / Oat",
+   "printed": 6.45,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#086090 #086090 / Steamed milk #FFF8F0",
+   "exact": 6.460124829439976,
+   "diff": 0.010124829439975613,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Steam blue #086090 on Steamed milk / Oat",
+   "printed": 6,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#086090 #086090 / Oat #F8F0E0",
+   "exact": 6.004702078170246,
+   "diff": 0.00470207817024626,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Oat #F8F0E0 on Espresso #281810",
+   "printed": 15.09,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#F8F0E0 #F8F0E0 / #281810 #281810",
+   "exact": 15.086543842150617,
+   "diff": -0.0034561578493832457,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Espresso on Crema gold #E8A838",
+   "printed": 8.21,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Espresso #281810 / #E8A838 #E8A838",
+   "exact": 8.21365672357312,
+   "diff": 0.0036567235731190806,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Slate #305890 / Moss #307028 on their tints",
+   "printed": 5.8,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#305890 #305890 / #E0E8F0 #E0E8F0",
+   "exact": 5.803243609891544,
+   "diff": 0.0032436098915438194,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Slate #305890 / Moss #307028 on their tints",
+   "printed": 5.17,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#307028 #307028 / #E8F0E0 #E8F0E0",
+   "exact": 5.173184284409093,
+   "diff": 0.003184284409092797,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Warning text #804000 on #F8E8B8 / Cherry on #F8E0D8",
+   "printed": 6.49,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#804000 #804000 / #F8E8B8 #F8E8B8",
+   "exact": 6.497470384894629,
+   "diff": 0.007470384894628701,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Warning text #804000 on #F8E8B8 / Cherry on #F8E0D8",
+   "printed": 5.76,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Cherry #B00030 / #F8E0D8 #F8E0D8",
+   "exact": 5.762148876136101,
+   "diff": 0.002148876136101485,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Cocoa #887058 vs Steamed milk / Oat / Parchment",
+   "printed": 4.42,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#887058 #887058 / Steamed milk #FFF8F0",
+   "exact": 4.425150171793756,
+   "diff": 0.0051501717937556535,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Cocoa #887058 vs Steamed milk / Oat / Parchment",
+   "printed": 4.11,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#887058 #887058 / Oat #F8F0E0",
+   "exact": 4.113188078300474,
+   "diff": 0.003188078300473407,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Cocoa #887058 vs Steamed milk / Oat / Parchment",
+   "printed": 3.82,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#887058 #887058 / Parchment #F0E8D8",
+   "exact": 3.8263301498797007,
+   "diff": 0.006330149879700819,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Steam blue ring vs Oat / Steamed milk / Parchment",
+   "printed": 6,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Steam blue #086090 / Oat #F8F0E0",
+   "exact": 6.004702078170246,
+   "diff": 0.00470207817024626,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Steam blue ring vs Oat / Steamed milk / Parchment",
+   "printed": 6.45,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Steam blue #086090 / Steamed milk #FFF8F0",
+   "exact": 6.460124829439976,
+   "diff": 0.010124829439975613,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Steam blue ring vs Oat / Steamed milk / Parchment",
+   "printed": 5.58,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Steam blue #086090 / Parchment #F0E8D8",
+   "exact": 5.585928035715193,
+   "diff": 0.0059280357151925145,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Steam blue ring vs Toffee tint / warning tint",
+   "printed": 4.93,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Steam blue #086090 / Toffee tint #F0D8B8",
+   "exact": 4.93148700546328,
+   "diff": 0.0014870054632805108,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Steam blue ring vs Toffee tint / warning tint",
+   "printed": 5.58,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Steam blue #086090 / warning tint #F8E8B8",
+   "exact": 5.581652053905387,
+   "diff": 0.0016520539053868077,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Steam light #88C8E8 ring vs Espresso",
+   "printed": 9.34,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#88C8E8 #88C8E8 / Espresso #281810",
+   "exact": 9.340753385526137,
+   "diff": 0.0007533855261367961,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Roast fill vs Oat / Steamed milk / Toffee tint",
+   "printed": 7.28,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Roast #784018 / Oat #F8F0E0",
+   "exact": 7.281144325815699,
+   "diff": 0.001144325815698899,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Roast fill vs Oat / Steamed milk / Toffee tint",
+   "printed": 7.83,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Roast #784018 / Steamed milk #FFF8F0",
+   "exact": 7.83337801502904,
+   "diff": 0.0033780150290398936,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Roast fill vs Oat / Steamed milk / Toffee tint",
+   "printed": 5.97,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Roast #784018 / Toffee tint #F0D8B8",
+   "exact": 5.979791863146749,
+   "diff": 0.009791863146749513,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Warning #985000 vs warning tint / Steamed milk / Oat",
+   "printed": 4.94,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#985000 #985000 / warning tint #F8E8B8",
+   "exact": 4.9464051501840345,
+   "diff": 0.006405150184034092,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Warning #985000 vs warning tint / Steamed milk / Oat",
+   "printed": 5.72,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#985000 #985000 / Steamed milk #FFF8F0",
+   "exact": 5.724899083384409,
+   "diff": 0.004899083384409586,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Warning #985000 vs warning tint / Steamed milk / Oat",
+   "printed": 5.32,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#985000 #985000 / Oat #F8F0E0",
+   "exact": 5.321307920654122,
+   "diff": 0.0013079206541215527,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Strong tones vs their tints (lowest of info/success/error strong on tint)",
+   "printed": 5.17,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "computed 5.803 / 5.173 / 5.762",
+   "exact": 5.173184284409093,
+   "diff": 0.003184284409092797,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Strong tones vs their tints (highest of info/success/error strong on tint)",
+   "printed": 5.8,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "computed 5.803 / 5.173 / 5.762",
+   "exact": 5.803243609891544,
+   "diff": 0.0032436098915438194,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Received (inbox) vs white",
+   "printed": 7.18,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#305890 / #FFFFFF",
+   "exact": 7.181234269424342,
+   "diff": 0.0012342694243425711,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Received (inbox) vs surface",
+   "printed": 6.81,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#305890 / #FFF8F0",
+   "exact": 6.817800476899979,
+   "diff": 0.007800476899979536,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Received (inbox) vs page",
+   "printed": 6.33,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#305890 / #F8F0E0",
+   "exact": 6.337162481075519,
+   "diff": 0.007162481075519089,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Received (inbox) vs attention-bg",
+   "printed": 5.89,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#305890 / #F8E8B8",
+   "exact": 5.89068958258889,
+   "diff": 0.0006895825888904028,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Being made (coffee) vs white",
+   "printed": 7.28,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#883878 / #FFFFFF",
+   "exact": 7.2822336814965976,
+   "diff": 0.002233681496597306,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Being made (coffee) vs surface",
+   "printed": 6.91,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#883878 / #FFF8F0",
+   "exact": 6.91368842790649,
+   "diff": 0.003688427906490155,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Being made (coffee) vs page",
+   "printed": 6.42,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#883878 / #F8F0E0",
+   "exact": 6.426290569755222,
+   "diff": 0.006290569755222464,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Being made (coffee) vs attention-bg",
+   "printed": 5.97,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#883878 / #F8E8B8",
+   "exact": 5.973538318923087,
+   "diff": 0.0035383189230868695,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Ready (bell-ring) vs white",
+   "printed": 6.04,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#307028 / #FFFFFF",
+   "exact": 6.044932675157303,
+   "diff": 0.004932675157302668,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Ready (bell-ring) vs surface",
+   "printed": 5.73,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#307028 / #FFF8F0",
+   "exact": 5.739005765483742,
+   "diff": 0.009005765483741435,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Ready (bell-ring) vs page",
+   "printed": 5.33,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#307028 / #F8F0E0",
+   "exact": 5.3344201167113745,
+   "diff": 0.004420116711374433,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Ready (bell-ring) vs attention-bg",
+   "printed": 4.95,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#307028 / #F8E8B8",
+   "exact": 4.958593551057452,
+   "diff": 0.00859355105745152,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Picked up (circle-check) vs white",
+   "printed": 6.82,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#685848 / #FFFFFF",
+   "exact": 6.8224423941620485,
+   "diff": 0.002442394162048167,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Picked up (circle-check) vs surface",
+   "printed": 6.47,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#685848 / #FFF8F0",
+   "exact": 6.477166635070559,
+   "diff": 0.0071666350705594795,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Picked up (circle-check) vs page",
+   "printed": 6.02,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#685848 / #F8F0E0",
+   "exact": 6.020542478841669,
+   "diff": 0.0005424788416696913,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Picked up (circle-check) vs attention-bg",
+   "printed": 5.59,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#685848 / #F8E8B8",
+   "exact": 5.5963764488531,
+   "diff": 0.006376448853099959,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Canceled (circle-x) vs white",
+   "printed": 7.26,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#B00030 / #FFFFFF",
+   "exact": 7.269702749232546,
+   "diff": 0.009702749232546104,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Canceled (circle-x) vs surface",
+   "printed": 6.9,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#B00030 / #FFF8F0",
+   "exact": 6.901791671337832,
+   "diff": 0.0017916713378314242,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Canceled (circle-x) vs page",
+   "printed": 6.41,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#B00030 / #F8F0E0",
+   "exact": 6.415232504968958,
+   "diff": 0.005232504968957663,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Canceled (circle-x) vs attention-bg",
+   "printed": 5.96,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#B00030 / #F8E8B8",
+   "exact": 5.963259329354085,
+   "diff": 0.0032593293540852386,
+   "verdict": "ok"
+  }
+ ],
+ "unparsed": [],
+ "role": [
+  {
+   "fg": "text",
+   "fgHex": "#281810",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 4.5,
+   "use": "body on card",
+   "ratio": 16.230773016937135,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#281810",
+   "bg": "bg-page",
+   "bgHex": "#F8F0E0",
+   "need": 4.5,
+   "use": "body on page",
+   "ratio": 15.086543842150617,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#281810",
+   "bg": "surface-sunken",
+   "bgHex": "#F0E8D8",
+   "need": 4.5,
+   "use": "body on sunken",
+   "ratio": 14.034392899571632,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#281810",
+   "bg": "selected-bg",
+   "bgHex": "#F0D8B8",
+   "need": 4.5,
+   "use": "body on selected row",
+   "ratio": 12.390139251935832,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#281810",
+   "bg": "action-primary-subtle",
+   "bgHex": "#F0D8B8",
+   "need": 4.5,
+   "use": "body on secondary hover",
+   "ratio": 12.390139251935832,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#281810",
+   "bg": "info-subtle",
+   "bgHex": "#E0E8F0",
+   "need": 4.5,
+   "use": "body on info banner",
+   "ratio": 13.815471736563456,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#281810",
+   "bg": "success-subtle",
+   "bgHex": "#E8F0E0",
+   "need": 4.5,
+   "use": "body on success banner",
+   "ratio": 14.630544614543167,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#281810",
+   "bg": "warning-subtle",
+   "bgHex": "#F8E8B8",
+   "need": 4.5,
+   "use": "body on warning",
+   "ratio": 14.023649687635041,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#281810",
+   "bg": "error-subtle",
+   "bgHex": "#F8E0D8",
+   "need": 4.5,
+   "use": "body on error banner",
+   "ratio": 13.550703201714562,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#281810",
+   "bg": "attention-bg",
+   "bgHex": "#F8E8B8",
+   "need": 4.5,
+   "use": "body on attention card / check tag",
+   "ratio": 14.023649687635041,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#281810",
+   "bg": "neutral-subtle",
+   "bgHex": "#F0E8D8",
+   "need": 4.5,
+   "use": "body on neutral",
+   "ratio": 14.034392899571632,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#281810",
+   "bg": "accent",
+   "bgHex": "#E8A838",
+   "need": 4.5,
+   "use": "text on accent chip",
+   "ratio": 8.21365672357312,
+   "ok": true
+  },
+  {
+   "fg": "text-muted",
+   "fgHex": "#685848",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 4.5,
+   "use": "muted on card",
+   "ratio": 6.477166635070559,
+   "ok": true
+  },
+  {
+   "fg": "text-muted",
+   "fgHex": "#685848",
+   "bg": "bg-page",
+   "bgHex": "#F8F0E0",
+   "need": 4.5,
+   "use": "muted on page",
+   "ratio": 6.020542478841669,
+   "ok": true
+  },
+  {
+   "fg": "text-muted",
+   "fgHex": "#685848",
+   "bg": "surface-sunken",
+   "bgHex": "#F0E8D8",
+   "need": 4.5,
+   "use": "muted on sunken (thumb icon)",
+   "ratio": 5.60066371070049,
+   "ok": true
+  },
+  {
+   "fg": "text-muted",
+   "fgHex": "#685848",
+   "bg": "selected-bg",
+   "bgHex": "#F0D8B8",
+   "need": 4.5,
+   "use": "muted on selected row",
+   "ratio": 4.944496265382509,
+   "ok": true
+  },
+  {
+   "fg": "text-muted",
+   "fgHex": "#685848",
+   "bg": "attention-bg",
+   "bgHex": "#F8E8B8",
+   "need": 4.5,
+   "use": "muted on attention card",
+   "ratio": 5.5963764488531,
+   "ok": true
+  },
+  {
+   "fg": "text-muted",
+   "fgHex": "#685848",
+   "bg": "surface-disabled",
+   "bgHex": "#E0D8C8",
+   "need": 4.5,
+   "use": "muted on blocked option",
+   "ratio": 4.8165896090991325,
+   "ok": true
+  },
+  {
+   "fg": "text-muted",
+   "fgHex": "#685848",
+   "bg": "neutral-subtle",
+   "bgHex": "#F0E8D8",
+   "need": 4.5,
+   "use": "muted on neutral",
+   "ratio": 5.60066371070049,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "action-primary",
+   "bgHex": "#784018",
+   "need": 4.5,
+   "use": "primary label",
+   "ratio": 8.250948797559984,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "action-primary-hover",
+   "bgHex": "#603010",
+   "need": 4.5,
+   "use": "primary label hover",
+   "ratio": 10.894250115140306,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "action-primary-active",
+   "bgHex": "#482008",
+   "need": 4.5,
+   "use": "primary label pressed",
+   "ratio": 14.135183500154755,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "action-destructive",
+   "bgHex": "#B00030",
+   "need": 4.5,
+   "use": "destructive label",
+   "ratio": 7.269702749232546,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "action-destructive-hover",
+   "bgHex": "#880028",
+   "need": 4.5,
+   "use": "destructive label hover",
+   "ratio": 10.108360215267902,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "status-received",
+   "bgHex": "#305890",
+   "need": 4.5,
+   "use": "status Received label",
+   "ratio": 7.181234269424342,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "status-being-made",
+   "bgHex": "#883878",
+   "need": 4.5,
+   "use": "status Being made label",
+   "ratio": 7.2822336814965976,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "status-ready",
+   "bgHex": "#307028",
+   "need": 4.5,
+   "use": "status Ready label",
+   "ratio": 6.044932675157303,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "status-picked-up",
+   "bgHex": "#685848",
+   "need": 4.5,
+   "use": "status Picked up label",
+   "ratio": 6.8224423941620485,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "status-cancelled",
+   "bgHex": "#B00030",
+   "need": 4.5,
+   "use": "status Canceled label",
+   "ratio": 7.269702749232546,
+   "ok": true
+  },
+  {
+   "fg": "action-primary",
+   "fgHex": "#784018",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 4.5,
+   "use": "secondary button label on card",
+   "ratio": 7.83337801502904,
+   "ok": true
+  },
+  {
+   "fg": "action-primary",
+   "fgHex": "#784018",
+   "bg": "action-primary-subtle",
+   "bgHex": "#F0D8B8",
+   "need": 4.5,
+   "use": "secondary label on hover tint",
+   "ratio": 5.979791863146749,
+   "ok": true
+  },
+  {
+   "fg": "text-link",
+   "fgHex": "#086090",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 4.5,
+   "use": "link on card",
+   "ratio": 6.460124829439976,
+   "ok": true
+  },
+  {
+   "fg": "text-link",
+   "fgHex": "#086090",
+   "bg": "bg-page",
+   "bgHex": "#F8F0E0",
+   "need": 4.5,
+   "use": "link on page",
+   "ratio": 6.004702078170246,
+   "ok": true
+  },
+  {
+   "fg": "text-link",
+   "fgHex": "#086090",
+   "bg": "selected-bg",
+   "bgHex": "#F0D8B8",
+   "need": 4.5,
+   "use": "link on selected row",
+   "ratio": 4.93148700546328,
+   "ok": true
+  },
+  {
+   "fg": "text-link",
+   "fgHex": "#086090",
+   "bg": "info-subtle",
+   "bgHex": "#E0E8F0",
+   "need": 4.5,
+   "use": "link on info banner",
+   "ratio": 5.498793674378047,
+   "ok": true
+  },
+  {
+   "fg": "text-inverse",
+   "fgHex": "#F8F0E0",
+   "bg": "surface-inverse",
+   "bgHex": "#281810",
+   "need": 4.5,
+   "use": "tablet top bar text",
+   "ratio": 15.086543842150617,
+   "ok": true
+  },
+  {
+   "fg": "info-text",
+   "fgHex": "#305890",
+   "bg": "info-subtle",
+   "bgHex": "#E0E8F0",
+   "need": 4.5,
+   "use": "info text",
+   "ratio": 5.803243609891544,
+   "ok": true
+  },
+  {
+   "fg": "success-text",
+   "fgHex": "#307028",
+   "bg": "success-subtle",
+   "bgHex": "#E8F0E0",
+   "need": 4.5,
+   "use": "success text",
+   "ratio": 5.173184284409093,
+   "ok": true
+  },
+  {
+   "fg": "warning-text",
+   "fgHex": "#804000",
+   "bg": "warning-subtle",
+   "bgHex": "#F8E8B8",
+   "need": 4.5,
+   "use": "warning text",
+   "ratio": 6.497470384894629,
+   "ok": true
+  },
+  {
+   "fg": "error-text",
+   "fgHex": "#B00030",
+   "bg": "error-subtle",
+   "bgHex": "#F8E0D8",
+   "need": 4.5,
+   "use": "error text",
+   "ratio": 5.762148876136101,
+   "ok": true
+  },
+  {
+   "fg": "neutral-text",
+   "fgHex": "#685848",
+   "bg": "neutral-subtle",
+   "bgHex": "#F0E8D8",
+   "need": 4.5,
+   "use": "neutral text",
+   "ratio": 5.60066371070049,
+   "ok": true
+  },
+  {
+   "fg": "item-unavailable-text",
+   "fgHex": "#B00030",
+   "bg": "item-unavailable-bg",
+   "bgHex": "#F8E0D8",
+   "need": 4.5,
+   "use": "Unavailable tag",
+   "ratio": 5.762148876136101,
+   "ok": true
+  },
+  {
+   "fg": "item-unavailable-text",
+   "fgHex": "#B00030",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 4.5,
+   "use": "Unavailable text on card",
+   "ratio": 6.901791671337832,
+   "ok": true
+  },
+  {
+   "fg": "error-text",
+   "fgHex": "#B00030",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 4.5,
+   "use": "error text on card",
+   "ratio": 6.901791671337832,
+   "ok": true
+  },
+  {
+   "fg": "success-text",
+   "fgHex": "#307028",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 4.5,
+   "use": "success text on card",
+   "ratio": 5.739005765483742,
+   "ok": true
+  },
+  {
+   "fg": "warning-text",
+   "fgHex": "#804000",
+   "bg": "attention-bg",
+   "bgHex": "#F8E8B8",
+   "need": 4.5,
+   "use": "warning text on attention",
+   "ratio": 6.497470384894629,
+   "ok": true
+  },
+  {
+   "fg": "border-control",
+   "fgHex": "#887058",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 3,
+   "use": "input edge on card",
+   "ratio": 4.425150171793756,
+   "ok": true
+  },
+  {
+   "fg": "border-control",
+   "fgHex": "#887058",
+   "bg": "bg-page",
+   "bgHex": "#F8F0E0",
+   "need": 3,
+   "use": "input edge on page",
+   "ratio": 4.113188078300474,
+   "ok": true
+  },
+  {
+   "fg": "border-control",
+   "fgHex": "#887058",
+   "bg": "surface-sunken",
+   "bgHex": "#F0E8D8",
+   "need": 3,
+   "use": "input edge on sunken",
+   "ratio": 3.8263301498797007,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#086090",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 3,
+   "use": "focus ring on card",
+   "ratio": 6.460124829439976,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#086090",
+   "bg": "bg-page",
+   "bgHex": "#F8F0E0",
+   "need": 3,
+   "use": "focus ring on page",
+   "ratio": 6.004702078170246,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#086090",
+   "bg": "surface-sunken",
+   "bgHex": "#F0E8D8",
+   "need": 3,
+   "use": "focus ring on sunken",
+   "ratio": 5.585928035715193,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#086090",
+   "bg": "selected-bg",
+   "bgHex": "#F0D8B8",
+   "need": 3,
+   "use": "focus ring on selected row",
+   "ratio": 4.93148700546328,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#086090",
+   "bg": "attention-bg",
+   "bgHex": "#F8E8B8",
+   "need": 3,
+   "use": "focus ring on attention card",
+   "ratio": 5.581652053905387,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#086090",
+   "bg": "info-subtle",
+   "bgHex": "#E0E8F0",
+   "need": 3,
+   "use": "focus ring on info banner",
+   "ratio": 5.498793674378047,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#086090",
+   "bg": "success-subtle",
+   "bgHex": "#E8F0E0",
+   "need": 3,
+   "use": "focus ring on success banner",
+   "ratio": 5.823206598602002,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#086090",
+   "bg": "action-primary-subtle",
+   "bgHex": "#F0D8B8",
+   "need": 3,
+   "use": "focus ring on tinted hover",
+   "ratio": 4.93148700546328,
+   "ok": true
+  },
+  {
+   "fg": "focus-inverse",
+   "fgHex": "#88C8E8",
+   "bg": "surface-inverse",
+   "bgHex": "#281810",
+   "need": 3,
+   "use": "focus ring on dark bar",
+   "ratio": 9.340753385526137,
+   "ok": true
+  },
+  {
+   "fg": "action-primary",
+   "fgHex": "#784018",
+   "bg": "bg-page",
+   "bgHex": "#F8F0E0",
+   "need": 3,
+   "use": "primary fill vs page",
+   "ratio": 7.281144325815699,
+   "ok": true
+  },
+  {
+   "fg": "action-primary",
+   "fgHex": "#784018",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 3,
+   "use": "primary fill vs card",
+   "ratio": 7.83337801502904,
+   "ok": true
+  },
+  {
+   "fg": "action-primary",
+   "fgHex": "#784018",
+   "bg": "selected-bg",
+   "bgHex": "#F0D8B8",
+   "need": 3,
+   "use": "primary fill vs selected",
+   "ratio": 5.979791863146749,
+   "ok": true
+  },
+  {
+   "fg": "selected-border",
+   "fgHex": "#784018",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 3,
+   "use": "selected border vs card",
+   "ratio": 7.83337801502904,
+   "ok": true
+  },
+  {
+   "fg": "selected-border",
+   "fgHex": "#784018",
+   "bg": "selected-bg",
+   "bgHex": "#F0D8B8",
+   "need": 3,
+   "use": "selected border vs its fill",
+   "ratio": 5.979791863146749,
+   "ok": true
+  },
+  {
+   "fg": "attention-border",
+   "fgHex": "#985000",
+   "bg": "attention-bg",
+   "bgHex": "#F8E8B8",
+   "need": 3,
+   "use": "attention edge vs tint",
+   "ratio": 4.9464051501840345,
+   "ok": true
+  },
+  {
+   "fg": "attention-border",
+   "fgHex": "#985000",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 3,
+   "use": "attention edge vs card",
+   "ratio": 5.724899083384409,
+   "ok": true
+  },
+  {
+   "fg": "attention-border",
+   "fgHex": "#985000",
+   "bg": "bg-page",
+   "bgHex": "#F8F0E0",
+   "need": 3,
+   "use": "attention edge vs page",
+   "ratio": 5.321307920654122,
+   "ok": true
+  },
+  {
+   "fg": "status-received",
+   "fgHex": "#305890",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 3,
+   "use": "status fill vs card",
+   "ratio": 6.817800476899979,
+   "ok": true
+  },
+  {
+   "fg": "status-being-made",
+   "fgHex": "#883878",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 3,
+   "use": "status fill vs card",
+   "ratio": 6.91368842790649,
+   "ok": true
+  },
+  {
+   "fg": "status-ready",
+   "fgHex": "#307028",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 3,
+   "use": "status fill vs card",
+   "ratio": 5.739005765483742,
+   "ok": true
+  },
+  {
+   "fg": "status-picked-up",
+   "fgHex": "#685848",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 3,
+   "use": "status fill vs card",
+   "ratio": 6.477166635070559,
+   "ok": true
+  },
+  {
+   "fg": "status-cancelled",
+   "fgHex": "#B00030",
+   "bg": "surface",
+   "bgHex": "#FFF8F0",
+   "need": 3,
+   "use": "status fill vs card",
+   "ratio": 6.901791671337832,
+   "ok": true
+  },
+  {
+   "fg": "status-received",
+   "fgHex": "#305890",
+   "bg": "bg-page",
+   "bgHex": "#F8F0E0",
+   "need": 3,
+   "use": "status fill vs page",
+   "ratio": 6.337162481075519,
+   "ok": true
+  },
+  {
+   "fg": "status-being-made",
+   "fgHex": "#883878",
+   "bg": "bg-page",
+   "bgHex": "#F8F0E0",
+   "need": 3,
+   "use": "status fill vs page",
+   "ratio": 6.426290569755222,
+   "ok": true
+  },
+  {
+   "fg": "status-ready",
+   "fgHex": "#307028",
+   "bg": "bg-page",
+   "bgHex": "#F8F0E0",
+   "need": 3,
+   "use": "status fill vs page",
+   "ratio": 5.3344201167113745,
+   "ok": true
+  },
+  {
+   "fg": "status-picked-up",
+   "fgHex": "#685848",
+   "bg": "bg-page",
+   "bgHex": "#F8F0E0",
+   "need": 3,
+   "use": "status fill vs page",
+   "ratio": 6.020542478841669,
+   "ok": true
+  },
+  {
+   "fg": "status-cancelled",
+   "fgHex": "#B00030",
+   "bg": "bg-page",
+   "bgHex": "#F8F0E0",
+   "need": 3,
+   "use": "status fill vs page",
+   "ratio": 6.415232504968958,
+   "ok": true
+  },
+  {
+   "fg": "status-received",
+   "fgHex": "#305890",
+   "bg": "attention-bg",
+   "bgHex": "#F8E8B8",
+   "need": 3,
+   "use": "status fill vs attention card",
+   "ratio": 5.89068958258889,
+   "ok": true
+  },
+  {
+   "fg": "status-being-made",
+   "fgHex": "#883878",
+   "bg": "attention-bg",
+   "bgHex": "#F8E8B8",
+   "need": 3,
+   "use": "status fill vs attention card",
+   "ratio": 5.973538318923087,
+   "ok": true
+  },
+  {
+   "fg": "status-ready",
+   "fgHex": "#307028",
+   "bg": "attention-bg",
+   "bgHex": "#F8E8B8",
+   "need": 3,
+   "use": "status fill vs attention card",
+   "ratio": 4.958593551057452,
+   "ok": true
+  },
+  {
+   "fg": "status-picked-up",
+   "fgHex": "#685848",
+   "bg": "attention-bg",
+   "bgHex": "#F8E8B8",
+   "need": 3,
+   "use": "status fill vs attention card",
+   "ratio": 5.5963764488531,
+   "ok": true
+  },
+  {
+   "fg": "status-cancelled",
+   "fgHex": "#B00030",
+   "bg": "attention-bg",
+   "bgHex": "#F8E8B8",
+   "need": 3,
+   "use": "status fill vs attention card",
+   "ratio": 5.963259329354085,
+   "ok": true
+  },
+  {
+   "fg": "info-strong",
+   "fgHex": "#305890",
+   "bg": "info-subtle",
+   "bgHex": "#E0E8F0",
+   "need": 3,
+   "use": "info icon/edge",
+   "ratio": 5.803243609891544,
+   "ok": true
+  },
+  {
+   "fg": "success-strong",
+   "fgHex": "#307028",
+   "bg": "success-subtle",
+   "bgHex": "#E8F0E0",
+   "need": 3,
+   "use": "success icon/edge",
+   "ratio": 5.173184284409093,
+   "ok": true
+  },
+  {
+   "fg": "error-strong",
+   "fgHex": "#B00030",
+   "bg": "error-subtle",
+   "bgHex": "#F8E0D8",
+   "need": 3,
+   "use": "error icon/edge",
+   "ratio": 5.762148876136101,
+   "ok": true
+  },
+  {
+   "fg": "warning-strong",
+   "fgHex": "#985000",
+   "bg": "warning-subtle",
+   "bgHex": "#F8E8B8",
+   "need": 3,
+   "use": "warning icon/edge",
+   "ratio": 4.9464051501840345,
+   "ok": true
+  },
+  {
+   "fg": "accent",
+   "fgHex": "#E8A838",
+   "bg": "surface-inverse",
+   "bgHex": "#281810",
+   "need": 3,
+   "use": "accent on dark (logo, icon)",
+   "ratio": 8.21365672357312,
+   "ok": true
+  }
+ ],
+ "textRows": [
+  {
+   "text": "Selected option row (shows the selected ",
+   "fg": [
+    104,
+    88,
+    72,
+    1
+   ],
+   "bg": [
+    240,
+    216,
+    184
+   ],
+   "size": 14,
+   "weight": 400,
+   "inDevice": true,
+   "path": "div.main > div.selected > p.t-caption.muted",
+   "ratio": 4.944496265382509,
+   "need": 4.5,
+   "n": 2,
+   "fgHex": "#685848",
+   "bgHex": "#F0D8B8"
+  },
+  {
+   "text": "Success",
+   "fg": [
+    48,
+    112,
+    40,
+    1
+   ],
+   "bg": [
+    232,
+    240,
+    224
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 5.173184284409093,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#307028",
+   "bgHex": "#E8F0E0"
+  },
+  {
+   "text": "Error",
+   "fg": [
+    176,
+    0,
+    48,
+    1
+   ],
+   "bg": [
+    248,
+    224,
+    216
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 5.762148876136101,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#B00030",
+   "bgHex": "#F8E0D8"
+  },
+  {
+   "text": "Unavailable",
+   "fg": [
+    176,
+    0,
+    48,
+    1
+   ],
+   "bg": [
+    248,
+    224,
+    216
+   ],
+   "size": 14,
+   "weight": 600,
+   "inDevice": true,
+   "path": "article.card.item > div.stack > span.tag.tag-unavailable",
+   "ratio": 5.762148876136101,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#B00030",
+   "bgHex": "#F8E0D8"
+  },
+  {
+   "text": "Info",
+   "fg": [
+    48,
+    88,
+    144,
+    1
+   ],
+   "bg": [
+    224,
+    232,
+    240
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 5.803243609891544,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#305890",
+   "bgHex": "#E0E8F0"
+  },
+  {
+   "text": "Marked ready at 7:41 AM",
+   "fg": [
+    104,
+    88,
+    72,
+    1
+   ],
+   "bg": [
+    232,
+    240,
+    224
+   ],
+   "size": 14,
+   "weight": 400,
+   "inDevice": true,
+   "path": "div.banner.banner-success > div.banner-body.stack > p.t-caption.muted",
+   "ratio": 5.838568214301416,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#685848",
+   "bgHex": "#E8F0E0"
+  },
+  {
+   "text": "Caption: placed at 7:31 AM",
+   "fg": [
+    104,
+    88,
+    72,
+    1
+   ],
+   "bg": [
+    248,
+    240,
+    224
+   ],
+   "size": 14,
+   "weight": 400,
+   "inDevice": true,
+   "path": "div.grid-2 > div.device.device-phone.card > p.t-caption.muted",
+   "ratio": 6.020542478841669,
+   "need": 4.5,
+   "n": 2,
+   "fgHex": "#685848",
+   "bgHex": "#F8F0E0"
+  },
+  {
+   "text": "Ready",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    48,
+    112,
+    40
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > span.badge.st-ready",
+   "ratio": 6.044932675157303,
+   "need": 4.5,
+   "n": 3,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#307028"
+  },
+  {
+   "text": "Ready",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    48,
+    112,
+    40
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 6.044932675157303,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#307028"
+  },
+  {
+   "text": "LEVEL Brew brand directions",
+   "fg": [
+    29,
+    78,
+    216,
+    1
+   ],
+   "bg": [
+    244,
+    244,
+    245
+   ],
+   "size": 15,
+   "weight": 400,
+   "inDevice": false,
+   "path": "div.page > p.crumbs > a",
+   "ratio": 6.097007071072913,
+   "need": 4.5,
+   "n": 2,
+   "fgHex": "#1D4ED8",
+   "bgHex": "#F4F4F5"
+  },
+  {
+   "text": "Link",
+   "fg": [
+    8,
+    96,
+    144,
+    1
+   ],
+   "bg": [
+    255,
+    248,
+    240
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 6.460124829439976,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#086090",
+   "bgHex": "#FFF8F0"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    104,
+    88,
+    72,
+    1
+   ],
+   "bg": [
+    255,
+    248,
+    240
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 6.477166635070559,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#685848",
+   "bgHex": "#FFF8F0"
+  },
+  {
+   "text": "Double shot, steamed milk.",
+   "fg": [
+    104,
+    88,
+    72,
+    1
+   ],
+   "bg": [
+    255,
+    248,
+    240
+   ],
+   "size": 14,
+   "weight": 400,
+   "inDevice": true,
+   "path": "article.card.item > div > p.t-caption.muted",
+   "ratio": 6.477166635070559,
+   "need": 4.5,
+   "n": 6,
+   "fgHex": "#685848",
+   "bgHex": "#FFF8F0"
+  },
+  {
+   "text": "Warning",
+   "fg": [
+    128,
+    64,
+    0,
+    1
+   ],
+   "bg": [
+    248,
+    232,
+    184
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 6.497470384894629,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#804000",
+   "bgHex": "#F8E8B8"
+  },
+  {
+   "text": "direction-a-final-values.md",
+   "fg": [
+    29,
+    78,
+    216,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 15,
+   "weight": 400,
+   "inDevice": false,
+   "path": "dl > dd > a",
+   "ratio": 6.701618401398807,
+   "need": 4.5,
+   "n": 2,
+   "fgHex": "#1D4ED8",
+   "bgHex": "#FFFFFF"
+  },
+  {
+   "text": "Picked up",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    104,
+    88,
+    72
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > span.badge.st-picked-up",
+   "ratio": 6.8224423941620485,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#685848"
+  },
+  {
+   "text": "Picked up",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    104,
+    88,
+    72
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 6.8224423941620485,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#685848"
+  },
+  {
+   "text": "Received",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    48,
+    88,
+    144
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > span.badge.st-received",
+   "ratio": 7.181234269424342,
+   "need": 4.5,
+   "n": 3,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#305890"
+  },
+  {
+   "text": "Received",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    48,
+    88,
+    144
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 7.181234269424342,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#305890"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    176,
+    0,
+    48
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 7.269702749232546,
+   "need": 4.5,
+   "n": 2,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#B00030"
+  },
+  {
+   "text": "Canceled",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    176,
+    0,
+    48
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > span.badge.st-cancelled",
+   "ratio": 7.269702749232546,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#B00030"
+  },
+  {
+   "text": "Being made",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    136,
+    56,
+    120
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > span.badge.st-being-made",
+   "ratio": 7.2822336814965976,
+   "need": 4.5,
+   "n": 2,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#883878"
+  },
+  {
+   "text": "Being made",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    136,
+    56,
+    120
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 7.2822336814965976,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#883878"
+  },
+  {
+   "text": "Secondary",
+   "fg": [
+    120,
+    64,
+    24,
+    1
+   ],
+   "bg": [
+    255,
+    248,
+    240
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > button.btn.btn-secondary",
+   "ratio": 7.83337801502904,
+   "need": 4.5,
+   "n": 5,
+   "fgHex": "#784018",
+   "bgHex": "#FFF8F0"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    232,
+    168,
+    56
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 8.21365672357312,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#281810",
+   "bgHex": "#E8A838"
+  },
+  {
+   "text": "LEVEL Brew",
+   "fg": [
+    63,
+    63,
+    70,
+    1
+   ],
+   "bg": [
+    228,
+    228,
+    231
+   ],
+   "size": 13,
+   "weight": 400,
+   "inDevice": false,
+   "path": "figure.icon-fig > div.tab-strip > span",
+   "ratio": 8.230608720994995,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#3F3F46",
+   "bgHex": "#E4E4E7"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    120,
+    64,
+    24
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 8.250948797559984,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#784018"
+  },
+  {
+   "text": "Default",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    120,
+    64,
+    24
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > button.btn.btn-primary",
+   "ratio": 8.250948797559984,
+   "need": 4.5,
+   "n": 8,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#784018"
+  },
+  {
+   "text": "Focus",
+   "fg": [
+    136,
+    200,
+    232,
+    1
+   ],
+   "bg": [
+    40,
+    24,
+    16
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 9.340753385526137,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#88C8E8",
+   "bgHex": "#281810"
+  },
+  {
+   "text": "Ready push, title",
+   "fg": [
+    63,
+    63,
+    70,
+    1
+   ],
+   "bg": [
+    244,
+    244,
+    245
+   ],
+   "size": 13,
+   "weight": 700,
+   "inDevice": false,
+   "path": "div.voice > blockquote > b",
+   "ratio": 9.501422805092842,
+   "need": 4.5,
+   "n": 4,
+   "fgHex": "#3F3F46",
+   "bgHex": "#F4F4F5"
+  },
+  {
+   "text": "Feature",
+   "fg": [
+    63,
+    63,
+    70,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 15,
+   "weight": 700,
+   "inDevice": false,
+   "path": "header.hdr > dl > dt",
+   "ratio": 10.443633928552316,
+   "need": 4.5,
+   "n": 69,
+   "fgHex": "#3F3F46",
+   "bgHex": "#FFFFFF"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    96,
+    48,
+    16
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 10.894250115140306,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#603010"
+  },
+  {
+   "text": "Hover",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    96,
+    48,
+    16
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > button.btn.btn-primary.is-hover",
+   "ratio": 10.894250115140306,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#603010"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    224,
+    216,
+    200
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 12.069625048356404,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#281810",
+   "bgHex": "#E0D8C8"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    240,
+    216,
+    184
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 12.390139251935832,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#281810",
+   "bgHex": "#F0D8B8"
+  },
+  {
+   "text": "Oat milk",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    240,
+    216,
+    184
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.selected > p > b",
+   "ratio": 12.390139251935832,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#281810",
+   "bgHex": "#F0D8B8"
+  },
+  {
+   "text": "Back online.",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    224,
+    232,
+    240
+   ],
+   "size": 18,
+   "weight": 600,
+   "inDevice": true,
+   "path": "div.banner-body > p > b",
+   "ratio": 13.815471736563456,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#281810",
+   "bgHex": "#E0E8F0"
+  },
+  {
+   "text": "Order 43",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    248,
+    232,
+    184
+   ],
+   "size": 28,
+   "weight": 700,
+   "inDevice": true,
+   "path": "article.card.o-card.attention > div.top > span.t-display",
+   "ratio": 14.023649687635041,
+   "need": 3,
+   "n": 2,
+   "fgHex": "#281810",
+   "bgHex": "#F8E8B8"
+  },
+  {
+   "text": "Check this order",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    248,
+    232,
+    184
+   ],
+   "size": 16,
+   "weight": 600,
+   "inDevice": true,
+   "path": "article.card.o-card.attention > p > span.tag.tag-check",
+   "ratio": 14.023649687635041,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#281810",
+   "bgHex": "#F8E8B8"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    240,
+    232,
+    216
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 14.034392899571632,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#281810",
+   "bgHex": "#F0E8D8"
+  },
+  {
+   "text": "2",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    240,
+    232,
+    216
+   ],
+   "size": 18,
+   "weight": 700,
+   "inDevice": true,
+   "path": "section > h4.col-head.t-title > span.n",
+   "ratio": 14.034392899571632,
+   "need": 4.5,
+   "n": 3,
+   "fgHex": "#281810",
+   "bgHex": "#F0E8D8"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    72,
+    32,
+    8
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 14.135183500154755,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#482008"
+  },
+  {
+   "text": "Pressed",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    72,
+    32,
+    8
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > button.btn.btn-primary.is-active",
+   "ratio": 14.135183500154755,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#482008"
+  },
+  {
+   "text": "Pick it up at the counter.",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    232,
+    240,
+    224
+   ],
+   "size": 16,
+   "weight": 400,
+   "inDevice": true,
+   "path": "div.banner.banner-success > div.banner-body.stack > p",
+   "ratio": 14.630544614543167,
+   "need": 4.5,
+   "n": 2,
+   "fgHex": "#281810",
+   "bgHex": "#E8F0E0"
+  },
+  {
+   "text": "Full color",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    248,
+    240,
+    224
+   ],
+   "size": 13,
+   "weight": 700,
+   "inDevice": false,
+   "path": "div.lv-row > div.lv.full > span.lv-name",
+   "ratio": 15.086543842150617,
+   "need": 4.5,
+   "n": 7,
+   "fgHex": "#281810",
+   "bgHex": "#F8F0E0"
+  },
+  {
+   "text": "Reversed",
+   "fg": [
+    248,
+    240,
+    224,
+    1
+   ],
+   "bg": [
+    40,
+    24,
+    16
+   ],
+   "size": 13,
+   "weight": 700,
+   "inDevice": false,
+   "path": "div.lv-row > div.lv.rev > span.lv-name",
+   "ratio": 15.086543842150617,
+   "need": 4.5,
+   "n": 4,
+   "fgHex": "#F8F0E0",
+   "bgHex": "#281810"
+  },
+  {
+   "text": "Order 42",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    248,
+    240,
+    224
+   ],
+   "size": 32,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.grid-2 > div.device.device-phone.card > p.t-display",
+   "ratio": 15.086543842150617,
+   "need": 3,
+   "n": 10,
+   "fgHex": "#281810",
+   "bgHex": "#F8F0E0"
+  },
+  {
+   "text": "Flat white, oat cortado",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    248,
+    240,
+    224
+   ],
+   "size": 20,
+   "weight": 600,
+   "inDevice": true,
+   "path": "div.grid-2 > div.device.device-phone.card > p.t-title",
+   "ratio": 15.086543842150617,
+   "need": 4.5,
+   "n": 3,
+   "fgHex": "#281810",
+   "bgHex": "#F8F0E0"
+  },
+  {
+   "text": "7:42 AM",
+   "fg": [
+    248,
+    240,
+    224,
+    1
+   ],
+   "bg": [
+    40,
+    24,
+    16
+   ],
+   "size": 24,
+   "weight": 600,
+   "inDevice": true,
+   "path": "div.device.device-tablet > header.t-bar > span.t-clock",
+   "ratio": 15.086543842150617,
+   "need": 3,
+   "n": 1,
+   "fgHex": "#F8F0E0",
+   "bgHex": "#281810"
+  },
+  {
+   "text": "/ Direction A: Roast",
+   "fg": [
+    24,
+    24,
+    27,
+    1
+   ],
+   "bg": [
+    244,
+    244,
+    245
+   ],
+   "size": 15,
+   "weight": 400,
+   "inDevice": false,
+   "path": "body.chrome > div.page > p.crumbs",
+   "ratio": 16.118381484528566,
+   "need": 4.5,
+   "n": 38,
+   "fgHex": "#18181B",
+   "bgHex": "#F4F4F5"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    255,
+    248,
+    240
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 16.230773016937135,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#281810",
+   "bgHex": "#FFF8F0"
+  },
+  {
+   "text": "Flat white",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    255,
+    248,
+    240
+   ],
+   "size": 20,
+   "weight": 600,
+   "inDevice": true,
+   "path": "article.card.item > div > h5.t-title",
+   "ratio": 16.230773016937135,
+   "need": 4.5,
+   "n": 22,
+   "fgHex": "#281810",
+   "bgHex": "#FFF8F0"
+  },
+  {
+   "text": "Order 42",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    255,
+    248,
+    240
+   ],
+   "size": 28,
+   "weight": 700,
+   "inDevice": true,
+   "path": "article.card.o-card > div.top > span.t-display",
+   "ratio": 16.230773016937135,
+   "need": 3,
+   "n": 6,
+   "fgHex": "#281810",
+   "bgHex": "#FFF8F0"
+  },
+  {
+   "text": "One color",
+   "fg": [
+    40,
+    24,
+    16,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 13,
+   "weight": 700,
+   "inDevice": false,
+   "path": "div.lv-row > div.lv.one > span.lv-name",
+   "ratio": 17.09598041236237,
+   "need": 4.5,
+   "n": 3,
+   "fgHex": "#281810",
+   "bgHex": "#FFFFFF"
+  },
+  {
+   "text": "Direction A: Roast",
+   "fg": [
+    24,
+    24,
+    27,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 28,
+   "weight": 700,
+   "inDevice": false,
+   "path": "main > header.hdr > h1",
+   "ratio": 17.71676507806213,
+   "need": 3,
+   "n": 9,
+   "fgHex": "#18181B",
+   "bgHex": "#FFFFFF"
+  },
+  {
+   "text": "Warm and craft. Earthy roasted tones, so",
+   "fg": [
+    24,
+    24,
+    27,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 16,
+   "weight": 400,
+   "inDevice": false,
+   "path": "main > header.hdr > p",
+   "ratio": 17.71676507806213,
+   "need": 4.5,
+   "n": 259,
+   "fgHex": "#18181B",
+   "bgHex": "#FFFFFF"
+  }
+ ],
+ "focus": [
+  {
+   "el": "a \"LEVEL Brew brand directi\"",
+   "ring": "#1D4ED8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#F4F4F5",
+   "ratio": 6.097007071072913,
+   "ok": true
+  },
+  {
+   "el": "a \"direction-a-final-values\"",
+   "ring": "#1D4ED8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFFFFF",
+   "ratio": 6.701618401398807,
+   "ok": true
+  },
+  {
+   "el": "a \"icon/\"",
+   "ring": "#1D4ED8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFFFFF",
+   "ratio": 6.701618401398807,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary \"Default\"",
+   "ring": "#086090",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#F8F0E0",
+   "ratio": 6.004702078170246,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary.is-hover \"Hover\"",
+   "ring": "#086090",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#F8F0E0",
+   "ratio": 6.004702078170246,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary.is-active \"Pressed\"",
+   "ring": "#086090",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#F8F0E0",
+   "ratio": 6.004702078170246,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary.is-focus \"Focus\"",
+   "ring": "#086090",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#F8F0E0",
+   "ratio": 6.004702078170246,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-secondary \"Secondary\"",
+   "ring": "#086090",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#F8F0E0",
+   "ratio": 6.004702078170246,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary \"Label: Pay and place ord\"",
+   "ring": "#086090",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#F8F0E0",
+   "ratio": 6.004702078170246,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary \"Start making\"",
+   "ring": "#086090",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#F8F0E0",
+   "ratio": 6.004702078170246,
+   "ok": true
+  },
+  {
+   "el": "div.scroll-x \"Phone mockups, scroll si\"",
+   "ring": "#1D4ED8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFFFFF",
+   "ratio": 6.701618401398807,
+   "ok": true
+  },
+  {
+   "el": "button.icon-btn \"Cart, 2 items\"",
+   "ring": "#086090",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFF8F0",
+   "ratio": 6.460124829439976,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-secondary \"Add\"",
+   "ring": "#086090",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFF8F0",
+   "ratio": 6.460124829439976,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary.btn-block \"Pay and place order\"",
+   "ring": "#086090",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFF8F0",
+   "ratio": 6.460124829439976,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-secondary.btn-block \"Back to menu\"",
+   "ring": "#086090",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#F8F0E0",
+   "ratio": 6.004702078170246,
+   "ok": true
+  },
+  {
+   "el": "div.scroll-x \"Tablet mockup, scrolls s\"",
+   "ring": "#1D4ED8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFFFFF",
+   "ratio": 6.701618401398807,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary.btn-block.act \"Start making\"",
+   "ring": "#086090",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFF8F0",
+   "ratio": 6.460124829439976,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-secondary.btn-block.act \"Got it\"",
+   "ring": "#086090",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#F8E8B8",
+   "ratio": 5.581652053905387,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary.btn-block.act \"Mark ready\"",
+   "ring": "#086090",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFF8F0",
+   "ratio": 6.460124829439976,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-secondary.btn-block.act \"Mark picked up\"",
+   "ring": "#086090",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFF8F0",
+   "ratio": 6.460124829439976,
+   "ok": true
+  },
+  {
+   "el": "a \"Back to the overview and\"",
+   "ring": "#1D4ED8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#F4F4F5",
+   "ratio": 6.097007071072913,
+   "ok": true
+  }
+ ],
+ "logo": [
+  {
+   "i": 0,
+   "bg": "rgb(248, 240, 224)",
+   "ink": "#281810",
+   "accent": "#E8A838",
+   "cls": "lv full"
+  },
+  {
+   "i": 1,
+   "bg": "rgb(255, 255, 255)",
+   "ink": "#281810",
+   "accent": "#281810",
+   "cls": "lv one"
+  },
+  {
+   "i": 2,
+   "bg": "rgb(40, 24, 16)",
+   "ink": "#F8F0E0",
+   "accent": "#E8A838",
+   "cls": "lv rev"
+  },
+  {
+   "i": 3,
+   "bg": "rgb(248, 240, 224)",
+   "ink": "#281810",
+   "accent": "#E8A838",
+   "cls": "lv full"
+  },
+  {
+   "i": 4,
+   "bg": "rgb(255, 255, 255)",
+   "ink": "#281810",
+   "accent": "#281810",
+   "cls": "lv one"
+  },
+  {
+   "i": 5,
+   "bg": "rgb(40, 24, 16)",
+   "ink": "#F8F0E0",
+   "accent": "#E8A838",
+   "cls": "lv rev"
+  },
+  {
+   "i": 6,
+   "bg": "rgb(248, 240, 224)",
+   "ink": "#281810",
+   "accent": "#E8A838",
+   "cls": "lv full"
+  },
+  {
+   "i": 7,
+   "bg": "rgb(255, 255, 255)",
+   "ink": "#281810",
+   "accent": "#281810",
+   "cls": "lv one"
+  },
+  {
+   "i": 8,
+   "bg": "rgb(40, 24, 16)",
+   "ink": "#F8F0E0",
+   "accent": "#E8A838",
+   "cls": "lv rev"
+  }
+ ]
+}

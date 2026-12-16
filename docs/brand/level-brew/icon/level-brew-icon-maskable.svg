@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="t d">
+  <title id="t">LEVEL Brew app icon, maskable</title>
+  <desc id="d">The same cup, steam and gold level line, smaller, on a full-bleed Espresso square, safe for any Android mask.</desc>
+  <!--
+    LEVEL Brew app icon, MASKABLE (manifest purpose "maskable"). 1024 x 1024.
+    Source for: icon-maskable-512.png.
+    Full-bleed Espresso square, no transparency. The whole canvas may be cropped by the OS mask
+    (circle, squircle, rounded square), so all art stays inside the safe circle:
+    radius 40% of the canvas = 409.6 px. Art is scaled 5.6x (master is 6.4x), so the farthest
+    stroke point is about 332 px = 32% of the canvas, which leaves 77 px of spare room.
+    Colors as in level-brew-icon.svg: background #281810, cup and steam #F8F0E0, level line #E8A838.
+    No text, so no font dependency.
+  -->
+  <rect width="1024" height="1024" fill="#281810"/>
+  <g transform="translate(512 512) scale(5.6) translate(-91 -92.5)" fill="none" stroke="#F8F0E0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 80H116V112A26 26 0 0 1 90 138H70A26 26 0 0 1 44 112Z"/>
+    <path d="M116 92H124A14 14 0 0 1 124 120H116"/>
+    <path d="M70 66c-6-6 6-12 0-20M90 66c-6-6 6-12 0-20" stroke-width="7"/>
+    <path d="M54 98H106" stroke="#E8A838"/>
+  </g>
+</svg>

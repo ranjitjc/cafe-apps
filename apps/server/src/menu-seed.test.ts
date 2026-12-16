@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { fromPrice } from '@kirks/orders';
-import { testMenu } from '@kirks/orders/test-fixtures';
+import { fromPrice } from '@levelbrew/orders';
+import { testMenu } from '@levelbrew/orders/test-fixtures';
 import { loadMenuSeed } from './menu-seed.ts';
 
 describe('menu seed (seed/menu.json)', () => {

@@ -7,7 +7,7 @@
  *  - the notifications choice and which "saved on this phone" notes were shown.
  * "Today" is the cafe's business day on the server clock (A3), passed in by the caller.
  */
-import type { Cents, CheckoutRequest, Iso, Pickup } from '@kirks/orders';
+import type { Cents, CheckoutRequest, Iso, Pickup } from '@levelbrew/orders';
 import {
   isObject,
   KEYS,

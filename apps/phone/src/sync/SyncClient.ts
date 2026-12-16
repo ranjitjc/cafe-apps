@@ -29,7 +29,7 @@ import {
   type OrderView,
   type ResultMessage,
   type ServerMessage,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 
 export type ConnStatus = 'connecting' | 'online' | 'offline' | 'reconnecting' | 'unreachable';
 

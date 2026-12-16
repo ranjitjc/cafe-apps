@@ -6,6 +6,7 @@ Source of truth for how these terms behave: [order-contract.md](./order-contract
 
 **Changes:**
 
+- **2026-12-12 (rebrand):** added **LEVEL Brew**, the product and cafe name (was "Kirk's Cafe"). Name only: no other term, definition or locked wording changed. Details in [rename-to-level-brew.md](./rename-to-level-brew.md).
 - **2026-12-10 (barista passcode):** added **passcode** and **signed out** (tablet only; see "Counter tablet access" below). Additive only: no existing term, definition or locked wording changed, and the order contract is not changed.
 - **2026-12-07 (Phase 5 clarification):** **refused before payment** and **checkout attempt** now also cover the server's `invalid` refusal, a cart that no longer matches the menu (contract §5.6, Phase 5 clarification; phone flow 2026-12-07c, P3-11 and P3-11a). Definitions widened only: no term added, renamed or removed, and no locked wording changed.
 
@@ -13,12 +14,13 @@ Items marked **(proposal)** come from the order contract's proposals and stay pr
 
 **Audience labels:** a few things have one label for the customer and one for the barista (for example the reason for a customer's own cancellation). They are still one thing: both labels are listed in the same row, and nothing else may use either label.
 
-**Language and format (contract revision 5, 2026-12-07):** Kirk's Cafe is in New York, so all copy is US English (`en-US`): US spelling ("Canceled", "color"), US words ("cart", "anymore"), money as "$4.60" and clock times as "7:30 AM" or "2:30 PM" (12-hour, a space and capital AM or PM, no leading zero). Data keys and field names don't change with the spelling (for example the status key `cancelled` and the copy keys `basket.*`); they are never shown.
+**Language and format (contract revision 5, 2026-12-07):** LEVEL Brew is in New York, so all copy is US English (`en-US`): US spelling ("Canceled", "color"), US words ("cart", "anymore"), money as "$4.60" and clock times as "7:30 AM" or "2:30 PM" (12-hour, a space and capital AM or PM, no leading zero). Data keys and field names don't change with the spelling (for example the status key `cancelled` and the copy keys `basket.*`); they are never shown.
 
 ## People and places
 
 | Term | Definition | Words to avoid |
 | --- | --- | --- |
+| **LEVEL Brew** | The name of the cafe and of both apps. Always written "LEVEL Brew": LEVEL in capitals, "Brew" in title case, no apostrophe, no "Cafe" after it. In copy, "the cafe" (lowercase) still means the place; "LEVEL Brew" is the name. The tablet's page title adds "counter" ("LEVEL Brew counter"), which is a title, not a second name. | Kirk's, Kirk's Cafe, Level Brew, LEVEL BREW, Level, LEVEL Brew Cafe |
 | **customer** | The person who places and picks up an order on their phone. May be a guest or have an account. | user, client, guest (as the general word), patron, buyer |
 | **guest** | A customer who orders without an account, giving only a first name. Only used where the difference from an account matters. | anonymous user, visitor |
 | **account** | Optional sign-in a customer can use instead of ordering as a guest. | profile (for the sign-in itself), membership |

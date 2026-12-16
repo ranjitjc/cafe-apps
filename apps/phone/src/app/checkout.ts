@@ -25,7 +25,7 @@ import {
   type CheckoutRequest,
   type CheckoutResultMessage,
   type Iso,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import { createStore, type Store } from '../lib/store.ts';
 import { newId } from '../lib/storage.ts';
 import { ConnectionLostError, type Reply, type SyncClient } from '../sync/SyncClient.ts';

@@ -28,7 +28,7 @@ import {
   PASSCODE_MAX_LENGTH,
   PASSCODE_MAX_TRIES,
   PASSCODE_MIN_LENGTH,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import type { Logger } from './logger.ts';
 
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1', '[::1]']);

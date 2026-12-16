@@ -2,7 +2,7 @@
 
 The customer phone app: every screen and state of the phone flow, on the real sync server (build notes `order-ahead.md` §4 and §9). Read with `docs/build/order-ahead.md` (workspace, protocol, server, dev tools).
 
-**Built from:** phone flow `docs/ux/order-ahead-phone/flow.md` rev **2026-12-09a** (the cart before the first snapshot, P3-12 to P3-12b; before that 2026-12-07e); order contract **revision 5**; designs `docs/ui/order-ahead-phone/`; design system **0.6.10** in code (docs at 0.6.11 or later; the code can trail the docs for wording-only changes), first built on 0.6.6 docs, on `@kirks/design-system` and `@kirks/orders` as updated by stage A (`docs/build/order-ahead.md` §11, commit `4747288`). US conventions throughout (`lang="en-US"`, dollars, 12-hour `en-US` time through `formatTime`, "cart", "Canceled"); the cafe time zone comes from the snapshot's `timeZone`.
+**Rebrand (2026-12-14):** design system 0.8.0, name "LEVEL Brew", real app icon, self-hosted fonts: see `docs/build/order-ahead.md` §13 and the Home Screen section below. **Built from:** phone flow `docs/ux/order-ahead-phone/flow.md` rev **2026-12-09a** (the cart before the first snapshot, P3-12 to P3-12b; before that 2026-12-07e); order contract **revision 5**; designs `docs/ui/order-ahead-phone/`; design system **0.6.10** in code (docs at 0.6.11 or later; the code can trail the docs for wording-only changes), first built on 0.6.6 docs, on `@levelbrew/design-system` and `@levelbrew/orders` as updated by stage A (`docs/build/order-ahead.md` §11, commit `4747288`). US conventions throughout (`lang="en-US"`, dollars, 12-hour `en-US` time through `formatTime`, "cart", "Canceled"); the cafe time zone comes from the snapshot's `timeZone`.
 
 ## 1. Run it
 
@@ -12,17 +12,17 @@ Needs Node 22 (`nvm use`).
 pnpm install
 cp .env.example .env                     # placeholders; never commit .env
 pnpm dev                                 # repo root: phone 5173, tablet 5174, server 8787
-pnpm --filter @kirks/phone dev           # the phone alone (needs the server)
-pnpm --filter @kirks/phone test          # Vitest + RTL + axe (184 tests)
-pnpm --filter @kirks/phone typecheck
-pnpm --filter @kirks/phone lint
-pnpm --filter @kirks/phone build         # dist/
-pnpm --filter @kirks/phone icons         # regenerate icons, manifest, head tags
-pnpm --filter @kirks/phone icons:check   # drift check (also a test)
+pnpm --filter @levelbrew/phone dev           # the phone alone (needs the server)
+pnpm --filter @levelbrew/phone test          # Vitest + RTL + axe (184 tests)
+pnpm --filter @levelbrew/phone typecheck
+pnpm --filter @levelbrew/phone lint
+pnpm --filter @levelbrew/phone build         # dist/
+pnpm --filter @levelbrew/phone icons         # regenerate icons, manifest, head tags
+pnpm --filter @levelbrew/phone icons:check   # drift check (also a test)
 ```
 
 - **Developer panel:** open the app with `?dev` (for example `http://localhost:5173/?dev`). It is rendered only with `?dev` **and** a server started with `DEV_TOOLS=1` (the snapshot says `devTools: true`), or in a Vite dev build (`pnpm dev`). In a built app with the server's dev tools off, `?dev` shows nothing. In a dev build with them off, the panel says "Server dev tools are OFF" and the server refuses each action. `.env.example` ships `DEV_TOOLS=0`: set `DEV_TOOLS=1` in `.env` to use the panel.
-- **On a real phone over the LAN:** start the server with `HOST=0.0.0.0` (it prints its LAN addresses), run `pnpm --filter @kirks/phone dev:lan`, and open `http://<computer's IP>:5173` on the phone (same Wi-Fi). `VITE_SYNC_URL` can stay `ws://localhost:8787/ws`: when the page host is not localhost, the app swaps in the page's host (`src/config.ts`). Push needs HTTPS on a phone (§5).
+- **On a real phone over the LAN:** start the server with `HOST=0.0.0.0` (it prints its LAN addresses), run `pnpm --filter @levelbrew/phone dev:lan`, and open `http://<computer's IP>:5173` on the phone (same Wi-Fi). `VITE_SYNC_URL` can stay `ws://localhost:8787/ws`: when the page host is not localhost, the app swaps in the page's host (`src/config.ts`). Push needs HTTPS on a phone (§5).
 - **Environment:** `VITE_SYNC_URL` (default `ws://<page host>:8787/ws`) and `CAFE_TIME_ZONE` (the same variable the server reads; an invalid name falls back to `defaultConfig.timeZone` with a console warning). Both are read from the root `.env`. No secrets live in the app.
 
 ## 2. Code layout
@@ -40,7 +40,7 @@ pnpm --filter @kirks/phone icons:check   # drift check (also a test)
 | `src/ui/screen.tsx` | Page titles and focus on screen change (`useScreen`). `ui/parts.tsx`: Back link, P0 banners, pay-block reasons. |
 | `src/push/push.ts`, `public/sw.js` | Web push (§5). |
 | `scripts/` | Icon, manifest and head-tag generator with a drift check (§6). |
-| `src/test/harness.tsx` | The real app and SyncClient on a scripted fake socket; orders made by the real `@kirks/orders` machine. |
+| `src/test/harness.tsx` | The real app and SyncClient on a scripted fake socket; orders made by the real `@levelbrew/orders` machine. |
 
 ## 3. Sync client (build notes §9.3)
 
@@ -88,16 +88,16 @@ Also tested: announcements (§5.4; every status, flag, outcome and connection ke
 
 ## 5. Push (phone §4.15, build notes §9.8, §10.4)
 
-- Server: `pnpm --filter @kirks/server vapid`, paste the three `VAPID_*` lines into the root `.env`, restart (`push: on`). Without a key the snapshot's `pushPublicKey` is `null` and the phone shows nothing about notifications.
+- Server: `pnpm --filter @levelbrew/server vapid`, paste the three `VAPID_*` lines into the root `.env`, restart (`push: on`). Without a key the snapshot's `pushPublicKey` is `null` and the phone shows nothing about notifications.
 - Phone: `sw.js` is registered at start (push only, no offline caching). "Turn on notifications" asks permission (from the tap), subscribes with the server's key and sends `push_subscribe` with every order saved today; again after each new order and on every reconnect. "Turn off" sends `push_unsubscribe` and drops the browser subscription.
 - `sw.js` shows exactly the payload's `title` ("Order {n}"), `body`, `tag` (`order-{orderId}`) and `renotify: true`, with `icon-192.png` and `badge-96.png`, no `vibrate`. Tap: closes it, focuses a window already on that order page, otherwise opens one; other windows are left alone. The order page closes its order's notification when shown or made visible (PN-8). No announcement or Ready alert on arrival.
 - iPhone Safari outside a Home Screen app shows P6-N8 with no install prompt. iPhone push needs HTTPS plus Home Screen; Android needs HTTPS. Desktop Chrome on `http://localhost:5173` works for testing.
 
 ## 6. Home Screen (design system 0.4.0 patterns.md §19)
 
-- `public/manifest.webmanifest`: `name` and `short_name` "Kirk's Cafe" (`app.name`, `app.short_name`), `theme_color` and `background_color` from `--color-bg-page`, `display: standalone`, icons 192, 512 and maskable 512.
-- Icons, Apple touch icon, favicons (`.ico` and `.svg`) and the notification badge are drawn from the tokens (`--color-action-primary`, `--color-text-on-fill`, `--color-bg-page`, `--icon-stroke-width`) and Lucide `coffee` (from the design system's pinned lucide-react) by `scripts/icons.ts`, with a small built-in rasteriser and PNG/ICO encoder (`scripts/raster.ts`). **No new dependency was added.** The head tags in `index.html` sit between `generated:head` markers.
-- Drift: `icons:check` and a test fail when any generated file differs from what the tokens and copy produce. Licence notices (Lucide ISC, Feather MIT): `public/ICONS-LICENSE.md`.
+- `public/manifest.webmanifest`: `name` and `short_name` "LEVEL Brew" (`app.name`, `app.short_name`), `theme_color` and `background_color` `#F8F0E0` (`--color-bg-page`), `display: standalone`, icons 192, 512 and maskable 512 (design system 0.8.0).
+- Icons (0.8.0, replaces the 0.4.0 Lucide placeholder): the Apple touch icon, the three manifest icons, the notification badge and both favicons are exported by `scripts/icons.ts` from the four SVG sources in `docs/brand/level-brew/icon/` (rendered by Chromium through Playwright, already a dev dependency; **no new dependency**; fixed PNG container and ICO writer in `scripts/raster.ts`). The head tags in `index.html` sit between `generated:head` markers; the two font preload links sit after them.
+- Drift: `icons:check` (part of `pnpm tokens:check`, and a test in `App.test.tsx`) fails when a generated text file differs from a fresh generation, when the hex colors in the SVG sources, the manifest or the meta `theme-color` stop equalling the role tokens (`--color-surface-inverse`, `--color-text-inverse`, `--color-brand-accent`, `--color-bg-page`), when a source SVG changed since export (hashes in `scripts/icons.lock.json`), or when the exported PNG and ICO pixels (size, background, cup, level line, badge transparency and margin) no longer match. Notices (own artwork; Lucide ISC and Feather MIT for the in-app icons; fonts OFL): `public/ICONS-LICENSE.md`.
 
 ## 7. Real-server check (2026-12-07)
 
@@ -172,3 +172,8 @@ Design system **0.6.9** when this section was written; the package is now **0.6.
 - **Focus:** on a first load of `/basket` focus is not moved (as on every phone screen); on arrival from another screen `useScreen` focuses the "Your cart" heading. Nothing in these states moves it.
 - **Browser check (throwaway Playwright script on the real stack; phone clock a day ahead, a day behind and equal; server refusing connections for 12 s):** P3-12b showed straight away, never "empty", no "Last updated", "Choose pickup time" blocked with its description, then the saved Latte appeared once the server answered and the button was usable. P3-12 (a socket that never answers) and P3-12a (navigator offline, socket closed) at 320 and 390 px with 200% text: `scrollWidth` equals `clientWidth`, no horizontal scroll. This covers what `tests/qa/order-ahead-phone/first-load-cart.spec.ts` asserts (not "empty" while unreachable, the Latte shows after).
 - **Open, not fixed here (Design Systems):** at 320 px with 200% text the `Banner` action button "Try again" wraps mid-word ("Try aga / in"). The menu's P1-7 does the same, so it is the `Banner` actions layout, not the cart. Nothing was changed in the component.
+
+## QA fixes 2026-12-14
+
+- Option rows (P2) now wrap: the price drops under the label at 320 px and 200% text instead of overflowing; a blocked option's name is drawn in `--color-text` on `--color-surface-disabled`, the reason muted, only the control and price disabled-colored. The order number heading ("Order 42") puts the number in a base-family tabular `Numeral` span. Details: `docs/reviews/level-brew-brand/08-build-rebrand.md`.
+- Issue 8 (2026-12-14): the `Unavailable` tag in an option row may shrink and break its word as a last resort (`option-tag` utility), so a blocked option group no longer exceeds the screen at 320 px and 200% text. See `docs/reviews/level-brew-brand/08-build-rebrand.md`.

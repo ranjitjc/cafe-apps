@@ -1,6 +1,6 @@
 # Patterns
 
-Version 0.7.0. Recurring combinations of [components](./components.md) for order-ahead. Tokens from [`tokens.css`](./tokens.css); foundations in [`README.md`](./README.md). Patterns say which parts to use and how; they don't lay out screens (UI) or write copy (UX; fixed wording comes from the order contract and the UX copy decks, quoted exactly).
+Version 0.8.0 (LEVEL Brew, brand direction A "Roast"; changes in this file: §1 clock face, §19 real app icon spec, new §21 Fonts, name and contrast numbers). Recurring combinations of [components](./components.md) for order-ahead. Tokens from [`tokens.css`](./tokens.css); foundations in [`README.md`](./README.md). Patterns say which parts to use and how; they don't lay out screens (UI) or write copy (UX; fixed wording comes from the order contract and the UX copy decks, quoted exactly).
 
 1. [Page layouts](#1-page-layouts)
 2. [Forms and validation](#2-forms-and-validation)
@@ -20,8 +20,9 @@ Version 0.7.0. Recurring combinations of [components](./components.md) for order
 16. [Collapsible group](#16-collapsible-group) (new in 0.2.0)
 17. [Start screen (tablet sound unlock)](#17-start-screen-tablet-sound-unlock) (new in 0.2.0)
 18. [Tablet message strip](#18-tablet-message-strip) (new in 0.2.0)
-19. [App icon and notifications (phone; placeholder until the rebrand)](#19-app-icon-and-notifications-phone-placeholder-until-the-rebrand) (new in 0.4.0)
+19. [App icon and notifications (phone)](#19-app-icon-and-notifications-phone) (new in 0.4.0; the real LEVEL Brew icon in 0.8.0)
 20. [Passcode step (tablet)](#20-passcode-step-tablet) (new in 0.7.0)
+21. [Fonts (delivery and fallback)](#21-fonts-delivery-and-fallback-new-in-080) (new in 0.8.0)
 
 ---
 
@@ -29,7 +30,7 @@ Version 0.7.0. Recurring combinations of [components](./components.md) for order
 
 **Phone page:** app header; page-level banners (one ordering banner at a time) directly under it; one content column (max `--layout-content-max-width`, margins `--space-page-margin`); sections separated by `--space-6`; the screen's one primary [button](./components.md#1-button) at the end of the content or in a sticky bottom bar (`--color-surface`, top edge `--border-width` `--color-border-subtle`, padding `--space-4` plus the bottom safe area). Content must not hide behind the sticky bar: add matching bottom padding. Sub-pages (item options P2, swap picker P6-S1) are full pages with a back action, not dialogs.
 
-**Tablet page:** app header with the heading, the current clock time (`--type-title-size`, `--font-numeric`, always visible on T1, tablet flow §2.3 rule 6; 12-hour "12:45 PM", see "Times" below), the changes summary, and links to "Finished today" and "Menu" ([button](./components.md#1-button) secondary, as link); page-level banners under it; the board fills the rest (12 columns, `--layout-grid-gap`, margins `--space-page-margin`). Received, Being made, Ready and the changes summary must be visible together without switching screens. [Order cards](./components.md#7-order-card) never narrower than `--layout-order-card-min-width`. Toasts bottom right. Order detail (T2), Finished today (T4) and the Menu screen (T5) are full screens with one always-visible "Back to orders" or "Close". The board layout itself is UI's decision.
+**Tablet page:** app header with the heading, the current clock time (`--type-title-size`, `--font-weight-semibold`, `--font-numeric`, **in Public Sans (`--font-family-base`), not the display face: Fraunces has no tabular figures, decision F1, 0.8.0**; always visible on T1, tablet flow §2.3 rule 6; 12-hour "12:45 PM", see "Times" below), the changes summary, and links to "Finished today" and "Menu" ([button](./components.md#1-button) secondary, as link); page-level banners under it; the board fills the rest (12 columns, `--layout-grid-gap`, margins `--space-page-margin`). Received, Being made, Ready and the changes summary must be visible together without switching screens. [Order cards](./components.md#7-order-card) never narrower than `--layout-order-card-min-width`. Toasts bottom right. Order detail (T2), Finished today (T4) and the Menu screen (T5) are full screens with one always-visible "Back to orders" or "Close". The board layout itself is UI's decision.
 
 **Tablet page header (0.6.0, as the approved previews draw: `docs/ui/order-ahead-tablet/order-list.html`, `order-detail.html`, `finished-today.html`, `menu.html`).** One shape for every tablet screen after T0:
 
@@ -39,7 +40,7 @@ Version 0.7.0. Recurring combinations of [components](./components.md) for order
 | Header row | One wrapping row, items centered, gap `--space-target-gap`, padding `--space-3` (block) and `--space-page-margin` (inline). |
 | 1. Leading slot (optional) | **One** secondary [button](./components.md#1-button) with the as-link option, **before** the heading: "Close" on T2 (its destination is the tablet flow's), "Back to orders" on T4 and T5. Nothing else goes here. Not on T1. It is the first thing in the reading and focus order, then the heading. |
 | 2. Heading | The screen's one `<h1>` at `--type-heading-size`, `--font-weight-bold` ("Orders", "Order {n}, {first name}", "Finished today", "Menu"); `tabindex="-1"` where focus moves to it on open (T2). Wraps; never truncated. |
-| 3. Clock (T1 only) | Directly **after the heading**, in the same row (`--type-title-size`, `--font-weight-semibold`, `--font-numeric`). See "Times" below. |
+| 3. Clock (T1 only) | Directly **after the heading**, in the same row (`--type-title-size`, `--font-weight-semibold`, `--font-numeric`, **Public Sans via `--font-family-base`**, 0.8.0). See "Times" below. |
 | 4. Flexible space | Takes all remaining width (`flex: 1 1 0`), so everything after it sits at the inline end, and the clock's width change is absorbed by it. |
 | 5. Trailing items (T1 only) | Changes summary (when shown), "Finished today", "Menu" / "Menu ({count} unavailable)", gap `--space-target-gap`. |
 
@@ -269,7 +270,7 @@ Contract §5.1, B6, B8, C5, C6, S1.
 
 ### 12.1 Order sounds (tablet; placeholder until the rebrand, 0.6.0)
 
-> **Placeholder.** Neutral tones generated in code with the Web Audio API: no audio files, no new dependency. Replace them at the rebrand (or when UX asks for different sounds); keep the rules under the table.
+> **Placeholder.** Neutral tones generated in code with the Web Audio API: no audio files, no new dependency. The 0.8.0 brand work did not draw new sounds, so they stay as they are until someone designs brand sounds (or UX asks for different ones); keep the rules under the table.
 
 The tablet flow (§2.5 rules 3 and 4) asks for **two distinct sounds**: one for **arrival and start-by** (the "new" cues "Just in" and "Time to start"), played once; one for **changes to check** ("Check this order"), played when the change arrives and again **every 60 seconds** while any change waits for "Got it". Arrival and start-by share one sound on purpose (the flow's rule); their cue text tells them apart.
 
@@ -419,53 +420,58 @@ The tablet flow's "message strip" (T1f) is **not a separate component**: each me
 
 ---
 
-## 19. App icon and notifications (phone; placeholder until the rebrand)
+## 19. App icon and notifications (phone)
 
-> **Placeholder (brief decision 10, no brand).** Everything in this section is a neutral stand-in, to be replaced at the rebrand. Keep the file names, sizes and safe-zone rules; replace the artwork and re-check the contrast rows below. Nothing here changes what the app's screens look like.
+> **Real LEVEL Brew icon since 0.8.0 (brand direction A "Roast").** This replaces the 0.4.0 placeholder (a Lucide `coffee` on a blue square). The artwork is a UI-drawn cup with two wisps of steam and a gold level line on Espresso brown. The sources are the four SVG files in **`docs/brand/level-brew/icon/`** (`level-brew-icon.svg` master, `level-brew-icon-maskable.svg`, `level-brew-icon-monochrome.svg`, `favicon.svg`, plus `index.html` showing them), already with resolved hex colors. The icon contains **no text** (no font dependency) and is **not a Lucide icon**, so the Lucide license note below no longer applies to it. Nothing here changes what the app's screens look like.
 
-**Uses:** [icon set](./README.md#icons) (Lucide `coffee`), color role tokens `--color-action-primary`, `--color-text-on-fill`, `--color-bg-page`. No component.
+**Uses:** the color roles `--color-surface-inverse` (background), `--color-text-inverse` (cup and steam), `--color-brand-accent` (the gold level line) and `--color-bg-page` (manifest colors). No component. QA's check: cup and steam on the background 15.09:1, level line 8.21:1 (both pass the 3:1 for graphics, 1.4.11); the master's farthest stroke is 37% of the canvas from the center, inside the 40% maskable safe circle.
 
 For: the customer phone app as a website added to the Home Screen (needed for web push on iPhone; phone flow PN-10), and the push notifications in phone flow 4.15 (PN-1 to PN-10). The counter tablet needs none of this; if Build gives it a tab icon, it reuses the favicon files below unchanged.
 
-**Colors come from tokens, never typed by hand.** The manifest, PNG and SVG files can't read CSS custom properties, so Build resolves each token to its current value when the files are generated (the token pipeline in `packages/design-system/`) and the drift check covers them. A rebrand that changes `--palette-*` then regenerates the files.
+**Colors come from tokens, but the files hold resolved values: this is a drift risk.** The manifest, PNG and SVG files can't read CSS custom properties, so the hex values are written in (`#281810` = `--color-surface-inverse`, `#F8F0E0` = `--color-text-inverse` and `--color-bg-page`, `#E8A838` = `--color-brand-accent`). **Drift check, as built (2026-12-14).** The files hold literal hex, so Build added **`icons:check`** (also run by root `pnpm tokens:check` and tested in `apps/phone/src/App.test.tsx`). It fails if: (1) a generated text file (manifest, head block, both favicon copies, the licence note, the tablet head) differs from a fresh generation; (2) the hex colors in the four SVG sources are not exactly the resolved roles above (monochrome: `#000000`), or the background rect, cup stroke or level-line stroke uses the wrong one; (3) a source SVG changed since export (hashes in `apps/phone/scripts/icons.lock.json`); (4) the committed PNG and ICO **pixels** no longer match (size, opaque corners equal the background role, cup and gold present, badge transparent and one color and not a filled square, 7 px margin, ICO images 32 then 16). Manifest `theme_color`, `background_color` and the meta `theme-color` come from `--color-bg-page`. It decodes the committed PNGs rather than re-rendering them, so it does not depend on one machine's Chromium. If a palette value used here changes, run `icons` (below) and commit the regenerated files; the check will fail until you do.
 
 ### 19.1 Web app manifest
 
 | Member | Value | Why |
 | --- | --- | --- |
-| `name` | "Kirk's Cafe" (**copy: UX to confirm**) | The cafe name from the brief; shown on Android's install prompt and splash |
-| `short_name` | "Kirk's Cafe" (**copy: UX to confirm**) | 11 characters, so it fits under a Home Screen icon without being cut off (about 12 on most phones). Same words as `name` so the customer sees one name everywhere |
-| `theme_color` | `--color-bg-page` | The phone app's own background (README "Layout": no app header on P1 and P6), so the status bar runs into the page instead of drawing a colored band the screens don't have. The phone draws dark status-bar icons on it |
-| `background_color` | `--color-bg-page` | The splash and first paint match the page that loads next, so there's no flash of a different color |
+| `name` | "LEVEL Brew" (UX copy key `app.name`, rename revision 2026-12-12a) | The product name; shown on Android's install prompt and splash. No apostrophe, no "Cafe" |
+| `short_name` | "LEVEL Brew" (`app.short_name`) | 10 characters (limit about 12), so it fits under a Home Screen icon without being cut off. Same words as `name` so the customer sees one name everywhere. This is the only place the name shows as text in the phone app besides the page title: the wordmark is not drawn in the app |
+| `theme_color` | `--color-bg-page`, resolved **`#F8F0E0`** (was `#f4f4f5`) | The phone app's own background (README "Layout": no app header on P1 and P6), so the status bar runs into the page instead of drawing a colored band the screens don't have. The phone draws dark status-bar icons on it |
+| `background_color` | `--color-bg-page`, resolved **`#F8F0E0`** (was `#ffffff`) | The splash and first paint match the page that loads next, so there's no flash of a different color |
 | `display` | `standalone` | Required for web push on an iPhone Home Screen app; gives a full-screen app with the phone's status bar. Not `fullscreen` (hides the clock and battery the customer may need on the move); not `minimal-ui` (not supported on iPhone) |
 | `orientation` | **not set** | WCAG 1.3.4 Orientation: the app must work in portrait and landscape. The layout is designed for portrait but doesn't lock it |
 | `start_url`, `scope`, `id` | The phone app's root (Build confirms the route) | Opens on the menu, as a fresh visit does |
 | `lang`, `dir` | `en-US`, `ltr` | Contract A10 (US English, revision 5); phone flow §10 (2026-12-07b) |
 | `icons` | The four entries in 19.2 | |
 
-Also in the phone app's `<head>`: `<meta name="theme-color">` with the same `--color-bg-page` value; `<link rel="apple-touch-icon">` to the 180 px file; `<meta name="apple-mobile-web-app-title">` with the `short_name`; and `<meta name="apple-mobile-web-app-status-bar-style" content="default">` (dark status-bar text on a light bar, matching `theme_color`). Don't add an add-to-home-screen prompt (CoS Q10).
+Also in the phone app's `<head>`: `<meta name="theme-color" content="#F8F0E0">` (the same `--color-bg-page` value, in `apps/phone/index.html`; was `#f4f4f5`); `<link rel="apple-touch-icon">` to the 180 px file; `<meta name="apple-mobile-web-app-title">` with the `short_name`; and `<meta name="apple-mobile-web-app-status-bar-style" content="default">` (dark status-bar text on a light bar, matching `theme_color`). Don't add an add-to-home-screen prompt (CoS Q10).
 
 ### 19.2 App icon (Home Screen, manifest, splash)
 
-**Artwork (one design for every app icon file):**
+**Artwork (three drawings, one idea: a cup, steam, and a gold level line):**
 
-- **Fill:** the whole square canvas, edge to edge, in `--color-action-primary`. Opaque: no transparency, no rounded corners and no drop shadow drawn into the file. The phone applies its own mask (rounded square on iPhone, circle or squircle on Android); an iPhone turns transparent pixels black.
-- **Glyph:** Lucide `coffee` in `--color-text-on-fill`, drawn exactly as in the README "Icons" rule: 24-unit `viewBox`, stroke only, `stroke-width` = `--icon-stroke-width` in viewBox units (so the stroke scales with the glyph), round caps and joins, no fill.
-- **Layout:** the glyph's 24-unit box is **60% of the canvas width**, centered horizontally and vertically on the canvas. No optical nudge: Lucide's glyph is centered in its box to within half a unit.
-- **No text, no monogram.** Letters need a font baked into the artwork, read badly at notification size, and would be the first thing a rebrand changes.
+- **Master** (`level-brew-icon.svg`, 1024 x 1024, purpose `any`): full-bleed Espresso square (`#281810`), opaque, no transparency, no rounded corners, no drop shadow drawn in (the phone applies its own mask: rounded square on iPhone, circle or squircle on Android; an iPhone turns transparent pixels black). Cream cup, handle and two steam wisps (`#F8F0E0`), gold level line (`#E8A838`). The farthest stroke is 37% of the canvas from the center, inside the 40% safe circle. Source for the 180, 192 and 512 PNGs.
+- **Maskable** (`level-brew-icon-maskable.svg`, 1024 x 1024, purpose `maskable`): the same drawing, smaller, so its farthest stroke is about 32% of the canvas from the center (QA measured 32.4%), well inside the 80%-wide safe circle; full-bleed Espresso, no transparent pixels. Source for `icon-maskable-512.png`. Declared as its own manifest entry, never `"any maskable"` in one.
+- **Monochrome** (`level-brew-icon-monochrome.svg`, **96 x 96**, not 1024): one color (`#000000`), transparent background, the cup and steam only, 7 px or more clear of the edge. Android uses only its alpha and tints it, so the color doesn't show. Source for `badge-96.png`. No fill square, or the badge becomes a solid blob.
+- **Favicon** (`favicon.svg`, `viewBox` 0 0 180 180): its **own drawing**, not the app icon scaled down: no steam, heavier strokes (15 units), the cup enlarged so it stays distinct at 16 px; Espresso background, cream cup, gold line. Serve it directly as the SVG favicon.
+- **No text, no monogram.** The icon has no font dependency. The Home Screen label is the OS drawing the manifest `short_name`, not artwork.
+- **Not Lucide.** The 0.4.0 `coffee` placeholder is gone from every icon file (Lucide `coffee` still appears as the Being made status icon in the apps).
 
-**Safe zone.** The maskable rule is that everything important sits inside a centered circle 80% of the canvas wide (radius 40% of the canvas). With the box at 60%, the farthest ink of `coffee` (stroke and round cap included: the top of the left steam line, about 12.7 of the 24 units from the center; the cup's bottom-left corner is next at about 12.1) is about 32% of the canvas from the center, so the glyph is safe under every mask, including the Android circle. The same artwork therefore serves `any`, `maskable` and the Apple touch icon; only the declared purpose differs. Don't make the glyph bigger than 60%: at about 75% the top of the steam line reaches the circle (39.6%), leaving no margin.
+**Files to export, as built (2026-12-14).** Tool: **Chromium through Playwright** (`@playwright/test`, already a dev dependency; no dependency added; not `resvg` or `sharp`). `apps/phone/scripts/icons.ts` renders each SVG source in a headless page at the target size and re-encodes the pixels into a fixed PNG container (8-bit RGB; RGBA for the badge; sRGB chunk) with the repo's own encoder; `favicon.ico` holds PNG images 32 then 16. Run **`pnpm --filter @levelbrew/phone icons`** (needs Chromium once: `pnpm test:e2e:install`); it is a developer step, **not** part of `pnpm build`; `icons:check` needs no browser. The tablet also gets `apps/tablet/public/favicon.svg` and `favicon.ico` (same bytes as the phone's). `ICONS-LICENSE.md` is rewritten (own artwork; Lucide notices stay for the in-app icons). File names are exactly those in the table; push `icon` and `badge` stay `/icon-192.png` and `/badge-96.png`. The master must be well-formed XML (no `--` inside an XML comment):
 
-**Files:**
+| File (suggested name, `apps/phone/public/`) | Size (px) | Format | Source SVG | Manifest `purpose` | Used for |
+| --- | --- | --- | --- | --- | --- |
+| `apple-touch-icon.png` | 180 x 180 | PNG, opaque, sRGB | master | (not in the manifest; `<link rel="apple-touch-icon">`) | iPhone Home Screen. iPhone doesn't accept SVG here |
+| `icon-192.png` | 192 x 192 | PNG, opaque, sRGB | master | `any` | Android Home Screen and app list; notification large icon (19.3) |
+| `icon-512.png` | 512 x 512 | PNG, opaque, sRGB | master | `any` | Android splash screen, install prompt |
+| `icon-maskable-512.png` | 512 x 512 | PNG, opaque, sRGB | maskable | `maskable` | Android adaptive icon shapes |
+| `badge-96.png` | 96 x 96 | PNG, **transparent**, one color | monochrome | (notification `badge`, not in the manifest) | Android status bar badge (19.3) |
+| `favicon.svg` | scalable | SVG | favicon | (`<link rel="icon" type="image/svg+xml">`) | Browser tab and bookmarks (19.4) |
+| `favicon.ico` | 32 x 32 **and** 16 x 16 images in one file | ICO | favicon | (`<link rel="icon" sizes="32x32">`) | Browsers that ask for `/favicon.ico` on their own |
 
-| File (suggested name, `apps/phone/public/`) | Size (px) | Format | Manifest `purpose` | Used for |
-| --- | --- | --- | --- | --- |
-| `icon-192.png` | 192 x 192 | PNG, opaque, sRGB | `any` | Android Home Screen and app list; notification large icon (19.3) |
-| `icon-512.png` | 512 x 512 | PNG, opaque, sRGB | `any` | Android splash screen, install prompt |
-| `icon-maskable-512.png` | 512 x 512 | PNG, opaque, sRGB | `maskable` | Android adaptive icon shapes. Same artwork as `icon-512.png`; a separate file so the rebrand can give it its own safe-zone layout. List `any` and `maskable` as separate manifest entries, never `"any maskable"` in one |
-| `apple-touch-icon.png` | 180 x 180 | PNG, opaque, sRGB | (not in the manifest; `<link rel="apple-touch-icon">`) | iPhone Home Screen. iPhone doesn't accept SVG here |
+**Contrast (QA, a-final-values.md):** cup and steam `#F8F0E0` on Espresso `#281810` **15.09:1** (same pair as `--color-text-inverse` on `--color-surface-inverse`, T43: 15.08, rounded down), gold level line on Espresso **8.21:1** (U27); the graphic needs 3:1 (1.4.11). The Espresso icon square against the splash `background_color` `#F8F0E0` is the same pair as text on page, **15.08:1**, so the icon's edge is clear on the splash. The wallpaper behind a Home Screen icon is the customer's and can't be checked; the cream-on-Espresso drawing doesn't rely on it. Gold on cream (1.83) is never used: the accent only sits on Espresso.
 
-**Contrast (README "Color", pairs already in the table):** glyph `--color-text-on-fill` on fill `--color-action-primary` **6.70:1** (the glyph is a graphic, needs 3:1; also passes 4.5:1). Icon fill against the splash `background_color` `--color-bg-page` **6.09:1** (as "Primary button fill" on the page), so the icon's edge is clear on the Android splash. The wallpaper behind a Home Screen icon is the customer's and can't be checked; the white-on-blue glyph doesn't rely on it. No new pair, no new color.
+**Real device checks still to do (QA could not):** maskable circle, squircle and rounded-square crops on Android (Chrome DevTools "Manifest" maskable preview or a device), the iPhone Home Screen rendering, the Android badge tint, and the favicon in a light and a dark browser tab at 16 px.
 
 ### 19.3 Notifications
 
@@ -473,8 +479,8 @@ What the notification says, its tag and what a tap does are UX's (phone flow 4.1
 
 | Option (Notifications API) | Value | Why |
 | --- | --- | --- |
-| `icon` (large icon) | `icon-192.png` (19.2) | The app's own icon, so the notification is recognizably Kirk's. No separate artwork to keep in step |
-| `badge` (Android status bar, monochrome) | `badge-96.png`: 96 x 96 PNG, **transparent** background, Lucide `coffee` in a single opaque color (`--color-text-on-fill`), the glyph's 24-unit box filling the whole canvas, stroke `--icon-stroke-width` in viewBox units, round caps and joins. Android uses only the shape (alpha) and tints it itself, so the color doesn't show; no fill square, or the badge becomes a solid blob | Same glyph as the app icon, so the status bar and the Home Screen agree. Lucide's own one-unit margin keeps the stroke off the edge |
+| `icon` (large icon) | `icon-192.png` (19.2) | The app's own icon, so the notification is recognizably LEVEL Brew's. No separate artwork to keep in step |
+| `badge` (Android status bar, monochrome) | `badge-96.png`: 96 x 96 PNG, **transparent** background, exported from `level-brew-icon-monochrome.svg` (one opaque color, the cup and steam, 7 px or more clear of the edge). Android uses only the shape (alpha) and tints it itself, so the color doesn't show; no fill square, or the badge becomes a solid blob | Same cup as the app icon, so the status bar and the Home Screen agree |
 | `vibrate` | **Not set** (no custom pattern) | The phone's own alert, as the customer has set it (sound, vibration or neither; Do Not Disturb respected), is what alerts again on replacement (4.15 "Grouping"). A custom pattern would add haptics beyond the customer's settings, which goes against the reduced-motion expectation; a service worker can't read `prefers-reduced-motion`, and many platforms ignore `vibrate` anyway (iPhone always; Android Chrome uses its notification channel). |
 | `renotify` | `true` (with the `order-{orderId}` tag from 4.15) | Makes the replacing notification alert again, as 4.15 requires. `renotify` only works with a `tag` |
 | `silent` | Not set (false) | It must alert |
@@ -488,18 +494,18 @@ The in-page Ready alert's single vibration (components.md §8, "Ready alert (pho
 
 | File (suggested name, `apps/phone/public/`) | Spec |
 | --- | --- |
-| `favicon.svg` | Same fill and glyph as 19.2, but the glyph's 24-unit box is **75% of the canvas** (centered), so the strokes stay visible at 16 to 32 px. Square, no rounded corners. Colors written in as the resolved token values; keep the Lucide license comment (below) in the file. `<link rel="icon" href="…/favicon.svg" type="image/svg+xml">` |
-| `favicon.ico` | 32 x 32 rendering of `favicon.svg` (one 32 px image is enough). Served at the root for browsers that ask for `/favicon.ico` on their own; `<link rel="icon" href="…/favicon.ico" sizes="32x32">` listed before the SVG link |
+| `favicon.svg` | The favicon drawing from `docs/brand/level-brew/icon/favicon.svg`, copied as is (resolved hex colors, full-bleed square, no steam, heavier strokes). `<link rel="icon" href="…/favicon.svg" type="image/svg+xml">` |
+| `favicon.ico` | **Two images in one file, 32 x 32 and 16 x 16**, rendered from `favicon.svg`. Served at the root for browsers that ask for `/favicon.ico` on their own; `<link rel="icon" href="…/favicon.ico" sizes="32x32">` listed before the SVG link |
 
-Contrast as 19.2 (6.70:1 glyph on fill). Against the browser's tab bar the blue square needs nothing: the tab title names the page.
+Contrast as 19.2 (cup 15.09:1, level line 8.21:1 on Espresso). QA rendered it at 16 and 32 px and the cup outline, gold line and handle stay distinct. Against the browser's tab bar the Espresso square needs nothing: the tab title names the page.
 
 ### 19.5 License
 
-Lucide `coffee` came from Feather (it has been in Lucide since 0.0.0, first drawn by Feather's author), so it needs **both** notices from the README "Icons" rule: Lucide ISC and Feather MIT. Keep both with the source the icon files are generated from in `packages/design-system/` (where the other Lucide notices already are), and put a one-line comment naming Lucide (ISC) and Feather (MIT) in `favicon.svg`, the only icon file a person can open as text. Nothing in the app's UI.
+The icon drawings are LEVEL Brew's own artwork, not Lucide, so the Lucide and Feather notices are **not** needed for them. (They are still needed wherever Lucide SVG is copied for the in-app icons, README "Icons".) The `OFL` notices for the fonts are separate (§21). Whether the "LEVEL Brew" name and logo are licensed with the code is a legal question for the owner (UX rename change list, open question 2), not a design-system rule.
 
-### 19.6 At the rebrand
+### 19.6 At the next rebrand
 
-Replace the artwork, keep the file names, sizes, purposes and the 80% safe circle, re-check the glyph-on-fill and fill-on-`background_color` contrast rows, and ask UX whether `name` and `short_name` change. If the new brand mark isn't a single color shape, the Android badge still has to be one: design a monochrome version for it.
+Replace the SVG sources in `docs/brand/level-brew/icon/`, keep the file names, sizes, purposes and the 80% safe circle, re-check the cup-on-background and icon-on-`background_color` contrast rows, run the drift check (19, intro), and ask UX whether `name` and `short_name` change. If the new brand mark isn't a single color shape, the Android badge still has to be one: design a monochrome version for it.
 
 ---
 
@@ -563,3 +569,52 @@ Spacing: `--space-5` between the groups (heading and body, field group, button),
 | Keep the field and "Show orders" in place while locked, with the reason. | Remove them, or grey them with no reason. |
 | Put the countdown beside, not inside, anything announced. | Put the countdown in a live region or in the field's description. |
 | Reuse "Show orders" as the one primary. | Add "Sign in", "Unlock" or a second primary. |
+
+---
+
+## 21. Fonts (delivery and fallback; new in 0.8.0)
+
+**Uses:** tokens `--font-family-base` (Public Sans), `--font-family-display` (Fraunces), `--font-numeric`, `--font-weight-*`. No component. Source: Build's fonts report `docs/reviews/level-brew-brand/06-build-fonts.md` (measured from the real binaries) and `docs/brand/level-brew/direction-a-final-values.md` section 5.
+
+**Which text uses which face** (README "Typography"): Public Sans for everything except Heading and Title words (Fraunces, 20 px and up). **Order number and tablet clock: Public Sans, tabular** (Fraunces has no `tnum`; checked in the compiled Google Fonts file and the upstream 1.000 release). Fraunces settings: `font-optical-sizing: auto; font-variation-settings: "SOFT" 100;` and `WONK` not set. The display face is never used for buttons, prices, times, badges or below 20 px.
+
+### 21.1 Delivery
+
+| Rule | Value |
+| --- | --- |
+| Hosting | **Self-hosted `woff2` shipped with the app; no third-party request at runtime** (no Google Fonts stylesheet, no CDN, no `@import` of a remote URL). Works offline and keeps customers' requests on our own origin |
+| Files | One variable file per family, **latin subset**. **Public Sans:** `wght` 400 to 700 (measured 22.8 KB). **Fraunces:** `wght` 600 to 700, `SOFT` pinned at 100, `opsz` kept (auto optical sizing), `WONK` left at the font's default (measured 50.4 KB). About **73 KB together**, under the 100 KB target. The latin subset covers the cafe's US English copy; characters outside it fall back to the next name in the stack |
+| Where the source files live | In the design-system package source (**`packages/design-system/src/fonts/`**: the two woff2 files, `OFL-Fraunces.txt`, `OFL-PublicSans.txt`, a README with sources and the subset commands). A **copy script** (with a `--check`, like `tokens:check`) puts them into each app's **`public/fonts/`** under fixed names, so the preload link and the service-worker cache stay simple. Built: `pnpm fonts` / `pnpm fonts:check` (the check is part of `pnpm tokens:check`); the apps' `dev`, `dev:lan` and `build` scripts run `pnpm fonts` first; the tablet's `public/` now exists |
+| `@font-face` | In `packages/design-system/src/styles/fonts.css`, imported by the package's styles: `font-display: swap` on both; Public Sans `font-weight: 400 700`; Fraunces `font-weight: 600 700`; `src` the same fixed file names the preload uses |
+| Preload | `<link rel="preload" href="/fonts/<file>.woff2" as="font" type="font/woff2" crossorigin>` for **both** files in each app's `index.html` (`crossorigin` is required even on the same origin, or the preload is wasted; the href must equal the `@font-face` URL exactly). Fraunces is above the fold on every screen because headings use it |
+| Offline | **As built (2026-12-14):** the phone's `sw.js` had no cache (push only), so Build added a **fonts-only cache**: on install it caches exactly the two font files (`FONT_CACHE = 'level-brew-fonts-v1'`; **bump the version number whenever the font files change**), answers GETs for those two URLs from the cache, deletes older `level-brew-fonts-*` caches on activate, and leaves every other request alone (no app-shell or page caching). Decided to keep it. The fonts are **also** covered by the HTTP cache and the preload, so removing the cache would cost only the offline first paint. Not yet run in a real browser (unit-tested with a fake Cache Storage). The tablet has no service worker; it relies on the HTTP cache and the preload |
+| `font-display` | `swap` for both (readable text before the brand font, small shift thanks to the fallback faces). Not `optional` (it would hide the brand on a first visit) |
+| License | Both are **SIL OFL 1.1** with no Reserved Font Name, so subsetting and instancing without renaming is allowed. Keep each `OFL.txt` and its copyright line next to the files and cite both in `NOTICE`: "Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)" and "Copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans)". **Open item for the owner: confirm the Fraunces copyright year line before publishing.** `NOTICE` uses the font file's 2020; the verbatim Google Fonts `OFL.txt` says 2018. Not resolved by the design system |
+| Reproducible subsets | A documented one-off script (`fonttools varLib.instancer` and `pyftsubset`, in Build's report section 2). Needs Python and `fonttools`; not part of `pnpm build` |
+| Test | A unit test that the `@font-face` rules and both preload targets exist, and (once the files exist) that the Public Sans subset kept `tnum` |
+
+### 21.2 Fallback faces (estimates: confirm on a rendered page)
+
+The stacks in `tokens.css` name two fallback families, `"Public Sans Fallback"` and `"Fraunces Fallback"`, placed **right after the web font and before `system-ui`** (otherwise they never apply). They are `@font-face` rules over `local()` fonts with size and metric overrides, so the swap to the real font shifts the layout as little as possible. **The numbers below come from Build's letter-frequency measurement (good to about 1 to 2 percent), not from a rendering. Treat them as a first estimate: someone must look at a rendered page and QA compares a throttled first load, then tune.**
+
+```css
+@font-face { font-family: "Fraunces Fallback"; src: local("Georgia Bold"), local("Georgia"); font-weight: 600 700;
+  size-adjust: 95%; ascent-override: 103%; descent-override: 26.8%; line-gap-override: 0%; }
+@font-face { font-family: "Public Sans Fallback"; src: local("Arial"); font-weight: 400;
+  size-adjust: 105.6%; ascent-override: 90%; descent-override: 21.3%; line-gap-override: 0%; }
+@font-face { font-family: "Public Sans Fallback"; src: local("Arial Bold"); font-weight: 600 700;
+  size-adjust: 99%; ascent-override: 96%; descent-override: 22.7%; line-gap-override: 0%; }
+```
+
+- **Where they help:** iPhone, macOS and Windows (Georgia and Arial exist). **Android and most Linux have neither**, so the fallback faces do nothing there and the next names in the stack apply (`serif`, Roboto) with no adjustment. They are optional: dropping them costs a small layout shift on a first visit only.
+- **The order number (Public Sans plus Arial) matches best**, which is another reason for F1.
+- **The numbers in the stacks above are not design values**: they do not live in `tokens.css`; they live in `fonts.css` and may be tuned without a design-system version bump (a patch note is enough).
+
+### 21.3 Do and don't
+
+| Do | Don't |
+| --- | --- |
+| Use `--font-family-display` only for Heading and Title words. | Use it for the order number, the clock, prices, times, countdowns, buttons or badges. |
+| Set tabular figures with `--font-numeric` on Public Sans. | Expect digits in Fraunces to line up: it has no tabular figures. Wrap a number inside a Fraunces heading ("Total $4.30", "Order 42, Sam") in its own element set in the base family with `--font-numeric`. |
+| Serve the two files from our own origin and preload them with `crossorigin`. | Link a Google Fonts stylesheet or any other third-party font host. |
+| Keep both OFL texts in the package and cite them in `NOTICE`. | Ship the files without their license text. |

@@ -1,0 +1,18 @@
+[
+  {
+    "f": "favicon.svg",
+    "kind": "favicon"
+  },
+  {
+    "f": "level-brew-icon-maskable.svg",
+    "kind": "maskable"
+  },
+  {
+    "f": "level-brew-icon-monochrome.svg",
+    "kind": "monochrome"
+  },
+  {
+    "f": "level-brew-icon.svg",
+    "kind": "master"
+  }
+]
