@@ -1,10 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-<!-- Icon: Lucide "coffee" (lucide-react 1.88.0), Lucide ISC License; derived from Feather, MIT License. See /ICONS-LICENSE.md. Generated from design tokens by apps/phone/scripts/generate-icons.ts. -->
-<rect width="32" height="32" fill="#1d4ed8"/>
-<g transform="translate(4 4)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M10 2v2"/>
-<path d="M14 2v2"/>
-<path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/>
-<path d="M6 2v2"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="32" height="32" role="img" aria-labelledby="t">
+  <title id="t">LEVEL Brew</title>
+  <!--
+    LEVEL Brew favicon. Its own drawing (not the app icon scaled down): no steam, heavier strokes (15 units),
+    art enlarged 1.2x so the cup is about 7 px wide at 16 px and 14 px at 32 px.
+    Serve as favicon.svg directly; export favicon.ico with 32 x 32 and 16 x 16 images from this file.
+    Colors: background #281810, cup #F8F0E0, level line #E8A838 (8.21:1 on the background).
+    Full-bleed square, no transparency.
+  -->
+  <rect width="180" height="180" fill="#281810"/>
+  <g transform="translate(90 90) scale(1.2) translate(-91 -100)" fill="none" stroke="#F8F0E0" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 62H112V104A34 34 0 0 1 78 138H70A34 34 0 0 1 36 104Z"/>
+    <path d="M112 76H126A20 20 0 0 1 126 116H112"/>
+    <path d="M50 88H98" stroke="#E8A838"/>
+  </g>
 </svg>

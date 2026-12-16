@@ -4,10 +4,10 @@ import { expect, test, type Page } from '@playwright/test';
 // Helpers for the phone checks. They find everything by role and accessible name, as the phone
 // build notes list them (docs/build/order-ahead-phone.md section 2 and 4).
 
-export const APP_TITLE = "Kirk's Cafe";
+export const APP_TITLE = 'LEVEL Brew';
 export const SEP = ' · ';
 
-/** "{screen title} · Kirk's Cafe" (phone flow section 5.5 page titles). */
+/** "{screen title} · LEVEL Brew" (phone flow section 5.5 page titles; rename list docs/ux/order-ahead/rename-to-level-brew.md). */
 export const phoneTitle = (screen: string) => `${screen}${SEP}${APP_TITLE}`;
 
 export async function expectEnUsLang(page: Page) {

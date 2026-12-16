@@ -1,10 +1,10 @@
 # Build notes: order-ahead
 
 **Status:** Phases 5 and 6. Phase 6 (QA Checkpoint 6 fixes, design system 0.6.7 to 0.6.10, the cart before the first snapshot: **§12.6 to §12.10**) follows Phase 5 step 4 (shared fix, end-to-end test: **§12**) on top of the phone and tablet apps. Earlier: Phase 5 step 1 (foundation) and step 2 (sync server, §9) done, brought in line with the step 1 and step 2 gap decisions (design system 0.3.2, flows 2026-12-05b; §10), then with the US conventions and the 0.5.0 to 0.6.3 design-system decisions (**stage A, §11**). Stage B (phone and tablet apps) builds on §11. App agents connect to the server using §4 and §9 only.
-**Built from:** design system **0.6.10 in code** (package and `DESIGN_SYSTEM_VERSION`; the docs in `docs/design-system/` are at 0.6.11 or later, and the code can trail them for wording-only changes) ( `tokens.css` unchanged since 0.3.1, its header still reads 0.3.1), order contract **revision 5** with its Phase 4 and Phase 5 clarifications (including §5.6 checkout `invalid`), phone flow rev **2026-12-09a** (the cart before the first snapshot, P3-12 to P3-12b; copy from 07c, 07d and 07e change announcements and focus only), tablet flow rev **2026-12-07e** (§2.15), glossary, UI designs in `docs/ui/order-ahead-phone/` and `docs/ui/order-ahead-tablet/`.
+**Built from:** **LEVEL Brew rebrand (2026-12-14): design system 0.8.0 in code, see §13** (the rest of this line describes the earlier 0.6.10 build). Design system **0.6.10 in code** (package and `DESIGN_SYSTEM_VERSION`; the docs in `docs/design-system/` are at 0.6.11 or later, and the code can trail them for wording-only changes) ( `tokens.css` unchanged since 0.3.1, its header still reads 0.3.1), order contract **revision 5** with its Phase 4 and Phase 5 clarifications (including §5.6 checkout `invalid`), phone flow rev **2026-12-09a** (the cart before the first snapshot, P3-12 to P3-12b; copy from 07c, 07d and 07e change announcements and focus only), tablet flow rev **2026-12-07e** (§2.15), glossary, UI designs in `docs/ui/order-ahead-phone/` and `docs/ui/order-ahead-tablet/`.
 **Stack (fixed by the brief and the user's Phase 5 choices):** TypeScript, React 19, Vite 8, Tailwind CSS 4 (default theme off), pnpm 12 workspaces, Node 22, `ws`, `node:sqlite`, `web-push`, Zod 4, Vitest 5 + Testing Library + axe-core, Playwright (installed, used in step 4), ESLint 9 + Prettier.
 
-Contents: 1 Workspace and commands · 2 Token pipeline and Tailwind mapping · 3 `@kirks/orders` API · 4 Sync protocol · 5 `@kirks/design-system` API · 6 App and server shells · 7 What steps 2 and 3 must do · 8 Gaps, assumptions and open questions · 9 Order server (step 2) · 10 Gap decisions applied (DS 0.3.2, flows 2026-12-05b): what step 3 wires in · 11 Stage A: US conventions and design system 0.6.3 (what stage B wires in) · 12 Phase 5 step 4 and Phase 6 (end-to-end test, QA fixes, design system 0.6.6 to 0.6.10).
+Contents: 1 Workspace and commands · 2 Token pipeline and Tailwind mapping · 3 `@levelbrew/orders` API · 4 Sync protocol · 5 `@levelbrew/design-system` API · 6 App and server shells · 7 What steps 2 and 3 must do · 8 Gaps, assumptions and open questions · 9 Order server (step 2) · 10 Gap decisions applied (DS 0.3.2, flows 2026-12-05b): what step 3 wires in · 11 Stage A: US conventions and design system 0.6.3 (what stage B wires in) · 12 Phase 5 step 4 and Phase 6 (end-to-end test, QA fixes, design system 0.6.6 to 0.6.10).
 
 ---
 
@@ -17,35 +17,35 @@ tsconfig.base.json      strict, Bundler resolution, .ts imports allowed, noEmit
 eslint.config.js        typescript-eslint, react-hooks, jsx-a11y (DS and apps)
 .prettierrc.json        .prettierignore keeps docs/, .claude/, tests/qa/ and generated tokens untouched
 .env.example            one root .env for the server and both apps (placeholders only)
-packages/orders         @kirks/orders
-packages/design-system  @kirks/design-system (version 0.6.10, the version of the system it implements; the docs may be ahead for wording-only changes)
-apps/phone              @kirks/phone  (Vite, port 5173)
-apps/tablet             @kirks/tablet (Vite, port 5174; <html data-device="tablet">)
-apps/server             @kirks/server (tsx in dev, tsup bundle for build)
+packages/orders         @levelbrew/orders
+packages/design-system  @levelbrew/design-system (version 0.6.10, the version of the system it implements; the docs may be ahead for wording-only changes)
+apps/phone              @levelbrew/phone  (Vite, port 5173)
+apps/tablet             @levelbrew/tablet (Vite, port 5174; <html data-device="tablet">)
+apps/server             @levelbrew/server (tsx in dev, tsup bundle for build)
 ```
 
-Packages are consumed as TypeScript source (`exports` point at `src/*.ts`); Vite, Vitest and tsx compile them, and tsup bundles `@kirks/orders` into the server build. No package needs a build step before another can use it.
+Packages are consumed as TypeScript source (`exports` point at `src/*.ts`); Vite, Vitest and tsx compile them, and tsup bundles `@levelbrew/orders` into the server build. No package needs a build step before another can use it.
 
 | Command (repo root) | What it does |
 | --- | --- |
 | `pnpm install` | Installs everything. Step 3 agents must not need to add dependencies. |
 | `pnpm dev` | `dev` in every app in parallel (phone 5173, tablet 5174, server). |
 | `pnpm dev:lan` | Server and both apps for the local network in one command (`scripts/dev-lan.ts`): finds the LAN IPv4 (`en0` first; `LAN_IP=` overrides), runs the server with `HOST=0.0.0.0` and `ALLOWED_ORIGINS` (the two app origins merged with any already set), apps with `vite --host`, prints the URLs. Refuses without `BARISTA_PASSCODE` or a LAN address; never edits `.env`. `--dry-run` prints the plan. Pure parts tested in `scripts/lan.test.ts` (`pnpm test:scripts`, part of `pnpm test`). |
-| `pnpm --filter @kirks/phone dev:lan` | One app on the local network (`vite --host`); the manual route: server `HOST=0.0.0.0`, `BARISTA_PASSCODE` and `ALLOWED_ORIGINS` in `.env`. |
+| `pnpm --filter @levelbrew/phone dev:lan` | One app on the local network (`vite --host`); the manual route: server `HOST=0.0.0.0`, `BARISTA_PASSCODE` and `ALLOWED_ORIGINS` in `.env`. |
 | `pnpm test` | All unit tests, one package at a time. Includes the token drift check and the Tailwind token checks. |
 | `pnpm typecheck` | `tsc` in every package. |
 | `pnpm lint` | `eslint . && prettier --check .` |
 | `pnpm build` | `tsc` + `vite build` for the apps; `tsup` for the server; `tsc` for the packages. |
 | `pnpm test:e2e:install` / `pnpm test:e2e` | Download Chromium once / run the end-to-end test (§12). Not part of `pnpm test`. |
 | `pnpm tokens` / `pnpm tokens:check` | Regenerate / verify `packages/design-system/src/tokens/` from `docs/design-system/tokens.css`. |
-| `pnpm --filter @kirks/server vapid` | Print a new VAPID key pair as `.env` lines (never commit them). |
-| `pnpm --filter @kirks/server start` | Run the built server (`node dist/index.js`, after `pnpm build`); `start:src` runs the source with tsx, no watch. |
+| `pnpm --filter @levelbrew/server vapid` | Print a new VAPID key pair as `.env` lines (never commit them). |
+| `pnpm --filter @levelbrew/server start` | Run the built server (`node dist/index.js`, after `pnpm build`); `start:src` runs the source with tsx, no watch. |
 
 Installed for later steps: `react-router` (apps), `ws`, `web-push`, `zod` (server), `@playwright/test` (root; browsers are not downloaded yet: step 4 runs `pnpm exec playwright install chromium`), `tsx`, `tsup`. No service-worker tooling: web push needs only the browser's Push API and a plain `apps/phone/public/sw.js` (step 3).
 
 **SQLite driver: `node:sqlite`** (Node's built-in `DatabaseSync`, unflagged since Node 22.13). Why: no native module to compile or download and no install script to allow-list (pnpm 12 blocks build scripts by default), nothing tied to the Node ABI, and a synchronous API like `better-sqlite3`'s, which suits a single small server. Trade-off: it is still marked experimental in Node 22 and prints one `ExperimentalWarning` at start; the API surface we need (`prepare`, `run`, `get`, `all`, `exec`, manual `BEGIN`/`COMMIT`) is stable in practice. Keep storage behind a small repository module so swapping to `better-sqlite3` later is a one-file change. A test in `apps/server` proves the driver works on the pinned Node.
 
-**Troubleshooting: the tablet or phone is blank on a real device over the LAN (`pnpm dev:lan`).** Plain `http://<LAN IP>:5174` is not a secure context, so `crypto.randomUUID`, service workers, notifications and wake lock are missing or limited there. Symptom: a completely blank page (empty `#root`) on an iPad or phone, while `localhost` on the computer works. Cause (found 2026-12-10): the tablet called `crypto.randomUUID()` directly and threw `crypto.randomUUID is not a function` at start. Fix: use `newId()` from `apps/tablet/src/config.ts` (the phone has the same helper in `lib/storage.ts`); never call `crypto.randomUUID` in an app. Easiest: `pnpm dev:lan` (README "Running the apps"). Manual setup for a LAN run: `.env` `HOST=0.0.0.0`, `BARISTA_PASSCODE` and `ALLOWED_ORIGINS=http://<LAN IP>:5173,http://<LAN IP>:5174`, restart the server, then `pnpm --filter @kirks/tablet dev:lan` and `pnpm --filter @kirks/phone dev:lan`. If the page shows but says offline, the cause is the server (loopback `HOST`, or the origin missing from `ALLOWED_ORIGINS`), not the app. Web push needs https and will not work over plain LAN http. Tablet passcode step: only a lost connection or no reply shows "The tablet is offline" (T0-13); an error from the server or an unexpected exception in the app shows T0-14. The reason is written to the browser console as `[passcode] the check did not reach a verdict (...)` (never the passcode), for example in Web Inspector on an iPad.
+**Troubleshooting: the tablet or phone is blank on a real device over the LAN (`pnpm dev:lan`).** Plain `http://<LAN IP>:5174` is not a secure context, so `crypto.randomUUID`, service workers, notifications and wake lock are missing or limited there. Symptom: a completely blank page (empty `#root`) on an iPad or phone, while `localhost` on the computer works. Cause (found 2026-12-10): the tablet called `crypto.randomUUID()` directly and threw `crypto.randomUUID is not a function` at start. Fix: use `newId()` from `apps/tablet/src/config.ts` (the phone has the same helper in `lib/storage.ts`); never call `crypto.randomUUID` in an app. Easiest: `pnpm dev:lan` (README "Running the apps"). Manual setup for a LAN run: `.env` `HOST=0.0.0.0`, `BARISTA_PASSCODE` and `ALLOWED_ORIGINS=http://<LAN IP>:5173,http://<LAN IP>:5174`, restart the server, then `pnpm --filter @levelbrew/tablet dev:lan` and `pnpm --filter @levelbrew/phone dev:lan`. If the page shows but says offline, the cause is the server (loopback `HOST`, or the origin missing from `ALLOWED_ORIGINS`), not the app. Web push needs https and will not work over plain LAN http. Tablet passcode step: only a lost connection or no reply shows "The tablet is offline" (T0-13); an error from the server or an unexpected exception in the app shows T0-14. The reason is written to the browser console as `[passcode] the check did not reach a verdict (...)` (never the passcode), for example in Web Inspector on an iPad.
 
 ---
 
@@ -85,9 +85,9 @@ Installed for later steps: `react-router` (apps), `ws`, `web-push`, `zod` (serve
 
 ---
 
-## 3. Package API: `@kirks/orders`
+## 3. Package API: `@levelbrew/orders`
 
-`import { ... } from '@kirks/orders'`. Pure TypeScript, no I/O; the server is the only caller that changes orders (ground rule 1). Test fixtures (menu from the designs, an order factory, fixed clock): `@kirks/orders/test-fixtures`.
+`import { ... } from '@levelbrew/orders'`. Pure TypeScript, no I/O; the server is the only caller that changes orders (ground rule 1). Test fixtures (menu from the designs, an order factory, fixed clock): `@levelbrew/orders/test-fixtures`.
 
 ### 3.1 Keys and types (`types.ts`)
 
@@ -202,9 +202,9 @@ One WebSocket per app tab to `ws://<server>:8787/ws` (`SYNC_PATH`; `VITE_SYNC_UR
 
 ---
 
-## 5. Package API: `@kirks/design-system`
+## 5. Package API: `@levelbrew/design-system`
 
-`import { ... } from '@kirks/design-system'`; CSS: `@import '@kirks/design-system/styles.css';` plus `@source './';` in each app's CSS entry (the shells already do this). Test helpers: `@kirks/design-system/test-utils` (`renderWithProviders`, `expectNoAxeViolations`, `axeViolations`; axe colour contrast is off in jsdom, contrast comes from the README token pairs).
+`import { ... } from '@levelbrew/design-system'`; CSS: `@import '@levelbrew/design-system/styles.css';` plus `@source './';` in each app's CSS entry (the shells already do this). Test helpers: `@levelbrew/design-system/test-utils` (`renderWithProviders`, `expectNoAxeViolations`, `axeViolations`; axe colour contrast is off in jsdom, contrast comes from the README token pairs).
 
 **Setup:** wrap each app once in `<DesignSystemProvider timeZone={cafeTimeZone} assertive /* phone only */ toastPlacement="end" /* tablet */>`. It provides `useFormat()` (`time(iso)`, `money(cents)`), the live regions (`useAnnounce()(message, 'polite' | 'assertive')`, batched, in their own host outside dialogs' inert background) and the toast region (`useToast().show({message, action?})`). The tablet sets `data-device="tablet"` on `<html>` (done in `apps/tablet/index.html`).
 
@@ -249,7 +249,7 @@ No visual comparison with the designs was possible in this step: there are no sc
 
 ## 7. What steps 2 and 3 must do (pointers)
 
-**Step 2 (server): done, see §9.** The original pointer list: implement §4 with `ws` on `SYNC_PATH`; store `Order` JSON plus indexed columns (id, business day, number, status) in SQLite; one in-process queue per order (first request wins); cache results by `requestId` and checkouts by `checkoutKey`; order numbers restart per `businessDay`; schedule `tick` at `nextTimerAt` for every open order and `closingSweep` at `closesAt`; call `confirmRefund` right after any refund (stub); seed the menu from a JSON file with the design items (fixtures in `@kirks/orders/test-fixtures` match the designs); payment stub with `fail_next_payment`; dev clock offset added to every `now`; ordering pause after 2 minutes without a barista connection; web push with `web-push` and the VAPID env keys per the push table in §3.2; access tokens of at least 16 random characters per order, never logged.
+**Step 2 (server): done, see §9.** The original pointer list: implement §4 with `ws` on `SYNC_PATH`; store `Order` JSON plus indexed columns (id, business day, number, status) in SQLite; one in-process queue per order (first request wins); cache results by `requestId` and checkouts by `checkoutKey`; order numbers restart per `businessDay`; schedule `tick` at `nextTimerAt` for every open order and `closingSweep` at `closesAt`; call `confirmRefund` right after any refund (stub); seed the menu from a JSON file with the design items (fixtures in `@levelbrew/orders/test-fixtures` match the designs); payment stub with `fail_next_payment`; dev clock offset added to every `now`; ordering pause after 2 minutes without a barista connection; web push with `web-push` and the VAPID env keys per the push table in §3.2; access tokens of at least 16 random characters per order, never logged.
 
 **Step 3 (apps):** build every state in the flows from the components above, never re-typing contract words (use `phoneCopy` / `tabletCopy` keys and the `OrderCard`/`OrderStatus` keys). Keep a socket client that follows §4 (no queued actions, snapshot on reconnect, `useNow` with the server offset). Phone: basket, first name and order access in `localStorage` (today only, U3 to U5), service worker `public/sw.js` for push, Ready alert + `navigator.vibrate` + assertive announcement on `ready_confirmed`, focus rules from the phone flow §6. Tablet: wake lock, sound unlock on T0, two sounds and the 60-second reminder, "Just in" / "Time to start" kept through a reload with the cue helper (§10.2), Later today collapsed on load, nothing moves under a finger (hold positions while touched or in Undo), message strip via toasts and banners. Dev panel only with `?dev`. Run `pnpm test`: the CSS check covers app classes automatically.
 
@@ -287,10 +287,10 @@ Needs **Node 22** (`nvm use`; this machine's default shell Node is 20, which has
 pnpm install
 cp .env.example .env                    # placeholders only, never commit .env
 pnpm dev                                # repo root: phone 5173, tablet 5174, server 8787 (tsx watch)
-pnpm --filter @kirks/server dev         # the server alone
-pnpm --filter @kirks/server vapid       # print VAPID .env lines (push on)
-pnpm build && pnpm --filter @kirks/server start   # run the built bundle (node dist/index.js)
-pnpm --filter @kirks/server test        # the server's tests only
+pnpm --filter @levelbrew/server dev         # the server alone
+pnpm --filter @levelbrew/server vapid       # print VAPID .env lines (push on)
+pnpm build && pnpm --filter @levelbrew/server start   # run the built bundle (node dist/index.js)
+pnpm --filter @levelbrew/server test        # the server's tests only
 ```
 
 Start-up log (one line each, prefixed `[server]`): protocol version; database path, schema version, order count and menu size; `push: on` or `push: off (set VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY and VAPID_SUBJECT to turn it on)`; `dev tools: on (DEV_TOOLS=1), server clock …, offset … ms` or `dev tools: off`; cafe hours and whether ordering is open now; `listening on ws://127.0.0.1:8787/ws (health http://127.0.0.1:8787/health)`. With `HOST=0.0.0.0` it also prints `on the local network: ws://<ip>:8787/ws` for each LAN address. While running it logs orders created, actions applied (by event type), menu changes, refused checkouts (code only), tablet connects and disconnects, pause and resume, pushes sent, and dev actions. It never logs access tokens, push endpoints (host only) or keys. Node prints one `ExperimentalWarning` for SQLite at start; that's expected. Ctrl+C (SIGINT) or SIGTERM closes every socket with code 1001, waits up to 2 s for pushes in flight, closes the database and logs `stopped`.
@@ -313,7 +313,7 @@ Reset all data: stop the server and delete `apps/server/data/orders.db*` (gitign
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | empty | Web push. Push is on only when all three are set (§9.8). Never commit real keys. |
 | `VITE_SYNC_URL` | `ws://localhost:8787/ws` | Read by the apps, not the server. |
 
-**Start-up checks (§9.2a).** The server refuses to start, with a one-line message naming the variable, for: a `PORT` that isn't a whole number from 1 to 65535; a `CAFE_TIME_ZONE` that `Intl` doesn't know; a `CAFE_OPENS` or `CAFE_CLOSES` that isn't `HH:MM` (24-hour, `00:00` to `23:59`); a `CAFE_CLOSES` at or before `CAFE_OPENS`; an `ALLOWED_ORIGINS` entry that isn't a full `http:` or `https:` origin (a wildcard, a path, a trailing slash or no scheme); a `PUSH_ALLOWED_HOST_SUFFIXES` entry that isn't a lower-case host-name suffix (§9.8); a `BARISTA_PASSCODE` that isn't 6 to 8 digits (`BARISTA_PASSCODE must be 6 to 8 digits, numbers only. The server did not start.`, never repeating the value); and **no passcode when `HOST` isn't loopback** (`BARISTA_PASSCODE is required when HOST is not 127.0.0.1. Set a passcode of 6 to 8 digits in .env, or set HOST=127.0.0.1 to run on this computer only. The server did not start.`; `apps/server/src/index.ts` prints the message without a stack trace and exits 1). The rule lives in `validateOrdersConfig` (`@kirks/orders`, also run by `makeConfig`) and `parseAllowedOrigins` (`apps/server/src/config.ts`) and, for the passcode, `parseBaristaPasscode` and `requirePasscodeForHost` (`apps/server/src/passcode.ts`); tests in `config.test.ts` and `passcode.test.ts`.
+**Start-up checks (§9.2a).** The server refuses to start, with a one-line message naming the variable, for: a `PORT` that isn't a whole number from 1 to 65535; a `CAFE_TIME_ZONE` that `Intl` doesn't know; a `CAFE_OPENS` or `CAFE_CLOSES` that isn't `HH:MM` (24-hour, `00:00` to `23:59`); a `CAFE_CLOSES` at or before `CAFE_OPENS`; an `ALLOWED_ORIGINS` entry that isn't a full `http:` or `https:` origin (a wildcard, a path, a trailing slash or no scheme); a `PUSH_ALLOWED_HOST_SUFFIXES` entry that isn't a lower-case host-name suffix (§9.8); a `BARISTA_PASSCODE` that isn't 6 to 8 digits (`BARISTA_PASSCODE must be 6 to 8 digits, numbers only. The server did not start.`, never repeating the value); and **no passcode when `HOST` isn't loopback** (`BARISTA_PASSCODE is required when HOST is not 127.0.0.1. Set a passcode of 6 to 8 digits in .env, or set HOST=127.0.0.1 to run on this computer only. The server did not start.`; `apps/server/src/index.ts` prints the message without a stack trace and exits 1). The rule lives in `validateOrdersConfig` (`@levelbrew/orders`, also run by `makeConfig`) and `parseAllowedOrigins` (`apps/server/src/config.ts`) and, for the passcode, `parseBaristaPasscode` and `requirePasscodeForHost` (`apps/server/src/passcode.ts`); tests in `config.test.ts` and `passcode.test.ts`.
 
 Every other contract duration (Undo 10 s, choice window 5 min, grace 15 min, pause after 2 min, prep 10 min + 2 min per order) is in `OrdersConfig` (§3.3), not env.
 
@@ -395,7 +395,7 @@ CORS is open (`*`, GET only); responses are `no-store`. Nothing else is served.
 
 **Memory and disk agree:** the service loads every order, access token and the menu at start. Every change (the order rows, plus access, checkout, menu, push rows and the cached reply) is written in **one** transaction; only after the commit does the in-memory copy change, and only then is anything broadcast. Node runs each message to completion and every handler is synchronous (`node:sqlite` and the payment stub are synchronous), so requests are applied one at a time in arrival order (first request wins, §5.8) with no extra queue.
 
-**Menu seed** (`seed/menu.json`): the ten menu items of `docs/ui/order-ahead-phone/p1-menu.html` in its order and prices, with the options of `p2-item-options.html`. The seven items in `@kirks/orders/test-fixtures` are copied exactly (a test keeps them identical). See §9.11 for the three items whose options the designs don't show.
+**Menu seed** (`seed/menu.json`): the ten menu items of `docs/ui/order-ahead-phone/p1-menu.html` in its order and prices, with the options of `p2-item-options.html`. The seven items in `@levelbrew/orders/test-fixtures` are copied exactly (a test keeps them identical). See §9.11 for the three items whose options the designs don't show.
 
 ### 9.6 Scheduler rules (server clock) mapped to the contract
 
@@ -430,7 +430,7 @@ With `DEV_TOOLS` off every `dev` message gets `error not_allowed` (with `request
 
 ### 9.8 Web push
 
-- **Keys:** `pnpm --filter @kirks/server vapid` prints `VAPID_PUBLIC_KEY=…`, `VAPID_PRIVATE_KEY=…`, `VAPID_SUBJECT=mailto:you@example.invalid`. Paste into the root `.env` (gitignored), set a real contact in `VAPID_SUBJECT` if you like, restart. The log says `push: on`. Without all three keys push is quietly off and everything else works.
+- **Keys:** `pnpm --filter @levelbrew/server vapid` prints `VAPID_PUBLIC_KEY=…`, `VAPID_PRIVATE_KEY=…`, `VAPID_SUBJECT=mailto:you@example.invalid`. Paste into the root `.env` (gitignored), set a real contact in `VAPID_SUBJECT` if you like, restart. The log says `push: on`. Without all three keys push is quietly off and everything else works.
 - **Endpoint rules (QA code review issues 2 and 13).** The server sends a request to each stored endpoint, so `push_subscribe` is refused (`error bad_message`) unless `subscription.endpoint` passes two checks. (1) Shape (`isPublicPushEndpoint`, in the message schema): `https:`, no credentials, and a host that is a name on the public internet: not an IP address (IPv4 in any form, or IPv6), not `localhost`, not a single-label name, and not ending in `.local`, `.internal` or `.localhost`. (2) **Allow-list** (`isAllowedPushEndpoint(endpoint, extraSuffixes)` in `protocol.ts`, called by `server.ts` for `push_subscribe`, and again by `PushService` before every send, so a stored endpoint that is no longer allowed is skipped and logged): the host must equal, or be a sub-domain of, a known push service in `KNOWN_PUSH_HOST_SUFFIXES` (five entries, verified 2026-12-09, table below) or a suffix added with **`PUSH_ALLOWED_HOST_SUFFIXES`** (comma-separated, for example `push.example.com`; empty by default). The match is on whole labels, so `fcm.googleapis.com.evil.example` and `notfcm.googleapis.com` are refused. A public name that is not trusted by name can no longer be used to make the server call an internal address, and an added suffix never makes an unsafe shape pass. The setting is checked at start-up (`parsePushHostSuffixes`): lower-case host-name suffixes with at least two labels, no wildcard, scheme, port, path or IP address, otherwise the server refuses to start naming the variable. Tests use their own hosts only through the test server's `pushAllowedHostSuffixes` option (`example.com`, `example.invalid`); `loadConfig` never adds them, and a test checks a production-style server refuses them. **Redirects:** `web-push` sends with Node's `https.request`, which never follows redirects, and the library has no redirect option; a 3xx answer is an error (logged, the update is not affected). An order keeps at most **5** subscriptions (`MAX_PUSH_SUBSCRIPTIONS_PER_ORDER` in `store.ts`); a sixth replaces the oldest, and subscribing again with a known endpoint refreshes it. The allow-list checks the name, not the address it resolves to; with the name trusted (the push services above, or a suffix the owner adds) that is the intended trust boundary.
 - **Phone side (step 3):** read `pushPublicKey` from the snapshot (or `GET /push/public-key`); if `null`, don't offer notifications. Register `public/sw.js`, call `pushManager.subscribe({userVisibleOnly: true, applicationServerKey: pushPublicKey})`, then send `push_subscribe` with every saved order access and `subscription.toJSON()`. Send it again after each new order (subscriptions are stored per order). `push_unsubscribe {endpoint}` when the customer turns notifications off (C7).
 - **What is sent:** only the push-worthy events (§3.2 push table): Ready on ready confirmed (urgency high), one per item marked unavailable, a system refund when the order is not cancelled, the cancellation when S1 refunds the last item (instead of the refund push), each closing-sweep cancellation, and Pickup overdue once. Customer actions never push. Payload (JSON): `{key, title, body, orderId, orderNumber, tag, renotify}`, where `title` is `push.title` "Order 1", `body` is the copy deck text (`push.ready` "Order 1 is ready. Pick it up at the counter."), `tag` is `order-{orderId}` (one notification per order for every kind; `pushTag()` in `push.ts` is the only place it is built) and `renotify` is `true` (§10.4). TTL 1 hour. A subscription the push service reports gone (404/410) is deleted; other failures are logged and never affect the order update.
@@ -455,7 +455,7 @@ With `DEV_TOOLS` off every `dev` message gets `error not_allowed` (with `request
 | `index.ts` | Entry: config from env, start, LAN addresses, SIGINT/SIGTERM shutdown. |
 | `config.ts` | `loadConfig(env)` (§9.2). |
 | `server.ts` | `startServer(config, deps)`: HTTP endpoints, upgrade on `/ws`, validation, hello/snapshot, roles, reply cache lookup, broadcast, dev tools, heartbeat, `stop()`. |
-| `service.ts` | `OrderService`: in-memory state + SQLite commits, checkout, customer/barista/menu/push handlers, `runDue`, `nextWakeAt`, ordering pause. All order rules come from `@kirks/orders`. |
+| `service.ts` | `OrderService`: in-memory state + SQLite commits, checkout, customer/barista/menu/push handlers, `runDue`, `nextWakeAt`, ordering pause. All order rules come from `@levelbrew/orders`. |
 | `scheduler.ts` | The one timer. |
 | `store.ts` | SQLite schema, migrations, queries. The only file with SQL. |
 | `payment.ts` | `PaymentStub` (charge once per key, `failNextPayment`, instant refund). Synchronous on purpose; a real (async) provider needs a per-checkout-key lock. |
@@ -463,7 +463,7 @@ With `DEV_TOOLS` off every `dev` message gets `error not_allowed` (with `request
 | `clock.ts`, `logger.ts`, `menu-seed.ts`, `scripts/vapid.ts` | Server clock with dev offset; log lines; seed loader; key generator. |
 | `test/harness.ts` | Test server on a random port with a temp SQLite file, and `TestClient` (validates every server message with Zod, holds state like an app, `agree()` for two-client checks). |
 
-### 9.10 Tests (`pnpm --filter @kirks/server test`: 102 tests, about 2.5 s; counts per file refreshed 2026-12-09)
+### 9.10 Tests (`pnpm --filter @levelbrew/server test`: 102 tests, about 2.5 s; counts per file refreshed 2026-12-09)
 
 Every test runs a real server on a random port with a temporary SQLite file; every message a client receives is validated against the server-message schema, and `agree()` checks the phone's copy equals the tablet's (customer projection) and the server's record at the same version.
 
@@ -534,9 +534,9 @@ Every test runs a real server on a random port with a temporary SQLite file; eve
 | S6 | The payment stub is synchronous; a real provider will be async. | Build (when a provider is chosen) | Documented in `payment.ts`: add a per-checkout-key lock around charge and create. |
 | S7 | The tsup bundle stripped the `node:` prefix, so `node dist/index.js` (step 1 config) failed to import `sqlite`. | Build | Fixed: `removeNodeProtocol: false` in `tsup.config.ts`. |
 
-### 9.12 Changes to the protocol and to `@kirks/orders` in step 2
+### 9.12 Changes to the protocol and to `@levelbrew/orders` in step 2
 
-Both additive; `PROTOCOL_VERSION` stays 1; all 447 `@kirks/orders` tests pass (one new).
+Both additive; `PROTOCOL_VERSION` stays 1; all 447 `@levelbrew/orders` tests pass (one new).
 
 - `devSchema` gains `drop_connections {target, refuseReconnectMs?}` and `restore_connections` (§9.7). Step 1's note that dropping the connection is client-side only no longer holds: the server can do it too.
 - `errorSchema` gains optional `requestId`.
@@ -546,7 +546,7 @@ Both additive; `PROTOCOL_VERSION` stays 1; all 447 `@kirks/orders` tests pass (o
 
 ## 10. Gap decisions applied (DS 0.3.2, flows 2026-12-05b): what step 3 wires in
 
-Design Systems settled gaps 1 and 2 in **0.3.2** (README changelog, components.md §3, §8, §9, patterns.md §17); UX settled gaps 3 to 7 in flows **2026-12-05a** and step 2's S1 to S3 in **2026-12-05b** (tablet §10, phone §11 change logs; contract "Phase 5 clarification (2026-12-05)"). All are now in code with tests; §8 and §9.11 mark each one resolved. Note: the design-system README has since moved to **0.4.0** (new patterns.md §19, phone app icon, manifest and notification icons). Nothing in 0.4.0 changes the shared packages, so `@kirks/design-system` stays 0.3.2; 0.4.0 is phone-app work for step 3.
+Design Systems settled gaps 1 and 2 in **0.3.2** (README changelog, components.md §3, §8, §9, patterns.md §17); UX settled gaps 3 to 7 in flows **2026-12-05a** and step 2's S1 to S3 in **2026-12-05b** (tablet §10, phone §11 change logs; contract "Phase 5 clarification (2026-12-05)"). All are now in code with tests; §8 and §9.11 mark each one resolved. Note: the design-system README has since moved to **0.4.0** (new patterns.md §19, phone app icon, manifest and notification icons). Nothing in 0.4.0 changes the shared packages, so `@levelbrew/design-system` stays 0.3.2; 0.4.0 is phone-app work for step 3.
 
 ### 10.1 Design system 0.3.2 in code
 
@@ -556,7 +556,7 @@ Design Systems settled gaps 1 and 2 in **0.3.2** (README changelog, components.m
 | Radio dot `calc(var(--icon-size) / 2)`, centred, `--color-selected-border` | `OptionChooser.tsx` (`size-radio-dot`), `styles/utilities.css` | `OptionChooser.test.tsx`; `tailwind.test.ts` (compiled CSS, token-only check passes) |
 | Start screen on the tablet 12-column grid, columns 5 to 8, centred vertically | `patterns/StartScreen.tsx` (`grid min-h-viewport content-center px-page-margin pt-5 pb-6` > `grid-cols-layout-tablet-columns gap-x-layout-grid-gap` > `col-start-5 col-span-4`), as `preview.css:111, 114, 122-126` | `Patterns.test.tsx` (classes, no `max-w-layout-content-max-width` / `pt-7`, axe) |
 
-### 10.2 Tablet cues through a reload (`@kirks/orders` `cues.ts`)
+### 10.2 Tablet cues through a reload (`@levelbrew/orders` `cues.ts`)
 
 Tablet §2.5 rule 8, §2.2 entry 1, TA9. Pure functions; storage behind an interface. The server stores nothing for these cues ("Check this order" still comes from the server's `changesToCheck`).
 
@@ -585,7 +585,7 @@ Tests: `packages/orders/src/cues.test.ts` (15).
 ### 10.3 Mark ready refused by an item becoming Unavailable (OC-48)
 
 - **Server:** when Mark ready reaches an order with an Unavailable item (it crossed with B6/B8), the reply is `{type:'result', ok:false, refusal:{kind:'conflict', status, blocked:'mark_ready'}, order}`. `blocked` is optional in `refusalSchema` and only ever `'mark_ready'`; a plain conflict has no `blocked`. Additive, `PROTOCOL_VERSION` stays 1.
-- **Tablet message strip rule (tablet §2.15):** show `baristaRefusalLines(refusal, order)` from `@kirks/orders`: `refusal.barista` "Order {n} changed before your tap went through. It's now {status}." then, when `blocked === 'mark_ready'`, `blocked.mark_ready` "Can't mark ready until {first name} chooses a swap or refund." as a **second line** of the same message. It clears on the barista's **next action**, never on a timer. `baristaRefusalLines` also gives `undo.too_late` and `action.failed`, and `null` for a duplicate (nothing shown).
+- **Tablet message strip rule (tablet §2.15):** show `baristaRefusalLines(refusal, order)` from `@levelbrew/orders`: `refusal.barista` "Order {n} changed before your tap went through. It's now {status}." then, when `blocked === 'mark_ready'`, `blocked.mark_ready` "Can't mark ready until {first name} chooses a swap or refund." as a **second line** of the same message. It clears on the barista's **next action**, never on a timer. `baristaRefusalLines` also gives `undo.too_late` and `action.failed`, and `null` for a duplicate (nothing shown).
 - Tests: `machine.test.ts`, `protocol.test.ts`, `strings.test.ts`, and the server's B6 test in `sync.test.ts` (over the wire, then rendered).
 
 ### 10.4 Push title and tag (phone §4.15)
@@ -600,12 +600,12 @@ Already correct in step 2; now covered explicitly. `closingSweep` sets `changesT
 
 ### 10.6 Test counts after this change
 
-`@kirks/orders` 486, `@kirks/server` 86, `@kirks/design-system` 171, phone shell 1, tablet shell 1: 745 in total, all passing. (Stage A counts: §11.6.)
+`@levelbrew/orders` 486, `@levelbrew/server` 86, `@levelbrew/design-system` 171, phone shell 1, tablet shell 1: 745 in total, all passing. (Stage A counts: §11.6.)
 
 ### 10.7 Open items
 
 - Resolved 2026-12-07: the user confirmed the cafe is in New York. `CAFE_TIME_ZONE` is `America/New_York` in `.env.example` and as the `OrdersConfig` default (replacing the `Europe/London` placeholder and the invalid local edit `United States/New_York`).
-- Design system 0.4.0 (phone app icon, manifest, notification icons) is not in `@kirks/design-system`; it is step 3 phone-app work.
+- Design system 0.4.0 (phone app icon, manifest, notification icons) is not in `@levelbrew/design-system`; it is step 3 phone-app work.
 
 ---
 
@@ -613,7 +613,7 @@ Already correct in step 2; now covered explicitly. `closingSweep` sets `changesT
 
 Shared code only (`packages/orders`, `packages/design-system`, `apps/server`). `apps/phone` and `apps/tablet` are not touched: stage B wires the APIs below in and removes the apps' local patches. Sources: contract rev 5 (changelog: 18 locked strings old to new; §3 `{time}` and `{amount}`; §5.6 checkout `invalid`), phone flow 2026-12-07e, tablet flow 2026-12-07e §2.15, glossary, DS 0.6.3 (README changelog 0.5.0 to 0.6.3, reuse-ladder tables, components.md §6 to §9, patterns.md §1, §16, §18).
 
-### 11.1 `@kirks/orders` and the server
+### 11.1 `@levelbrew/orders` and the server
 
 | Item | What changed | API for stage B |
 | --- | --- | --- |
@@ -628,7 +628,7 @@ Shared code only (`packages/orders`, `packages/design-system`, `apps/server`). `
 | Tablet focus | Focus rule 2 (07d): `mainAction(actions)` picks usable primary, then "Got it", then blocked primary, then the first other action; `null` means the "Order {n}" link (T1) or T2 `<h1>`. Focus rule 5 (07e): `focusAfterCardLeaves({removedIndex, groupAfter, groupRendered})` gives the next card in the group, else the previous, else the group heading, else the list heading. | `mainAction`, `focusAfterCardLeaves`, `FocusableAction`, `CardLeftFocusTarget` |
 | Time zone | The snapshot has an optional `timeZone` (IANA, validated with `Intl`); the server always sends `config.orders.timeZone` (`CAFE_TIME_ZONE`, default `America/New_York`). Protocol stays 1. Answers tablet Q1. | `SnapshotMessage['timeZone']`, `isTimeZone` |
 
-### 11.2 `@kirks/design-system` 0.6.3
+### 11.2 `@levelbrew/design-system` 0.6.3
 
 `DESIGN_SYSTEM_VERSION` and the package version are `0.6.3`; `tokens.css` is unchanged (header 0.3.1), so `pnpm tokens:check` stays in sync.
 
@@ -666,7 +666,7 @@ Run against this stage, without app changes: phone 24 of 135 tests fail (menu, b
 
 ### 11.6 Test counts (stage A)
 
-`@kirks/orders` 555 (9 files), `@kirks/server` 90 (8 files), `@kirks/design-system` 193 (14 files): 838, all passing. `pnpm tokens:check` in sync. Typecheck and build pass for the three packages; ESLint and Prettier clean on them.
+`@levelbrew/orders` 555 (9 files), `@levelbrew/server` 90 (8 files), `@levelbrew/design-system` 193 (14 files): 838, all passing. `pnpm tokens:check` in sync. Typecheck and build pass for the three packages; ESLint and Prettier clean on them.
 
 ---
 
@@ -676,13 +676,13 @@ Run against this stage, without app changes: phone 24 of 135 tests fail (menu, b
 
 Symptom: `mark_unavailable` with `fromOrder` on an order that was already Canceled or Picked up got `refusal: invalid` ("unknown order") instead of `conflict {status}` (§4; tablet T3-6).
 
-Cause: not the state machine. `markUnavailable` in `@kirks/orders` already answers `conflict {status}` for any order it is given that is not Received or Being made (a test now pins this for `cancelled` and `picked_up`, `machine.test.ts`). The server (`apps/server/src/service.ts` `markUnavailable`) passed it only the open orders (`ACTIVE`), so a closed order was "unknown" to it. Fix: the server also passes the order named in `fromOrder`, whatever its status. Menu-screen use (no `fromOrder`) is unchanged. New test in `apps/server/src/sync.test.ts` (B6 from a Canceled and from a Picked up order: `conflict` with the real status, menu untouched); it fails without the fix.
+Cause: not the state machine. `markUnavailable` in `@levelbrew/orders` already answers `conflict {status}` for any order it is given that is not Received or Being made (a test now pins this for `cancelled` and `picked_up`, `machine.test.ts`). The server (`apps/server/src/service.ts` `markUnavailable`) passed it only the open orders (`ACTIVE`), so a closed order was "unknown" to it. Fix: the server also passes the order named in `fromOrder`, whatever its status. Menu-screen use (no `fromOrder`) is unchanged. New test in `apps/server/src/sync.test.ts` (B6 from a Canceled and from a Picked up order: `conflict` with the real status, menu untouched); it fails without the fix.
 
 Left in place on purpose: the tablet's workaround in `apps/tablet/src/actions/actions.ts` (reads `invalid` plus a canceled or picked-up order as a conflict, test in `screens.test.tsx`). It is now never reached with the real server and can be removed later (tablet notes New-1, Q6). No tablet test broke.
 
 ### 12.2 Version 0.6.6
 
-`@kirks/design-system` `package.json` and `DESIGN_SYSTEM_VERSION` are `0.6.6`, matching `docs/design-system/README.md`; the version test in `tailwind.test.ts` says 0.6.6 (it still requires the README to carry a changelog row for it). `tokens.css` is unchanged (header 0.3.1). `.vitest/` is in `.gitignore`.
+`@levelbrew/design-system` `package.json` and `DESIGN_SYSTEM_VERSION` are `0.6.6`, matching `docs/design-system/README.md`; the version test in `tailwind.test.ts` says 0.6.6 (it still requires the README to carry a changelog row for it). `tokens.css` is unchanged (header 0.3.1). `.vitest/` is in `.gitignore`.
 
 One more fix found by `pnpm test`, already failing at the tablet commit: the CSS check (`tailwind.test.ts`, "no class used anywhere ... breaks the rule") reported `.container` (`max-width: 1024px`) because the word "container" appears in app code (a variable name in `apps/tablet/src/app/focus.ts` and the test harnesses). Tailwind's scanner took it as the `container` utility. `container` is now in the `@source not inline(...)` list in `packages/design-system/src/styles/utilities.css`, with the other bare utilities that are never generated.
 
@@ -761,7 +761,7 @@ No fixed sleeps: every wait is an assertion on visible state. The only real-time
 | Check | Result |
 | --- | --- |
 | `pnpm typecheck` | pass (all five packages); `pnpm exec tsc -p e2e` pass |
-| `pnpm test` | **1102 passed**: `@kirks/orders` 556 (+1), `@kirks/server` 91 (+1), `@kirks/design-system` 193, phone 159, tablet 103. The phone's `menu.test.tsx` "P0-6 server unreachable" failed once in one full run (timing) and passed in 5 later runs, alone and in full (watch it). |
+| `pnpm test` | **1102 passed**: `@levelbrew/orders` 556 (+1), `@levelbrew/server` 91 (+1), `@levelbrew/design-system` 193, phone 159, tablet 103. The phone's `menu.test.tsx` "P0-6 server unreachable" failed once in one full run (timing) and passed in 5 later runs, alone and in full (watch it). |
 | `pnpm build` | pass |
 | `pnpm tokens:check` | in sync |
 | `pnpm lint` | ESLint 0 errors, 19 warnings (all `react-refresh/only-export-components` in `apps/phone/src`, not touched in step 4); Prettier clean |
@@ -788,7 +788,7 @@ No fixed sleeps: every wait is an assertion on visible state. The only real-time
 
 First recorded runs (see `e2e/runs/README.md`): three clean-tree runs on commit `9de5ff3` (19 passed each, 35 to 37 s), plus one earlier trial run on `9ee457c` made while the run script was being written (tree not clean, also 19 passed). Phase 6 added five more, all 19 passed: 2026-12-08 21:40, 2026-12-09 06:13, 06:48, 07:09 and 07:23 (the latest, `2026-12-09_0723_f466a57`, at design system 0.6.10). The index in `e2e/runs/README.md` is the full list.
 
-**Test counts after this change.** `pnpm typecheck` pass; `pnpm test` **1101 passed** (`@kirks/orders` 556, `@kirks/server` 91, `@kirks/design-system` 192 (one test of the removed `focusable` alias was removed with it), phone 159, tablet 103); `pnpm build` pass; `pnpm tokens:check` in sync; `pnpm lint` 0 errors, 19 warnings (the known `react-refresh` ones in the phone app), Prettier clean; phone suite run 10 times in a row with 10 busy processes running: 10 of 10 passed (before the fix about 1 in 3 failed under the same load).
+**Test counts after this change.** `pnpm typecheck` pass; `pnpm test` **1101 passed** (`@levelbrew/orders` 556, `@levelbrew/server` 91, `@levelbrew/design-system` 192 (one test of the removed `focusable` alias was removed with it), phone 159, tablet 103); `pnpm build` pass; `pnpm tokens:check` in sync; `pnpm lint` 0 errors, 19 warnings (the known `react-refresh` ones in the phone app), Prettier clean; phone suite run 10 times in a row with 10 busy processes running: 10 of 10 passed (before the fix about 1 in 3 failed under the same load).
 
 ### 12.6 Phase 6: fixes from QA code review 1 (2026-12-08)
 
@@ -806,7 +806,7 @@ First recorded runs (see `e2e/runs/README.md`): three clean-tree runs on commit 
 
 Origin checks, endpoint rules and keys only constrain what a program or page can do through the apps' own door. They don't make the server safe on an untrusted network: there is still no login (§9.3a).
 
-**Test counts after this phase.** `pnpm test` **1117 passed** (`@kirks/orders` 558, `@kirks/server` 98, `@kirks/design-system` 192, phone 161, tablet 108). Typecheck, lint (0 errors, the 19 known `react-refresh` warnings), `pnpm build` and `pnpm tokens:check` pass. New tests: origin (4), config start-up checks (2), push endpoint rules (1 in `@kirks/orders`) and subscription cap (1), checkout key (1 in `@kirks/orders`), dev-panel gating (2 phone, 3 tablet), offline banner time (2).
+**Test counts after this phase.** `pnpm test` **1117 passed** (`@levelbrew/orders` 558, `@levelbrew/server` 98, `@levelbrew/design-system` 192, phone 161, tablet 108). Typecheck, lint (0 errors, the 19 known `react-refresh` warnings), `pnpm build` and `pnpm tokens:check` pass. New tests: origin (4), config start-up checks (2), push endpoint rules (1 in `@levelbrew/orders`) and subscription cap (1), checkout key (1 in `@levelbrew/orders`), dev-panel gating (2 phone, 3 tablet), offline banner time (2).
 
 ### 12.7 Phase 6: fixes from QA Checkpoint 6 (2026-12-09)
 
@@ -823,7 +823,7 @@ Fixes for QA's code review rerun (issues 10 to 15) and the sync check (issue 1),
 | Review 1 issue 15 (minor) | `checkCheckout` now checks R1, R2, then `invalid` (empty cart first), as §3.3 and §4 say; before, the empty cart was refused first. Test added for an empty cart while closed and while paused. Contract §5.6 says only that `invalid` is "before payment" and doesn't give its place among R1 to R4: UX may want to add "after R1 and R2" (not edited here). | `checkout.ts`, `checkout.test.ts` |
 | Setup S-3 and sync check note 1 | QA stack: the cause of `phone preview exited early (1)` was Vite's per-project lock (a second build or preview of the same app exits with "Found another Vite build/preview process"); builds and previews now pass `--bypass-lock`. Also: previews' and builds' output kept in the run's server log, 3 start attempts with fresh ports and folder, ports from 20000 to 29999 checked free, a `TMPDIR` per run, the summary's `Target` says "running apps (real stack ...)" when the `stack` fixture was used. Shown with a throwaway spec: 12 pairs of concurrent runs (24 stack starts, 2 workers each) all passed with no retry; in a first trial with retries but without `--bypass-lock`, 10 of 12 runs failed all 3 attempts (the printed output named the lock). | `tests/qa/lib/stack.ts`, `summary-reporter.ts`, `tests/qa/README.md` |
 
-**Test counts after this batch.** `pnpm test` **1131 passed** (`@kirks/orders` 561, `@kirks/server` 101, `@kirks/design-system` 196, phone 165, tablet 108). Typecheck, lint (0 errors, the 19 known warnings), `pnpm build` and `pnpm tokens:check` pass.
+**Test counts after this batch.** `pnpm test` **1131 passed** (`@levelbrew/orders` 561, `@levelbrew/server` 101, `@levelbrew/design-system` 196, phone 165, tablet 108). Typecheck, lint (0 errors, the 19 known warnings), `pnpm build` and `pnpm tokens:check` pass.
 
 ### 12.8 Phase 6: follow-up batch (2026-12-09)
 
@@ -834,7 +834,7 @@ Fixes for QA's code review rerun (issues 10 to 15) and the sync check (issue 1),
 
 **Measured overflow** (throwaway Playwright script outside the repo, production builds, real server, root font size 200%): phone menu, P2 option rows, cart (two items, with Change and Remove) and order page with the P6-N9 banner, each at 390 and 320 wide: **0 px**. Tablet T2 and T5 at 1024 wide: **0 px**. At 1024 px and 200% text the T5 "Mark unavailable" button is as wide as the row, so it sits under the title and fills the row.
 
-**Test counts.** `pnpm test` **1133 passed** (`@kirks/orders` 561, `@kirks/server` 101, `@kirks/design-system` 198, phone 165, tablet 108). Typecheck, lint (0 errors, 19 known warnings), build and `tokens:check` pass. `pnpm test:e2e` was not run (QA is re-running).
+**Test counts.** `pnpm test` **1133 passed** (`@levelbrew/orders` 561, `@levelbrew/server` 101, `@levelbrew/design-system` 198, phone 165, tablet 108). Typecheck, lint (0 errors, 19 known warnings), build and `tokens:check` pass. `pnpm test:e2e` was not run (QA is re-running).
 
 ### 12.9 Phase 6: QA final re-check fixes (2026-12-09)
 
@@ -851,11 +851,11 @@ Design system **0.6.8** (README changelog row of 2026-12-09).
 
 **Measured in a browser** (throwaway Playwright script outside the repo, production builds, real server, root font size 200%). N2: Tab through P2 (Latte) at 390 and 320 wide: every option row's top edge is at or below the header's bottom edge plus the ring (the 320 px Extra shot and Vanilla syrup rows are 468 and 564 px tall, taller than the 381 px clear area, so their top edge aligns to the header; before the fix their tops were at 36 px and -12 px, under an 80 px header); at 390 both rows end above the bottom bar. N1: `/basket` with the server refusing connections and the phone clock a day ahead and a day behind: no "empty" text, and the saved Latte shows once the server answers. Badge: "Received" at 320 wide: 192 px wide, 116 px tall, "Recei / ved" before, no mid-word break after, on the order page and the Your orders card; 233 px, one line, at 390; "Swap or refund needed" is one line (221 px) with room.
 
-**Test counts.** `pnpm test` **1137 passed** (`@kirks/orders` 561, `@kirks/server` 102, `@kirks/design-system` 200, phone 166, tablet 108). Typecheck, lint (0 errors, 19 known warnings), build and `tokens:check` pass. `pnpm test:e2e`: 19 passed, run `e2e/runs/2026-12-09_0648_c8e8df8`.
+**Test counts.** `pnpm test` **1137 passed** (`@levelbrew/orders` 561, `@levelbrew/server` 102, `@levelbrew/design-system` 200, phone 166, tablet 108). Typecheck, lint (0 errors, 19 known warnings), build and `tokens:check` pass. `pnpm test:e2e`: 19 passed, run `e2e/runs/2026-12-09_0648_c8e8df8`.
 
 **State-ID audit** (throwaway script; every state ID in the state tables of the two flows against the notes' state maps and `apps/*/src`; ranges such as "P3-2 to P3-9" count as covered). Phone: 150 IDs (P0 to P7, P6-C, P6-N, P6-S, P6-P, PN); tablet: 95 IDs (T0 to T6, OC-1 to OC-48). None is missing from the notes (71 phone and 84 tablet are named in a row; 77 phone and 11 tablet are covered by a range row). IDs with no literal reference in `apps/<app>/src` (code or test), listed in the hand-off report.
 
-**State-ID audit, follow-up (2026-12-09).** Every ID the audit flagged now has a code reference (a header comment in the screen or card that renders it) and a test reference in `apps/<app>/src`, except OC-5, OC-6, OC-21 and OC-35 on the tablet, which are "nothing reaches the tablet" states by design and are tested on the server (`apps/server/src/sync.test.ts`, titles "C2 / OC-5", "C2a / OC-6", "B1 ... OC-21", "C7 / OC-35"). New tests: phone P0-1a, P1-9, P5-14, P6-21, P6-C8, P6-P4 and P6-P5 (scripted refund state), P6-S3, P7-4; tablet OC-2, OC-3, OC-4 (live), OC-10, OC-16, OC-45, OC-47, T1-7, T5-1, T5-2, plus assertions for OC-17, OC-25, OC-26. The state maps in both build notes name the test for each. The phone's P3-12, P3-12a and P3-12b (the cart loading states UX added after this audit, flow 2026-12-09a) are built: strings and announcements in `@kirks/orders` (commit `5b94293`), `BasketScreen.tsx` and its tests in `basket.test.tsx` (commit `9cbbc97`). With saved lines and no menu yet, the cart shows P3-12 (loading), then P3-12a (offline, "Try again") or P3-12b (server failure, "Try again"), with "Choose pickup time" blocked while the menu is missing (`blocked.basket_loading`); the cart is "empty" (P3-3) only when it has no saved lines. See the phone notes section 9.
+**State-ID audit, follow-up (2026-12-09).** Every ID the audit flagged now has a code reference (a header comment in the screen or card that renders it) and a test reference in `apps/<app>/src`, except OC-5, OC-6, OC-21 and OC-35 on the tablet, which are "nothing reaches the tablet" states by design and are tested on the server (`apps/server/src/sync.test.ts`, titles "C2 / OC-5", "C2a / OC-6", "B1 ... OC-21", "C7 / OC-35"). New tests: phone P0-1a, P1-9, P5-14, P6-21, P6-C8, P6-P4 and P6-P5 (scripted refund state), P6-S3, P7-4; tablet OC-2, OC-3, OC-4 (live), OC-10, OC-16, OC-45, OC-47, T1-7, T5-1, T5-2, plus assertions for OC-17, OC-25, OC-26. The state maps in both build notes name the test for each. The phone's P3-12, P3-12a and P3-12b (the cart loading states UX added after this audit, flow 2026-12-09a) are built: strings and announcements in `@levelbrew/orders` (commit `5b94293`), `BasketScreen.tsx` and its tests in `basket.test.tsx` (commit `9cbbc97`). With saved lines and no menu yet, the cart shows P3-12 (loading), then P3-12a (offline, "Try again") or P3-12b (server failure, "Try again"), with "Choose pickup time" blocked while the menu is missing (`blocked.basket_loading`); the cart is "empty" (P3-3) only when it has no saved lines. See the phone notes section 9.
 
 ### 12.10 Phase 6: button labels wrap between words only (design system 0.6.10, QA N1, 2026-12-09)
 
@@ -884,7 +884,7 @@ At 1024 px wide with 200% text: the order card actions row (Undo, Mark ready) an
 
 **Open: tablet banner at 320 px, 200% text.** The banner's content box is only 156 px wide there (4 px edge, 16 px padding at 200%, tablet side margins), the icon and gap take 72, and "Turn on sounds" needs 187 px for its longest word plus the button's padding. A word that doesn't fit its row can't both keep `min-inline-size: min-content` and fit, so the button extends 23 px past the banner. Before this change the label broke mid-word instead. 320 px is a phone width; the tablet app targets 1024 px and up. Question for Design Systems in the hand-off (recommended: say the tablet banner check starts at 390 px, or say which of case 4 or the overflow wins).
 
-**Test counts.** `pnpm test` **1176 passed** (`@kirks/orders` 565, `@kirks/server` 102, `@kirks/design-system` 207, phone 184, tablet 118). Typecheck, lint (0 errors, 19 known warnings), build and `tokens:check` pass. `pnpm test:e2e`: 19 passed, run `e2e/runs/2026-12-09_0723_f466a57`.
+**Test counts.** `pnpm test` **1176 passed** (`@levelbrew/orders` 565, `@levelbrew/server` 102, `@levelbrew/design-system` 207, phone 184, tablet 118). Typecheck, lint (0 errors, 19 known warnings), build and `tokens:check` pass. `pnpm test:e2e`: 19 passed, run `e2e/runs/2026-12-09_0723_f466a57`.
 
 ### 12.11 Barista passcode (design system 0.7.0, 2026-12-10)
 
@@ -893,4 +893,16 @@ The tablet needs a passcode for the barista role. Server: `apps/server/src/passc
 **Decisions made in code (the user's brief left the choice).** Questions go over the existing WebSocket as two pre-`hello` messages (not an HTTP endpoint): the origin check already covers them, there is no CORS to open for a POST, and the tests reuse the fake socket. Tokens are HMACs keyed by a stored random secret and the passcode (§9.3a); the secret, not the passcode, is what a database copy would hold.
 
 **Test counts.** `pnpm test`: see the build report `docs/reviews/order-ahead-passcode/05-build.md` for the final numbers. `pnpm test:e2e` (default, no passcode): 19 passed. `pnpm test:e2e:passcode`: 4 passed.
+
+## 13. LEVEL Brew rebrand: design system 0.8.0 (2026-12-14)
+
+Brand direction A "Roast", product name "LEVEL Brew". Built from design system 0.8.0 (`docs/design-system/`, `docs/reviews/level-brew-brand/07-design-systems-apply.md`), the UX rename list (`docs/ux/order-ahead/rename-to-level-brew.md`) and the brand values (`docs/brand/level-brew/direction-a-final-values.md`). Full report: `docs/reviews/level-brew-brand/08-build-rebrand.md`.
+
+- **Tokens and version.** `pnpm tokens` regenerated `src/tokens/*` from `tokens.css` 0.8.0. `token-pipeline.ts` maps `--font-family-display` to `--font-heading` (utility `font-heading`; not `font-display`, which is also a CSS property). `DESIGN_SYSTEM_VERSION`, `package.json` and `TOKENS_VERSION` are all `0.8.0`. `--color-brand-accent` becomes the colour utilities like the other roles.
+- **Fonts.** Self-hosted variable woff2 in `packages/design-system/src/fonts/` (Public Sans `wght` 400 to 700, 22,772 B; Fraunces `wght` 600 to 700, `SOFT` 100 pinned, `opsz` kept, 50,364 B; OFL texts and a README with the subset commands). `src/styles/fonts.css` has the `@font-face` rules (`font-display: swap`) and the three fallback faces (numbers are estimates). `pnpm fonts` copies the files to `apps/*/public/fonts/` (fixed names; `pnpm fonts:check`; the apps' `dev` and `build` run it first). Both `index.html` files preload both files with `crossorigin`; the phone service worker caches both (`FONT_CACHE` `level-brew-fonts-v1`; no other caching). `base.css`: `h1` and `h2` use the display family with `SOFT` 100 and auto optical size. **Decision F1:** the order number and the tablet clock use `font-base font-numeric` (Public Sans, tabular), because Fraunces has no tabular figures (checked: `docs/reviews/level-brew-brand/06-build-fonts.md`); the first name on tablet order cards uses `font-heading`.
+- **Icons and manifest.** `apps/phone/scripts/icons.ts` exports the PNGs and the ICO from the four SVG sources in `docs/brand/level-brew/icon/` (Chromium through Playwright, no new dependency). The tablet gets the two favicon files and links. Manifest `name` and `short_name` "LEVEL Brew", `theme_color` and `background_color` `#F8F0E0`. **Drift check** (`icons:check`, in `pnpm tokens:check` and `App.test.tsx`): see `order-ahead-phone.md` §6.
+- **Name.** `app.name`, `app.short_name` and the phone `app.title` are "LEVEL Brew"; the tablet `app.title` is "LEVEL Brew counter". README, NOTICE (the trademark sentence names LEVEL Brew; both OFL notices added), page titles and tests follow.
+- **Package scope.** `@kirks/*` became `@levelbrew/*` in its own commit. Storage keys (`kirks.phone.*`, `kirks.tablet.*`), database file names and protocol names are unchanged on purpose, so devices already in use stay signed in and keep their carts.
+- **One component fix.** `OptionChooser`: the 1 px hidden input moved from `start-0` to `start-4`. With the 12 px radius the old spot was outside the row's rounded corner, so a scripted `check({ force: true })` hit the page behind it (17 of 19 e2e tests failed on the first run). Real taps were not affected.
+- **Test counts.** `pnpm test`: orders 591, server 132, design-system 242, phone 188, tablet 171, `test:scripts` 9. `pnpm test:e2e`: 19 passed; `pnpm test:e2e:passcode`: 7 passed.
 

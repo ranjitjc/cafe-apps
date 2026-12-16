@@ -21,9 +21,9 @@
   <dl class="pv-meta">
     <dt>Feature</dt><dd>order-ahead-phone</dd>
     <dt>Screen</dt><dd>P4 Pickup time: "ASAP" or "Later today" with a time in 15-minute steps.</dd>
-    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07d) §4.5, F1, copy deck §5.1 and §5.2; contract rev 5; spec <code>features/order-ahead-phone.md</code> "P4"</dd>
-    <dt>Design system</dt><dd>0.3.1 (2026-12-04)</dd>
-    <dt>Banner announcements</dt><dd>Banner announcements follow design system 0.6.2 (components.md §9)</dd>
+    <dt>Built from</dt><dd><code>docs/ux/order-ahead-phone/flow.md</code> (revision 2026-12-07d) §4.5, F1, copy deck §5.1 and §5.2; contract rev 6; spec <code>features/order-ahead-phone.md</code> "P4"</dd>
+    <dt>Design system</dt><dd>0.8.0 (2026-12-14); first built on 0.3.1 (2026-12-04)</dd>
+    <dt>Banner announcements</dt><dd>Banner announcements follow design system 0.8.0 (rule from 0.6.2;components.md §9)</dd>
     <dt>Frames</dt><dd>390 × 844 px phone. The time list is a native <code>&lt;select&gt;</code>, so the phone's own picker opens; the frame shows it closed.</dd>
     <dt>Form</dt><dd>Every frame wraps the choices (fieldset and time select) and "Continue" in one <code>&lt;form&gt;</code>; "Continue" is a primary <code>&lt;button type="submit"&gt;</code>, so the P4-3 and P4-5 checks run on submit (Design Systems decision 2). The form uses <code>display: contents</code> in the preview so the sticky bottom bar keeps its place; Build can structure the layout as it likes as long as the button stays inside the form.</dd>
     <dt>Assumptions</dt><dd>Sample clock: now 10:08&#8239;AM, last pickup 4:30&#8239;PM (30 minutes before a sample 5:00&#8239;PM close, A1 unconfirmed). The select's empty first option has no text (no copy needed). Back action: "Back" (<code>common.back</code>), accessible name "Back to cart".</dd>

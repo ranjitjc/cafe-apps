@@ -2,7 +2,7 @@
  * Countdown (components.md §13). Time left is always text (role="timer", never announced per
  * tick); the bar is decorative and only for the Undo seconds. {m} rounds up, never 0.
  */
-import { fill, minutesLeft, phoneCopy, secondsLeft, tabletCopy, type Iso } from '@kirks/orders';
+import { fill, minutesLeft, phoneCopy, secondsLeft, tabletCopy, type Iso } from '@levelbrew/orders';
 import { timing } from '../tokens/tokens.ts';
 
 export type MinutesFormat = 'barista' | 'customer' | 'summary';

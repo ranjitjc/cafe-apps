@@ -5,7 +5,7 @@ export const CAFE_LOCALE = 'en-US';
 export const CAFE_CURRENCY = 'USD';
 
 /**
- * "{amount}" in the cafe's currency (A9: US dollars, Kirk's Cafe is in New York): "$" straight
+ * "{amount}" in the cafe's currency (A9: US dollars, LEVEL Brew is in New York): "$" straight
  * before the number, two decimals, a comma between thousands: "$4.60", "$1,020.00". Never
  * "US$" (an `en-GB` format with USD gives that) or a trailing currency code. Option prices add
  * a "+" in front: use `formatPriceDelta`.

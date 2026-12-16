@@ -6,7 +6,7 @@
  * "this tablet" goes over the tablet's own connection instead (target `self`).
  * Accepted by the server only with DEV_TOOLS=1 (build notes §9.7).
  */
-import { PROTOCOL_VERSION, parseServerMessage, type ClientMessage } from '@kirks/orders';
+import { PROTOCOL_VERSION, parseServerMessage, type ClientMessage } from '@levelbrew/orders';
 import { newId } from '../config.ts';
 import type { WebSocketLike } from '../sync/connection.ts';
 

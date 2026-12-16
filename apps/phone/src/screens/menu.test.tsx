@@ -2,9 +2,9 @@
  * P0 ordering banners, P1 Menu and P7 Your orders (phone flow §4.1, §4.2, §4.13), driven through
  * the real app and SyncClient on a scripted server.
  */
-import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
-import { phoneCopy, phoneText } from '@kirks/orders';
-import { T0, testConfig, testMenu } from '@kirks/orders/test-fixtures';
+import { expectNoAxeViolations } from '@levelbrew/design-system/test-utils';
+import { phoneCopy, phoneText } from '@levelbrew/orders';
+import { T0, testConfig, testMenu } from '@levelbrew/orders/test-fixtures';
 import { act, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {
@@ -21,7 +21,7 @@ import {
   user,
   view,
 } from '../test/harness.tsx';
-import { orderingState } from '@kirks/orders';
+import { orderingState } from '@levelbrew/orders';
 
 const closedAt = new Date('2026-12-05T16:45:00.000Z');
 
@@ -45,7 +45,7 @@ describe('P1 Menu', () => {
     expect(
       screen.getByRole('link', { name: phoneCopy['menu.basket_button.empty'] }),
     ).toHaveAttribute('href', '/basket');
-    expect(document.title).toBe("Menu · Kirk's Cafe");
+    expect(document.title).toBe('Menu · LEVEL Brew');
     await expectNoAxeViolations(document.body);
   });
 
@@ -53,7 +53,7 @@ describe('P1 Menu', () => {
     const h = setup({ online: false });
     await h.tick(0);
     expect(screen.getByText(phoneCopy['menu.first_load_offline'])).toBeInTheDocument();
-    expect(document.title).toBe("Menu · Kirk's Cafe");
+    expect(document.title).toBe('Menu · LEVEL Brew');
     h.setOnline(true);
     await user().click(screen.getByRole('button', { name: phoneCopy['common.try_again'] }));
     await h.connect();
@@ -125,7 +125,7 @@ describe('P1 Menu', () => {
     expect(basket).toHaveTextContent(phoneText('menu.basket_button', { count: 1 }));
     await h.tick(50);
     expect(document.activeElement).toHaveAccessibleName(/Latte/);
-    expect(document.title).toBe("Menu · Kirk's Cafe");
+    expect(document.title).toBe('Menu · LEVEL Brew');
   });
 });
 

@@ -3,8 +3,8 @@
  * screens use to read them. Created once per app start; nothing here talks to the network until
  * the T0 tap calls `start()`.
  */
-import { fill, formatTime, tabletCopy, webCueStorage, type CueStorage } from '@kirks/orders';
-import { useNow } from '@kirks/design-system';
+import { fill, formatTime, tabletCopy, webCueStorage, type CueStorage } from '@levelbrew/orders';
+import { useNow } from '@levelbrew/design-system';
 import { createContext, useContext, useLayoutEffect, useSyncExternalStore } from 'react';
 import { ActionsController, type ActionsUi } from '../actions/actions.ts';
 import { AlertsController } from '../alerts/alerts.ts';
@@ -192,7 +192,7 @@ export function useBlockedReason(): string | null {
 }
 
 /**
- * Page title (copy deck §4.5): "{screen title} · Kirk's Cafe counter", set on every screen
+ * Page title (copy deck §4.5): "{screen title} · LEVEL Brew counter", set on every screen
  * change and only then. Dialogs and states never change it; it is never announced. A layout
  * effect, so it is set in the same step as the screen's focus handling (§4.5.3 rule 1).
  */

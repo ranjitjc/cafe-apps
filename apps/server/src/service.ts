@@ -7,7 +7,7 @@
  * - Every handler is synchronous (node:sqlite and the payment stub are synchronous), so Node runs
  *   each request to completion before the next: requests to an order are applied one at a time,
  *   in arrival order (first request wins, §5.8).
- * - Uses @kirks/orders for every rule; it never decides an order transition itself.
+ * - Uses @levelbrew/orders for every rule; it never decides an order transition itself.
  * - After any refund it refunds through the payment stub and calls `confirmRefund` (S7).
  * - Refusals still carry the ticked order and its events (timer changes made at the same
  *   moment), and those are saved and broadcast like any other change.
@@ -45,7 +45,7 @@ import {
   type ResultMessage,
   type UnavailableTarget,
   type WireRefusal,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import type { Clock } from './clock.ts';
 import type { Logger } from './logger.ts';
 import type { PaymentProvider } from './payment.ts';

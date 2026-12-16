@@ -5,7 +5,7 @@
  * (WCAG 1.4.4, 1.4.10). Never use this inside badges, tags or flags (they contain no time, and
  * their own rule is "wrap inside the box").
  */
-import { fill, type CopyValues } from '@kirks/orders';
+import { fill, type CopyValues } from '@levelbrew/orders';
 import { Fragment, type ReactNode } from 'react';
 
 /** One formatted time ("12:45 PM"), kept on one line. Text content is the time, unchanged. */

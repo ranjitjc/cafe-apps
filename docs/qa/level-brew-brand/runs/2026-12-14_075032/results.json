@@ -1,0 +1,839 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v20.20.2/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "level-brew-brand/",
+      "--grep",
+      "final-recheck"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 7
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_075032/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 7
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_075032/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 7
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_075032/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_075032",
+          "feature": "level-brew-brand",
+          "runId": "2026-12-14_075032"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 7,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "level-brew-brand/final-recheck-design.spec.ts",
+      "file": "level-brew-brand/final-recheck-design.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Issue 6: frame headers name design system 0.8.0 (design)",
+          "file": "level-brew-brand/final-recheck-design.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "order-ahead-phone: every frame header and preview.css name 0.8.0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:50:34.066Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e559b6fe3fe69dc75a3a-e7bde1e9e353ec38a111",
+              "file": "level-brew-brand/final-recheck-design.spec.ts",
+              "line": 12,
+              "column": 5
+            },
+            {
+              "title": "order-ahead-tablet: every frame header and preview.css name 0.8.0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 16,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:50:34.047Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e559b6fe3fe69dc75a3a-550b02295826858dc407",
+              "file": "level-brew-brand/final-recheck-design.spec.ts",
+              "line": 12,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Issue 3: blocked option name in the P2 frame (design)",
+          "file": "level-brew-brand/final-recheck-design.spec.ts",
+          "line": 30,
+          "column": 6,
+          "specs": [
+            {
+              "title": "every blocked option row (surface-disabled) draws its name in `text` (#281810) at >= 4.5",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "blocked-rows",
+                      "description": "[{\"name\":\"Soy milk\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405},{\"name\":\"Oat milk\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405},{\"name\":\"Whole milk\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405},{\"name\":\"2% milk\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405},{\"name\":\"Oat milk\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405},{\"name\":\"Soy milk\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405},{\"name\":\"Soy milk\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405},{\"name\":\"Extra shot\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405}]"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 192,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:50:34.058Z",
+                      "annotations": [
+                        {
+                          "type": "blocked-rows",
+                          "description": "[{\"name\":\"Soy milk\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405},{\"name\":\"Oat milk\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405},{\"name\":\"Whole milk\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405},{\"name\":\"2% milk\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405},{\"name\":\"Oat milk\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405},{\"name\":\"Soy milk\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405},{\"name\":\"Soy milk\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405},{\"name\":\"Extra shot\",\"fg\":\"#281810\",\"bg\":\"#E0D8C8\",\"ratio\":12.069625048356405}]"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e559b6fe3fe69dc75a3a-adda2c186e164af559e2",
+              "file": "level-brew-brand/final-recheck-design.spec.ts",
+              "line": 31,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "level-brew-brand/final-recheck.spec.ts",
+      "file": "level-brew-brand/final-recheck.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Issue 1: option rows at 320 px wide, text at 200% (app)",
+          "file": "level-brew-brand/final-recheck.spec.ts",
+          "line": 53,
+          "column": 8,
+          "specs": [
+            {
+              "title": "P2 Latte rows: every row ends inside the screen, no sideways scroll, the price stays inside its row at the inline end (wrapped under the name when needed); a long label wraps",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "rows",
+                      "description": "[\"Regular|-|right 288/320|wrapped null\",\"Large|+$0.50|right 288/320|wrapped true\",\"Whole milk|-|right 288/320|wrapped null\",\"2% milk|-|right 288/320|wrapped null\",\"Oat milk|+$0.40|right 288/320|wrapped true\",\"Soy milk|+$0.40|right 288/320|wrapped true\",\"Extra shot|+$0.60|right 288/320|wrapped true\",\"Vanilla syrup|+$0.50|right 288/320|wrapped true\"]"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1551,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:50:34.083Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "rows",
+                          "description": "[\"Regular|-|right 288/320|wrapped null\",\"Large|+$0.50|right 288/320|wrapped true\",\"Whole milk|-|right 288/320|wrapped null\",\"2% milk|-|right 288/320|wrapped null\",\"Oat milk|+$0.40|right 288/320|wrapped true\",\"Soy milk|+$0.40|right 288/320|wrapped true\",\"Extra shot|+$0.60|right 288/320|wrapped true\",\"Vanilla syrup|+$0.50|right 288/320|wrapped true\"]"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c688cbdc9ca2951ec8d-498c2068655627867e80",
+              "file": "level-brew-brand/final-recheck.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "swap picker and cart rows at 200%: nothing wider than the screen (no regression of the other row-like parts)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 3172,
+                      "error": {
+                        "message": "Error: swap confirmation at 320: nothing past the screen edge\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"fieldset.flex.min-w-0.flex-col \\\"MilkWhole milk2% milkOat milkU\\\" 32..324 of 320\",\u001b[39m\n\u001b[31m+   \"label.group.relative.scroll-margin-ring \\\"Whole milk\\\" 32..324 of 320\",\u001b[39m\n\u001b[31m+   \"label.group.relative.scroll-margin-ring \\\"2% milk\\\" 32..324 of 320\",\u001b[39m\n\u001b[31m+   \"label.group.relative.scroll-margin-ring \\\"Oat milkUnavailable+$0.40\\\" 32..324 of 320\",\u001b[39m\n\u001b[31m+   \"label.group.relative.scroll-margin-ring \\\"Soy milk+$0.40\\\" 32..324 of 320\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: swap confirmation at 320: nothing past the screen edge\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"fieldset.flex.min-w-0.flex-col \\\"MilkWhole milk2% milkOat milkU\\\" 32..324 of 320\",\u001b[39m\n\u001b[31m+   \"label.group.relative.scroll-margin-ring \\\"Whole milk\\\" 32..324 of 320\",\u001b[39m\n\u001b[31m+   \"label.group.relative.scroll-margin-ring \\\"2% milk\\\" 32..324 of 320\",\u001b[39m\n\u001b[31m+   \"label.group.relative.scroll-margin-ring \\\"Oat milkUnavailable+$0.40\\\" 32..324 of 320\",\u001b[39m\n\u001b[31m+   \"label.group.relative.scroll-margin-ring \\\"Soy milk+$0.40\\\" 32..324 of 320\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at wide (/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts:110:70)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts:118:7",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts",
+                          "column": 70,
+                          "line": 110
+                        },
+                        "snippet": " \u001b[90m 108 |\u001b[39m           \u001b[36mreturn\u001b[39m { out\u001b[33m,\u001b[39m sw\u001b[33m:\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth\u001b[33m,\u001b[39m vw }\u001b[33m;\u001b[39m\n \u001b[90m 109 |\u001b[39m         })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 110 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(o\u001b[33m.\u001b[39mout\u001b[33m,\u001b[39m \u001b[32m`${where}: nothing past the screen edge`\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 111 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(o\u001b[33m.\u001b[39msw\u001b[33m,\u001b[39m \u001b[32m`${where}: no sideways scroll`\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(o\u001b[33m.\u001b[39mvw)\u001b[33m;\u001b[39m\n \u001b[90m 112 |\u001b[39m       }\u001b[33m;\u001b[39m\n \u001b[90m 113 |\u001b[39m       \u001b[36mawait\u001b[39m wide(\u001b[32m`swap picker at ${size.name}`\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts",
+                            "column": 70,
+                            "line": 110
+                          },
+                          "message": "Error: swap confirmation at 320: nothing past the screen edge\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"fieldset.flex.min-w-0.flex-col \\\"MilkWhole milk2% milkOat milkU\\\" 32..324 of 320\",\u001b[39m\n\u001b[31m+   \"label.group.relative.scroll-margin-ring \\\"Whole milk\\\" 32..324 of 320\",\u001b[39m\n\u001b[31m+   \"label.group.relative.scroll-margin-ring \\\"2% milk\\\" 32..324 of 320\",\u001b[39m\n\u001b[31m+   \"label.group.relative.scroll-margin-ring \\\"Oat milkUnavailable+$0.40\\\" 32..324 of 320\",\u001b[39m\n\u001b[31m+   \"label.group.relative.scroll-margin-ring \\\"Soy milk+$0.40\\\" 32..324 of 320\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  108 |           return { out, sw: document.documentElement.scrollWidth, vw };\n  109 |         });\n> 110 |         expect.soft(o.out, `${where}: nothing past the screen edge`).toEqual([]);\n      |                                                                      ^\n  111 |         expect.soft(o.sw, `${where}: no sideways scroll`).toBeLessThanOrEqual(o.vw);\n  112 |       };\n  113 |       await wide(`swap picker at ${size.name}`);\n    at wide (/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts:110:70)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts:118:7"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts",
+                            "column": 59,
+                            "line": 111
+                          },
+                          "message": "Error: swap confirmation at 320: no sideways scroll\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m320\u001b[39m\nReceived:    \u001b[31m324\u001b[39m\n\n  109 |         });\n  110 |         expect.soft(o.out, `${where}: nothing past the screen edge`).toEqual([]);\n> 111 |         expect.soft(o.sw, `${where}: no sideways scroll`).toBeLessThanOrEqual(o.vw);\n      |                                                           ^\n  112 |       };\n  113 |       await wide(`swap picker at ${size.name}`);\n  114 |       // the choice page of one swap target (the \"Swap for\" confirmation with the price difference)\n    at wide (/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts:111:59)\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts:118:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:50:34.073Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_075032/artifacts/level-brew-brand-final-rec-901de-f-the-other-row-like-parts--chromium/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_075032/artifacts/level-brew-brand-final-rec-901de-f-the-other-row-like-parts--chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIGFwcHMgc3RhcnQsIGF0dGVtcHQgMTogc2VydmVyIDIzMDA2LCBwaG9uZSAyOTg1MCwgdGFibGV0IDI1MDE3LCBmb2xkZXIgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLUxmT0l6SyAtLS0KW3Bob25lIGJ1aWxkXSBleGl0IDAKG1szM21bcGx1Z2luIGJ1aWx0aW46dml0ZS1yZXBvcnRlcl0gG1szMzsxbQooISkgU29tZSBjaHVua3MgYXJlIGxhcmdlciB0aGFuIDUwMCBrQiBhZnRlciBtaW5pZmljYXRpb24uIENvbnNpZGVyOgotIFVzaW5nIGR5bmFtaWMgaW1wb3J0KCkgdG8gY29kZS1zcGxpdCB0aGUgYXBwbGljYXRpb24KLSBVc2UgYnVpbGQucm9sbGRvd25PcHRpb25zLm91dHB1dC5jb2RlU3BsaXR0aW5nIHRvIGltcHJvdmUgY2h1bmtpbmc6IGh0dHBzOi8vcm9sbGRvd24ucnMvcmVmZXJlbmNlL091dHB1dE9wdGlvbnMuY29kZVNwbGl0dGluZwotIEFkanVzdCBjaHVuayBzaXplIGxpbWl0IGZvciB0aGlzIHdhcm5pbmcgdmlhIGJ1aWxkLmNodW5rU2l6ZVdhcm5pbmdMaW1pdC4bWzBtG1szOW0KW3RhYmxldCBidWlsZF0gZXhpdCAwChtbMzNtW3BsdWdpbiBidWlsdGluOnZpdGUtcmVwb3J0ZXJdIBtbMzM7MW0KKCEpIFNvbWUgY2h1bmtzIGFyZSBsYXJnZXIgdGhhbiA1MDAga0IgYWZ0ZXIgbWluaWZpY2F0aW9uLiBDb25zaWRlcjoKLSBVc2luZyBkeW5hbWljIGltcG9ydCgpIHRvIGNvZGUtc3BsaXQgdGhlIGFwcGxpY2F0aW9uCi0gVXNlIGJ1aWxkLnJvbGxkb3duT3B0aW9ucy5vdXRwdXQuY29kZVNwbGl0dGluZyB0byBpbXByb3ZlIGNodW5raW5nOiBodHRwczovL3JvbGxkb3duLnJzL3JlZmVyZW5jZS9PdXRwdXRPcHRpb25zLmNvZGVTcGxpdHRpbmcKLSBBZGp1c3QgY2h1bmsgc2l6ZSBsaW1pdCBmb3IgdGhpcyB3YXJuaW5nIHZpYSBidWlsZC5jaHVua1NpemVXYXJuaW5nTGltaXQuG1swbRtbMzltCltwaG9uZSBwcmV2aWV3XSAgIBtbMzJt4p6cG1szOW0gIBtbMW1Mb2NhbBtbMjJtOiAgIBtbMzZtaHR0cDovLzEyNy4wLjAuMTobWzFtMjk4NTAbWzIybS8bWzM5bQpbdGFibGV0IHByZXZpZXddICAgG1szMm3inpwbWzM5bSAgG1sxbUxvY2FsG1syMm06ICAgG1szNm1odHRwOi8vMTI3LjAuMC4xOhtbMW0yNTAxNxtbMjJtLxtbMzltCi0tLSBzZXJ2ZXIgc3RhcnQsIGF0dGVtcHQgMSAocG9ydCAyMzAwNikgLS0tCihub2RlOjc4NjkpIEV4cGVyaW1lbnRhbFdhcm5pbmc6IFNRTGl0ZSBpcyBhbiBleHBlcmltZW50YWwgZmVhdHVyZSBhbmQgbWlnaHQgY2hhbmdlIGF0IGFueSB0aW1lCihVc2UgYG5vZGUgLS10cmFjZS13YXJuaW5ncyAuLi5gIHRvIHNob3cgd2hlcmUgdGhlIHdhcm5pbmcgd2FzIGNyZWF0ZWQpCltzZXJ2ZXJdIExFVkVMIEJyZXcgb3JkZXIgc2VydmVyLCBwcm90b2NvbCB2MQpbc2VydmVyXSBkYXRhYmFzZSAvdmFyL2ZvbGRlcnMvYjgveG42dmZkNDkydGczcWRxNDJ6eWZ2bXBoMDAwMGduL1Qva2lya3MtcWEtTGZPSXpLL2RiLXQ0LTNjNjg4Y2JkYzljYTI5NTFlYzhkLTFmZmE0YjI1Y2EyYjQ1OWUxMzdlL29yZGVycy5kYiAoc2NoZW1hIHYxLCAwIG9yZGVyKHMpLCBtZW51IDEwIGl0ZW1zKQpbc2VydmVyXSBwdXNoOiBvZmYgKHNldCBWQVBJRF9QVUJMSUNfS0VZLCBWQVBJRF9QUklWQVRFX0tFWSBhbmQgVkFQSURfU1VCSkVDVCB0byB0dXJuIGl0IG9uKQpbc2VydmVyXSBiYXJpc3RhIHBhc3Njb2RlOiBvZmYgKEJBUklTVEFfUEFTU0NPREUgaXMgbm90IHNldDsgdGhpcyBzZXJ2ZXIgaXMgcmVhY2hhYmxlIG9ubHkgZnJvbSB0aGlzIGNvbXB1dGVyLCBIT1NUPTEyNy4wLjAuMSkKW3NlcnZlcl0gZGV2IHRvb2xzOiBvbiAoREVWX1RPT0xTPTEpLCBzZXJ2ZXIgY2xvY2sgMjAyNi0xMi0xNFQxMjo1MDozNy45NThaLCBvZmZzZXQgMCBtcwpbc2VydmVyXSBicm93c2VyIG9yaWdpbnM6IGxvY2FsaG9zdCBhbmQgMTI3LjAuMC4xIG9ubHkgKEFMTE9XRURfT1JJR0lOUyBhZGRzIG1vcmUpCltzZXJ2ZXJdIGNhZmUgaG91cnMgMDc6MzAtMTc6MDAgQW1lcmljYS9OZXdfWW9yazsgb3JkZXJpbmcgb3BlbiBub3cKW3NlcnZlcl0gbGlzdGVuaW5nIG9uIHdzOi8vMTI3LjAuMC4xOjIzMDA2L3dzIChoZWFsdGggaHR0cDovLzEyNy4wLjAuMToyMzAwNi9oZWFsdGgpCltzZXJ2ZXJdIHRhYmxldCBjb25uZWN0ZWQgKGNsaWVudCBxYS1kZXYtYywgMCB3YXRjaGVkKQpbc2VydmVyXSBkZXY6IHNlcnZlciBjbG9jayBub3cgMjAyNi0xMi0xNFQxNTowMDowMC4zNzhaIChvZmZzZXQgNzc2MjAwMCBtcykKW3NlcnZlcl0gdGFibGV0IGRpc2Nvbm5lY3RlZApbc2VydmVyXSB0YWJsZXQgY29ubmVjdGVkIChjbGllbnQgdGFibGV0LTQsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gcGhvbmUgY29ubmVjdGVkIChjbGllbnQgZjI2ZWVmY2UsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gb3JkZXIgMSBjcmVhdGVkIChBU0FQKQpbc2VydmVyXSBtZW51OiBPYXQgbWlsayBtYXJrZWQgdW5hdmFpbGFibGUgKDEgb3JkZXIocykgY2hhbmdlZCkK"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_075032/artifacts/level-brew-brand-final-rec-901de-f-the-other-row-like-parts--chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts",
+                        "column": 70,
+                        "line": 110
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c688cbdc9ca2951ec8d-1ffa4b25ca2b459e137e",
+              "file": "level-brew-brand/final-recheck.spec.ts",
+              "line": 84,
+              "column": 5
+            },
+            {
+              "title": "cart with three lines at 200%: no row wider than the screen (cart rows are the other row-like part)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "passed",
+                      "duration": 2114,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:50:34.089Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c688cbdc9ca2951ec8d-c41dc138663c809fd866",
+              "file": "level-brew-brand/final-recheck.spec.ts",
+              "line": 123,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Issue 1: option rows at 390 px wide, text at 200% (app)",
+          "file": "level-brew-brand/final-recheck.spec.ts",
+          "line": 53,
+          "column": 8,
+          "specs": [
+            {
+              "title": "P2 Latte rows: every row ends inside the screen, no sideways scroll, the price stays inside its row at the inline end (wrapped under the name when needed); a long label wraps",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "rows",
+                      "description": "[\"Regular|-|right 358/390|wrapped null\",\"Large|+$0.50|right 358/390|wrapped true\",\"Whole milk|-|right 358/390|wrapped null\",\"2% milk|-|right 358/390|wrapped null\",\"Oat milk|+$0.40|right 358/390|wrapped true\",\"Soy milk|+$0.40|right 358/390|wrapped true\",\"Extra shot|+$0.60|right 358/390|wrapped true\",\"Vanilla syrup|+$0.50|right 358/390|wrapped true\"]"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 1568,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:50:34.064Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "rows",
+                          "description": "[\"Regular|-|right 358/390|wrapped null\",\"Large|+$0.50|right 358/390|wrapped true\",\"Whole milk|-|right 358/390|wrapped null\",\"2% milk|-|right 358/390|wrapped null\",\"Oat milk|+$0.40|right 358/390|wrapped true\",\"Soy milk|+$0.40|right 358/390|wrapped true\",\"Extra shot|+$0.60|right 358/390|wrapped true\",\"Vanilla syrup|+$0.50|right 358/390|wrapped true\"]"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c688cbdc9ca2951ec8d-a0d0851387413af7d128",
+              "file": "level-brew-brand/final-recheck.spec.ts",
+              "line": 54,
+              "column": 5
+            },
+            {
+              "title": "swap picker and cart rows at 200%: nothing wider than the screen (no regression of the other row-like parts)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3250,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:50:34.654Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c688cbdc9ca2951ec8d-8d9e6436bb72423730fc",
+              "file": "level-brew-brand/final-recheck.spec.ts",
+              "line": 84,
+              "column": 5
+            },
+            {
+              "title": "cart with three lines at 200%: no row wider than the screen (cart rows are the other row-like part)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2131,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:50:34.723Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c688cbdc9ca2951ec8d-890e7abace799749c6c3",
+              "file": "level-brew-brand/final-recheck.spec.ts",
+              "line": 123,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Issue 3: a blocked option name is `text` on surface-disabled (app)",
+          "file": "level-brew-brand/final-recheck.spec.ts",
+          "line": 148,
+          "column": 6,
+          "specs": [
+            {
+              "title": "mark Oat milk unavailable from an order; on the phone menu the Oat milk row is disabled, its name is text on surface-disabled at >= 4.5, the control keeps the disabled look",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "blocked-option",
+                      "description": "{\"nameText\":\"Oat milk\",\"nameColor\":\"#281810\",\"rowBg\":\"#E0D8C8\",\"ratio\":12.069625048356405,\"priceColor\":\"#887058\",\"disabled\":true,\"tag\":\"Oat milkUnavailable\",\"rowTextColor\":\"#281810\"}"
+                    },
+                    {
+                      "type": "contrast",
+                      "description": "23 text items; lowest span.badge-text \"Unavailable\" #B00030 on #F8E0D8 = 5.76 (needs 4.5)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2975,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:50:35.215Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "blocked-option",
+                          "description": "{\"nameText\":\"Oat milk\",\"nameColor\":\"#281810\",\"rowBg\":\"#E0D8C8\",\"ratio\":12.069625048356405,\"priceColor\":\"#887058\",\"disabled\":true,\"tag\":\"Oat milkUnavailable\",\"rowTextColor\":\"#281810\"}"
+                        },
+                        {
+                          "type": "contrast",
+                          "description": "23 text items; lowest span.badge-text \"Unavailable\" #B00030 on #F8E0D8 = 5.76 (needs 4.5)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c688cbdc9ca2951ec8d-0a28dd9b2f290cb56d9c",
+              "file": "level-brew-brand/final-recheck.spec.ts",
+              "line": 149,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Issue 5: links (app)",
+          "file": "level-brew-brand/final-recheck.spec.ts",
+          "line": 204,
+          "column": 6,
+          "specs": [
+            {
+              "title": "inline links and a.btn are underlined; a.row and a.ocard--summary are exempt; computed on the phone and the tablet",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "links",
+                      "description": "phone order page: []"
+                    },
+                    {
+                      "type": "links",
+                      "description": "tablet board: [{\"cls\":\"inline-flex.items-center.justify-center.button-box\",\"text\":\"Finished today\",\"u\":false},{\"cls\":\"inline-flex.items-center.justify-center.button-box\",\"text\":\"Menu\",\"u\":false},{\"cls\":\"inline-flex.min-h-target-min.min-w-target-min.items-center\",\"text\":\"Order 1\",\"u\":true}]"
+                    },
+                    {
+                      "type": "links",
+                      "description": "phone menu: [{\"cls\":\"inline-flex.items-center.justify-center.button-box\",\"text\":\"Cart\",\"u\":false}]"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2252,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:50:38.906Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "links",
+                          "description": "phone order page: []"
+                        },
+                        {
+                          "type": "links",
+                          "description": "tablet board: [{\"cls\":\"inline-flex.items-center.justify-center.button-box\",\"text\":\"Finished today\",\"u\":false},{\"cls\":\"inline-flex.items-center.justify-center.button-box\",\"text\":\"Menu\",\"u\":false},{\"cls\":\"inline-flex.min-h-target-min.min-w-target-min.items-center\",\"text\":\"Order 1\",\"u\":true}]"
+                        },
+                        {
+                          "type": "links",
+                          "description": "phone menu: [{\"cls\":\"inline-flex.items-center.justify-center.button-box\",\"text\":\"Cart\",\"u\":false}]"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c688cbdc9ca2951ec8d-685f8ff951aea80ea279",
+              "file": "level-brew-brand/final-recheck.spec.ts",
+              "line": 205,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Numerals fix: order numbers inside headings (app)",
+          "file": "level-brew-brand/final-recheck.spec.ts",
+          "line": 229,
+          "column": 6,
+          "specs": [
+            {
+              "title": "tablet T2 heading and phone order heading: digits in Public Sans with tabular figures, text and accessible name unchanged",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "tablet-h1",
+                      "description": "{\"text\":\"Order 1, Sam\",\"heading\":{\"family\":\"Fraunces, \\\"Fraunces Fallback\\\", \\\"Iowan Old Style\\\", \\\"Palatino Linotype\\\", Palatino, Georgia, serif\",\"numeric\":\"normal\",\"weight\":\"700\"},\"digitsSpans\":[{\"text\":\"1\",\"family\":\"\\\"Public Sans\\\", \\\"Public Sans Fallback\\\", system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, \\\"Helvetica Neue\\\", Arial, sans-serif\",\"numeric\":\"tabular-nums\",\"weight\":\"700\"}],\"html\":\"Order <span class=\\\"font-base font-numeric\\\" data-part=\\\"numeral\\\">1</span>, Sam\"}"
+                    },
+                    {
+                      "type": "phone-h1",
+                      "description": "{\"text\":\"Order 1\",\"heading\":{\"family\":\"\\\"Public Sans\\\", \\\"Public Sans Fallback\\\", system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, \\\"Helvetica Neue\\\", Arial, sans-serif\",\"numeric\":\"tabular-nums\",\"weight\":\"700\"},\"digitsSpans\":[],\"html\":\"Order 1\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 6,
+                      "status": "passed",
+                      "duration": 2277,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:50:38.919Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "tablet-h1",
+                          "description": "{\"text\":\"Order 1, Sam\",\"heading\":{\"family\":\"Fraunces, \\\"Fraunces Fallback\\\", \\\"Iowan Old Style\\\", \\\"Palatino Linotype\\\", Palatino, Georgia, serif\",\"numeric\":\"normal\",\"weight\":\"700\"},\"digitsSpans\":[{\"text\":\"1\",\"family\":\"\\\"Public Sans\\\", \\\"Public Sans Fallback\\\", system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, \\\"Helvetica Neue\\\", Arial, sans-serif\",\"numeric\":\"tabular-nums\",\"weight\":\"700\"}],\"html\":\"Order <span class=\\\"font-base font-numeric\\\" data-part=\\\"numeral\\\">1</span>, Sam\"}"
+                        },
+                        {
+                          "type": "phone-h1",
+                          "description": "{\"text\":\"Order 1\",\"heading\":{\"family\":\"\\\"Public Sans\\\", \\\"Public Sans Fallback\\\", system-ui, -apple-system, \\\"Segoe UI\\\", Roboto, \\\"Helvetica Neue\\\", Arial, sans-serif\",\"numeric\":\"tabular-nums\",\"weight\":\"700\"},\"digitsSpans\":[],\"html\":\"Order 1\"}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c688cbdc9ca2951ec8d-ac507587e96d2fa9b874",
+              "file": "level-brew-brand/final-recheck.spec.ts",
+              "line": 230,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T12:50:33.376Z",
+    "duration": 7913.4529999999995,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

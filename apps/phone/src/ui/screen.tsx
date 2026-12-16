@@ -2,14 +2,14 @@
  * Page titles (phone flow §5.5) and focus on screen change (§6 item 6), set in the same step.
  *
  *  - Every screen calls useScreen() with its `title.*` text (already filled). The document title
- *    becomes `title.format` "{screen title} · Kirk's Cafe"; `app.title` alone is the fallback when
+ *    becomes `title.format` "{screen title} · LEVEL Brew"; `app.title` alone is the fallback when
  *    the placeholder can't be filled yet (rule 6). Dialogs, banners, panels and states never call
  *    it, so they never change the title (rules 2, 3); P6 fills {n} once, silently (rule 4).
  *  - Focus moves on a screen change (not on the first page load, where focus starts at the top:
  *    PN landing, E1): to the target the screen chooses (a message, a row) or its <h1>.
  *  - A title change is never announced and never moves focus (rule 5).
  */
-import { phoneCopy, phoneText } from '@kirks/orders';
+import { phoneCopy, phoneText } from '@levelbrew/orders';
 import {
   createContext,
   useContext,

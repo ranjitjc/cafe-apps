@@ -15,13 +15,13 @@ import {
   MenuEntryRow,
   TabletPage,
   useStableId,
-} from '@kirks/design-system';
+} from '@levelbrew/design-system';
 import {
   isTargetAvailable,
   tabletCopy,
   unavailableCount,
   type UnavailableTarget,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { targetKey } from '../actions/actions.ts';
 import { focusElement } from '../app/focus.ts';

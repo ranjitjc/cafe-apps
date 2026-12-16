@@ -1,0 +1,351 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v22.23.5/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/tests/qa/node_modules/.bin/playwright",
+      "test",
+      "level-brew-brand/",
+      "--grep",
+      "Blocked option row at large text"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/tests/qa/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_075911/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_075911/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "chromium",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/tests/qa",
+        "testIgnore": [
+          "node_modules/**"
+        ],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 60000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {}
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_075911/results.json"
+        }
+      ],
+      [
+        "/Users/ranjit/dev/git/cafe-apps/tests/qa/lib/summary-reporter.ts",
+        {
+          "runDir": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_075911",
+          "feature": "level-brew-brand",
+          "runId": "2026-12-14_075911"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 7,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "level-brew-brand/final-recheck.spec.ts",
+      "file": "level-brew-brand/final-recheck.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Blocked option row at large text (app)",
+          "file": "level-brew-brand/final-recheck.spec.ts",
+          "line": 204,
+          "column": 6,
+          "specs": [
+            {
+              "title": "add mode, Oat milk unavailable: the blocked row (name, Unavailable tag, price) stays inside the screen at 320 px wide, text at 200%",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "rows",
+                      "description": "[\"Regular|-|32..288/320\",\"Large|+$0.50|32..288/320\",\"Whole milk|-|32..323.9/320\",\"2% milk|-|32..323.9/320\",\"Oat milk|+$0.40|32..323.9/320\",\"Soy milk|+$0.40|32..323.9/320\",\"Extra shot|+$0.60|32..288/320\",\"Vanilla syrup|+$0.50|32..288/320\"]"
+                    },
+                    {
+                      "type": "tag",
+                      "description": "{\"tagWidth\":176,\"rowWidth\":292,\"rowPadding\":\"32px\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2055,
+                      "error": {
+                        "message": "Error: row \"Whole milk\" right edge inside the 320 px screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m320.5\u001b[39m\nReceived:    \u001b[31m323.9\u001b[39m",
+                        "stack": "Error: row \"Whole milk\" right edge inside the 320 px screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m320.5\u001b[39m\nReceived:    \u001b[31m323.9\u001b[39m\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts:225:115",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts",
+                          "column": 115,
+                          "line": 225
+                        },
+                        "snippet": " \u001b[90m 223 |\u001b[39m         \u001b[36mconst\u001b[39m rows \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m optionRowGeometry(guest\u001b[33m.\u001b[39mpage)\u001b[33m;\u001b[39m\n \u001b[90m 224 |\u001b[39m         testInfo\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'rows'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(rows\u001b[33m.\u001b[39mmap((r) \u001b[33m=>\u001b[39m \u001b[32m`${r.label}|${r.price ?? '-'}|${r.rowLeft}..${r.rowRight}/${r.vw}`\u001b[39m)) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 225 |\u001b[39m         \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m r \u001b[36mof\u001b[39m rows) expect\u001b[33m.\u001b[39msoft(r\u001b[33m.\u001b[39mrowRight\u001b[33m,\u001b[39m \u001b[32m`row \"${r.label}\" right edge inside the ${r.vw} px screen`\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(r\u001b[33m.\u001b[39mvw \u001b[33m+\u001b[39m \u001b[35m0.5\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 226 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(rows[\u001b[35m0\u001b[39m]\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mscrollW\u001b[33m,\u001b[39m \u001b[32m'no sideways scroll'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(rows[\u001b[35m0\u001b[39m]\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mvw)\u001b[33m;\u001b[39m\n \u001b[90m 227 |\u001b[39m         \u001b[36mconst\u001b[39m tag \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m guest\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m {\n \u001b[90m 228 |\u001b[39m           \u001b[36mconst\u001b[39m row \u001b[33m=\u001b[39m document\u001b[33m.\u001b[39mquerySelector(\u001b[32m'[data-part=\"option-row\"][data-state=\"cant-be-chosen\"]'\u001b[39m)\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts",
+                            "column": 115,
+                            "line": 225
+                          },
+                          "message": "Error: row \"Whole milk\" right edge inside the 320 px screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m320.5\u001b[39m\nReceived:    \u001b[31m323.9\u001b[39m\n\n  223 |         const rows = await optionRowGeometry(guest.page);\n  224 |         testInfo.annotations.push({ type: 'rows', description: JSON.stringify(rows.map((r) => `${r.label}|${r.price ?? '-'}|${r.rowLeft}..${r.rowRight}/${r.vw}`)) });\n> 225 |         for (const r of rows) expect.soft(r.rowRight, `row \"${r.label}\" right edge inside the ${r.vw} px screen`).toBeLessThanOrEqual(r.vw + 0.5);\n      |                                                                                                                   ^\n  226 |         expect.soft(rows[0]!.scrollW, 'no sideways scroll').toBeLessThanOrEqual(rows[0]!.vw);\n  227 |         const tag = await guest.page.evaluate(() => {\n  228 |           const row = document.querySelector('[data-part=\"option-row\"][data-state=\"cant-be-chosen\"]')!;\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts:225:115"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts",
+                            "column": 115,
+                            "line": 225
+                          },
+                          "message": "Error: row \"2% milk\" right edge inside the 320 px screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m320.5\u001b[39m\nReceived:    \u001b[31m323.9\u001b[39m\n\n  223 |         const rows = await optionRowGeometry(guest.page);\n  224 |         testInfo.annotations.push({ type: 'rows', description: JSON.stringify(rows.map((r) => `${r.label}|${r.price ?? '-'}|${r.rowLeft}..${r.rowRight}/${r.vw}`)) });\n> 225 |         for (const r of rows) expect.soft(r.rowRight, `row \"${r.label}\" right edge inside the ${r.vw} px screen`).toBeLessThanOrEqual(r.vw + 0.5);\n      |                                                                                                                   ^\n  226 |         expect.soft(rows[0]!.scrollW, 'no sideways scroll').toBeLessThanOrEqual(rows[0]!.vw);\n  227 |         const tag = await guest.page.evaluate(() => {\n  228 |           const row = document.querySelector('[data-part=\"option-row\"][data-state=\"cant-be-chosen\"]')!;\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts:225:115"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts",
+                            "column": 115,
+                            "line": 225
+                          },
+                          "message": "Error: row \"Oat milk\" right edge inside the 320 px screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m320.5\u001b[39m\nReceived:    \u001b[31m323.9\u001b[39m\n\n  223 |         const rows = await optionRowGeometry(guest.page);\n  224 |         testInfo.annotations.push({ type: 'rows', description: JSON.stringify(rows.map((r) => `${r.label}|${r.price ?? '-'}|${r.rowLeft}..${r.rowRight}/${r.vw}`)) });\n> 225 |         for (const r of rows) expect.soft(r.rowRight, `row \"${r.label}\" right edge inside the ${r.vw} px screen`).toBeLessThanOrEqual(r.vw + 0.5);\n      |                                                                                                                   ^\n  226 |         expect.soft(rows[0]!.scrollW, 'no sideways scroll').toBeLessThanOrEqual(rows[0]!.vw);\n  227 |         const tag = await guest.page.evaluate(() => {\n  228 |           const row = document.querySelector('[data-part=\"option-row\"][data-state=\"cant-be-chosen\"]')!;\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts:225:115"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts",
+                            "column": 115,
+                            "line": 225
+                          },
+                          "message": "Error: row \"Soy milk\" right edge inside the 320 px screen\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m320.5\u001b[39m\nReceived:    \u001b[31m323.9\u001b[39m\n\n  223 |         const rows = await optionRowGeometry(guest.page);\n  224 |         testInfo.annotations.push({ type: 'rows', description: JSON.stringify(rows.map((r) => `${r.label}|${r.price ?? '-'}|${r.rowLeft}..${r.rowRight}/${r.vw}`)) });\n> 225 |         for (const r of rows) expect.soft(r.rowRight, `row \"${r.label}\" right edge inside the ${r.vw} px screen`).toBeLessThanOrEqual(r.vw + 0.5);\n      |                                                                                                                   ^\n  226 |         expect.soft(rows[0]!.scrollW, 'no sideways scroll').toBeLessThanOrEqual(rows[0]!.vw);\n  227 |         const tag = await guest.page.evaluate(() => {\n  228 |           const row = document.querySelector('[data-part=\"option-row\"][data-state=\"cant-be-chosen\"]')!;\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts:225:115"
+                        },
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts",
+                            "column": 61,
+                            "line": 226
+                          },
+                          "message": "Error: no sideways scroll\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m320\u001b[39m\nReceived:    \u001b[31m324\u001b[39m\n\n  224 |         testInfo.annotations.push({ type: 'rows', description: JSON.stringify(rows.map((r) => `${r.label}|${r.price ?? '-'}|${r.rowLeft}..${r.rowRight}/${r.vw}`)) });\n  225 |         for (const r of rows) expect.soft(r.rowRight, `row \"${r.label}\" right edge inside the ${r.vw} px screen`).toBeLessThanOrEqual(r.vw + 0.5);\n> 226 |         expect.soft(rows[0]!.scrollW, 'no sideways scroll').toBeLessThanOrEqual(rows[0]!.vw);\n      |                                                             ^\n  227 |         const tag = await guest.page.evaluate(() => {\n  228 |           const row = document.querySelector('[data-part=\"option-row\"][data-state=\"cant-be-chosen\"]')!;\n  229 |           const tg = [...row.querySelectorAll('span')].find((s) => /^\\s*Unavailable\\s*$/.test(s.textContent ?? '') && s.children.length <= 1) as HTMLElement | undefined;\n    at /Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts:226:61"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:59:12.104Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "rows",
+                          "description": "[\"Regular|-|32..288/320\",\"Large|+$0.50|32..288/320\",\"Whole milk|-|32..323.9/320\",\"2% milk|-|32..323.9/320\",\"Oat milk|+$0.40|32..323.9/320\",\"Soy milk|+$0.40|32..323.9/320\",\"Extra shot|+$0.60|32..288/320\",\"Vanilla syrup|+$0.50|32..288/320\"]"
+                        },
+                        {
+                          "type": "tag",
+                          "description": "{\"tagWidth\":176,\"rowWidth\":292,\"rowPadding\":\"32px\"}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_075911/artifacts/level-brew-brand-final-rec-fb550-at-320-px-wide-text-at-200--chromium/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_075911/artifacts/level-brew-brand-final-rec-fb550-at-320-px-wide-text-at-200--chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "server.log",
+                          "contentType": "text/plain",
+                          "body": "LS0tIGFwcHMgc3RhcnQsIGF0dGVtcHQgMTogc2VydmVyIDIyNzk4LCBwaG9uZSAyMzY1NywgdGFibGV0IDI0NjY2LCBmb2xkZXIgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLVhTeHBueSAtLS0KW3Bob25lIGJ1aWxkXSBleGl0IDAKG1szM21bcGx1Z2luIGJ1aWx0aW46dml0ZS1yZXBvcnRlcl0gG1szMzsxbQooISkgU29tZSBjaHVua3MgYXJlIGxhcmdlciB0aGFuIDUwMCBrQiBhZnRlciBtaW5pZmljYXRpb24uIENvbnNpZGVyOgotIFVzaW5nIGR5bmFtaWMgaW1wb3J0KCkgdG8gY29kZS1zcGxpdCB0aGUgYXBwbGljYXRpb24KLSBVc2UgYnVpbGQucm9sbGRvd25PcHRpb25zLm91dHB1dC5jb2RlU3BsaXR0aW5nIHRvIGltcHJvdmUgY2h1bmtpbmc6IGh0dHBzOi8vcm9sbGRvd24ucnMvcmVmZXJlbmNlL091dHB1dE9wdGlvbnMuY29kZVNwbGl0dGluZwotIEFkanVzdCBjaHVuayBzaXplIGxpbWl0IGZvciB0aGlzIHdhcm5pbmcgdmlhIGJ1aWxkLmNodW5rU2l6ZVdhcm5pbmdMaW1pdC4bWzBtG1szOW0KW3RhYmxldCBidWlsZF0gZXhpdCAwChtbMzNtW3BsdWdpbiBidWlsdGluOnZpdGUtcmVwb3J0ZXJdIBtbMzM7MW0KKCEpIFNvbWUgY2h1bmtzIGFyZSBsYXJnZXIgdGhhbiA1MDAga0IgYWZ0ZXIgbWluaWZpY2F0aW9uLiBDb25zaWRlcjoKLSBVc2luZyBkeW5hbWljIGltcG9ydCgpIHRvIGNvZGUtc3BsaXQgdGhlIGFwcGxpY2F0aW9uCi0gVXNlIGJ1aWxkLnJvbGxkb3duT3B0aW9ucy5vdXRwdXQuY29kZVNwbGl0dGluZyB0byBpbXByb3ZlIGNodW5raW5nOiBodHRwczovL3JvbGxkb3duLnJzL3JlZmVyZW5jZS9PdXRwdXRPcHRpb25zLmNvZGVTcGxpdHRpbmcKLSBBZGp1c3QgY2h1bmsgc2l6ZSBsaW1pdCBmb3IgdGhpcyB3YXJuaW5nIHZpYSBidWlsZC5jaHVua1NpemVXYXJuaW5nTGltaXQuG1swbRtbMzltCltwaG9uZSBwcmV2aWV3XSAgIBtbMzJt4p6cG1szOW0gIBtbMW1Mb2NhbBtbMjJtOiAgIBtbMzZtaHR0cDovLzEyNy4wLjAuMTobWzFtMjM2NTcbWzIybS8bWzM5bQpbdGFibGV0IHByZXZpZXddICAgG1szMm3inpwbWzM5bSAgG1sxbUxvY2FsG1syMm06ICAgG1szNm1odHRwOi8vMTI3LjAuMC4xOhtbMW0yNDY2NhtbMjJtLxtbMzltCi0tLSBzZXJ2ZXIgc3RhcnQsIGF0dGVtcHQgMSAocG9ydCAyMjc5OCkgLS0tCihub2RlOjE5NDczKSBFeHBlcmltZW50YWxXYXJuaW5nOiBTUUxpdGUgaXMgYW4gZXhwZXJpbWVudGFsIGZlYXR1cmUgYW5kIG1pZ2h0IGNoYW5nZSBhdCBhbnkgdGltZQooVXNlIGBub2RlIC0tdHJhY2Utd2FybmluZ3MgLi4uYCB0byBzaG93IHdoZXJlIHRoZSB3YXJuaW5nIHdhcyBjcmVhdGVkKQpbc2VydmVyXSBMRVZFTCBCcmV3IG9yZGVyIHNlcnZlciwgcHJvdG9jb2wgdjEKW3NlcnZlcl0gZGF0YWJhc2UgL3Zhci9mb2xkZXJzL2I4L3huNnZmZDQ5MnRnM3FkcTQyenlmdm1waDAwMDBnbi9UL2tpcmtzLXFhLVhTeHBueS9kYi10MC0zYzY4OGNiZGM5Y2EyOTUxZWM4ZC05MjE1YmY5ODlkNjg4YTE2OWRiNC9vcmRlcnMuZGIgKHNjaGVtYSB2MSwgMCBvcmRlcihzKSwgbWVudSAxMCBpdGVtcykKW3NlcnZlcl0gcHVzaDogb2ZmIChzZXQgVkFQSURfUFVCTElDX0tFWSwgVkFQSURfUFJJVkFURV9LRVkgYW5kIFZBUElEX1NVQkpFQ1QgdG8gdHVybiBpdCBvbikKW3NlcnZlcl0gYmFyaXN0YSBwYXNzY29kZTogb2ZmIChCQVJJU1RBX1BBU1NDT0RFIGlzIG5vdCBzZXQ7IHRoaXMgc2VydmVyIGlzIHJlYWNoYWJsZSBvbmx5IGZyb20gdGhpcyBjb21wdXRlciwgSE9TVD0xMjcuMC4wLjEpCltzZXJ2ZXJdIGRldiB0b29sczogb24gKERFVl9UT09MUz0xKSwgc2VydmVyIGNsb2NrIDIwMjYtMTItMTRUMTI6NTk6MTQuMjQ5Wiwgb2Zmc2V0IDAgbXMKW3NlcnZlcl0gYnJvd3NlciBvcmlnaW5zOiBsb2NhbGhvc3QgYW5kIDEyNy4wLjAuMSBvbmx5IChBTExPV0VEX09SSUdJTlMgYWRkcyBtb3JlKQpbc2VydmVyXSBjYWZlIGhvdXJzIDA3OjMwLTE3OjAwIEFtZXJpY2EvTmV3X1lvcms7IG9yZGVyaW5nIG9wZW4gbm93CltzZXJ2ZXJdIGxpc3RlbmluZyBvbiB3czovLzEyNy4wLjAuMToyMjc5OC93cyAoaGVhbHRoIGh0dHA6Ly8xMjcuMC4wLjE6MjI3OTgvaGVhbHRoKQpbc2VydmVyXSB0YWJsZXQgY29ubmVjdGVkIChjbGllbnQgcWEtZGV2LWEsIDAgd2F0Y2hlZCkKW3NlcnZlcl0gZGV2OiBzZXJ2ZXIgY2xvY2sgbm93IDIwMjYtMTItMTRUMTU6MDA6MDAuNDUzWiAob2Zmc2V0IDcyNDYwMDAgbXMpCltzZXJ2ZXJdIHRhYmxldCBkaXNjb25uZWN0ZWQKW3NlcnZlcl0gdGFibGV0IGNvbm5lY3RlZCAoY2xpZW50IHRhYmxldC05LCAwIHdhdGNoZWQpCltzZXJ2ZXJdIHBob25lIGNvbm5lY3RlZCAoY2xpZW50IGEzYmJhZmZhLCAwIHdhdGNoZWQpCltzZXJ2ZXJdIHBob25lIGNvbm5lY3RlZCAoY2xpZW50IGNhMGEwNTMyLCAwIHdhdGNoZWQpCltzZXJ2ZXJdIG9yZGVyIDEgY3JlYXRlZCAoQVNBUCkKW3NlcnZlcl0gbWVudTogT2F0IG1pbGsgbWFya2VkIHVuYXZhaWxhYmxlICgxIG9yZGVyKHMpIGNoYW5nZWQpCg=="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_075911/artifacts/level-brew-brand-final-rec-fb550-at-320-px-wide-text-at-200--chromium/test-failed-3.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/docs/qa/level-brew-brand/runs/2026-12-14_075911/artifacts/level-brew-brand-final-rec-fb550-at-320-px-wide-text-at-200--chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/tests/qa/level-brew-brand/final-recheck.spec.ts",
+                        "column": 115,
+                        "line": 225
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c688cbdc9ca2951ec8d-9215bf989d688a169db4",
+              "file": "level-brew-brand/final-recheck.spec.ts",
+              "line": 206,
+              "column": 5
+            },
+            {
+              "title": "add mode, Oat milk unavailable: the blocked row (name, Unavailable tag, price) stays inside the screen at 390 px wide, text at 200%",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "target",
+                      "description": "real stack"
+                    },
+                    {
+                      "type": "rows",
+                      "description": "[\"Regular|-|32..358/390\",\"Large|+$0.50|32..358/390\",\"Whole milk|-|32..358/390\",\"2% milk|-|32..358/390\",\"Oat milk|+$0.40|32..358/390\",\"Soy milk|+$0.40|32..358/390\",\"Extra shot|+$0.60|32..358/390\",\"Vanilla syrup|+$0.50|32..358/390\"]"
+                    },
+                    {
+                      "type": "tag",
+                      "description": "{\"tagWidth\":146,\"rowWidth\":326,\"rowPadding\":\"32px\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2109,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T12:59:12.104Z",
+                      "annotations": [
+                        {
+                          "type": "target",
+                          "description": "real stack"
+                        },
+                        {
+                          "type": "rows",
+                          "description": "[\"Regular|-|32..358/390\",\"Large|+$0.50|32..358/390\",\"Whole milk|-|32..358/390\",\"2% milk|-|32..358/390\",\"Oat milk|+$0.40|32..358/390\",\"Soy milk|+$0.40|32..358/390\",\"Extra shot|+$0.60|32..358/390\",\"Vanilla syrup|+$0.50|32..358/390\"]"
+                        },
+                        {
+                          "type": "tag",
+                          "description": "{\"tagWidth\":146,\"rowWidth\":326,\"rowPadding\":\"32px\"}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c688cbdc9ca2951ec8d-c2aa028e08ece7455cc6",
+              "file": "level-brew-brand/final-recheck.spec.ts",
+              "line": 206,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T12:59:11.710Z",
+    "duration": 4381.175,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

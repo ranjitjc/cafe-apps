@@ -1,0 +1,3227 @@
+{
+ "tk": {
+  "bg-page": "#E8F8F0",
+  "surface": "#FFFFFF",
+  "surface-sunken": "#D8F0E8",
+  "surface-disabled": "#D0E0E0",
+  "surface-inverse": "#082830",
+  "text": "#082830",
+  "text-muted": "#305858",
+  "text-disabled": "#508080",
+  "text-on-fill": "#FFFFFF",
+  "text-inverse": "#FFFFFF",
+  "text-link": "#3830B8",
+  "border-subtle": "#C0E0D8",
+  "border-control": "#508080",
+  "focus": "#3830B8",
+  "focus-inverse": "#FFC830",
+  "action-primary": "#006880",
+  "action-primary-hover": "#005068",
+  "action-primary-active": "#003850",
+  "action-primary-subtle": "#D0F0F0",
+  "action-destructive": "#B81028",
+  "action-destructive-hover": "#901020",
+  "selected-border": "#006880",
+  "selected-bg": "#D0F0F0",
+  "info-strong": "#2858D0",
+  "info-subtle": "#E0E8FF",
+  "info-text": "#2858D0",
+  "success-strong": "#107838",
+  "success-subtle": "#D8F8E0",
+  "success-text": "#107838",
+  "warning-strong": "#985000",
+  "warning-subtle": "#FFF0C0",
+  "warning-text": "#804000",
+  "error-strong": "#B81028",
+  "error-subtle": "#F8E0E0",
+  "error-text": "#B81028",
+  "neutral-strong": "#305858",
+  "neutral-subtle": "#D8F0E8",
+  "neutral-text": "#305858",
+  "attention-border": "#985000",
+  "attention-bg": "#FFF0C0",
+  "status-received": "#2858D0",
+  "status-being-made": "#B04800",
+  "status-ready": "#107838",
+  "status-picked-up": "#305858",
+  "status-cancelled": "#B81028",
+  "item-unavailable-bg": "#F8E0E0",
+  "item-unavailable-text": "#B81028",
+  "accent": "#FFC830"
+ },
+ "claims": [
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Deep sea #082830 on Paper #FFFFFF",
+   "printed": 15.48,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#082830 #082830 / #FFFFFF #FFFFFF",
+   "exact": 15.480771192641509,
+   "diff": 0.0007711926415083781,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Deep sea on Seafoam #E8F8F0",
+   "printed": 14.09,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Deep sea #082830 / #E8F8F0 #E8F8F0",
+   "exact": 14.092201879831148,
+   "diff": 0.002201879831147835,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Deep sea on Mint #D8F0E8 / Splash #D0F0F0",
+   "printed": 12.93,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Deep sea #082830 / #D8F0E8 #D8F0E8",
+   "exact": 12.936808898325802,
+   "diff": 0.006808898325802559,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Deep sea on Mint #D8F0E8 / Splash #D0F0F0",
+   "printed": 12.82,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Deep sea #082830 / #D0F0F0 #D0F0F0",
+   "exact": 12.830071528142065,
+   "diff": 0.010071528142065134,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Deep sea on info tint #E0E8FF / success tint #D8F8E0",
+   "printed": 12.64,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Deep sea #082830 / info tint #E0E8FF",
+   "exact": 12.64712939864202,
+   "diff": 0.00712939864201978,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Deep sea on info tint #E0E8FF / success tint #D8F8E0",
+   "printed": 13.58,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Deep sea #082830 / success tint #D8F8E0",
+   "exact": 13.581140714690415,
+   "diff": 0.001140714690414768,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Deep sea on warning tint #FFF0C0 / error tint #F8E0E0",
+   "printed": 13.62,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Deep sea #082830 / warning tint #FFF0C0",
+   "exact": 13.621006817030946,
+   "diff": 0.0010068170309462943,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Deep sea on warning tint #FFF0C0 / error tint #F8E0E0",
+   "printed": 12.33,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Deep sea #082830 / error tint #F8E0E0",
+   "exact": 12.332953351816991,
+   "diff": 0.002953351816991301,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Kelp #305858 on Paper / Seafoam",
+   "printed": 7.88,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#305858 #305858 / Paper #FFFFFF",
+   "exact": 7.8873796283559265,
+   "diff": 0.0073796283559266485,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Kelp #305858 on Paper / Seafoam",
+   "printed": 7.17,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#305858 #305858 / Seafoam #E8F8F0",
+   "exact": 7.179910137712816,
+   "diff": 0.009910137712815903,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Kelp on Mint / Splash",
+   "printed": 6.59,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Kelp #305858 / Mint #D8F0E8",
+   "exact": 6.591242883887478,
+   "diff": 0.0012428838874782855,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Kelp on Mint / Splash",
+   "printed": 6.53,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Kelp #305858 / Splash #D0F0F0",
+   "exact": 6.536860699130968,
+   "diff": 0.006860699130967873,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Kelp on warning tint / Fog #D0E0E0",
+   "printed": 6.93,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Kelp #305858 / warning tint #FFF0C0",
+   "exact": 6.939838484106905,
+   "diff": 0.009838484106905021,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Kelp on warning tint / Fog #D0E0E0",
+   "printed": 5.79,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Kelp #305858 / #D0E0E0 #D0E0E0",
+   "exact": 5.791817354148887,
+   "diff": 0.0018173541488870626,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "White on Peacock #006880 / hover #005068 / pressed #003850",
+   "printed": 6.38,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "White #FFFFFF / #006880 #006880",
+   "exact": 6.379433419036984,
+   "diff": -0.0005665809630155394,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "White on Peacock #006880 / hover #005068 / pressed #003850",
+   "printed": 8.94,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "White #FFFFFF / #005068 #005068",
+   "exact": 8.946222104608566,
+   "diff": 0.0062221046085664256,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "White on Peacock #006880 / hover #005068 / pressed #003850",
+   "printed": 12.48,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "White #FFFFFF / #003850 #003850",
+   "exact": 12.488798960258281,
+   "diff": 0.00879896025828053,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "White on Berry red #B81028 / hover #901020",
+   "printed": 6.68,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "White #FFFFFF / #B81028 #B81028",
+   "exact": 6.681884213696732,
+   "diff": 0.0018842136967318623,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "White on Berry red #B81028 / hover #901020",
+   "printed": 9.2,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "White #FFFFFF / #901020 #901020",
+   "exact": 9.207167583995755,
+   "diff": 0.0071675839957556775,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Peacock on Paper / Splash",
+   "printed": 6.38,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Peacock #006880 / Paper #FFFFFF",
+   "exact": 6.379433419036984,
+   "diff": -0.0005665809630155394,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Peacock on Paper / Splash",
+   "printed": 5.28,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Peacock #006880 / Splash #D0F0F0",
+   "exact": 5.287113029237819,
+   "diff": 0.007113029237818758,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Indigo #3830B8 on Paper / Seafoam / Splash",
+   "printed": 9.19,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#3830B8 #3830B8 / Paper #FFFFFF",
+   "exact": 9.198141516096822,
+   "diff": 0.008141516096822343,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Indigo #3830B8 on Paper / Seafoam / Splash",
+   "printed": 8.37,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#3830B8 #3830B8 / Seafoam #E8F8F0",
+   "exact": 8.373101414075931,
+   "diff": 0.0031014140759317854,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Indigo #3830B8 on Paper / Seafoam / Splash",
+   "printed": 7.62,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#3830B8 #3830B8 / Splash #D0F0F0",
+   "exact": 7.623186991717215,
+   "diff": 0.0031869917172144824,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "White on Deep sea",
+   "printed": 15.48,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "White #FFFFFF / Deep sea #082830",
+   "exact": 15.480771192641509,
+   "diff": 0.0007711926415083781,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Deep sea on Sunshine #FFC830 / Coral #F86048",
+   "printed": 9.99,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Deep sea #082830 / #FFC830 #FFC830",
+   "exact": 9.993494402471129,
+   "diff": 0.0034944024711283106,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Deep sea on Sunshine #FFC830 / Coral #F86048",
+   "printed": 4.98,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Deep sea #082830 / #F86048 #F86048",
+   "exact": 4.9818714493276195,
+   "diff": 0.001871449327619068,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Sunshine on Deep sea",
+   "printed": 9.99,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Sunshine #FFC830 / Deep sea #082830",
+   "exact": 9.993494402471129,
+   "diff": 0.0034944024711283106,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Cobalt #2858D0 on #E0E8FF / Leaf #107838 on #D8F8E0",
+   "printed": 5.05,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#2858D0 #2858D0 / #E0E8FF #E0E8FF",
+   "exact": 5.050479181049398,
+   "diff": 0.0004791810493980364,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Cobalt #2858D0 on #E0E8FF / Leaf #107838 on #D8F8E0",
+   "printed": 4.89,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#107838 #107838 / #D8F8E0 #D8F8E0",
+   "exact": 4.892314435436171,
+   "diff": 0.0023144354361717134,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Warning text #804000 on #FFF0C0 / Berry red on #F8E0E0",
+   "printed": 6.96,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#804000 #804000 / #FFF0C0 #FFF0C0",
+   "exact": 6.9693758202639255,
+   "diff": 0.009375820263925583,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "Text",
+   "row": "Warning text #804000 on #FFF0C0 / Berry red on #F8E0E0",
+   "printed": 5.32,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "Berry red #B81028 / #F8E0E0 #F8E0E0",
+   "exact": 5.323208080805104,
+   "diff": 0.003208080805103819,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Lagoon #508080 vs Paper / Seafoam / Mint",
+   "printed": 4.42,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#508080 #508080 / Paper #FFFFFF",
+   "exact": 4.429944386321089,
+   "diff": 0.00994438632108885,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Lagoon #508080 vs Paper / Seafoam / Mint",
+   "printed": 4.03,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#508080 #508080 / Seafoam #E8F8F0",
+   "exact": 4.032594360553258,
+   "diff": 0.0025943605532576797,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Lagoon #508080 vs Paper / Seafoam / Mint",
+   "printed": 3.7,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#508080 #508080 / Mint #D8F0E8",
+   "exact": 3.7019695752165114,
+   "diff": 0.001969575216511199,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Indigo ring vs Seafoam / Paper / Mint",
+   "printed": 8.37,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Indigo #3830B8 / Seafoam #E8F8F0",
+   "exact": 8.373101414075931,
+   "diff": 0.0031014140759317854,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Indigo ring vs Seafoam / Paper / Mint",
+   "printed": 9.19,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Indigo #3830B8 / Paper #FFFFFF",
+   "exact": 9.198141516096822,
+   "diff": 0.008141516096822343,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Indigo ring vs Seafoam / Paper / Mint",
+   "printed": 7.68,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Indigo #3830B8 / Mint #D8F0E8",
+   "exact": 7.68660666401834,
+   "diff": 0.006606664018340425,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Indigo ring vs Splash / warning tint",
+   "printed": 7.62,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Indigo #3830B8 / Splash #D0F0F0",
+   "exact": 7.623186991717215,
+   "diff": 0.0031869917172144824,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Indigo ring vs Splash / warning tint",
+   "printed": 8.09,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Indigo #3830B8 / warning tint #FFF0C0",
+   "exact": 8.093133522593721,
+   "diff": 0.0031335225937212385,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Sunshine ring vs Deep sea",
+   "printed": 9.99,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Sunshine #FFC830 / Deep sea #082830",
+   "exact": 9.993494402471129,
+   "diff": 0.0034944024711283106,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Peacock fill vs Seafoam / Paper / Splash",
+   "printed": 5.8,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Peacock #006880 / Seafoam #E8F8F0",
+   "exact": 5.807221261867305,
+   "diff": 0.0072212618673050954,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Peacock fill vs Seafoam / Paper / Splash",
+   "printed": 6.38,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Peacock #006880 / Paper #FFFFFF",
+   "exact": 6.379433419036984,
+   "diff": -0.0005665809630155394,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Peacock fill vs Seafoam / Paper / Splash",
+   "printed": 5.28,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "Peacock #006880 / Splash #D0F0F0",
+   "exact": 5.287113029237819,
+   "diff": 0.007113029237818758,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Warning #985000 vs warning tint / Paper / Seafoam",
+   "printed": 5.3,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#985000 #985000 / warning tint #FFF0C0",
+   "exact": 5.305658111357537,
+   "diff": 0.00565811135753691,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Warning #985000 vs warning tint / Paper / Seafoam",
+   "printed": 6.03,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#985000 #985000 / Paper #FFFFFF",
+   "exact": 6.030074013736682,
+   "diff": 0.00007401373668169953,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Warning #985000 vs warning tint / Paper / Seafoam",
+   "printed": 5.48,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#985000 #985000 / Seafoam #E8F8F0",
+   "exact": 5.489198134540819,
+   "diff": 0.00919813454081897,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Strong tones vs their tints (lowest of info/success/error strong on tint)",
+   "printed": 4.89,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "computed 5.050 / 4.892 / 5.323",
+   "exact": 4.892314435436171,
+   "diff": 0.0023144354361717134,
+   "verdict": "ok"
+  },
+  {
+   "table": "main",
+   "section": "UI parts (borders, rings, edges, fills)",
+   "row": "Strong tones vs their tints (highest of info/success/error strong on tint)",
+   "printed": 5.32,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "computed 5.050 / 4.892 / 5.323",
+   "exact": 5.323208080805104,
+   "diff": 0.003208080805103819,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Received (inbox) vs white",
+   "printed": 6.18,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#2858D0 / #FFFFFF",
+   "exact": 6.182059987732893,
+   "diff": 0.002059987732892843,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Received (inbox) vs surface",
+   "printed": 6.18,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#2858D0 / #FFFFFF",
+   "exact": 6.182059987732893,
+   "diff": 0.002059987732892843,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Received (inbox) vs page",
+   "printed": 5.62,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#2858D0 / #E8F8F0",
+   "exact": 5.627551515118877,
+   "diff": 0.00755151511887675,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Received (inbox) vs attention-bg",
+   "printed": 5.43,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#2858D0 / #FFF0C0",
+   "exact": 5.439385427789905,
+   "diff": 0.009385427789905698,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Being made (coffee) vs white",
+   "printed": 5.56,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#B04800 / #FFFFFF",
+   "exact": 5.565911113130746,
+   "diff": 0.00591111313074677,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Being made (coffee) vs surface",
+   "printed": 5.56,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#B04800 / #FFFFFF",
+   "exact": 5.565911113130746,
+   "diff": 0.00591111313074677,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Being made (coffee) vs page",
+   "printed": 5.06,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#B04800 / #E8F8F0",
+   "exact": 5.066668971163221,
+   "diff": 0.006668971163221293,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Being made (coffee) vs attention-bg",
+   "printed": 4.89,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#B04800 / #FFF0C0",
+   "exact": 4.8972568789711595,
+   "diff": 0.007256878971159786,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Ready (bell-ring) vs white",
+   "printed": 5.57,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#107838 / #FFFFFF",
+   "exact": 5.576615541249911,
+   "diff": 0.006615541249910706,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Ready (bell-ring) vs surface",
+   "printed": 5.57,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#107838 / #FFFFFF",
+   "exact": 5.576615541249911,
+   "diff": 0.006615541249910706,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Ready (bell-ring) vs page",
+   "printed": 5.07,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#107838 / #E8F8F0",
+   "exact": 5.076413250707583,
+   "diff": 0.006413250707582918,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Ready (bell-ring) vs attention-bg",
+   "printed": 4.9,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#107838 / #FFF0C0",
+   "exact": 4.906675343114139,
+   "diff": 0.006675343114138421,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Picked up (circle-check) vs white",
+   "printed": 7.88,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#305858 / #FFFFFF",
+   "exact": 7.8873796283559265,
+   "diff": 0.0073796283559266485,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Picked up (circle-check) vs surface",
+   "printed": 7.88,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#305858 / #FFFFFF",
+   "exact": 7.8873796283559265,
+   "diff": 0.0073796283559266485,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Picked up (circle-check) vs page",
+   "printed": 7.17,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#305858 / #E8F8F0",
+   "exact": 7.179910137712816,
+   "diff": 0.009910137712815903,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Picked up (circle-check) vs attention-bg",
+   "printed": 6.93,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#305858 / #FFF0C0",
+   "exact": 6.939838484106905,
+   "diff": 0.009838484106905021,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Canceled (circle-x) vs white",
+   "printed": 6.68,
+   "needs": 4.5,
+   "aaSays": "Pass",
+   "best": "#B81028 / #FFFFFF",
+   "exact": 6.681884213696732,
+   "diff": 0.0018842136967318623,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Canceled (circle-x) vs surface",
+   "printed": 6.68,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#B81028 / #FFFFFF",
+   "exact": 6.681884213696732,
+   "diff": 0.0018842136967318623,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Canceled (circle-x) vs page",
+   "printed": 6.08,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#B81028 / #E8F8F0",
+   "exact": 6.082543311655526,
+   "diff": 0.002543311655525571,
+   "verdict": "ok"
+  },
+  {
+   "table": "status",
+   "section": "",
+   "row": "Canceled (circle-x) vs attention-bg",
+   "printed": 5.87,
+   "needs": 3,
+   "aaSays": "Pass",
+   "best": "#B81028 / #FFF0C0",
+   "exact": 5.879163853841882,
+   "diff": 0.009163853841881675,
+   "verdict": "ok"
+  }
+ ],
+ "unparsed": [],
+ "role": [
+  {
+   "fg": "text",
+   "fgHex": "#082830",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 4.5,
+   "use": "body on card",
+   "ratio": 15.480771192641509,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#082830",
+   "bg": "bg-page",
+   "bgHex": "#E8F8F0",
+   "need": 4.5,
+   "use": "body on page",
+   "ratio": 14.092201879831148,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#082830",
+   "bg": "surface-sunken",
+   "bgHex": "#D8F0E8",
+   "need": 4.5,
+   "use": "body on sunken",
+   "ratio": 12.936808898325802,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#082830",
+   "bg": "selected-bg",
+   "bgHex": "#D0F0F0",
+   "need": 4.5,
+   "use": "body on selected row",
+   "ratio": 12.830071528142065,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#082830",
+   "bg": "action-primary-subtle",
+   "bgHex": "#D0F0F0",
+   "need": 4.5,
+   "use": "body on secondary hover",
+   "ratio": 12.830071528142065,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#082830",
+   "bg": "info-subtle",
+   "bgHex": "#E0E8FF",
+   "need": 4.5,
+   "use": "body on info banner",
+   "ratio": 12.64712939864202,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#082830",
+   "bg": "success-subtle",
+   "bgHex": "#D8F8E0",
+   "need": 4.5,
+   "use": "body on success banner",
+   "ratio": 13.581140714690415,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#082830",
+   "bg": "warning-subtle",
+   "bgHex": "#FFF0C0",
+   "need": 4.5,
+   "use": "body on warning",
+   "ratio": 13.621006817030946,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#082830",
+   "bg": "error-subtle",
+   "bgHex": "#F8E0E0",
+   "need": 4.5,
+   "use": "body on error banner",
+   "ratio": 12.332953351816991,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#082830",
+   "bg": "attention-bg",
+   "bgHex": "#FFF0C0",
+   "need": 4.5,
+   "use": "body on attention card / check tag",
+   "ratio": 13.621006817030946,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#082830",
+   "bg": "neutral-subtle",
+   "bgHex": "#D8F0E8",
+   "need": 4.5,
+   "use": "body on neutral",
+   "ratio": 12.936808898325802,
+   "ok": true
+  },
+  {
+   "fg": "text",
+   "fgHex": "#082830",
+   "bg": "accent",
+   "bgHex": "#FFC830",
+   "need": 4.5,
+   "use": "text on accent chip",
+   "ratio": 9.993494402471129,
+   "ok": true
+  },
+  {
+   "fg": "text-muted",
+   "fgHex": "#305858",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 4.5,
+   "use": "muted on card",
+   "ratio": 7.8873796283559265,
+   "ok": true
+  },
+  {
+   "fg": "text-muted",
+   "fgHex": "#305858",
+   "bg": "bg-page",
+   "bgHex": "#E8F8F0",
+   "need": 4.5,
+   "use": "muted on page",
+   "ratio": 7.179910137712816,
+   "ok": true
+  },
+  {
+   "fg": "text-muted",
+   "fgHex": "#305858",
+   "bg": "surface-sunken",
+   "bgHex": "#D8F0E8",
+   "need": 4.5,
+   "use": "muted on sunken (thumb icon)",
+   "ratio": 6.591242883887478,
+   "ok": true
+  },
+  {
+   "fg": "text-muted",
+   "fgHex": "#305858",
+   "bg": "selected-bg",
+   "bgHex": "#D0F0F0",
+   "need": 4.5,
+   "use": "muted on selected row",
+   "ratio": 6.536860699130968,
+   "ok": true
+  },
+  {
+   "fg": "text-muted",
+   "fgHex": "#305858",
+   "bg": "attention-bg",
+   "bgHex": "#FFF0C0",
+   "need": 4.5,
+   "use": "muted on attention card",
+   "ratio": 6.939838484106905,
+   "ok": true
+  },
+  {
+   "fg": "text-muted",
+   "fgHex": "#305858",
+   "bg": "surface-disabled",
+   "bgHex": "#D0E0E0",
+   "need": 4.5,
+   "use": "muted on blocked option",
+   "ratio": 5.791817354148887,
+   "ok": true
+  },
+  {
+   "fg": "text-muted",
+   "fgHex": "#305858",
+   "bg": "neutral-subtle",
+   "bgHex": "#D8F0E8",
+   "need": 4.5,
+   "use": "muted on neutral",
+   "ratio": 6.591242883887478,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "action-primary",
+   "bgHex": "#006880",
+   "need": 4.5,
+   "use": "primary label",
+   "ratio": 6.379433419036984,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "action-primary-hover",
+   "bgHex": "#005068",
+   "need": 4.5,
+   "use": "primary label hover",
+   "ratio": 8.946222104608566,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "action-primary-active",
+   "bgHex": "#003850",
+   "need": 4.5,
+   "use": "primary label pressed",
+   "ratio": 12.488798960258281,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "action-destructive",
+   "bgHex": "#B81028",
+   "need": 4.5,
+   "use": "destructive label",
+   "ratio": 6.681884213696732,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "action-destructive-hover",
+   "bgHex": "#901020",
+   "need": 4.5,
+   "use": "destructive label hover",
+   "ratio": 9.207167583995755,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "status-received",
+   "bgHex": "#2858D0",
+   "need": 4.5,
+   "use": "status Received label",
+   "ratio": 6.182059987732893,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "status-being-made",
+   "bgHex": "#B04800",
+   "need": 4.5,
+   "use": "status Being made label",
+   "ratio": 5.565911113130746,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "status-ready",
+   "bgHex": "#107838",
+   "need": 4.5,
+   "use": "status Ready label",
+   "ratio": 5.576615541249911,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "status-picked-up",
+   "bgHex": "#305858",
+   "need": 4.5,
+   "use": "status Picked up label",
+   "ratio": 7.8873796283559265,
+   "ok": true
+  },
+  {
+   "fg": "text-on-fill",
+   "fgHex": "#FFFFFF",
+   "bg": "status-cancelled",
+   "bgHex": "#B81028",
+   "need": 4.5,
+   "use": "status Canceled label",
+   "ratio": 6.681884213696732,
+   "ok": true
+  },
+  {
+   "fg": "action-primary",
+   "fgHex": "#006880",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 4.5,
+   "use": "secondary button label on card",
+   "ratio": 6.379433419036984,
+   "ok": true
+  },
+  {
+   "fg": "action-primary",
+   "fgHex": "#006880",
+   "bg": "action-primary-subtle",
+   "bgHex": "#D0F0F0",
+   "need": 4.5,
+   "use": "secondary label on hover tint",
+   "ratio": 5.287113029237819,
+   "ok": true
+  },
+  {
+   "fg": "text-link",
+   "fgHex": "#3830B8",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 4.5,
+   "use": "link on card",
+   "ratio": 9.198141516096822,
+   "ok": true
+  },
+  {
+   "fg": "text-link",
+   "fgHex": "#3830B8",
+   "bg": "bg-page",
+   "bgHex": "#E8F8F0",
+   "need": 4.5,
+   "use": "link on page",
+   "ratio": 8.373101414075931,
+   "ok": true
+  },
+  {
+   "fg": "text-link",
+   "fgHex": "#3830B8",
+   "bg": "selected-bg",
+   "bgHex": "#D0F0F0",
+   "need": 4.5,
+   "use": "link on selected row",
+   "ratio": 7.623186991717215,
+   "ok": true
+  },
+  {
+   "fg": "text-link",
+   "fgHex": "#3830B8",
+   "bg": "info-subtle",
+   "bgHex": "#E0E8FF",
+   "need": 4.5,
+   "use": "link on info banner",
+   "ratio": 7.5144890737997025,
+   "ok": true
+  },
+  {
+   "fg": "text-inverse",
+   "fgHex": "#FFFFFF",
+   "bg": "surface-inverse",
+   "bgHex": "#082830",
+   "need": 4.5,
+   "use": "tablet top bar text",
+   "ratio": 15.480771192641509,
+   "ok": true
+  },
+  {
+   "fg": "info-text",
+   "fgHex": "#2858D0",
+   "bg": "info-subtle",
+   "bgHex": "#E0E8FF",
+   "need": 4.5,
+   "use": "info text",
+   "ratio": 5.050479181049398,
+   "ok": true
+  },
+  {
+   "fg": "success-text",
+   "fgHex": "#107838",
+   "bg": "success-subtle",
+   "bgHex": "#D8F8E0",
+   "need": 4.5,
+   "use": "success text",
+   "ratio": 4.892314435436171,
+   "ok": true
+  },
+  {
+   "fg": "warning-text",
+   "fgHex": "#804000",
+   "bg": "warning-subtle",
+   "bgHex": "#FFF0C0",
+   "need": 4.5,
+   "use": "warning text",
+   "ratio": 6.9693758202639255,
+   "ok": true
+  },
+  {
+   "fg": "error-text",
+   "fgHex": "#B81028",
+   "bg": "error-subtle",
+   "bgHex": "#F8E0E0",
+   "need": 4.5,
+   "use": "error text",
+   "ratio": 5.323208080805104,
+   "ok": true
+  },
+  {
+   "fg": "neutral-text",
+   "fgHex": "#305858",
+   "bg": "neutral-subtle",
+   "bgHex": "#D8F0E8",
+   "need": 4.5,
+   "use": "neutral text",
+   "ratio": 6.591242883887478,
+   "ok": true
+  },
+  {
+   "fg": "item-unavailable-text",
+   "fgHex": "#B81028",
+   "bg": "item-unavailable-bg",
+   "bgHex": "#F8E0E0",
+   "need": 4.5,
+   "use": "Unavailable tag",
+   "ratio": 5.323208080805104,
+   "ok": true
+  },
+  {
+   "fg": "item-unavailable-text",
+   "fgHex": "#B81028",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 4.5,
+   "use": "Unavailable text on card",
+   "ratio": 6.681884213696732,
+   "ok": true
+  },
+  {
+   "fg": "error-text",
+   "fgHex": "#B81028",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 4.5,
+   "use": "error text on card",
+   "ratio": 6.681884213696732,
+   "ok": true
+  },
+  {
+   "fg": "success-text",
+   "fgHex": "#107838",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 4.5,
+   "use": "success text on card",
+   "ratio": 5.576615541249911,
+   "ok": true
+  },
+  {
+   "fg": "warning-text",
+   "fgHex": "#804000",
+   "bg": "attention-bg",
+   "bgHex": "#FFF0C0",
+   "need": 4.5,
+   "use": "warning text on attention",
+   "ratio": 6.9693758202639255,
+   "ok": true
+  },
+  {
+   "fg": "border-control",
+   "fgHex": "#508080",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 3,
+   "use": "input edge on card",
+   "ratio": 4.429944386321089,
+   "ok": true
+  },
+  {
+   "fg": "border-control",
+   "fgHex": "#508080",
+   "bg": "bg-page",
+   "bgHex": "#E8F8F0",
+   "need": 3,
+   "use": "input edge on page",
+   "ratio": 4.032594360553258,
+   "ok": true
+  },
+  {
+   "fg": "border-control",
+   "fgHex": "#508080",
+   "bg": "surface-sunken",
+   "bgHex": "#D8F0E8",
+   "need": 3,
+   "use": "input edge on sunken",
+   "ratio": 3.7019695752165114,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#3830B8",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 3,
+   "use": "focus ring on card",
+   "ratio": 9.198141516096822,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#3830B8",
+   "bg": "bg-page",
+   "bgHex": "#E8F8F0",
+   "need": 3,
+   "use": "focus ring on page",
+   "ratio": 8.373101414075931,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#3830B8",
+   "bg": "surface-sunken",
+   "bgHex": "#D8F0E8",
+   "need": 3,
+   "use": "focus ring on sunken",
+   "ratio": 7.68660666401834,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#3830B8",
+   "bg": "selected-bg",
+   "bgHex": "#D0F0F0",
+   "need": 3,
+   "use": "focus ring on selected row",
+   "ratio": 7.623186991717215,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#3830B8",
+   "bg": "attention-bg",
+   "bgHex": "#FFF0C0",
+   "need": 3,
+   "use": "focus ring on attention card",
+   "ratio": 8.093133522593721,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#3830B8",
+   "bg": "info-subtle",
+   "bgHex": "#E0E8FF",
+   "need": 3,
+   "use": "focus ring on info banner",
+   "ratio": 7.5144890737997025,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#3830B8",
+   "bg": "success-subtle",
+   "bgHex": "#D8F8E0",
+   "need": 3,
+   "use": "focus ring on success banner",
+   "ratio": 8.069446456461144,
+   "ok": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#3830B8",
+   "bg": "action-primary-subtle",
+   "bgHex": "#D0F0F0",
+   "need": 3,
+   "use": "focus ring on tinted hover",
+   "ratio": 7.623186991717215,
+   "ok": true
+  },
+  {
+   "fg": "focus-inverse",
+   "fgHex": "#FFC830",
+   "bg": "surface-inverse",
+   "bgHex": "#082830",
+   "need": 3,
+   "use": "focus ring on dark bar",
+   "ratio": 9.993494402471129,
+   "ok": true
+  },
+  {
+   "fg": "action-primary",
+   "fgHex": "#006880",
+   "bg": "bg-page",
+   "bgHex": "#E8F8F0",
+   "need": 3,
+   "use": "primary fill vs page",
+   "ratio": 5.807221261867305,
+   "ok": true
+  },
+  {
+   "fg": "action-primary",
+   "fgHex": "#006880",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 3,
+   "use": "primary fill vs card",
+   "ratio": 6.379433419036984,
+   "ok": true
+  },
+  {
+   "fg": "action-primary",
+   "fgHex": "#006880",
+   "bg": "selected-bg",
+   "bgHex": "#D0F0F0",
+   "need": 3,
+   "use": "primary fill vs selected",
+   "ratio": 5.287113029237819,
+   "ok": true
+  },
+  {
+   "fg": "selected-border",
+   "fgHex": "#006880",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 3,
+   "use": "selected border vs card",
+   "ratio": 6.379433419036984,
+   "ok": true
+  },
+  {
+   "fg": "selected-border",
+   "fgHex": "#006880",
+   "bg": "selected-bg",
+   "bgHex": "#D0F0F0",
+   "need": 3,
+   "use": "selected border vs its fill",
+   "ratio": 5.287113029237819,
+   "ok": true
+  },
+  {
+   "fg": "attention-border",
+   "fgHex": "#985000",
+   "bg": "attention-bg",
+   "bgHex": "#FFF0C0",
+   "need": 3,
+   "use": "attention edge vs tint",
+   "ratio": 5.305658111357537,
+   "ok": true
+  },
+  {
+   "fg": "attention-border",
+   "fgHex": "#985000",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 3,
+   "use": "attention edge vs card",
+   "ratio": 6.030074013736682,
+   "ok": true
+  },
+  {
+   "fg": "attention-border",
+   "fgHex": "#985000",
+   "bg": "bg-page",
+   "bgHex": "#E8F8F0",
+   "need": 3,
+   "use": "attention edge vs page",
+   "ratio": 5.489198134540819,
+   "ok": true
+  },
+  {
+   "fg": "status-received",
+   "fgHex": "#2858D0",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 3,
+   "use": "status fill vs card",
+   "ratio": 6.182059987732893,
+   "ok": true
+  },
+  {
+   "fg": "status-being-made",
+   "fgHex": "#B04800",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 3,
+   "use": "status fill vs card",
+   "ratio": 5.565911113130746,
+   "ok": true
+  },
+  {
+   "fg": "status-ready",
+   "fgHex": "#107838",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 3,
+   "use": "status fill vs card",
+   "ratio": 5.576615541249911,
+   "ok": true
+  },
+  {
+   "fg": "status-picked-up",
+   "fgHex": "#305858",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 3,
+   "use": "status fill vs card",
+   "ratio": 7.8873796283559265,
+   "ok": true
+  },
+  {
+   "fg": "status-cancelled",
+   "fgHex": "#B81028",
+   "bg": "surface",
+   "bgHex": "#FFFFFF",
+   "need": 3,
+   "use": "status fill vs card",
+   "ratio": 6.681884213696732,
+   "ok": true
+  },
+  {
+   "fg": "status-received",
+   "fgHex": "#2858D0",
+   "bg": "bg-page",
+   "bgHex": "#E8F8F0",
+   "need": 3,
+   "use": "status fill vs page",
+   "ratio": 5.627551515118877,
+   "ok": true
+  },
+  {
+   "fg": "status-being-made",
+   "fgHex": "#B04800",
+   "bg": "bg-page",
+   "bgHex": "#E8F8F0",
+   "need": 3,
+   "use": "status fill vs page",
+   "ratio": 5.066668971163221,
+   "ok": true
+  },
+  {
+   "fg": "status-ready",
+   "fgHex": "#107838",
+   "bg": "bg-page",
+   "bgHex": "#E8F8F0",
+   "need": 3,
+   "use": "status fill vs page",
+   "ratio": 5.076413250707583,
+   "ok": true
+  },
+  {
+   "fg": "status-picked-up",
+   "fgHex": "#305858",
+   "bg": "bg-page",
+   "bgHex": "#E8F8F0",
+   "need": 3,
+   "use": "status fill vs page",
+   "ratio": 7.179910137712816,
+   "ok": true
+  },
+  {
+   "fg": "status-cancelled",
+   "fgHex": "#B81028",
+   "bg": "bg-page",
+   "bgHex": "#E8F8F0",
+   "need": 3,
+   "use": "status fill vs page",
+   "ratio": 6.082543311655526,
+   "ok": true
+  },
+  {
+   "fg": "status-received",
+   "fgHex": "#2858D0",
+   "bg": "attention-bg",
+   "bgHex": "#FFF0C0",
+   "need": 3,
+   "use": "status fill vs attention card",
+   "ratio": 5.439385427789905,
+   "ok": true
+  },
+  {
+   "fg": "status-being-made",
+   "fgHex": "#B04800",
+   "bg": "attention-bg",
+   "bgHex": "#FFF0C0",
+   "need": 3,
+   "use": "status fill vs attention card",
+   "ratio": 4.8972568789711595,
+   "ok": true
+  },
+  {
+   "fg": "status-ready",
+   "fgHex": "#107838",
+   "bg": "attention-bg",
+   "bgHex": "#FFF0C0",
+   "need": 3,
+   "use": "status fill vs attention card",
+   "ratio": 4.906675343114139,
+   "ok": true
+  },
+  {
+   "fg": "status-picked-up",
+   "fgHex": "#305858",
+   "bg": "attention-bg",
+   "bgHex": "#FFF0C0",
+   "need": 3,
+   "use": "status fill vs attention card",
+   "ratio": 6.939838484106905,
+   "ok": true
+  },
+  {
+   "fg": "status-cancelled",
+   "fgHex": "#B81028",
+   "bg": "attention-bg",
+   "bgHex": "#FFF0C0",
+   "need": 3,
+   "use": "status fill vs attention card",
+   "ratio": 5.879163853841882,
+   "ok": true
+  },
+  {
+   "fg": "info-strong",
+   "fgHex": "#2858D0",
+   "bg": "info-subtle",
+   "bgHex": "#E0E8FF",
+   "need": 3,
+   "use": "info icon/edge",
+   "ratio": 5.050479181049398,
+   "ok": true
+  },
+  {
+   "fg": "success-strong",
+   "fgHex": "#107838",
+   "bg": "success-subtle",
+   "bgHex": "#D8F8E0",
+   "need": 3,
+   "use": "success icon/edge",
+   "ratio": 4.892314435436171,
+   "ok": true
+  },
+  {
+   "fg": "error-strong",
+   "fgHex": "#B81028",
+   "bg": "error-subtle",
+   "bgHex": "#F8E0E0",
+   "need": 3,
+   "use": "error icon/edge",
+   "ratio": 5.323208080805104,
+   "ok": true
+  },
+  {
+   "fg": "warning-strong",
+   "fgHex": "#985000",
+   "bg": "warning-subtle",
+   "bgHex": "#FFF0C0",
+   "need": 3,
+   "use": "warning icon/edge",
+   "ratio": 5.305658111357537,
+   "ok": true
+  },
+  {
+   "fg": "accent",
+   "fgHex": "#FFC830",
+   "bg": "surface-inverse",
+   "bgHex": "#082830",
+   "need": 3,
+   "use": "accent on dark (logo, icon)",
+   "ratio": 9.993494402471129,
+   "ok": true
+  }
+ ],
+ "textRows": [
+  {
+   "text": "Success",
+   "fg": [
+    16,
+    120,
+    56,
+    1
+   ],
+   "bg": [
+    216,
+    248,
+    224
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 4.892314435436171,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#107838",
+   "bgHex": "#D8F8E0"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    248,
+    96,
+    72
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 4.9818714493276195,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#082830",
+   "bgHex": "#F86048"
+  },
+  {
+   "text": "Info",
+   "fg": [
+    40,
+    88,
+    208,
+    1
+   ],
+   "bg": [
+    224,
+    232,
+    255
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 5.050479181049398,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#2858D0",
+   "bgHex": "#E0E8FF"
+  },
+  {
+   "text": "Error",
+   "fg": [
+    184,
+    16,
+    40,
+    1
+   ],
+   "bg": [
+    248,
+    224,
+    224
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 5.323208080805104,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#B81028",
+   "bgHex": "#F8E0E0"
+  },
+  {
+   "text": "Unavailable",
+   "fg": [
+    184,
+    16,
+    40,
+    1
+   ],
+   "bg": [
+    248,
+    224,
+    224
+   ],
+   "size": 14,
+   "weight": 600,
+   "inDevice": true,
+   "path": "article.card.item > div.stack > span.tag.tag-unavailable",
+   "ratio": 5.323208080805104,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#B81028",
+   "bgHex": "#F8E0E0"
+  },
+  {
+   "text": "Being made",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    176,
+    72,
+    0
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > span.badge.st-being-made",
+   "ratio": 5.565911113130746,
+   "need": 4.5,
+   "n": 2,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#B04800"
+  },
+  {
+   "text": "Being made",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    176,
+    72,
+    0
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 5.565911113130746,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#B04800"
+  },
+  {
+   "text": "Ready",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    16,
+    120,
+    56
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > span.badge.st-ready",
+   "ratio": 5.576615541249911,
+   "need": 4.5,
+   "n": 3,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#107838"
+  },
+  {
+   "text": "Ready",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    16,
+    120,
+    56
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 5.576615541249911,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#107838"
+  },
+  {
+   "text": "LEVEL Brew brand directions",
+   "fg": [
+    29,
+    78,
+    216,
+    1
+   ],
+   "bg": [
+    244,
+    244,
+    245
+   ],
+   "size": 15,
+   "weight": 400,
+   "inDevice": false,
+   "path": "div.page > p.crumbs > a",
+   "ratio": 6.097007071072913,
+   "need": 4.5,
+   "n": 2,
+   "fgHex": "#1D4ED8",
+   "bgHex": "#F4F4F5"
+  },
+  {
+   "text": "Received",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    40,
+    88,
+    208
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > span.badge.st-received",
+   "ratio": 6.182059987732893,
+   "need": 4.5,
+   "n": 3,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#2858D0"
+  },
+  {
+   "text": "Received",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    40,
+    88,
+    208
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 6.182059987732893,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#2858D0"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    0,
+    104,
+    128
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 6.379433419036984,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#006880"
+  },
+  {
+   "text": "Default",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    0,
+    104,
+    128
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > button.btn.btn-primary",
+   "ratio": 6.379433419036984,
+   "need": 4.5,
+   "n": 8,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#006880"
+  },
+  {
+   "text": "Secondary",
+   "fg": [
+    0,
+    104,
+    128,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > button.btn.btn-secondary",
+   "ratio": 6.379433419036984,
+   "need": 4.5,
+   "n": 5,
+   "fgHex": "#006880",
+   "bgHex": "#FFFFFF"
+  },
+  {
+   "text": "Selected option row (shows the selected ",
+   "fg": [
+    48,
+    88,
+    88,
+    1
+   ],
+   "bg": [
+    208,
+    240,
+    240
+   ],
+   "size": 14,
+   "weight": 400,
+   "inDevice": true,
+   "path": "div.main > div.selected > p.t-caption.muted",
+   "ratio": 6.536860699130968,
+   "need": 4.5,
+   "n": 2,
+   "fgHex": "#305858",
+   "bgHex": "#D0F0F0"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    184,
+    16,
+    40
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 6.681884213696732,
+   "need": 4.5,
+   "n": 2,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#B81028"
+  },
+  {
+   "text": "Canceled",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    184,
+    16,
+    40
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > span.badge.st-cancelled",
+   "ratio": 6.681884213696732,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#B81028"
+  },
+  {
+   "text": "Marked ready at 7:41 AM",
+   "fg": [
+    48,
+    88,
+    88,
+    1
+   ],
+   "bg": [
+    216,
+    248,
+    224
+   ],
+   "size": 14,
+   "weight": 400,
+   "inDevice": true,
+   "path": "div.banner.banner-success > div.banner-body.stack > p.t-caption.muted",
+   "ratio": 6.919526893711968,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#305858",
+   "bgHex": "#D8F8E0"
+  },
+  {
+   "text": "Warning",
+   "fg": [
+    128,
+    64,
+    0,
+    1
+   ],
+   "bg": [
+    255,
+    240,
+    192
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 6.9693758202639255,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#804000",
+   "bgHex": "#FFF0C0"
+  },
+  {
+   "text": "Caption: placed at 7:31 AM",
+   "fg": [
+    48,
+    88,
+    88,
+    1
+   ],
+   "bg": [
+    232,
+    248,
+    240
+   ],
+   "size": 14,
+   "weight": 400,
+   "inDevice": true,
+   "path": "div.grid-2 > div.device.device-phone.card > p.t-caption.muted",
+   "ratio": 7.179910137712816,
+   "need": 4.5,
+   "n": 2,
+   "fgHex": "#305858",
+   "bgHex": "#E8F8F0"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    48,
+    88,
+    88,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 7.8873796283559265,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#305858",
+   "bgHex": "#FFFFFF"
+  },
+  {
+   "text": "Picked up",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    48,
+    88,
+    88
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > span.badge.st-picked-up",
+   "ratio": 7.8873796283559265,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#305858"
+  },
+  {
+   "text": "Picked up",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    48,
+    88,
+    88
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 7.8873796283559265,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#305858"
+  },
+  {
+   "text": "Double shot, steamed milk.",
+   "fg": [
+    48,
+    88,
+    88,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 14,
+   "weight": 400,
+   "inDevice": true,
+   "path": "article.card.item > div > p.t-caption.muted",
+   "ratio": 7.8873796283559265,
+   "need": 4.5,
+   "n": 6,
+   "fgHex": "#305858",
+   "bgHex": "#FFFFFF"
+  },
+  {
+   "text": "LEVEL Brew",
+   "fg": [
+    63,
+    63,
+    70,
+    1
+   ],
+   "bg": [
+    228,
+    228,
+    231
+   ],
+   "size": 13,
+   "weight": 400,
+   "inDevice": false,
+   "path": "figure.icon-fig > div.tab-strip > span",
+   "ratio": 8.230608720994995,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#3F3F46",
+   "bgHex": "#E4E4E7"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    0,
+    80,
+    104
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 8.946222104608566,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#005068"
+  },
+  {
+   "text": "Hover",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    0,
+    80,
+    104
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > button.btn.btn-primary.is-hover",
+   "ratio": 8.946222104608566,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#005068"
+  },
+  {
+   "text": "Link",
+   "fg": [
+    56,
+    48,
+    184,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 9.198141516096822,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#3830B8",
+   "bgHex": "#FFFFFF"
+  },
+  {
+   "text": "Ready push, title",
+   "fg": [
+    63,
+    63,
+    70,
+    1
+   ],
+   "bg": [
+    244,
+    244,
+    245
+   ],
+   "size": 13,
+   "weight": 700,
+   "inDevice": false,
+   "path": "div.voice > blockquote > b",
+   "ratio": 9.501422805092842,
+   "need": 4.5,
+   "n": 4,
+   "fgHex": "#3F3F46",
+   "bgHex": "#F4F4F5"
+  },
+  {
+   "text": "Focus",
+   "fg": [
+    255,
+    200,
+    48,
+    1
+   ],
+   "bg": [
+    8,
+    40,
+    48
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 9.993494402471129,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFC830",
+   "bgHex": "#082830"
+  },
+  {
+   "text": "Feature",
+   "fg": [
+    63,
+    63,
+    70,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 15,
+   "weight": 700,
+   "inDevice": false,
+   "path": "header.hdr > dl > dt",
+   "ratio": 10.443633928552316,
+   "need": 4.5,
+   "n": 68,
+   "fgHex": "#3F3F46",
+   "bgHex": "#FFFFFF"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    208,
+    224,
+    224
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 11.36775500532598,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#082830",
+   "bgHex": "#D0E0E0"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    0,
+    56,
+    80
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 12.488798960258281,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#003850"
+  },
+  {
+   "text": "Pressed",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    0,
+    56,
+    80
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.sw-group > div.device.device-phone.states > button.btn.btn-primary.is-active",
+   "ratio": 12.488798960258281,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#003850"
+  },
+  {
+   "text": "Back online.",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    224,
+    232,
+    255
+   ],
+   "size": 18,
+   "weight": 600,
+   "inDevice": true,
+   "path": "div.banner-body > p > b",
+   "ratio": 12.64712939864202,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#082830",
+   "bgHex": "#E0E8FF"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    208,
+    240,
+    240
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 12.830071528142065,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#082830",
+   "bgHex": "#D0F0F0"
+  },
+  {
+   "text": "Oat milk",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    208,
+    240,
+    240
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.selected > p > b",
+   "ratio": 12.830071528142065,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#082830",
+   "bgHex": "#D0F0F0"
+  },
+  {
+   "text": "Aa",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    216,
+    240,
+    232
+   ],
+   "size": 16,
+   "weight": 700,
+   "inDevice": false,
+   "path": "ul.sw-list > li.sw > span.chip",
+   "ratio": 12.936808898325802,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#082830",
+   "bgHex": "#D8F0E8"
+  },
+  {
+   "text": "2",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    216,
+    240,
+    232
+   ],
+   "size": 18,
+   "weight": 700,
+   "inDevice": true,
+   "path": "section > h4.col-head.t-title > span.n",
+   "ratio": 12.936808898325802,
+   "need": 4.5,
+   "n": 3,
+   "fgHex": "#082830",
+   "bgHex": "#D8F0E8"
+  },
+  {
+   "text": "Pick it up at the counter.",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    216,
+    248,
+    224
+   ],
+   "size": 16,
+   "weight": 400,
+   "inDevice": true,
+   "path": "div.banner.banner-success > div.banner-body.stack > p",
+   "ratio": 13.581140714690415,
+   "need": 4.5,
+   "n": 2,
+   "fgHex": "#082830",
+   "bgHex": "#D8F8E0"
+  },
+  {
+   "text": "Order 43",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    255,
+    240,
+    192
+   ],
+   "size": 28,
+   "weight": 700,
+   "inDevice": true,
+   "path": "article.card.o-card.attention > div.top > span.t-display",
+   "ratio": 13.621006817030946,
+   "need": 3,
+   "n": 2,
+   "fgHex": "#082830",
+   "bgHex": "#FFF0C0"
+  },
+  {
+   "text": "Check this order",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    255,
+    240,
+    192
+   ],
+   "size": 16,
+   "weight": 600,
+   "inDevice": true,
+   "path": "article.card.o-card.attention > p > span.tag.tag-check",
+   "ratio": 13.621006817030946,
+   "need": 4.5,
+   "n": 1,
+   "fgHex": "#082830",
+   "bgHex": "#FFF0C0"
+  },
+  {
+   "text": "Full color",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    232,
+    248,
+    240
+   ],
+   "size": 13,
+   "weight": 700,
+   "inDevice": false,
+   "path": "div.lv-row > div.lv.full > span.lv-name",
+   "ratio": 14.092201879831148,
+   "need": 4.5,
+   "n": 7,
+   "fgHex": "#082830",
+   "bgHex": "#E8F8F0"
+  },
+  {
+   "text": "Order 42",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    232,
+    248,
+    240
+   ],
+   "size": 32,
+   "weight": 700,
+   "inDevice": true,
+   "path": "div.grid-2 > div.device.device-phone.card > p.t-display",
+   "ratio": 14.092201879831148,
+   "need": 3,
+   "n": 10,
+   "fgHex": "#082830",
+   "bgHex": "#E8F8F0"
+  },
+  {
+   "text": "Flat white, oat cortado",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    232,
+    248,
+    240
+   ],
+   "size": 20,
+   "weight": 600,
+   "inDevice": true,
+   "path": "div.grid-2 > div.device.device-phone.card > p.t-title",
+   "ratio": 14.092201879831148,
+   "need": 4.5,
+   "n": 3,
+   "fgHex": "#082830",
+   "bgHex": "#E8F8F0"
+  },
+  {
+   "text": "One color",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 13,
+   "weight": 700,
+   "inDevice": false,
+   "path": "div.lv-row > div.lv.one > span.lv-name",
+   "ratio": 15.480771192641509,
+   "need": 4.5,
+   "n": 4,
+   "fgHex": "#082830",
+   "bgHex": "#FFFFFF"
+  },
+  {
+   "text": "Reversed",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    8,
+    40,
+    48
+   ],
+   "size": 13,
+   "weight": 700,
+   "inDevice": false,
+   "path": "div.lv-row > div.lv.rev > span.lv-name",
+   "ratio": 15.480771192641509,
+   "need": 4.5,
+   "n": 4,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#082830"
+  },
+  {
+   "text": "Flat white",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 20,
+   "weight": 600,
+   "inDevice": true,
+   "path": "article.card.item > div > h5.t-title",
+   "ratio": 15.480771192641509,
+   "need": 4.5,
+   "n": 22,
+   "fgHex": "#082830",
+   "bgHex": "#FFFFFF"
+  },
+  {
+   "text": "7:42 AM",
+   "fg": [
+    255,
+    255,
+    255,
+    1
+   ],
+   "bg": [
+    8,
+    40,
+    48
+   ],
+   "size": 24,
+   "weight": 600,
+   "inDevice": true,
+   "path": "div.device.device-tablet > header.t-bar > span.t-clock",
+   "ratio": 15.480771192641509,
+   "need": 3,
+   "n": 1,
+   "fgHex": "#FFFFFF",
+   "bgHex": "#082830"
+  },
+  {
+   "text": "Order 42",
+   "fg": [
+    8,
+    40,
+    48,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 28,
+   "weight": 700,
+   "inDevice": true,
+   "path": "article.card.o-card > div.top > span.t-display",
+   "ratio": 15.480771192641509,
+   "need": 3,
+   "n": 6,
+   "fgHex": "#082830",
+   "bgHex": "#FFFFFF"
+  },
+  {
+   "text": "/ Direction C: Sunshine",
+   "fg": [
+    24,
+    24,
+    27,
+    1
+   ],
+   "bg": [
+    244,
+    244,
+    245
+   ],
+   "size": 15,
+   "weight": 400,
+   "inDevice": false,
+   "path": "body.chrome > div.page > p.crumbs",
+   "ratio": 16.118381484528566,
+   "need": 4.5,
+   "n": 39,
+   "fgHex": "#18181B",
+   "bgHex": "#F4F4F5"
+  },
+  {
+   "text": "Direction C: Sunshine",
+   "fg": [
+    24,
+    24,
+    27,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 28,
+   "weight": 700,
+   "inDevice": false,
+   "path": "main > header.hdr > h1",
+   "ratio": 17.71676507806213,
+   "need": 3,
+   "n": 9,
+   "fgHex": "#18181B",
+   "bgHex": "#FFFFFF"
+  },
+  {
+   "text": "Bright and energetic. Peacock teal and a",
+   "fg": [
+    24,
+    24,
+    27,
+    1
+   ],
+   "bg": [
+    255,
+    255,
+    255
+   ],
+   "size": 16,
+   "weight": 400,
+   "inDevice": false,
+   "path": "main > header.hdr > p",
+   "ratio": 17.71676507806213,
+   "need": 4.5,
+   "n": 257,
+   "fgHex": "#18181B",
+   "bgHex": "#FFFFFF"
+  }
+ ],
+ "focus": [
+  {
+   "el": "a \"LEVEL Brew brand directi\"",
+   "ring": "#1D4ED8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#F4F4F5",
+   "ratio": 6.097007071072913,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary \"Default\"",
+   "ring": "#3830B8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#E8F8F0",
+   "ratio": 8.373101414075931,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary.is-hover \"Hover\"",
+   "ring": "#3830B8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#E8F8F0",
+   "ratio": 8.373101414075931,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary.is-active \"Pressed\"",
+   "ring": "#3830B8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#E8F8F0",
+   "ratio": 8.373101414075931,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary.is-focus \"Focus\"",
+   "ring": "#3830B8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#E8F8F0",
+   "ratio": 8.373101414075931,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-secondary \"Secondary\"",
+   "ring": "#3830B8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#E8F8F0",
+   "ratio": 8.373101414075931,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary \"Label: Pay and place ord\"",
+   "ring": "#3830B8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#E8F8F0",
+   "ratio": 8.373101414075931,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary \"Start making\"",
+   "ring": "#3830B8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#E8F8F0",
+   "ratio": 8.373101414075931,
+   "ok": true
+  },
+  {
+   "el": "div.scroll-x \"Phone mockups, scroll si\"",
+   "ring": "#1D4ED8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFFFFF",
+   "ratio": 6.701618401398807,
+   "ok": true
+  },
+  {
+   "el": "button.icon-btn \"Cart, 2 items\"",
+   "ring": "#3830B8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFFFFF",
+   "ratio": 9.198141516096822,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-secondary \"Add\"",
+   "ring": "#3830B8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFFFFF",
+   "ratio": 9.198141516096822,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary.btn-block \"Pay and place order\"",
+   "ring": "#3830B8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFFFFF",
+   "ratio": 9.198141516096822,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-secondary.btn-block \"Back to menu\"",
+   "ring": "#3830B8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#E8F8F0",
+   "ratio": 8.373101414075931,
+   "ok": true
+  },
+  {
+   "el": "div.scroll-x \"Tablet mockup, scrolls s\"",
+   "ring": "#1D4ED8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFFFFF",
+   "ratio": 6.701618401398807,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary.btn-block.act \"Start making\"",
+   "ring": "#3830B8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFFFFF",
+   "ratio": 9.198141516096822,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-secondary.btn-block.act \"Got it\"",
+   "ring": "#3830B8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFF0C0",
+   "ratio": 8.093133522593721,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-primary.btn-block.act \"Mark ready\"",
+   "ring": "#3830B8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFFFFF",
+   "ratio": 9.198141516096822,
+   "ok": true
+  },
+  {
+   "el": "button.btn.btn-secondary.btn-block.act \"Mark picked up\"",
+   "ring": "#3830B8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#FFFFFF",
+   "ratio": 9.198141516096822,
+   "ok": true
+  },
+  {
+   "el": "a \"Back to the overview and\"",
+   "ring": "#1D4ED8",
+   "width": 3,
+   "offset": 2,
+   "bgHex": "#F4F4F5",
+   "ratio": 6.097007071072913,
+   "ok": true
+  }
+ ],
+ "logo": [
+  {
+   "i": 0,
+   "bg": "rgb(232, 248, 240)",
+   "ink": "#082830",
+   "accent": "#FFC830",
+   "cls": "lv full"
+  },
+  {
+   "i": 1,
+   "bg": "rgb(255, 255, 255)",
+   "ink": "#082830",
+   "accent": "#082830",
+   "cls": "lv one"
+  },
+  {
+   "i": 2,
+   "bg": "rgb(8, 40, 48)",
+   "ink": "#fff",
+   "accent": "#FFC830",
+   "cls": "lv rev"
+  },
+  {
+   "i": 3,
+   "bg": "rgb(232, 248, 240)",
+   "ink": "#082830",
+   "accent": "#FFC830",
+   "cls": "lv full"
+  },
+  {
+   "i": 4,
+   "bg": "rgb(255, 255, 255)",
+   "ink": "#082830",
+   "accent": "#082830",
+   "cls": "lv one"
+  },
+  {
+   "i": 5,
+   "bg": "rgb(8, 40, 48)",
+   "ink": "#fff",
+   "accent": "#FFC830",
+   "cls": "lv rev"
+  },
+  {
+   "i": 6,
+   "bg": "rgb(232, 248, 240)",
+   "ink": "#082830",
+   "accent": "#FFC830",
+   "cls": "lv full"
+  },
+  {
+   "i": 7,
+   "bg": "rgb(255, 255, 255)",
+   "ink": "#082830",
+   "accent": "#082830",
+   "cls": "lv one"
+  },
+  {
+   "i": 8,
+   "bg": "rgb(8, 40, 48)",
+   "ink": "#fff",
+   "accent": "#FFC830",
+   "cls": "lv rev"
+  }
+ ]
+}

@@ -9,7 +9,7 @@ import {
   tabletCopy,
   type OrderView,
   type UnavailableTarget,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 
 /** T3-3 lines: items on this order, other affected open orders, from the tablet's data. */
 export function effectLines(order: OrderView, target: UnavailableTarget, orders: OrderView[]) {

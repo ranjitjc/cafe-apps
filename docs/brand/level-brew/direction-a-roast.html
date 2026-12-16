@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEVEL Brew brand, Direction A: Roast</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+/* =====================================================================
+   DIRECTION A: ROAST. Brand values for the EXISTING role names.
+   Only VALUES change; no role is renamed. Roles marked PROPOSED are new.
+   ===================================================================== */
+:root {
+  /* Backgrounds and surfaces */
+  --color-bg-page: #F8F0E0;            /* Oat */
+  --color-surface: #FFF8F0;            /* Steamed milk */
+  --color-surface-sunken: #F0E8D8;     /* Parchment */
+  --color-surface-disabled: #E0D8C8;   /* Dust */
+  --color-surface-inverse: #281810;    /* Espresso */
+  /* Text */
+  --color-text: #281810;               /* Espresso */
+  --color-text-muted: #685848;         /* Mocha */
+  --color-text-disabled: #887058;      /* Cocoa (exempt: disabled) */
+  --color-text-on-fill: #FFFFFF;
+  --color-text-inverse: #F8F0E0;       /* Oat */
+  --color-text-link: #086090;          /* Steam blue (matches shipped 0.8.0) */
+  /* Borders and focus */
+  --color-border-subtle: #E8D8C0;      /* Biscuit (decorative only) */
+  --color-border-control: #887058;     /* Cocoa */
+  --color-focus: #086090;              /* Steam blue (matches shipped 0.8.0) */
+  --color-focus-inverse: #88C8E8;      /* Steam light */
+  /* Primary action */
+  --color-action-primary: #784018;         /* Roast */
+  --color-action-primary-hover: #603010;   /* Dark roast */
+  --color-action-primary-active: #482008;  /* Char */
+  --color-action-primary-subtle: #F0D8B8;  /* Toffee tint */
+  --color-action-destructive: #B00030;     /* Cherry */
+  --color-action-destructive-hover: #880028;
+  --color-selected-border: #784018;
+  --color-selected-bg: #F0D8B8;
+  /* Tones */
+  --color-info-strong: #305890;    --color-info-subtle: #E0E8F0;    --color-info-text: #305890;
+  --color-success-strong: #307028; --color-success-subtle: #E8F0E0; --color-success-text: #307028;
+  --color-warning-strong: #985000; --color-warning-subtle: #F8E8B8; --color-warning-text: #804000;
+  --color-error-strong: #B00030;   --color-error-subtle: #F8E0D8;   --color-error-text: #B00030;
+  --color-neutral-strong: #685848; --color-neutral-subtle: #F0E8D8; --color-neutral-text: #685848;
+  --color-attention-border: #985000; --color-attention-bg: #F8E8B8;
+  /* Order status (white label + icon on every fill) */
+  --color-status-received: #305890;
+  --color-status-being-made: #883878;
+  --color-status-ready: #307028;
+  --color-status-picked-up: #685848;
+  --color-status-cancelled: #B00030;
+  --color-item-unavailable-bg: #F8E0D8; --color-item-unavailable-text: #B00030;
+  /* PROPOSED additions (new roles) */
+  --color-accent: #E8A838;             /* Crema gold: decorative, logo, icon; text on it is --color-text */
+  --font-family-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  /* Fonts and shape (values for existing roles) */
+  --font-family-base: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px;
+}
+/* Logo tile modes (preview chrome) */
+.lv.full { color: var(--color-text); background: var(--color-bg-page); --lg-ink: var(--color-text); --lg-accent: var(--color-accent); --lg-paper: var(--color-bg-page); }
+.lv.one  { color: var(--color-text); background: #fff; --lg-ink: var(--color-text); --lg-accent: var(--color-text); --lg-paper: #fff; }
+.lv.rev  { color: var(--color-text-inverse); background: var(--color-surface-inverse); --lg-ink: var(--color-text-inverse); --lg-accent: var(--color-accent); --lg-paper: var(--color-surface-inverse); }
+</style>
+</head>
+<body class="chrome">
+<!-- Sprite: icons (Lucide, ISC) and drawn logo parts. Hidden, but kept renderable. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
+  <symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/></symbol>
+  <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+
+  <!-- LEVEL drawn from strokes (no font needed). Round, soft. -->
+  <g id="lvl-r" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--lg-ink)">
+    <path d="M5 5V55H36"/><path d="M86 5H55V55H86M55 30H80"/><path d="M104 5L122 55L140 5"/><path d="M194 5H163V55H194M163 30H188"/><path d="M213 5V55H244"/>
+  </g>
+  <!-- A1 Crema line -->
+  <g id="a1">
+    <g transform="translate(10 8)"><use href="#lvl-r"/></g>
+    <path d="M18 88H250" fill="none" stroke-width="6" stroke-linecap="round" style="stroke:var(--lg-accent)"/>
+    <text x="134" y="122" text-anchor="middle" font-size="32" font-style="italic" font-weight="600" textLength="76" lengthAdjust="spacing" style="fill:var(--lg-ink);font-family:var(--font-family-display)">Brew</text>
+  </g>
+  <!-- A2 Cup level (horizontal lockup) -->
+  <g id="a2">
+    <g transform="translate(4 10)" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--lg-ink)">
+      <path d="M8 34H56V54A18 18 0 0 1 38 72H26A18 18 0 0 1 8 54Z"/>
+      <path d="M56 40H62A9 9 0 0 1 62 58H56"/>
+      <path d="M26 22c-5-4 5-9 0-14M40 22c-5-4 5-9 0-14" stroke-width="4"/>
+      <path d="M16 46H48" style="stroke:var(--lg-accent)"/>
+    </g>
+    <g transform="translate(100 20) scale(.8)"><use href="#lvl-r"/></g>
+    <text x="102" y="92" font-size="30" font-style="italic" font-weight="600" textLength="62" lengthAdjust="spacing" style="fill:var(--lg-ink);font-family:var(--font-family-display)">Brew</text>
+  </g>
+  <!-- A3 Stamp -->
+  <g id="a3">
+    <circle cx="80" cy="80" r="74" fill="none" stroke-width="5" style="stroke:var(--lg-ink)"/>
+    <circle cx="80" cy="80" r="65" fill="none" stroke-width="1.5" style="stroke:var(--lg-ink)"/>
+    <g transform="translate(20 52) scale(.48)"><use href="#lvl-r"/></g>
+    <path d="M34 92H126" fill="none" stroke-width="4" stroke-linecap="round" style="stroke:var(--lg-accent)"/>
+    <text x="80" y="124" text-anchor="middle" font-size="26" font-style="italic" font-weight="600" textLength="56" lengthAdjust="spacing" style="fill:var(--lg-ink);font-family:var(--font-family-display)">Brew</text>
+  </g>
+  <!-- App icon 180 and favicon (simplified, bolder) -->
+  <g id="appicon">
+    <rect width="180" height="180" style="fill:var(--color-surface-inverse)"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9" style="stroke:var(--color-text-inverse)">
+      <path d="M44 80H116V112A26 26 0 0 1 90 138H70A26 26 0 0 1 44 112Z"/>
+      <path d="M116 92H124A14 14 0 0 1 124 120H116"/>
+      <path d="M70 66c-6-6 6-12 0-20M90 66c-6-6 6-12 0-20" stroke-width="7"/>
+      <path d="M54 98H106" style="stroke:var(--color-accent)"/>
+    </g>
+  </g>
+  <g id="favicon">
+    <rect width="180" height="180" style="fill:var(--color-surface-inverse)"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="15" style="stroke:var(--color-text-inverse)">
+      <path d="M36 62H112V104A34 34 0 0 1 78 138H70A34 34 0 0 1 36 104Z"/>
+      <path d="M112 76H126A20 20 0 0 1 126 116H112"/>
+      <path d="M50 88H98" style="stroke:var(--color-accent)"/>
+    </g>
+  </g>
+</defs>
+</svg>
+
+<div class="page">
+<p class="crumbs"><a href="index.html">LEVEL Brew brand directions</a> / Direction A: Roast</p>
+
+<main>
+<header class="hdr">
+  <h1>Direction A: Roast</h1>
+  <p>Warm and craft. Earthy roasted tones, soft shapes, a serif with character. It should feel like a neighborhood roaster that takes the work seriously and the customer gently.</p>
+  <dl>
+    <dt>Feature</dt><dd>LEVEL Brew rebrand (brand look; not applied to the apps)</dd>
+    <dt>Board</dt><dd>Direction A of three: logo concepts, app icon, palette, contrast, type, mockups, voice, dos and don'ts</dd>
+    <dt>Built from</dt><dd>The brief; <code>docs/design-system/README.md</code> and <code>tokens.css</code> (roles); <code>docs/ux/order-ahead/glossary.md</code> (button and status words); <code>docs/ui/order-ahead-phone/</code> and <code>order-ahead-tablet/</code> (where color and type show up). No UX doc exists for the rebrand.</dd>
+    <dt>Design system</dt><dd>0.7.0 (2026-12-10); <code>tokens.css</code> 0.3.1. Role names unchanged: this board only proposes new VALUES.</dd>
+    <dt>Assumptions</dt><dd>Sample copy (voice section, order names, "7:45 AM") is made up for the preview and is not UX-approved. Fonts are named but not embedded (offline); the pages render the fallback stack. Ratios were calculated by hand with the WCAG formula (see Contrast).</dd>
+    <dt>Update 2026-12-14</dt><dd><strong>Direction A was chosen.</strong> Final values (with two small changes to the link and focus blue, see the file) are in <a href="direction-a-final-values.md">direction-a-final-values.md</a>; app icon files are in <a href="icon/index.html">icon/</a>. The mockups below no longer draw a wordmark or an app bar: the wordmark appears in the apps only on the app icon and the Home Screen. The palette and role table on this page are the board as drawn. Link and focus are now #086090 (was #0868A0, 4.35 on the selected row), which matches the shipped 0.8.0 value; the rest of the board is unchanged.</dd>
+    <dt>Proposed additions</dt><dd><code>--color-accent</code> (Crema gold, decorative only) and <code>--font-family-display</code> (heading font). Shape values for the existing <code>--radius-*</code> roles are rounder than today.</dd>
+  </dl>
+</header>
+
+<!-- ================= LOGO ================= -->
+<section class="panel" aria-labelledby="logo-h">
+  <h2 id="logo-h">1. Wordmark and logo concepts</h2>
+  <p>"LEVEL" is drawn from strokes (every letter is a straight line, so it survives any size and any renderer). "Brew" is set in the display font; final artwork must outline the real font. Each concept is shown full color, one color and reversed. <strong>Minimum size:</strong> A1 96 px / 25 mm wide, A2 112 px / 30 mm, the stamp A3 64 px / 18 mm. Below that use the app icon mark. Clear space: the height of the letter "E" on all sides.</p>
+  <div class="grid-3">
+    <article class="logo-card">
+      <h3>A1. Crema line</h3>
+      <p>Soft rounded LEVEL over a flat gold line (the level of a perfect pour) and an italic Brew.</p>
+      <div class="lv-row">
+        <div class="lv full"><span class="lv-name">Full color</span><svg viewBox="0 0 270 132" role="img" aria-label="LEVEL Brew logo A1, full color"><use href="#a1"/></svg><svg class="min" viewBox="0 0 270 132" role="img" aria-label="LEVEL Brew logo A1 at minimum size, 96 pixels"><use href="#a1"/></svg><span class="min-note">Minimum size, 96 px wide</span></div>
+        <div class="lv one"><span class="lv-name">One color</span><svg viewBox="0 0 270 132" role="img" aria-label="LEVEL Brew logo A1, one color"><use href="#a1"/></svg></div>
+        <div class="lv rev"><span class="lv-name">Reversed</span><svg viewBox="0 0 270 132" role="img" aria-label="LEVEL Brew logo A1, reversed"><use href="#a1"/></svg></div>
+      </div>
+    </article>
+    <article class="logo-card">
+      <h3>A2. Cup level</h3>
+      <p>A cup with its liquid line drawn flat, beside the wordmark. Works as a horizontal lockup for headers.</p>
+      <div class="lv-row">
+        <div class="lv full"><span class="lv-name">Full color</span><svg viewBox="0 0 304 104" role="img" aria-label="LEVEL Brew logo A2, full color"><use href="#a2"/></svg><svg class="min" style="width:112px;max-width:112px" viewBox="0 0 304 104" role="img" aria-label="LEVEL Brew logo A2 at minimum size, 112 pixels"><use href="#a2"/></svg><span class="min-note">Minimum size, 112 px wide</span></div>
+        <div class="lv one"><span class="lv-name">One color</span><svg viewBox="0 0 304 104" role="img" aria-label="LEVEL Brew logo A2, one color"><use href="#a2"/></svg></div>
+        <div class="lv rev"><span class="lv-name">Reversed</span><svg viewBox="0 0 304 104" role="img" aria-label="LEVEL Brew logo A2, reversed"><use href="#a2"/></svg></div>
+      </div>
+    </article>
+    <article class="logo-card">
+      <h3>A3. Stamp</h3>
+      <p>A round seal for cups, bags, stickers and the counter. Pairs with A1 or A2 on packaging.</p>
+      <div class="lv-row">
+        <div class="lv full"><span class="lv-name">Full color</span><svg viewBox="0 0 160 160" style="max-width:160px" role="img" aria-label="LEVEL Brew stamp A3, full color"><use href="#a3"/></svg><svg viewBox="0 0 160 160" style="width:64px" role="img" aria-label="LEVEL Brew stamp A3 at minimum size, 64 pixels"><use href="#a3"/></svg><span class="min-note">Minimum size, 64 px wide</span></div>
+        <div class="lv one"><span class="lv-name">One color</span><svg viewBox="0 0 160 160" style="max-width:160px" role="img" aria-label="LEVEL Brew stamp A3, one color"><use href="#a3"/></svg></div>
+        <div class="lv rev"><span class="lv-name">Reversed</span><svg viewBox="0 0 160 160" style="max-width:160px" role="img" aria-label="LEVEL Brew stamp A3, reversed"><use href="#a3"/></svg></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= APP ICON ================= -->
+<section class="panel" aria-labelledby="icon-h">
+  <h2 id="icon-h">2. App icon concept (Home Screen and favicon)</h2>
+  <p>Cream cup and steam on Espresso, with the gold level line. Art is a full-bleed square (the phone applies its own corner mask). The favicon is a simpler, bolder drawing so it holds at 16 px.</p>
+  <div class="icons">
+    <figure class="icon-fig"><svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="App icon, 180 by 180, full-bleed square"><use href="#appicon"/></svg>180 x 180, full-bleed art</figure>
+    <figure class="icon-fig"><div class="mask" style="width:180px;height:180px"><svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="App icon with the phone's rounded mask applied"><use href="#appicon"/></svg></div>As it appears on a Home Screen</figure>
+    <figure class="icon-fig"><svg width="32" height="32" viewBox="0 0 180 180" role="img" aria-label="Favicon at 32 pixels"><use href="#favicon"/></svg>Favicon 32</figure>
+    <figure class="icon-fig"><svg width="16" height="16" viewBox="0 0 180 180" role="img" aria-label="Favicon at 16 pixels"><use href="#favicon"/></svg>Favicon 16</figure>
+    <figure class="icon-fig"><div class="tab-strip"><svg width="16" height="16" viewBox="0 0 180 180" aria-hidden="true"><use href="#favicon"/></svg><span>LEVEL Brew</span></div>In a browser tab</figure>
+  </div>
+</section>
+
+<!-- ================= PALETTE ================= -->
+<section class="panel" aria-labelledby="pal-h">
+  <h2 id="pal-h">3. Palette and the role each color fills</h2>
+  <p>Every color maps to an existing role in <code>tokens.css</code>, except the one marked Proposed. Several roles share one value on purpose (fewer colors to keep consistent).</p>
+
+  <div class="sw-group"><h3>Surfaces and text</h3>
+  <ul class="sw-list">
+    <li class="sw"><span class="chip" style="background:#F8F0E0;color:#281810">Aa</span><span class="meta"><b>Oat</b><span>#F8F0E0</span><span>--color-bg-page; --color-text-inverse</span></span></li>
+    <li class="sw"><span class="chip" style="background:#FFF8F0;color:#281810">Aa</span><span class="meta"><b>Steamed milk</b><span>#FFF8F0</span><span>--color-surface</span></span></li>
+    <li class="sw"><span class="chip" style="background:#F0E8D8;color:#281810">Aa</span><span class="meta"><b>Parchment</b><span>#F0E8D8</span><span>--color-surface-sunken; --color-neutral-subtle</span></span></li>
+    <li class="sw"><span class="chip" style="background:#E0D8C8;color:#281810">Aa</span><span class="meta"><b>Dust</b><span>#E0D8C8</span><span>--color-surface-disabled</span></span></li>
+    <li class="sw"><span class="chip" style="background:#281810;color:#F8F0E0">Aa</span><span class="meta"><b>Espresso</b><span>#281810</span><span>--color-text; --color-surface-inverse</span></span></li>
+    <li class="sw"><span class="chip" style="background:#FFF8F0;color:#685848">Aa</span><span class="meta"><b>Mocha</b><span>#685848</span><span>--color-text-muted; --color-neutral-strong and -text; Picked up status</span></span></li>
+    <li class="sw"><span class="chip edge" style="background:#FFF8F0;border-bottom:4px solid #887058"></span><span class="meta"><b>Cocoa</b><span>#887058</span><span>--color-border-control; --color-text-disabled (borders only, never body text)</span></span></li>
+    <li class="sw"><span class="chip edge" style="background:#FFF8F0;border-bottom:4px solid #E8D8C0"></span><span class="meta"><b>Biscuit</b><span>#E8D8C0</span><span>--color-border-subtle (decorative dividers only)</span></span></li>
+  </ul></div>
+
+  <div class="sw-group"><h3>Actions, focus and links</h3>
+  <ul class="sw-list">
+    <li class="sw"><span class="chip" style="background:#784018;color:#fff">Aa</span><span class="meta"><b>Roast</b><span>#784018</span><span>--color-action-primary; --color-selected-border</span></span></li>
+    <li class="sw"><span class="chip" style="background:#603010;color:#fff">Aa</span><span class="meta"><b>Dark roast</b><span>#603010</span><span>--color-action-primary-hover</span></span></li>
+    <li class="sw"><span class="chip" style="background:#482008;color:#fff">Aa</span><span class="meta"><b>Char</b><span>#482008</span><span>--color-action-primary-active</span></span></li>
+    <li class="sw"><span class="chip" style="background:#F0D8B8;color:#281810">Aa</span><span class="meta"><b>Toffee tint</b><span>#F0D8B8</span><span>--color-action-primary-subtle; --color-selected-bg</span></span></li>
+    <li class="sw"><span class="chip" style="background:#FFF8F0;color:#086090">Link</span><span class="meta"><b>Steam blue</b><span>#086090</span><span>--color-focus; --color-text-link</span></span></li>
+    <li class="sw"><span class="chip" style="background:#281810;color:#88C8E8">Focus</span><span class="meta"><b>Steam light</b><span>#88C8E8</span><span>--color-focus-inverse</span></span></li>
+    <li class="sw"><span class="chip" style="background:#B00030;color:#fff">Aa</span><span class="meta"><b>Cherry</b><span>#B00030</span><span>--color-action-destructive; error; Canceled status</span></span></li>
+    <li class="sw"><span class="chip" style="background:#E8A838;color:#281810">Aa</span><span class="meta"><b>Crema gold (Proposed)</b><span>#E8A838</span><span>--color-accent (new role). Decorative only; text on it is Espresso</span></span></li>
+  </ul></div>
+
+  <div class="sw-group"><h3>Tones (banners, notices)</h3>
+  <ul class="sw-list">
+    <li class="sw"><span class="chip" style="background:#E0E8F0;color:#305890">Info</span><span class="meta"><b>Info</b><span>#305890 on #E0E8F0</span><span>--color-info-strong / -text on -subtle</span></span></li>
+    <li class="sw"><span class="chip" style="background:#E8F0E0;color:#307028">Success</span><span class="meta"><b>Success</b><span>#307028 on #E8F0E0</span><span>--color-success-strong / -text on -subtle</span></span></li>
+    <li class="sw"><span class="chip" style="background:#F8E8B8;color:#804000">Warning</span><span class="meta"><b>Warning</b><span>#985000 / #804000 on #F8E8B8</span><span>--color-warning-strong (icon, edge), -text; -subtle also --color-attention-bg</span></span></li>
+    <li class="sw"><span class="chip" style="background:#F8E0D8;color:#B00030">Error</span><span class="meta"><b>Error</b><span>#B00030 on #F8E0D8</span><span>--color-error-strong / -text on -subtle</span></span></li>
+  </ul></div>
+
+  <div class="sw-group"><h3>Order status (white label and icon on every fill)</h3>
+  <div class="device device-phone states" style="background:var(--color-bg-page)">
+    <span class="badge st-received"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-inbox"/></svg>Received</span>
+    <span class="badge st-being-made"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coffee"/></svg>Being made</span>
+    <span class="badge st-ready"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell-ring"/></svg>Ready</span>
+    <span class="badge st-picked-up"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-circle-check"/></svg>Picked up</span>
+    <span class="badge st-cancelled"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-circle-x"/></svg>Canceled</span>
+  </div>
+  <p class="note">Same chips in grayscale: still told apart by label and icon (inbox, cup, bell, check circle, x circle), not by color.</p>
+  <div class="device device-phone states gray" style="background:var(--color-bg-page)" aria-hidden="true">
+    <span class="badge st-received"><svg class="ic" viewBox="0 0 24 24"><use href="#i-inbox"/></svg>Received</span>
+    <span class="badge st-being-made"><svg class="ic" viewBox="0 0 24 24"><use href="#i-coffee"/></svg>Being made</span>
+    <span class="badge st-ready"><svg class="ic" viewBox="0 0 24 24"><use href="#i-bell-ring"/></svg>Ready</span>
+    <span class="badge st-picked-up"><svg class="ic" viewBox="0 0 24 24"><use href="#i-circle-check"/></svg>Picked up</span>
+    <span class="badge st-cancelled"><svg class="ic" viewBox="0 0 24 24"><use href="#i-circle-x"/></svg>Canceled</span>
+  </div>
+  <ul class="sw-list" style="margin-top:12px">
+    <li class="sw"><span class="chip" style="background:#305890;color:#fff">Received</span><span class="meta"><b>Slate</b><span>#305890</span><span>--color-status-received; icon inbox</span></span></li>
+    <li class="sw"><span class="chip" style="background:#883878;color:#fff">Being made</span><span class="meta"><b>Plum</b><span>#883878</span><span>--color-status-being-made; icon coffee</span></span></li>
+    <li class="sw"><span class="chip" style="background:#307028;color:#fff">Ready</span><span class="meta"><b>Moss</b><span>#307028</span><span>--color-status-ready; icon bell-ring</span></span></li>
+    <li class="sw"><span class="chip" style="background:#685848;color:#fff">Picked up</span><span class="meta"><b>Mocha</b><span>#685848</span><span>--color-status-picked-up; icon circle-check</span></span></li>
+    <li class="sw"><span class="chip" style="background:#B00030;color:#fff">Canceled</span><span class="meta"><b>Cherry</b><span>#B00030</span><span>--color-status-cancelled; icon circle-x</span></span></li>
+  </ul></div>
+
+  <div class="sw-group"><h3>Button states</h3>
+  <div class="device device-phone states" style="background:var(--color-bg-page)">
+    <button class="btn btn-primary" type="button">Default</button>
+    <button class="btn btn-primary is-hover" type="button">Hover</button>
+    <button class="btn btn-primary is-active" type="button">Pressed</button>
+    <button class="btn btn-primary is-focus" type="button">Focus</button>
+    <button class="btn is-disabled" type="button" disabled>Disabled</button>
+    <button class="btn btn-secondary" type="button">Secondary</button>
+  </div></div>
+</section>
+
+<!-- ================= CONTRAST ================= -->
+<section class="panel" aria-labelledby="con-h">
+  <h2 id="con-h">4. Contrast (WCAG 2.2 AA)</h2>
+  <p>Computed with the WCAG 2.x relative-luminance formula (sRGB channels linearized; ratio = (L1 + 0.05) / (L2 + 0.05)) and truncated, never rounded up, to two decimals. Text needs 4.5:1; borders, focus rings, icons and fills that carry meaning need 3:1. The hand calculation has been done to five decimals of luminance; re-run it with a script before the values go into <code>tokens.css</code>. Every row passes.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Pair (foreground on background)</th><th>Used for</th><th class="num">Ratio</th><th class="num">Needs</th><th>AA</th></tr></thead>
+    <tbody>
+      <tr><th colspan="5">Text</th></tr>
+      <tr><td>Espresso #281810 on Steamed milk #FFF8F0</td><td>Body and headings on cards</td><td class="num">16.23</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Espresso on Oat #F8F0E0</td><td>Body on the page</td><td class="num">15.09</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Espresso on Parchment #F0E8D8</td><td>Sunken areas, neutral tags</td><td class="num">14.03</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Espresso on Toffee tint #F0D8B8</td><td>Selected option row</td><td class="num">12.39</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Espresso on info tint #E0E8F0 / success tint #E8F0E0</td><td>Info banner / success banner, Ready alert</td><td class="num">13.81 / 14.63</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Espresso on warning tint #F8E8B8 / error tint #F8E0D8</td><td>Warning, attention card / error banner</td><td class="num">14.02 / 13.55</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Mocha #685848 on Steamed milk / Oat</td><td>Hints, meta, timestamps</td><td class="num">6.47 / 6.02</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Mocha on Parchment / Toffee tint</td><td>Neutral tag text / price on selected row</td><td class="num">5.60 / 4.94</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Mocha on warning tint / Dust #E0D8C8</td><td>Timestamp on attention card / reason on a blocked option</td><td class="num">5.59 / 4.81</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>White on Roast #784018 / hover #603010 / pressed #482008</td><td>Primary button label</td><td class="num">8.25 / 10.89 / 14.13</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>White on Cherry #B00030 / hover #880028</td><td>Destructive button label</td><td class="num">7.26 / 10.10</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Roast on Steamed milk / Toffee tint</td><td>Secondary button label, links in action color</td><td class="num">7.83 / 5.97</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Steam blue #086090 on Steamed milk / Oat</td><td>Inline links</td><td class="num">6.45 / 6.00</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Oat #F8F0E0 on Espresso #281810</td><td>Toast, tablet top bar, reversed logo</td><td class="num">15.09</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Espresso on Crema gold #E8A838</td><td>Text on an accent chip</td><td class="num">8.21</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Slate #305890 / Moss #307028 on their tints</td><td>Info text on #E0E8F0 / success text on #E8F0E0</td><td class="num">5.80 / 5.17</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Warning text #804000 on #F8E8B8 / Cherry on #F8E0D8</td><td>Warning text / error text</td><td class="num">6.49 / 5.76</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+      <tr><th colspan="5">UI parts (borders, rings, edges, fills)</th></tr>
+      <tr><td>Cocoa #887058 vs Steamed milk / Oat / Parchment</td><td>Input, stepper and option edges</td><td class="num">4.42 / 4.11 / 3.82</td><td class="num">3</td><td class="pass">Pass</td></tr>
+      <tr><td>Steam blue ring vs Oat / Steamed milk / Parchment</td><td>Focus ring</td><td class="num">6.00 / 6.45 / 5.58</td><td class="num">3</td><td class="pass">Pass</td></tr>
+      <tr><td>Steam blue ring vs Toffee tint / warning tint</td><td>Focus ring on a selected row / attention card</td><td class="num">4.93 / 5.58</td><td class="num">3</td><td class="pass">Pass</td></tr>
+      <tr><td>Steam light #88C8E8 ring vs Espresso</td><td>Focus ring on dark surfaces</td><td class="num">9.34</td><td class="num">3</td><td class="pass">Pass</td></tr>
+      <tr><td>Roast fill vs Oat / Steamed milk / Toffee tint</td><td>Primary button, secondary edge, selected border</td><td class="num">7.28 / 7.83 / 5.97</td><td class="num">3</td><td class="pass">Pass</td></tr>
+      <tr><td>Warning #985000 vs warning tint / Steamed milk / Oat</td><td>Attention card edge, flag icon</td><td class="num">4.94 / 5.72 / 5.32</td><td class="num">3</td><td class="pass">Pass</td></tr>
+      <tr><td>Strong tones vs their tints</td><td>Info #305890 5.80; success #307028 5.17; error #B00030 5.76 (6.90 on Steamed milk)</td><td class="num">5.17 to 5.80</td><td class="num">3</td><td class="pass">Pass</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 style="margin-top:20px">Order status fills</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Status (icon + label)</th><th>Fill</th><th class="num">White text on fill (4.5)</th><th class="num">Fill vs Steamed milk (3)</th><th class="num">vs Oat (3)</th><th class="num">vs attention tint (3)</th><th>AA</th></tr></thead>
+    <tbody>
+      <tr><td>Received (inbox)</td><td><span class="sw-dot" style="background:#305890"></span>#305890</td><td class="num">7.18</td><td class="num">6.81</td><td class="num">6.33</td><td class="num">5.89</td><td class="pass">Pass</td></tr>
+      <tr><td>Being made (coffee)</td><td><span class="sw-dot" style="background:#883878"></span>#883878</td><td class="num">7.28</td><td class="num">6.91</td><td class="num">6.42</td><td class="num">5.97</td><td class="pass">Pass</td></tr>
+      <tr><td>Ready (bell-ring)</td><td><span class="sw-dot" style="background:#307028"></span>#307028</td><td class="num">6.04</td><td class="num">5.73</td><td class="num">5.33</td><td class="num">4.95</td><td class="pass">Pass</td></tr>
+      <tr><td>Picked up (circle-check)</td><td><span class="sw-dot" style="background:#685848"></span>#685848</td><td class="num">6.82</td><td class="num">6.47</td><td class="num">6.02</td><td class="num">5.59</td><td class="pass">Pass</td></tr>
+      <tr><td>Canceled (circle-x)</td><td><span class="sw-dot" style="background:#B00030"></span>#B00030</td><td class="num">7.26</td><td class="num">6.90</td><td class="num">6.41</td><td class="num">5.96</td><td class="pass">Pass</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:8px">Not claimed for contrast: Crema gold (1.97 on Steamed milk) is decoration only, never text or a meaningful edge; Biscuit is decorative dividers only; Cocoa is for edges, not text (4.42 is below the 4.5 text need).</p>
+</section>
+
+<!-- ================= TYPE ================= -->
+<section class="panel" aria-labelledby="type-h">
+  <h2 id="type-h">5. Type pairing</h2>
+  <p><strong>Display and headings: Fraunces</strong> (SIL OFL), a soft "wonky" serif with warm, rounded terminals. <strong>Text and controls: Public Sans</strong> (SIL OFL), a plain, sturdy sans that stays clear at 14 px. Fallback stack (what this page renders offline): headings <code>"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif</code>; text <code>system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif</code> (the design system's current stack). Sizes, weights and line heights follow the existing scale roles unchanged. Tabular figures must be confirmed in the final font files for prices, times and order numbers.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Role</th><th>Token</th><th>Phone / tablet</th><th>Weight</th><th>Line height</th><th>Font</th></tr></thead>
+    <tbody>
+      <tr><td>Display (order number)</td><td>--type-display-size</td><td>32 / 40 px</td><td>700</td><td>1.15</td><td>Fraunces</td></tr>
+      <tr><td>Heading</td><td>--type-heading-size</td><td>24 / 28 px</td><td>700</td><td>1.25</td><td>Fraunces</td></tr>
+      <tr><td>Title</td><td>--type-title-size</td><td>20 / 24 px</td><td>600</td><td>1.25</td><td>Fraunces</td></tr>
+      <tr><td>Body</td><td>--type-body-size</td><td>16 / 18 px</td><td>400</td><td>1.5</td><td>Public Sans</td></tr>
+      <tr><td>Label (buttons, badges 700)</td><td>--type-label-size</td><td>16 / 18 px</td><td>600 (700)</td><td>1.5</td><td>Public Sans</td></tr>
+      <tr><td>Caption</td><td>--type-caption-size</td><td>14 / 16 px</td><td>400</td><td>1.5</td><td>Public Sans</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid-2" style="margin-top:16px">
+    <div class="device device-phone card" style="padding:16px;border-radius:12px"><p class="t-display">Order 42</p><p class="t-heading">Your order is ready</p><p class="t-title">Flat white, oat cortado</p><p class="t-body">Body: pick up at the counter. Prices like $4.50 and times like 7:45 AM stay in tabular figures.</p><p class="t-caption muted">Caption: placed at 7:31 AM</p><p><button class="btn btn-primary" type="button">Label: Pay and place order</button></p></div>
+    <div class="device device-tablet card" style="padding:16px;border-radius:12px"><p class="t-display">Order 42</p><p class="t-heading">Received</p><p class="t-title">Maya</p><p class="t-body">Body (tablet 18 px): 1 x Flat white, 1 x Oat cortado</p><p class="t-caption muted">Caption (tablet 16 px): pickup 7:45 AM</p><p style="margin-top:8px"><button class="btn btn-primary" type="button">Start making</button></p></div>
+  </div>
+</section>
+
+<!-- ================= MOCKUPS ================= -->
+<section class="panel" aria-labelledby="mock-h">
+  <h2 id="mock-h">6. Mockups</h2>
+  <p>Built only from the variables at the top of this file. Copy: button and status words are the glossary's ("Pay and place order", "Start making", "Mark ready", "Ready", "Check this order", "Got it", "Back online."); everything else is sample.</p>
+  <h3>Customer phone, 390 px wide</h3>
+  <div class="scroll-x" tabindex="0" role="region" aria-label="Phone mockups, scroll sideways on small screens">
+  <div class="stage">
+    <figure>
+      <div class="frame"><div class="device device-phone" style="width:390px">
+        <header class="app-bar" style="justify-content:flex-end">
+          <button class="icon-btn" type="button" aria-label="Cart, 2 items"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bag"/></svg><span class="count">2</span></button>
+        </header>
+        <div class="main">
+          <h4 class="t-heading">Menu</h4>
+          <article class="card item">
+            <div class="thumb" role="img" aria-label="Flat white photo placeholder"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coffee"/></svg></div>
+            <div><h5 class="t-title" style="margin:0">Flat white</h5><p class="t-caption muted">Double shot, steamed milk.</p><p class="price">$4.50</p></div>
+            <button class="btn btn-secondary" type="button">Add</button>
+          </article>
+          <article class="card item" style="grid-template-columns:72px 1fr">
+            <div class="thumb" role="img" aria-label="Cold brew photo placeholder"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coffee"/></svg></div>
+            <div class="stack"><div><h5 class="t-title" style="margin:0">Cold brew</h5><p class="price">$5.00</p></div><span class="tag tag-unavailable"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ban"/></svg>Unavailable</span></div>
+          </article>
+          <section class="card stack-3" aria-label="Your cart">
+            <h4 class="t-title">Your cart</h4>
+            <ul class="stack"><li class="row"><span>1 x Flat white</span><span class="price">$4.50</span></li><li class="row"><span>1 x Oat cortado</span><span class="price">$4.75</span></li></ul>
+            <hr class="rule" style="margin:0">
+            <p class="row t-title"><span>Total</span><span class="num">$9.25</span></p>
+            <p class="t-caption muted">Pickup at 7:45 AM</p>
+            <button class="btn btn-primary btn-block" type="button">Pay and place order</button>
+          </section>
+        </div>
+      </div></div>
+      <figcaption>Menu card, unavailable item tag, cart and the primary button.</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><div class="device device-phone" style="width:390px">
+        <div class="main">
+          <h4 class="t-display">Order 42</h4>
+          <div class="banner banner-success" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell-ring"/></svg><div class="banner-body stack"><span class="badge st-ready"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell-ring"/></svg>Ready</span><p><b>Your order is ready.</b> Pick it up at the counter.</p><p class="t-caption muted">Marked ready at 7:41 AM</p></div></div>
+          <section class="card stack-3" aria-label="Order details">
+            <h5 class="t-title">Your order</h5>
+            <ul class="stack"><li class="row"><span>1 x Flat white</span><span class="price">$4.50</span></li><li class="row"><span>1 x Oat cortado</span><span class="price">$4.75</span></li></ul>
+            <hr class="rule" style="margin:0">
+            <p class="row"><span class="muted">Pickup</span><span class="num"><b>7:45 AM</b></span></p>
+          </section>
+          <div class="selected"><p class="t-caption muted">Selected option row (shows the selected tokens)</p><p><b>Oat milk</b> <span class="muted">+$0.50</span></p></div>
+          <button class="btn btn-secondary btn-block" type="button">Back to menu</button>
+        </div>
+      </div></div>
+      <figcaption>Order page with the status Ready (label and icon, not color alone).</figcaption>
+    </figure>
+  </div>
+  </div>
+
+  <h3 style="margin-top:24px">Barista counter tablet, 1194 x 834 landscape</h3>
+  <div class="scroll-x" tabindex="0" role="region" aria-label="Tablet mockup, scrolls sideways on small screens">
+    <div class="frame frame-tablet" style="width:1194px;height:834px"><div class="device device-tablet" style="width:1194px;height:834px;overflow:hidden">
+      <header class="t-bar" style="justify-content:flex-end"><span class="t-clock">7:42 AM</span></header>
+      <div class="t-main">
+        <div class="banner" role="status"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><div class="banner-body"><p><b>Back online.</b></p></div></div>
+        <div class="t-cols">
+          <section aria-label="Received">
+            <h4 class="col-head t-title">Received <span class="n">2</span></h4>
+            <div class="col-stack">
+              <article class="card o-card">
+                <div class="top"><span class="t-display">Order 42</span><span class="badge st-received"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-inbox"/></svg>Received</span></div>
+                <p class="t-title">Maya</p>
+                <ul class="items"><li>1 x Flat white</li><li>1 x Oat cortado</li></ul>
+                <p class="t-caption muted">Pickup 7:45 AM</p>
+                <button class="btn btn-primary btn-block act" type="button" style="margin-top:8px">Start making</button>
+              </article>
+              <article class="card o-card attention">
+                <div class="top"><span class="t-display">Order 43</span><span class="badge st-received"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-inbox"/></svg>Received</span></div>
+                <p class="t-title">Priya</p>
+                <p><span class="tag tag-check"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg>Check this order</span></p>
+                <button class="btn btn-secondary btn-block act" type="button" style="margin-top:8px">Got it</button>
+              </article>
+            </div>
+          </section>
+          <section aria-label="Being made">
+            <h4 class="col-head t-title">Being made <span class="n">1</span></h4>
+            <div class="col-stack">
+              <article class="card o-card">
+                <div class="top"><span class="t-display">Order 41</span><span class="badge st-being-made"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coffee"/></svg>Being made</span></div>
+                <p class="t-title">Jordan</p>
+                <ul class="items"><li>1 x Cortado</li><li>1 x Almond croissant</li></ul>
+                <p class="t-caption muted">Started 7:36 AM</p>
+                <button class="btn btn-primary btn-block act" type="button" style="margin-top:8px">Mark ready</button>
+              </article>
+            </div>
+          </section>
+          <section aria-label="Ready">
+            <h4 class="col-head t-title">Ready <span class="n">1</span></h4>
+            <div class="col-stack">
+              <article class="card o-card">
+                <div class="top"><span class="t-display">Order 40</span><span class="badge st-ready"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell-ring"/></svg>Ready</span></div>
+                <p class="t-title">Sam</p>
+                <ul class="items"><li>2 x Cold brew</li></ul>
+                <p class="t-caption muted">Ready 7:38 AM</p>
+                <button class="btn btn-secondary btn-block act" type="button" style="margin-top:8px">Mark picked up</button>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= VOICE ================= -->
+<section class="panel" aria-labelledby="voice-h">
+  <h2 id="voice-h">7. Voice and tone (sample copy, US English; UX owns final wording)</h2>
+  <p><strong>Warm, plain and unhurried.</strong> Short sentences, first person plural ("we"), no exclamation marks, no jargon. No tagline (owner decision, 2026-12-14).</p>
+  <div class="voice">
+    <blockquote><b>Ready push, title</b>Order 42 is ready</blockquote>
+    <blockquote><b>Ready push, body</b>Come on by. We've set it on the counter for you.</blockquote>
+    <blockquote><b>Closed message</b>We're closed for now. Ordering ahead opens at 7:00 AM, and your cart is saved.</blockquote>
+    <blockquote><b>Empty state (cart)</b>Your cart is empty. Pick something from the menu and we'll take it from there.</blockquote>
+  </div>
+</section>
+
+<!-- ================= DOS ================= -->
+<section class="panel" aria-labelledby="dd-h">
+  <h2 id="dd-h">8. Dos and don'ts</h2>
+  <div class="dd">
+    <div><h3>Do</h3><ul>
+      <li>Set text in Espresso on Oat or Steamed milk; use Mocha for hints.</li>
+      <li>Keep gold for the level line, the icon and big decorative moments, with Espresso beside it.</li>
+      <li>Pair every status color with its icon and label.</li>
+      <li>Use the one-color stamp on kraft cups, bags and the window.</li>
+      <li>Keep corners soft (12 px buttons, 20 px cards) and spacing generous.</li>
+    </ul></div>
+    <div><h3>Don't</h3><ul>
+      <li>Don't set text in gold or Cocoa on cream (gold is 1.97:1, Cocoa 4.42:1).</li>
+      <li>Don't put the wordmark on a photo without a solid Espresso or Oat panel behind it.</li>
+      <li>Don't use Roast brown and Cherry next to each other to tell "primary" from "cancel"; the icon and label do that job.</li>
+      <li>Don't stretch, outline or recolor the logo, or add coffee-bean clip art.</li>
+      <li>Don't use the display serif below 20 px or for buttons and prices.</li>
+    </ul></div>
+  </div>
+</section>
+
+<p class="note"><a href="index.html">Back to the overview and comparison</a></p>
+</main>
+</div>
+</body>
+</html>

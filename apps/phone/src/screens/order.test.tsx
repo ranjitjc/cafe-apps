@@ -1,11 +1,11 @@
 /**
  * P6 Order page and P6-C cancel confirmation (phone flow §4.7 to §4.12), driven by orders from the
- * real @kirks/orders state machine. Covers each status, the announcements and their priorities
+ * real @levelbrew/orders state machine. Covers each status, the announcements and their priorities
  * (§5.4), focus (§6 item 6) and the title (§5.5).
  */
-import { expectNoAxeViolations } from '@kirks/design-system/test-utils';
-import { applyCustomer, confirmRefund, phoneCopy, phoneText } from '@kirks/orders';
-import { T0, ctxAt, min, sec, testMenu } from '@kirks/orders/test-fixtures';
+import { expectNoAxeViolations } from '@levelbrew/design-system/test-utils';
+import { applyCustomer, confirmRefund, phoneCopy, phoneText } from '@levelbrew/orders';
+import { T0, ctxAt, min, sec, testMenu } from '@levelbrew/orders/test-fixtures';
 import { act, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import {
@@ -25,7 +25,7 @@ import {
   view,
   type Harness,
 } from '../test/harness.tsx';
-import type { Order } from '@kirks/orders';
+import type { Order } from '@levelbrew/orders';
 
 const PATH = '/order/order-1';
 
@@ -38,12 +38,12 @@ async function onOrder(o: Order = order42(), opts: { pushPublicKey?: string } = 
 const status = (h: Harness) => h.page.getByRole('article', { name: 'Order 42' });
 
 describe('P6 first load', () => {
-  it('P6-0 loading with the known number, then P6-1 Received (ASAP) with P6-P1 Paid and "Total {amount}"; title "Order 42 · Kirk\'s Cafe"', async () => {
+  it('P6-0 loading with the known number, then P6-1 Received (ASAP) with P6-P1 Paid and "Total {amount}"; title "Order 42 · LEVEL Brew"', async () => {
     const o = order42();
     const h = setup({ path: PATH, saved: [o] });
     expect(screen.getByRole('heading', { level: 1, name: 'Order 42' })).toBeInTheDocument();
     expect(h.page.getByText(phoneCopy['order.loading'])).toBeInTheDocument();
-    expect(document.title).toBe("Order 42 · Kirk's Cafe");
+    expect(document.title).toBe('Order 42 · LEVEL Brew');
     await h.connect({ orders: [view(o)] });
     const card = status(h);
     for (const text of [
@@ -68,7 +68,7 @@ describe('P6 first load', () => {
     expect(
       screen.getByRole('button', { name: phoneCopy['action.cancel_order'] }),
     ).toBeInTheDocument();
-    expect(document.title).toBe("Order 42 · Kirk's Cafe");
+    expect(document.title).toBe('Order 42 · LEVEL Brew');
     await expectNoAxeViolations(document.body);
   });
 
@@ -148,7 +148,7 @@ describe('P6 first load', () => {
     const h = setup({ path: '/order/somebody-else' });
     await h.connect();
     expect(h.page.getByText(phoneCopy['order.not_found'])).toBeInTheDocument();
-    expect(document.title).toBe("Your order · Kirk's Cafe");
+    expect(document.title).toBe('Your order · LEVEL Brew');
     expect(screen.getByRole('link', { name: phoneCopy['common.back_to_menu'] })).toHaveAttribute(
       'href',
       '/',
@@ -182,7 +182,7 @@ describe('P6 status changes and announcements (§5.4)', () => {
       { priority: 'polite', text: 'Order 42, Being made.' },
       { priority: 'polite', text: 'Order 42, Received.' },
     ]);
-    expect(document.title).toBe("Order 42 · Kirk's Cafe");
+    expect(document.title).toBe('Order 42 · LEVEL Brew');
   });
 
   it('P6-6 Ready shows at once with nothing announced; P6-7 ready confirmed: urgent, in-page alert, one vibration', async () => {
@@ -478,7 +478,7 @@ describe('P6-C cancel confirmation', () => {
       name: phoneText('cancel.confirm', { n: 42, amount: '$10.80' }),
     });
     expect(dialog).toContainElement(document.activeElement as HTMLElement);
-    expect(document.title).toBe("Order 42 · Kirk's Cafe");
+    expect(document.title).toBe('Order 42 · LEVEL Brew');
     await u.click(within(dialog).getByRole('button', { name: phoneCopy['action.keep_order'] }));
     await h.tick(50);
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -805,7 +805,7 @@ describe("P6 a change that didn't go through (§4.9a)", () => {
     expect(rec.log).toEqual([]);
     const refund = screen.getByRole('button', { name: 'Refund this item, Latte' });
     expect(refund).not.toHaveAttribute('aria-disabled');
-    expect(document.title).toBe("Order 42 · Kirk's Cafe");
+    expect(document.title).toBe('Order 42 · LEVEL Brew');
   });
 
   it('P6-28 (b) refund failed: "Refunding…" stays while the order is fetched; still offered → action.failed; a tap sends a new request', async () => {
@@ -941,7 +941,7 @@ describe("P6 a change that didn't go through (§4.9a)", () => {
       'href',
       '/',
     );
-    expect(document.title).toBe("Order 42 · Kirk's Cafe");
+    expect(document.title).toBe('Order 42 · LEVEL Brew');
     expect(rec.log).toEqual([]);
     expect(JSON.parse(localStorage.getItem('kirks.phone.orders.v1')!)).toEqual([]);
   });

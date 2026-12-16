@@ -1,6 +1,6 @@
 /**
- * @kirks/orders: the one orders package both apps and the server import.
- * See docs/build/order-ahead.md, "Package API: @kirks/orders".
+ * @levelbrew/orders: the one orders package both apps and the server import.
+ * See docs/build/order-ahead.md, "Package API: @levelbrew/orders".
  */
 export * from './types.ts';
 export * from './config.ts';

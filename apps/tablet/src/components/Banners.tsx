@@ -12,8 +12,8 @@ import {
   Spinner,
   useFormat,
   type BannerAnnounce,
-} from '@kirks/design-system';
-import { fill, inlineMessageLines, tabletCopy, type OrderView } from '@kirks/orders';
+} from '@levelbrew/design-system';
+import { fill, inlineMessageLines, tabletCopy, type OrderView } from '@levelbrew/orders';
 import { useEffect, useRef, type ReactNode, type Ref } from 'react';
 import type { RetryInfo } from '../actions/actions.ts';
 import { useActionsState, useServices, useSoundState, useTabletState } from '../app/services.ts';

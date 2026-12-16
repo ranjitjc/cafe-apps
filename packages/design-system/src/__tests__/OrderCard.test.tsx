@@ -7,8 +7,8 @@ import {
   toBaristaView,
   toCustomerView,
   type Order,
-} from '@kirks/orders';
-import { at, ctxAt, min, receivedOrder, sec, T0, testMenu } from '@kirks/orders/test-fixtures';
+} from '@levelbrew/orders';
+import { at, ctxAt, min, receivedOrder, sec, T0, testMenu } from '@levelbrew/orders/test-fixtures';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -236,7 +236,12 @@ describe('Order card (components.md §7)', () => {
     expect(a.className).toContain('hover:bg-surface-sunken');
     expect(within(a).getByText('Order 42').className).toContain('text-display');
     expect(within(a).getByText('Order 42').className).toContain('font-numeric');
+    // Fonts (0.8.0, decision F1): the order number stays in Public Sans (Fraunces has no tabular
+    // figures); the first name is a Title word in the display family.
+    expect(within(a).getByText('Order 42').className).toContain('font-base');
+    expect(within(a).getByText('Order 42').className).not.toContain('font-heading');
     expect(within(a).getByText('Sam').className).toContain('text-title');
+    expect(within(a).getByText('Sam').className).toContain('font-heading');
     const chevron = a.lastElementChild!;
     expect(chevron).toHaveAttribute('data-icon', 'chevron-right');
     expect(chevron).toHaveAttribute('aria-hidden', 'true');

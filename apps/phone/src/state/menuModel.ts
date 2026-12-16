@@ -13,7 +13,7 @@ import {
   type OptionGroup,
   type OrderItem,
   type Cents,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import type { BasketLine } from './saved.ts';
 
 export interface LineView {

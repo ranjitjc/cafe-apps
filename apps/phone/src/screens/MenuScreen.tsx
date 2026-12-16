@@ -17,8 +17,8 @@ import {
   PhonePage,
   useAnnounce,
   useFormat,
-} from '@kirks/design-system';
-import { fromPrice, hasPriceOptions, phoneCopy, phoneText, type MenuItem } from '@kirks/orders';
+} from '@levelbrew/design-system';
+import { fromPrice, hasPriceOptions, phoneCopy, phoneText, type MenuItem } from '@levelbrew/orders';
 import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { usePhone, useBasket, useSyncState } from '../app/PhoneProvider.tsx';

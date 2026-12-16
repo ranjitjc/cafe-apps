@@ -1,5 +1,5 @@
 /**
- * Kirk's Cafe customer phone app (order ahead): routes for P1 to P7, the design-system provider
+ * LEVEL Brew customer phone app (order ahead): routes for P1 to P7, the design-system provider
  * (assertive live region on the phone), the sync client and the app-wide controllers.
  *
  * Routes (the order page path is also the push tap target, phone flow §4.15):
@@ -13,7 +13,7 @@
  *   /order/:orderId/swap/:itemId         P6-S
  *   /order/:orderId/swap/:itemId/:menuItemId   P2 swap mode
  */
-import { DesignSystemProvider } from '@kirks/design-system';
+import { DesignSystemProvider } from '@levelbrew/design-system';
 import { useState, useSyncExternalStore } from 'react';
 import { BrowserRouter, MemoryRouter, Navigate, Route, Routes } from 'react-router';
 import { PhoneProvider } from './app/PhoneProvider.tsx';

@@ -1,8 +1,8 @@
 {
-  "name": "@kirks/design-system",
-  "version": "0.7.0",
+  "name": "@levelbrew/design-system",
+  "version": "0.8.0",
   "private": true,
-  "description": "Kirk's Cafe design system 0.7.0 in code: generated tokens, the Tailwind theme mapping, React components and patterns.",
+  "description": "LEVEL Brew design system 0.8.0 in code: generated tokens, the Tailwind theme mapping, React components and patterns.",
   "license": "Apache-2.0",
   "type": "module",
   "sideEffects": [
@@ -17,12 +17,14 @@
   "scripts": {
     "tokens": "tsx scripts/generate-tokens.ts",
     "tokens:check": "tsx scripts/generate-tokens.ts --check",
+    "fonts": "tsx scripts/copy-fonts.ts",
+    "fonts:check": "tsx scripts/copy-fonts.ts --check",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@kirks/orders": "workspace:*",
+    "@levelbrew/orders": "workspace:*",
     "lucide-react": "1.88.0"
   },
   "peerDependencies": {

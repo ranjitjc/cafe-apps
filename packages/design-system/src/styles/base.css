@@ -16,6 +16,24 @@
     );
   }
 
+  /* Fonts (README "Typography", patterns.md §21): Heading and Title words (20 px and up) use the
+     display family, Fraunces, with auto optical size and SOFT pinned at 100. Only h1 and h2 get it
+     here: h3 and smaller headings are Label size (16 px), and the display face is never used
+     below 20 px. The order number and the tablet clock stay in the base family (Public Sans,
+     tabular): they carry `font-base font-numeric` on their own elements. `.font-heading` is the
+     Tailwind utility for other Title words (the first name on a tablet card). */
+  h1,
+  h2,
+  .font-heading {
+    font-optical-sizing: auto;
+    font-variation-settings: 'SOFT' 100;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-family-display);
+  }
+
   dialog::backdrop {
     background-color: var(--color-scrim);
   }

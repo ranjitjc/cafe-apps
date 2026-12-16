@@ -2,7 +2,7 @@
  * Passcode step (patterns.md §20, 0.7.0; tablet T0-4 to T0-14 and T0-17) and its two waiting faces
  * (T0-2 "Getting ready…", T0-3 "Can't load orders"). Built from the text input (secret entry),
  * the secondary and primary buttons, the banners and the wait countdown; no part of its own.
- * Spec: docs/design-system/features/order-ahead-tablet-passcode.md; words: @kirks/orders
+ * Spec: docs/design-system/features/order-ahead-tablet-passcode.md; words: @levelbrew/orders
  * `tabletCopy['passcode.*']` (docs/ux/order-ahead-tablet/passcode.md section 4.1).
  *
  * This is the view. It holds only what the view needs (show or hide, focus); what happened (a
@@ -11,7 +11,7 @@
  * T0-11 only), `<h1>`, body, label, hint, field + "Show passcode", message slot (`role="alert"`,
  * in the page and empty until used), countdown line, status slot (`role="status"`), "Show orders".
  */
-import { tabletCopy } from '@kirks/orders';
+import { tabletCopy } from '@levelbrew/orders';
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { Banner } from '../components/Banner.tsx';
 import { Button } from '../components/Button.tsx';

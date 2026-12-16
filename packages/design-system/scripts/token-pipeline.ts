@@ -140,6 +140,9 @@ export function themeEntries(tokens: ParsedTokens): ThemeEntry[] {
       add(name, `--font-weight-${m[1]}`, `font-${m[1]}`);
     } else if (name === '--font-family-base') {
       add(name, '--font-base', 'font-base');
+    } else if (name === '--font-family-display') {
+      // `font-heading`, not `font-display`: that is also a CSS property name (DS decision, 0.8.0).
+      add(name, '--font-heading', 'font-heading');
     } else if ((m = /^--radius-(.+)$/.exec(name))) {
       add(name, `--radius-${m[1]}`, `rounded-${m[1]}`);
     } else if (name === '--border-width') {

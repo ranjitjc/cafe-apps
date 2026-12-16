@@ -1,0 +1,43 @@
+{
+  "file": "level-brew-icon-monochrome.svg",
+  "kind": "monochrome",
+  "width": "96",
+  "height": "96",
+  "viewBox": "0 0 96 96",
+  "xmlProblems": [],
+  "hasTitle": false,
+  "hexInMarkup": [
+    "#000000"
+  ],
+  "hasText": false,
+  "measured": {
+    "corner": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "maxRadiusFrac": 0.475889637695154,
+    "bbox": [
+      37,
+      29,
+      346,
+      354
+    ],
+    "nonBgShare": 0.2934163411458333,
+    "transparentShare": 0.70428466796875,
+    "opaqueShare": 0.2802937825520833,
+    "topColors": [
+      {
+        "hex": "#000000",
+        "share": 0.2803
+      }
+    ]
+  },
+  "contrastVsEspresso": [
+    {
+      "hex": "#000000",
+      "vsEspresso": 1.2284
+    }
+  ]
+}

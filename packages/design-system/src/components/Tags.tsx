@@ -11,7 +11,7 @@ import {
   type Flag,
   type ItemState,
   type OrderStatus,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import type { ReactNode } from 'react';
 import { Icon, type IconName } from '../icons.tsx';
 

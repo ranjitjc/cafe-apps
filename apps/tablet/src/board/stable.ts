@@ -1,7 +1,7 @@
 /**
  * "Nothing moves under a finger" (tablet flow §2.3 rule 4, patterns.md §7, §14).
  *
- * The server's sort (`groupBoard` from @kirks/orders) decides where orders belong. While an
+ * The server's sort (`groupBoard` from @levelbrew/orders) decides where orders belong. While an
  * order is being touched, has a request in progress, or is in its Undo countdown, it keeps the
  * position it had in its group; new arrivals and re-sorts fill the other places. An order that
  * has just entered a group (Start making moved it to Being made) takes its sorted place there and

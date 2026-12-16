@@ -4,7 +4,7 @@
  * the server-message schema (TestClient.invalid must stay empty).
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { PROTOCOL_VERSION, SYNC_PATH } from '@kirks/orders';
+import { PROTOCOL_VERSION, SYNC_PATH } from '@levelbrew/orders';
 import type { RunningServer } from './server.ts';
 import {
   barista,

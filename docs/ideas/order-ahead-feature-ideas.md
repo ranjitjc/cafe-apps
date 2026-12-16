@@ -1,4 +1,4 @@
-# Kirk's Cafe: top 10 feature ideas for each app
+# LEVEL Brew: top 10 feature ideas for each app
 
 | | |
 | --- | --- |
@@ -16,7 +16,7 @@ Ideas are ranked by expected business impact for effort, for one small cafe run 
 - **Effort** (relative to this codebase): **S** = a few days, one app plus small server change. **M** = a week or two, touches the server, the sync protocol and both apps. **L** = weeks, or needs a provider, hardware or new accounts.
 - **Today's stack** = can be built with what runs now (local server, SQLite, WebSockets, stubbed payment, no hosting). **Needs** = something the cafe doesn't have yet.
 - **Contract?** = would change `order-contract.md`. Only UX changes it, through the Chief of Staff. "No" means orders, statuses, flags, reasons and wording stay as they are.
-- **Evidence**: where I give a number, it is a vendor claim and is labeled that way. Most reasoning is common practice for cafes and is labeled "estimate". Nothing here is a measured result for Kirk's Cafe. After launch, your own order data (feature T1) is the best evidence.
+- **Evidence**: where I give a number, it is a vendor claim and is labeled that way. Most reasoning is common practice for cafes and is labeled "estimate". Nothing here is a measured result for LEVEL Brew. After launch, your own order data (feature T1) is the best evidence.
 - **Shared** items (marked **SH1** to **SH3**) need both apps. They are written once in section 4 and appear in both lists.
 
 ### What exists today (so none of this is repeated)

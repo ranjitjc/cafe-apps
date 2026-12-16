@@ -1,0 +1,68 @@
+{
+  "file": "level-brew-icon.svg",
+  "kind": "master",
+  "width": "1024",
+  "height": "1024",
+  "viewBox": "0 0 1024 1024",
+  "xmlProblems": [],
+  "hasTitle": false,
+  "hexInMarkup": [
+    "#281810",
+    "#F8F0E0",
+    "#E8A838"
+  ],
+  "hasText": false,
+  "measured": {
+    "corner": [
+      40,
+      24,
+      16,
+      255
+    ],
+    "maxRadiusFrac": 0.37009592926252166,
+    "bbox": [
+      182,
+      192,
+      841,
+      831
+    ],
+    "nonBgShare": 0.13866043090820312,
+    "transparentShare": 0,
+    "opaqueShare": 1,
+    "topColors": [
+      {
+        "hex": "#281810",
+        "share": 0.8611
+      },
+      {
+        "hex": "#F8F0E0",
+        "share": 0.1137
+      },
+      {
+        "hex": "#E8A838",
+        "share": 0.0205
+      },
+      {
+        "hex": "#C4BAAC",
+        "share": 0.0009
+      }
+    ]
+  },
+  "cornerHex": "#281810",
+  "contrastVsEspresso": [
+    {
+      "hex": "#281810",
+      "vsEspresso": 1
+    },
+    {
+      "hex": "#F8F0E0",
+      "vsEspresso": 15.0865
+    },
+    {
+      "hex": "#E8A838",
+      "vsEspresso": 8.2137
+    }
+  ],
+  "note_#F8F0E0": "meets 3:1 on Espresso",
+  "note_#E8A838": "meets 3:1 on Espresso"
+}

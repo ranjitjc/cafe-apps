@@ -6,7 +6,7 @@
  * Test names start with the contract row they cover.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { baristaRefusalLines, cartLineProblems, type OrderView } from '@kirks/orders';
+import { baristaRefusalLines, cartLineProblems, type OrderView } from '@levelbrew/orders';
 import type { RunningServer } from './server.ts';
 import {
   advance,

@@ -43,9 +43,9 @@ describe('token pipeline (docs/design-system/tokens.css is the source)', () => {
     expect(generated.endsWith(readFileSync(sourcePath, 'utf8'))).toBe(true);
   });
 
-  it('tokens.css (header 0.3.1, unchanged in 0.3.2) keeps prefers-reduced-motion', () => {
+  it('tokens.css (header 0.8.0, the Roast palette) keeps prefers-reduced-motion', () => {
     const t = parseTokens(readFileSync(sourcePath, 'utf8'));
-    expect(t.version).toBe('0.3.1');
+    expect(t.version).toBe('0.8.0');
     expect(TOKENS_VERSION).toBe(t.version);
     expect(t.reducedMotion.get('--duration-fast')).toBe('0ms');
     expect(t.reducedMotion.get('--spinner-duration')).toBe('0ms');
@@ -59,7 +59,7 @@ describe('token pipeline (docs/design-system/tokens.css is the source)', () => {
   });
 });
 
-describe('design-system version (0.7.0)', () => {
+describe('design-system version (0.8.0)', () => {
   const semver = (v: string) => v.split('.').map(Number) as [number, number, number];
   const atLeast = (a: string, b: string) => {
     const [x, y] = [semver(a), semver(b)];
@@ -73,7 +73,7 @@ describe('design-system version (0.7.0)', () => {
       version: string;
     };
     expect(pkg.version).toBe(DESIGN_SYSTEM_VERSION);
-    expect(DESIGN_SYSTEM_VERSION).toBe('0.7.0');
+    expect(DESIGN_SYSTEM_VERSION).toBe('0.8.0');
     // The changelog has a row for the version built from.
     expect(readme).toContain(`| ${DESIGN_SYSTEM_VERSION} |`);
     // The docs may move ahead of the code (a later version not built yet), never the reverse.

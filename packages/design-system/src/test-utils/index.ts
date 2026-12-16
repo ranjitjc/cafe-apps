@@ -1,6 +1,6 @@
 /**
  * Test helpers for the design system and both apps:
- *   import { expectNoAxeViolations, renderWithProviders } from '@kirks/design-system/test-utils';
+ *   import { expectNoAxeViolations, renderWithProviders } from '@levelbrew/design-system/test-utils';
  */
 import { render, type RenderOptions } from '@testing-library/react';
 import axe from 'axe-core';

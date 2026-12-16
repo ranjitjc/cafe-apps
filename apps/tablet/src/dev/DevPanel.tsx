@@ -5,7 +5,7 @@
  * reached. The words here are developer text, not product copy, and never show at the counter
  * without `?dev`.
  */
-import { Button } from '@kirks/design-system';
+import { Button } from '@levelbrew/design-system';
 import { useState } from 'react';
 import { useServerNow, useServices, useTabletState } from '../app/services.ts';
 import { sendDevAction, type DevAction, type DevOutcome } from './devChannel.ts';

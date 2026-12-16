@@ -30,7 +30,7 @@ import {
   TabletPage,
   useFormat,
   type IconName,
-} from '@kirks/design-system';
+} from '@levelbrew/design-system';
 import {
   fill,
   focusAfterCardLeaves,
@@ -41,7 +41,7 @@ import {
   unavailableCount,
   type BoardGroup,
   type OrderView,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { focusElement, focusMainAction, openLink } from '../app/focus.ts';

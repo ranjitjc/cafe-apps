@@ -1,0 +1,58 @@
+/*
+ * LEVEL Brew design system 0.8.0: fonts (patterns.md §21). Self-hosted woff2, no third-party request.
+ * The two files live in src/fonts/; `pnpm fonts` copies them to each app's public/fonts/ under
+ * these fixed names, so the preload links in index.html and the service-worker cache list use the
+ * same URLs. `font-display: swap` for both (readable text first, small shift thanks to the
+ * fallback faces below).
+ *
+ * The fallback faces ("Public Sans Fallback", "Fraunces Fallback") are the names that
+ * tokens.css puts right after the web fonts. Their size-adjust and override numbers are
+ * ESTIMATES from a letter-frequency measurement (good to about 1 to 2 percent), not from a
+ * rendering: confirm on a rendered page and tune here (no token change needed). Georgia and Arial
+ * exist on iOS, macOS and Windows only; elsewhere the next name in the stack applies unadjusted.
+ */
+@font-face {
+  font-family: 'Public Sans';
+  src: url('/fonts/PublicSans-latin-wght.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/Fraunces-latin-600-700.woff2') format('woff2');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia Bold'), local('Georgia');
+  font-weight: 600 700;
+  size-adjust: 95%;
+  ascent-override: 103%;
+  descent-override: 26.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Public Sans Fallback';
+  src: local('Arial');
+  font-weight: 400;
+  size-adjust: 105.6%;
+  ascent-override: 90%;
+  descent-override: 21.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Public Sans Fallback';
+  src: local('Arial Bold');
+  font-weight: 600 700;
+  size-adjust: 99%;
+  ascent-override: 96%;
+  descent-override: 22.7%;
+  line-gap-override: 0%;
+}

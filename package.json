@@ -1,7 +1,7 @@
 {
   "name": "cafe-apps",
   "private": true,
-  "description": "Kirk's Cafe order-ahead: customer phone app, counter tablet app, sync server and shared packages.",
+  "description": "LEVEL Brew order-ahead: customer phone app, counter tablet app, sync server and shared packages.",
   "license": "Apache-2.0",
   "type": "module",
   "packageManager": "pnpm@12.26.0",
@@ -21,8 +21,10 @@
     "test:e2e:latest": "tsx e2e/latest.ts",
     "test:e2e:passcode": "playwright test --config e2e/playwright.passcode.config.ts",
     "test:e2e:install": "pnpm exec playwright install chromium",
-    "tokens": "pnpm --filter @kirks/design-system tokens",
-    "tokens:check": "pnpm --filter @kirks/design-system tokens:check"
+    "tokens": "pnpm --filter @levelbrew/design-system tokens",
+    "tokens:check": "pnpm --filter @levelbrew/design-system tokens:check && pnpm fonts:check && pnpm --filter @levelbrew/phone icons:check",
+    "fonts": "pnpm --filter @levelbrew/design-system fonts",
+    "fonts:check": "pnpm --filter @levelbrew/design-system fonts:check"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",

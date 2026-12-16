@@ -4,8 +4,8 @@
  * N5 offer (undecided), N6 on, N7 off ("Not now" or turned off), N8 blocked or unsupported
  * (including iPhone Safari outside the Home Screen app: no install prompt, PN-10).
  */
-import { Button, Card } from '@kirks/design-system';
-import { phoneCopy } from '@kirks/orders';
+import { Button, Card } from '@levelbrew/design-system';
+import { phoneCopy } from '@levelbrew/orders';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { usePhone, useSavedOrders, useSyncState } from '../app/PhoneProvider.tsx';
 import { KEYS, subscribeKey } from '../lib/storage.ts';

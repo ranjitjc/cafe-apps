@@ -164,7 +164,7 @@ test.describe('Cart P3-12 loading (app)', () => {
       await page.goto(`${stack.phoneUrl}/basket`);
       await expect(page.getByRole('heading', { level: 1, name: COPY.heading })).toBeVisible();
       await expect(page.getByText(COPY.loading, { exact: true }), 'P3-12 shows "Loading your cart…"').toBeVisible();
-      await expect(page).toHaveTitle("Your cart · Kirk's Cafe");
+      await expect(page).toHaveTitle('Your cart · LEVEL Brew');
       await expectNothingInvented(page, `P3-12 (${skew.name})`);
       await expectBlockedPickup(page, `P3-12 (${skew.name})`);
       await expect(page.getByRole('link', { name: 'Back to menu' }), 'Back works as usual').toBeVisible();

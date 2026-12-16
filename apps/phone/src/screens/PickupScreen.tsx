@@ -11,8 +11,8 @@ import {
   RadioGroup,
   SelectField,
   useFormat,
-} from '@kirks/design-system';
-import { isValidPickupTime, phoneCopy, phoneText, pickupSlots } from '@kirks/orders';
+} from '@levelbrew/design-system';
+import { isValidPickupTime, phoneCopy, phoneText, pickupSlots } from '@levelbrew/orders';
 import { useRef, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import type { CheckoutNotice } from '../app/checkout.ts';

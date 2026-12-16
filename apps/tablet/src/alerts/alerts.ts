@@ -2,7 +2,7 @@
  * Tablet alerts and attention (tablet flow §2.5, copy deck §4.3).
  *
  *  - "Just in" / "Time to start": tablet-local cues kept through a reload with the shared cue
- *    helper (@kirks/orders cues.ts; build notes §10.2). `syncCues` runs on every snapshot and
+ *    helper (@levelbrew/orders cues.ts; build notes §10.2). `syncCues` runs on every snapshot and
  *    every order update; its `alerts` are the only ones that sound. Restored cues are silent;
  *    with no stored record, nothing already open gets a cue.
  *  - "Check this order": from the server's `changesToCheck`. A change id the tablet hasn't seen
@@ -33,7 +33,7 @@ import {
   type DomainEvent,
   type LocalCue,
   type OrderView,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import type { OrderEvent, SnapshotEvent } from '../sync/connection.ts';
 import type { SoundPlayer } from '../device/sound.ts';
 

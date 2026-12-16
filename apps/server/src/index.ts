@@ -1,5 +1,5 @@
 /**
- * Order server entry point: `pnpm dev` (repo root) or `pnpm --filter @kirks/server start`.
+ * Order server entry point: `pnpm dev` (repo root) or `pnpm --filter @levelbrew/server start`.
  * Reads the root .env (see .env.example). Stops cleanly on Ctrl+C (SIGINT) or SIGTERM.
  */
 import { networkInterfaces } from 'node:os';

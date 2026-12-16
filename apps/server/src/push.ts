@@ -19,7 +19,7 @@ import {
   type DomainEvent,
   type Order,
   type PhoneCopyKey,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import type { Logger } from './logger.ts';
 import type { PushSubscriptionJson, Store } from './store.ts';
 

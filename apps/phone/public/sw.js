@@ -1,4 +1,4 @@
-/* Kirk's Cafe phone: service worker for web push only (no offline caching).
+/* LEVEL Brew phone: service worker for web push, plus a small cache for the two font files.
  *
  * Phone flow §4.15 (PN-1 to PN-10), build notes §10.4, design system 0.4.0 patterns.md §19.3:
  *  - show exactly what the server sends: title "Order {n}", the locked body text, the tag
@@ -9,11 +9,17 @@
  *  - tap: close it; focus a window already showing that order's page (PN-3), otherwise open a
  *    new window on it (PN-4), leaving other windows alone. The page refreshes itself from the
  *    server, so the notification's older news is never shown as current (PN-5).
+ *  - fonts (design system 0.8.0, patterns.md §21): the two same-origin woff2 files are cached so
+ *    the brand fonts are there offline. Nothing else is cached; every other request goes to the
+ *    network untouched. Change FONT_CACHE when the font files change (bumps the version).
  */
-/* global self, URL */
+/* global self, URL, caches, fetch */
 
 const ICON = '/icon-192.png';
 const BADGE = '/badge-96.png';
+
+const FONT_CACHE = 'level-brew-fonts-v1';
+const FONT_FILES = ['/fonts/PublicSans-latin-wght.woff2', '/fonts/Fraunces-latin-600-700.woff2'];
 
 function orderPath(orderId) {
   return '/order/' + encodeURIComponent(orderId);
@@ -64,12 +70,42 @@ async function openOrder(orderId) {
   return self.clients.openWindow(new URL(path, self.location.origin).href);
 }
 
-self.addEventListener('install', () => {
-  self.skipWaiting();
+self.addEventListener('install', (event) => {
+  // A failed font download must not stop the worker (push matters more than fonts).
+  event.waitUntil(
+    caches
+      .open(FONT_CACHE)
+      .then((cache) => cache.addAll(FONT_FILES))
+      .catch(() => undefined)
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k.startsWith('level-brew-fonts-') && k !== FONT_CACHE)
+            .map((k) => caches.delete(k)),
+        ),
+      )
+      .catch(() => undefined)
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+  if (
+    event.request.method !== 'GET' ||
+    url.origin !== self.location.origin ||
+    !FONT_FILES.includes(url.pathname)
+  )
+    return;
+  event.respondWith(caches.match(event.request).then((hit) => hit || fetch(event.request)));
 });
 
 self.addEventListener('push', (event) => {

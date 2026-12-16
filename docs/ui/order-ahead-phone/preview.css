@@ -1,9 +1,8 @@
 /*
  * order-ahead-phone UI previews: component styles.
- * Design system 0.3.1 (2026-12-04; built from flow revision 2026-12-04e, copy updated to flow
- * revision 2026-12-07b and contract rev 5 on 2026-12-07; no style changed). Every value below is a
- * ROLE token from tokens.css (copied in this folder from the 0.3.1 source; values unchanged since
- * 0.2.0). No palette tokens, no raw colors. The only raw numbers are layout
+ * Design system 0.8.0 (2026-12-14; UX contract revision 6). Originally built on 0.3.1 (2026-12-04) from flow
+ * revision 2026-12-04e; copy updated through flow revision 2026-12-07b. Every value below is a
+ * ROLE token from tokens.css (copied in this folder from the design system source). No palette tokens, no raw colors. The only raw numbers are layout
  * geometry for the preview itself (the 390 px frame width set by the user, and 0 / 50% / 1turn
  * style constants). Deviations from the design system: none.
  *
@@ -95,9 +94,15 @@ button, input, select { font: inherit; color: inherit; }
 .phone:has(.bottom-bar) { --sticky-bottom-offset: calc(var(--border-width) + var(--space-4) * 2 + var(--control-height) + env(safe-area-inset-bottom, 0px) + var(--focus-ring-width) + var(--focus-ring-offset)); }
 
 /* ---------- Type ---------- */
-.t-display { font-size: var(--type-display-size); line-height: var(--line-height-tight); font-weight: var(--font-weight-bold); font-variant-numeric: var(--font-numeric); }
-.t-heading { font-size: var(--type-heading-size); line-height: var(--line-height-heading); font-weight: var(--font-weight-bold); }
-.t-title { font-size: var(--type-title-size); line-height: var(--line-height-heading); font-weight: var(--font-weight-semibold); }
+/* 0.8.0 decision F1: Display (order number) is Public Sans bold, tabular; never the display family. */
+.t-display { font-family: var(--font-family-base); font-size: var(--type-display-size); line-height: var(--line-height-tight); font-weight: var(--font-weight-bold); font-variant-numeric: var(--font-numeric); }
+.t-heading { font-family: var(--font-family-display); font-size: var(--type-heading-size); line-height: var(--line-height-heading); font-weight: var(--font-weight-bold); }
+.t-title { font-family: var(--font-family-display); font-size: var(--type-title-size); line-height: var(--line-height-heading); font-weight: var(--font-weight-semibold); }
+/* 0.8.0: Fraunces for Heading and Title words only. Digits (prices, totals, counts) stay in the base family. */
+.num, .stepper__value, .row__price, .option__price { font-family: var(--font-family-base); }
+.empty__title, .card__title, .dialog__title, .order-card__for { font-family: var(--font-family-display); }
+/* 0.8.0: links are always underlined (README "Color rules"); "as link" buttons are <a class="btn"> */
+a.btn { text-decoration: underline; text-decoration-thickness: var(--border-width-control); text-underline-offset: var(--space-1); }
 .t-body { font-size: var(--type-body-size); }
 .t-label { font-size: var(--type-label-size); font-weight: var(--font-weight-semibold); }
 
@@ -295,7 +300,11 @@ a.row[aria-disabled="true"] .row__name, a.row[aria-disabled="true"] .row__sub, a
 .option--check.is-selected .option__ind .icon, .option--check:has(> input:checked) .option__ind .icon { display: block; }
 .option:has(> input:focus-visible) { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 .option.is-blocked, .option:has(> input:disabled) { background: var(--color-surface-disabled); border-color: var(--color-surface-disabled); cursor: not-allowed; }
-.option.is-blocked .option__name, .option:has(> input:disabled) .option__name { color: var(--color-text-disabled); }
+/* 2026-12-14 (QA issue 3): a blocked option's NAME is --color-text on --color-surface-disabled (12.06:1); the reason
+   line stays --color-text-muted; only the control and the price use disabled colors. */
+.option.is-blocked .option__name, .option:has(> input:disabled) .option__name { color: var(--color-text); }
+.option.is-blocked .option__ind, .option:has(> input:disabled) .option__ind { border-color: var(--color-text-disabled); background: var(--color-surface-disabled); color: var(--color-text-disabled); }
+.option.is-blocked .option__price, .option:has(> input:disabled) .option__price { color: var(--color-text-disabled); }
 .option.is-blocked .option__sub, .option:has(> input:disabled) .option__sub { color: var(--color-text-muted); }
 
 .stepper { display: flex; align-items: center; gap: var(--space-2); }

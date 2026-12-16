@@ -4,7 +4,7 @@
  * tap anywhere selects. "Can't be chosen": input disabled AND the reason in its name or
  * description ("{option}, unavailable"; "Costs more than your original item").
  */
-import { phoneCopy, fill } from '@kirks/orders';
+import { phoneCopy, fill } from '@levelbrew/orders';
 import type { ReactNode, Ref, SelectHTMLAttributes } from 'react';
 import { useStableId } from '../hooks/useStableId.ts';
 import { Icon } from '../icons.tsx';
@@ -43,11 +43,11 @@ interface GroupProps {
 }
 
 const rowBase =
-  'group relative scroll-margin-ring flex min-h-control-height w-full items-center gap-3 rounded-md border-control px-4 focus-ring-within transition-colors-fast';
+  'group relative scroll-margin-ring flex min-h-control-height w-full max-w-full min-w-0 flex-wrap items-center gap-x-3 rounded-md border-control px-4 focus-ring-within transition-colors-fast';
 
 function rowClasses(disabled: boolean) {
   return disabled
-    ? `${rowBase} bg-surface-disabled border-border-control text-text-disabled`
+    ? `${rowBase} bg-surface-disabled border-border-control text-text`
     : `${rowBase} bg-surface border-border-control text-text has-checked:border-selected-border has-checked:bg-selected-bg cursor-pointer`;
 }
 
@@ -175,14 +175,24 @@ function OptionRow({
         }
         aria-labelledby={option.unavailable ? undefined : `${inputId}-label`}
         aria-describedby={describedBy}
-        className="sr-only top-0 start-0"
+        // start-4: clear of the rounded corner (radius-md is 12px since 0.8.0), so a scripted
+        // click on the hidden input lands on the row and not on the page behind its corner.
+        className="sr-only top-0 start-4"
       />
       {indicator}
-      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2 py-2">
+      <span className="flex option-text flex-wrap items-center gap-2 py-2">
         <span id={`${inputId}-label`} className="min-w-0 text-body wrap-anywhere">
           {option.label}
         </span>
-        {option.unavailable ? <ItemStateTag state="unavailable" /> : null}
+        {option.unavailable ? (
+          // The tag's longest word plus its padding can be wider than the row's text area at 320 px /
+          // 200% text (QA 2026-12-14 issue 8), and `badge-text` (break-word) keeps that word whole in
+          // the row's minimum width. So here the word may break as a last resort (components.md §3:
+          // a word longer than the row), and the tag may shrink to the row instead of widening it.
+          <span data-part="option-tag" className="option-tag">
+            <ItemStateTag state="unavailable" />
+          </span>
+        ) : null}
         {option.blockedReason ? (
           <span id={reasonId} className="w-full text-caption text-text-muted">
             {option.blockedReason}
@@ -192,7 +202,7 @@ function OptionRow({
       {option.secondary ? (
         <span
           id={secondaryId}
-          className={`shrink-0 text-body font-numeric ${disabled ? 'text-text-disabled' : 'text-text-muted'}`}
+          className={`flex-none ms-auto py-2 text-body font-numeric ${disabled ? 'text-text-disabled' : 'text-text-muted'}`}
         >
           {option.secondary}
         </span>

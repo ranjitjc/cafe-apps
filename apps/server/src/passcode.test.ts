@@ -3,7 +3,7 @@
  * server (passcode.md: T0-2 to T0-14, token revoked by a restart, nothing leaks into the log).
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import type { ClientMessage, ServerMessage } from '@kirks/orders';
+import type { ClientMessage, ServerMessage } from '@levelbrew/orders';
 import { loadConfig } from './config.ts';
 import type { Logger } from './logger.ts';
 import { isLoopbackHost, parseBaristaPasscode, PasscodeGate } from './passcode.ts';

@@ -4,7 +4,7 @@
  * the schema migrates once.
  */
 import { DatabaseSync } from 'node:sqlite';
-import { cartLineProblems } from '@kirks/orders';
+import { cartLineProblems } from '@levelbrew/orders';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { RunningServer } from './server.ts';
 import { Store, SCHEMA_VERSION } from './store.ts';

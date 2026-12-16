@@ -5,7 +5,12 @@
  */
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { defaultConfig, makeConfig, parsePushHostSuffixes, type OrdersConfig } from '@kirks/orders';
+import {
+  defaultConfig,
+  makeConfig,
+  parsePushHostSuffixes,
+  type OrdersConfig,
+} from '@levelbrew/orders';
 import { parseBaristaPasscode, requirePasscodeForHost } from './passcode.ts';
 
 export interface ServerConfig {

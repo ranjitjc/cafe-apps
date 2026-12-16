@@ -21,7 +21,7 @@ import {
 
 // Running phone app, main flow screens P1 menu, P2 item, P3 cart, P4 pickup, P5 pay, P6 order.
 // Sources:
-//  - docs/ux/order-ahead-phone/flow.md section 5.5 (page titles "{screen title} · Kirk's Cafe"),
+//  - docs/ux/order-ahead-phone/flow.md section 5.5 (page titles "{screen title} · LEVEL Brew"),
 //    section 6 item 6 (focus), section 5.2 (copy: "cart", dollars)
 //  - docs/ux/order-ahead/order-contract.md rev 5 changelog (US English, 12-hour times, "Canceled")
 //  - docs/design-system/README.md (targets 44 px, rule on text size), components.md section 1

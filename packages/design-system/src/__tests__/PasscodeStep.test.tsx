@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { tabletCopy } from '@kirks/orders';
+import { tabletCopy } from '@levelbrew/orders';
 import { WaitCountdown } from '../components/Countdown.tsx';
 import { TextInput } from '../components/TextInput.tsx';
 import {

@@ -1,4 +1,22 @@
-Kirk's Cafe order-ahead
+LEVEL Brew order-ahead
 Copyright 2026 Ranjit J
 
 This product includes software developed by the contributors listed in the git history.
+
+The name "LEVEL Brew", the logo and the app icons are not licensed for use as trademarks or
+branding (see the License section of README.md).
+
+Fonts (self-hosted, packages/design-system/src/fonts/): both are licensed under the SIL Open Font
+License, Version 1.1 (https://openfontlicense.org). The full license texts are in
+packages/design-system/src/fonts/OFL-Fraunces.txt and OFL-PublicSans.txt. The files shipped are
+subsets and variable-axis instances of the original fonts, made as the license allows (neither
+font declares a Reserved Font Name).
+
+  Fraunces
+  Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+
+  Public Sans
+  Copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans)
+
+Icons inside the apps are Lucide (ISC License, with some derived from Feather, MIT License); see
+packages/design-system/ICONS-LICENSE.md.

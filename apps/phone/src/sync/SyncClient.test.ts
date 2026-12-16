@@ -4,8 +4,8 @@
  * (including `error`), close codes 1001 / 4000 / 4001 as normal drops with reconnectDelay, the
  * offline, reconnecting and unreachable states, ping and pong.
  */
-import { PING_INTERVAL_MS, PONG_TIMEOUT_MS, type ServerMessage } from '@kirks/orders';
-import { T0, testMenu } from '@kirks/orders/test-fixtures';
+import { PING_INTERVAL_MS, PONG_TIMEOUT_MS, type ServerMessage } from '@levelbrew/orders';
+import { T0, testMenu } from '@levelbrew/orders/test-fixtures';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { clientId, KEYS } from '../lib/storage.ts';
 import { FakeSocket, barista, openOrdering, order42, view } from '../test/harness.tsx';

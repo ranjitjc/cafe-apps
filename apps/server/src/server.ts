@@ -1,6 +1,6 @@
 /**
  * The order server: HTTP (health, VAPID public key) and the WebSocket sync hub on SYNC_PATH,
- * speaking the protocol in @kirks/orders (docs/build/order-ahead.md §4 and §9).
+ * speaking the protocol in @levelbrew/orders (docs/build/order-ahead.md §4 and §9).
  *
  * - Every message is validated with the Zod schemas; bad ones get `error bad_message`.
  * - `hello` gets a full snapshot, on first connect and on every reconnect.
@@ -25,7 +25,7 @@ import {
   type DomainEvent,
   type Order,
   type ServerMessage,
-} from '@kirks/orders';
+} from '@levelbrew/orders';
 import { createClock, type Clock } from './clock.ts';
 import { isLocalOrigin, type ServerConfig } from './config.ts';
 import { consoleLogger, logSafe, type Logger } from './logger.ts';
@@ -616,7 +616,7 @@ export async function startServer(
   const shownHost = config.host === '0.0.0.0' ? 'localhost' : config.host;
   scheduler.start();
 
-  log.info(`Kirk's Cafe order server, protocol v${PROTOCOL_VERSION}`);
+  log.info(`LEVEL Brew order server, protocol v${PROTOCOL_VERSION}`);
   log.info(
     `database ${config.databasePath} (schema v${SCHEMA_VERSION}, ${service.orderCount} order(s), menu ${service.menu.items.length} items)`,
   );

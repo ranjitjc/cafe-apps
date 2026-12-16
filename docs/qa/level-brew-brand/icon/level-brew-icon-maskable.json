@@ -1,0 +1,67 @@
+{
+  "file": "level-brew-icon-maskable.svg",
+  "kind": "maskable",
+  "width": "1024",
+  "height": "1024",
+  "viewBox": "0 0 1024 1024",
+  "xmlProblems": [],
+  "hasTitle": false,
+  "hexInMarkup": [
+    "#281810",
+    "#F8F0E0",
+    "#E8A838"
+  ],
+  "hasText": false,
+  "measured": {
+    "corner": [
+      40,
+      24,
+      16,
+      255
+    ],
+    "maxRadiusFrac": 0.3239340393835416,
+    "bbox": [
+      223,
+      232,
+      800,
+      791
+    ],
+    "nonBgShare": 0.10709857940673828,
+    "transparentShare": 0,
+    "opaqueShare": 1,
+    "topColors": [
+      {
+        "hex": "#281810",
+        "share": 0.8927
+      },
+      {
+        "hex": "#F8F0E0",
+        "share": 0.0874
+      },
+      {
+        "hex": "#E8A838",
+        "share": 0.0157
+      },
+      {
+        "hex": "#5C4E44",
+        "share": 0.0008
+      }
+    ]
+  },
+  "contrastVsEspresso": [
+    {
+      "hex": "#281810",
+      "vsEspresso": 1
+    },
+    {
+      "hex": "#F8F0E0",
+      "vsEspresso": 15.0865
+    },
+    {
+      "hex": "#E8A838",
+      "vsEspresso": 8.2137
+    }
+  ],
+  "note_#F8F0E0": "meets 3:1 on Espresso",
+  "note_#E8A838": "meets 3:1 on Espresso"
+}
