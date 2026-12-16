@@ -2,7 +2,7 @@
 name: qa
 description: QA reviewer. Use after a specialist delivers work (UX docs in docs/ux/<feature>/, the design system and feature component specs in docs/design-system/, HTML designs in docs/ui/<feature>/, and code from the build agent with its notes in docs/build/<feature>.md) to check it against the project brief, accessibility (WCAG 2.2 AA checks on the HTML designs and the code) and any other requirements it is given. It returns one verdict (pass, pass with fixes, or fail) and, for each issue, what is wrong, where it is (file and location), and which agent owns the fix, so the Chief of Staff can route it. It writes and keeps Playwright checks for each feature in tests/qa/<feature>/, runs them, and saves the results and its review in docs/qa/<feature>/ so they can be rerun and looked up later. It never changes, fixes, or deletes the work it reviews, and it returns open questions instead of guessing.
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: inherit
+model: sonnet
 hooks:
   PreToolUse:
     - matcher: "Write|Edit|MultiEdit|NotebookEdit|Bash"
