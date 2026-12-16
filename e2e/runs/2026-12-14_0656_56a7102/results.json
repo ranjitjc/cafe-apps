@@ -1,0 +1,1650 @@
+{
+  "config": {
+    "argv": [
+      "/Users/ranjit/.nvm/versions/node/v22.23.5/bin/node",
+      "/Users/ranjit/dev/git/cafe-apps/node_modules/.pnpm/@playwright+test@1.65.2/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "e2e/playwright.config.ts"
+    ],
+    "configFile": "/Users/ranjit/dev/git/cafe-apps/e2e/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/cafe-apps/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/Users/ranjit/dev/git/cafe-apps/e2e/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/ranjit/dev/git/cafe-apps/e2e/tests",
+        "snapshotDir": "/Users/ranjit/dev/git/cafe-apps/e2e/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "browserName": "chromium",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "timezoneId": "Europe/London",
+          "locale": "en-US"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/results.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/results.xml"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "cancel.spec.ts",
+      "file": "cancel.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "cancel",
+          "file": "cancel.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "C3: the customer cancels while Received; both apps say Canceled, with the right reason and refund",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1008,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/cancel.spec.ts:12:15",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/cancel.spec.ts:12:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:56:50.973Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C3-the-custo-eb7a4-the-right-reason-and-refund/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C3-the-custo-eb7a4-the-right-reason-and-refund/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C3-the-custo-eb7a4-the-right-reason-and-refund/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C3-the-custo-eb7a4-the-right-reason-and-refund/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "059c3cd168c5793e469b-0fdba46874c6de614152",
+              "file": "cancel.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "C4: a cancel that reaches the server after Start making is refused as too late, and both apps agree it is Being made",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 774,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/cancel.spec.ts:48:15",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/cancel.spec.ts:48:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:56:52.413Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C4-a-cancel--b0175-apps-agree-it-is-Being-made/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C4-a-cancel--b0175-apps-agree-it-is-Being-made/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C4-a-cancel--b0175-apps-agree-it-is-Being-made/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C4-a-cancel--b0175-apps-agree-it-is-Being-made/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "059c3cd168c5793e469b-73f4d5b56d47cab623e3",
+              "file": "cancel.spec.ts",
+              "line": 43,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "checkout.spec.ts",
+      "file": "checkout.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "checkout",
+          "file": "checkout.spec.ts",
+          "line": 7,
+          "column": 6,
+          "specs": [
+            {
+              "title": "§5.7: a double tap on Pay places one order",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3204,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/checkout.spec.ts:19:20",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/checkout.spec.ts:19:20"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:56:53.464Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-a-double-tap-on-Pay-places-one-order/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-a-double-tap-on-Pay-places-one-order/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-a-double-tap-on-Pay-places-one-order/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-a-double-tap-on-Pay-places-one-order/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "25ab1bfc84c57e3e3a45-20970979901e41dcdbbd",
+              "file": "checkout.spec.ts",
+              "line": 8,
+              "column": 3
+            },
+            {
+              "title": "§5.7: the same checkout sent twice on the wire (same request, same key) is one order",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 808,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/checkout.spec.ts:31:15",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/checkout.spec.ts:31:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:56:56.956Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-the-fab62-quest-same-key-is-one-order/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-the-fab62-quest-same-key-is-one-order/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-the-fab62-quest-same-key-is-one-order/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-the-fab62-quest-same-key-is-one-order/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "25ab1bfc84c57e3e3a45-864d3b796d06698a039a",
+              "file": "checkout.spec.ts",
+              "line": 25,
+              "column": 3
+            },
+            {
+              "title": "C2: a declined payment places no order and shows nothing on the tablet; Try again then succeeds",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1147,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:56:58.040Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25ab1bfc84c57e3e3a45-fd76e5de7de961911b5d",
+              "file": "checkout.spec.ts",
+              "line": 40,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "connection.spec.ts",
+      "file": "connection.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "offline and reconnect",
+          "file": "connection.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "§5.5 phone offline: it says so, and on reconnect catches up with a full snapshot and matches the tablet",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 639,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/connection.spec.ts:16:15",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/connection.spec.ts:16:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:56:59.256Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-0464a-shot-and-matches-the-tablet/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-0464a-shot-and-matches-the-tablet/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-0464a-shot-and-matches-the-tablet/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-0464a-shot-and-matches-the-tablet/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "bde576115a4faa62cad9-362944e9887cbd837509",
+              "file": "connection.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "§5.5 tablet offline: it says so, and on reconnect shows the cancel and the new order the phone made meanwhile",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 758,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/connection.spec.ts:51:15",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/connection.spec.ts:51:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:57:00.104Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-fc49b-er-the-phone-made-meanwhile/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-fc49b-er-the-phone-made-meanwhile/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-fc49b-er-the-phone-made-meanwhile/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-fc49b-er-the-phone-made-meanwhile/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "bde576115a4faa62cad9-fe816850eab695295512",
+              "file": "connection.spec.ts",
+              "line": 46,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "copy.spec.ts",
+      "file": "copy.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "copy",
+          "file": "copy.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "US wording on every phone screen of an order, and \"Canceled\" on both apps",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 760,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/copy.spec.ts:22:5",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/copy.spec.ts:22:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:57:01.133Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/copy-copy-US-wording-on-ev-49e9e-r-and-Canceled-on-both-apps/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/copy-copy-US-wording-on-ev-49e9e-r-and-Canceled-on-both-apps/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/copy-copy-US-wording-on-ev-49e9e-r-and-Canceled-on-both-apps/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/copy-copy-US-wording-on-ev-49e9e-r-and-Canceled-on-both-apps/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "64c2116af7b050160b77-88239916a1180ba84637",
+              "file": "copy.spec.ts",
+              "line": 12,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "lifecycle.spec.ts",
+      "file": "lifecycle.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "lifecycle",
+          "file": "lifecycle.spec.ts",
+          "line": 8,
+          "column": 6,
+          "specs": [
+            {
+              "title": "C1 + B1 + B3 + S10 + B5: place, start, ready, ready confirmed, picked up; phone and tablet agree at every step",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 772,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/lifecycle.spec.ts:16:15",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/lifecycle.spec.ts:16:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:57:02.168Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-C1-B1--4ae6f--tablet-agree-at-every-step/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-C1-B1--4ae6f--tablet-agree-at-every-step/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-C1-B1--4ae6f--tablet-agree-at-every-step/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-C1-B1--4ae6f--tablet-agree-at-every-step/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1f1785dee40219527314-6d51f1699da6fb98be6d",
+              "file": "lifecycle.spec.ts",
+              "line": 9,
+              "column": 3
+            },
+            {
+              "title": "B2: Undo Start making puts the order back to Received on both, and cancel is offered again",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 760,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/lifecycle.spec.ts:59:15",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/lifecycle.spec.ts:59:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:57:03.216Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-Und-ce434-and-cancel-is-offered-again/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-Und-ce434-and-cancel-is-offered-again/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-Und-ce434-and-cancel-is-offered-again/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-Und-ce434-and-cancel-is-offered-again/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1f1785dee40219527314-edfa871d90564d1fe116",
+              "file": "lifecycle.spec.ts",
+              "line": 54,
+              "column": 3
+            },
+            {
+              "title": "B2 + B3 + B4: the Undo window on Start making ends after 10 s; Undo Mark ready brings the ready-by line back",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 770,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/lifecycle.spec.ts:77:15",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/lifecycle.spec.ts:77:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:57:04.257Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-B3--7ec0e-ings-the-ready-by-line-back/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-B3--7ec0e-ings-the-ready-by-line-back/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-B3--7ec0e-ings-the-ready-by-line-back/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-B3--7ec0e-ings-the-ready-by-line-back/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1f1785dee40219527314-41dceb874d90c6814ecf",
+              "file": "lifecycle.spec.ts",
+              "line": 72,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "time.spec.ts",
+      "file": "time.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "time rules",
+          "file": "time.spec.ts",
+          "line": 7,
+          "column": 6,
+          "specs": [
+            {
+              "title": "S2 + B7: Running late on both apps; Add 5 min moves the ready-by time, and the flag goes when it is no longer late",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 756,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/time.spec.ts:13:15",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/time.spec.ts:13:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:57:05.308Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S2-B7-Runn-4199c-s-when-it-is-no-longer-late/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S2-B7-Runn-4199c-s-when-it-is-no-longer-late/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S2-B7-Runn-4199c-s-when-it-is-no-longer-late/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S2-B7-Runn-4199c-s-when-it-is-no-longer-late/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "25a4a51ee02522244856-d2b1da74b2574061e41a",
+              "file": "time.spec.ts",
+              "line": 8,
+              "column": 3
+            },
+            {
+              "title": "S3: Pickup overdue 15 minutes after Ready; the tablet flags it and the phone says the order is waiting",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 767,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/time.spec.ts:52:15",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/time.spec.ts:52:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:57:06.339Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S3-Pickup--f3685-e-says-the-order-is-waiting/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S3-Pickup--f3685-e-says-the-order-is-waiting/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S3-Pickup--f3685-e-says-the-order-is-waiting/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S3-Pickup--f3685-e-says-the-order-is-waiting/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "25a4a51ee02522244856-af9401ecff73afa4ddcd",
+              "file": "time.spec.ts",
+              "line": 47,
+              "column": 3
+            },
+            {
+              "title": "S4: the closing sweep cancels what was not made or not picked up, with the right reason on each app",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 777,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/time.spec.ts:79:15",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/time.spec.ts:79:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:57:07.381Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S4-the-clo-4dca7-he-right-reason-on-each-app/test-failed-1.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S4-the-clo-4dca7-he-right-reason-on-each-app/test-failed-2.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S4-the-clo-4dca7-he-right-reason-on-each-app/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S4-the-clo-4dca7-he-right-reason-on-each-app/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "25a4a51ee02522244856-a303f39785bb03eea84a",
+              "file": "time.spec.ts",
+              "line": 73,
+              "column": 3
+            },
+            {
+              "title": "S5 + S6 + S9: ordering pauses after 2 minutes without a tablet and resumes when it is back; closing ends ordering",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1219,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:57:08.479Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25a4a51ee02522244856-d4d25e8ea87c72aaf82c",
+              "file": "time.spec.ts",
+              "line": 121,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "unavailable.spec.ts",
+      "file": "unavailable.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "unavailable items",
+          "file": "unavailable.spec.ts",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "B6 + C5: the tablet marks the latte unavailable, the phone swaps it, the tablet reacts and Mark ready opens up",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 642,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/unavailable.spec.ts:15:15",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/unavailable.spec.ts:15:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:57:09.772Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-2256a-cts-and-Mark-ready-opens-up/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-2256a-cts-and-Mark-ready-opens-up/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-2256a-cts-and-Mark-ready-opens-up/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-2256a-cts-and-Mark-ready-opens-up/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0b4d0f1516ffcc37ee51-5d2174cf78bcd1487b95",
+              "file": "unavailable.spec.ts",
+              "line": 10,
+              "column": 3
+            },
+            {
+              "title": "B6 + C6: the customer refunds the unavailable item; the tablet reacts and the rest of the order goes on",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 758,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/unavailable.spec.ts:73:15",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/unavailable.spec.ts:73:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:57:10.635Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-9b0ab-e-rest-of-the-order-goes-on/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-9b0ab-e-rest-of-the-order-goes-on/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-9b0ab-e-rest-of-the-order-goes-on/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-9b0ab-e-rest-of-the-order-goes-on/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0b4d0f1516ffcc37ee51-704a1d43d03474bff48c",
+              "file": "unavailable.spec.ts",
+              "line": 68,
+              "column": 3
+            },
+            {
+              "title": "B6 + C6: refunding the last item cancels the order as All items unavailable on both apps",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 15,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 758,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/unavailable.spec.ts:99:15",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/unavailable.spec.ts:99:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:57:11.669Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-c98e9-ms-unavailable-on-both-apps/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-c98e9-ms-unavailable-on-both-apps/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-c98e9-ms-unavailable-on-both-apps/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-c98e9-ms-unavailable-on-both-apps/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0b4d0f1516ffcc37ee51-c6725f1a4a36800df67e",
+              "file": "unavailable.spec.ts",
+              "line": 94,
+              "column": 3
+            },
+            {
+              "title": "S1: when the 5-minute choice window ends the item is refunded by the system on both apps",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 16,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 763,
+                      "error": {
+                        "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+                        "stack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/unavailable.spec.ts:120:15",
+                        "location": {
+                          "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                          "column": 72,
+                          "line": 57
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../support/apps.ts:57\n\n \u001b[90m 55 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m option \u001b[36mof\u001b[39m line\u001b[33m.\u001b[39moptions \u001b[33m??\u001b[39m []) {\n \u001b[90m 56 |\u001b[39m       \u001b[90m// The design system's radios and checkboxes are hidden inputs under a label.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByLabel(option\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mcheck({ force\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m     }\n \u001b[90m 59 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mlet\u001b[39m i \u001b[33m=\u001b[39m \u001b[35m1\u001b[39m\u001b[33m;\u001b[39m i \u001b[33m<\u001b[39m (line\u001b[33m.\u001b[39mquantity \u001b[33m??\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m i\u001b[33m++\u001b[39m) {\n \u001b[90m 60 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Increase quantity'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                            "column": 72,
+                            "line": 57
+                          },
+                          "message": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"oat\" name=\"milk\" type=\"radio\" id=\"milk-_r_2_-oat\" class=\"sr-only top-0 start-0\" aria-labelledby=\"milk-_r_2_-oat-label\" aria-describedby=\"milk-_r_2_-oat-secondary\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - forcing action\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n\n   at ../support/apps.ts:57\n\n  55 |     for (const option of line.options ?? []) {\n  56 |       // The design system's radios and checkboxes are hidden inputs under a label.\n> 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });\n     |                                                                        ^\n  58 |     }\n  59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {\n  60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();\n    at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)\n    at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)\n    at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)\n    at /Users/ranjit/dev/git/cafe-apps/e2e/tests/unavailable.spec.ts:120:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-14T11:57:12.701Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-e2494--by-the-system-on-both-apps/test-failed-2.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-e2494--by-the-system-on-both-apps/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-e2494--by-the-system-on-both-apps/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/ranjit/dev/git/cafe-apps/e2e/runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-e2494--by-the-system-on-both-apps/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts",
+                        "column": 72,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0b4d0f1516ffcc37ee51-19e6d56ae7efbe74813f",
+              "file": "unavailable.spec.ts",
+              "line": 115,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T11:56:49.759Z",
+    "duration": 23827.414999999997,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 17,
+    "flaky": 0
+  }
+}
