@@ -1,0 +1,22 @@
+> Part of [Order-ahead phone: flow, states and copy](../flow.md). Edit this file, not the index; when you add, rename or remove a section, update the index too.
+
+## 8. Assumptions
+
+| # | Assumption | Why | How to validate |
+| --- | --- | --- | --- |
+| U1 | Most customers order one or two usual items, so one screen of options per item is enough. | Keeps the flow to menu, options, cart, pickup, pay. | Owner's order data; test with five regulars. |
+| U2 | Customers are often walking or waiting in line, so status plus description is the most important line on P6. | Sets the order of content on P6. | Watch customers use a prototype outside the cafe. |
+| U3 | The cart is kept in browser storage on the phone until it's paid for or the day ends (CoS Q7). The server sees nothing until "Pay and place order". | "Your cart is saved" copy; "barista sees nothing". | Build confirms. |
+| U4 | On success the phone stores a private, unguessable order link (order ID plus access token, never shown), kept for today only (CoS Q5, Q6). | A12, P7, E2. | Build and security confirm. |
+| U5 | The first name (up to 20 characters, contract §3) is remembered in browser storage on this phone and pre-filled next time (CoS Q4). | Saves typing on repeat orders. | Privacy check with the owner. |
+| U6 | Live updates for the order page, menu availability and ordering banners arrive over the same connection. A tab left in the background reconnects when shown again. | Every live state. | Build. |
+| U7 | The cart checks ordering hours, pause and availability live (banners and labels) as well as at checkout, so most customers never see a refusal. | Fewer R1 to R3 surprises. | Build confirms the menu feed carries availability and ordering state. |
+| U8 | The phone knows the next opening time to fill {time} in "We're closed. Ordering ahead opens at {time}." | P0-1, R1. | Depends on A1 (owner's hours). |
+| U9 | If the chosen or default option becomes unavailable on P2, the choice moves to the first available option in the group and says so. If every option in a group is unavailable, the menu item can't be added. | Every option has a default (CoS Q2), so the screen needs a rule when the default goes. | Confirmed by the Chief of Staff (CI-19). |
+| U10 | The sample menu (2.1) is placeholder content for building and testing; the owner will replace items, options and prices. Because the macchiato has oat milk built in, not as an option, marking "Oat milk" unavailable doesn't make the macchiato unavailable; the barista would mark the macchiato itself (B8). | Keeps the sample consistent with the designs (2026-12-05b, S1). | The owner supplies the real menu before launch; check how they want built-in ingredients handled. |
+| U11 | Phones handle notification replacement, "alert again" and closing a notification from the page differently; on some (notably iPhone) notifications may stack instead of replacing, or stay after the page is seen. That's acceptable: the order page is always the truth (OQ 7). | 4.15 PN-2, PN-8 (2026-12-05b, S2). | Build checks on Android Chrome and an iPhone Home Screen app during step 3. |
+| U13 | A checkout refused as `invalid` comes from the menu changing under a saved cart (the owner edits the menu and the server restarts), so the phone's own check with the shared `resolveOptions` against its current menu finds the same lines the server refused. (2026-12-07c.) | P3-11 marks items instead of leaving the customer stuck. P3-11a covers the case where it doesn't. | Build test: remove a menu item or option from the seed, restart the server with that item in a saved cart, and pay: P3-11 with the item marked. |
+| U14 | A customer action refused as `failed` normally changed nothing, but the server could fail after saving, so the phone fetches the order before saying anything. (2026-12-07c.) | P6-28 never claims a failure for a change that was made, or a success it didn't see. | Build confirms where the server's handler can throw relative to its save. |
+| U12 | Screen readers at their default punctuation setting don't read the "·" in a page title aloud, or read it as a short pause, so "Menu · LEVEL Brew" is heard as "Menu, LEVEL Brew". (5.5, 2026-12-05d.) | Chosen separator for `title.format`. | QA checks with VoiceOver on iPhone and TalkBack on Android in Phase 6. If either says "middle dot" or "bullet" at its default setting, change the separator in `title.format` only (for example to " - "); no screen title changes. |
+
+---

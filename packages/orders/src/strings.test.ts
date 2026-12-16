@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   ANNOUNCEMENT_RULES,
@@ -27,9 +27,23 @@ import {
 import { CANCELLATION_REASONS, ORDER_STATUSES } from './types.ts';
 
 const repo = resolve(import.meta.dirname, '../../..');
-const phoneFlow = readFileSync(resolve(repo, 'docs/ux/order-ahead-phone/flow.md'), 'utf8');
-const tabletFlow = readFileSync(resolve(repo, 'docs/ux/order-ahead-tablet/flow.md'), 'utf8');
-const contract = readFileSync(resolve(repo, 'docs/ux/order-ahead/order-contract.md'), 'utf8');
+/**
+ * A split doc: its index plus every section file the index's "Contents" list links to, in order.
+ * The flows and the contract are one file per section so agents read only the part they need.
+ */
+const readSplitDoc = (path: string) => {
+  const index = readFileSync(resolve(repo, path), 'utf8');
+  const dir = dirname(resolve(repo, path));
+  const sections = [...index.matchAll(/^\s*- \[.*\]\(([^)\s#]+\.md)\)/gm)].map((m) =>
+    readFileSync(resolve(dir, m[1]!), 'utf8'),
+  );
+  if (sections.length < 5)
+    throw new Error(`${path}: its Contents list links to too few section files`);
+  return [index, ...sections].join('\n');
+};
+const phoneFlow = readSplitDoc('docs/ux/order-ahead-phone/flow.md');
+const tabletFlow = readSplitDoc('docs/ux/order-ahead-tablet/flow.md');
+const contract = readSplitDoc('docs/ux/order-ahead/order-contract.md');
 const passcodeDoc = readFileSync(resolve(repo, 'docs/ux/order-ahead-tablet/passcode.md'), 'utf8');
 
 /** Passcode step copy: its source of truth is passcode.md section 4.1, not flow.md. */

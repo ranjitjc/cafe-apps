@@ -1,0 +1,7 @@
+> Part of [LEVEL Brew design system](../README.md). Edit this file, not the index; when you add, rename or remove a section, update the index too.
+
+### Focus
+
+Every interactive element shows a visible focus indicator on keyboard focus (`:focus-visible`): an outline of `--focus-ring-width` in `--color-focus`, offset by `--focus-ring-offset`. On `--color-surface-inverse` (toast) use `--color-focus-inverse`. Banners that receive focus programmatically (refusal outcomes) show the same ring. Focused elements must not be hidden behind sticky bars, banners or toasts (WCAG 2.4.11): every sticky or fixed part reserves matching scroll padding on its scroll container, measured by Build at runtime (patterns.md §1, "Sticky parts and focus"; 0.3.1).
+
+Text resize (WCAG 1.4.4): at 200% text nothing is cut off or overlaps; badges, tags and flags wrap inside their box at word boundaries only (the label drops under the icon rather than breaking a word; 0.6.9) with the icon aligned to the first line, never `white-space: nowrap` (components.md §8, "Badges, tags and flags wrap"; 0.3.1). Button labels wrap between words only, never inside a word, and a button drops to its own line before that (components.md §1 "Label wrapping", §9 "Actions never break a word"; 0.6.10). Lines that hold a time wrap between words too, but never inside the time: "12:45 PM" stays one unit (U+202F before "AM"/"PM", optional `nowrap` on the time value only; components.md §8, "Times on one line"; 0.5.0).

@@ -21,15 +21,17 @@ The Chief of Staff delegates by role, not by name. It picks whichever available 
 
 | Folder | Written by | What's in it |
 | --- | --- | --- |
-| `docs/ux/<feature>/` | UX | Users and goals, flow, state inventory, copy deck, open questions |
-| `docs/design-system/` | Design Systems | The foundations (layout, typography, colour, spacing, shape, motion) and changelog (`README.md`), every value as a CSS variable (`tokens.css`), the component catalogue with variants, states and usage rules (`components.md`), and recurring patterns such as forms and empty, loading and error states (`patterns.md`). Only the Design Systems agent writes here. |
+| `docs/ux/<feature>/` | UX | Users and goals, flow, state inventory, copy deck, open questions. `flow.md` is an index; each section is its own file in `flow/`. |
+| `docs/design-system/` | Design Systems | The version and foundations (`README.md`, one file per foundation in `foundations/`), the changelog (`CHANGELOG.md`), every value as a CSS variable (`tokens.css`), the component catalogue with variants, states and usage rules (`components.md`, one file per component in `components/`), and recurring patterns such as forms and empty, loading and error states (`patterns.md`, one file per pattern in `patterns/`). Only the Design Systems agent writes here. |
 | `docs/design-system/features/<feature>.md` | Design Systems | The component spec for one feature: which components, variants and tokens each screen and state should use, how to use them, and any proposed additions. UI designs from it. |
 | `docs/ui/<feature>/` | UI | One HTML preview per screen, showing every state, plus an `index.html` that links them all. Open it in any browser; no build or server needed. |
 | `packages/design-system/`, `apps/<app>/` (default; the brief or existing code can set another layout) | Build | The design system in code (tokens generated or copied from `docs/design-system/tokens.css`, and the components), and one folder per product app, built from it, with tests. Created only once the tech stack is confirmed. |
-| `docs/build/<feature>.md` | Build | Implementation notes for a feature: what was built and where, how to install, run, test and build it, how each screen and state maps to the code, the design-system version used, and open gaps and placeholders. |
+| `docs/build/<feature>.md` | Build | Implementation notes for a feature (an index; one file per section in `docs/build/<feature>/`): what was built and where, how to install, run, test and build it, how each screen and state maps to the code, the design-system version used, and open gaps and placeholders. |
 | `tests/qa/<feature>/` | QA | Playwright checks, one spec per screen, built from the UX state inventory, copy deck and design system. The shared checks and runner around them are in `tests/qa/` (see [`tests/qa/README.md`](tests/qa/README.md)). |
 | `docs/qa/<feature>/runs/` | QA (the runner) | One folder per run of the checks: `summary.md`, `results.json` and screenshots of failures, plus `index.md` listing every run. |
-| `docs/qa/<feature>/reviews/` | QA | Each review: verdict, the run it relied on, and the issues table with owners. The same report goes to the Chief of Staff, which routes each issue to the owning agent. |
+| `docs/qa/<feature>/reviews/` | QA | Each review: verdict, the run it relied on, and the issues table with owners. QA replies to the Chief of Staff with a five-line summary and the report's path; the Chief of Staff routes each issue to the owning agent. |
+
+**Why the big docs are split:** each agent run starts fresh and reads what it needs, so one file per section lets a run read only the part it works on. The index at the old path lists every section file.
 
 ### Who owns the design system
 

@@ -33,10 +33,21 @@ Every delegation gets a self-contained brief, because the agent sees nothing els
 
 - **Goal:** why this task exists and how it fits the bigger picture.
 - **Context:** the relevant decisions, user answers, inputs, and file paths.
-- **Create:** the exact deliverables, with format and location.
+- **Create:** the exact deliverables, with format and location, the report file and, for a long task, the progress file (see 3a).
 - **Done means:** concrete, checkable acceptance criteria.
 - **Constraints:** what not to touch, conventions to follow, and "do not delete anything; ask me first".
 - **Questions:** "If anything blocks you or is ambiguous, stop and return your questions instead of guessing."
+
+## 3a. Keep the team's token use down
+
+Every specialist run starts cold and rereads what it needs, and the run logs show a quarter of runs were small follow-ups and one in seven was cut off by a usage limit. So:
+
+- **Batch small fixes.** After each review round, group every fix by its owner and send each owner one brief that lists them all, each with its exact file and section (for example `docs/ux/order-ahead-phone/flow/04.04-p3-your-cart.md`, row P3-7). Don't start a run per small fix, and don't carry one rule through UX, UI and Design Systems as three cold starts when one brief to the owner and a line in the others' next briefs will do.
+- **Point to sections, not whole docs.** The flows, the contract, the build notes, `components.md`, `patterns.md` and the design-system foundations are an index plus one file per section. Name in each brief the section files the agent needs. For a QA re-check, list the files and sections that changed since the last review.
+- **Run few agents at once.** Run at most two specialists in parallel, and start a large phase just after a usage-limit reset rather than near the limit.
+- **Give each long task a progress file.** Name it in the brief: `docs/reviews/<phase>/progress/<NN>-<role>.md`, or for QA `docs/qa/<feature>/progress/<NN>.md`. If a run is cut off, restart it with "continue from your progress file", not an audit-first brief.
+- **Ask for short replies.** Name the report file in the brief (`docs/reviews/<phase>/<NN>-<role>-<task>.md`; QA saves under `docs/qa/<feature>/reviews/`). Expect a reply of five lines, and link the report from the phase README's table instead of copying it into your context or rewriting it.
+- **Git chores on Haiku.** For branch, commit, push and pull-request chores, use the `housekeeping` agent, which runs on Haiku.
 
 ## 4. Handle questions from agents
 
@@ -46,7 +57,7 @@ When an agent comes back with questions:
 
 ## 5. Review and route issues
 
-Check each deliverable against its "done means" criteria. If something is missing, wrong, or conflicts with another agent's work, send it back to the agent responsible, with a specific description of the problem and what "fixed" looks like. Do not fix it yourself. If a problem spans two agents' work, decide which agent owns the fix and brief it, telling it about the other agent's output.
+Check each deliverable against its "done means" criteria, reading the report file and the changed sections rather than whole documents. If something is missing, wrong, or conflicts with another agent's work, send it back to the agent responsible, with a specific description of the problem and what "fixed" looks like. Do not fix it yourself. If a problem spans two agents' work, decide which agent owns the fix and brief it, telling it about the other agent's output.
 
 ## 6. Close out
 

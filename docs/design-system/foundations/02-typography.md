@@ -1,0 +1,30 @@
+> Part of [LEVEL Brew design system](../README.md). Edit this file, not the index; when you add, rename or remove a section, update the index too.
+
+### Typography
+
+**Two faces (0.8.0), both self-hosted, both OFL 1.1:**
+- **`--font-family-base` = Public Sans** (body, labels, buttons, badges, tags, captions, prices, times, countdowns, **the order number and the tablet clock**). It has tabular figures; `--font-numeric` (`tabular-nums`) turns them on, because its default digits are proportional.
+- **`--font-family-display` = Fraunces** (new role). **Heading and Title words only**, 20 px and up: page heading, card and dialog titles, empty-state titles. Never for buttons, prices, times, badges or any number that changes or lines up: **Fraunces has no tabular figures** (checked in the compiled font by Build; its digits are proportional and CSS cannot fix that). Set with `font-optical-sizing: auto` and `font-variation-settings: "SOFT" 100` (opsz auto, SOFT pinned, WONK not set). Tailwind utility: **`font-heading`** (not `font-display`, which is also a CSS property name).
+- **Display role = Public Sans bold with tabular figures (decision F1).** The order number and the tablet clock are the two places where digits change or line up, so they stay in Public Sans (`--font-family-base`, `--font-weight-bold` for the order number, `--font-weight-semibold` for the clock, `--font-numeric` on). A title that holds a changing count ("3 items") also stays in Public Sans or accepts the width shift.
+
+**Numerals rule (decided 2026-12-14): numerals are always set in the base family with tabular figures, including inside display-family headings.** A Heading or Title that holds a number ("Total $4.30", "Order 42, Sam") is Fraunces for its words, and the number is wrapped in its own element (for example `<span class="num">`) set in `--font-family-base` with `--font-numeric`. Fraunces digits are proportional and have no tabular figures. **Known gap for Build (small follow-up, not a blocker):** the tablet order-detail page `h1` "Order 42, Sam" (`PageLayout`) currently renders its digits in Fraunces; the order number needs a span in the base family. UI's frames already do this (digits in `preview.css` use the base family).
+
+Numbers that update or line up (times, prices, countdowns, order numbers, the tablet clock) use `--font-numeric`. Clock times are 12-hour, up to 8 characters ("12:45 PM"), and the time with its "AM"/"PM" is one unit that never breaks (components.md §8, "Times on one line"; 0.5.0).
+
+| Level | Token | Face | Phone | Tablet | Line height | Weight | Use for |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Display | `--type-display-size` | Public Sans (`--font-family-base`), tabular | 32 px | 40 px | `--line-height-tight` | `--font-weight-bold` | Order number ("Order 42") where it is the main identifier |
+| Heading | `--type-heading-size` | Fraunces (`--font-family-display`) | 24 px | 28 px | `--line-height-heading` | `--font-weight-bold` | Page heading (one per screen) |
+| Title | `--type-title-size` | Fraunces (`--font-family-display`), except the tablet clock and any changing number | 20 px | 24 px | `--line-height-heading` | `--font-weight-semibold` | Card and dialog titles, first name on tablet cards, empty-state titles. **The tablet clock** takes this size and weight but is set in Public Sans, tabular |
+| Body | `--type-body-size` | Public Sans | 16 px | 18 px | `--line-height-body` | `--font-weight-regular` | Body text, descriptions, notices, pickup and ready-by lines, blocked reasons, input text, item names |
+| Label | `--type-label-size` | Public Sans | 16 px | 18 px | `--line-height-body` | `--font-weight-semibold` (buttons, badges: `--font-weight-bold`) | Buttons, field labels, status badge, tags |
+| Caption | `--type-caption-size` | Public Sans | 14 px | 16 px | `--line-height-body` | `--font-weight-regular` | Timestamps, hints, "Swapped from {old item}", offline countdown note, meta |
+
+Rules: never smaller than caption (14 px phone, 16 px tablet). Sizes are in `rem` so they follow the person's text-size setting. No all-caps. Sentence case everywhere, matching the contract labels exactly. The display face is never used below 20 px.
+
+**Font delivery (0.8.0; the `@font-face` rules and the fallback faces live in the package's `fonts.css`, specified in patterns.md §21):**
+- **Self-hosted `woff2`, no third-party request at runtime** (no `fonts.googleapis.com`, no CDN, no `@import`). One variable file each: Public Sans latin, `wght` 400 to 700 (measured 22.8 KB); Fraunces latin, `wght` 600 to 700, `SOFT` 100 pinned, `opsz` kept, `WONK` left alone (measured 50.4 KB). About 73 KB together, under the 100 KB target. Both are SIL OFL 1.1 with no Reserved Font Name, so subsetting and instancing are allowed; ship each `OFL.txt` and copyright line with the files and in `NOTICE`.
+- **`font-display: swap`**, preload both files with `crossorigin`. **As built (2026-12-14):** the phone's `sw.js` had no cache at all, so Build added a **fonts-only cache** (`level-brew-fonts-v1`; bump the number when the files change; old `level-brew-fonts-*` caches are deleted on activate; every other request is left alone). The fonts are also covered by the HTTP cache and the preload. Decided to keep it (patterns.md §21.1).
+- **Open item for the owner:** the Fraunces copyright line says 2020 in `NOTICE` (from the font file) but the Google Fonts `OFL.txt` says 2018. **Confirm the copyright year line before publishing.** Not resolved by the design system.
+- **Fallback faces** (`Public Sans Fallback`, `Fraunces Fallback`, from `local()` Arial and Georgia with `size-adjust` and metric overrides) keep the swap from shifting the layout. **Their numbers are estimates from letter frequency, good to about 1 to 2 percent: confirm on a rendered page** (QA compares a throttled first load) and tune. Georgia and Arial are not on Android or most Linux, where the fallback faces do nothing and the next name in the stack applies.
+- Full spec, file names and the copy script: patterns.md §21 "Fonts".
