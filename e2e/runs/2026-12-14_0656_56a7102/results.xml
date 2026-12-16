@@ -1,0 +1,1089 @@
+<testsuites id="" name="" tests="19" failures="0" skipped="0" errors="17" time="23.827415">
+<testsuite name="cancel.spec.ts" timestamp="2026-12-14T11:56:50.809Z" hostname="" tests="2" failures="0" skipped="0" time="1.782" errors="2">
+<testcase name="cancel › C3: the customer cancels while Received; both apps say Canceled, with the right reason and refund" classname="cancel.spec.ts" time="1.008">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cancel-cancel-C3-the-custo-eb7a4-the-right-reason-and-refund/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/cancel-cancel-C3-the-custo-eb7a4-the-right-reason-and-refund/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/cancel-cancel-C3-the-custo-eb7a4-the-right-reason-and-refund/error-context.md]]
+
+[[ATTACHMENT|artifacts/cancel-cancel-C3-the-custo-eb7a4-the-right-reason-and-refund/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  cancel.spec.ts:7:3 › cancel › C3: the customer cancels while Received; both apps say Canceled, with the right reason and refund 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/cancel.spec.ts:12:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C3-the-custo-eb7a4-the-right-reason-and-refund/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C3-the-custo-eb7a4-the-right-reason-and-refund/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C3-the-custo-eb7a4-the-right-reason-and-refund/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C3-the-custo-eb7a4-the-right-reason-and-refund/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C3-the-custo-eb7a4-the-right-reason-and-refund/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="cancel › C4: a cancel that reaches the server after Start making is refused as too late, and both apps agree it is Being made" classname="cancel.spec.ts" time="0.774">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cancel-cancel-C4-a-cancel--b0175-apps-agree-it-is-Being-made/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/cancel-cancel-C4-a-cancel--b0175-apps-agree-it-is-Being-made/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/cancel-cancel-C4-a-cancel--b0175-apps-agree-it-is-Being-made/error-context.md]]
+
+[[ATTACHMENT|artifacts/cancel-cancel-C4-a-cancel--b0175-apps-agree-it-is-Being-made/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  cancel.spec.ts:43:3 › cancel › C4: a cancel that reaches the server after Start making is refused as too late, and both apps agree it is Being made 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/cancel.spec.ts:48:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C4-a-cancel--b0175-apps-agree-it-is-Being-made/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C4-a-cancel--b0175-apps-agree-it-is-Being-made/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C4-a-cancel--b0175-apps-agree-it-is-Being-made/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C4-a-cancel--b0175-apps-agree-it-is-Being-made/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/cancel-cancel-C4-a-cancel--b0175-apps-agree-it-is-Being-made/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="checkout.spec.ts" timestamp="2026-12-14T11:56:50.809Z" hostname="" tests="3" failures="0" skipped="0" time="5.159" errors="2">
+<testcase name="checkout › §5.7: a double tap on Pay places one order" classname="checkout.spec.ts" time="3.204">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/checkout-checkout-§5-7-a-double-tap-on-Pay-places-one-order/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/checkout-checkout-§5-7-a-double-tap-on-Pay-places-one-order/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/checkout-checkout-§5-7-a-double-tap-on-Pay-places-one-order/error-context.md]]
+
+[[ATTACHMENT|artifacts/checkout-checkout-§5-7-a-double-tap-on-Pay-places-one-order/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  checkout.spec.ts:8:3 › checkout › §5.7: a double tap on Pay places one order ─────────────────────
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/checkout.spec.ts:19:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-a-double-tap-on-Pay-places-one-order/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-a-double-tap-on-Pay-places-one-order/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-a-double-tap-on-Pay-places-one-order/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-a-double-tap-on-Pay-places-one-order/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-a-double-tap-on-Pay-places-one-order/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="checkout › §5.7: the same checkout sent twice on the wire (same request, same key) is one order" classname="checkout.spec.ts" time="0.808">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/checkout-checkout-§5-7-the-fab62-quest-same-key-is-one-order/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/checkout-checkout-§5-7-the-fab62-quest-same-key-is-one-order/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/checkout-checkout-§5-7-the-fab62-quest-same-key-is-one-order/error-context.md]]
+
+[[ATTACHMENT|artifacts/checkout-checkout-§5-7-the-fab62-quest-same-key-is-one-order/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  checkout.spec.ts:25:3 › checkout › §5.7: the same checkout sent twice on the wire (same request, same key) is one order 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/checkout.spec.ts:31:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-the-fab62-quest-same-key-is-one-order/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-the-fab62-quest-same-key-is-one-order/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-the-fab62-quest-same-key-is-one-order/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-the-fab62-quest-same-key-is-one-order/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/checkout-checkout-§5-7-the-fab62-quest-same-key-is-one-order/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="checkout › C2: a declined payment places no order and shows nothing on the tablet; Try again then succeeds" classname="checkout.spec.ts" time="1.147">
+</testcase>
+</testsuite>
+<testsuite name="connection.spec.ts" timestamp="2026-12-14T11:56:50.809Z" hostname="" tests="2" failures="0" skipped="0" time="1.397" errors="2">
+<testcase name="offline and reconnect › §5.5 phone offline: it says so, and on reconnect catches up with a full snapshot and matches the tablet" classname="connection.spec.ts" time="0.639">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/connection-offline-and-rec-0464a-shot-and-matches-the-tablet/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/connection-offline-and-rec-0464a-shot-and-matches-the-tablet/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/connection-offline-and-rec-0464a-shot-and-matches-the-tablet/error-context.md]]
+
+[[ATTACHMENT|artifacts/connection-offline-and-rec-0464a-shot-and-matches-the-tablet/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  connection.spec.ts:11:3 › offline and reconnect › §5.5 phone offline: it says so, and on reconnect catches up with a full snapshot and matches the tablet 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/connection.spec.ts:16:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-0464a-shot-and-matches-the-tablet/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-0464a-shot-and-matches-the-tablet/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-0464a-shot-and-matches-the-tablet/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-0464a-shot-and-matches-the-tablet/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-0464a-shot-and-matches-the-tablet/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="offline and reconnect › §5.5 tablet offline: it says so, and on reconnect shows the cancel and the new order the phone made meanwhile" classname="connection.spec.ts" time="0.758">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/connection-offline-and-rec-fc49b-er-the-phone-made-meanwhile/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/connection-offline-and-rec-fc49b-er-the-phone-made-meanwhile/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/connection-offline-and-rec-fc49b-er-the-phone-made-meanwhile/error-context.md]]
+
+[[ATTACHMENT|artifacts/connection-offline-and-rec-fc49b-er-the-phone-made-meanwhile/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  connection.spec.ts:46:3 › offline and reconnect › §5.5 tablet offline: it says so, and on reconnect shows the cancel and the new order the phone made meanwhile 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/connection.spec.ts:51:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-fc49b-er-the-phone-made-meanwhile/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-fc49b-er-the-phone-made-meanwhile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-fc49b-er-the-phone-made-meanwhile/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-fc49b-er-the-phone-made-meanwhile/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/connection-offline-and-rec-fc49b-er-the-phone-made-meanwhile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="copy.spec.ts" timestamp="2026-12-14T11:56:50.809Z" hostname="" tests="1" failures="0" skipped="0" time="0.76" errors="1">
+<testcase name="copy › US wording on every phone screen of an order, and &quot;Canceled&quot; on both apps" classname="copy.spec.ts" time="0.76">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/copy-copy-US-wording-on-ev-49e9e-r-and-Canceled-on-both-apps/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/copy-copy-US-wording-on-ev-49e9e-r-and-Canceled-on-both-apps/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/copy-copy-US-wording-on-ev-49e9e-r-and-Canceled-on-both-apps/error-context.md]]
+
+[[ATTACHMENT|artifacts/copy-copy-US-wording-on-ev-49e9e-r-and-Canceled-on-both-apps/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  copy.spec.ts:12:3 › copy › US wording on every phone screen of an order, and "Canceled" on both apps 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/copy.spec.ts:22:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/copy-copy-US-wording-on-ev-49e9e-r-and-Canceled-on-both-apps/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/copy-copy-US-wording-on-ev-49e9e-r-and-Canceled-on-both-apps/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/copy-copy-US-wording-on-ev-49e9e-r-and-Canceled-on-both-apps/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/copy-copy-US-wording-on-ev-49e9e-r-and-Canceled-on-both-apps/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/copy-copy-US-wording-on-ev-49e9e-r-and-Canceled-on-both-apps/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="lifecycle.spec.ts" timestamp="2026-12-14T11:56:50.809Z" hostname="" tests="3" failures="0" skipped="0" time="2.302" errors="3">
+<testcase name="lifecycle › C1 + B1 + B3 + S10 + B5: place, start, ready, ready confirmed, picked up; phone and tablet agree at every step" classname="lifecycle.spec.ts" time="0.772">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/lifecycle-lifecycle-C1-B1--4ae6f--tablet-agree-at-every-step/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/lifecycle-lifecycle-C1-B1--4ae6f--tablet-agree-at-every-step/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/lifecycle-lifecycle-C1-B1--4ae6f--tablet-agree-at-every-step/error-context.md]]
+
+[[ATTACHMENT|artifacts/lifecycle-lifecycle-C1-B1--4ae6f--tablet-agree-at-every-step/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  lifecycle.spec.ts:9:3 › lifecycle › C1 + B1 + B3 + S10 + B5: place, start, ready, ready confirmed, picked up; phone and tablet agree at every step 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/lifecycle.spec.ts:16:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-C1-B1--4ae6f--tablet-agree-at-every-step/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-C1-B1--4ae6f--tablet-agree-at-every-step/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-C1-B1--4ae6f--tablet-agree-at-every-step/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-C1-B1--4ae6f--tablet-agree-at-every-step/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-C1-B1--4ae6f--tablet-agree-at-every-step/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="lifecycle › B2: Undo Start making puts the order back to Received on both, and cancel is offered again" classname="lifecycle.spec.ts" time="0.76">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/lifecycle-lifecycle-B2-Und-ce434-and-cancel-is-offered-again/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/lifecycle-lifecycle-B2-Und-ce434-and-cancel-is-offered-again/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/lifecycle-lifecycle-B2-Und-ce434-and-cancel-is-offered-again/error-context.md]]
+
+[[ATTACHMENT|artifacts/lifecycle-lifecycle-B2-Und-ce434-and-cancel-is-offered-again/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  lifecycle.spec.ts:54:3 › lifecycle › B2: Undo Start making puts the order back to Received on both, and cancel is offered again 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/lifecycle.spec.ts:59:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-Und-ce434-and-cancel-is-offered-again/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-Und-ce434-and-cancel-is-offered-again/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-Und-ce434-and-cancel-is-offered-again/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-Und-ce434-and-cancel-is-offered-again/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-Und-ce434-and-cancel-is-offered-again/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="lifecycle › B2 + B3 + B4: the Undo window on Start making ends after 10 s; Undo Mark ready brings the ready-by line back" classname="lifecycle.spec.ts" time="0.77">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/lifecycle-lifecycle-B2-B3--7ec0e-ings-the-ready-by-line-back/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/lifecycle-lifecycle-B2-B3--7ec0e-ings-the-ready-by-line-back/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/lifecycle-lifecycle-B2-B3--7ec0e-ings-the-ready-by-line-back/error-context.md]]
+
+[[ATTACHMENT|artifacts/lifecycle-lifecycle-B2-B3--7ec0e-ings-the-ready-by-line-back/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  lifecycle.spec.ts:72:3 › lifecycle › B2 + B3 + B4: the Undo window on Start making ends after 10 s; Undo Mark ready brings the ready-by line back 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/lifecycle.spec.ts:77:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-B3--7ec0e-ings-the-ready-by-line-back/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-B3--7ec0e-ings-the-ready-by-line-back/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-B3--7ec0e-ings-the-ready-by-line-back/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-B3--7ec0e-ings-the-ready-by-line-back/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/lifecycle-lifecycle-B2-B3--7ec0e-ings-the-ready-by-line-back/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="time.spec.ts" timestamp="2026-12-14T11:56:50.809Z" hostname="" tests="4" failures="0" skipped="0" time="3.519" errors="3">
+<testcase name="time rules › S2 + B7: Running late on both apps; Add 5 min moves the ready-by time, and the flag goes when it is no longer late" classname="time.spec.ts" time="0.756">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/time-time-rules-S2-B7-Runn-4199c-s-when-it-is-no-longer-late/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/time-time-rules-S2-B7-Runn-4199c-s-when-it-is-no-longer-late/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/time-time-rules-S2-B7-Runn-4199c-s-when-it-is-no-longer-late/error-context.md]]
+
+[[ATTACHMENT|artifacts/time-time-rules-S2-B7-Runn-4199c-s-when-it-is-no-longer-late/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  time.spec.ts:8:3 › time rules › S2 + B7: Running late on both apps; Add 5 min moves the ready-by time, and the flag goes when it is no longer late 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/time.spec.ts:13:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S2-B7-Runn-4199c-s-when-it-is-no-longer-late/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S2-B7-Runn-4199c-s-when-it-is-no-longer-late/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S2-B7-Runn-4199c-s-when-it-is-no-longer-late/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S2-B7-Runn-4199c-s-when-it-is-no-longer-late/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S2-B7-Runn-4199c-s-when-it-is-no-longer-late/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="time rules › S3: Pickup overdue 15 minutes after Ready; the tablet flags it and the phone says the order is waiting" classname="time.spec.ts" time="0.767">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/time-time-rules-S3-Pickup--f3685-e-says-the-order-is-waiting/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/time-time-rules-S3-Pickup--f3685-e-says-the-order-is-waiting/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/time-time-rules-S3-Pickup--f3685-e-says-the-order-is-waiting/error-context.md]]
+
+[[ATTACHMENT|artifacts/time-time-rules-S3-Pickup--f3685-e-says-the-order-is-waiting/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  time.spec.ts:47:3 › time rules › S3: Pickup overdue 15 minutes after Ready; the tablet flags it and the phone says the order is waiting 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/time.spec.ts:52:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S3-Pickup--f3685-e-says-the-order-is-waiting/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S3-Pickup--f3685-e-says-the-order-is-waiting/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S3-Pickup--f3685-e-says-the-order-is-waiting/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S3-Pickup--f3685-e-says-the-order-is-waiting/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S3-Pickup--f3685-e-says-the-order-is-waiting/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="time rules › S4: the closing sweep cancels what was not made or not picked up, with the right reason on each app" classname="time.spec.ts" time="0.777">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/time-time-rules-S4-the-clo-4dca7-he-right-reason-on-each-app/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/time-time-rules-S4-the-clo-4dca7-he-right-reason-on-each-app/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/time-time-rules-S4-the-clo-4dca7-he-right-reason-on-each-app/error-context.md]]
+
+[[ATTACHMENT|artifacts/time-time-rules-S4-the-clo-4dca7-he-right-reason-on-each-app/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  time.spec.ts:73:3 › time rules › S4: the closing sweep cancels what was not made or not picked up, with the right reason on each app 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/time.spec.ts:79:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S4-the-clo-4dca7-he-right-reason-on-each-app/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S4-the-clo-4dca7-he-right-reason-on-each-app/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S4-the-clo-4dca7-he-right-reason-on-each-app/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S4-the-clo-4dca7-he-right-reason-on-each-app/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/time-time-rules-S4-the-clo-4dca7-he-right-reason-on-each-app/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="time rules › S5 + S6 + S9: ordering pauses after 2 minutes without a tablet and resumes when it is back; closing ends ordering" classname="time.spec.ts" time="1.219">
+</testcase>
+</testsuite>
+<testsuite name="unavailable.spec.ts" timestamp="2026-12-14T11:56:50.809Z" hostname="" tests="4" failures="0" skipped="0" time="2.921" errors="4">
+<testcase name="unavailable items › B6 + C5: the tablet marks the latte unavailable, the phone swaps it, the tablet reacts and Mark ready opens up" classname="unavailable.spec.ts" time="0.642">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-2256a-cts-and-Mark-ready-opens-up/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-2256a-cts-and-Mark-ready-opens-up/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-2256a-cts-and-Mark-ready-opens-up/error-context.md]]
+
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-2256a-cts-and-Mark-ready-opens-up/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  unavailable.spec.ts:10:3 › unavailable items › B6 + C5: the tablet marks the latte unavailable, the phone swaps it, the tablet reacts and Mark ready opens up 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/unavailable.spec.ts:15:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-2256a-cts-and-Mark-ready-opens-up/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-2256a-cts-and-Mark-ready-opens-up/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-2256a-cts-and-Mark-ready-opens-up/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-2256a-cts-and-Mark-ready-opens-up/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-2256a-cts-and-Mark-ready-opens-up/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="unavailable items › B6 + C6: the customer refunds the unavailable item; the tablet reacts and the rest of the order goes on" classname="unavailable.spec.ts" time="0.758">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-9b0ab-e-rest-of-the-order-goes-on/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-9b0ab-e-rest-of-the-order-goes-on/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-9b0ab-e-rest-of-the-order-goes-on/error-context.md]]
+
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-9b0ab-e-rest-of-the-order-goes-on/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  unavailable.spec.ts:68:3 › unavailable items › B6 + C6: the customer refunds the unavailable item; the tablet reacts and the rest of the order goes on 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/unavailable.spec.ts:73:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-9b0ab-e-rest-of-the-order-goes-on/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-9b0ab-e-rest-of-the-order-goes-on/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-9b0ab-e-rest-of-the-order-goes-on/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-9b0ab-e-rest-of-the-order-goes-on/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-9b0ab-e-rest-of-the-order-goes-on/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="unavailable items › B6 + C6: refunding the last item cancels the order as All items unavailable on both apps" classname="unavailable.spec.ts" time="0.758">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-c98e9-ms-unavailable-on-both-apps/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-c98e9-ms-unavailable-on-both-apps/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-c98e9-ms-unavailable-on-both-apps/error-context.md]]
+
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-c98e9-ms-unavailable-on-both-apps/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  unavailable.spec.ts:94:3 › unavailable items › B6 + C6: refunding the last item cancels the order as All items unavailable on both apps 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/unavailable.spec.ts:99:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-c98e9-ms-unavailable-on-both-apps/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-c98e9-ms-unavailable-on-both-apps/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-c98e9-ms-unavailable-on-both-apps/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-c98e9-ms-unavailable-on-both-apps/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-c98e9-ms-unavailable-on-both-apps/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="unavailable items › S1: when the 5-minute choice window ends the item is refunded by the system on both apps" classname="unavailable.spec.ts" time="0.763">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-e2494--by-the-system-on-both-apps/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-e2494--by-the-system-on-both-apps/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-e2494--by-the-system-on-both-apps/error-context.md]]
+
+[[ATTACHMENT|artifacts/unavailable-unavailable-it-e2494--by-the-system-on-both-apps/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Clicking the checkbox did not change its state" type="Error">
+<![CDATA[  unavailable.spec.ts:115:3 › unavailable items › S1: when the 5-minute choice window ends the item is refunded by the system on both apps 
+
+    Error: locator.check: Clicking the checkbox did not change its state
+    Call log:
+      - waiting for getByRole('main').getByLabel('Oat milk', { exact: true })
+        - locator resolved to <input value="oat" name="milk" type="radio" id="milk-_r_2_-oat" class="sr-only top-0 start-0" aria-labelledby="milk-_r_2_-oat-label" aria-describedby="milk-_r_2_-oat-secondary"/>
+      - attempting click action
+        - scrolling into view if needed
+        - done scrolling
+        - forcing action
+        - performing click action
+        - click action done
+        - waiting for scheduled navigations to finish
+        - navigations have finished
+
+
+       at ../support/apps.ts:57
+
+      55 |     for (const option of line.options ?? []) {
+      56 |       // The design system's radios and checkboxes are hidden inputs under a label.
+    > 57 |       await page.getByRole('main').getByLabel(option, { exact: true }).check({ force: true });
+         |                                                                        ^
+      58 |     }
+      59 |     for (let i = 1; i < (line.quantity ?? 1); i++) {
+      60 |       await page.getByRole('button', { name: 'Increase quantity' }).click();
+        at PhoneApp.addToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:57:72)
+        at PhoneApp.goToCart (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:74:31)
+        at PhoneApp.placeOrder (/Users/ranjit/dev/git/cafe-apps/e2e/support/apps.ts:68:5)
+        at /Users/ranjit/dev/git/cafe-apps/e2e/tests/unavailable.spec.ts:120:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-e2494--by-the-system-on-both-apps/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-e2494--by-the-system-on-both-apps/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-e2494--by-the-system-on-both-apps/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-e2494--by-the-system-on-both-apps/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-14_0656_56a7102/artifacts/unavailable-unavailable-it-e2494--by-the-system-on-both-apps/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>
