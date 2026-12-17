@@ -13,6 +13,8 @@
       (function () {
         var site = '__SITE_BASE__';
         var path = window.location.pathname;
+        // Already sent once and still not found (the app itself is missing): stop, never loop.
+        if (/[?&]__route=/.test(window.location.search)) return;
         var apps = ['phone', 'tablet'];
         for (var i = 0; i < apps.length; i++) {
           var folder = site + '/' + apps[i];

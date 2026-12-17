@@ -29,5 +29,7 @@ describe('restoreDeepLink', () => {
     expect(run('/cafe-apps/tablet/', '?dev')).not.toHaveBeenCalled();
     expect(run('/cafe-apps/tablet/', '?__route=https%3A%2F%2Fexample.com')).not.toHaveBeenCalled();
     expect(run('/cafe-apps/tablet/', '?__route=%2F%2Fexample.com')).not.toHaveBeenCalled();
+    expect(run('/', '?__route=%2F%5Cexample.com')).not.toHaveBeenCalled();
+    expect(run('/cafe-apps/tablet/', '?__route=%2F..%2F..%2Fother')).not.toHaveBeenCalled();
   });
 });
