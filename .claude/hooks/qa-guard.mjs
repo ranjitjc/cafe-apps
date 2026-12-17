@@ -4,7 +4,9 @@
 // QA may write its own Playwright checks and its results, and nothing else:
 //   - Write and Edit only inside tests/qa/ and docs/qa/, and not the fixed setup files
 //     in tests/qa/ (package.json, package-lock.json, run.mjs, playwright.config.ts, lib/).
-//   - Bash only for the commands that install and run those checks.
+//   - Bash only for the commands that install and run those checks, and the project's
+//     own checks (install, typecheck, lint, unit tests, tokens, build, end-to-end tests),
+//     so QA can rerun the suite itself instead of relying on the author's results.
 // Anything else is blocked (exit code 2), and the reason is shown to the agent.
 //
 // This is a guard against mistakes, not a security boundary: the checks are code, and
@@ -51,13 +53,23 @@ if (tool === 'Bash') {
     /^npm --prefix tests\/qa run setup$/,
     /^npm --prefix tests\/qa run list$/,
     /^(QA_BASE_URL=https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?\S* )?npm --prefix tests\/qa run qa -- [a-z0-9][a-z0-9-]*( [A-Za-z0-9_.\/=:@"' -]+)?$/,
+    // The project's checks (README.md, "Running the automated checks" and "Running the
+    // end-to-end tests"). They read the code and write only build output and e2e run records.
+    /^pnpm install --frozen-lockfile$/,
+    /^pnpm (test|typecheck|lint|build|tokens:check|fonts:check|test:scripts|test:e2e:install|test:e2e:latest|test:e2e:passcode)$/,
+    /^pnpm test:e2e( -g "[A-Za-z0-9 _.:()'-]+")?$/,
+    /^pnpm --filter @levelbrew\/(phone|tablet|server|orders|design-system) (test|typecheck|build)$/,
   ];
   const chained = /[;&|`<>]|\$\(|\n/.test(command);
   if (!chained && allowed.some((re) => re.test(command))) process.exit(0);
   block(
     'QA can only run its Playwright checks: "npm --prefix tests/qa ci", "npm --prefix tests/qa run setup", ' +
       '"npm --prefix tests/qa run list", or "npm --prefix tests/qa run qa -- <feature> [Playwright options]" ' +
-      '(optionally prefixed with QA_BASE_URL=http://localhost:<port>). Use Read, Glob and Grep to look at files.',
+      '(optionally prefixed with QA_BASE_URL=http://localhost:<port>), and the project\'s checks: ' +
+      '"pnpm install --frozen-lockfile", "pnpm typecheck", "pnpm lint", "pnpm test", "pnpm tokens:check", ' +
+      '"pnpm build", "pnpm test:e2e" (with an optional -g "<name>"), "pnpm test:e2e:install", ' +
+      '"pnpm test:e2e:passcode" and "pnpm --filter @levelbrew/<package> test|typecheck|build". ' +
+      'Use Read, Glob and Grep to look at files.',
   );
 }
 

@@ -14,6 +14,14 @@ All agent definitions live in [`.claude/agents/`](.claude/agents/).
 | Design Systems | [`design-systems.md`](.claude/agents/design-systems.md) | Design-system expert and owner of `docs/design-system/`: tokens, components, patterns and usage rules. Sets up the system when there isn't one, tells UI which existing components and tokens to use for each screen and state of a feature (and how), reviews HTML designs for correct use of the system, and accepts or rejects proposed additions. Always checks what already exists before proposing anything new, following a reuse ladder (existing part, then a variant, then a combination, and only then something new). Returns open questions instead of guessing. | Available |
 | Build | [`build.md`](.claude/agents/build.md) | Engineering implementation expert. Reads the design system and the UI designs and turns them into working, tested code: first the design system's tokens and components as a code library (tokens kept under the same role names as `tokens.css`), then the product screens built from that library, with every state from the UX state inventory and the copy deck word for word. It doesn't redesign anything: gaps go back through the Chief of Staff to Design Systems, UI or UX. It doesn't pick the tech stack on its own; if the brief and the repo don't fix one, it returns a question with a recommendation. Reports real build and test results. Returns open questions instead of guessing. | Available |
 | QA | [`qa.md`](.claude/agents/qa.md) | Reviewer. Checks the other agents' work, including Build's code, against the project brief, the "Done means" criteria, the UX docs, the design system, and accessibility (WCAG 2.2 AA checks on the HTML designs and the code). Writes and keeps Playwright checks for each feature in `tests/qa/<feature>/` (axe-core accessibility scan, target size, visible focus, reflow at 320 px, every state and the copy deck text), runs them against the designs or the running app, and saves every run and review in `docs/qa/<feature>/` so they can be rerun and looked up later. Gives one verdict (pass, pass with fixes, or fail) and, for each issue, says what's wrong, where it is (file and location), and which agent owns the fix, so the Chief of Staff can route it. A guard hook lets it write only in `tests/qa/` and `docs/qa/` and run only its checks, so it can't change the work it reviews. | Available |
+| Housekeeping | [`housekeeping.md`](.claude/agents/housekeeping.md) | Git and GitHub chores on Haiku: a branch, a commit, a push, or a pull request with the title and description its brief gives. It doesn't read specs, design, write code or review anything. | Available |
+| Requirements | [`requirements.md`](.claude/agents/requirements.md) | Define phase. Turns the brief into numbered functional requirements (`FR-…`), non-functional requirements (`NFR-…`, including speed, offline, security, privacy, accessibility and reliability) and user stories (`US-…`) with acceptance criteria, plus a traceability table, in `docs/requirements/<feature>/`. QA checks them before design starts. | Available |
+| Architect | [`architect.md`](.claude/agents/architect.md) | Design phase, technical side. Keeps `docs/architecture/overview.md` and writes one ADR per technical decision in `docs/adr/`, naming the requirements each one answers and its security and privacy effects. The Code Reviewer reviews each ADR before Build relies on it. | Available |
+| Code Reviewer | [`code-reviewer.md`](.claude/agents/code-reviewer.md) | Reviews Build's and Test Author's code before QA: correctness, fit with the ADRs, tests and security. Reruns every check itself and gives APPROVED or CHANGES NEEDED with an owner for each issue. Also reviews ADRs. A guard hook lets it write only in `docs/reviews/`. | Available |
+| Test Author | [`test-author.md`](.claude/agents/test-author.md) | Writes the end-to-end acceptance tests in `e2e/` from the requirements, user stories and the order contract, separately from Build, so the code isn't only checked by tests its author wrote. Never weakens a test to make it pass. | Available |
+| Release | [`release.md`](.claude/agents/release.md) | Prepares a release: the root `CHANGELOG.md`, release notes in `docs/releases/<version>.md`, version numbers, and a deploy and rollback checklist. It never commits, tags, pushes, merges or deploys; you do. | Available |
+| Release Reviewer | [`release-reviewer.md`](.claude/agents/release-reviewer.md) | Release gate: eight checks (changelog against the commits, reviews passed, checks rerun, versions, no secrets and no known advisories, migrations and backup, ship and rollback steps, true notes) and a GO or NO-GO. | Available |
+| Operations | [`operations.md`](.claude/agents/operations.md) | Operate phase. Runs the dependency and advisory scans, reads GitHub issues, keeps the runbook in `docs/operate/`, writes incident reports, and turns what it finds into ideas for the next round. It never changes GitHub. | Available |
 
 The Chief of Staff delegates by role, not by name. It picks whichever available agent's description best fits each task, and tells you when a role is missing instead of inventing one.
 
@@ -29,6 +37,13 @@ The Chief of Staff delegates by role, not by name. It picks whichever available 
 | `docs/build/<feature>.md` | Build | Implementation notes for a feature (an index; one file per section in `docs/build/<feature>/`): what was built and where, how to install, run, test and build it, how each screen and state maps to the code, the design-system version used, and open gaps and placeholders. |
 | `tests/qa/<feature>/` | QA | Playwright checks, one spec per screen, built from the UX state inventory, copy deck and design system. The shared checks and runner around them are in `tests/qa/` (see [`tests/qa/README.md`](tests/qa/README.md)). |
 | `docs/qa/<feature>/runs/` | QA (the runner) | One folder per run of the checks: `summary.md`, `results.json` and screenshots of failures, plus `index.md` listing every run. |
+| `docs/requirements/<feature>/` | Requirements | `functional.md`, `non-functional.md`, `user-stories.md` and `traceability.md` (requirement to design, code and test). |
+| `docs/architecture/overview.md`, `docs/adr/` | Architect | The system overview and one decision record per technical choice. ADRs 0001 to 0005 record the decisions already built. |
+| `e2e/` (not `e2e/runs/`) | Test Author | The end-to-end acceptance suite. `e2e/runs/` is written by the runner. |
+| `docs/reviews/<phase>/` | Reviewers and other agents | One report per agent run, `NN-<role>-<task>.md`. |
+| `CHANGELOG.md`, `docs/releases/` | Release | The changelog and one release-notes file per version. |
+| `docs/operate/` | Operations | `runbook.md`, scan reports in `reports/` and incident reports in `incidents/`. |
+| `.github/workflows/` | Build | CI on every pull request, and a weekly dependency scan. |
 | `docs/qa/<feature>/reviews/` | QA | Each review: verdict, the run it relied on, and the issues table with owners. QA replies to the Chief of Staff with a five-line summary and the report's path; the Chief of Staff routes each issue to the owning agent. |
 
 **Why the big docs are split:** each agent run starts fresh and reads what it needs, so one file per section lets a run read only the part it works on. The index at the old path lists every section file.
@@ -39,7 +54,21 @@ The Design Systems agent is the only one that writes to `docs/design-system/`, s
 
 The Build agent implements the system in code under the same token and component names, so `docs/design-system/` stays the source and the code follows it. Build never edits the system or the designs: when it finds a gap, it returns a question naming the owner, and the Chief of Staff routes it.
 
-For a new feature the work usually runs: UX (flows, states, copy), then Design Systems (component spec, and the starter system if none exists), then UI (HTML designs), then Design Systems (design-system review and decisions on proposed additions), then QA (verdict on the designs). When the work includes code, Build then implements the design system and the screens, and QA reviews the code. The tech stack is not fixed yet: the Chief of Staff asks for it up front when code is in scope, and Build asks if it still isn't settled. The Chief of Staff plans this from the agents' descriptions.
+### The life cycle
+
+The team covers seven phases. The author of a piece of work never approves it.
+
+| Phase | Agents | Checkpoint before moving on |
+| --- | --- | --- |
+| Prepare | Chief of Staff, using `CLAUDE.md` | You agree the plan |
+| Define | Requirements | QA passes the requirements |
+| Design | UX, Design Systems, UI; Architect for technical decisions | QA passes the designs; Code Reviewer approves the ADRs |
+| Develop | Build and Test Author, side by side | Code Reviewer approves |
+| Verify | QA (reruns the suite, accessibility, the sync check) | QA passes |
+| Release | Release | Release Reviewer says GO; you tag and merge |
+| Operate | Operations, on a schedule | Findings go back to the Chief of Staff as new work |
+
+For a new feature the design work usually runs: UX (flows, states, copy), then Design Systems (component spec), then UI (HTML designs), then Design Systems (review and decisions on proposed additions), then QA. The Chief of Staff plans the order from the agents' descriptions.
 
 ## How to use them
 
@@ -57,7 +86,7 @@ For a new feature the work usually runs: UX (flows, states, copy), then Design S
 
 **Running the QA checks yourself.** From the repo root, with Node.js 20 or later: `npm --prefix tests/qa ci` and `npm --prefix tests/qa run setup` once, then `npm --prefix tests/qa run qa -- <feature>`. Results land in `docs/qa/<feature>/runs/`. See [`tests/qa/README.md`](tests/qa/README.md).
 
-**Guard hooks need a trusted folder.** The QA agent's guard is a hook in its frontmatter, and Claude Code only runs a project agent's hooks after you accept the workspace trust dialog for this repo. Without that, QA still runs but nothing stops it writing outside `tests/qa/` and `docs/qa/`.
+**Guard hooks need a trusted folder.** The QA agent's guard is a hook in its frontmatter, and Claude Code only runs a project agent's hooks after you accept the workspace trust dialog for this repo. Without that, QA still runs but nothing stops it writing outside `tests/qa/` and `docs/qa/`. The Code Reviewer, Test Author, Release, Release Reviewer and Operations agents have the same kind of guard (`.claude/hooks/role-guard.mjs`); `pnpm test:scripts` tests both guards.
 
 You can still call a specialist on its own from a normal `claude` session in this repo, for example "use the ux agent to map the onboarding flow", then "use the design-systems agent to spec the onboarding components", then "use the ui agent to design the onboarding screens", then "use the build agent to implement the onboarding screens", then "use the qa agent to review the onboarding work".
 
@@ -152,6 +181,8 @@ From the repo root, after `nvm use` and `pnpm install`:
 | `pnpm tokens:check` | Fails if the generated tokens differ from `docs/design-system/tokens.css` (`pnpm tokens` regenerates them); also runs `fonts:check` and the phone's `icons:check` (below) |
 | `pnpm fonts:check` | Fails if a font copy in `apps/*/public/fonts/` differs from `packages/design-system/src/fonts/` (`pnpm fonts` copies them; `pnpm dev` and `pnpm build` do it first) |
 | `pnpm --filter @levelbrew/phone icons:check` | The icon drift check: fails if the icon SVG sources, manifest, `<meta name="theme-color">`, favicon files or exported PNG pixels no longer match the role colors in `docs/design-system/tokens.css` or the copy deck. `pnpm --filter @levelbrew/phone icons` re-exports them from `docs/brand/level-brew/icon/` (needs Chromium once: `pnpm test:e2e:install`) |
+
+**In CI.** `.github/workflows/ci.yml` runs install, typecheck, lint, test, tokens:check, build and both end-to-end suites on every pull request, and keeps each e2e run's records for 14 days. `.github/workflows/dependency-scan.yml` runs `pnpm audit` every Monday and fails on a high or critical advisory.
 
 To run one package, filter by name: `pnpm --filter @levelbrew/phone test` (also `typecheck` and `build`). The names are `@levelbrew/phone`, `@levelbrew/tablet`, `@levelbrew/server`, `@levelbrew/orders` and `@levelbrew/design-system`.
 
