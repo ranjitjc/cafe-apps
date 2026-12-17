@@ -32,6 +32,11 @@ export default tseslint.config(
     },
   },
   {
+    // The agent dashboard's page is plain JavaScript that runs as is in the browser.
+    files: ['scripts/agent-dashboard/public/**/*.js'],
+    languageOptions: { globals: { ...globals.browser } },
+  },
+  {
     files: [
       'packages/design-system/src/**/*.tsx',
       'apps/phone/src/**/*.tsx',
