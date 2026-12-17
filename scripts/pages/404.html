@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>LEVEL Brew</title>
+    <script>
+      // GitHub Pages has no single-page-app fallback: a reload or a link to an app page such as
+      // /cafe-apps/phone/order/abc lands here. Send it to that app's folder with the original path
+      // in ?__route=, which the app puts back before its router starts (ADR 0006).
+      // __SITE_BASE__ is replaced by the deploy workflow with the site's path, such as /cafe-apps.
+      (function () {
+        var site = '__SITE_BASE__';
+        var path = window.location.pathname;
+        var apps = ['phone', 'tablet'];
+        for (var i = 0; i < apps.length; i++) {
+          var folder = site + '/' + apps[i];
+          if (path === folder || path.indexOf(folder + '/') === 0) {
+            var route = '/' + path.slice(folder.length).replace(/^\/+/, '');
+            window.location.replace(
+              folder +
+                '/?__route=' +
+                encodeURIComponent(route + window.location.search + window.location.hash),
+            );
+            return;
+          }
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Page not found</h1>
+      <p><a href="__SITE_BASE__/">Go to LEVEL Brew</a></p>
+    </main>
+  </body>
+</html>

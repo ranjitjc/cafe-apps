@@ -181,7 +181,9 @@ describe('Home Screen files (patterns.md §19)', () => {
     expect(m.display).toBe('standalone');
     expect(
       (m.icons as { src: string; purpose: string }[]).map((i) => `${i.src} ${i.purpose}`),
-    ).toEqual(['/icon-192.png any', '/icon-512.png any', '/icon-maskable-512.png maskable']);
+    ).toEqual(['icon-192.png any', 'icon-512.png any', 'icon-maskable-512.png maskable']);
+    // Relative, so the app installs from a sub-folder too (GitHub Pages, ADR 0006).
+    expect([m.id, m.start_url, m.scope]).toEqual(['./', './', './']);
   });
 
   it('the page meta theme-color equals the manifest theme_color and --color-bg-page', () => {

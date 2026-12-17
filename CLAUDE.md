@@ -14,7 +14,7 @@ LEVEL Brew order-ahead: a customer phone app, a counter tablet app, a sync serve
 | `pnpm agents:dashboard` | Agent dashboard at http://localhost:4317: each agent's status, live log and a timeline (`docs/guides/agent-dashboard.md`) |
 | `pnpm test:e2e:install`, then `pnpm test:e2e` and `pnpm test:e2e:passcode` | End-to-end suite: a phone and a tablet against the real server |
 
-CI (`.github/workflows/ci.yml`) runs all of these on every pull request.
+CI (`.github/workflows/ci.yml`) runs all of these on every pull request. Each push to `main` publishes both apps to GitHub Pages (`.github/workflows/pages.yml`, ADR 0006, `docs/guides/github-pages.md`); the order server is not deployed there.
 
 ## Layout
 

@@ -4,6 +4,9 @@ import { defineConfig } from 'vitest/config';
 
 // `pnpm dev` serves on localhost; `pnpm dev:lan` (vite --host) serves on the local network.
 export default defineConfig({
+  // '/' locally. The GitHub Pages workflow sets APP_BASE to the app's folder, such as
+  // '/cafe-apps/phone/' (ADR 0006).
+  base: process.env.APP_BASE || '/',
   plugins: [react(), tailwindcss()],
   // One .env at the repo root for the server and both apps (see .env.example).
   envDir: '../..',

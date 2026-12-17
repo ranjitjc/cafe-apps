@@ -22,7 +22,7 @@ From the repo root, after `nvm use` and `pnpm install`:
 | `pnpm fonts:check` | Fails if a font copy in `apps/*/public/fonts/` differs from `packages/design-system/src/fonts/` (`pnpm fonts` copies them; `pnpm dev` and `pnpm build` do it first) |
 | `pnpm --filter @levelbrew/phone icons:check` | The icon drift check: fails if the icon SVG sources, manifest, `<meta name="theme-color">`, favicon files or exported PNG pixels no longer match the role colors in `docs/design-system/tokens.css` or the copy deck. `pnpm --filter @levelbrew/phone icons` re-exports them from `docs/brand/level-brew/icon/` (needs Chromium once: `pnpm test:e2e:install`) |
 
-**In CI.** `.github/workflows/ci.yml` runs install, typecheck, lint, test, tokens:check, build and both end-to-end suites on every pull request, and keeps each e2e run's records for 14 days. `.github/workflows/dependency-scan.yml` runs `pnpm audit` every Monday and fails on a high or critical advisory.
+**In CI.** `.github/workflows/ci.yml` runs install, typecheck, lint, test, tokens:check, build and both end-to-end suites on every pull request, and keeps each e2e run's records for 14 days. `.github/workflows/dependency-scan.yml` runs `pnpm audit` every Monday and fails on a high or critical advisory. `.github/workflows/pages.yml` publishes the apps to GitHub Pages after each merge to `main` and runs no checks of its own ([The apps on GitHub Pages](github-pages.md)).
 
 To run one package, filter by name: `pnpm --filter @levelbrew/phone test` (also `typecheck` and `build`). The names are `@levelbrew/phone`, `@levelbrew/tablet`, `@levelbrew/server`, `@levelbrew/orders` and `@levelbrew/design-system`.
 

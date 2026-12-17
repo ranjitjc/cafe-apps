@@ -15,14 +15,17 @@ import { isIosBrowserTab, pushSupport, urlBase64ToUint8Array } from './push.ts';
 
 type Handler = (event: Record<string, unknown>) => void;
 
-function loadWorker(windows: { url: string; focus: () => Promise<unknown> }[] = []) {
+function loadWorker(
+  windows: { url: string; focus: () => Promise<unknown> }[] = [],
+  workerPath?: string,
+) {
   const handlers: Record<string, Handler> = {};
   const self = {
     addEventListener: (type: string, h: Handler) => {
       handlers[type] = h;
     },
     skipWaiting: vi.fn(),
-    location: { origin: 'https://cafe.example' },
+    location: { origin: 'https://cafe.example', pathname: workerPath },
     registration: { showNotification: vi.fn(async () => undefined) },
     clients: {
       claim: vi.fn(async () => undefined),
@@ -72,6 +75,29 @@ const payload = {
 };
 
 describe('sw.js', () => {
+  it('served under a base path (GitHub Pages): icon, badge, order page and fonts all stay under it', async () => {
+    const w = loadWorker([], '/cafe-apps/phone/sw.js');
+    await w.fire('push', { data: { json: () => payload } });
+    expect(w.self.registration.showNotification).toHaveBeenCalledWith(
+      'Order 42',
+      expect.objectContaining({
+        icon: '/cafe-apps/phone/icon-192.png',
+        badge: '/cafe-apps/phone/badge-96.png',
+      }),
+    );
+    await w.fire('notificationclick', {
+      notification: { close: vi.fn(), data: { orderId: 'order-1' } },
+    });
+    expect(w.self.clients.openWindow).toHaveBeenCalledWith(
+      'https://cafe.example/cafe-apps/phone/order/order-1',
+    );
+    await w.fire('install', {});
+    expect([...(w.caches.stores.get('level-brew-fonts-v1')?.keys() ?? [])].sort()).toEqual([
+      'https://cafe.example/cafe-apps/phone/fonts/Fraunces-latin-600-700.woff2',
+      'https://cafe.example/cafe-apps/phone/fonts/PublicSans-latin-wght.woff2',
+    ]);
+  });
+
   it('PN-1 / PN-2: shows exactly the server title, body, tag (order-{orderId}: a newer push for the same order replaces the older one) and renotify (it alerts again), with the app icon and badge, and no vibrate', async () => {
     const w = loadWorker();
     await w.fire('push', { data: { json: () => payload } });
