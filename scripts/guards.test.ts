@@ -5,6 +5,8 @@ import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { describe, it } from 'node:test';
 
+import { check } from '../.claude/hooks/role-guard.mjs';
+
 const root = resolve(import.meta.dirname, '..');
 const qaGuard = resolve(root, '.claude/hooks/qa-guard.mjs');
 const roleGuard = resolve(root, '.claude/hooks/role-guard.mjs');
@@ -134,5 +136,74 @@ describe('role-guard', () => {
     assert.equal(as('operations', bash('gh issue close 12')), 2);
     assert.equal(as('operations', bash('gh issue comment 12 --body hi')), 2);
     assert.equal(as('operations', bash('gh api repos/x/y/issues')), 2);
+  });
+
+  it('keeps each Build agent in its own code', () => {
+    assert.equal(as('frontend-build', write('apps/phone/src/main.tsx')), 0);
+    assert.equal(as('frontend-build', write('packages/design-system/src/button.tsx')), 0);
+    assert.equal(as('frontend-build', write('docs/build/order-ahead/13-new.md')), 0);
+    assert.equal(as('frontend-build', write('apps/server/src/server.ts')), 2);
+    assert.equal(as('frontend-build', write('packages/orders/src/protocol.ts')), 2);
+    assert.equal(as('frontend-build', write('docs/design-system/tokens.css')), 2);
+    assert.equal(as('frontend-build', write('e2e/tests/x.spec.ts')), 2);
+    assert.equal(as('frontend-build', write('.github/workflows/ci.yml')), 2);
+    assert.equal(as('backend-build', write('apps/server/src/server.ts')), 0);
+    assert.equal(as('backend-build', write('packages/orders/src/protocol.ts')), 0);
+    assert.equal(as('backend-build', write('.github/workflows/ci.yml')), 0);
+    assert.equal(as('backend-build', write('package.json')), 0);
+    assert.equal(as('backend-build', write('.env.example')), 0);
+    assert.equal(as('backend-build', write('.env')), 2);
+    assert.equal(as('backend-build', write('apps/tablet/src/main.tsx')), 2);
+    assert.equal(as('backend-build', write('docs/adr/0006-x.md')), 2);
+    assert.equal(as('backend-build', write('.claude/hooks/role-guard.mjs')), 2);
+  });
+
+  it('gives the Build agents a working shell, without deletes, pushes or history rewrites', () => {
+    for (const command of [
+      'pnpm test',
+      'pnpm --filter @levelbrew/server add ws',
+      'pnpm tokens',
+      'git add apps/phone && git status',
+      'git switch -c claude/new-feature',
+      'pnpm build 2>&1 | tail -20',
+      'pnpm test > /dev/null',
+      'node scripts/lan.ts > /tmp/lan.log',
+    ]) {
+      assert.equal(as('frontend-build', bash(command)), 0, command);
+    }
+    for (const command of [
+      'rm -rf apps/phone/dist',
+      'git rm apps/phone/src/old.tsx',
+      'find apps -name "*.tmp" -delete',
+      'git push origin HEAD',
+      'git reset --hard HEAD~1',
+      'git commit --amend -m x',
+      'git checkout -- apps/phone',
+      'gh pr create --fill',
+      'pnpm publish',
+      'echo x > docs/design-system/tokens.css',
+      "sed -i 's/a/b/' docs/ux/order-ahead/flow.md",
+      'cp x.ts apps/server/src/x.ts',
+      'echo {} | tee e2e/data.json',
+    ]) {
+      assert.equal(as('frontend-build', bash(command)), 2, command);
+    }
+    assert.equal(as('backend-build', bash('cp x.ts apps/server/src/x.ts')), 0);
+    assert.equal(as('backend-build', bash('cp x.tsx apps/phone/src/x.tsx')), 2);
+  });
+
+  it('blocks a Build agent commit on main only', () => {
+    const commit = { tool_name: 'Bash', tool_input: { command: 'git commit -m "x"' } };
+    assert.equal(check('backend-build', commit, root, 'main') !== null, true);
+    assert.equal(check('backend-build', commit, root, 'claude/feature'), null);
+  });
+
+  it('keeps Requirements in docs/requirements/', () => {
+    assert.equal(as('requirements', write('docs/requirements/order-ahead/functional.md')), 0);
+    assert.equal(as('requirements', write('docs/reviews/define/01-requirements-x.md')), 0);
+    assert.equal(as('requirements', write('docs/ux/order-ahead/flow.md')), 2);
+    assert.equal(as('requirements', write('apps/phone/src/main.tsx')), 2);
+    assert.equal(as('requirements', bash('git log --oneline -5')), 0);
+    assert.equal(as('requirements', bash('pnpm test')), 2);
   });
 });
