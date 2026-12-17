@@ -18,6 +18,9 @@ playwright-report/
 blob-report/
 playwright/.cache/
 
+# Agent activity log for the agent dashboard (docs/guides/agent-dashboard.md): local only
+.claude/logs/
+
 # OS files
 .DS_Store
 

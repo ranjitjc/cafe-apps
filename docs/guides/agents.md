@@ -11,6 +11,8 @@
 
 For diagrams of how the agents work together, and who decides what, see [How the agents work together](how-the-agents-work.md).
 
+To watch the agents while they work (each one's status, its live log and a timeline of the run), see the [Agent dashboard](agent-dashboard.md).
+
 ## How to use them
 
 1. Install [Claude Code](https://code.claude.com/docs) and clone this repo.

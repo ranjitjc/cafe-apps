@@ -11,6 +11,7 @@ LEVEL Brew order-ahead: a customer phone app, a counter tablet app, a sync serve
 | `pnpm typecheck` / `pnpm lint` / `pnpm test` | TypeScript, ESLint and Prettier, unit and component tests |
 | `pnpm tokens:check` | Code tokens, fonts and icons still match `docs/design-system/` |
 | `pnpm build` | Build every package and app |
+| `pnpm agents:dashboard` | Agent dashboard at http://localhost:4317: each agent's status, live log and a timeline (`docs/guides/agent-dashboard.md`) |
 | `pnpm test:e2e:install`, then `pnpm test:e2e` and `pnpm test:e2e:passcode` | End-to-end suite: a phone and a tablet against the real server |
 
 CI (`.github/workflows/ci.yml`) runs all of these on every pull request.

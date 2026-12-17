@@ -13,6 +13,7 @@
     "test": "pnpm -r --workspace-concurrency=1 test && pnpm test:scripts",
     "test:scripts": "tsx --test scripts/*.test.ts",
     "dev:lan": "tsx scripts/dev-lan.ts",
+    "agents:dashboard": "tsx scripts/agent-dashboard/server.ts",
     "build": "pnpm -r build",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",

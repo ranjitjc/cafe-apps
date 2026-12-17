@@ -59,6 +59,7 @@ For a new feature the design work usually runs: UX (flows, states, copy), then D
 | --- | --- |
 | [The agent team](docs/guides/agents.md) | How to run the agents, each role in full, where each one's work goes, adding an agent |
 | [How the agents work together](docs/guides/how-the-agents-work.md) | Diagrams of one step, the whole life cycle and how decisions are made, and who decides what |
+| [Agent dashboard](docs/guides/agent-dashboard.md) | A local page with each agent's status, progress, live log and a timeline of the whole run (`pnpm agents:dashboard`) |
 | [Running the apps](docs/guides/running-the-apps.md) | Running on this computer and on your Wi-Fi, fixing a page that won't load, network security |
 | [Testing and QA](docs/guides/testing.md) | The automated checks, CI, the end-to-end suite, running QA, checks only a person can do |
 | [`CLAUDE.md`](CLAUDE.md) | The short rules every agent session reads first |
