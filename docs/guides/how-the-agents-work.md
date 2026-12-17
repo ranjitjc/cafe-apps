@@ -52,8 +52,8 @@ flowchart TD
         arch["Architect writes ADRs"] --> cr1{{"Code Reviewer checks the ADRs"}}
     end
     subgraph Develop
-        build["Build"]
-        ta["Test Author"]
+        be["Backend Build, first when the server or sync changes"] --> fe["Frontend Build"]
+        be --> ta["Test Author"]
     end
     subgraph Verify
         cr2{{"Code Reviewer"}} --> qa2{{"QA"}}
@@ -66,10 +66,9 @@ flowchart TD
     end
     qa1 --> ux
     qa1 --> arch
-    ui --> build
-    ui --> ta
-    cr1 --> build
-    build --> cr2
+    ui --> be
+    cr1 --> be
+    fe --> cr2
     ta --> cr2
     qa2 --> rel
     merge --> ops
@@ -78,11 +77,11 @@ flowchart TD
 
     classDef writer fill:#EEEDFE,stroke:#534AB7,color:#3C3489
     classDef you fill:#EFEFEF,stroke:#5E5E5E,color:#444444
-    class req,ux,ds,ui,arch,build,ta,rel,ops writer
+    class req,ux,ds,ui,arch,be,fe,ta,rel,ops writer
     class merge,cos you
 ```
 
-Build and Test Author run side by side and never write each other's files. Housekeeping (on Haiku) does the branch, commit, push and pull-request chores when the Chief of Staff asks.
+Backend Build settles the server and the sync protocol first, then Frontend Build and Test Author run side by side; a change on one side only skips the other, and none of them writes another's files. Housekeeping (on Haiku) does the branch, commit, push and pull-request chores when the Chief of Staff asks.
 
 ## How decisions are made
 
@@ -123,10 +122,11 @@ flowchart TD
 | Tokens, components and their rules | Design Systems | QA |
 | How each screen looks | UI | Design Systems, then QA |
 | A new library, data store, protocol or security approach | Architect, in an ADR | Code Reviewer |
-| How the code meets the design | Build | Code Reviewer, then QA |
+| The server, the sync protocol and the orders rules in code | Backend Build, following the ADRs and the order contract | Code Reviewer, then QA |
+| How the screens and components meet the design | Frontend Build | Code Reviewer, then QA |
 | What "it works" means in a test | Test Author, from the requirements | Code Reviewer, then QA |
 | Pass or changes | The reviewer for that phase | |
 | Ship or not | Release Reviewer, GO or NO-GO | You |
 | Merge, tag, deploy, delete anything | You | |
 
-A design gap goes back to its owner (UX, UI or Design Systems), never filled in by Build. A new technical choice goes to the Architect before anyone builds on it.
+A design gap goes back to its owner (UX, UI or Design Systems), never filled in by Frontend Build. A missing message, rule or endpoint goes to Backend Build, not into the client. A new technical choice goes to the Architect before anyone builds on it.

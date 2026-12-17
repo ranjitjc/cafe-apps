@@ -127,7 +127,7 @@ Back these up with your Playwright checks (see "Playwright checks"): the axe-cor
 
 Some checks can't be completed by you at all, such as real screen-reader output and zoom to 200% in a real browser. List them under "Not checked" with what a person should test.
 
-### 6. Code from the Build agent
+### 6. Code from the Build agents (Frontend Build and Backend Build)
 
 Check this when code is in scope, by reading the code, its tests, and the Build agent's notes and reported results, and by running your Playwright checks against the running app (`QA_BASE_URL`, see "Playwright checks"). You can't start the dev server yourself: your brief or the Build agent's notes must say it is running and at which address. If it isn't, check the designs only and list the running app under "Not checked". You can rerun the project's own checks yourself (`pnpm typecheck`, `lint`, `test`, `build`, `test:e2e`, `test:e2e:passcode`); run the end-to-end suite twice, and report any test that passes once and fails once as flaky. Read the Code Reviewer's report for the change first and don't repeat its findings.
 
@@ -177,15 +177,16 @@ Name one owner for each issue, using the agent roles below. Check the agents ava
 | A screen that uses the design system wrongly (one-off values, the wrong component or variant, a component built differently from `components.md`) | UI |
 | The design system itself: a token, component, pattern, usage rule or feature component spec in `docs/design-system/` (for example, a colour pair that fails contrast everywhere, a missing component state, or a duplicate component) | Design Systems |
 | A **Proposed addition** that is still waiting for a decision | Design Systems |
-| Code: a bug, a missing or failing test, a screen or state that differs from its design, raw values instead of tokens, a component built differently from `components.md`, an accessibility failure in the code, or a secret in the repo | Build |
-| A design-system component that can't be built as specified on the chosen stack | Design Systems (Build supplies the details) |
+| Code in the apps or the design-system package: a bug, a missing or failing test, a screen or state that differs from its design, raw values instead of tokens, a component built differently from `components.md`, an accessibility failure in the code | Frontend Build |
+| Code in the server or `packages/orders`: a bug, a missing or failing test, a sync or protocol problem, a status or wording that differs from the order contract, a security rule not kept, or a secret in the repo | Backend Build |
+| A design-system component that can't be built as specified on the chosen stack | Design Systems (Frontend Build supplies the details) |
 | A requirement, NFR or user story that is missing, unclear, untestable or not traced | Requirements |
 | A technical decision that is missing, wrong, or not written down as an ADR, or the architecture overview | Architect |
 | An end-to-end test in `e2e/` that is missing, wrong or flaky | Test Author |
 | A review that missed something it should have caught | Code Reviewer (or Release Reviewer for a release) |
 | The changelog, release notes, version numbers or the deploy and rollback checklist | Release |
 | The runbook, a scan report or an incident report in `docs/operate/` | Operations |
-| CI or the dependency scan in `.github/workflows/` | Build |
+| CI or the dependency scan in `.github/workflows/` | Backend Build |
 | The brief itself is unclear, contradictory, or missing something | Chief of Staff, to ask the user |
 | Work no current agent covers (for example hosting, until it is chosen) | Say "No owner: needs a <role> agent", so the Chief of Staff can tell the user the role is missing |
 

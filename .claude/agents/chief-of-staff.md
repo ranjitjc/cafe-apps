@@ -31,7 +31,7 @@ For a new feature or a change to an existing one, follow the life cycle and its 
 
 1. **Define:** Requirements writes the FRs, NFRs and user stories; QA checks them.
 2. **Design:** UX, Design Systems and UI as before; the Architect writes an ADR for each new technical decision, and the Code Reviewer reviews the ADRs.
-3. **Develop:** Build implements; Test Author writes the end-to-end acceptance tests from the requirements at the same time. Neither writes the other's files.
+3. **Develop:** Build is two agents. Backend Build goes first when the change touches the server, `packages/orders` or the sync protocol, so the contract is settled. Then Frontend Build builds the screens while Test Author writes the end-to-end acceptance tests from the requirements, side by side. A change on one side only skips the other. None of them writes another's files.
 4. **Review:** the Code Reviewer, then QA.
 5. **Release:** Release prepares the changelog, notes and versions; the Release Reviewer gives GO or NO-GO; the user tags and merges.
 6. **Operate:** Operations runs on a schedule or when the user asks, and its findings come back to you as new work.

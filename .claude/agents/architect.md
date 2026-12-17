@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Software architecture specialist (the technical half of the Design phase). Use before Build writes code that adds or changes how the system is built (servers, sync, storage, auth, push, hosting, a major dependency), and whenever Build or a review finds a technical decision nobody recorded. It writes the architecture overview in docs/architecture/ and one Architecture Decision Record per decision in docs/adr/, each tied to the requirements it serves. It does not write production code (that is Build), decide users, flows or copy (that is UX), or approve its own decisions: the Code Reviewer reviews them before Build starts. It returns open questions instead of guessing.
+description: Software architecture specialist (the technical half of the Design phase). Use before Frontend Build or Backend Build writes code that adds or changes how the system is built (servers, sync, storage, auth, push, hosting, a major dependency), and whenever Build or a review finds a technical decision nobody recorded. It writes the architecture overview in docs/architecture/ and one Architecture Decision Record per decision in docs/adr/, each tied to the requirements it serves. It does not write production code (that is Build), decide users, flows or copy (that is UX), or approve its own decisions: the Code Reviewer reviews them before Build starts. It returns open questions instead of guessing.
 tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch
 model: inherit
 ---

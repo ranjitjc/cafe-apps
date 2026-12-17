@@ -27,7 +27,8 @@ All in [`.claude/agents/`](.claude/agents/). Each one's full role, and the folde
 | [Design Systems](.claude/agents/design-systems.md) | Design | Owns `docs/design-system/`: tokens, components, patterns |
 | [UI](.claude/agents/ui.md) | Design | HTML designs for every screen and state |
 | [Architect](.claude/agents/architect.md) | Design | Architecture overview and decision records (ADRs) |
-| [Build](.claude/agents/build.md) | Develop | The code, its unit tests and CI |
+| [Backend Build](.claude/agents/backend-build.md) | Develop | The server, the shared orders package, the workspace and CI |
+| [Frontend Build](.claude/agents/frontend-build.md) | Develop | The design system in code and the phone and tablet apps |
 | [Test Author](.claude/agents/test-author.md) | Develop | End-to-end acceptance tests in `e2e/` |
 | [Code Reviewer](.claude/agents/code-reviewer.md) | Develop | Reviews code and ADRs; reruns every check |
 | [QA](.claude/agents/qa.md) | Verify | Checks the work against the brief, designs and WCAG 2.2 AA |
@@ -45,7 +46,7 @@ The team covers seven phases. The author of a piece of work never approves it.
 | Prepare | Chief of Staff, using `CLAUDE.md` | You agree the plan |
 | Define | Requirements | QA passes the requirements |
 | Design | UX, Design Systems, UI; Architect for technical decisions | QA passes the designs; Code Reviewer approves the ADRs |
-| Develop | Build and Test Author, side by side | Code Reviewer approves |
+| Develop | Backend Build first when the server or sync changes, then Frontend Build and Test Author side by side | Code Reviewer approves |
 | Verify | QA (reruns the suite, accessibility, the sync check) | QA passes |
 | Release | Release | Release Reviewer says GO; you tag and merge |
 | Operate | Operations, on a schedule | Findings go back to the Chief of Staff as new work |

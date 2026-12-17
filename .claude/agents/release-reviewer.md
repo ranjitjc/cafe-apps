@@ -35,7 +35,7 @@ Record each as pass or fail, with the evidence.
 ## Verdict
 
 - **GO:** all eight pass.
-- **NO-GO:** any fails. List each failure with its owner: **Release** for the changelog, versions, notes or checklist; **Build** for a failing check or code problem; **Code Reviewer** or **QA** for a missing review; **Architect** for a migration or rollback design problem; **the Chief of Staff** for anything that needs the user.
+- **NO-GO:** any fails. List each failure with its owner: **Release** for the changelog, versions, notes or checklist; **Frontend Build** or **Backend Build** for a failing check or code problem, whichever owns the file; **Code Reviewer** or **QA** for a missing review; **Architect** for a migration or rollback design problem; **the Chief of Staff** for anything that needs the user.
 
 ## Your report
 
