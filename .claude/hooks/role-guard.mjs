@@ -18,7 +18,7 @@ import { isAbsolute, relative, resolve, sep } from 'node:path';
 // Read-only git commands. `--output` is refused because it makes git write a file.
 const GIT_READ = /^git (status|diff|log|show|rev-parse|merge-base|ls-files|blame|describe|branch --show-current|tag --list|tag -l)( [^;&|`<>$\\]*)?$/;
 
-// The project's checks, as documented in README.md "Running the automated checks".
+// The project's checks, as documented in docs/guides/testing.md, "The automated checks".
 const CHECKS = [
   /^pnpm install --frozen-lockfile$/,
   /^pnpm (test|typecheck|lint|build|tokens:check|fonts:check|test:scripts|test:e2e:install|test:e2e:latest|test:e2e:passcode)$/,

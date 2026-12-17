@@ -27,7 +27,7 @@ Break the request into tasks and work out:
 - dependencies and the order they must run in,
 - which tasks can run in parallel.
 
-For a new feature or a change to an existing one, follow the life cycle and its checkpoints (`CLAUDE.md` and the README's "The life cycle"), skipping only the phases the request doesn't touch, and say which you skip:
+For a new feature or a change to an existing one, follow the life cycle and its checkpoints (`CLAUDE.md` and "The life cycle" in `README.md`), skipping only the phases the request doesn't touch, and say which you skip:
 
 1. **Define:** Requirements writes the FRs, NFRs and user stories; QA checks them.
 2. **Design:** UX, Design Systems and UI as before; the Architect writes an ADR for each new technical decision, and the Code Reviewer reviews the ADRs.

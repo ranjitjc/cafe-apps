@@ -53,7 +53,7 @@ if (tool === 'Bash') {
     /^npm --prefix tests\/qa run setup$/,
     /^npm --prefix tests\/qa run list$/,
     /^(QA_BASE_URL=https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?\S* )?npm --prefix tests\/qa run qa -- [a-z0-9][a-z0-9-]*( [A-Za-z0-9_.\/=:@"' -]+)?$/,
-    // The project's checks (README.md, "Running the automated checks" and "Running the
+    // The project's checks (docs/guides/testing.md, "The automated checks" and "The
     // end-to-end tests"). They read the code and write only build output and e2e run records.
     /^pnpm install --frozen-lockfile$/,
     /^pnpm (test|typecheck|lint|build|tokens:check|fonts:check|test:scripts|test:e2e:install|test:e2e:latest|test:e2e:passcode)$/,

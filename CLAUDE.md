@@ -25,7 +25,7 @@ CI (`.github/workflows/ci.yml`) runs all of these on every pull request.
 ## Rules
 
 - **Never commit or push to `main`.** Work on a branch; every change reaches `main` through a pull request that the user merges.
-- **One owner per folder.** Each agent writes only where its file says (README "The agents" and "Where the work goes"). Report a problem in someone else's work and name its owner; don't fix it yourself. `docs/design-system/` has one writer: the Design Systems agent.
+- **One owner per folder.** Each agent writes only where its file says (`docs/guides/agents.md`, "The agents" and "Where the work goes"). Report a problem in someone else's work and name its owner; don't fix it yourself. `docs/design-system/` has one writer: the Design Systems agent.
 - **The author never approves their own work.** Code is reviewed by the Code Reviewer, then QA; ADRs by the Code Reviewer; requirements by QA; releases by the Release Reviewer.
 - **The order contract is the source of truth** for statuses, transitions and wording (`docs/ux/order-ahead/order-contract.md`). Code uses `@levelbrew/orders`, never a local copy.
 - **Technical decisions get an ADR** in `docs/adr/` before code depends on them.
