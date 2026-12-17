@@ -15,6 +15,8 @@ claude --agent chief-of-staff   # run the agent team; describe what you want
 
 Use `localhost`, not `127.0.0.1`. For a phone or iPad on your Wi-Fi, see [Running the apps](docs/guides/running-the-apps.md).
 
+Every merge to `main` also publishes both apps to GitHub Pages at https://ranjitjc.github.io/cafe-apps/ (phone in `phone/`, tablet in `tablet/`). Pages serves files only, so the order server isn't there: the published apps show their screens and offline states, and can't take orders, payment or push unless they're pointed at a hosted server. See [The apps on GitHub Pages](docs/guides/github-pages.md), including the one-time setting that turns it on.
+
 ## The agents
 
 All in [`.claude/agents/`](.claude/agents/). Each one's full role, and the folder it writes to, is in [The agent team](docs/guides/agents.md).
@@ -61,6 +63,7 @@ For a new feature the design work usually runs: UX (flows, states, copy), then D
 | [How the agents work together](docs/guides/how-the-agents-work.md) | Diagrams of one step, the whole life cycle and how decisions are made, and who decides what |
 | [Agent dashboard](docs/guides/agent-dashboard.md) | A local page with each agent's status, progress, live log and a timeline of the whole run (`pnpm agents:dashboard`) |
 | [Running the apps](docs/guides/running-the-apps.md) | Running on this computer and on your Wi-Fi, fixing a page that won't load, network security |
+| [The apps on GitHub Pages](docs/guides/github-pages.md) | The deploy workflow, turning Pages on, what works without the server, pointing it at a hosted server |
 | [Testing and QA](docs/guides/testing.md) | The automated checks, CI, the end-to-end suite, running QA, checks only a person can do |
 | [`CLAUDE.md`](CLAUDE.md) | The short rules every agent session reads first |
 | [Decision records](docs/adr/README.md) | Why the stack, sync, storage, push and passcode work the way they do |

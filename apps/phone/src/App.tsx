@@ -29,6 +29,7 @@ import { OrderScreen } from './screens/OrderScreen.tsx';
 import { PayScreen } from './screens/PayScreen.tsx';
 import { PickupScreen } from './screens/PickupScreen.tsx';
 import { SwapPickerScreen } from './screens/SwapPickerScreen.tsx';
+import { routerBasename } from './app/basePath.ts';
 import { NavigationTracker } from './ui/screen.tsx';
 
 export function createClient(config: Pick<PhoneConfig, 'syncUrl' | 'timeZone'>): SyncClient {
@@ -97,7 +98,7 @@ export function App({ client: injected, config: injectedConfig, initialPath }: A
       {initialPath !== undefined ? (
         <MemoryRouter initialEntries={[initialPath]}>{app}</MemoryRouter>
       ) : (
-        <BrowserRouter>{app}</BrowserRouter>
+        <BrowserRouter basename={routerBasename(import.meta.env.BASE_URL)}>{app}</BrowserRouter>
       )}
     </DesignSystemProvider>
   );

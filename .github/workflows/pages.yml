@@ -1,0 +1,90 @@
+# Continuous delivery of the phone and tablet apps to GitHub Pages (ADR 0006), on every push to
+# main and on demand. Site: https://<owner>.github.io/<repo>/ with the phone app in phone/ and the
+# tablet app in tablet/. Pages serves static files only: the order server is not deployed, so the
+# apps reach a server only if the PAGES_SYNC_URL repository variable names one (wss://, with this
+# site's origin in that server's ALLOWED_ORIGINS). Checks run in ci.yml on every pull request.
+#
+# One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
+# Optional repository variables (Settings > Secrets and variables > Actions > Variables):
+#   PAGES_SYNC_URL  the order server's WebSocket, such as wss://orders.example.com/ws
+#   CAFE_TIME_ZONE  the phone's time zone until the server answers (default America/New_York)
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; a newer push waits rather than cancelling one that is publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      # Installs the pnpm version named in package.json "packageManager".
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # base_path is the site's path, such as /cafe-apps ('' on a custom domain).
+      - name: Read the Pages site address
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Build the phone app
+        run: pnpm --filter @levelbrew/phone build
+        env:
+          APP_BASE: ${{ steps.pages.outputs.base_path }}/phone/
+          VITE_SYNC_URL: ${{ vars.PAGES_SYNC_URL }}
+          CAFE_TIME_ZONE: ${{ vars.CAFE_TIME_ZONE || 'America/New_York' }}
+
+      - name: Build the tablet app
+        run: pnpm --filter @levelbrew/tablet build
+        env:
+          APP_BASE: ${{ steps.pages.outputs.base_path }}/tablet/
+          VITE_SYNC_URL: ${{ vars.PAGES_SYNC_URL }}
+
+      - name: Put the site together
+        env:
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}
+        run: |
+          rm -rf _site && mkdir _site
+          cp -R apps/phone/dist _site/phone
+          cp -R apps/tablet/dist _site/tablet
+          cp scripts/pages/index.html _site/index.html
+          sed "s#__SITE_BASE__#${SITE_BASE}#g" scripts/pages/404.html > _site/404.html
+          ls -R _site | head -50
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

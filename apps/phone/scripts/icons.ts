@@ -55,10 +55,12 @@ const roleColours = {
   bgPage: '--color-bg-page', // manifest theme_color and background_color, meta theme-color
 };
 
+// Relative to the manifest, so the app also works from a sub-folder such as GitHub Pages'
+// /cafe-apps/phone/ (ADR 0006). id, start_url and scope './' are the phone app's root.
 export const MANIFEST_ICONS = [
-  { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-  { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-  { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+  { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+  { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+  { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
 ];
 
 const HEAD_START =
@@ -146,11 +148,11 @@ export function svgColourProblems(read: (name: string) => string = readSource): 
 export async function generateTextFiles(): Promise<GeneratedFile[]> {
   const pageHex = hexOf(roleColours.bgPage);
   const manifest = {
-    id: '/',
+    id: './',
     name: phoneCopy['app.name'],
     short_name: phoneCopy['app.short_name'],
-    start_url: '/',
-    scope: '/',
+    start_url: './',
+    scope: './',
     display: 'standalone',
     theme_color: pageHex,
     background_color: pageHex,

@@ -11,6 +11,7 @@ import { DesignSystemProvider, StartScreen, useAnnounce, useToast } from '@level
 import { tabletCopy, type CueStorage } from '@levelbrew/orders';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router';
+import { routerBasename } from './app/basePath.ts';
 import { paths } from './app/navigation.ts';
 import {
   browserCueStorage,
@@ -75,7 +76,7 @@ export function App(props: AppProps) {
   );
   return (
     <DesignSystemProvider timeZone={timeZone} toastPlacement="end">
-      <BrowserRouter>
+      <BrowserRouter basename={routerBasename(import.meta.env.BASE_URL)}>
         <TabletRoot services={services} onServices={props.onServices} />
       </BrowserRouter>
     </DesignSystemProvider>

@@ -15,7 +15,8 @@ import { newId } from '../lib/storage.ts';
 import type { SavedOrder } from '../state/saved.ts';
 import type { SyncClient } from '../sync/SyncClient.ts';
 
-export const SW_URL = '/sw.js';
+// Under the app's base path: '/sw.js' locally, '/cafe-apps/phone/sw.js' on GitHub Pages.
+export const SW_URL = `${import.meta.env.BASE_URL}sw.js`;
 
 export type PushSupport = 'off' | 'supported' | 'unsupported' | 'denied';
 

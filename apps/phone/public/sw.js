@@ -15,14 +15,21 @@
  */
 /* global self, URL, caches, fetch */
 
-const ICON = '/icon-192.png';
-const BADGE = '/badge-96.png';
+// The folder the app is served from, taken from this file's own address, without its trailing
+// slash: '' locally, '/cafe-apps/phone' on GitHub Pages (ADR 0006). Every app path starts from it.
+const ROOT = String((self.location && self.location.pathname) || '/').replace(/\/[^/]*$/, '');
+
+const ICON = ROOT + '/icon-192.png';
+const BADGE = ROOT + '/badge-96.png';
 
 const FONT_CACHE = 'level-brew-fonts-v1';
-const FONT_FILES = ['/fonts/PublicSans-latin-wght.woff2', '/fonts/Fraunces-latin-600-700.woff2'];
+const FONT_FILES = [
+  ROOT + '/fonts/PublicSans-latin-wght.woff2',
+  ROOT + '/fonts/Fraunces-latin-600-700.woff2',
+];
 
 function orderPath(orderId) {
-  return '/order/' + encodeURIComponent(orderId);
+  return ROOT + '/order/' + encodeURIComponent(orderId);
 }
 
 function readPayload(data) {
