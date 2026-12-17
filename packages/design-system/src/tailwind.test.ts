@@ -69,13 +69,14 @@ describe('design-system version (0.8.0)', () => {
 
   it('the package version is a released design-system version, never ahead of the README', () => {
     const readme = readFileSync(resolve(repoRoot, 'docs/design-system/README.md'), 'utf8');
+    const changelog = readFileSync(resolve(repoRoot, 'docs/design-system/CHANGELOG.md'), 'utf8');
     const pkg = JSON.parse(readFileSync(resolve(packageRoot, 'package.json'), 'utf8')) as {
       version: string;
     };
     expect(pkg.version).toBe(DESIGN_SYSTEM_VERSION);
     expect(DESIGN_SYSTEM_VERSION).toBe('0.8.0');
-    // The changelog has a row for the version built from.
-    expect(readme).toContain(`| ${DESIGN_SYSTEM_VERSION} |`);
+    // The changelog (docs/design-system/CHANGELOG.md) has a row for the version built from.
+    expect(changelog).toContain(`| ${DESIGN_SYSTEM_VERSION} |`);
     // The docs may move ahead of the code (a later version not built yet), never the reverse.
     const docs = /^\*\*Version:\*\* (\d+\.\d+\.\d+) /m.exec(readme)?.[1];
     expect(docs).toBeDefined();

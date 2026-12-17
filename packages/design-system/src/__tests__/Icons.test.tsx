@@ -49,8 +49,9 @@ describe('Icons (README "Icons": Lucide, inline SVG)', () => {
   });
 
   it('every icon named in the README "Icons" table is in the map, under that exact name', () => {
+    // The README's foundations are one file each; "Icons" is foundations/09-icons.md.
     const readme = readFileSync(
-      resolve(import.meta.dirname, '../../../../docs/design-system/README.md'),
+      resolve(import.meta.dirname, '../../../../docs/design-system/foundations/09-icons.md'),
       'utf8',
     );
     const section = readme.split(/^### Icons$/m)[1]!.split(/^Build: /m)[0]!;

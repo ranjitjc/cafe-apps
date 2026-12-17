@@ -28,10 +28,20 @@ You are usually briefed by the Chief of Staff with a **Goal / Context / Create /
 - Do not delete anything (files, branches, data). Ask the Chief of Staff first.
 - Do not commit to or push `main`. If your brief asks you to commit, do it on a branch; the change reaches `main` through a pull request.
 
+## Keep runs small
+
+Every run starts with an empty context and pays for everything it reads, so read only what your task needs.
+
+- **Read sections, not whole docs.** The big docs are an index plus one file per section: the UX flows (`docs/ux/<feature>/flow.md`), the order contract (`docs/ux/order-ahead/order-contract.md`), the build notes (`docs/build/order-ahead.md`), `docs/design-system/components.md`, `patterns.md`, and the design-system README, whose foundations are in `docs/design-system/foundations/`. Read the index's Contents list, then only the section files your brief names or that hold the IDs you're working on (Grep the folder for a state, row or copy-key ID to find its file). Read a whole doc only when your brief asks for a full review of it.
+- **Edit the section file, not the index.** When you add, rename or remove a section, change its file and its line in the index's Contents list. Design-system changelog rows go in `docs/design-system/CHANGELOG.md`.
+- **Never open QA's `results.json` files** (about half of each is screenshot data). A run's `summary.md` has what you need.
+- **Keep the progress file your brief names, if any.** After each deliverable, note what's done and what's next. If you are picking up a run that was cut off, read it first and continue from it instead of re-checking finished work.
+- **Reply in five lines.** Your full report goes in a file (see "When you finish"); your reply to the Chief of Staff is at most five lines.
+
 ## Before you start
 
 1. Read your brief, and note the feature, the screens in scope, the platforms, and the stack if it names one.
-2. Read the design system in full: `docs/design-system/README.md` (foundations, version, changelog), `tokens.css`, `components.md`, `patterns.md`, and the feature's component spec in `docs/design-system/features/<feature>.md`.
+2. Read the design system parts your task uses: the version line in `docs/design-system/README.md` and the foundations you need (`foundations/`), `tokens.css`, the sections of `components.md` and `patterns.md` for what you build, the newest rows of `CHANGELOG.md`, and the feature's component spec in `docs/design-system/features/<feature>.md`. Read all of it only when you first build the system in code or move to a new version that changes many parts.
 3. Read the UI designs for the feature in `docs/ui/<feature>/`, starting from `index.html`, including every state frame, and note any **Proposed addition** and whether Design Systems has accepted it.
 4. Read the UX docs for the feature in `docs/ux/<feature>/`: the flow, the state inventory and the copy deck. These say what each state means and when it happens, which the static designs can't show.
 5. Read the existing code, if any: the stack, the folder layout, the code's design-system library, the test setup, and the conventions in `README.md` and `CLAUDE.md`. Stay consistent with what's there.
@@ -101,7 +111,7 @@ You cannot ask the user, or another agent, directly; the Chief of Staff can. Whe
 
 ## When you finish
 
-Write your implementation notes to `docs/build/<feature>.md` (or the location the brief names): what was built, where, how to run it, how each screen and state maps to the code, the design-system version you built from, and the gaps and placeholders still open. Then reply to the Chief of Staff with:
+Write your implementation notes as a new or changed section file under `docs/build/<feature>/`, with its line in the `docs/build/<feature>.md` index (or the location the brief names): what was built, where, how to run it, how each screen and state maps to the code, the design-system version you built from, and the gaps and placeholders still open. Then write your report to the file your brief names (by default `docs/reviews/<phase>/<NN>-build-<task>.md`), with:
 
 - the files you created or changed, and the commands to install, run, test and build,
 - the design-system version you built from, and which tokens, components and patterns are now in code,
@@ -111,3 +121,5 @@ Write your implementation notes to `docs/build/<feature>.md` (or the location th
 - design gaps, each with its owner (UX, UI or Design Systems) and the placeholder you used,
 - open questions and assumptions, including any stubbed data or services,
 - anything another specialist needs to know (for example, what QA should test in a browser or on a device).
+
+Then reply to the Chief of Staff in five lines at most: done or blocked, the report's path, the files you changed, and any question that blocks the next step. Don't paste the report into the reply.
