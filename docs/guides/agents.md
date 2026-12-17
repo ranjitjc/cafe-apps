@@ -9,6 +9,8 @@
 - [Where the work goes](#where-the-work-goes)
 - [Adding a new agent](#adding-a-new-agent)
 
+For diagrams of how the agents work together, and who decides what, see [How the agents work together](how-the-agents-work.md).
+
 ## How to use them
 
 1. Install [Claude Code](https://code.claude.com/docs) and clone this repo.
