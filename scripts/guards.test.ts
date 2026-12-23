@@ -2,7 +2,7 @@
 // with the tool call as JSON on stdin, and must exit 0 (allowed) or 2 (blocked).
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, it } from 'node:test';
@@ -289,6 +289,126 @@ describe('checks-before-done', () => {
       firstFailure(() => ({ status: 0, output: '' })),
       null,
     );
+  });
+});
+
+describe('checks-before-done: untracked files and the loop guard', () => {
+  it('counts an untracked path only when it is real code', () => {
+    assert.deepEqual(changedCode('?? tests/qa/docs/shots/phone-blocked-option.jpg\n'), []);
+    assert.deepEqual(
+      changedCode('?? tests/qa/notes.md\n?? scratch.txt\n?? apps/phone/logo.png\n'),
+      [],
+    );
+    assert.deepEqual(changedCode('?? apps/phone/src/new.tsx\n?? e2e/specs/a.spec.ts\n'), [
+      'apps/phone/src/new.tsx',
+      'e2e/specs/a.spec.ts',
+    ]);
+    assert.deepEqual(
+      changedCode('?? packages/orders/src/x.mjs\n?? scripts/y.ts\n?? tests/qa/z.js\n'),
+      ['packages/orders/src/x.mjs', 'scripts/y.ts', 'tests/qa/z.js'],
+    );
+  });
+  it('still counts every tracked change outside docs/', () => {
+    assert.deepEqual(changedCode(' M README.md\nA  package.json\n'), ['README.md', 'package.json']);
+  });
+
+  // A throwaway git repo with one untracked source file and no package.json, so `pnpm
+  // typecheck` fails: without the guard the hook blocks (2); with stop_hook_active it must not.
+  const stop = (input: object) => {
+    const dir = mkdtempSync(join(tmpdir(), 'stop-hook-'));
+    spawnSync('git', ['init', '-q'], { cwd: dir });
+    mkdirSync(join(dir, 'apps'), { recursive: true });
+    writeFileSync(join(dir, 'apps', 'x.ts'), 'export {};\n');
+    return spawnSync(process.execPath, [resolve(root, '.claude/hooks/checks-before-done.mjs')], {
+      input: JSON.stringify({ cwd: dir, ...input }),
+      encoding: 'utf8',
+    }).status;
+  };
+  it('blocks a failing run once, then lets the agent finish when stop_hook_active is true', () => {
+    assert.equal(stop({ stop_hook_active: false }), 2);
+    assert.equal(stop({ stop_hook_active: true }), 0);
+  });
+});
+
+describe('housekeeping guard: heredocs, merge and settings', () => {
+  const as = (command: string) => run(roleGuard, ['housekeeping'], bash(command));
+  const body =
+    'Finding: git restore and gh issue are blocked; a -> b; git push origin main is not allowed.';
+
+  it('ignores heredoc body text but still checks the redirect target', () => {
+    assert.equal(
+      as(`cat <<'EOF' > /tmp/body.md\n${body}\nEOF\ngh pr create --body-file /tmp/body.md`),
+      0,
+    );
+    assert.equal(
+      as(`cat <<EOF > /tmp/body.md && gh pr create --body-file /tmp/body.md\n${body}\nEOF`),
+      0,
+    );
+    assert.equal(
+      as(`cat <<-EOF > /tmp/body.md\n\t${body}\n\tEOF\ngh pr create --body-file /tmp/body.md`),
+      0,
+    );
+    assert.equal(as(`cat <<'EOF' > docs/x.md\n${body}\nEOF`), 2);
+    assert.equal(as(`cat <<'EOF'\nline with a -> b and > notes.md\nEOF`), 0);
+  });
+  it('cannot be used to smuggle a real command after the terminator', () => {
+    assert.equal(as(`cat <<EOF > /tmp/f\nbody\nEOF\ngit push origin main`), 2);
+    assert.equal(as(`cat <<'EOF' > /tmp/f\nbody\nEOF\ngit restore .`), 2);
+    assert.equal(as(`cat <<-EOF > /tmp/f\n\tbody\n\tEOF\ngh issue close 1`), 2);
+    assert.equal(as(`cat <<'EOF' > /tmp/f\nbody\nEOF\necho x > README.md`), 2);
+    // a terminator indented without <<- does not end the heredoc, but nothing runs after it
+    assert.equal(as(`cat <<EOF > /tmp/f\nbody\n  EOF\ngit push origin main`), 0);
+    // <<EOF inside quotes is not a heredoc, so the next line is a real command
+    assert.equal(as(`echo "<<EOF"\ngit push origin main\nEOF`), 2);
+    // an unquoted heredoc expands $( ) and backticks, so those lines stay checked
+    assert.equal(as(`cat <<EOF > /tmp/f\n$(git push origin main)\nEOF`), 2);
+    assert.equal(as(`cat <<'EOF' > /tmp/f\n$(git push origin main)\nEOF`), 0);
+  });
+  it('still blocks the real commands', () => {
+    assert.equal(as('git restore .'), 2);
+    assert.equal(as('git restore --staged x'), 2);
+    assert.equal(as('gh issue close 1'), 2);
+    assert.equal(as('cat <<EOF > docs/x.md'), 2);
+  });
+
+  it('limits git merge to --no-ff of the test-author worktree branch', () => {
+    for (const command of [
+      'git merge --no-ff worktree-agent-a1b2c3',
+      'git merge --no-ff --no-edit worktree-agent-a1b2c3',
+      'git merge --abort',
+    ]) {
+      assert.equal(as(command), 0, command);
+    }
+    for (const command of [
+      'git merge main',
+      'git merge origin/main',
+      'git merge --no-ff main',
+      'git merge --squash worktree-agent-a1b2c3',
+      'git merge worktree-agent-a1b2c3',
+      'git merge --ff-only worktree-agent-a1b2c3',
+      'git merge --no-ff claude/other-branch',
+      'git merge --no-ff worktree-agent-a1 main',
+      'git -C . merge main',
+      'git status && git merge main',
+      'echo $(git merge main)',
+    ]) {
+      assert.equal(as(command), 2, command);
+    }
+    assert.equal(as('git merge-base main HEAD'), 0);
+  });
+
+  it('settings.json denies every .env file except .env.example', () => {
+    const deny: string[] = JSON.parse(readFileSync(resolve(root, '.claude/settings.json'), 'utf8'))
+      .permissions.deny;
+    for (const tool of ['Read', 'Edit']) {
+      for (const rule of [`${tool}(**/.env)`, `${tool}(**/.env.*)`])
+        assert.ok(deny.includes(rule), rule);
+      const negation = deny.indexOf(`${tool}(!**/.env.example)`);
+      assert.ok(
+        negation > deny.indexOf(`${tool}(**/.env.*)`),
+        `${tool} negation comes after the deny`,
+      );
+    }
   });
 });
 

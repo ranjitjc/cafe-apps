@@ -65,7 +65,7 @@ export const HOUSEKEEPING_BLOCKED = [
   /(^|[\s;&|(])(rm|rmdir|unlink|shred)(\s|$)/,
   /\bfind\b[^;&|]*\s-delete\b/,
   /\bgit\s+push\b[^;&|]*(\s-f\b|--force|--mirror|--delete|\s-d\b|\s\+|\s:)/,
-  /\bgit\s+push\b[^;&|]*[\s:](main|master)(\s|$)/,
+  /\bgit\s+push\b[^;&|]*[\s:](main|master)(?![\w./-])/,
   /\bgit\s+(reset\s+--hard|clean|rebase|tag|cherry-pick|filter-branch|update-ref|restore|reflog\s+expire)\b/,
   /\bgit\s+branch\s+-[dDmM]\b/,
   /\bgit\s+checkout\s+(--\s|\.(\s|$))/,
@@ -171,6 +171,63 @@ export const ROLES = {
   },
 };
 
+// Housekeeping's merge rule: the only merge it may run is `git merge --no-ff` of the Test
+// Author's worktree branch (Claude Code names a worktree agent's branch worktree-agent-<id>;
+// the Chief of Staff's brief gives the exact name), or `git merge --abort` after a conflict.
+// Anything else (`git merge main`, --squash, --ff-only, another branch) is the user's.
+const MERGE_ALLOWED = [
+  /^git merge --no-ff( --no-edit)? worktree-agent-[A-Za-z0-9._-]+$/,
+  /^git merge --abort$/,
+];
+const MERGE_WORD = /\bgit\s+(?:-[A-Za-z]\s+\S+\s+)*merge(?![\w-])/;
+
+export function mergeAllowed(command) {
+  for (const segment of command.split(/&&|\|\||[;|\n]/)) {
+    if (!MERGE_WORD.test(segment)) continue;
+    if (!MERGE_ALLOWED.some((re) => re.test(segment.trim()))) return false;
+  }
+  return true;
+}
+
+// Removes heredoc bodies so the blocked-command and write-target checks read only what the
+// shell runs, not the text of a pull-request body. Only the lines between the `<<WORD` line
+// and the line that is exactly WORD (with `<<-`, after leading tabs) are dropped; the
+// `cat <<EOF > path` line itself stays, so its redirect is still checked, and every line
+// after the terminator stays, so nothing can hide behind a body. A `<<` inside quotes is
+// not a heredoc. An unquoted delimiter (<<EOF) lets the shell expand $( ) and backticks in
+// the body, so those lines are kept and checked. A heredoc with no terminator runs to the
+// end of the command, as in the shell.
+export function stripHeredocs(command) {
+  const out = [];
+  let pending = [];
+  let quote = null;
+  for (const line of command.split('\n')) {
+    if (pending.length) {
+      const { word, dash, expands } = pending[0];
+      if ((dash ? line.replace(/^\t+/, '') : line) === word) pending.shift();
+      else if (expands && /\$\(|`/.test(line)) out.push(line);
+      continue;
+    }
+    out.push(line);
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (quote) {
+        if (c === '\\' && quote === '"') i++;
+        else if (c === quote) quote = null;
+      } else if (c === '\\') i++;
+      else if (c === '"' || c === "'") quote = c;
+      else if (c === '<' && line[i + 1] === '<' && line[i + 2] !== '<' && line[i - 1] !== '<') {
+        const m = /^<<(-?)\s*(?:'([^'\n]+)'|"([^"\n]+)"|([A-Za-z_][A-Za-z0-9_]*))/.exec(line.slice(i));
+        if (m) {
+          pending.push({ word: m[2] ?? m[3] ?? m[4], dash: m[1] === '-', expands: m[4] !== undefined });
+          i += m[0].length - 1;
+        }
+      }
+    }
+  }
+  return out.join('\n');
+}
+
 // The paths a shell command writes to: redirect targets, tee's files, sed or perl -i's
 // files, cp's and ln's destination, everything mv, touch and truncate name. A guard
 // against mistakes: it reads the words, it can't see every write (a script can still
@@ -268,11 +325,11 @@ export function check(role, input, rootDir, branch) {
   }
 
   if (tool === 'Bash' && rules.shell === 'housekeeping') {
-    const command = String(args.command ?? '').trim();
-    if (HOUSEKEEPING_BLOCKED.some((re) => re.test(command))) {
+    const command = stripHeredocs(String(args.command ?? '').trim());
+    if (HOUSEKEEPING_BLOCKED.some((re) => re.test(command)) || !mergeAllowed(command)) {
       return (
         "Housekeeping doesn't delete, force-push, push to main, rewrite history, tag, merge pull requests " +
-        "or change GitHub settings. Stop and report the chore to the Chief of Staff: those steps are the user's."
+        'or change GitHub settings, and the only merge it runs is `git merge --no-ff worktree-agent-<id>` (or --abort). Stop and report the chore to the Chief of Staff: those steps are the user\'s.'
       );
     }
     if (/\bgit\s+commit\b/.test(command) && (branch ?? currentBranch(root)) === 'main') {
