@@ -13,7 +13,7 @@ ADRs 0001 to 0005 were recorded on 2026-12-17, after the work, from the build no
 | [0003](0003-sqlite-via-node-sqlite.md) | Store orders in SQLite through `node:sqlite` | Accepted |
 | [0004](0004-web-push-with-endpoint-allow-list.md) | Web push with VAPID keys and an allow-list of push hosts | Accepted |
 | [0005](0005-barista-passcode-and-device-tokens.md) | Barista passcode, signed device tokens and an origin check | Accepted |
-| [0006](0006-static-apps-on-github-pages.md) | Publish the phone and tablet apps to GitHub Pages | Proposed |
+| [0006](0006-static-apps-on-github-pages.md) | Publish the phone and tablet apps to GitHub Pages | Accepted |
 
 ## Template
 

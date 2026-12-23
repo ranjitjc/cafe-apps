@@ -1,6 +1,6 @@
 {
   "name": "@levelbrew/server",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Local order server: WebSocket sync, SQLite storage, stubbed payment, scheduler and web push.",
   "license": "Apache-2.0",
