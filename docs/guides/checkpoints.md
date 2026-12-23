@@ -72,9 +72,9 @@ Within a milestone, the Build agents work test first: a failing unit test for ea
 | --- | --- |
 | Each agent writes only in its own folders | `.claude/hooks/role-guard.mjs` (every agent but the Chief of Staff, which has no write tools, and QA, which has `qa-guard.mjs`) |
 | The Build agents don't delete, push, rewrite history or use GitHub | `role-guard.mjs` |
-| Housekeeping doesn't delete, force-push, push to `main`, rewrite history, tag, merge a pull request or write files | `role-guard.mjs` |
-| The Build agents can't finish while typecheck, lint or tests fail | `.claude/hooks/checks-before-done.mjs`, a Stop hook in both Build agents |
-| No agent reads or edits `.env` files | Deny rules in `.claude/settings.json` |
+| Housekeeping doesn't delete, force-push, push to `main`, rewrite history, tag, merge a pull request or write files, and its only `git merge` is `--no-ff` of the Test Author's `worktree-agent-<id>` branch (or `--abort`); heredoc text such as a pull-request body is not read as commands | `role-guard.mjs` |
+| The Build agents can't finish while typecheck, lint or tests fail (blocked once per turn: when Claude Code is already continuing after a block, the hook lets the agent report; an untracked file counts as code only if it is source under `apps/`, `packages/`, `scripts/`, `e2e/` or `tests/`) | `.claude/hooks/checks-before-done.mjs`, a Stop hook in both Build agents |
+| No agent reads or edits `.env` or any `.env.*` file (`.env.example` stays readable) | Deny rules in `.claude/settings.json` |
 | Only you start a release | `.claude/hooks/release-gate.mjs` |
 | No agent opens QA's or e2e's `results.json` | Deny rule in `.claude/settings.json` |
 
