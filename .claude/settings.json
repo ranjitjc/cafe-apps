@@ -3,15 +3,11 @@
     "deny": [
       "Read(/docs/qa/**/results.json)",
       "Read(**/.env)",
-      "Read(**/.env.local)",
-      "Read(**/.env.*.local)",
-      "Read(**/.env.development)",
-      "Read(**/.env.production)",
+      "Read(**/.env.*)",
+      "Read(!**/.env.example)",
       "Edit(**/.env)",
-      "Edit(**/.env.local)",
-      "Edit(**/.env.*.local)",
-      "Edit(**/.env.development)",
-      "Edit(**/.env.production)",
+      "Edit(**/.env.*)",
+      "Edit(!**/.env.example)",
       "Edit(/.claude/state/**)"
     ]
   },
