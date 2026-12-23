@@ -45,12 +45,12 @@ The team covers seven phases. The author of a piece of work never approves it.
 
 | Phase | Agents | Checkpoint before moving on |
 | --- | --- | --- |
-| Prepare | Chief of Staff, using `CLAUDE.md` | You agree the plan |
-| Define | Requirements | QA passes the requirements |
-| Design | UX, Design Systems, UI; Architect for technical decisions | QA passes the designs; Code Reviewer approves the ADRs |
-| Develop | Backend Build first when the server or sync changes, then Frontend Build and Test Author side by side | Code Reviewer approves |
+| Prepare | Chief of Staff, using `CLAUDE.md` | You approve the plan and its tier (Small, Standard or Risky) |
+| Define | Requirements | QA passes the requirements; you approve the acceptance criteria |
+| Design | UX, Design Systems, UI; Architect for technical decisions and the milestones | QA passes the designs; Code Reviewer approves the ADRs; you approve the ADRs and milestones before code |
+| Develop | One milestone at a time, tests first: Backend Build first when the server or sync changes, then Frontend Build and Test Author side by side | The checks pass; you look at each milestone; Code Reviewer approves |
 | Verify | QA (reruns the suite, accessibility, the sync check) | QA passes |
-| Release | Release | Release Reviewer says GO; you tag and merge |
+| Release | Release, only when you type `/release` | Release Reviewer says GO; you tag and merge |
 | Operate | Operations, on a schedule | Findings go back to the Chief of Staff as new work |
 
 For a new feature the design work usually runs: UX (flows, states, copy), then Design Systems (component spec), then UI (HTML designs), then Design Systems (review and decisions on proposed additions), then QA. The Chief of Staff plans the order from the agents' descriptions.
@@ -61,6 +61,7 @@ For a new feature the design work usually runs: UX (flows, states, copy), then D
 | --- | --- |
 | [The agent team](docs/guides/agents.md) | How to run the agents, each role in full, where each one's work goes, adding an agent |
 | [How the agents work together](docs/guides/how-the-agents-work.md) | Diagrams of one step, the whole life cycle and how decisions are made, and who decides what |
+| [Checkpoints, milestones and guards](docs/guides/checkpoints.md) | The three tiers, where you sign off, milestones, what the hooks enforce and what happens when one blocks |
 | [Agent dashboard](docs/guides/agent-dashboard.md) | A local page with each agent's status, progress, live log and a timeline of the whole run (`pnpm agents:dashboard`) |
 | [Running the apps](docs/guides/running-the-apps.md) | Running on this computer and on your Wi-Fi, fixing a page that won't load, network security |
 | [The apps on GitHub Pages](docs/guides/github-pages.md) | The deploy workflow, turning Pages on, what works without the server, pointing it at a hosted server |

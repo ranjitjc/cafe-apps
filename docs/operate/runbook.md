@@ -56,6 +56,10 @@ Back up before any release that adds a migration (the Release agent lists them).
 2. The Operations agent writes a report in `docs/operate/reports/` with the package, how serious it is and whether the apps use the affected part.
 3. Build updates the package on a branch; the Code Reviewer and QA check it before you merge.
 
+## An agent's guard hook blocks a step, or a review fails twice
+
+This is about the agent team, not the apps. Who is told, how the agent is paused and how the rule is tightened before work resumes are in [When a guard or a review fails](../guides/checkpoints.md#when-a-guard-or-a-review-fails).
+
 ## Write down what happened
 
 For anything that stopped customers ordering, the Operations agent writes `docs/operate/incidents/YYYY-MM-DD-<short-title>.md`: what happened, when, how long, the cause, the fix, and what would stop it happening again. New work that comes out of it goes to the Chief of Staff.
