@@ -613,3 +613,164 @@ describe('release-gate', () => {
     assert.equal(start('check', call), 2);
   });
 });
+
+describe('housekeeping guard: final review round', () => {
+  const as = (command: string) => run(roleGuard, ['housekeeping'], bash(command));
+  const onBranch = (command: string, branch: string) =>
+    check('housekeeping', bash(command), root, branch);
+
+  it('blocks a merge and a bare or HEAD push while on main', () => {
+    for (const command of [
+      'git merge --no-ff worktree-x',
+      'git merge --no-ff --no-edit worktree-agent-1',
+      'git -C . merge --no-ff worktree-x',
+      'git push',
+      'git push origin',
+      'git push origin HEAD',
+      'git push -u origin HEAD',
+      'git push origin @',
+      'git status && git push',
+    ]) {
+      assert.notEqual(onBranch(command, 'main'), null, command);
+    }
+    // the same commands are fine on a feature branch
+    for (const command of [
+      'git merge --no-ff worktree-x',
+      'git push',
+      'git push origin',
+      'git push origin HEAD',
+      'git push -u origin HEAD',
+    ]) {
+      assert.equal(onBranch(command, 'claude/feature'), null, command);
+    }
+    // on main, housekeeping can still look, abort, fast-forward and push a named branch
+    for (const command of [
+      'git merge --abort',
+      'git pull --ff-only origin main',
+      'git push origin claude/feature',
+      'git status',
+    ]) {
+      assert.equal(onBranch(command, 'main'), null, command);
+    }
+  });
+  it('blocks switching to main in the same command as a merge or a push', () => {
+    for (const command of [
+      'git switch main && git merge --no-ff worktree-x',
+      'git checkout main; git merge --no-ff worktree-x',
+      'git checkout -f main && git push',
+      'git switch main\ngit push',
+      'git -C . switch main && git push origin HEAD',
+      'git switch master && git merge --no-ff worktree-x',
+    ]) {
+      assert.equal(as(command), 2, command);
+    }
+    assert.equal(as('git switch main'), 0);
+    assert.equal(as('git switch -c claude/x && git push -u origin claude/x'), 0);
+  });
+  it('treats combined short flags as force or delete', () => {
+    for (const command of [
+      'git push -fu origin claude/feature',
+      'git push -uf origin claude/feature',
+      'git push -ud origin claude/feature',
+      'git push --force-with-lease origin claude/feature',
+      'git push --mirror',
+      'git push origin --delete claude/feature',
+      'git push origin :claude/feature',
+      'git push origin +claude/feature',
+    ]) {
+      assert.equal(as(command), 2, command);
+    }
+    assert.equal(as('git push -u origin claude/feature'), 0);
+    assert.equal(as('git push origin domain/maintain'), 0);
+    assert.equal(as('git push origin claude/fix-d'), 0);
+  });
+  it('resolves every refspec whose destination is main', () => {
+    for (const command of [
+      'git push origin HEAD:heads/main',
+      'git push origin HEAD:refs/heads/main',
+      'git push origin heads/main',
+      'git push origin +x:main',
+      'git push origin x:main',
+      'git push origin :main',
+      'git push origin --delete main',
+      'git push origin HEAD:master',
+    ]) {
+      assert.equal(as(command), 2, command);
+    }
+    assert.equal(as('git push origin HEAD:claude/feature'), 0);
+  });
+  it('blocks the long forms of branch delete, move and force', () => {
+    for (const command of [
+      'git branch --delete claude/feature',
+      'git branch --delete --force claude/feature',
+      'git branch --move a b',
+      'git branch -f main HEAD~5',
+      'git branch --force main HEAD~5',
+      'git branch -rd origin/x',
+    ]) {
+      assert.equal(as(command), 2, command);
+    }
+    assert.equal(as('git branch --show-current'), 0);
+    assert.equal(as('git branch -a'), 0);
+    assert.equal(as('git branch worktree-m main'), 0);
+  });
+  it('normalises a quoted command word, command, env and a backslash', () => {
+    for (const command of [
+      '"git" push origin main',
+      "'git' push origin main",
+      '\\git push origin main',
+      'command git push origin main',
+      'env git push origin main',
+      'git status && "git" push origin main',
+      '"git" merge main',
+      'command git branch -D x',
+    ]) {
+      assert.equal(as(command), 2, command);
+    }
+    assert.equal(as('"git" status'), 0);
+  });
+  it('blocks interpreters and indirection, not their names in text', () => {
+    for (const command of [
+      'sh /tmp/x',
+      'bash /tmp/x',
+      'zsh -c "git push origin main"',
+      'eval "git push origin main"',
+      'source /tmp/x',
+      '. /tmp/x',
+      'xargs git push',
+      'exec git push',
+      'python3 /tmp/x.py',
+      'node /tmp/x.js',
+      'perl /tmp/x.pl',
+      'ruby /tmp/x.rb',
+      'env sh /tmp/x',
+      'echo hi; sh /tmp/x',
+      'git status && bash /tmp/x',
+      'FOO=1 bash /tmp/x',
+      '"sh" /tmp/x',
+      'command bash /tmp/x',
+      'echo a | sh',
+      'echo $(sh /tmp/x)',
+      'echo ${x:-a;cat <<E}\ngit push origin main\nE}',
+      'bash -s \\\ncat <<E\ngit push origin main\nE',
+      'cat() { sh; }; cat <<E\ngit push origin main\nE',
+    ]) {
+      assert.equal(as(command), 2, command);
+    }
+    assert.equal(as('git commit -m "bump node and python versions, source of sh"'), 0);
+    assert.equal(as('gh pr create --title "Use bash and node" --body-file /tmp/body.md'), 0);
+    assert.equal(
+      as(
+        'cat <<EOF > /tmp/body.md\nrun sh and node here\nEOF\ngh pr create --body-file /tmp/body.md',
+      ),
+      0,
+    );
+    assert.equal(as('git log --oneline | tee /tmp/log.txt'), 0);
+  });
+  it('blocks git aliases and config that change what a command does', () => {
+    assert.equal(as('git -c alias.p=push p origin main'), 2);
+    assert.equal(as('git config alias.p push'), 2);
+    assert.equal(as('git -c core.sshCommand=x push origin claude/x'), 2);
+    assert.equal(as('git config user.name'), 0);
+  });
+});

@@ -49,7 +49,7 @@ export const BUILD_BLOCKED = [
   /(^|[\s;&|(])(rm|rmdir|unlink|shred)(\s|$)/,
   /\bfind\b[^;&|]*\s-delete\b/,
   /\bgit\s+(rm|push|reset\s+--hard|clean|rebase|merge|tag|cherry-pick|filter-branch|update-ref|restore|reflog\s+expire)\b/,
-  /\bgit\s+branch\s+-[dDmM]\b/,
+  /\bgit\s+branch\b[^;&|]*\s(?:-[a-zA-Z]*[dDmM]\b|--(?:delete|move)\b)/,
   /\bgit\s+checkout\s+(--\s|\.(\s|$))/,
   /\bgit\s+stash\s+(drop|clear)\b/,
   /\bgit\s+commit\b[^;&|]*--amend\b/,
@@ -64,16 +64,27 @@ export const BUILD_BLOCKED = [
 export const HOUSEKEEPING_BLOCKED = [
   /(^|[\s;&|(])(rm|rmdir|unlink|shred)(\s|$)/,
   /\bfind\b[^;&|]*\s-delete\b/,
-  /\bgit\s+push\b[^;&|]*(\s-f\b|--force|--mirror|--delete|\s-d\b|\s\+|\s:)/,
-  /\bgit\s+push\b[^;&|]*(?:[\s:'"]|refs\/heads\/)(main|master)(?![\w.-])/,
+  // force and delete in any spelling, including combined short flags (-fu, -ud)
+  /\bgit\s+push\b[^;&|]*(\s-[a-zA-Z]*[fd][a-zA-Z]*(?=\s|$)|--force|--mirror|--delete|\s\+|\s:)/,
+  // a destination of main or master: main, :main, refs/heads/main, heads/main, "main"
+  /\bgit\s+push\b[^;&|]*(?:[\s:'"]|(?:refs\/)?heads\/)(main|master)(?![\w.-])/,
   /\bgit\s+push\b[^;&|]*\s--(all|tags|follow-tags|prune)\b/,
   /\bgit\s+(reset\s+--hard|clean|rebase|tag|cherry-pick|filter-branch|update-ref|restore|reflog\s+expire)\b/,
-  /\bgit\s+branch\s+-[dDmM]\b/,
+  /\bgit\s+branch\b[^;&|]*\s(?:-[a-zA-Z]*[dDmMf]\b|--(?:delete|move|force)\b)/,
   /\bgit\s+checkout\s+(--\s|\.(\s|$))/,
   /\bgit\s+stash\s+(drop|clear)\b/,
   /\bgit\s+commit\b[^;&|]*--amend\b/,
   /--no-verify\b/,
+  // git aliases and config that change what a command does (run on the raw text)
+  /\bgit\b[^;&|]*\s-c\s*(alias|core)\./,
+  /\bgit\s+config\b[^;&|]*\balias\./,
   /\bgh\s+pr\s+(merge|close)\b/,
+  // Housekeeping needs only git, gh, cat and tee: no interpreter or indirection, which
+  // would run text this guard cannot read. Matched where a command starts.
+  /(^|[;&|(`{\n]|\$\()\s*(?:[A-Za-z_]\w*=\S*\s+)*(?:command\s+|\\)?["']?(?:sh|bash|zsh|dash|ksh|eval|source|exec|xargs|env|python3?|node|perl|ruby)["']?(?=[\s;&|)]|$)/,
+  /(^|[;&|(`{\n]|\$\()\s*\.\s/,
+  /\bgit\s+(?:switch|checkout)\b[^;&|\n]*\s(?:main|master)(?![\w./-])[\s\S]*\bgit\s+(?:merge|push)\b/,
+  /\bgit\s+(?:merge|push)\b[^;&|]*[;&|\n][\s\S]*\bgit\s+(?:switch|checkout)\b[^;&|\n]*\s(?:main|master)(?![\w./-])/,
   /\bgh\s+(repo|release|secret|variable|api|auth|ruleset|workflow|run|label|issue)\b/,
   /\b(npm|pnpm|yarn)\s+publish\b/,
   /(^|[\s;&|(])sudo\s/,
@@ -256,7 +267,7 @@ export function stripHeredocs(command) {
     out.push(line);
     const found = [];
     let segStart = 0;
-    let unsafe = /[<>]\(/.test(line);
+    let unsafe = /[<>]\(|\$\{/.test(line);
     for (let i = 0; i < line.length; i++) {
       const c = line[i];
       if (quote) {
@@ -309,7 +320,30 @@ const GIT_GLOBAL = new RegExp(
   'g',
 );
 export function normaliseGit(command) {
-  return command.replace(GIT_GLOBAL, 'git');
+  return command
+    // a quoted or escaped command word, and `command git` / `env git`
+    .replace(/(^|[\s;&|(`{])(?:(?:command|env)\s+(?:-\S+\s+)*)?(?:["']git["']|\\git|git)(?=\s)/g, '$1git')
+    .replace(GIT_GLOBAL, 'git');
+}
+
+// Housekeeping on main: it never merges (`--abort` aside) and never pushes without naming a
+// branch, because a merge commit on main plus a bare `git push` would publish it.
+const SPLIT = /&&|\|\||[;|\n]/;
+export function mainHazard(command) {
+  for (const segment of command.split(SPLIT)) {
+    const norm = normaliseGit(segment).trim();
+    if (/^git\s+merge(?![\w-])/.test(norm) && !/^git merge --abort$/.test(norm)) {
+      return 'on main it runs no `git merge`';
+    }
+    const m = /^git\s+push(?![\w-])(.*)$/.exec(norm);
+    if (m) {
+      const positional = m[1].split(/\s+/).filter((w) => w && !w.startsWith('-'));
+      if (positional.length < 2 || positional.slice(1).some((w) => w === 'HEAD' || w === '@')) {
+        return 'on main it pushes only a named branch (no bare `git push`, no HEAD)';
+      }
+    }
+  }
+  return null;
 }
 
 // The paths a shell command writes to: redirect targets, tee's files, sed or perl -i's
@@ -411,14 +445,19 @@ export function check(role, input, rootDir, branch) {
   if (tool === 'Bash' && rules.shell === 'housekeeping') {
     const command = stripHeredocs(String(args.command ?? '').trim());
     const git = normaliseGit(command);
-    if (HOUSEKEEPING_BLOCKED.some((re) => re.test(git)) || !mergeAllowed(command)) {
+    if (HOUSEKEEPING_BLOCKED.some((re) => re.test(git) || re.test(command)) || !mergeAllowed(command)) {
       return (
         "Housekeeping doesn't delete, force-push, push to main, rewrite history, tag, merge pull requests " +
         'or change GitHub settings, and the only merge it runs is `git merge --no-ff worktree-<name>` (or --abort), and the only pull is `git pull --ff-only`. Stop and report the chore to the Chief of Staff: those steps are the user\'s.'
       );
     }
-    if (/\bgit\s+commit\b/.test(normaliseGit(command)) && (branch ?? currentBranch(root)) === 'main') {
+    const current = branch ?? currentBranch(root);
+    if (/\bgit\s+commit\b/.test(git) && current === 'main') {
       return 'never commit on main. Create a branch first (git switch -c <branch>).';
+    }
+    if (current === 'main' || current === 'master') {
+      const hazard = mainHazard(command);
+      if (hazard) return `${hazard}. A merge or push from main is the user's: stop and report to the Chief of Staff.`;
     }
     const inRepo = shellTargets(command).find((t) => insideRepo(t, root));
     if (inRepo) return `Housekeeping doesn't write files (${inRepo}). Write a pull-request body to /tmp if you need a file.`;

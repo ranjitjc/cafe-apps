@@ -7,7 +7,9 @@
 // when Claude Code is already continuing because a stop hook blocked (documented for Stop
 // and SubagentStop at https://code.claude.com/docs/en/hooks). This hook then lets the agent
 // finish, so one run is blocked once, never indefinitely; the failing checks are still the
-// agent's to report. What Claude Code itself does after repeated blocks is not verified.
+// agent's to report. Claude Code is reported to cap consecutive Stop-hook continuations at 8
+// (env CLAUDE_CODE_STOP_HOOK_BLOCK_CAP); that cap was read, not tested here, and this hook
+// does not rely on it.
 // Trade-off, stated plainly: this is one nudge, not a gate. After the one block, an agent
 // whose checks still fail (or whose fix broke a different check) finishes anyway; the Code
 // Reviewer's own rerun of the checks is the real backstop.
