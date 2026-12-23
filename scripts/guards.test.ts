@@ -372,15 +372,60 @@ describe('housekeeping guard: heredocs, merge and settings', () => {
     assert.equal(as('cat <<EOF > docs/x.md'), 2);
   });
 
-  it('limits git merge to --no-ff of the test-author worktree branch', () => {
+  it('allows only a fast-forward-only pull', () => {
+    for (const command of [
+      'git pull --ff-only',
+      'git pull --ff-only origin main',
+      'git pull --ff-only origin claude/sdlc-gap-fixes',
+      'git -C . pull --ff-only origin main',
+      'git --no-pager pull --ff-only',
+    ]) {
+      assert.equal(as(command), 0, command);
+    }
+    for (const command of [
+      'git pull',
+      'git pull origin main',
+      'git pull --rebase',
+      'git pull --ff-only --rebase',
+      'git pull --rebase --ff-only',
+      'git pull --no-ff',
+      'git pull --squash',
+      'git pull --ff',
+      'git pull --no-ff --ff-only',
+      'git pull --ff-only origin main extra',
+      'git pull --ff-only --no-rebase origin main',
+      'git pull --ff-only -s ours',
+      'git pull --ff-only --strategy-option=theirs',
+      'git pull --ff-only origin -f',
+      'git pull --ff-only origin main && git pull',
+      'git pull --ff-only origin main; git pull --rebase',
+      'echo $(git pull)',
+    ]) {
+      assert.equal(as(command), 2, command);
+    }
+  });
+
+  it('limits git merge to --no-ff of a worktree-<name> branch', () => {
     for (const command of [
       'git merge --no-ff worktree-agent-a1b2c3',
       'git merge --no-ff --no-edit worktree-agent-a1b2c3',
+      'git merge --no-ff worktree-feature-x',
+      'git merge --no-ff --no-edit worktree-my.name_2',
       'git merge --abort',
     ]) {
       assert.equal(as(command), 0, command);
     }
     for (const command of [
+      'git merge --no-ff worktree-',
+      'git merge --no-ff worktree-x --strategy-option theirs',
+      'git merge --no-ff worktree-x -Xtheirs',
+      'git merge --no-ff worktree-x main',
+      'git merge --no-ff worktree-x/y',
+      'git merge --no-ff worktree--x --squash',
+      'git merge --no-ff --no-edit --squash worktree-x',
+      'git merge --no-ff mytree-x',
+      'git merge --no-ff -worktree-x',
+      'git merge --no-ff worktree',
       'git merge main',
       'git merge origin/main',
       'git merge --no-ff main',
@@ -478,6 +523,7 @@ describe('housekeeping guard: heredocs, merge and settings', () => {
       'git pull origin main',
       'git pull',
       'git --no-pager pull origin main',
+      'git -C . pull --rebase',
     ]) {
       assert.equal(as(command), 2, command);
     }
@@ -494,17 +540,39 @@ describe('housekeeping guard: heredocs, merge and settings', () => {
     }
   });
 
-  it('settings.json denies every .env file except .env.example', () => {
+  it('settings.json denies each listed .env variant, leaves .env.example unlisted and has no ! entries', () => {
     const deny: string[] = JSON.parse(readFileSync(resolve(root, '.claude/settings.json'), 'utf8'))
       .permissions.deny;
-    for (const tool of ['Read', 'Edit']) {
-      for (const rule of [`${tool}(**/.env)`, `${tool}(**/.env.*)`])
-        assert.ok(deny.includes(rule), rule);
-      const negation = deny.indexOf(`${tool}(!**/.env.example)`);
-      assert.ok(
-        negation > deny.indexOf(`${tool}(**/.env.*)`),
-        `${tool} negation comes after the deny`,
+    const names = [
+      '.env',
+      '.env.local',
+      '.env.test',
+      '.env.staging',
+      '.env.production',
+      '.env.development',
+      '.env.ci',
+      '.env.*.local',
+    ];
+    for (const tool of ['Read', 'Edit'])
+      for (const name of names) assert.ok(deny.includes(`${tool}(**/${name})`), `${tool} ${name}`);
+    assert.deepEqual(
+      deny.filter((r) => r.includes('!')),
+      [],
+      'the permissions syntax has no negation',
+    );
+    // no deny entry's glob may match .env.example (deny always wins, so it would lock the file)
+    const globToRegExp = (g: string) =>
+      new RegExp(
+        '^' +
+          g
+            .replace(/^\*\*\//, '')
+            .replace(/[.+^${}()|[\]\\]/g, '\\$&')
+            .replace(/\*/g, '[^/]*') +
+          '$',
       );
+    for (const rule of deny) {
+      const m = /^(?:Read|Edit)\((.*)\)$/.exec(rule);
+      if (m) assert.equal(globToRegExp(m[1]).test('.env.example'), false, rule);
     }
   });
 });

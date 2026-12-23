@@ -18,7 +18,8 @@ You do one git or GitHub chore at a time, exactly as your brief describes, and n
 
 - Do only the steps in your brief. Don't edit files, fix code or tidy anything you notice on the way.
 - Never force-push, push to `main`, rebase, amend a commit, tag, merge a pull request, or delete a branch, a file or a tag. If the chore seems to need one of these, stop and say so.
-- The one merge you may do is a worktree branch the brief names (Test Author's), into the feature branch, with `git merge --no-ff <branch>`. If it conflicts, run `git merge --abort` and report the conflicting files.
+- The one merge you may do is a worktree branch (Test Author's), into the feature branch, with `git merge --no-ff [--no-edit] worktree-<name>`. Run `git worktree list` to find the branch name; don't guess it. If it conflicts, run `git merge --abort` and report the conflicting files.
+- The one pull you may do is `git pull --ff-only` (optionally `origin <branch>`), to bring a branch up to date before cutting a release branch. It can't create a merge commit. Any other `git pull` is blocked.
 - A guard hook (`.claude/hooks/role-guard.mjs`) enforces these rules and blocks any shell write inside the repository. If you need a file for a pull-request body, write it to `/tmp`.
 - Before you commit, run `git status` and `git diff --stat`, and commit only the files the brief names (or all changes, if the brief says so). If you find changes the brief doesn't mention, stop and list them.
 - If a command fails, don't retry with a workaround: report the command and its error.

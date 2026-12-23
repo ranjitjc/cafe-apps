@@ -60,7 +60,7 @@ export const BUILD_BLOCKED = [
 ];
 
 // What Housekeeping may never run. It branches, commits, pushes a feature branch, opens
-// pull requests and merges a worktree branch the brief names; the rest is the user's.
+// pull requests, fast-forwards a branch and merges a worktree branch; the rest is the user's.
 export const HOUSEKEEPING_BLOCKED = [
   /(^|[\s;&|(])(rm|rmdir|unlink|shred)(\s|$)/,
   /\bfind\b[^;&|]*\s-delete\b/,
@@ -172,21 +172,27 @@ export const ROLES = {
   },
 };
 
-// Housekeeping's merge rule: the only merge it may run is `git merge --no-ff` of the Test
-// Author's worktree branch (Claude Code names a worktree agent's branch worktree-agent-<id>;
-// the Chief of Staff's brief gives the exact name), or `git merge --abort` after a conflict.
+// Housekeeping's merge rule: the only merge it may run is `git merge --no-ff` of a
+// worktree-<name> branch (`claude --worktree` names its branch worktree-<name>; the name of
+// a subagent worktree's branch is not documented, so any worktree-<name> is accepted and
+// `git worktree list` shows the real one), or `git merge --abort` after a conflict.
 // Anything else (`git merge main`, --squash, --ff-only, another branch) is the user's.
 const MERGE_ALLOWED = [
-  /^git merge --no-ff( --no-edit)? worktree-agent-[A-Za-z0-9._-]+$/,
+  /^git merge --no-ff( --no-edit)? worktree-[A-Za-z0-9._][A-Za-z0-9._-]*$/,
   /^git merge --abort$/,
 ];
-// `git pull` merges (or rebases) too, so it is treated as a merge and blocked.
+// `git pull` merges (or rebases), so it is treated as a merge and blocked, except a pull that
+// cannot create a merge commit: `git pull --ff-only [origin <branch>]`.
+const PULL_ALLOWED = /^git pull --ff-only( origin [A-Za-z0-9._][A-Za-z0-9._\/-]*)?$/;
 const MERGE_WORD = /\bgit\s+(?:merge(?![\w-])|pull(?![\w-]))/;
 
 export function mergeAllowed(command) {
   for (const segment of command.split(/&&|\|\||[;|\n]/)) {
-    if (!MERGE_WORD.test(normaliseGit(segment))) continue;
-    // the allowed forms are matched on the raw text, so `git -C <dir> merge ...` never passes
+    const norm = normaliseGit(segment);
+    if (!MERGE_WORD.test(norm)) continue;
+    // a merge is matched on the raw text, so `git -C <dir> merge ...` never passes;
+    // a fast-forward-only pull is matched after the global options are removed
+    if (PULL_ALLOWED.test(norm.trim())) continue;
     if (!MERGE_ALLOWED.some((re) => re.test(segment.trim()))) return false;
   }
   return true;
@@ -408,7 +414,7 @@ export function check(role, input, rootDir, branch) {
     if (HOUSEKEEPING_BLOCKED.some((re) => re.test(git)) || !mergeAllowed(command)) {
       return (
         "Housekeeping doesn't delete, force-push, push to main, rewrite history, tag, merge pull requests " +
-        'or change GitHub settings, and the only merge it runs is `git merge --no-ff worktree-agent-<id>` (or --abort). Stop and report the chore to the Chief of Staff: those steps are the user\'s.'
+        'or change GitHub settings, and the only merge it runs is `git merge --no-ff worktree-<name>` (or --abort), and the only pull is `git pull --ff-only`. Stop and report the chore to the Chief of Staff: those steps are the user\'s.'
       );
     }
     if (/\bgit\s+commit\b/.test(normaliseGit(command)) && (branch ?? currentBranch(root)) === 'main') {
