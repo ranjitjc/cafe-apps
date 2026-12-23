@@ -8,6 +8,9 @@
 // and SubagentStop at https://code.claude.com/docs/en/hooks). This hook then lets the agent
 // finish, so one run is blocked once, never indefinitely; the failing checks are still the
 // agent's to report. What Claude Code itself does after repeated blocks is not verified.
+// Trade-off, stated plainly: this is one nudge, not a gate. After the one block, an agent
+// whose checks still fail (or whose fix broke a different check) finishes anyway; the Code
+// Reviewer's own rerun of the checks is the real backstop.
 //
 // An agent that has to stop with unfinished work (for example to return a question only
 // the user can answer) stashes it first (`git stash push -m "<milestone> wip"`), so the
@@ -23,7 +26,7 @@ export const CHECKS = ['pnpm typecheck', 'pnpm lint', 'pnpm test'];
 // Untracked files count as code only under these folders and with these extensions, so a
 // stray screenshot, note or folder (for example tests/qa/docs/) can't trigger the checks.
 const CODE_DIRS = ['apps/', 'packages/', 'scripts/', 'e2e/', 'tests/'];
-const CODE_EXT = /\.(ts|tsx|js|jsx|mjs|cjs|css)$/;
+const CODE_EXT = /\.(ts|tsx|js|jsx|mjs|cjs|css|json|html|ya?ml)$/;
 
 // The changed paths from `git status --porcelain -uall`, minus docs: a run that only wrote
 // its report or build notes has nothing to check. A tracked change (modified, added,

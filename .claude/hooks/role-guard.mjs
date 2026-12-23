@@ -65,7 +65,8 @@ export const HOUSEKEEPING_BLOCKED = [
   /(^|[\s;&|(])(rm|rmdir|unlink|shred)(\s|$)/,
   /\bfind\b[^;&|]*\s-delete\b/,
   /\bgit\s+push\b[^;&|]*(\s-f\b|--force|--mirror|--delete|\s-d\b|\s\+|\s:)/,
-  /\bgit\s+push\b[^;&|]*[\s:](main|master)(?![\w./-])/,
+  /\bgit\s+push\b[^;&|]*(?:[\s:'"]|refs\/heads\/)(main|master)(?![\w.-])/,
+  /\bgit\s+push\b[^;&|]*\s--(all|tags|follow-tags|prune)\b/,
   /\bgit\s+(reset\s+--hard|clean|rebase|tag|cherry-pick|filter-branch|update-ref|restore|reflog\s+expire)\b/,
   /\bgit\s+branch\s+-[dDmM]\b/,
   /\bgit\s+checkout\s+(--\s|\.(\s|$))/,
@@ -179,53 +180,130 @@ const MERGE_ALLOWED = [
   /^git merge --no-ff( --no-edit)? worktree-agent-[A-Za-z0-9._-]+$/,
   /^git merge --abort$/,
 ];
-const MERGE_WORD = /\bgit\s+(?:-[A-Za-z]\s+\S+\s+)*merge(?![\w-])/;
+// `git pull` merges (or rebases) too, so it is treated as a merge and blocked.
+const MERGE_WORD = /\bgit\s+(?:merge(?![\w-])|pull(?![\w-]))/;
 
 export function mergeAllowed(command) {
   for (const segment of command.split(/&&|\|\||[;|\n]/)) {
-    if (!MERGE_WORD.test(segment)) continue;
+    if (!MERGE_WORD.test(normaliseGit(segment))) continue;
+    // the allowed forms are matched on the raw text, so `git -C <dir> merge ...` never passes
     if (!MERGE_ALLOWED.some((re) => re.test(segment.trim()))) return false;
   }
   return true;
 }
 
 // Removes heredoc bodies so the blocked-command and write-target checks read only what the
-// shell runs, not the text of a pull-request body. Only the lines between the `<<WORD` line
-// and the line that is exactly WORD (with `<<-`, after leading tabs) are dropped; the
-// `cat <<EOF > path` line itself stays, so its redirect is still checked, and every line
-// after the terminator stays, so nothing can hide behind a body. A `<<` inside quotes is
-// not a heredoc. An unquoted delimiter (<<EOF) lets the shell expand $( ) and backticks in
-// the body, so those lines are kept and checked. A heredoc with no terminator runs to the
-// end of the command, as in the shell.
+// shell runs, not the text of a pull-request body. Fails closed: a body is dropped only when
+// every one of these holds, otherwise it stays in the command and is checked like any line.
+//  - the command that owns the `<<` is `cat` or `tee` (a shell, eval, source, python, node,
+//    xargs ... run their body), and nothing on the header line pipes the text on (`| sh`)
+//    or into a process substitution (`>(`);
+//  - the delimiter is read as the shell reads it (a whole word, quotes removed); a delimiter
+//    with `$`, a backtick, an unbalanced quote or a backslash in a quote is not understood;
+//  - the terminator line (exactly the word, after leading tabs for `<<-`) exists; if it never
+//    appears the rest of the input is the body, and it is checked;
+//  - the input has no CR (a CRLF terminator is not the word), and the header line does not
+//    end in a backslash or an open quote.
+// The `cat <<EOF > path` line itself always stays, so its redirect is still checked, and
+// every line after the terminator stays. A `<<` in quotes (including $'...'), in a comment
+// or in $(( )) arithmetic is not a heredoc. In an unquoted heredoc the shell expands $( )
+// and backticks, so a body containing either is kept whole.
+function readHeredocWord(s) {
+  let j = 0;
+  const dash = s[0] === '-';
+  if (dash) j++;
+  while (s[j] === ' ' || s[j] === '\t') j++;
+  let word = '';
+  let quoted = false;
+  let ok = true;
+  while (j < s.length && !/[\s;&|<>()]/.test(s[j])) {
+    const c = s[j];
+    if (c === "'") {
+      const e = s.indexOf("'", j + 1);
+      if (e < 0) { ok = false; break; }
+      word += s.slice(j + 1, e); quoted = true; j = e + 1;
+    } else if (c === '"') {
+      const e = s.indexOf('"', j + 1);
+      if (e < 0) { ok = false; break; }
+      const inner = s.slice(j + 1, e);
+      if (/[\\$`]/.test(inner)) ok = false;
+      word += inner; quoted = true; j = e + 1;
+    } else if (c === '\\') {
+      if (j + 1 >= s.length) { ok = false; break; }
+      word += s[j + 1]; quoted = true; j += 2;
+    } else if (c === '$' || c === '`') {
+      ok = false; word += c; j++;
+    } else { word += c; j++; }
+  }
+  if (!word) ok = false;
+  return { dash, word, quoted, ok, len: j };
+}
+
 export function stripHeredocs(command) {
+  const lines = command.split('\n');
+  const crlf = command.includes('\r');
   const out = [];
-  let pending = [];
   let quote = null;
-  for (const line of command.split('\n')) {
-    if (pending.length) {
-      const { word, dash, expands } = pending[0];
-      if ((dash ? line.replace(/^\t+/, '') : line) === word) pending.shift();
-      else if (expands && /\$\(|`/.test(line)) out.push(line);
-      continue;
-    }
+  let arith = 0;
+  for (let n = 0; n < lines.length; n++) {
+    const line = lines[n];
     out.push(line);
+    const found = [];
+    let segStart = 0;
+    let unsafe = /[<>]\(/.test(line);
     for (let i = 0; i < line.length; i++) {
       const c = line[i];
       if (quote) {
-        if (c === '\\' && quote === '"') i++;
-        else if (c === quote) quote = null;
+        if (c === '\\' && quote !== "'") i++;
+        else if (c === quote.slice(-1)) quote = null;
       } else if (c === '\\') i++;
+      else if (c === '$' && line[i + 1] === "'") { quote = "$'"; i++; }
       else if (c === '"' || c === "'") quote = c;
-      else if (c === '<' && line[i + 1] === '<' && line[i + 2] !== '<' && line[i - 1] !== '<') {
-        const m = /^<<(-?)\s*(?:'([^'\n]+)'|"([^"\n]+)"|([A-Za-z_][A-Za-z0-9_]*))/.exec(line.slice(i));
-        if (m) {
-          pending.push({ word: m[2] ?? m[3] ?? m[4], dash: m[1] === '-', expands: m[4] !== undefined });
-          i += m[0].length - 1;
-        }
+      else if (c === '#' && (i === 0 || /[\s;&|(]/.test(line[i - 1]))) break;
+      else if (c === '(' && line[i + 1] === '(') { arith++; i++; }
+      else if (c === ')' && line[i + 1] === ')' && arith > 0) { arith--; i++; }
+      else if (c === '|' && line[i + 1] !== '|' && line[i - 1] !== '|') {
+        if (found.length) unsafe = true;
+        segStart = i + 1;
+      } else if (c === ';' || c === '&' || c === '|' || c === '(') segStart = i + 1;
+      else if (c === '<' && line[i + 1] === '<' && line[i + 2] !== '<' && line[i - 1] !== '<' && arith === 0) {
+        const w = readHeredocWord(line.slice(i + 2));
+        const owner = line.slice(segStart, i).trim().split(/\s+/).filter((x) => !/^[A-Za-z_][A-Za-z0-9_]*=/.test(x))[0];
+        found.push({ ...w, ok: w.ok && (owner === 'cat' || owner === 'tee') });
+        i += 1 + w.len;
       }
     }
+    if (!found.length) continue;
+    if (crlf || unsafe || quote || line.endsWith('\\') || found.some((h) => !h.ok)) continue;
+    // locate every body and terminator; any missing terminator means nothing is dropped
+    const spans = [];
+    let pos = n + 1;
+    for (const h of found) {
+      let k = pos;
+      while (k < lines.length && (h.dash ? lines[k].replace(/^\t+/, '') : lines[k]) !== h.word) k++;
+      if (k >= lines.length) { spans.length = 0; break; }
+      spans.push([pos, k, h]);
+      pos = k + 1;
+    }
+    if (!spans.length) continue;
+    for (const [from, to, h] of spans) {
+      const body = lines.slice(from, to);
+      if (!h.quoted && body.some((l) => /\$\(|`/.test(l))) out.push(...body);
+    }
+    n = pos - 1;
   }
   return out.join('\n');
+}
+
+// Git's global options (-C <path>, -c k=v, --no-pager, --git-dir, --work-tree ...) can sit
+// between `git` and the subcommand. Remove them so the checks see `git <subcommand>`.
+const GIT_VALUE = String.raw`(?:"[^"]*"|'[^']*'|\S+)`;
+const GIT_GLOBAL = new RegExp(
+  String.raw`\bgit((?:\s+(?:-[Cc]\s*${GIT_VALUE}|--(?:git-dir|work-tree|namespace|super-prefix|exec-path|config-env)(?:=\S*|\s+${GIT_VALUE})|--[a-z-]+|-[pP]))+)(?=\s)`,
+  'g',
+);
+export function normaliseGit(command) {
+  return command.replace(GIT_GLOBAL, 'git');
 }
 
 // The paths a shell command writes to: redirect targets, tee's files, sed or perl -i's
@@ -242,7 +320,7 @@ export function shellTargets(command) {
     const words = segment.replace(/\d*>{1,2}\s*\S+/g, ' ').trim().split(/\s+/).filter(Boolean);
     while (words.length && /^[A-Z_][A-Z0-9_]*=/.test(words[0])) words.shift();
     const [cmd, ...rest] = words;
-    const args = rest.filter((w) => !w.startsWith('-')).map(clean);
+    const args = rest.filter((w) => !w.startsWith('-') && !w.startsWith('<')).map(clean);
     if (cmd === 'tee' || cmd === 'mv' || cmd === 'touch' || cmd === 'truncate') targets.push(...args);
     else if ((cmd === 'cp' || cmd === 'ln') && args.length) targets.push(args[args.length - 1]);
     else if ((cmd === 'sed' || cmd === 'perl') && rest.some((w) => /^-[a-zA-Z]*i/.test(w))) targets.push(...args);
@@ -308,13 +386,13 @@ export function check(role, input, rootDir, branch) {
 
   if (tool === 'Bash' && rules.shell === 'build') {
     const command = String(args.command ?? '').trim();
-    if (BUILD_BLOCKED.some((re) => re.test(command))) {
+    if (BUILD_BLOCKED.some((re) => re.test(normaliseGit(command)))) {
       return (
         `the ${role} agent doesn't delete files, push, rewrite git history, use GitHub or publish. ` +
         'Ask the Chief of Staff: deleting needs the user, and pushes and pull requests are Housekeeping\'s.'
       );
     }
-    if (/\bgit\s+commit\b/.test(command) && (branch ?? currentBranch(root)) === 'main') {
+    if (/\bgit\s+commit\b/.test(normaliseGit(command)) && (branch ?? currentBranch(root)) === 'main') {
       return 'never commit on main. Create a branch first (git switch -c <branch>).';
     }
     const owned = protectedTarget(command, rules.protect);
@@ -326,13 +404,14 @@ export function check(role, input, rootDir, branch) {
 
   if (tool === 'Bash' && rules.shell === 'housekeeping') {
     const command = stripHeredocs(String(args.command ?? '').trim());
-    if (HOUSEKEEPING_BLOCKED.some((re) => re.test(command)) || !mergeAllowed(command)) {
+    const git = normaliseGit(command);
+    if (HOUSEKEEPING_BLOCKED.some((re) => re.test(git)) || !mergeAllowed(command)) {
       return (
         "Housekeeping doesn't delete, force-push, push to main, rewrite history, tag, merge pull requests " +
         'or change GitHub settings, and the only merge it runs is `git merge --no-ff worktree-agent-<id>` (or --abort). Stop and report the chore to the Chief of Staff: those steps are the user\'s.'
       );
     }
-    if (/\bgit\s+commit\b/.test(command) && (branch ?? currentBranch(root)) === 'main') {
+    if (/\bgit\s+commit\b/.test(normaliseGit(command)) && (branch ?? currentBranch(root)) === 'main') {
       return 'never commit on main. Create a branch first (git switch -c <branch>).';
     }
     const inRepo = shellTargets(command).find((t) => insideRepo(t, root));

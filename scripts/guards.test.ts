@@ -357,7 +357,8 @@ describe('housekeeping guard: heredocs, merge and settings', () => {
     assert.equal(as(`cat <<-EOF > /tmp/f\n\tbody\n\tEOF\ngh issue close 1`), 2);
     assert.equal(as(`cat <<'EOF' > /tmp/f\nbody\nEOF\necho x > README.md`), 2);
     // a terminator indented without <<- does not end the heredoc, but nothing runs after it
-    assert.equal(as(`cat <<EOF > /tmp/f\nbody\n  EOF\ngit push origin main`), 0);
+    // (fail closed: no terminator means the body is checked as part of the command)
+    assert.equal(as(`cat <<EOF > /tmp/f\nbody\n  EOF\ngit push origin main`), 2);
     // <<EOF inside quotes is not a heredoc, so the next line is a real command
     assert.equal(as(`echo "<<EOF"\ngit push origin main\nEOF`), 2);
     // an unquoted heredoc expands $( ) and backticks, so those lines stay checked
@@ -395,6 +396,102 @@ describe('housekeeping guard: heredocs, merge and settings', () => {
       assert.equal(as(command), 2, command);
     }
     assert.equal(as('git merge-base main HEAD'), 0);
+  });
+
+  it('keeps a heredoc body checked when an interpreter reads it', () => {
+    for (const receiver of [
+      "sh <<'EOF'",
+      'bash <<EOF',
+      'zsh <<EOF',
+      'eval <<EOF',
+      'source /dev/stdin <<EOF',
+      'python3 <<EOF',
+      'node <<EOF',
+      'xargs -I{} sh -c {} <<EOF',
+      'cat <<EOF | sh',
+      'cat <<EOF | bash -s',
+    ]) {
+      assert.equal(as(`${receiver}\ngit push origin main\nEOF`), 2, receiver);
+    }
+    assert.equal(as(`bash <<EOF\ngh issue close 1\nEOF`), 2);
+  });
+  it('parses the heredoc delimiter as the shell does', () => {
+    const attack = (header: string, term: string, nl = '\n') =>
+      as(`${header}${nl}b${nl}${term}${nl}git push origin main`);
+    assert.equal(attack('cat <<EOF-x > /tmp/f', 'EOF-x'), 2);
+    assert.equal(attack('cat <<EOF. > /tmp/f', 'EOF.'), 2);
+    assert.equal(attack('cat <<E"O"F > /tmp/f', 'EOF'), 2);
+    assert.equal(attack("cat <<E'O'F > /tmp/f", 'EOF'), 2);
+    assert.equal(attack('cat <<EOF > /tmp/f', 'EOF', '\r\n'), 2);
+    // no terminator: the rest is the body, and it is checked
+    assert.equal(as(`cat <<EOF > /tmp/f\ngit push origin main`), 2);
+    assert.equal(as(`cat <<EOF > /tmp/f\nb\nEOFX\ngit push origin main\nEOFX`), 2);
+    // honest hyphen, dot, quoted and spaced delimiters are plain text and stay allowed
+    for (const [header, term] of [
+      ['cat <<END-OF-BODY > /tmp/f', 'END-OF-BODY'],
+      ['cat <<"EOF" > /tmp/f', 'EOF'],
+      ['cat << EOF > /tmp/f', 'EOF'],
+      ['cat <<E"O"F > /tmp/f', 'EOF'],
+    ]) {
+      assert.equal(as(`${header}\n${body}\n${term}\ngh pr create --body-file /tmp/f`), 0, header);
+    }
+  });
+  it('keeps multi-line substitutions in an unquoted heredoc checked', () => {
+    assert.equal(as(`cat <<EOF > /tmp/f\n$(\ngit push origin main\n)\nEOF`), 2);
+    assert.equal(as('cat <<EOF > /tmp/f\n`\ngit push origin main\n`\nEOF'), 2);
+    assert.equal(as(`cat <<'EOF' > /tmp/f\n$(\ngit push origin main\n)\nEOF`), 0);
+  });
+  it('does not mistake a comment, arithmetic or $-quote for a heredoc', () => {
+    assert.equal(as(`echo hi # <<EOF\ngit push origin main`), 2);
+    assert.equal(as(`echo $((1 << N))\ngit push origin main`), 2);
+    assert.equal(as(`echo $'a\\'b <<EOF'\ngit push origin main`), 2);
+    assert.equal(as(`echo hi # <<EOF`), 0);
+    assert.equal(as(`echo $((1 << 2))`), 0);
+  });
+  it('allows tee with a heredoc to a file outside the repo', () => {
+    assert.equal(as(`tee /tmp/body.md <<EOF\n${body}\nEOF`), 0);
+    assert.equal(as(`tee docs/x.md <<EOF\nb\nEOF`), 2);
+  });
+
+  it('blocks pushes and merges to main however the command is spelled', () => {
+    for (const command of [
+      'git push origin HEAD:refs/heads/main',
+      'git push origin refs/heads/main',
+      'git push origin "main"',
+      "git push origin 'main'",
+      'git push origin HEAD:"main"',
+      'git -C . push origin main',
+      'git -C. push origin main',
+      'git --no-pager push origin main',
+      'git -c user.name=x push origin main',
+      'git --git-dir=.git --work-tree=. push origin main',
+      'git push --all origin',
+      'git push --tags origin',
+      'git -C . reset --hard',
+      'git -c k=v rebase main',
+      'git --no-pager merge main',
+      'git -C. merge main',
+      'git -C . merge main',
+      'git -c k=v merge main',
+      'git --git-dir=.git merge main',
+      'git -C /other merge --no-ff worktree-agent-1',
+      'git pull origin main',
+      'git pull',
+      'git --no-pager pull origin main',
+    ]) {
+      assert.equal(as(command), 2, command);
+    }
+    for (const command of [
+      'git push -u origin claude/maintenance',
+      'git push -u origin feature/main',
+      'git push origin main-fix',
+      'git push origin domain/maintain',
+      'git -C . push -u origin claude/x',
+      'git --no-pager log --oneline',
+      'git -C . status',
+    ]) {
+      assert.equal(as(command), 0, command);
+    }
   });
 
   it('settings.json denies every .env file except .env.example', () => {
