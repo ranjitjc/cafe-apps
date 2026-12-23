@@ -1,6 +1,6 @@
 # 0006. Publish the phone and tablet apps to GitHub Pages
 
-- Status: Proposed
+- Status: Accepted (2026-12-23; built in PR 28, code review findings fixed)
 - Date: 2026-12-17
 - Requirements: none. This is a public preview of the apps, not a production host for the cafe; no FR or NFR asks for hosting yet, and production hosting would need its own ADR and requirements.
 
@@ -14,7 +14,7 @@ The apps are static Vite builds, but everything they do goes through the order s
 
 - `.github/workflows/pages.yml` builds both apps on each push to `main` (and on demand) and publishes them with GitHub's own Pages actions: the phone app at `<site>/phone/`, the tablet app at `<site>/tablet/`, and a short landing page at `<site>/` (`scripts/pages/index.html`).
 - Each app reads its folder from `APP_BASE` at build time (Vite `base`; `/` when unset, so local runs don't change). The router's `basename`, the service worker's address, the worker's icon, badge, font and order paths, and the web manifest all follow it. The manifest uses relative paths (`./`).
-- Deep links: the site's `404.html` (`scripts/pages/404.html`) sends `<site>/<app>/<path>` to `<site>/<app>/?__route=<path>`, and the app puts the original address back with `history.replaceState` before its router starts. Only a path starting with a single `/` is accepted.
+- Deep links: the site's `404.html` (`scripts/pages/404.html`) sends `<site>/<app>/<path>` to `<site>/<app>/?__route=<path>`, and the app puts the original address back with `history.replaceState` before its router starts. Only a path starting with a single `/` is accepted, with no backslash and no `.` or `..` segment. The 404 page does nothing if `__route=` is already in the address, so a missing app can't cause a redirect loop.
 - The server is not deployed. The workflow passes the repository variable `PAGES_SYNC_URL` to both apps as `VITE_SYNC_URL`. Unset, each app falls back to `wss://<pages host>:8787/ws`, which never answers: it keeps retrying in the background and shows its own offline state ("We can't take orders right now" on the phone, "Can't load orders" on the tablet) after its usual connection timeout of a few seconds.
 - The workflow does not rerun the checks: `ci.yml` runs them on every pull request. The `main` ruleset requires a pull request but, as of 2026-12-17, not a passing CI run, so a change merged with red checks still deploys. Making the CI check required on `main` closes that gap.
 
